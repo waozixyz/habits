@@ -15,11 +15,11 @@ Text :: #import "kryon/text";
 #import "input_protocol"
 #import "icon"
 #import "kryon/tree"
-#import, file "../../src/apps/habits_ui_types.zi";
-#import, file "../../src/apps/habits_types.zi";
-#import, file "../../src/habits/habit_types.zi";
-#import, file "../../src/habits/habit_icons.zi";
-#import, file "../../src/habits/habit_date.zi";
+#import, file "../../../../src/apps/habits_ui_types.zi";
+#import, file "../../../../src/apps/habits_types.zi";
+#import, file "../../../../src/habits/habit_types.zi";
+#import, file "../../../../src/habits/habit_icons.zi";
+#import, file "../../../../src/habits/habit_date.zi";
 #import, file "coin_color.zi";
 #import, file "table_layout.zi";
 

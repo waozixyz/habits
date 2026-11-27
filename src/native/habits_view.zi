@@ -8,9 +8,9 @@ Text :: #import "kryon/text";
 #import "text_align"
 #import "control_props"
 #import "kryon/tree"
-#import, file "../../src/apps/habits_ui_types.zi";
-#import, file "../../src/apps/habits_types.zi";
-#import, file "../../src/app/color.zi";
+#import, file "../../../../src/apps/habits_ui_types.zi";
+#import, file "../../../../src/apps/habits_types.zi";
+#import, file "../../../../src/app/color.zi";
 
 host_api :: #system_library "host_api";
 ReadHabitsUiHost :: () -> HabitsUiFrame #foreign host_api;

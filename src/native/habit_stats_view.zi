@@ -13,9 +13,9 @@ Text :: #import "kryon/text";
 #import "kryon/tree"
 #import "plot/band_chart"
 #import "plot/band_chart_props"
-#import, file "../../src/apps/habits_ui_types.zi";
-#import, file "../../src/apps/habits_types.zi";
-#import, file "../../src/habits/habit_types.zi";
+#import, file "../../../../src/apps/habits_ui_types.zi";
+#import, file "../../../../src/apps/habits_types.zi";
+#import, file "../../../../src/habits/habit_types.zi";
 
 using Text.Wrap;
 host_api :: #system_library "host_api";

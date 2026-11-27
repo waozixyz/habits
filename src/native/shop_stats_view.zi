@@ -1,7 +1,7 @@
 // Shop statistics state and host bindings. The host dispatch uses this module name.
 Shop :: #import "shop_view";
-#import, file "../../src/apps/habits_types.zi";
-#import, file "../../src/apps/habits_ui_types.zi";
+#import, file "../../../../src/apps/habits_types.zi";
+#import, file "../../../../src/apps/habits_ui_types.zi";
 Text :: #import "kryon/text";
 #import "kryon/drawing_props"
 #import "text_measure"

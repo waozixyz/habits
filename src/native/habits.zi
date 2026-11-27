@@ -1,6 +1,6 @@
 // Habits owns page transitions, linked-day actions, form validation, the
 // habit list and each habit's page, the count dialog and the shop.
-#import, file "../../src/apps/habits_types.zi";
+#import, file "../../../../src/apps/habits_types.zi";
 Dialogs :: #import "habit_dialogs";
 Shop :: #import "shop_screen";
 ShopStatistics :: #import "shop_statistics_screen";
@@ -8,10 +8,10 @@ HabitList :: #import "habit_list_screen";
 HabitDay :: #import "habit_day_screen";
 HabitEdit :: #import "habit_edit_screen";
 HabitStatistics :: #import "habit_statistics_screen";
-#import, file "../../src/habits/habit_types.zi";
-#import, file "../../src/habits/habit_links.zi";
-#import, file "../../src/core/types.zi";
-#import, file "../../src/apps/module_types.zi";
+#import, file "../../../../src/habits/habit_types.zi";
+#import, file "../../../../src/habits/habit_links.zi";
+#import, file "../../../../src/core/types.zi";
+#import, file "../../../../src/apps/module_types.zi";
 #import "apps/node_types"
 host_api :: #system_library "host_api";
 ReadHabitsHost :: () -> HabitsMessage #foreign host_api;

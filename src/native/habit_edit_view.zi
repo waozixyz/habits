@@ -14,15 +14,15 @@ TextField :: #import "kryon/text_field";
 #import "control_props"
 #import "toggle_measure"
 #import "kryon/tree"
-#import, file "../../src/apps/habits_ui_types.zi";
-#import, file "../../src/apps/habits_types.zi";
-#import, file "../../src/habits/habit_types.zi";
-#import, file "../../src/habits/habit_icons.zi";
-#import, file "../../src/habits/habit_links.zi";
-#import, file "../../src/habits/habit_coins.zi";
+#import, file "../../../../src/apps/habits_ui_types.zi";
+#import, file "../../../../src/apps/habits_types.zi";
+#import, file "../../../../src/habits/habit_types.zi";
+#import, file "../../../../src/habits/habit_icons.zi";
+#import, file "../../../../src/habits/habit_links.zi";
+#import, file "../../../../src/habits/habit_coins.zi";
 #import, file "coin_color.zi";
-#import, file "../../src/habits/habit_schedule.zi";
-#import, file "../../src/habits/habit_questions.zi";
+#import, file "../../../../src/habits/habit_schedule.zi";
+#import, file "../../../../src/habits/habit_questions.zi";
 
 using Text.Wrap;
 host_api :: #system_library "host_api";
