@@ -1,0 +1,42 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  builds:
+    runs-on: build-native
+    timeout-minutes: 45
+    env:
+      ZIRAN_JOBS: '1'
+      ZIRAN_PINNED_LAUNCHER: '1'
+      CMAKE_BUILD_PARALLEL_LEVEL: '1'
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          persist-credentials: false
+      - name: Verify locale files and generated catalog
+        run: python3 scripts/generate-locales.py --check
+      - name: Set up the locked Ziran toolchain and package cache
+        id: ziran
+        uses: https://git.waozi.xyz/ziranlang/ziran/.github/actions/setup@62d90ff97d10373f44f428bfff538f75185512e5
+        with:
+          path: ziranlang/ziran
+          fetch: 'true'
+          jobs: '1'
+          packages: >-
+            build-essential cmake curl meson nasm ninja-build
+            pkg-config python3 ripgrep libcurl4-openssl-dev libcairo2-dev
+            libfontconfig1-dev libfreetype6-dev libglib2.0-dev libgtk-3-dev
+            libpango1.0-dev libsdl2-dev libx11-dev
+      - uses: https://github.com/emscripten-core/setup-emsdk@667eb33f24e84e7f362c16d8d7fff0629a73e15e # v15
+        with:
+          version: '6.0.6'
+      - name: Test and build all Habits targets
+        env:
+          SDK_ROOT: ${{ steps.ziran.outputs.root }}
+        run: |
+          make -j1 ZIRAN="$SDK_ROOT/build/bin/ziran" PACKAGE_FLAGS='--locked --offline' \
+            test build-bundle build-embedded native web
