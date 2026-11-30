@@ -125,7 +125,7 @@ export function Weekly(index: s32, x: s32, width: s32, top: s32, bottom: s32): v
     const scrolled = Scroll({
         session: list_state.session,
         props: {
-            key: NativeLayout.KeyHash("inbe/habits/week"),
+            key: NativeLayout.KeyHash("habits/week"),
             bounds: viewport,
             content_height: content_height,
             scroll_offset: list_state.scroll

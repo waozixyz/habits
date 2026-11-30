@@ -1364,7 +1364,7 @@ export function HabitsStatsView(): void {
     const scrolled = Scroll({
         session: stats_state.session,
         props: {
-            key: NativeLayout.KeyHash("inbe/screens/statistics_screen/scroll/1"),
+            key: NativeLayout.KeyHash("habits/statistics/scroll"),
             bounds: Shared.Bounds(
                 0n,
                 top + Model.Scale(4n),

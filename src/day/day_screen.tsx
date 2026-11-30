@@ -962,7 +962,7 @@ function DayScreen(): void {
     const scroll = Scroll({
         session: Model.CurrentSession(),
         props: {
-            key: NativeLayout.KeyHash("inbe/screens/habits/session/scroll/1"),
+            key: NativeLayout.KeyHash("habits/day/scroll"),
             bounds: Shared.Bounds(0n, y, day_state.view_width, viewport_height),
             content_height: content_height,
             scroll_offset: day_state.scroll

@@ -105,7 +105,7 @@ function NameField(bounds: Rectangle): boolean {
     let props = Shared.InputProps(
         binding,
         {
-            key: NativeLayout.KeyHash("inbe/habits/shop/name"),
+            key: NativeLayout.KeyHash("habits/shop/name"),
             bounds: bounds,
             value: shop_state.name,
             placeholder: Model.Locale("habit_shop_name_placeholder"),
@@ -143,7 +143,7 @@ function PriceField(bounds: Rectangle): boolean {
     let props = Shared.InputProps(
         binding,
         {
-            key: NativeLayout.KeyHash("inbe/habits/shop/price"),
+            key: NativeLayout.KeyHash("habits/shop/price"),
             bounds: bounds,
             value: shop_state.price_text,
             focused: shop_state.price_focused,
@@ -194,7 +194,7 @@ function BorrowField(bounds: Rectangle): void {
     let props = Shared.InputProps(
         binding,
         {
-            key: NativeLayout.KeyHash("inbe/habits/shop/borrow"),
+            key: NativeLayout.KeyHash("habits/shop/borrow"),
             bounds: bounds,
             value: shop_state.borrow_text,
             focused: shop_state.borrow_focused,
@@ -333,7 +333,7 @@ function BorrowRow(x: s32, y: s32, width: s32): s32 {
     const shop_state = Model.CurrentShop();
     let pad = Model.Scale(10n);
     let height = Model.BorrowRowHeight();
-    Card(Shared.Bounds(x, y, width, height), "inbe/habits/shop/borrow-card");
+    Card(Shared.Bounds(x, y, width, height), "habits/shop/borrow-card");
     let field_h = Model.Scale(Model.SHOP_FIELD_HEIGHT);
     let field_y = y + pad;
     let inner_x = x + pad;

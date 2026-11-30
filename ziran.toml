@@ -63,7 +63,7 @@ host = "src/desktop_entity_host.zi"
 native_artifacts = "entity:native-crypto kryon:renderer-desktop"
 native_platform = "linux-x86_64-gnu"
 assets = "build/desktop-entity-assets"
-assets_include = "habits.zx entity.zx icons/ui.webp"
+assets_include = "habits.zx entity.zx icons/ui.webp icons/app-icon.png"
 
 [tool.kryon.profiles.web]
 backend = "canvas"

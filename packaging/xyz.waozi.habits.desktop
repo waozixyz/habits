@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+Name=Habits
+Comment=Track recurring goals, review your history, and earn rewards
+Comment[cs]=Sledujte opakující se cíle, prohlížejte svou historii a získejte odměny
+Comment[de]=Wiederkehrende Ziele verfolgen, den Verlauf einsehen und Belohnungen verdienen
+Comment[es]=Registra objetivos recurrentes, revisa tu historial y gana recompensas
+Comment[fr]=Suivez vos objectifs récurrents, consultez votre historique et gagnez des récompenses
+Comment[ja]=繰り返しの目標を記録し、履歴を振り返り、報酬を獲得しましょう
+Comment[ko]=반복되는 목표를 기록하고, 기록을 돌아보고, 보상을 받으세요
+Comment[pt]=Acompanhe metas recorrentes, revise seu histórico e ganhe recompensas
+Comment[ru]=Отслеживайте повторяющиеся цели, просматривайте историю и получайте награды
+Comment[zh]=追踪周期性目标，回顾历史记录，赢取奖励
+Exec=habits
+Icon=xyz.waozi.habits
+Categories=Utility;
+Terminal=false
+StartupNotify=true
+StartupWMClass=xyz.waozi.habits

@@ -199,7 +199,7 @@ function ShopStatisticsPage(): void {
     const scrolled = Scroll({
         session: shop_state.session,
         props: {
-            key: NativeLayout.KeyHash("inbe/habits/shop/statistics"),
+            key: NativeLayout.KeyHash("habits/shop/statistics"),
             bounds: Shared.Bounds(x, top, width, s32(bounds.y + bounds.height) - top),
             content_height: content_h,
             scroll_offset: shop_state.scroll

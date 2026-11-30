@@ -1,4 +1,4 @@
-// Commands from Breeze's browser extension and isolated screenshot runner.
+// Commands forwarded by the embedding host.
 Frames :: #import, file "model/frames.zi";
 Records :: #import, file "host/habits_records.zi";
 Dates :: #import "std/date_parse";
