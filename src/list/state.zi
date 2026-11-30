@@ -1,4 +1,4 @@
-ViewData :: #import, file "../shared/view_data.zi";
+ViewData :: #import, file "../model/frames.zi";
 #import, file "../shared/surface.zi";
 // Habit list and history state.
 Press :: #import "kryon/press";
@@ -18,8 +18,8 @@ OwnedText :: #import "std/vec";
 #import "kryon/input_protocol"
 #import "kryon/icon"
 #import "kryon/tree"
-#import "habits_ui_types";
-#import "habits_types";
+#import, file "../habits_ui_types.zi";
+#import, file "../habits_types.zi";
 #import "habit_model_types";
 #import "habit_icons";
 #import "habit_date";

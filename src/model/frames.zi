@@ -8,7 +8,8 @@
 #load "statistics_frames.zi";
 #load "change_text.zi";
 #import, file "../shared/habit_text.zi";
-#import "habits_types";
+#import, file "../habits_types.zi";
 #import "habit_answer_stats";
 #import "habit_changes";
+#import "habit_session_rules";
 #import, file "link_rules.zi";

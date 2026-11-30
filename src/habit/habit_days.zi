@@ -1,7 +1,7 @@
 c :: #system_library "c";
 realloc :: (ptr: *void, size: usize) -> *void #foreign c;
 free :: (ptr: *void) #foreign c;
-#import "habit_types";
+#import "habit_model_types";
 #import "habit_calendar";
 
 #program_export

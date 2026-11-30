@@ -4,8 +4,7 @@
 TextArea :: #import "kryon/text_area";
 TextField :: #import "kryon/text_field";
 
-// What a counting habit's day shows in its count dialog, from the host, and
-// what the dialog asks the host to do once the frame is drawn.
+// A counting habit's day and the count dialog's requested action.
 HabitsUiFrame :: struct {
     session: Session
     scale: float32

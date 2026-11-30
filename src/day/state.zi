@@ -1,9 +1,8 @@
-ViewData :: #import, file "../shared/view_data.zi";
+ViewData :: #import, file "../model/frames.zi";
 TextField :: #import "kryon/text_field";
 #import, file "../shared/surface.zi";
 // Habit day and entry editor state.
 Dropdown :: #import "kryon/dropdown";
-Image :: #import "kryon/image";
 Text :: #import "kryon/text";
 #import "kryon/system_clipboard"
 #import "kryon/session"
@@ -16,8 +15,8 @@ Text :: #import "kryon/text";
 #import "kryon/control_props"
 #import "kryon/semantic"
 #import "kryon/tree"
-#import "habits_ui_types";
-#import "habits_types";
+#import, file "../habits_ui_types.zi";
+#import, file "../habits_types.zi";
 #import "habit_model_types";
 
 using Text.Wrap;
@@ -85,19 +84,6 @@ TitleFont :: (title: string, max_width: s32) -> s32 {
         return medium
     }
     return Scale(Text.Text14)
-}
-
-UiImage :: (label: string, x: float32, y: float32) -> Image.Props {
-    return Image.Props.{.asset_path = "icons/ui.webp", .alt_text = label,
-        .source = Rectangle.{x, y, 64.0, 64.0}}
-}
-
-EditImage :: () -> Image.Props {
-    return UiImage(Locale("habit_edit_title"), 384.0, 0.0)
-}
-
-DeleteImage :: () -> Image.Props {
-    return UiImage(Locale("delete_button"), 0.0, 384.0)
 }
 
 DayAsk :: (action: s32, index: s32, round: s32) {

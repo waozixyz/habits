@@ -17,10 +17,56 @@ EditorQuestion :: struct {
 
 editor_questions: [HABIT_QUESTION_MAX]EditorQuestion;
 frame_questions: [HABIT_QUESTION_MAX]EditorQuestion;
-editor_dirty: bool;
+original: HabitsEditFrame;
+original_name: [HABIT_NAME_SIZE]u8;
+original_description: [HABIT_DESCRIPTION_SIZE]u8;
+original_formula: [HABIT_FORMULA_SIZE]u8;
+original_numbers: [6][24]u8;
+original_questions: [HABIT_QUESTION_MAX]EditorQuestion;
 
 HasUnsaved :: () -> bool {
-    return page == PAGE_EDIT && editor_dirty
+    return page == PAGE_EDIT && EditorChanged()
+}
+
+EditorChanged :: () -> bool {
+    if BufferText(editor_name[:]) != BufferText(original_name[:]) ||
+    BufferText(editor_description[:]) != BufferText(original_description[:]) ||
+    BufferText(editor_formula[:]) != BufferText(original_formula[:]) ||
+    editor.color.r != original.color.r || editor.color.g != original.color.g ||
+    editor.color.b != original.color.b || editor.color.a != original.color.a || editor.icon != original.icon ||
+    editor.repeat != original.repeat || editor.every != original.every || editor.start != original.start ||
+    editor.weekdays != original.weekdays || editor.month_days != original.month_days ||
+    editor.last_day != original.last_day || editor.week_of_month != original.week_of_month ||
+    editor.reminder_hour != original.reminder_hour || editor.difficulty != original.difficulty ||
+    editor.custom_coins != original.custom_coins || editor.coin_halves != original.coin_halves ||
+    editor.counter_enabled != original.counter_enabled || editor.counter_target != original.counter_target ||
+    editor.span != original.span || editor.span_kind != original.span_kind || editor.span_low != original.span_low ||
+    editor.span_high != original.span_high || editor.sync_activity != original.sync_activity ||
+    editor.question_count != original.question_count {
+        return true
+    }
+    if editor.counter_focused && BufferText(editor_numbers[0][:]) != BufferText(original_numbers[0][:]) {
+        return true
+    }
+    if editor.span {
+        for index: 2..5 {
+            if BufferText(editor_numbers[index][:]) != BufferText(original_numbers[index][:]) {
+                return true
+            }
+        }
+    }
+    for index: cast(s32)0..editor.question_count - 1 {
+        question := *editor_questions[index]
+        before := *original_questions[index]
+        if question.id != before.id || question.answer_type != before.answer_type ||
+        question.goal_kind != before.goal_kind || question.goal_low != before.goal_low ||
+        question.goal_high != before.goal_high || BufferText(question.text[:]) != BufferText(before.text[:]) ||
+        (editor.goal_focused != 0 && (BufferText(question.low_text[:]) != BufferText(before.low_text[:]) ||
+            BufferText(question.high_text[:]) != BufferText(before.high_text[:]))) {
+            return true
+        }
+    }
+    return false
 }
 
 RequestLeave :: () -> bool {
@@ -42,9 +88,8 @@ TakeLeaveResult :: () -> s32 {
 BeginEdit :: (index: s32) {
     Activate(index, 0)
     page = PAGE_EDIT
-    editor_dirty = false
     editor = HabitsEditFrame.{.is_new = index < 0, .color = Color.{99, 196, 165, 255},
-        .reminder_hour = -1, .counter_target = 1, .repeat = HABIT_REPEAT_DAILY, .every = 1}
+        .reminder_hour = -1, .counter_target = 1, .repeat = HABIT_REPEAT_WEEKLY, .weekdays = 127, .every = 1}
     editor_name[0] = 0
     editor_description[0] = 0
     editor_formula[0] = 0
@@ -100,7 +145,12 @@ BeginEdit :: (index: s32) {
     unused AppFormatS32(editor.span_low % 60, editor_numbers[3][:])
     unused AppFormatS32(editor.span_high / 60, editor_numbers[4][:])
     unused AppFormatS32(editor.span_high % 60, editor_numbers[5][:])
-    editor_dirty = false
+    original = editor
+    original_name = editor_name
+    original_description = editor_description
+    original_formula = editor_formula
+    original_numbers = editor_numbers
+    original_questions = editor_questions
 }
 
 ReadEdit :: () -> HabitsEditFrame {
@@ -160,11 +210,6 @@ WriteEditQuestion :: (index: s32, value: HabitsEditQuestion) -> bool {
         return false
     }
     before := *editor_questions[index]
-    if BufferText(before.text[:]) != value.text || before.answer_type != value.answer_type ||
-    before.goal_kind != value.goal_kind || before.goal_low != value.goal_low ||
-    before.goal_high != value.goal_high {
-        editor_dirty = true
-    }
     before.id = value.id
     before.answer_type = value.answer_type
     before.goal_kind = value.goal_kind
@@ -350,20 +395,6 @@ WriteEdit :: (observed: HabitsEditFrame) {
     if dialog != DIALOG_NONE {
         return
     }
-    editor_dirty = editor_dirty || observed.name != BufferText(editor_name[:]) ||
-        observed.description != BufferText(editor_description[:]) ||
-        observed.formula != BufferText(editor_formula[:]) ||
-        observed.color.r != editor.color.r || observed.color.g != editor.color.g ||
-        observed.color.b != editor.color.b || observed.icon != editor.icon ||
-        observed.repeat != editor.repeat || observed.every != editor.every ||
-        observed.start != editor.start || observed.weekdays != editor.weekdays ||
-        observed.month_days != editor.month_days || observed.last_day != editor.last_day ||
-        observed.week_of_month != editor.week_of_month || observed.reminder_hour != editor.reminder_hour ||
-        observed.difficulty != editor.difficulty || observed.custom_coins != editor.custom_coins ||
-        observed.coin_halves != editor.coin_halves || observed.counter_enabled != editor.counter_enabled ||
-        observed.counter_target != editor.counter_target || observed.span != editor.span ||
-        observed.span_kind != editor.span_kind || observed.span_low != editor.span_low ||
-        observed.span_high != editor.span_high || observed.sync_activity != editor.sync_activity
     unused StoreText(observed.name, editor_name[:])
     unused StoreText(observed.description, editor_description[:])
     unused StoreText(observed.formula, editor_formula[:])
@@ -391,7 +422,7 @@ WriteEdit :: (observed: HabitsEditFrame) {
     observed.area_input = .{}
     editor = observed
     if action == HABITS_EDIT_BACK {
-        if editor_dirty {
+        if HasUnsaved() {
             dialog = DIALOG_UNSAVED
         } else {
             ListOverview()
@@ -428,6 +459,5 @@ WriteEdit :: (observed: HabitsEditFrame) {
         }
         editor.question_focused = 0
         editor.goal_focused = 0
-        editor_dirty = true
     }
 }

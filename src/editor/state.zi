@@ -1,4 +1,4 @@
-ViewData :: #import, file "../shared/view_data.zi";
+ViewData :: #import, file "../model/frames.zi";
 #import, file "../shared/surface.zi";
 // Habit editor state.
 Dropdown :: #import "kryon/dropdown";
@@ -15,8 +15,8 @@ TextField :: #import "kryon/text_field";
 #import "kryon/control_props"
 #import "kryon/toggle_measure"
 #import "kryon/tree"
-#import "habits_ui_types";
-#import "habits_types";
+#import, file "../habits_ui_types.zi";
+#import, file "../habits_types.zi";
 #import "habit_model_types";
 #import "habit_icons";
 #import, file "../model/link_rules.zi";
@@ -46,30 +46,6 @@ EDIT_ICON_BUTTON_BASE :: 90000
 practice_scroll: s32;
 // A span goal's typed lengths follow the questions' goal fields.
 EDIT_SPAN_FIELD_CODE :: HABIT_QUESTION_MAX * 2
-
-#if #defined(KRYON_HOSTED_UI) {
-    Dialogs :: #import, file "dialogs.tsx";
-
-    DrawDialogFrame :: (message: HabitsMessage) -> HabitsMessage {
-        frame := ViewData.ReadUi()
-        deleting := message.action == HABITS_DELETE_DIALOG
-        result := Dialogs.HabitEditorDialog(Dialogs.HabitEditorDialogProps.{
-            .session = frame.session,
-            .deleting = deleting,
-            .title = ViewData.Locale(ifx deleting then "habit_delete_title" else "habit_unsaved_title"),
-            .message = ViewData.Locale(ifx deleting then "habit_delete_message" else "habit_unsaved_message"),
-            .keep_editing = ViewData.Locale("habit_keep_editing"),
-            .save = ViewData.Locale("save_button"),
-            .discard = ViewData.Locale("discard_button"),
-            .cancel = ViewData.Locale("cancel_button"),
-            .delete_label = ViewData.Locale("delete_button")
-        })
-        frame.action = result.action
-        ViewData.WriteUi(frame)
-        message.succeeded = true
-        return message
-    }
-}
 
 // The colours a habit can take: seven first, five more behind "...".
 EditColor :: (index: s32) -> Color {

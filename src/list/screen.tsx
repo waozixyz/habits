@@ -1,7 +1,7 @@
-import * as ViewData from "../shared/view_data.zi";
+import * as ViewData from "../model/frames.zi";
 import * as Model from "./state.zi";
 import { HABITS_SCREEN_HISTORY } from "habit_model_types";
-import { HABITS_LIST_NONE } from "habits_types";
+import { HABITS_LIST_NONE } from "../habits_types.zi";
 import { SamplePointer } from "kryon/pointer_input";
 import { Overview } from "./overview.tsx";
 import { HabitPage } from "./page.tsx";

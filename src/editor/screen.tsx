@@ -1,4 +1,4 @@
-import * as ViewData from "../shared/view_data.zi";
+import * as ViewData from "../model/frames.zi";
 import { ResolvedModal } from "kryon/tsx/modal";
 import * as Shared from "../shared/surface.zi";
 // The habit editor: a habit's details (its name, description, colour and
@@ -14,8 +14,8 @@ import { HABIT_LINK_DIARY, HabitLinkSelect } from "../model/link_rules.zi";
 import { HabitGoalDefault, HabitSpanGoalDefault, HabitTimeTypedNumber } from "habit_questions";
 import { HabitScheduleDateOf, HabitScheduleMonthLength } from "habit_schedule";
 import * as Habit from "habit_model_types";
-import * as Habits from "habits_types";
-import { HabitsEditQuestion } from "habits_ui_types";
+import * as Habits from "../habits_types.zi";
+import { HabitsEditQuestion } from "../habits_ui_types.zi";
 import * as NativeButton from "kryon/button";
 import { ButtonEmphasis, ButtonTone } from "kryon/control_props";
 import { Rectangle } from "kryon/geometry";

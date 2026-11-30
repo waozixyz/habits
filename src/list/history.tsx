@@ -6,7 +6,7 @@ import {
     HABIT_WEEKLY_LOAD_DAYS,
     HABIT_WEEKLY_MAX_DAYS
 } from "habit_model_types";
-import { HABITS_LIST_DAY } from "habits_types";
+import { HABITS_LIST_DAY } from "../habits_types.zi";
 import * as NativeButton from "kryon/button";
 import { ButtonEmphasis, ButtonTone } from "kryon/control_props";
 import { Rectangle } from "kryon/geometry";

@@ -1,7 +1,7 @@
 import * as Shared from "../shared/surface.zi";
 import * as Model from "./state.zi";
 import * as Profile from "../profile/state.zi";
-import { HABITS_LIST_ADD, HABITS_LIST_ALL_STATISTICS, HABITS_LIST_SHOP } from "habits_types";
+import { HABITS_LIST_ADD, HABITS_LIST_ALL_STATISTICS, HABITS_LIST_SHOP } from "../habits_types.zi";
 import { ButtonEmphasis, ButtonTone } from "kryon/control_props";
 import { IconType } from "kryon/icon";
 import * as NativeText from "kryon/text";

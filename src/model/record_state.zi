@@ -1,6 +1,11 @@
 Records :: #import, file "../host/habits_records.zi";
 Catalog :: #import, file "../locale/catalog.zi";
-GuestClock :: #import "std/guest_clock";
+#if TARGET == .ZX {
+    GuestClock :: #import "std/guest_clock";
+} else {
+    Timer :: #import "std/timer_linux";
+    BundleTime :: #import "kryon/bundle_time";
+}
 #import "std/vec";
 #import "std/text_buffer";
 #import "habit_questions";
@@ -15,7 +20,7 @@ Context :: #import "kryon/app_context";
 }
 TextField :: #import "kryon/text_field";
 TextArea :: #import "kryon/text_area";
-#import "habits_ui_types";
+#import, file "../habits_ui_types.zi";
 #import "habit_model_types";
 #import "habit_calendar";
 #import "habit_schedule";
@@ -367,14 +372,29 @@ WriteDateText :: (date: s32, buffer: []u8) -> string {
 }
 
 MonotonicSeconds :: () -> float64 {
-    return cast(float64)GuestClock.MonotonicNanoseconds() / 1000000000.0
+    return cast(float64)MonotonicNanos() / 1000000000.0
+}
+
+MonotonicNanos :: () -> s64 {
+    #if TARGET == .ZX {
+        return GuestClock.MonotonicNanoseconds()
+    } else {
+        return Timer.MonotonicNanoseconds()
+    }
+}
+
+WallMillis :: () -> s64 {
+    #if TARGET == .ZX {
+        return GuestClock.WallMilliseconds()
+    } else {
+        return BundleTime.BundleUnixMilliseconds()
+    }
 }
 
 WriteRecordId :: (prefix: string, buffer: []u8) -> string {
     mutation_count += 1
     output: Vec(u8)
-    BuilderPrint(*output, "%-%-%-%", prefix, GuestClock.WallMilliseconds(),
-        GuestClock.MonotonicNanoseconds() % 1000000, mutation_count)
+    BuilderPrint(*output, "%-%-%-%", prefix, WallMillis(), MonotonicNanos() % 1000000, mutation_count)
     text := TextFromBuilder(output)
     return StoreText(TextView(text), buffer)
 }
@@ -416,9 +436,14 @@ FieldInput :: (focused: bool) -> TextField.Input {
     #if #defined(KRYON_HOSTED_UI) {
         return Context.AppFieldInput()
     } else {
-        text := KeyInput.TypedTextTake(session, input_text[:])
-        input := KeyInput.TextFieldInputFor(Keys.KeyboardTake(session),
-            Keys.KeyboardModifiers(session), text)
+        input: TextField.Input
+        #if OS == .WEB {
+            input = Context.AppFieldInput()
+        } else {
+            text := KeyInput.TypedTextTake(session, input_text[:])
+            input = KeyInput.TextFieldInputFor(Keys.KeyboardTake(session),
+                Keys.KeyboardModifiers(session), text)
+        }
         if input.paste {
             input.paste_text = Clipboard.SystemClipboardText(clipboard_text[:])
         }
@@ -433,9 +458,16 @@ AreaInput :: (focused: bool) -> TextArea.Input {
     #if #defined(KRYON_HOSTED_UI) {
         return Context.AppAreaInput()
     } else {
-        text := KeyInput.TypedTextTake(session, input_text[:])
-        input := KeyInput.TextAreaInputFor(Keys.KeyboardTake(session),
-            Keys.KeyboardModifiers(session), text)
+        input: TextArea.Input
+        #if OS == .WEB {
+            field := Context.AppFieldInput()
+            input = KeyInput.TextAreaInputFor(Context.AppKey(), Context.AppModifiers(), field.text)
+            input.composition_event = field.composition_event
+        } else {
+            text := KeyInput.TypedTextTake(session, input_text[:])
+            input = KeyInput.TextAreaInputFor(Keys.KeyboardTake(session),
+                Keys.KeyboardModifiers(session), text)
+        }
         if input.paste {
             input.paste_text = Clipboard.SystemClipboardText(clipboard_text[:])
         }

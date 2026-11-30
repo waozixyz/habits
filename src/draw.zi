@@ -61,6 +61,8 @@ Back :: () -> bool {
         }
     } else if Frames.page == Frames.PAGE_EDIT && Frames.editor.picking_practices {
         Frames.editor.picking_practices = false
+    } else if Frames.page == Frames.PAGE_DAY && Frames.day.editing {
+        Frames.CancelRoundEdit()
     } else if HasUnsaved() {
         Frames.dialog = Frames.DIALOG_UNSAVED
     } else if Frames.page == Frames.PAGE_SHOP_STATS {

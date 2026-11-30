@@ -1,6 +1,6 @@
 import * as Shared from "../shared/surface.zi";
 import * as Model from "./state.zi";
-import { HABITS_LIST_DEACTIVATE, HABITS_LIST_MOVE, HABITS_LIST_REACTIVATE } from "habits_types";
+import { HABITS_LIST_DEACTIVATE, HABITS_LIST_MOVE, HABITS_LIST_REACTIVATE } from "../habits_types.zi";
 import { ButtonEmphasis, ButtonTone, ContentAlignment } from "kryon/control_props";
 import { Rectangle } from "kryon/geometry";
 import * as NativeText from "kryon/text";

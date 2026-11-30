@@ -1,4 +1,4 @@
-import * as ViewData from "../shared/view_data.zi";
+import * as ViewData from "../model/frames.zi";
 import { ResolvedModal } from "kryon/tsx/modal";
 import * as Cards from "../shared/cards.tsx";
 import * as Shared from "../shared/surface.zi";
@@ -8,7 +8,7 @@ import * as Shared from "../shared/surface.zi";
 // reward's name opens it there, and Buy asks before it spends the coins.
 import { HabitDailyRewardCoins, HabitRewardIconClamp, HabitRewardPriceClamp } from "habit_coins";
 import { HABIT_REWARD_NAME_SIZE, HABIT_REWARD_PRICE_MAX } from "habit_model_types";
-import * as Habits from "habits_types";
+import * as Habits from "../habits_types.zi";
 import * as NativeButton from "kryon/button";
 import { ButtonEmphasis, ButtonTone } from "kryon/control_props";
 import { Rectangle } from "kryon/geometry";

@@ -1,42 +1,3 @@
-#import "kryon/drawing_props"
-// The API module is stable in Habits bundles built for host API 51.
-// Accept the per-feature owners used by existing API 50 packages as well.
-HabitsHostOrigin :: (origin: string, legacy: string) -> bool {
-    return origin == "api" || origin == legacy
-}
-
-HABITS_EXPAND :: 1
-HABITS_FOCUS :: 2
-HABITS_HISTORY :: 3
-HABITS_STATISTICS :: 4
-HABITS_OVERVIEW :: 5
-HABITS_COLLAPSE :: 6
-HABITS_DAY_ACTION :: 7
-HABITS_COMMIT :: 8
-HABITS_ROUTE :: 9
-// Draws a counting habit's count dialog (day/count_dialog.tsx); its HabitsUiFrame
-// says what the host does next.
-HABITS_COUNT_DIALOG :: 10
-HABITS_UNSAVED_DIALOG :: 11
-HABITS_DELETE_DIALOG :: 12
-// Draws the habit shop's page (shop/screen.tsx), and the dialog Buy opens; the
-// HabitsShopFrame says what the host does next.
-HABITS_SHOP_VIEW :: 13
-HABITS_SHOP_BUY_DIALOG :: 14
-// Draws the habit list or a habit's own page (list/screen.tsx); the
-// HabitsListFrame says what the host does next.
-HABITS_LIST_VIEW :: 15
-// Draws a habit's day screen and the entry dialog (day/screen.tsx); the
-// HabitsDayFrame and HabitsEntryFrame say what the host does next.
-HABITS_DAY_VIEW :: 16
-HABITS_ENTRY_VIEW :: 17
-// Draws the habit editor and its practice picker (editor/screen.tsx); the
-// HabitsEditFrame says what the host does next.
-HABITS_EDIT_VIEW :: 18
-// Draws a habit's statistics (statistics/screen.tsx); the HabitsStatsFrame
-// says what the host does next.
-HABITS_STATS_VIEW :: 19
-HABITS_SHOP_STATS_VIEW :: 20
 HABITS_DAY_NONE :: 0
 HABITS_DAY_DECREMENT :: 1
 HABITS_DAY_COUNT :: 2
@@ -110,48 +71,8 @@ HABITS_EDIT_PRACTICES :: 4
 HABITS_EDIT_PRACTICES_DONE :: 5
 HABITS_EDIT_ADD_QUESTION :: 6
 HABITS_EDIT_REMOVE_QUESTION :: 7
-// Actions the statistics page sends to its host.
+// Actions from the statistics page.
 HABITS_STATS_NONE :: 0
 HABITS_STATS_BACK :: 1
 // The base plus the overview series index toggles that series.
 HABITS_STATS_TOGGLE_TREND :: 2
-
-HabitsMessage :: struct {
-    abi: s32
-    action: s32
-    index: s32
-    count: s32
-    selected: s32
-    screen_mode: s32
-    view_mode: s32
-    tab: s32
-    day_index: s32
-    weekdays: s32
-    counter_enabled: s32
-    counter_target: s32
-    linked_count: s32
-    sync_activity: s32
-    sync_mode: s32
-    reminder_hour: s32
-    modal_active: bool
-    scheduled: bool
-    completed: bool
-    decrement: bool
-    is_new: bool
-    active: bool
-    name: string
-    description: string
-    color: Color
-    succeeded: bool
-    reset_scroll: bool
-    cancel_edit: bool
-    name_error: s32
-    day_action: s32
-    block_click: bool
-    screen: s32
-    // The questions the habit asks when a day is done; a host from before
-    // them leaves this 0.
-    question_count: s32
-    // Whether the habit measures a span from a tap to the next.
-    span: bool
-}

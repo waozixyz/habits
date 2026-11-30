@@ -3,11 +3,14 @@
 ZIRAN ?= ziran
 PACKAGE_FLAGS ?= --locked
 BUNDLE ?= $(abspath build/habits.zx)
+ZI2ZX ?= $(dir $(shell command -v $(ZIRAN)))zi2zx
 SOURCES := $(shell rg --files src assets)
 ENTITY_PLATFORM := linux-x86_64-gnu
 ENTITY_ASSETS := build/desktop-entity-assets
+WEB_ICONS := build/web-assets/icons
+BEHAVIOR_TESTS := $(patsubst tests/%.zi,build/tests/%.zx,$(wildcard tests/*_behavior.zi))
 
-.PHONY: build-bundle build-desktop-entity run-desktop-entity
+.PHONY: build-bundle build-embedded build-desktop-entity native run-desktop-entity web test
 build-bundle: $(BUNDLE)
 
 $(BUNDLE): Makefile ziran.toml ziran.lock $(SOURCES)
@@ -20,6 +23,15 @@ $(BUNDLE): Makefile ziran.toml ziran.lock $(SOURCES)
 		$(ZIRAN) bundle --project $(PACKAGE_FLAGS) --root src --entry app:main \
 			--asset-dir assets=assets --asset-dir "icons=$$atlas" -o "$@" src/app.tsx
 
+build-embedded: build/habits-embedded.zx
+
+build/habits-embedded.zx: Makefile ziran.toml ziran.lock $(SOURCES)
+	mkdir -p $(dir $@)
+	$(ZIRAN) bundle --project $(PACKAGE_FLAGS) --define KRYON_HOSTED_UI \
+		--root src --entry embedded:main --asset-dir assets=assets -o "$@" src/embedded.zi
+
+native: build-desktop-entity
+
 build-desktop-entity:
 	mkdir -p $(ENTITY_ASSETS)
 	@set -eu; \
@@ -27,7 +39,7 @@ build-desktop-entity:
 		kryon=$$($(ZIRAN) pkg path kryon $(PACKAGE_FLAGS)); \
 		stage=$$(mktemp -d "$(ENTITY_ASSETS)/.stage.XXXXXXXX"); \
 		trap 'rm -rf -- "$$stage"' EXIT; \
-		$(ZIRAN) bundle --project --offline $(PACKAGE_FLAGS) --define KRYON_HOSTED_UI --define HABITS_RECORD_VIEWS \
+		$(ZIRAN) bundle --project --offline $(PACKAGE_FLAGS) --define KRYON_HOSTED_UI \
 			--root src --entry guest:main --asset-dir assets=assets \
 			-o "$$stage/habits.zx" src/standalone_entity/guest.zi; \
 		cp "$$(dirname "$$descriptor")/entity.zx" "$$stage/entity.zx"; \
@@ -39,3 +51,21 @@ build-desktop-entity:
 
 run-desktop-entity: build-desktop-entity
 	./build/Habits-desktop_entity
+
+web:
+	mkdir -p $(WEB_ICONS)
+	kryon=$$($(ZIRAN) pkg path kryon $(PACKAGE_FLAGS)) && cp "$$kryon/icons/ui.webp" "$(WEB_ICONS)/ui.webp"
+	$(ZIRAN) tool kryon build --profile web $(PACKAGE_FLAGS)
+
+test: $(BEHAVIOR_TESTS)
+	@set -eu; for test in $^; do \
+		result=$$($(ZI2ZX) run "$$test"); \
+		if [ "$$result" != 42 ]; then \
+			echo "FAIL $$test ($$result)" >&2; exit 1; \
+		fi; \
+		echo "PASS $$test"; \
+	done
+
+build/tests/%.zx: tests/%.zi Makefile ziran.toml ziran.lock $(SOURCES)
+	mkdir -p $(dir $@)
+	$(ZIRAN) bundle --project $(PACKAGE_FLAGS) --root tests --entry "$*:Answer" -o "$@" "$<"

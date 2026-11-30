@@ -357,7 +357,15 @@ ReadDayRound :: (session_index: s32, round: s32) -> s32 {
     return rounds[round]
 }
 
-EditSession :: (index: s32, round: s32, action: s32, seconds: s32) {
+CancelRoundEdit :: () {
+    day.editing = false
+    day.edit_session = -1
+    day.edit_round = -1
+    day.edit_cursor = 0
+    round_text[0] = 0
+}
+
+EditSession :: (index: s32, round: s32, action: s32, text: string) {
     if index < 0 || index >= day_session_count {
         return
     }
@@ -378,6 +386,12 @@ EditSession :: (index: s32, round: s32, action: s32, seconds: s32) {
     if action != HABITS_DAY_SCREEN_DELETE_SESSION && (round < 0 || round >= count) {
         return
     }
+    seconds: s32
+    if action == HABITS_DAY_SCREEN_SAVE_ROUND {
+        parsed := habit_session_parse_seconds(text)
+        if !parsed.valid { return }
+        seconds = parsed.seconds
+    }
     used: s64 = 0
     for at: 0..count - 1 {
         if at == round && action == HABITS_DAY_SCREEN_DELETE_ROUND {
@@ -395,6 +409,9 @@ EditSession :: (index: s32, round: s32, action: s32, seconds: s32) {
         .base = links.revision, .id = WriteRecordId("write", identity[:]), .session_id = value.id,
         .rounds = rounds[:used], .deleted = action == HABITS_DAY_SCREEN_DELETE_SESSION ||
             (action == HABITS_DAY_SCREEN_DELETE_ROUND && used == 0)}, *revision)
+    if write_status == .Ok {
+        CancelRoundEdit()
+    }
 }
 
 WriteDay :: (observed: HabitsDayFrame) {
@@ -420,12 +437,15 @@ WriteDay :: (observed: HabitsDayFrame) {
         } else {
             value.ended_at = ifx now > value.started_at then now else value.started_at
         }
-        unused CommitEntry(value, ifx value.deleted_at > 0 && habits[active].counter_enabled then -1 else 0)
+        if CommitEntry(value, ifx value.deleted_at > 0 && habits[active].counter_enabled then -1 else 0) &&
+        action == HABITS_DAY_SCREEN_END_SPAN && habits[active].questions.count > 0 {
+            OpenEntryValue(value, 0)
+        }
     } else if action == HABITS_DAY_SCREEN_STEP_COUNT {
         unused StepCount(observed.action_step)
     } else if action == HABITS_DAY_SCREEN_DELETE_SESSION || action == HABITS_DAY_SCREEN_DELETE_ROUND ||
     action == HABITS_DAY_SCREEN_SAVE_ROUND {
-        EditSession(index, observed.action_round, action, HabitAnswerNumber(observed.edit_text))
+        EditSession(index, observed.action_round, action, observed.edit_text)
     }
 }
 
@@ -452,7 +472,7 @@ OpenEntryValue :: (stored: Records.HabitsEntryRecord, step: s32) {
     entry_ended = 0
     entry_count_step = step
     habit := habits[active]
-    entry = .{.span = habit.span, .start = -1, .end = -1,
+    entry = .{.span = habit.span, .start = minute, .end = -1,
         .start_answer = -1, .end_answer = -1, .focus = -1}
     if stored.id.count > 0 {
         unused StoreText(stored.id, entry_id[:])
@@ -505,8 +525,19 @@ OpenEntryValue :: (stored: Records.HabitsEntryRecord, step: s32) {
             } else if entry.span && entry.end_answer < 0 {
                 entry.end_answer = at
             }
+        } else if entry.focus < 0 && entry_answers[at].answer_type != HABIT_ANSWER_YES_NO {
+            entry.focus = at
+            entry.cursor = cast(s32)BufferText(entry_answers[at].value[:]).count
+            entry.anchor = entry.cursor
         }
     }
+    if entry.start_answer >= 0 && entry_times[entry.start_answer] >= 0 {
+        entry.start = entry_times[entry.start_answer]
+    }
+    if entry.end >= 0 && entry.end_answer >= 0 && entry_times[entry.end_answer] >= 0 {
+        entry.end = entry_times[entry.end_answer]
+    }
+    entry.input.focus = entry.focus >= 0
     dialog = DIALOG_ENTRY
 }
 
@@ -522,6 +553,8 @@ ReadEntry :: () -> HabitsEntryFrame {
     frame := entry
     frame.name = habits[active].name
     frame.input = FieldInput(entry.focus >= 0)
+    frame.input.focus = entry.input.focus
+    entry.input.focus = false
     return frame
 }
 

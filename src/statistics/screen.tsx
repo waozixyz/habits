@@ -1,4 +1,4 @@
-import * as ViewData from "../shared/view_data.zi";
+import * as ViewData from "../model/frames.zi";
 import * as Cards from "../shared/cards.tsx";
 import * as Shared from "../shared/surface.zi";
 // A habit's statistics: its streaks and its last 30 days, a span habit's
@@ -8,8 +8,8 @@ import * as Shared from "../shared/surface.zi";
 // of the last 30 days, and its latest changes.
 import * as Model from "./state.zi";
 import * as Habit from "habit_model_types";
-import { HABITS_STATS_BACK, HABITS_STATS_NONE, HABITS_STATS_TOGGLE_TREND } from "habits_types";
-import { HabitsStatsChart, HabitsStatsPoint } from "habits_ui_types";
+import { HABITS_STATS_BACK, HABITS_STATS_NONE, HABITS_STATS_TOGGLE_TREND } from "../habits_types.zi";
+import { HabitsStatsChart, HabitsStatsPoint } from "../habits_ui_types.zi";
 import { ButtonEmphasis, ButtonTone } from "kryon/control_props";
 import { Color, LightenColor } from "kryon/drawing_props";
 import { Rectangle } from "kryon/geometry";

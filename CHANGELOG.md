@@ -13,7 +13,7 @@
 
 - Right-click a counter habit’s day in the overview to subtract one. Filled count circles have a smooth edge.
 
-- Open Entity from the standalone Habits title bar, follow the system theme, and use shared guide icons.
+- Run Habits independently with local records and an Entity profile button.
 
 - Keep answer statistics charts working with the shared chart components.
 
@@ -21,7 +21,7 @@
 
 - Award habit creation for habits you create; starter habits earn milestones through actual use.
 
-- Organize the Habits sources by feature, with Kryon TSX screens beside their state and layouts, and a `src/main.zi` entry for the hosted package.
+- Organize the Habits sources by feature, with TSX screens beside their state and layouts.
 
 - Fix a GPU rendering seam through the **+ New Habit** button.
 

@@ -28,6 +28,22 @@ ref = "9cc6872f75447c3a24c16764f9829d0f58751cb0"
 git = "https://git.waozi.xyz/kryonlabs/plot.git"
 ref = "def6a08cae24ce3f736b9bb140da7b10049fa60e"
 
+[exports]
+embedded = "src/embedded.zi"
+habits_records = "src/host/habits_records.zi"
+habits_endpoints = "src/host/habits_endpoints.zi"
+habit_answer_stats = "src/habit/habit_answer_stats.zi"
+habit_calendar = "src/habit/habit_calendar.zi"
+habit_changes = "src/habit/habit_changes.zi"
+habit_coins = "src/habit/habit_coins.zi"
+habit_date = "src/habit/habit_date.zi"
+habit_days = "src/habit/habit_days.zi"
+habit_icons = "src/habit/habit_icons.zi"
+habit_model_types = "src/habit/habit_model_types.zi"
+habit_questions = "src/habit/habit_questions.zi"
+habit_schedule = "src/habit/habit_schedule.zi"
+reward_icons = "src/habit/reward_icons.zi"
+
 [tool.kryon]
 default_profile = "desktop"
 
@@ -44,3 +60,11 @@ native_artifacts = "entity:native-crypto kryon:renderer-desktop"
 native_platform = "linux-x86_64-gnu"
 assets = "build/desktop-entity-assets"
 assets_include = "habits.zx entity.zx icons/ui.webp"
+
+[tool.kryon.profiles.web]
+backend = "canvas"
+host = "src/web.zi"
+native_artifacts = "entity:native-profile"
+native_platform = "emscripten-wasm32-emscripten"
+assets = "assets"
+preload = "build/web-assets/icons@icons"
