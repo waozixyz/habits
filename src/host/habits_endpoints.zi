@@ -165,6 +165,20 @@ WireSmallInteger :: (wire: *Wire, parent: s32, key: string, value: *s32) {
     }
 }
 
+WireLocalMinute :: (wire: *Wire, parent: s32, key: string, value: *s32) {
+    if !wire.valid {
+        return
+    }
+    if !wire.writing && JsonMember(*wire.document, parent, key) < 0 {
+        value.* = 0
+        return
+    }
+    if !wire.writing || value.* != 0 {
+        WireSmallInteger(wire, parent, key, value)
+        wire.valid = wire.valid && value.* >= 0 && value.* <= 1440
+    }
+}
+
 WireBool :: (wire: *Wire, parent: s32, key: string, value: *bool) {
     if !wire.valid {
         return
@@ -352,6 +366,7 @@ WireDayRecord :: (wire: *Wire, node: s32, value: *void) {
     WireSmallInteger(wire, node, "count", *row.count)
     WireSmallInteger(wire, node, "session_count", *row.session_count)
     WireInteger(wire, node, "updated_at", *row.updated_at)
+    WireLocalMinute(wire, node, "completion_minute", *row.completion_minute)
     wire.valid = wire.valid && row.habit_id != ""
     wire.valid = wire.valid && row.local_date > 0
 }
@@ -368,6 +383,7 @@ WireEntryRecord :: (wire: *Wire, node: s32, value: *void) {
     WireSmallInteger(wire, node, "local_date", *row.local_date)
     WireInteger(wire, node, "started_at", *row.started_at)
     WireInteger(wire, node, "ended_at", *row.ended_at)
+    WireLocalMinute(wire, node, "start_minute", *row.start_minute)
     WireInteger(wire, node, "updated_at", *row.updated_at)
     WireInteger(wire, node, "deleted_at", *row.deleted_at)
     wire.valid = wire.valid && row.id != ""

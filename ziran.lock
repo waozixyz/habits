@@ -118,12 +118,12 @@
       "url": "https://git.waozi.xyz/kryonlabs/kryon.git"
     },
     {
-      "commit": "def6a08cae24ce3f736b9bb140da7b10049fa60e",
+      "commit": "03278b5a73ffea43a0d59fe600a1aba2eea241c5",
       "dependencies": {"kryon": "waozi_xyz_kryonlabs_kryon_75745646aba1"},
       "dependency_refs": {"kryon": "75745646aba1572bb71422af5a87e2818101f327"},
-      "id": "waozi_xyz_kryonlabs_plot_def6a08cae24",
+      "id": "waozi_xyz_kryonlabs_plot_03278b5a73ff",
       "name": "plot",
-      "ref": "def6a08cae24ce3f736b9bb140da7b10049fa60e",
+      "ref": "03278b5a73ffea43a0d59fe600a1aba2eea241c5",
       "url": "https://git.waozi.xyz/kryonlabs/plot.git"
     },
     {
@@ -215,8 +215,8 @@
     }
   ],
   "root": {
-    "dependencies": {"crypto": "waozi_xyz_ziranlang_crypto_b650c1444b99", "entity": "waozi_xyz_waozi_entity_ecc0055c98f0", "kryon": "waozi_xyz_kryonlabs_kryon_75745646aba1", "mingcute": "github_com_kryonlabs_mingcute_9cc6872f7544", "plot": "waozi_xyz_kryonlabs_plot_def6a08cae24"},
-    "dependency_refs": {"crypto": "b650c1444b99a672d78b5c1a54f7026b345c1dfe", "entity": "ecc0055c98f0277ea6e873d0621d6e15c4368f59", "kryon": "75745646aba1572bb71422af5a87e2818101f327", "mingcute": "9cc6872f75447c3a24c16764f9829d0f58751cb0", "plot": "def6a08cae24ce3f736b9bb140da7b10049fa60e"},
+    "dependencies": {"crypto": "waozi_xyz_ziranlang_crypto_b650c1444b99", "entity": "waozi_xyz_waozi_entity_ecc0055c98f0", "kryon": "waozi_xyz_kryonlabs_kryon_75745646aba1", "mingcute": "github_com_kryonlabs_mingcute_9cc6872f7544", "plot": "waozi_xyz_kryonlabs_plot_03278b5a73ff"},
+    "dependency_refs": {"crypto": "b650c1444b99a672d78b5c1a54f7026b345c1dfe", "entity": "ecc0055c98f0277ea6e873d0621d6e15c4368f59", "kryon": "75745646aba1572bb71422af5a87e2818101f327", "mingcute": "9cc6872f75447c3a24c16764f9829d0f58751cb0", "plot": "03278b5a73ffea43a0d59fe600a1aba2eea241c5"},
     "name": "Habits"
   },
   "toolchain": {

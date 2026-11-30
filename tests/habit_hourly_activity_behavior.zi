@@ -1,0 +1,36 @@
+Records :: #import "habits_records";
+Wire :: #import "habits_endpoints";
+Hours :: #import "hourly_activity";
+
+#program_export
+Answer :: () -> s32 {
+    days: [4]Records.HabitsDayRecord = .[
+        .{.habit_id = "a", .local_date = 20261101, .completed = true, .completion_minute = 1},
+        .{.habit_id = "a", .local_date = 20261102, .completed = true},
+        .{.habit_id = "a", .local_date = 20261103, .completion_minute = 61},
+        .{.habit_id = "a", .local_date = 20261031, .completed = true, .completion_minute = 61}
+    ]
+    entries: [5]Records.HabitsEntryRecord = .[
+        .{.id = "first", .habit_id = "a", .local_date = 20261130, .ended_at = 1, .start_minute = 1440},
+        .{.id = "second", .habit_id = "a", .local_date = 20261130, .ended_at = 1, .start_minute = 1381},
+        .{.id = "open", .habit_id = "a", .local_date = 20261130, .start_minute = 61},
+        .{.id = "deleted", .habit_id = "a", .local_date = 20261130, .ended_at = 1, .start_minute = 61, .deleted_at = 2},
+        .{.id = "other", .habit_id = "b", .local_date = 20261130, .ended_at = 1, .start_minute = 61}
+    ]
+    json: Vec(u8)
+    defer VecFree(json)
+    records := Records.HabitsRecords.{.revision = "r", .days = days[:], .entries = entries[:]}
+    if !Wire.HabitsEncodeRecords(records, *json) { return 1 }
+    storage: Wire.HabitsWireStorage
+    defer Wire.HabitsResetWireStorage(*storage)
+    decoded: Records.HabitsRecords
+    if !Wire.HabitsDecodeRecords(TextView(VecSlice(json, 0, json.count)), *storage, *decoded) { return 2 }
+    if decoded.days[1].completion_minute != 0 || decoded.entries[0].start_minute != 1440 { return 3 }
+    activity: Hours.HabitHourlyActivity
+    Hours.CollectHabitHours(*activity, decoded, "a", 20261101, 20261130)
+    if activity.total != 3 || activity.highest != 2 { return 4 }
+    if activity.counts[0] != 1 || activity.counts[1] != 0 || activity.counts[23] != 2 { return 5 }
+    Hours.CollectHabitHours(*activity, decoded, "b", 20261101, 20261130)
+    if activity.total != 4 || activity.highest != 2 || activity.counts[1] != 1 { return 6 }
+    return 42
+}

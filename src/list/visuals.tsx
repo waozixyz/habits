@@ -1,6 +1,6 @@
 import * as Cards from "../shared/cards.tsx";
 import * as Shared from "../shared/surface.zi";
-import * as Model from "./state.zi";
+import * as Model from "./list_state.zi";
 import * as NativeButton from "kryon/button";
 import { ButtonState } from "kryon/control_props";
 import { Color } from "kryon/drawing_props";

@@ -1,0 +1,37 @@
+Records :: #import "habits_records";
+
+HABIT_HOURS :: 24
+
+HabitHourlyActivity :: struct {
+    counts: [HABIT_HOURS]s32
+    total: s32
+    highest: s32
+}
+
+AddHour :: (activity: *HabitHourlyActivity, minute: s32) {
+    if minute < 1 || minute > 1440 {
+        return
+    }
+    hour := (minute - 1) / 60
+    activity.counts[hour] += 1
+    if activity.counts[hour] > activity.highest {
+        activity.highest = activity.counts[hour]
+    }
+    activity.total += 1
+}
+
+CollectHabitHours :: (activity: *HabitHourlyActivity, records: Records.HabitsRecords,
+    habit_id: string, first_date: s32, last_date: s32) {
+    for day: records.days {
+        if day.habit_id == habit_id && day.completed &&
+        day.local_date >= first_date && day.local_date <= last_date {
+            AddHour(activity, day.completion_minute)
+        }
+    }
+    for entry: records.entries {
+        if entry.habit_id == habit_id && entry.deleted_at == 0 && entry.ended_at > 0 &&
+        entry.local_date >= first_date && entry.local_date <= last_date {
+            AddHour(activity, entry.start_minute)
+        }
+    }
+}

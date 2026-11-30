@@ -3102,7 +3102,31 @@ catalog_7: [32]Translation = .[
     ]},
 ];
 
-catalog_8: [25]Translation = .[
+catalog_8: [27]Translation = .[
+    Translation.{.key = "habit_stats_hourly_title", .text = string.[
+        "Activity by hour",
+        "Actividad por hora",
+        "Aktivita podle hodin",
+        "Aktivität nach Uhrzeit",
+        "Activité par heure",
+        "Atividade por hora",
+        "Активность по часам",
+        "時間帯別のアクティビティ",
+        "시간대별 활동",
+        "按小时统计的活动",
+    ]},
+    Translation.{.key = "habit_stats_hourly_empty", .text = string.[
+        "No local times recorded in the last 30 days.",
+        "No se registraron horas locales en los últimos 30 días.",
+        "Za posledních 30 dní nebyly zaznamenány žádné místní časy.",
+        "In den letzten 30 Tagen wurden keine Ortszeiten erfasst.",
+        "Aucune heure locale enregistrée au cours des 30 derniers jours.",
+        "Nenhum horário local foi registrado nos últimos 30 dias.",
+        "За последние 30 дней местное время не записывалось.",
+        "過去30日間に記録された現地時刻はありません。",
+        "최근 30일 동안 기록된 현지 시각이 없습니다.",
+        "过去 30 天没有记录当地时间。",
+    ]},
     Translation.{.key = "reward_icon_coffee", .text = string.[
         "Coffee / caffeine",
         "Café / cafeína",

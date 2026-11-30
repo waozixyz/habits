@@ -6,7 +6,7 @@ Habits :: #import, file "draw.zi";
 Storage :: #import, file "document_store.zi";
 Entity :: #import, file "standalone_entity.zi";
 Frames :: #import, file "model/frames.zi";
-Profile :: #import, file "profile/state.zi";
+Profile :: #import, file "profile/profile_state.zi";
 
 APP_ID :: "inbe.habits";
 store: Storage.HabitsDocumentStore;

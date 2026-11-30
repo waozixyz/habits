@@ -1,6 +1,6 @@
 import * as Shared from "../shared/surface.zi";
 import { HabitIconShape } from "habit_icons";
-import * as Model from "./state.zi";
+import * as Model from "./list_state.zi";
 import { HABITS_LIST_DAY } from "../habits_types.zi";
 import { Color, DarkenColor } from "kryon/drawing_props";
 import { Rectangle } from "kryon/geometry";

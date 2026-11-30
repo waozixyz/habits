@@ -1,7 +1,11 @@
 [package]
 name = "Habits"
 entry = "src/app.tsx"
-module_roots = ["src", "src/habit", "src/host"]
+module_roots = [
+    "src", "src/day", "src/editor", "src/guide", "src/habit", "src/host",
+    "src/list", "src/locale", "src/model", "src/profile", "src/shared",
+    "src/shop", "src/standalone_entity", "src/statistics",
+]
 tool = "kryon"
 
 [toolchain]
@@ -26,7 +30,7 @@ ref = "9cc6872f75447c3a24c16764f9829d0f58751cb0"
 
 [dependencies.plot]
 git = "https://git.waozi.xyz/kryonlabs/plot.git"
-ref = "def6a08cae24ce3f736b9bb140da7b10049fa60e"
+ref = "03278b5a73ffea43a0d59fe600a1aba2eea241c5"
 
 [exports]
 embedded = "src/embedded.zi"

@@ -33,7 +33,7 @@ import {
     RewardIconLabelKey,
     RewardIconShape
 } from "reward_icons";
-import * as Model from "./state.zi";
+import * as Model from "./shop_state.zi";
 
 export function RewardSymbol(icon: s32, bounds: Rectangle): void {
     const shop_state = Model.CurrentShop();

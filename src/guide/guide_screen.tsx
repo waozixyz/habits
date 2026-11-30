@@ -1,5 +1,5 @@
 import * as Frames from "../model/frames.zi";
-import * as Geometry from "./layout.zi";
+import * as Geometry from "./guide_layout.zi";
 import { Box } from "kryon/tsx/box";
 import { Button } from "kryon/tsx/button";
 import { Text } from "kryon/tsx/text";

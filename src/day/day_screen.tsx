@@ -8,7 +8,7 @@ import * as Shared from "../shared/surface.zi";
 // and a breathing session's rounds, each changed with the number pad or
 // deleted. A counting habit's count steps below them. The entry dialog asks
 // for an entry's time, or a span's start and end, and its questions.
-import * as Model from "./state.zi";
+import * as Model from "./day_state.zi";
 import * as Habit from "habit_model_types";
 import * as Habits from "../habits_types.zi";
 import { HabitsAnswer, HabitsDayEntry, HabitsDayFrame, HabitsEntryFrame } from "../habits_ui_types.zi";

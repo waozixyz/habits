@@ -81,6 +81,8 @@ HabitsDayRecord :: struct {
     count: s32
     session_count: s32
     updated_at: s64
+    // Minute of a manual completion plus one. Zero means the time is unknown.
+    completion_minute: s32
 }
 
 HabitsEntryRecord :: struct {
@@ -90,6 +92,8 @@ HabitsEntryRecord :: struct {
     started_at: s64
     // A running timed entry has ended_at equal to zero.
     ended_at: s64
+    // Start minute as recorded locally, plus one. Zero means the time is unknown.
+    start_minute: s32
     answers: []HabitsAnswerRecord
     updated_at: s64
     deleted_at: s64

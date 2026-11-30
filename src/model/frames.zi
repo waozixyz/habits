@@ -12,4 +12,5 @@
 #import "habit_answer_stats";
 #import "habit_changes";
 #import "habit_session_rules";
+HourStats :: #import "hourly_activity";
 #import, file "link_rules.zi";

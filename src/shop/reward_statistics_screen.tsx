@@ -7,7 +7,7 @@ import * as NativeText from "kryon/text";
 import { Box } from "kryon/tsx/box";
 import { Scroll } from "kryon/tsx/scroll";
 import { Text } from "kryon/tsx/text";
-import * as Shop from "./state.zi";
+import * as Shop from "./shop_state.zi";
 import {
     Filled,
     ParagraphHeight,
@@ -15,7 +15,7 @@ import {
     SHOP_GAP,
     SHOP_SCROLLBAR_ROOM,
     Scale
-} from "./state.zi";
+} from "./shop_state.zi";
 import { HABITS_SHOP_NONE, HABITS_SHOP_STATS_BACK } from "../habits_types.zi";
 import {
     PurchaseDate,
@@ -28,8 +28,8 @@ import {
     StatisticsNumberHeight,
     StatisticsRewardHeight,
     StatisticsValue,
-} from "./statistics_state.zi";
-import { Card, PageHeader, SectionTitle } from "./screen.tsx";
+} from "./reward_statistics_state.zi";
+import { Card, PageHeader, SectionTitle } from "./shop_screen.tsx";
 
 function Statistics(x: s32, y: s32, width: s32): void {
     const shop_state = Shop.CurrentShop();

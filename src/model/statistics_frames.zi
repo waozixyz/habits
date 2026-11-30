@@ -235,6 +235,7 @@ LoadStatsOverview :: () {
             continue
         }
         stats.habit_count += 1
+        HourStats.CollectHabitHours(*stats.hourly_activity, snapshot, habit.id, stats_dates[0], today)
         for slot: cast(s32)0..STATS_DAYS - 1 {
             value := DayView(index, stats_dates[slot])
             if value.planned {
@@ -281,6 +282,7 @@ LoadStatsOverview :: () {
 
 LoadSelectedStats :: () {
     habit := habits[selected]
+    HourStats.CollectHabitHours(*stats.hourly_activity, snapshot, habit.id, stats_dates[0], today)
     stats.name = habit.name
     stats.color = models[selected].color
     stats.span = habit.span
@@ -414,6 +416,7 @@ ReadStats :: () -> HabitsStatsFrame {
     }
     if stats.overview {
         stats.name = Locale("habit_stats_all_habits")
+        stats.color = accent_color
         LoadStatsOverview()
     } else {
         LoadSelectedStats()

@@ -1,6 +1,6 @@
 import { Scroll } from "kryon/tsx/scroll";
 import * as Shared from "../shared/surface.zi";
-import * as Model from "./state.zi";
+import * as Model from "./list_state.zi";
 import { HABITS_LIST_CLOSE, HABITS_LIST_NONE, HABITS_LIST_OPEN } from "../habits_types.zi";
 import * as NativeLayout from "kryon/layout";
 import * as NativeScroll from "kryon/scroll";

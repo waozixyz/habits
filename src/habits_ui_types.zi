@@ -501,6 +501,8 @@ HabitsEditPractice :: struct {
     mask: s32
 }
 
+HourStats :: #import "hourly_activity";
+
 // A habit's statistics, which Habits draws: the page's look, the figures
 // the host counts over the habit's days, and how many of each kind of row
 // it reads on request. The chart of a span habit's lengths is chart 0 and
@@ -529,6 +531,7 @@ HabitsStatsFrame :: struct {
     // Measured series in the overview; one habit can supply several.
     trend_count: s32
     last_30_due: s32
+    hourly_activity: HourStats.HabitHourlyActivity
     // Planned days done in a row up to today, the longest run of the last
     // year, and the days done of the last 30.
     current_streak: s32

@@ -6,6 +6,9 @@ day_title: [16]u8;
 entry_id: [HABIT_ENTRY_ID_SIZE]u8;
 entry_started: s64;
 entry_ended: s64;
+entry_open_minute: s32;
+entry_open_today: bool;
+entry_start_minute: s32;
 entry_answers: [HABIT_DAY_ANSWER_MAX]HabitAnswer;
 entry_times: [HABIT_DAY_ANSWER_MAX]s32;
 entry_count_step: s32;
@@ -81,9 +84,19 @@ LoadDay :: () {
 }
 
 CommitDay :: (row: Records.HabitsDayRecord, patch: Records.HabitsRecords = .{}) -> bool {
+    habit := habits[active]
+    done := HabitDayComplete(.{.day_index = row.local_date,
+        .completed = ifx row.completed then 1 else 0,
+        .count = row.count, .session_count = row.session_count},
+        habit.counter_enabled, habit.counter_target)
+    if !done {
+        row.completion_minute = 0
+    } else if patch.entries.count == 0 && row.local_date == today &&
+    !DayView(active, row.local_date).complete {
+        row.completion_minute = minute + 1
+    }
     days := Records.HabitsDayRecord.[row]
     patch.days = days[:]
-    habit := habits[active]
     previous := Earned(habit, Day(active, row.local_date))
     earned := Earned(habit, row)
     if earned == previous || (earned <= 0 && previous <= 0) {
@@ -165,7 +178,8 @@ PressDay :: (decrement: bool) {
         } else if active_day == today && model.running_since == 0 {
             identity: [HABIT_ENTRY_ID_SIZE]u8
             unused CommitEntry(Records.HabitsEntryRecord.{.id = WriteRecordId("entry", identity[:]),
-                .habit_id = habit.id, .local_date = active_day, .started_at = now}, 0)
+                .habit_id = habit.id, .local_date = active_day, .started_at = now,
+                .start_minute = minute + 1}, 0)
         } else {
             OpenEntry(-1, 0)
         }
@@ -470,6 +484,8 @@ OpenEntryValue :: (stored: Records.HabitsEntryRecord, step: s32) {
     entry_id[0] = 0
     entry_started = 0
     entry_ended = 0
+    entry_start_minute = 0
+    entry_open_today = active_day == today
     entry_count_step = step
     habit := habits[active]
     entry = .{.span = habit.span, .start = minute, .end = -1,
@@ -478,8 +494,9 @@ OpenEntryValue :: (stored: Records.HabitsEntryRecord, step: s32) {
         unused StoreText(stored.id, entry_id[:])
         entry_started = stored.started_at
         entry_ended = stored.ended_at
+        entry_start_minute = stored.start_minute
         entry.existing = true
-        entry.start = MinuteAt(entry_started)
+        entry.start = ifx entry_start_minute > 0 then entry_start_minute - 1 else MinuteAt(entry_started)
         if entry_ended > 0 {
             entry.end = MinuteAt(entry_ended)
         }
@@ -537,6 +554,7 @@ OpenEntryValue :: (stored: Records.HabitsEntryRecord, step: s32) {
     if entry.end >= 0 && entry.end_answer >= 0 && entry_times[entry.end_answer] >= 0 {
         entry.end = entry_times[entry.end_answer]
     }
+    entry_open_minute = entry.start
     entry.input.focus = entry.focus >= 0
     dialog = DIALOG_ENTRY
 }
@@ -647,10 +665,15 @@ WriteEntry :: (observed: HabitsEntryFrame) {
         return
     }
     start := ifx entry.start >= 0 then entry.start else minute
+    recorded_start := entry_start_minute
+    if (habit.span && start != entry_open_minute) || (!entry.existing && entry_open_today) {
+        recorded_start = start + 1
+    }
     midnight := Dates.DaysFromCivil(active_day / 10000, active_day / 100 % 100,
         active_day % 100) * 86400 - zone_offset
     started := midnight + cast(s64)start * 60
-    if entry_started > 0 && MinuteAt(entry_started) == start {
+    original_start := ifx entry_start_minute > 0 then entry_start_minute - 1 else MinuteAt(entry_started)
+    if entry_started > 0 && original_start == start {
         started = entry_started
     }
     ended := started
@@ -688,7 +711,7 @@ WriteEntry :: (observed: HabitsEntryFrame) {
         }
     }
     if CommitEntry(Records.HabitsEntryRecord.{.id = id, .habit_id = habit.id,
-        .local_date = active_day, .started_at = started, .ended_at = ended,
+        .local_date = active_day, .started_at = started, .ended_at = ended, .start_minute = recorded_start,
         .answers = answers[:count]}, entry_count_step) {
         dialog = DIALOG_NONE
     }

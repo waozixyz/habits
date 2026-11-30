@@ -18,6 +18,7 @@ Text :: #import "kryon/text";
 #import, file "../habits_ui_types.zi";
 #import, file "../habits_types.zi";
 #import "habit_model_types";
+HourStats :: #import "hourly_activity";
 
 using Text.Wrap;
 stats: HabitsStatsFrame;
@@ -29,6 +30,7 @@ STATS_FIGURE_HEIGHT :: 74
 STATS_CARD_GAP :: 10
 STATS_SECTION_GAP :: 28
 STATS_CHART_HEIGHT :: 128
+STATS_HOURLY_HEIGHT :: 164
 STATS_ANSWER_ROW :: 40
 STATS_MOOD_BARS_HEIGHT :: 64
 STATS_HOLD_GRAPH_HEIGHT :: 170
@@ -40,9 +42,11 @@ STATS_HOLD_DAYS_MAX :: 31
 STATS_BACK_SHAPE :: "S1.8rr:M15 5L8 12L15 19"
 STATS_MINUTES_PER_DAY :: 1440
 STATS_TREND_HEIGHT :: 200
+STATS_MEASUREMENTS_HEIGHT :: 172
 trend_selected_habit: s32 = -1;
 trend_selected_chart: s32 = -1;
 trend_selected_slot: s32 = 29;
+hourly_points: [HourStats.HABIT_HOURS]BandChartPoint;
 
 Scale :: (pixels: s32) -> s32 {
     return ScalePixels(pixels, stats.scale)
@@ -168,10 +172,15 @@ HabitTrendLegendInset :: () -> s32 {
     return ifx inset < 8 then 8 else inset
 }
 
+HabitTrendLegendTop :: () -> s32 {
+    detail_height: s32 = ifx trend_selected_habit >= 0 then 24 else 0
+    return Scale(STATS_MEASUREMENTS_HEIGHT + 32 + detail_height)
+}
+
 HabitsTrendsHeight :: (width: s32) -> s32 {
     columns := HabitTrendLegendColumns(width)
     rows := (stats.trend_count + columns - 1) / columns
-    return Scale(STATS_TREND_HEIGHT + 68) + rows * HabitTrendLegendRowHeight()
+    return HabitTrendLegendTop() + rows * HabitTrendLegendRowHeight() + Scale(8)
 }
 
 // Value formatting stays in the metric's own units when a series is selected.
@@ -360,11 +369,29 @@ ChangesHeight :: (width: s32) -> s32 {
     ChangeRowsHeight(width) + Scale(STATS_CARD_PADDING) * 2 + Scale(STATS_SECTION_GAP)
 }
 
+HourlyPoints :: () -> []BandChartPoint {
+    for hour: cast(s32)0..HourStats.HABIT_HOURS - 1 {
+        count := stats.hourly_activity.counts[hour]
+        label: Vec(u8)
+        BuilderPrint(*label, "% · %", TimeText(hour * 60), count)
+        hourly_points[hour] = .{.slot = hour, .value = cast(float32)count,
+            .good = ifx count > 0 then 1 else 0, .label = BuilderFinish(label)}
+    }
+    return hourly_points[:]
+}
+
+HourlyHeight :: (width: s32) -> s32 {
+    chart_height: s32 = ifx stats.hourly_activity.total == 0 then 74 else STATS_HOURLY_HEIGHT
+    return SectionTitleHeight(Locale("habit_stats_hourly_title"), width) +
+        Scale(10) + Scale(chart_height) + Scale(STATS_SECTION_GAP)
+}
+
 ContentHeight :: (width: s32) -> s32 {
     gap := Scale(STATS_SECTION_GAP)
     height := Scale(8) + Scale(STATS_FIGURE_HEIGHT) + gap
     trend_height := ifx stats.overview && stats.trend_count > 0 then HabitsTrendsHeight(width) else Scale(STATS_TREND_HEIGHT)
     height += SectionTitleHeight(Locale(ifx stats.overview then "habit_stats_metric_trends" else "habit_stats_daily_completions"), width) + Scale(10) + trend_height + gap
+    height += HourlyHeight(width)
     if stats.overview {
         return height
     }
@@ -460,11 +487,23 @@ TrendMinimum :: (chart: HabitsStatsChart) -> s32 {
     return 0
 }
 
-TrendPointY :: (value: s32, lowest: s32, highest: s32, top: s32, bottom: s32) -> s32 {
-    range := cast(s64)highest - lowest
-    if range == 0 {
-        return ifx lowest == 0 then bottom else (top + bottom) / 2
+TrendTopLabel :: (chart: HabitsStatsChart) -> string {
+    highest := TrendMaximum(chart)
+    if highest > 2147483647 {
+        return Number(highest)
     }
+    return MetricValueText(chart.answer_type, cast(s32)highest)
+}
+
+TrendMaximum :: (chart: HabitsStatsChart) -> s64 {
+    if cast(s64)chart.highest == TrendMinimum(chart) {
+        return cast(s64)chart.highest + 1
+    }
+    return chart.highest
+}
+
+TrendPointY :: (value: s32, lowest: s32, highest: s64, top: s32, bottom: s32) -> s32 {
+    range := highest - lowest
     return bottom - cast(s32)((cast(s64)(bottom - top) * (cast(s64)value - lowest)) / range)
 }
 

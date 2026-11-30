@@ -8,7 +8,7 @@ import * as Shared from "../shared/surface.zi";
 // done).
 import { HabitsCoinColor } from "../shared/coin_color.zi";
 import * as Coins from "habit_coins";
-import * as Model from "./state.zi";
+import * as Model from "./editor_state.zi";
 import { HABIT_ICON_LETTER, HabitIconShape } from "habit_icons";
 import { HABIT_LINK_DIARY, HabitLinkSelect } from "../model/link_rules.zi";
 import { HabitGoalDefault, HabitSpanGoalDefault, HabitTimeTypedNumber } from "habit_questions";

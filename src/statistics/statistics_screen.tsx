@@ -6,7 +6,7 @@ import * as Shared from "../shared/surface.zi";
 // practices, its Wim Hof rounds, the weekdays it is done on, its practice
 // time or best streak, what each question's answers add up to with a chart
 // of the last 30 days, and its latest changes.
-import * as Model from "./state.zi";
+import * as Model from "./statistics_state.zi";
 import * as Habit from "habit_model_types";
 import { HABITS_STATS_BACK, HABITS_STATS_NONE, HABITS_STATS_TOGGLE_TREND } from "../habits_types.zi";
 import { HabitsStatsChart, HabitsStatsPoint } from "../habits_ui_types.zi";
@@ -26,6 +26,8 @@ import { Shape } from "kryon/tsx/shape";
 import { Scroll } from "kryon/tsx/scroll";
 import { Text } from "kryon/tsx/text";
 import { BandChart } from "plot/tsx/band_chart";
+import { BandChartPlotBoundsForWidth } from "plot/band_chart";
+import { BandChartProps } from "plot/band_chart_props";
 
 function Card(x: s32, y: s32, width: s32, height: s32): void {
     const stats_state = Model.CurrentStatistics();
@@ -54,6 +56,22 @@ function ChartLine(x1: s32, y1: s32, x2: s32, y2: s32, color: Color): void {
             start: { x: float32(x1), y: float32(y1) },
             end: { x: float32(x2), y: float32(y2) },
             color: color
+        }}
+    />;
+}
+
+function AxisLabel(bounds: Rectangle, label: string, align: TextAlign): void {
+    const stats = Model.CurrentStatistics();
+    <Text
+        session={stats.session}
+        props={{
+            bounds: bounds,
+            text: label,
+            size: stats.small_font,
+            disabled: true,
+            align: align,
+            vertical_align: TextAlign.TextAlignCenter,
+            wrap: NativeText.Wrap.TextWrapNone
         }}
     />;
 }
@@ -210,10 +228,9 @@ function CompletionTrend(chart_index: s32, x: s32, y: s32, width: s32): void {
     if (highest < 1n) {
         highest = 1n;
     }
-    for (let grid = s32(0n); grid <= 2n; grid += s32(1)) {
-        let grid_y = top + ((bottom - top) * grid) / 2n;
-        ChartLine(left, grid_y, right, grid_y, Shared.Alpha(stats_state.text_color, 0.12));
-    }
+    const grid = Shared.Alpha(stats_state.text_color, 0.18);
+    ChartLine(left, top, right, top, grid);
+    ChartLine(left, bottom, right, bottom, grid);
     <Text
         session={stats_state.session}
         props={{
@@ -350,15 +367,14 @@ function CompletionTrends(x: s32, y: s32, width: s32): void {
     let left = x + axis_width;
     let right = x + width - Model.Scale(14n);
     let top = y + Model.Scale(18n);
-    let bottom = y + Model.Scale(Model.STATS_TREND_HEIGHT - 52n);
+    let bottom = y + Model.Scale(Model.STATS_MEASUREMENTS_HEIGHT);
     let plot_width = right - left;
     if (plot_width <= 0n || stats_state.trend_count <= 0n) {
         return;
     }
-    for (let grid = s32(0n); grid <= 2n; grid += s32(1)) {
-        let grid_y = top + ((bottom - top) * grid) / 2n;
-        ChartLine(left, grid_y, right, grid_y, Shared.Alpha(stats_state.text_color, 0.12));
-    }
+    const grid = Shared.Alpha(stats_state.text_color, 0.18);
+    ChartLine(left, top, right, top, grid);
+    ChartLine(left, bottom, right, bottom, grid);
     if (Model.trend_selected_habit >= stats_state.trend_count) {
         Model.trend_selected_habit = -1n;
     }
@@ -384,13 +400,16 @@ function CompletionTrends(x: s32, y: s32, width: s32): void {
     let nearest_point: s32 = s32(-1n);
     let columns = Model.HabitTrendLegendColumns(width);
     let legend_x = x + Model.Scale(10n);
-    let legend_y = y + Model.Scale(Model.STATS_TREND_HEIGHT + 60n);
+    let legend_y = y + Model.HabitTrendLegendTop();
     let legend_width = (width - Model.Scale(20n)) / columns;
     let legend_row = Model.HabitTrendLegendRowHeight();
     let legend_inset = Model.HabitTrendLegendInset();
     let first = Model.TrendDate(ViewData.ReadStatsPoint(-1n, 0n).label);
     let last = Model.TrendDate(ViewData.ReadStatsPoint(-1n, Model.STATS_DAYS - 1n).label);
     let detail: string = "";
+    let visible_count: s32 = s32(0n);
+    let axis_chart: HabitsStatsChart = {};
+    let selected_axis = false;
     for (let offset = s32(1n); offset <= stats_state.trend_count; offset += s32(1)) {
         let index = (selected + offset) % stats_state.trend_count;
         let chart_index = -2n - index;
@@ -428,42 +447,13 @@ function CompletionTrends(x: s32, y: s32, width: s32): void {
             continue;
         }
         const lowest = Model.TrendMinimum(chart);
-        if (index === Model.trend_selected_habit && chart.point_count > 0n) {
-            if (chart.highest !== lowest || lowest !== 0n) {
-                <Text
-                    session={stats_state.session}
-                    props={{
-                        bounds: Shared.Bounds(
-                            x + Model.Scale(4n),
-                            (chart.highest === lowest ? (top + bottom) / 2n : top) -
-                                Model.Scale(8n),
-                            axis_width - Model.Scale(8n),
-                            Model.Scale(18n)
-                        ),
-                        text: Model.MetricValueText(chart.answer_type, chart.highest),
-                        size: stats_state.small_font,
-                        class_name: stats_state.muted_class,
-                        align: TextAlign.TextAlignEnd
-                    }}
-                />;
+        const highest = Model.TrendMaximum(chart);
+        if (chart.point_count > 0n) {
+            if (visible_count === 0n || index === selected) {
+                axis_chart = chart;
             }
-            if (chart.highest !== lowest || lowest === 0n) {
-                <Text
-                    session={stats_state.session}
-                    props={{
-                        bounds: Shared.Bounds(
-                            x + Model.Scale(4n),
-                            bottom - Model.Scale(8n),
-                            axis_width - Model.Scale(8n),
-                            Model.Scale(18n)
-                        ),
-                        text: Model.MetricValueText(chart.answer_type, lowest),
-                        size: stats_state.small_font,
-                        class_name: stats_state.muted_class,
-                        align: TextAlign.TextAlignEnd
-                    }}
-                />;
-            }
+            selected_axis = selected_axis || index === selected;
+            visible_count += 1n;
         }
         let count = chart.point_count;
         if (count > Model.STATS_POINT_MAX) {
@@ -476,18 +466,19 @@ function CompletionTrends(x: s32, y: s32, width: s32): void {
             // Day slots plus recorded time preserve multiple sessions per day.
             let elapsed = s64(point.slot) * 86400n + point.time;
             let point_x = left + s32((s64(plot_width) * elapsed) / (30n * 86400n - 1n));
-            const point_y = Model.TrendPointY(point.value, lowest, chart.highest, top, bottom);
+            const point_y = Model.TrendPointY(point.value, lowest, highest, top, bottom);
             if (point_index > 0n) {
                 ChartLine(previous_x, previous_y, point_x, point_y, chart.color);
             }
-            let dot = Model.Scale(
-                index === selected && point_index === Model.trend_selected_slot ? 8n : 4n
-            );
-            Fill(
-                Shared.Bounds(point_x - dot / 2n, point_y - dot / 2n, dot, dot),
-                float32(dot) * 0.5,
-                chart.color
-            );
+            let selected_point = index === selected && point_index === Model.trend_selected_slot;
+            if (selected_point || count === 1n) {
+                let dot = Model.Scale(selected_point ? 8n : 5n);
+                Fill(
+                    Shared.Bounds(point_x - dot / 2n, point_y - dot / 2n, dot, dot),
+                    float32(dot) * 0.5,
+                    chart.color
+                );
+            }
             if (choose) {
                 let distance = Model.TrendDistance(
                     pointer.x,
@@ -537,68 +528,43 @@ function CompletionTrends(x: s32, y: s32, width: s32): void {
         Model.trend_selected_habit = nearest_series;
         Model.trend_selected_slot = nearest_point;
     }
-    if (Model.trend_selected_habit < 0n) {
+    let label_height = Model.Scale(20n);
+    let date_y = bottom + Model.Scale(4n);
+    let axis_x = x + Model.Scale(4n);
+    let axis_label_width = axis_width - Model.Scale(12n);
+    if (visible_count > 0n) {
+        let exact = selected_axis || visible_count === 1n;
+        AxisLabel(
+            Shared.Bounds(axis_x, top - label_height / 2n, axis_label_width, label_height),
+            exact ? Model.TrendTopLabel(axis_chart) : "100%",
+            TextAlign.TextAlignEnd
+        );
+        AxisLabel(
+            Shared.Bounds(axis_x, bottom - label_height / 2n, axis_label_width, label_height),
+            exact ? Model.MetricValueText(axis_chart.answer_type, Model.TrendMinimum(axis_chart)) : "0%",
+            TextAlign.TextAlignEnd
+        );
+    }
+    AxisLabel(
+        Shared.Bounds(left, date_y, plot_width / 2n, label_height), first, TextAlign.TextAlignStart
+    );
+    AxisLabel(
+        Shared.Bounds(left + plot_width / 2n, date_y, plot_width / 2n, label_height), last,
+        TextAlign.TextAlignEnd
+    );
+    if (detail !== "") {
         <Text
             session={stats_state.session}
             props={{
-                bounds: Shared.Bounds(
-                    x + Model.Scale(4n),
-                    bottom - Model.Scale(8n),
-                    axis_width - Model.Scale(8n),
-                    Model.Scale(18n)
-                ),
-                text: "0",
+                bounds: Shared.Bounds(left, date_y + label_height, plot_width, Model.Scale(22n)),
+                text: detail,
                 size: stats_state.small_font,
                 class_name: stats_state.muted_class,
-                align: TextAlign.TextAlignEnd
+                align: TextAlign.TextAlignCenter,
+                wrap: NativeText.Wrap.TextWrapEllipsis
             }}
         />;
     }
-    <Text
-        session={stats_state.session}
-        props={{
-            bounds: Shared.Bounds(
-                left,
-                bottom + Model.Scale(6n),
-                plot_width / 2n,
-                Model.Scale(18n)
-            ),
-            text: first,
-            size: stats_state.small_font,
-            class_name: stats_state.muted_class
-        }}
-    />;
-    <Text
-        session={stats_state.session}
-        props={{
-            bounds: Shared.Bounds(
-                left + plot_width / 2n,
-                bottom + Model.Scale(6n),
-                plot_width / 2n,
-                Model.Scale(18n)
-            ),
-            text: last,
-            size: stats_state.small_font,
-            class_name: stats_state.muted_class,
-            align: TextAlign.TextAlignEnd
-        }}
-    />;
-    <Text
-        session={stats_state.session}
-        props={{
-            bounds: Shared.Bounds(
-                x + Model.Scale(12n),
-                bottom + Model.Scale(28n),
-                width - Model.Scale(24n),
-                Model.Scale(76n)
-            ),
-            text: detail,
-            size: stats_state.small_font,
-            class_name: stats_state.muted_class,
-            align: TextAlign.TextAlignCenter,
-            wrap: NativeText.Wrap.TextWrapAuto
-        }}
-    />;
 }
 
 // A bar of a chart, its top a little rounded.
@@ -1045,8 +1011,8 @@ function AnswerChart(chart_index: s32, chart: HabitsStatsChart, x: s32, y: s32, 
             good_color: stats_state.color,
             other_color: Shared.Alpha(stats_state.text_color, 0.35),
             band_color: Shared.Alpha(stats_state.color, 0.14),
-            grid_color: Shared.Alpha(stats_state.text_color, 0.15),
-            text_color: stats_state.text_color,
+            grid_color: Shared.Alpha(stats_state.text_color, 0.18),
+            text_color: Shared.Alpha(stats_state.text_color, 0.45),
             label_fill: LightenColor(stats_state.canvas_color, 6n)
         }}
         points={nativeSlice(chart_points, 0n, count)}
@@ -1150,6 +1116,70 @@ function PageHeader(x: s32, y: s32, width: s32): s32 {
     );
 }
 
+function HourlyActivity(x: s32, y: s32, width: s32): void {
+    const stats = Model.CurrentStatistics();
+    const title = Model.Locale("habit_stats_hourly_title");
+    y += SectionTitle(title, x, y, width) + Model.Scale(10n);
+    if (stats.hourly_activity.total === 0n) {
+        let height = Model.Scale(74n);
+        let padding = Model.Scale(Model.STATS_CARD_PADDING);
+        Card(x, y, width, height);
+        <Text
+            session={stats.session}
+            props={{
+                bounds: Shared.Bounds(x + padding, y, width - 2n * padding, height),
+                text: Model.Locale("habit_stats_hourly_empty"),
+                class_name: stats.muted_class,
+                vertical_align: TextAlign.TextAlignCenter
+            }}
+        />;
+        return;
+    }
+
+    let height = Model.Scale(Model.STATS_HOURLY_HEIGHT);
+    let inset = Model.Scale(16n);
+    let chart_bottom = y + height - Model.Scale(24n);
+    let points = Model.HourlyPoints();
+    let slots = s32(points.count);
+    let axis_label_height = Model.Scale(20n);
+    const props: BandChartProps = {
+        key: NativeLayout.KeyHash("habits/statistics/hourly"),
+        bounds: Shared.Bounds(x + inset, y + inset, width - inset * 2n, chart_bottom - y - inset),
+        semantic_label: title,
+        slots: slots,
+        min_value: 0.0,
+        max_value: float32(stats.hourly_activity.highest),
+        bars: true,
+        top_label: Shared.Number(s64(stats.hourly_activity.highest)),
+        bottom_label: "0",
+        font: stats.small_font,
+        good_color: stats.color,
+        other_color: Shared.Alpha(stats.color, 0.0),
+        grid_color: Shared.Alpha(stats.text_color, 0.18),
+        text_color: Shared.Alpha(stats.text_color, 0.45),
+        label_fill: stats.card_fill
+    };
+    let scale_label_width = Model.Width(props.top_label, props.font);
+    let zero_width = Model.Width(props.bottom_label, props.font);
+    if (zero_width > scale_label_width) {
+        scale_label_width = zero_width;
+    }
+    const plot = BandChartPlotBoundsForWidth(props, scale_label_width);
+    Card(x, y, width, height);
+    <BandChart session={stats.session} props={props} points={points}
+        bands={nativeSlice(Model.ChartBands(), 0n, 0n)} />;
+    let label_width = Model.Width("00:00", stats.small_font) + Model.Scale(4n);
+    for (let hour = s32(0n); hour <= slots; hour += 6n) {
+        let position = s32(plot.x + plot.width * float32(hour) / float32(slots));
+        AxisLabel(
+            Shared.Bounds(position - label_width / 2n, chart_bottom - Model.Scale(4n),
+                label_width, axis_label_height),
+            hour === slots ? "24:00" : Model.TimeText(hour * 60n),
+            TextAlign.TextAlignCenter
+        );
+    }
+}
+
 function Content(x: s32, y: s32, width: s32): void {
     const stats_state = Model.CurrentStatistics();
     let gap = Model.Scale(Model.STATS_SECTION_GAP);
@@ -1187,10 +1217,13 @@ function Content(x: s32, y: s32, width: s32): void {
         ) + Model.Scale(10n);
     if (stats_state.overview && stats_state.trend_count > 0n) {
         CompletionTrends(x, y, width);
-        return;
+        y += Model.HabitsTrendsHeight(width) + gap;
+    } else {
+        CompletionTrend(-1n, x, y, width);
+        y += Model.Scale(Model.STATS_TREND_HEIGHT) + gap;
     }
-    CompletionTrend(-1n, x, y, width);
-    y += Model.Scale(Model.STATS_TREND_HEIGHT) + gap;
+    HourlyActivity(x, y, width);
+    y += Model.HourlyHeight(width);
     if (stats_state.overview) {
         return;
     }

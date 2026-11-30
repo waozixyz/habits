@@ -1,6 +1,6 @@
 import * as Shared from "../shared/surface.zi";
 import { DateValid } from "std/date_parse";
-import * as Model from "./state.zi";
+import * as Model from "./list_state.zi";
 import {
     HABIT_WEEKLY_INITIAL_DAYS,
     HABIT_WEEKLY_LOAD_DAYS,
