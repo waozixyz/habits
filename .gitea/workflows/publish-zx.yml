@@ -184,12 +184,27 @@ jobs:
             "https://git.waozi.xyz/waozi/apps/raw/commit/$apps_commit/scripts/node_release.py"
           curl -qfsS --max-time 60 -o "$work/publishers.json" \
             "https://git.waozi.xyz/waozi/breeze/raw/commit/$PUBLISHER_COMMIT/apps/publishers.json"
-          jq -e --arg key "$INBE_PACKAGE_KEY_ID" --arg id "$APP_ID" \
-            'any(.[]; .key_id == $key and ((.node_app_ids // []) | index($id) != null))' \
-            "$work/publishers.json" >/dev/null || {
-              echo "Publisher $INBE_PACKAGE_KEY_ID needs $APP_ID in node_app_ids on the app server and in the pinned publishers.json" >&2
-              exit 1
-            }
+          public_key=$(jq -er --arg key "$INBE_PACKAGE_KEY_ID" --arg id "$APP_ID" '
+            .[] | select(.key_id == $key and ((.node_app_ids // []) | index($id) != null)) | .public_key
+          ' "$work/publishers.json") || {
+            echo "Publisher $INBE_PACKAGE_KEY_ID needs $APP_ID in node_app_ids on the app server and in the pinned publishers.json" >&2
+            exit 1
+          }
+          node=https://api.waozi.xyz
+          curl -qfsS --max-time 30 -o "$work/registration.json" "$node/api/v1/apps/$APP_ID" || {
+            echo "Cannot read the app server registration for $APP_ID" >&2
+            exit 1
+          }
+          jq -e --arg id "$APP_ID" --arg key "$INBE_PACKAGE_KEY_ID" --arg public "$public_key" \
+            --argjson now "$(date +%s)" '
+              def current: . == 0 or . > $now;
+              .app_id == $id and .status == "active" and ((.manifest_expires_at // 0) | current) and
+              any(.keys[]?; .key_id == $key and .public_key == $public and .algorithm == "ed25519" and
+                  .status == "active" and ((.expires_at // 0) | current))
+            ' "$work/registration.json" >/dev/null || {
+            echo "$APP_ID needs an active app server registration with publisher $INBE_PACKAGE_KEY_ID" >&2
+            exit 1
+          }
           sha256sum --check --strict "$RUNNER_TEMP/published-zx/SHA256SUMS"
           jq -cn --arg name "$RELEASE_APP" --arg id "$APP_ID" --arg version "$RELEASE_VERSION" \
             --argjson sequence "$RELEASE_SEQUENCE" --argjson host_api "$HOST_API" --argjson module_api "$MODULE_API" \
@@ -204,4 +219,4 @@ jobs:
             --key "$work/publisher.pem" --key-id "$INBE_PACKAGE_KEY_ID" \
             --publishers "$work/publishers.json" --app-ledger "$work/ledger.json" \
             --bundle-directory "$RUNNER_TEMP/published-zx" --ssh-target "$INBE_NODE_SSH_TARGET" \
-            --remote-store "$INBE_NODE_PACKAGE_STORE" --verify-origin https://api.waozi.xyz
+            --remote-store "$INBE_NODE_PACKAGE_STORE" --verify-origin "$node"

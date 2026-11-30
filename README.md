@@ -42,7 +42,8 @@ Configure the Gitea Actions variable `INBE_PACKAGE_KEY_ID` and secrets
 `INBE_PACKAGE_SIGNING_KEY`, `INBE_NODE_SSH_KEY`, `INBE_NODE_KNOWN_HOSTS`,
 `INBE_NODE_SSH_TARGET`, and `INBE_NODE_PACKAGE_STORE`. The app ID must appear
 in `node_app_ids` for that key on the app server and in the public publisher
-pins referenced by the workflow.
+pins referenced by the workflow. The app server registration must be active
+and include the same signing key.
 
 ## Embed Habits
 
