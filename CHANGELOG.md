@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Publish standalone Habits as a Gitea release bundle.
 - Show hourly activity from recorded local times.
 - Use the available width in All Habits statistics, show or hide each chart line with its checkbox, and plot zero counts on the baseline.
 - Start All Habits with the most active series, remember checkbox selections, and omit archived habits. Show earlier checkmarks at one alongside later recorded counts.

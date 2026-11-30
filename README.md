@@ -26,6 +26,24 @@ requires an Entity service from the runtime.
 to use the browser's document storage for that origin and open the Entity
 account screen from the profile button.
 
+## Publish a release
+
+Advance `version` and `sequence` in `release.json`, add a dated changelog section
+for that version, and push the matching `v<version>` tag to Gitea. The workflow
+tests the locked build, attaches `habits.zx` to the release, and signs and sends
+the verified download to `api.waozi.xyz` as `xyz.waozi.habits`.
+
+Other modules can call `.gitea/workflows/publish-zx.yml` at a pinned Habits
+revision. They provide a reverse-domain app ID, the host and module API versions,
+and the public publisher-pin revision. Their `make test build-bundle` target
+must accept the `BUNDLE`, `ZIRAN`, and `PACKAGE_FLAGS` overrides.
+
+Configure the Gitea Actions variable `INBE_PACKAGE_KEY_ID` and secrets
+`INBE_PACKAGE_SIGNING_KEY`, `INBE_NODE_SSH_KEY`, `INBE_NODE_KNOWN_HOSTS`,
+`INBE_NODE_SSH_TARGET`, and `INBE_NODE_PACKAGE_STORE`. The app ID must appear
+in `node_app_ids` for that key on the app server and in the public publisher
+pins referenced by the workflow.
+
 ## Embed Habits
 
 Use `make build-embedded` to build the Habits guest for a Kryon nested app

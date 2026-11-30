@@ -1,0 +1,23 @@
+name: Habits release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    uses: ./.gitea/workflows/publish-zx.yml
+    with:
+      app_id: xyz.waozi.habits
+      host_api: 53
+      module_api: 2
+      publisher_commit: c34ff910075856dd4f2a6a43e88a6f549de693f2
+    secrets:
+      INBE_PACKAGE_SIGNING_KEY: ${{ secrets.INBE_PACKAGE_SIGNING_KEY }}
+      INBE_NODE_SSH_KEY: ${{ secrets.INBE_NODE_SSH_KEY }}
+      INBE_NODE_KNOWN_HOSTS: ${{ secrets.INBE_NODE_KNOWN_HOSTS }}
+      INBE_NODE_SSH_TARGET: ${{ secrets.INBE_NODE_SSH_TARGET }}
+      INBE_NODE_PACKAGE_STORE: ${{ secrets.INBE_NODE_PACKAGE_STORE }}
