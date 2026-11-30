@@ -26,11 +26,6 @@ jobs:
           path: ziranlang/ziran
           fetch: 'true'
           jobs: '1'
-          packages: >-
-            build-essential cmake curl meson nasm ninja-build
-            pkg-config python3 ripgrep libcurl4-openssl-dev libcairo2-dev
-            libfontconfig1-dev libfreetype6-dev libglib2.0-dev libgtk-3-dev
-            libpango1.0-dev libsdl2-dev libx11-dev
       - uses: https://github.com/emscripten-core/setup-emsdk@667eb33f24e84e7f362c16d8d7fff0629a73e15e # v15
         with:
           version: '6.0.6'
