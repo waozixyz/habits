@@ -9,7 +9,7 @@ jobs:
   builds:
     runs-on: build-native
     # Cold runners also build the locked compiler and native artifacts.
-    timeout-minutes: 75
+    timeout-minutes: 120
     env:
       ZIRAN_JOBS: '1'
       ZIRAN_PINNED_LAUNCHER: '1'
