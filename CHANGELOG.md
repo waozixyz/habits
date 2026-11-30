@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.3.20] - 2026-11-30
+
 - Give standalone Habits its own desktop and web icon.
 - Fix clock access in the Ziran Run Wasm target.
 - Keep Habits translations in one locale file per language.
