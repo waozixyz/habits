@@ -26,6 +26,18 @@ requires an Entity service from the runtime.
 to use the browser's document storage for that origin and open the Entity
 account screen from the profile button.
 
+## Translations and achievements
+
+Edit `locales/<language>.json` to update translations. Each file has `ui`
+and `achievements` sections. Use `make locales` to regenerate the checked-in
+Ziran UI catalog so direct Ziran builds and embedded consumers can compile it.
+`make locale-check` verifies key coverage, placeholders and the generated
+catalog. The generator requires Python 3.
+
+Achievement definitions live in `data/achievements.json`. An embedding app
+can use that file and the `achievements` section from each locale to package
+the achievement definitions and display text.
+
 ## Publish a release
 
 Advance `version` and `sequence` in `release.json`, add a dated changelog section

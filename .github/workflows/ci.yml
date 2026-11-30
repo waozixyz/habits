@@ -11,6 +11,8 @@ jobs:
       CMAKE_BUILD_PARALLEL_LEVEL: '1'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Verify locale files and generated catalog
+        run: python3 scripts/generate-locales.py --check
       - uses: ziranlang/ziran/.github/actions/setup@83bf12be824fda6ddf2afd86026698427775740d
         with:
           fetch: 'true'

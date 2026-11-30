@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Keep Habits translations in one locale file per language.
 - Publish standalone Habits as a Gitea release bundle.
 - Show hourly activity from recorded local times.
 - Use the available width in All Habits statistics, show or hide each chart line with its checkbox, and plot zero counts on the baseline.

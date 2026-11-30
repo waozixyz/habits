@@ -10,10 +10,16 @@ ENTITY_ASSETS := build/desktop-entity-assets
 WEB_ICONS := build/web-assets/icons
 BEHAVIOR_TESTS := $(patsubst tests/%.zi,build/tests/%.zx,$(wildcard tests/*_behavior.zi))
 
-.PHONY: build-bundle build-embedded build-desktop-entity native run-desktop-entity web test
+.PHONY: build-bundle build-embedded build-desktop-entity native run-desktop-entity web test locales locale-check
+locales:
+	python3 scripts/generate-locales.py
+
+locale-check:
+	python3 scripts/generate-locales.py --check
+
 build-bundle: $(BUNDLE)
 
-$(BUNDLE): Makefile ziran.toml ziran.lock $(SOURCES)
+$(BUNDLE): Makefile ziran.toml ziran.lock $(SOURCES) | locale-check
 	mkdir -p $(dir $@)
 	@set -eu; \
 		kryon=$$($(ZIRAN) pkg path kryon $(PACKAGE_FLAGS)); \
@@ -25,14 +31,14 @@ $(BUNDLE): Makefile ziran.toml ziran.lock $(SOURCES)
 
 build-embedded: build/habits-embedded.zx
 
-build/habits-embedded.zx: Makefile ziran.toml ziran.lock $(SOURCES)
+build/habits-embedded.zx: Makefile ziran.toml ziran.lock $(SOURCES) | locale-check
 	mkdir -p $(dir $@)
 	$(ZIRAN) bundle --project $(PACKAGE_FLAGS) --define KRYON_HOSTED_UI \
 		--root src --entry embedded:main --asset-dir assets=assets -o "$@" src/embedded.zi
 
 native: build-desktop-entity
 
-build-desktop-entity:
+build-desktop-entity: locale-check
 	mkdir -p $(ENTITY_ASSETS)
 	@set -eu; \
 		descriptor=$$($(ZIRAN) pkg artifact entity:native-profile --platform $(ENTITY_PLATFORM) $(PACKAGE_FLAGS)); \
@@ -52,13 +58,13 @@ build-desktop-entity:
 run-desktop-entity: build-desktop-entity
 	./build/Habits-desktop_entity
 
-web:
+web: locale-check
 	mkdir -p $(WEB_ICONS)
 	kryon=$$($(ZIRAN) pkg path kryon $(PACKAGE_FLAGS)) && cp "$$kryon/icons/ui.webp" "$(WEB_ICONS)/ui.webp"
 	$(ZIRAN) tool kryon build --profile web $(PACKAGE_FLAGS)
 
-test: $(BEHAVIOR_TESTS)
-	@set -eu; for test in $^; do \
+test: locale-check $(BEHAVIOR_TESTS)
+	@set -eu; for test in $(BEHAVIOR_TESTS); do \
 		result=$$($(ZI2ZX) run "$$test"); \
 		if [ "$$result" != 42 ]; then \
 			echo "FAIL $$test ($$result)" >&2; exit 1; \
