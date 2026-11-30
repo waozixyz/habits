@@ -1,6 +1,6 @@
 Records :: #import, file "../host/habits_records.zi";
 Catalog :: #import, file "../locale/catalog.zi";
-#if TARGET == .ZX {
+#if TARGET == .ZX || TARGET == .WASM {
     GuestClock :: #import "std/guest_clock";
 } else {
     Timer :: #import "std/timer_linux";
@@ -376,7 +376,7 @@ MonotonicSeconds :: () -> float64 {
 }
 
 MonotonicNanos :: () -> s64 {
-    #if TARGET == .ZX {
+    #if TARGET == .ZX || TARGET == .WASM {
         return GuestClock.MonotonicNanoseconds()
     } else {
         return Timer.MonotonicNanoseconds()
@@ -384,7 +384,7 @@ MonotonicNanos :: () -> s64 {
 }
 
 WallMillis :: () -> s64 {
-    #if TARGET == .ZX {
+    #if TARGET == .ZX || TARGET == .WASM {
         return GuestClock.WallMilliseconds()
     } else {
         return BundleTime.BundleUnixMilliseconds()

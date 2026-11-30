@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - Give standalone Habits its own desktop and web icon.
+- Fix clock access in the Ziran Run Wasm target.
 - Keep Habits translations in one locale file per language.
 - Publish standalone Habits as a Gitea release bundle.
 - Show hourly activity from recorded local times.

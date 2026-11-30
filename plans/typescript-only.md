@@ -14,6 +14,9 @@ shipped Ziran revision includes the converter and package integration, passes
 its TSX parity checks, and supports the generic extension's build stages. Test
 that revision with both Habits entry points before migrating the first module.
 
+The current lockfile builds 20 `.tsx` files and 52 `.zi` modules. Gitea Actions
+runs the six behavior tests and four build targets on every push.
+
 These parts need additional compiler support or refactoring during migration.
 
 - Preserve fixed-size arrays, typed constants, and enum values in habit
@@ -37,8 +40,9 @@ These parts need additional compiler support or refactoring during migration.
    embedded entry points after checking their wire and host interfaces. Move
    the generated locale catalog and all six behavior fixtures to TypeScript.
 
-Keep module and export names, action codes, service endpoints, document keys,
-serialized field values, and locale keys stable throughout. After each group,
+Keep module and export names (the package's `[exports]` upstream contract),
+action codes, service endpoints, document keys, serialized field values, and
+locale keys stable throughout. After each group,
 run locale validation, `make test`, `make build-bundle`, `make build-embedded`,
 `make native`, and `make web` with the locked toolchain. Check the relevant
 standalone or embedded behavior on a private display and confirm Gitea CI on the

@@ -10,7 +10,7 @@ tool = "kryon"
 
 [toolchain]
 git = "https://git.waozi.xyz/ziranlang/ziran.git"
-ref = "d40a52cb2ee6df875f9754b728106f60be192d6b"
+ref = "101b3d2f4e40278cbde18821a097765488bd32d8"
 
 [dependencies.crypto]
 git = "https://git.waozi.xyz/ziranlang/crypto.git"
@@ -18,11 +18,11 @@ ref = "b650c1444b99a672d78b5c1a54f7026b345c1dfe"
 
 [dependencies.entity]
 git = "https://git.waozi.xyz/waozi/entity.git"
-ref = "5f424008d80f305d5de8d4145545e7804106e558"
+ref = "73d707f30ba4296080635c26acdb82db1c05c710"
 
 [dependencies.kryon]
 git = "https://git.waozi.xyz/kryonlabs/kryon.git"
-ref = "5b0f2f4a750ed93f143568e9d636be95b49dda22"
+ref = "dfdcaa7fb0583f26b0503aed9f54277dfced7172"
 
 [dependencies.mingcute]
 git = "https://github.com/kryonlabs/mingcute.git"
@@ -30,7 +30,7 @@ ref = "9cc6872f75447c3a24c16764f9829d0f58751cb0"
 
 [dependencies.plot]
 git = "https://git.waozi.xyz/kryonlabs/plot.git"
-ref = "3cf089e7dc23a5e09a3c4edce20592092eb2845c"
+ref = "badde28bff83dbf41ffbbaf78e38776f079265b1"
 
 [exports]
 embedded = "src/embedded.zi"
