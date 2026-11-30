@@ -25,7 +25,7 @@ jobs:
       app_id: xyz.waozi.habits
       host_api: 53
       module_api: 2
-      publisher_commit: c34ff910075856dd4f2a6a43e88a6f549de693f2
+      publisher_commit: 32dad068291ba0cf892f12508be2b2690a88070e
     secrets:
       INBE_PACKAGE_SIGNING_KEY: ${{ secrets.INBE_PACKAGE_SIGNING_KEY }}
       INBE_NODE_SSH_KEY: ${{ secrets.INBE_NODE_SSH_KEY }}
