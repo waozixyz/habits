@@ -1,9 +1,5 @@
 # Changelog
 
-## [1.3.18] - 2026-11-28
-
-- Maintenance release for Inner Breeze 2.1.64.
-
 ## [Unreleased]
 
 - Show hourly activity from recorded local times.
@@ -13,8 +9,6 @@
 - Earn the configured coin amount on every count, including counts below or above the daily target.
 
 - Right-click a counter habit’s day in the overview to subtract one. Filled count circles have a smooth edge.
-
-- Run Habits independently with local records and an Entity profile button.
 
 - Keep answer statistics charts working with the shared chart components.
 
@@ -37,6 +31,14 @@
 - Statistics and Shop have matching icons and separate tap targets.
 - Claim the daily reward beside the coin balance: one coin a day, three on the seventh day in a row.
 - Choose soda, coffee, bubble tea, chocolate and candle pictures for custom rewards.
+
+## [1.3.19] - 2026-11-30
+
+- Run Habits independently with local records and an Entity profile button.
+
+## [1.3.18] - 2026-11-28
+
+- Maintenance release for Inner Breeze 2.1.64.
 
 ## [1.3.17] - 2026-11-05
 
