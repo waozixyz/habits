@@ -79,3 +79,11 @@ HabitTableLayoutFor :: (width: s32, name_preferred: s32, name_min: s32,
     layout.name_width = width - layout.day_width * days
     return layout
 }
+
+// The name handle can change nothing once even the widest permitted name
+// keeps all seven day columns at their maximum width: every permitted name
+// then clamps to the same layout, so the handle hides and the saved name
+// width stays as saved.
+HabitTableResizeInvariant :: (width: s32, name_max: s32, day_max: s32) -> bool {
+    return width - name_max >= day_max * 7
+}

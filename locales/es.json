@@ -282,6 +282,7 @@
     "habit_entity_profile": "Perfil de Entity",
     "habit_entity_unavailable": "Entity no está disponible.",
     "habit_entity_open_failed": "No se pudo abrir el perfil de Entity.",
+    "habit_sync_unavailable": "Sincronización de hábitos no disponible",
     "habit_start_failed": "No se pudo iniciar Hábitos."
   },
   "achievements": {

@@ -128,14 +128,15 @@ ProfilePicture :: (label: string) -> Image.Props {
     bounds := Rectangle.{0, 0, 24, 24}
     picture := Context.AppService(PROFILE_SERVICE, "picture")
     icon, length := Number.IntegerPrefix(picture)
-    if length > 0 && length == picture.count && icon >= 0 && icon <= 129 &&
+    if length > 0 && length == picture.count && icon > 0 && icon <= 129 &&
     (EntityModel.EntityPictureFromPublicIcon(cast(s32)icon) >= 0 ||
     EntityModel.EntityAbstractFromPublicIcon(cast(s32)icon) >= 0) {
         return EntityPicture.EntityIconImage(cast(s32)icon, bounds, label)
     }
     index: s32
-    if EntityPictures.PfpSetImageFind(picture, *index) >= 0 {
-        return .{.asset_path = EntityPictures.PfpSetImageAt(index), .bounds = bounds,
+    set := EntityPictures.PfpSetImageFind(picture, *index)
+    if set >= 0 {
+        return .{.asset_path = EntityPictures.PfpSetImage(set, index), .bounds = bounds,
             .alt_text = label, .fit = Image.ImageFit.ImageFitContain, .radius = 12}
     }
     return .{}

@@ -282,6 +282,7 @@
     "habit_entity_profile": "Profil Entity",
     "habit_entity_unavailable": "Entity není k dispozici.",
     "habit_entity_open_failed": "Profil Entity se nepodařilo otevřít.",
+    "habit_sync_unavailable": "Synchronizace návyků není dostupná",
     "habit_start_failed": "Návyky se nepodařilo spustit."
   },
   "achievements": {

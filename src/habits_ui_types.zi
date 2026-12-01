@@ -158,6 +158,7 @@ HabitsListFrame :: struct {
     habit_limit: s32
     // The coins to spend, in half coins.
     halves: s64
+    account_sync_unavailable: bool
     // HABITS_SCREEN_OVERVIEW for the list, HABITS_SCREEN_HISTORY for the
     // selected habit's page, which shows HABIT_VIEW_WEEKLY or
     // HABIT_VIEW_CALENDAR.

@@ -282,6 +282,7 @@
     "habit_entity_profile": "Профиль Entity",
     "habit_entity_unavailable": "Entity недоступен.",
     "habit_entity_open_failed": "Не удалось открыть профиль Entity.",
+    "habit_sync_unavailable": "Синхронизация привычек недоступна",
     "habit_start_failed": "Не удалось запустить «Привычки»."
   },
   "achievements": {

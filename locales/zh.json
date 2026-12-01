@@ -282,6 +282,7 @@
     "habit_entity_profile": "Entity 个人资料",
     "habit_entity_unavailable": "Entity 当前不可用。",
     "habit_entity_open_failed": "无法打开 Entity 个人资料。",
+    "habit_sync_unavailable": "无法同步习惯",
     "habit_start_failed": "无法启动习惯。"
   },
   "achievements": {

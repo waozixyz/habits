@@ -33,6 +33,11 @@ export function HabitsListView(): void {
     if (page) {
         HabitPage();
     } else {
+        let page_padding = Model.Scale(16n);
+        let page_bounds = list_state.bounds;
+        page_bounds.x = page_bounds.x + float32(page_padding);
+        page_bounds.width = page_bounds.width - float32(page_padding) * 2.0;
+        nativeDeref(list_state).bounds = page_bounds;
         Overview();
     }
     ViewData.WriteList(nativeDeref(list_state));

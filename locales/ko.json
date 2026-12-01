@@ -282,6 +282,7 @@
     "habit_entity_profile": "Entity 프로필",
     "habit_entity_unavailable": "Entity를 사용할 수 없습니다.",
     "habit_entity_open_failed": "Entity 프로필을 열 수 없습니다.",
+    "habit_sync_unavailable": "습관 동기화를 사용할 수 없습니다",
     "habit_start_failed": "습관을 시작할 수 없습니다."
   },
   "achievements": {

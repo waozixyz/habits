@@ -15,6 +15,11 @@ ReadList :: () -> HabitsListFrame {
     list.habit_count = ifx guide_empty then 0 else habit_count
     list.habit_limit = HABIT_MAX
     list.halves = Balance()
+    list.account_sync_unavailable = false
+    if host.sync == null && host.account != null {
+        account: Records.HabitsAccount
+        list.account_sync_unavailable = host.account(host.context, *account) == .Ok && account.id.count != 0
+    }
     list.selected = selected
     list.modal_active = dialog != DIALOG_NONE || guide_visible
     #if #defined(ANDROID_BUILD) || #defined(PLATFORM_WEB) {

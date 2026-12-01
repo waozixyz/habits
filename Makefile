@@ -112,6 +112,10 @@ build/tests/habit_form_behavior.zx: TEST_BUNDLE_FLAGS := --module-path tests --d
     --bind kryon__app_context:AppAreaInputHost=habit_form_behavior:AppAreaInputHost \
     --bind kryon__app_context:AppFieldInputHost=habit_form_behavior:AppFieldInputHost
 
+build/tests/habit_profile_picture_behavior.zx: TEST_BUNDLE_FLAGS := --module-path tests --define KRYON_HOSTED_UI \
+    --bind kryon__app_context:AppSupportsHost=habit_profile_picture_behavior:AppSupportsHost \
+    --bind kryon__app_context:AppServiceHost=habit_profile_picture_behavior:AppServiceHost
+
 build/tests/%.zx: tests/%.zi Makefile ziran.toml ziran.lock $(SOURCES)
 	mkdir -p $(dir $@)
 	$(ZIRAN) bundle --project $(PACKAGE_FLAGS) $(TEST_BUNDLE_FLAGS) --root tests --entry "$*:Answer" -o "$@" "$<"

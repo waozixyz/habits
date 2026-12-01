@@ -1,0 +1,32 @@
+Entity :: #import, file "../src/standalone_entity.zi";
+
+picture_reply: string;
+profile_available: bool = true;
+
+#program_export
+AppSupportsHost :: (capability: string) -> bool {
+    return profile_available && capability == "entity.profile"
+}
+
+#program_export
+AppServiceHost :: (name: string, request: string) -> string {
+    if name == "entity.profile" && request == "picture" { return picture_reply }
+    return "unavailable"
+}
+
+#program_export
+Answer :: () -> s32 {
+    picture_reply = "assets/entity/werk-22.png"
+    if Entity.ProfilePicture("Profile").asset_path != picture_reply { return 1 }
+    picture_reply = "0"
+    if Entity.ProfilePicture("Profile").asset_path != "" { return 2 }
+    picture_reply = "unavailable"
+    if Entity.ProfilePicture("Profile").asset_path != "" { return 3 }
+    picture_reply = "41"
+    if Entity.ProfilePicture("Profile").asset_path != "assets/entity/pfp.webp" { return 4 }
+    picture_reply = "127"
+    if Entity.ProfilePicture("Profile").asset_path != "assets/entity/abstract-jade.webp" { return 5 }
+    profile_available = false
+    if Entity.ProfilePicture("Profile").asset_path != "" { return 6 }
+    return 42
+}

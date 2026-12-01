@@ -11,6 +11,7 @@ ShopStatistics :: #import, file "shop/reward_statistics_screen.tsx";
 Guide :: #import, file "guide/guide_screen.tsx";
 Profile :: #import, file "profile/profile_state.zi";
 Modal :: #import "kryon/modal";
+Box :: #import "kryon/tsx/box";
 Context :: #import "kryon/app_context";
 #import "kryon/control_props";
 #import "kryon/session";
@@ -125,6 +126,9 @@ Draw :: (current: Session, area: Rectangle, dark: bool) {
     Frames.BeginFrame(current, area, dark)
     #if #defined(KRYON_HOSTED_UI) {
         defer { Context.AppKeyboard(KeyboardFocused()) }
+    }
+    if Profile.visible {
+        Box.Box(.{.session = current, .props = .{.bounds = area, .fill = Frames.canvas_color}})
     }
     if Frames.status != .Ok {
         Frames.guide_visible = false

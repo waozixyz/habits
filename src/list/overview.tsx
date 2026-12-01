@@ -8,7 +8,12 @@ import * as NativeText from "kryon/text";
 import { TextAlign } from "kryon/text_align";
 import { Box } from "kryon/tsx/box";
 import { Text } from "kryon/tsx/text";
-import { HabitRowOffset, HabitTableLayout, HabitTableLayoutFor } from "./layout.zi";
+import {
+    HabitRowOffset,
+    HabitTableLayout,
+    HabitTableLayoutFor,
+    HabitTableResizeInvariant
+} from "./layout.zi";
 import { Fill } from "./visuals.tsx";
 import { TableHeader, NameResize, Row, RowDetail } from "./rows.tsx";
 import { DeactivatedRow, InactiveHeader, Drop } from "./drag.tsx";
@@ -278,7 +283,16 @@ export function Overview(): void {
         return;
     }
     TableHeader(table_x + pad + layout.name_width, list_y, layout, header_height);
-    NameResize(table_x + pad + layout.name_width, list_y, header_height, layout.name_width);
+    if (
+        list_state.name_resizing ||
+        !HabitTableResizeInvariant(
+            s32(scrolled.content.width) - pad * s32(2),
+            Model.Scale(Model.LIST_NAME_MAXIMUM_WIDTH),
+            Model.Scale(Model.LIST_DAY_MAX_WIDTH)
+        )
+    ) {
+        NameResize(table_x + pad + layout.name_width, list_y, header_height, layout.name_width);
+    }
     Fill(
         Shared.Bounds(x, rows_y, width, Model.Hairline()),
         0.0,

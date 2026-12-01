@@ -282,6 +282,7 @@
     "habit_entity_profile": "Entity プロフィール",
     "habit_entity_unavailable": "Entity は利用できません。",
     "habit_entity_open_failed": "Entity プロフィールを開けませんでした。",
+    "habit_sync_unavailable": "習慣の同期を利用できません",
     "habit_start_failed": "習慣を起動できませんでした。"
   },
   "achievements": {

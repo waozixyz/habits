@@ -3102,7 +3102,7 @@ catalog_7: [32]Translation = .[
     ]},
 ];
 
-catalog_8: [27]Translation = .[
+catalog_8: [28]Translation = .[
     Translation.{.key = "habit_stats_hourly_title", .text = string.[
         "Activity by hour",
         "Actividad por hora",
@@ -3414,6 +3414,18 @@ catalog_8: [27]Translation = .[
         "Entity プロフィールを開けませんでした。",
         "Entity 프로필을 열 수 없습니다.",
         "无法打开 Entity 个人资料。",
+    ]},
+    Translation.{.key = "habit_sync_unavailable", .text = string.[
+        "Habit sync unavailable",
+        "Sincronización de hábitos no disponible",
+        "Synchronizace návyků není dostupná",
+        "Gewohnheiten können nicht synchronisiert werden",
+        "Synchronisation des habitudes indisponible",
+        "Sincronização de hábitos indisponível",
+        "Синхронизация привычек недоступна",
+        "習慣の同期を利用できません",
+        "습관 동기화를 사용할 수 없습니다",
+        "无法同步习惯",
     ]},
     Translation.{.key = "habit_start_failed", .text = string.[
         "Could not start Habits.",

@@ -10,6 +10,7 @@ import { Press } from "kryon/tsx/press";
 import { Circle as FilledCircle } from "kryon/tsx/shape";
 import { SvgIcon } from "kryon/tsx/svg_icon";
 import { Text } from "kryon/tsx/text";
+import { WidgetPaletteRestore, WidgetPaletteUse } from "kryon/widget_palette";
 import { Circle } from "./visuals.tsx";
 
 export function HabitIcon(index: s32, bounds: Rectangle): void {
@@ -107,6 +108,17 @@ export function DayDot(
     }
     if (show_count) {
         let count_text = Shared.Number(s64(count));
+        let scoped = false;
+        if (complete) {
+            let ink = Model.TextOn(accent);
+            scoped = WidgetPaletteUse(
+                list_state.session,
+                {
+                    text: (u32(ink.r) << u32(24)) | (u32(ink.g) << u32(16)) |
+                    (u32(ink.b) << u32(8)) | u32(ink.a)
+                }
+            );
+        }
         <Text
             session={list_state.session}
             props={{
@@ -123,12 +135,14 @@ export function DayDot(
                     radius + Model.Scale(4n),
                     Model.Scale(8n)
                 ),
-                class_name: complete ? Model.InkClass(accent) : 0n,
                 align: TextAlign.TextAlignCenter,
                 vertical_align: TextAlign.TextAlignCenter,
                 wrap: NativeText.Wrap.TextWrapNone
             }}
         />;
+        if (scoped) {
+            WidgetPaletteRestore(list_state.session);
+        }
     }
 }
 
