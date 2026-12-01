@@ -9,7 +9,8 @@ outputs and point diagnostics to the authored TypeScript.
 
 ## Current state
 
-Habits has 20 `.tsx` screens, 52 `.zi` modules and 8 `.zi` behavior tests.
+Habits has 20 `.tsx` screens, 3 `.ts` modules, 49 `.zi` modules and 8 `.zi`
+behavior tests.
 The screens pass the Ziran 0.10.x TypeScript checker without `nativeInit`:
 components take partial native props as JSX, and records built outside JSX
 are complete literals. Habits pins Ziran 0.10.5 with Kryon, Plot and Entity
@@ -20,11 +21,10 @@ revisions whose TSX adapters take `NativeSlice` props, so `ziran check
 runtime, so its output cannot become authored Habits code. Conversion uses a
 new zi2ts mode that writes the native TypeScript dialect from checked ZIR, as
 `zi2go` writes Go. It is developed in the Ziran checkout and lands through
-the Ziran gate. `list/layout.zi`, `shared/coin_color.zi` and `model/rules.zi`
-convert with it: Habits passes its check, tests and both bundles with them
-as `.ts`, and all three reproduce byte-identically through `ts2zi` and
-back. 19 of the 52 modules export today. Ziran master adds the spellings
-they use (module constants, `NativeArray<T, N>`, numeric enums,
+the Ziran gate. `list/layout`, `shared/coin_color` and `model/rules` are
+converted with it; all three reproduce byte-identically through `ts2zi` and
+back. 34 of the 52 original modules export today. Ziran master adds the
+spellings they use (module constants, `NativeArray<T, N>`, numeric enums,
 `nativeZero<T>()`, `ProgramExport`, `nativeDefined`, `try/finally` for
 `defer` and `NativePtr<T>`), and Habits checks them after the next Ziran
 release.
@@ -46,8 +46,7 @@ release.
    move its top-level `#if` declarations into the package configuration.
    Have `AppTextFromCString` take a byte slice instead of a pointer and
    length.
-2. Convert in groups as the exporter covers them: `list/layout.zi`,
-   `shared/coin_color.zi` and `model/rules.zi` first, then the habit rules and
+2. Convert in groups as the exporter covers them: the habit rules and
    models, then frame and screen state, and last the endpoints, document
    store, entry points, locale catalog and behavior tests.
 

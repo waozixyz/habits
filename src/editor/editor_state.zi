@@ -21,7 +21,7 @@ TextField :: #import "kryon/text_field";
 #import "habit_icons";
 #import, file "../model/link_rules.zi";
 #import "habit_coins";
-#import, file "../shared/coin_color.zi";
+#import, file "../shared/coin_color.ts";
 #import "habit_schedule";
 #import "habit_questions";
 

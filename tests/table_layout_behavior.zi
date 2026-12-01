@@ -1,4 +1,4 @@
-#import, file "../src/list/layout.zi";
+#import, file "../src/list/layout.ts";
 
 Answer :: () -> s32 {
     // A phone keeps the days at their smallest; the name column gets the rest.

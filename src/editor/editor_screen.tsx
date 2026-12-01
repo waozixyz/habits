@@ -6,7 +6,7 @@ import * as Shared from "../shared/surface.zi";
 // it is tracked (how hard it is and the coins a done day earns, counting or
 // measuring spans, linked practices, and the questions it asks when a day is
 // done).
-import { HabitsCoinColor } from "../shared/coin_color.zi";
+import { HabitsCoinColor } from "../shared/coin_color";
 import * as Coins from "habit_coins";
 import * as Model from "./editor_state.zi";
 import { HABIT_ICON_LETTER, HabitIconShape } from "habit_icons";

@@ -13,7 +13,7 @@ import {
     HabitTableLayout,
     HabitTableLayoutFor,
     HabitTableResizeInvariant
-} from "./layout.zi";
+} from "./layout";
 import { Fill } from "./visuals";
 import { TableHeader, NameResize, Row, RowDetail } from "./rows";
 import { DeactivatedRow, InactiveHeader, Drop } from "./drag";

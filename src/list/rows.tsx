@@ -8,7 +8,7 @@ import * as NativeText from "kryon/text";
 import { TextAlign } from "kryon/text_align";
 import { Button } from "kryon/tsx/button";
 import { Text } from "kryon/tsx/text";
-import { HabitTableLayout } from "./layout.zi";
+import { HabitTableLayout } from "./layout";
 import { Fill, PressButton, FigureCard } from "./visuals";
 import { HabitIcon, DayCell } from "./marks";
 

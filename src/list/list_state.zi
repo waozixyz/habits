@@ -23,8 +23,8 @@ OwnedText :: #import "std/vec";
 #import "habit_model_types";
 #import "habit_icons";
 #import "habit_date";
-#import, file "../shared/coin_color.zi";
-#import, file "layout.zi";
+#import, file "../shared/coin_color.ts";
+#import, file "layout.ts";
 
 using ButtonState;
 list: HabitsListFrame;

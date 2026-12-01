@@ -1,4 +1,4 @@
-Rules :: #import, file "rules.zi";
+Rules :: #import, file "rules.ts";
 
 editor_name: [HABIT_NAME_SIZE]u8;
 editor_description: [HABIT_DESCRIPTION_SIZE]u8;
