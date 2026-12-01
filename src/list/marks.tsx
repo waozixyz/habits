@@ -39,18 +39,28 @@ export function HabitIcon(index: s32, bounds: Rectangle): void {
         />;
         return;
     }
+    let ink = Model.TextOn(row.color);
+    let scoped = WidgetPaletteUse(
+        list_state.session,
+        {
+            text: (u32(ink.r) << u32(24)) | (u32(ink.g) << u32(16)) |
+            (u32(ink.b) << u32(8)) | u32(ink.a)
+        }
+    );
     <Text
         session={list_state.session}
         props={{
             bounds: bounds,
             text: Model.FirstLetter(row.name),
             size: list_state.font,
-            class_name: Model.InkClass(row.color),
             align: TextAlign.TextAlignCenter,
             vertical_align: TextAlign.TextAlignCenter,
             wrap: NativeText.Wrap.TextWrapNone
         }}
     />;
+    if (scoped) {
+        WidgetPaletteRestore(list_state.session);
+    }
 }
 
 export function DayDot(

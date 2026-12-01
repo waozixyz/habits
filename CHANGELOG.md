@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Restore the summary actions row, header padding and avatar ink.
 - Align Habits controls, improve counter contrast, and show the correct standalone profile picture.
 - Restore the original icon order for habits linked to multiple activities.
 - Match the host theme when Habits is embedded.
