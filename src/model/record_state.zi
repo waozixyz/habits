@@ -13,7 +13,9 @@ Dates :: #import "std/date_parse";
 Number :: #import "std/number_text";
 Theme :: #import "kryon/theme";
 Context :: #import "kryon/app_context";
-#if !#defined(KRYON_HOSTED_UI) {
+#if #defined(KRYON_HOSTED_UI) {
+    HostTheme :: #import "kryon/app_theme";
+} else {
     Keys :: #import "kryon/tree_input";
     KeyInput :: #import "kryon/key_input";
     Clipboard :: #import "kryon/system_clipboard";
@@ -490,6 +492,14 @@ UpdateClock :: () {
     minute = MinuteAt(now)
 }
 
+FrameColor :: (name: string, base: Color) -> Color {
+    #if #defined(KRYON_HOSTED_UI) {
+        return HostTheme.AppThemeColor(name, base)
+    } else {
+        return StyleTokenColorOr(name, base)
+    }
+}
+
 BeginFrame :: (current: Session, area: Rectangle, dark: bool) {
     session = current
     bounds = area
@@ -499,12 +509,12 @@ BeginFrame :: (current: Session, area: Rectangle, dark: bool) {
     font = cast(s32)theme.metrics.text_body
     small_font = cast(s32)theme.metrics.text_sm
     palette := Theme.CurrentPalette()
-    text_color = StyleTokenColorOr("text", ColorFromPacked(palette.foreground))
-    surface_color = StyleTokenColorOr("surface", ColorFromPacked(palette.surface))
-    canvas_color = StyleTokenColorOr("canvas", ColorFromPacked(palette.background))
-    accent_color = StyleTokenColorOr("accent", ColorFromPacked(palette.accent))
-    border_color = StyleTokenColorOr("border", ColorFromPacked(palette.border))
-    coin_color = StyleTokenColorOr("highlight", ifx dark then Color.{245, 204, 98, 255}
+    text_color = FrameColor("text", ColorFromPacked(palette.foreground))
+    surface_color = FrameColor("surface", ColorFromPacked(palette.surface))
+    canvas_color = FrameColor("canvas", ColorFromPacked(palette.background))
+    accent_color = FrameColor("accent", ColorFromPacked(palette.accent))
+    border_color = FrameColor("border", ColorFromPacked(palette.border))
+    coin_color = FrameColor("highlight", ifx dark then Color.{245, 204, 98, 255}
         else Color.{122, 80, 11, 255})
     Load()
     if status == .Ok && !snapshot.initialized && snapshot.habits.count == 0 &&
