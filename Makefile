@@ -3,7 +3,7 @@
 ZIRAN ?= ziran
 PACKAGE_FLAGS ?= --locked
 BUNDLE ?= $(abspath build/habits.zx)
-ZI2ZX ?= $(dir $(shell command -v $(ZIRAN)))zi2zx
+ZI2ZX ?= $(shell $(ZIRAN) pkg path ziran $(PACKAGE_FLAGS))/build/bin/zi2zx
 SOURCES := $(shell rg --files src assets)
 ENTITY_PLATFORM := linux-x86_64-gnu
 CACHE := build/.ziran
