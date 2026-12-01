@@ -111,9 +111,9 @@ DrawEditConfirmation :: (current: Session, deleting: bool) {
     result := EditDialogs.HabitEditorDialog(EditDialogs.HabitEditorDialogProps.{
         .session = current,
         .deleting = deleting,
-        .title = Frames.Locale(ifx deleting then "habit_delete_title" else "habit_unsaved_title"),
-        .message = Frames.Locale(ifx deleting then "habit_delete_message" else "habit_unsaved_message"),
-        .keep_editing = Frames.Locale("habit_keep_editing"),
+        .title = Frames.Locale(ifx deleting then "delete_title" else "unsaved_title"),
+        .message = Frames.Locale(ifx deleting then "delete_message" else "unsaved_message"),
+        .keep_editing = Frames.Locale("keep_editing"),
         .save = Frames.Locale("save_button"),
         .discard = Frames.Locale("discard_button"),
         .cancel = Frames.Locale("cancel_button"),
@@ -137,7 +137,7 @@ Draw :: (current: Session, area: Rectangle, dark: bool) {
             Frames.ListOverview()
             List.HabitsListView()
         } else {
-            unused Notice(current, Frames.Locale("habit_records_unavailable"), "habits.v1.records.read")
+            unused Notice(current, Frames.Locale("records_unavailable"), "habits.v1.records.read")
         }
         return
     }
@@ -175,7 +175,7 @@ Draw :: (current: Session, area: Rectangle, dark: bool) {
         }
     }
     if Frames.link_notice {
-        if Notice(current, Frames.Locale("habit_links_unavailable"), "habits.v1.links.read") {
+        if Notice(current, Frames.Locale("links_unavailable"), "habits.v1.links.read") {
             Frames.link_notice = false
         }
     } else if Frames.write_status != .Ok && Notice(current, Frames.Locale("results_write_failed"), "") {

@@ -521,8 +521,8 @@ BeginFrame :: (current: Session, area: Rectangle, dark: bool) {
     record_store.commit != null {
         // Seed Meditation on a fresh profile.
         seed := Records.HabitsHabitRecord.[.{.id = "meditation",
-            .name = Locale("habit_default_meditation_name"),
-            .description = Locale("habit_default_meditation_description"),
+            .name = Locale("default_meditation_name"),
+            .description = Locale("default_meditation_description"),
             .color_r = 126, .color_g = 183, .color_b = 230, .sync_mode = 1,
             .sync_activity = HABIT_LINK_DEFAULT_PRACTICES, .counter_target = 1,
             .reminder_hour = -1, .coins_from = today, .updated_at = now}]

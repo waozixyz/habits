@@ -75,7 +75,7 @@ CurrentCountLabel :: () -> string {
 
 CounterTargetLabel :: () -> string {
     out: Vec(u8)
-    BuilderPrint(*out, "%  %", ViewData.Locale("habit_counter_target"), frame.target)
+    BuilderPrint(*out, "%  %", ViewData.Locale("counter_target"), frame.target)
     return BuilderFinish(out)
 }
 

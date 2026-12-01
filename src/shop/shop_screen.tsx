@@ -112,7 +112,7 @@ function NameField(bounds: Rectangle): boolean {
             key: NativeLayout.KeyHash("habits/shop/name"),
             bounds: bounds,
             value: shop_state.name,
-            placeholder: Model.Locale("habit_shop_name_placeholder"),
+            placeholder: Model.Locale("shop_name_placeholder"),
             focused: shop_state.name_focused,
             focus_id: 8411n,
             max_bytes: HABIT_REWARD_NAME_SIZE - 1n,
@@ -281,7 +281,7 @@ function BalanceCard(x: s32, y: s32, width: s32): s32 {
         session={shop_state.session}
         props={{
             bounds: Shared.Bounds(text_x, y + Model.Scale(54n), text_w, Model.Scale(24n)),
-            text: Model.Locale("habit_shop_balance_label"),
+            text: Model.Locale("shop_balance_label"),
             size: shop_state.small_font,
             class_name: shop_state.muted_class,
             wrap: NativeText.Wrap.TextWrapEllipsis
@@ -298,7 +298,7 @@ function DailyCard(x: s32, y: s32, width: s32): s32 {
             session={shop_state.session}
             props={{
                 bounds: Shared.Bounds(x, y, width, height),
-                text: Model.Locale("habit_shop_daily_claimed"),
+                text: Model.Locale("shop_daily_claimed"),
                 class_name: shop_state.muted_class,
                 align: TextAlign.TextAlignCenter,
                 vertical_align: TextAlign.TextAlignCenter,
@@ -308,7 +308,7 @@ function DailyCard(x: s32, y: s32, width: s32): s32 {
         return height;
     }
     let label = Model.Filled(
-        Model.Locale("habit_shop_daily_claim"),
+        Model.Locale("shop_daily_claim"),
         Shared.Number(s64(HabitDailyRewardCoins(shop_state.daily_day)))
     );
     if (
@@ -347,7 +347,7 @@ function BorrowRow(x: s32, y: s32, width: s32): s32 {
         session={shop_state.session}
         props={{
             bounds: Shared.Bounds(inner_x, field_y, label_w, field_h),
-            text: Model.Locale("habit_shop_borrow_label"),
+            text: Model.Locale("shop_borrow_label"),
             class_name: shop_state.muted_class,
             vertical_align: TextAlign.TextAlignCenter,
             wrap: NativeText.Wrap.TextWrapEllipsis
@@ -480,7 +480,7 @@ function RewardRow(index: s32, x: s32, y: s32, width: s32): s32 {
     let stacked = Model.RewardStacked(reward, width);
     Card(Shared.Bounds(x, y, width, height), index === 0n ? "inbe/habits/shop/first-reward" : "");
     let pad = Model.Scale(Model.SHOP_CARD_PADDING);
-    let buy_label = Model.Locale("habit_shop_buy_button");
+    let buy_label = Model.Locale("shop_buy_button");
     let buy_w = Model.RewardBuyWidth();
     let price = Shared.Number(s64(reward.price));
     let price_w = Model.CoinAmountWidth(price, shop_state.font);
@@ -558,7 +558,7 @@ function RewardIconChooser(bounds: Rectangle): void {
             props={{
                 id: 8425n,
                 bounds: bounds,
-                label: Model.Locale("habit_icon_label"),
+                label: Model.Locale("icon_label"),
                 icon_shape:
                     RewardIconAsset(shop_state.icon).count > 0n
                         ? ""
@@ -634,7 +634,7 @@ function Form(x: s32, y: s32, width: s32): void {
     let inner_x = x + pad;
     let inner_w = width - pad * 2n;
     let row_y = y + pad;
-    let title_text = Model.Locale(editing ? "habit_shop_edit_title" : "habit_shop_add_title");
+    let title_text = Model.Locale(editing ? "shop_edit_title" : "shop_add_title");
     let strong = Shared.NewStrong();
     nativeSet(strong, 0n, { start: 0n, end: s32(title_text.count) });
     <Text
@@ -659,7 +659,7 @@ function Form(x: s32, y: s32, width: s32): void {
         row_y += Model.IconGridHeight(inner_w) + Model.Scale(10n);
     }
     // Price − [n] + with a coin, then Add or Save at the row's end.
-    let label = Model.Locale("habit_shop_price_label");
+    let label = Model.Locale("shop_price_label");
     let label_w = Model.Width(label, shop_state.font) + Model.Scale(10n);
     <Text
         session={shop_state.session}
@@ -786,7 +786,7 @@ function ActivityHeader(x: s32, y: s32, width: s32): s32 {
         Model.Scale(44n),
         Model.Scale(44n)
     );
-    let stats_label = Model.Locale("habit_shop_stats_title");
+    let stats_label = Model.Locale("shop_stats_title");
     if (
         <Button
             session={shop_state.session}
@@ -824,8 +824,8 @@ function ShopPage(): void {
         x,
         s32(bounds.y),
         width,
-        Model.Locale("habit_shop_title"),
-        Model.Locale("habit_shop_subtitle")
+        Model.Locale("shop_title"),
+        Model.Locale("shop_subtitle")
     );
     if (top < 0n) {
         shop_state.name_focused = false;
@@ -837,9 +837,9 @@ function ShopPage(): void {
     let row_gap = Model.Scale(Model.SHOP_ROW_GAP);
     // The scroll bar takes the right edge; the cards stop short of it.
     let content_width = width - Model.Scale(Model.SHOP_SCROLLBAR_ROOM);
-    let rewards_title = Model.Locale("habit_shop_rewards_title");
+    let rewards_title = Model.Locale("shop_rewards_title");
     let title_h = Model.SectionTitleHeight(rewards_title, content_width);
-    let empty_text = Model.Locale("habit_shop_empty");
+    let empty_text = Model.Locale("shop_empty");
     let list_h: s32 = s32(0n);
     for (let index = s32(0n); index < shop_state.reward_count; index += s32(1)) {
         list_h += Model.RewardMainHeight(ViewData.ReadHabitReward(index), content_width) + row_gap;
@@ -944,7 +944,7 @@ function BuyDialog(): void {
         session={shop_state.session}
         props={{
             key: NativeLayout.KeyHash("inbe/habits/shop/buy"),
-            title: Model.Locale("habit_shop_buy_title"),
+            title: Model.Locale("shop_buy_title"),
             width: width,
             height: Model.Scale(250n),
             scale: shop_state.scale
@@ -985,7 +985,7 @@ function BuyDialog(): void {
                 session={shop_state.session}
                 props={{
                     bounds: Shared.Bounds(x, y, inner_w, Model.Scale(24n)),
-                    text: Model.Filled(Model.Locale("habit_shop_buy_left"), Shared.Coins(left)),
+                    text: Model.Filled(Model.Locale("shop_buy_left"), Shared.Coins(left)),
                     size: shop_state.small_font,
                     class_name: shop_state.muted_class,
                     wrap: NativeText.Wrap.TextWrapEllipsis
@@ -1014,7 +1014,7 @@ function BuyDialog(): void {
                         half,
                         Model.Scale(42n)
                     ),
-                    label: Model.Locale("habit_shop_buy_button"),
+                    label: Model.Locale("shop_buy_button"),
                     tone: ButtonTone.ButtonToneAccent,
                     emphasis: ButtonEmphasis.ButtonEmphasisFilled,
                     fit_content: true,

@@ -121,13 +121,13 @@ test: locale-check $(BEHAVIOR_TESTS)
 		echo "PASS $$test"; \
 	done
 
-$(CACHE)/tests/habit_form_behavior.zx: TEST_BUNDLE_FLAGS := --module-path tests --define KRYON_HOSTED_UI \
-    --bind kryon__app_context:AppAreaInputHost=habit_form_behavior:AppAreaInputHost \
-    --bind kryon__app_context:AppFieldInputHost=habit_form_behavior:AppFieldInputHost
+$(CACHE)/tests/form_behavior.zx: TEST_BUNDLE_FLAGS := --module-path tests --define KRYON_HOSTED_UI \
+    --bind kryon__app_context:AppAreaInputHost=form_behavior:AppAreaInputHost \
+    --bind kryon__app_context:AppFieldInputHost=form_behavior:AppFieldInputHost
 
-$(CACHE)/tests/habit_profile_picture_behavior.zx: TEST_BUNDLE_FLAGS := --module-path tests --define KRYON_HOSTED_UI \
-    --bind kryon__app_context:AppSupportsHost=habit_profile_picture_behavior:AppSupportsHost \
-    --bind kryon__app_context:AppServiceHost=habit_profile_picture_behavior:AppServiceHost
+$(CACHE)/tests/profile_picture_behavior.zx: TEST_BUNDLE_FLAGS := --module-path tests --define KRYON_HOSTED_UI \
+    --bind kryon__app_context:AppSupportsHost=profile_picture_behavior:AppSupportsHost \
+    --bind kryon__app_context:AppServiceHost=profile_picture_behavior:AppServiceHost
 
 $(CACHE)/tests/%.zx: tests/%.zi Makefile ziran.toml ziran.lock $(SOURCES)
 	mkdir -p $(dir $@)

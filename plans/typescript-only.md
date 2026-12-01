@@ -41,22 +41,21 @@ release.
 
 ## Habits work
 
-1. Drop the `habit_`/`habits_` prefix from test names and locale keys, after
-   the account-sync work lands.
-2. Give the `model/frames.zi` family explicit imports for the package-scope
+1. Give the `model/frames.zi` family explicit imports for the package-scope
    names it uses (`HABIT_*` capacities, `FrameText`, the frame records), and
    move its top-level `#if` declarations into the package configuration.
    Have `AppTextFromCString` take a byte slice instead of a pointer and
    length.
-3. Convert in groups as the exporter covers them: `list/layout.zi`,
+2. Convert in groups as the exporter covers them: `list/layout.zi`,
    `shared/coin_color.zi` and `model/rules.zi` first, then the habit rules and
    models, then frame and screen state, and last the endpoints, document
    store, entry points, locale catalog and behavior tests.
 
 Keep module and export names (the package's `[exports]` upstream contract),
 `HabitsMain` and `CanvasAppMain`, action codes, service endpoints, document
-keys, serialized field values, locale keys, conditional builds
-(`KRYON_HOSTED_UI`, `PLATFORM_WEB`), fixed-size arrays and enum values stable.
+keys, serialized field values, the locale key Inner Breeze passes by name
+(`habit_link_diary`), conditional builds (`KRYON_HOSTED_UI`, `PLATFORM_WEB`),
+fixed-size arrays and enum values stable.
 After each group, run locale validation, `make test`, `make build-bundle`,
 `make build-embedded`, `make native`, and `make web` with the locked
 toolchain, check standalone and embedded Habits on a private display, and

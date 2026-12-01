@@ -117,13 +117,13 @@ function LitDay(bounds: Rectangle, label: string): void {
 function WeekdayButtons(x: s32, y: s32, width: s32): s32 {
     const edit_state = Model.CurrentEditor();
     let days: [string, string, string, string, string, string, string] = [
-        Model.Locale("habit_day_mon"),
-        Model.Locale("habit_day_tue"),
-        Model.Locale("habit_day_wed"),
-        Model.Locale("habit_day_thu"),
-        Model.Locale("habit_day_fri"),
-        Model.Locale("habit_day_sat"),
-        Model.Locale("habit_day_sun")
+        Model.Locale("day_mon"),
+        Model.Locale("day_tue"),
+        Model.Locale("day_wed"),
+        Model.Locale("day_thu"),
+        Model.Locale("day_fri"),
+        Model.Locale("day_sat"),
+        Model.Locale("day_sun")
     ];
     for (let day = s32(0n); day <= 6n; day += s32(1)) {
         let selected = Model.DaySelected(edit_state.weekdays, day);
@@ -191,7 +191,7 @@ function MonthDayButtons(x: s32, y: s32, width: s32): s32 {
             props={{
                 id: 7729n,
                 bounds: Shared.Bounds(x, y, width, Model.Scale(40n)),
-                label: Model.Locale("habit_month_last_day"),
+                label: Model.Locale("month_last_day"),
                 selected: last,
                 tone: last ? ButtonTone.ButtonToneAccent : ButtonTone.ButtonToneNeutral,
                 emphasis: last
@@ -212,8 +212,8 @@ function MonthDayButtons(x: s32, y: s32, width: s32): s32 {
 function Monthly(x: s32, y: s32, width: s32): s32 {
     const edit_state = Model.CurrentEditor();
     let options: [NativeSegmentedControl.SegmentOption, NativeSegmentedControl.SegmentOption] = [
-        { key: 0n, label: Model.Locale("habit_month_by_day"), disabled: false },
-        { key: 0n, label: Model.Locale("habit_month_by_weekday"), disabled: false }
+        { key: 0n, label: Model.Locale("month_by_day"), disabled: false },
+        { key: 0n, label: Model.Locale("month_by_weekday"), disabled: false }
     ];
     let selection = <SegmentedControl
         session={edit_state.session}
@@ -249,18 +249,18 @@ function Monthly(x: s32, y: s32, width: s32): s32 {
     }
     let control_width = Model.Scale(168n);
     RowLabel(
-        Model.Locale("habit_week_of_month_label"),
+        Model.Locale("week_of_month_label"),
         x,
         y,
         width - control_width - Model.Scale(8n)
     );
     let week_keys: [string, string, string, string, string, string] = [
-        "habit_week_first",
-        "habit_week_second",
-        "habit_week_third",
-        "habit_week_fourth",
-        "habit_week_fifth",
-        "habit_week_last"
+        "week_first",
+        "week_second",
+        "week_third",
+        "week_fourth",
+        "week_fifth",
+        "week_last"
     ];
     let weeks = Model.NewWeeks();
     for (let index = s32(0n); index <= 5n; index += s32(1)) {
@@ -313,18 +313,18 @@ function Yearly(x: s32, y: s32, width: s32): void {
         string,
         string
     ] = [
-        "habit_month_name_1",
-        "habit_month_name_2",
-        "habit_month_name_3",
-        "habit_month_name_4",
-        "habit_month_name_5",
-        "habit_month_name_6",
-        "habit_month_name_7",
-        "habit_month_name_8",
-        "habit_month_name_9",
-        "habit_month_name_10",
-        "habit_month_name_11",
-        "habit_month_name_12"
+        "month_name_1",
+        "month_name_2",
+        "month_name_3",
+        "month_name_4",
+        "month_name_5",
+        "month_name_6",
+        "month_name_7",
+        "month_name_8",
+        "month_name_9",
+        "month_name_10",
+        "month_name_11",
+        "month_name_12"
     ];
     let months = Model.NewMonths();
     for (let month = s32(0n); month <= 11n; month += s32(1)) {
@@ -353,7 +353,7 @@ function Yearly(x: s32, y: s32, width: s32): void {
                 width - month_width - gap,
                 Model.Scale(44n)
             ),
-            label: Model.Locale("habit_every_year"),
+            label: Model.Locale("every_year"),
             min: 1n,
             max: 31n,
             step: 1n,
@@ -490,23 +490,23 @@ function Routine(x: s32, y: s32, width: s32): void {
             session={edit_state.session}
             props={{
                 bounds: Shared.Bounds(x, y, width, hint_height),
-                text: Model.Locale("habit_formula_hint"),
+                text: Model.Locale("formula_hint"),
                 size: edit_state.small_font,
                 wrap: NativeText.Wrap.TextWrapAuto
             }}
         />;
         y += hint_height + Model.Scale(8n);
         if (!Model.FormulaValid()) {
-            Label(Model.Locale("habit_formula_invalid"), x, y, width, Model.Scale(24n));
+            Label(Model.Locale("formula_invalid"), x, y, width, Model.Scale(24n));
             y += Model.Scale(28n);
         }
     }
     if (edit_state.repeat === Habit.HABIT_REPEAT_NONE) {
         return;
     }
-    RowLabel(Model.Locale("habit_reminder_label"), x, y, width - Model.Scale(144n));
+    RowLabel(Model.Locale("reminder_label"), x, y, width - Model.Scale(144n));
     let hours = Model.NewHours();
-    nativeAt(hours, 0n).label = Model.Locale("habit_reminder_off");
+    nativeAt(hours, 0n).label = Model.Locale("reminder_off");
     for (let hour = s32(0n); hour <= 23n; hour += s32(1)) {
         nativeAt(hours, hour + 1n).label = Model.ReminderHourLabel(hour);
     }
@@ -724,7 +724,7 @@ function Icons(x: s32, y: s32, width: s32): void {
 function Details(x: s32, y: s32, width: s32): void {
     const edit_state = Model.CurrentEditor();
     let label_height = Model.Scale(24n);
-    Label(Model.Locale("habit_name_label"), x, y, width, label_height);
+    Label(Model.Locale("name_label"), x, y, width, label_height);
     y += label_height + Model.Scale(4n);
     let name_bounds = Shared.Bounds(x, y, width, Model.Scale(44n));
     let was_focused = edit_state.name_focused;
@@ -732,7 +732,7 @@ function Details(x: s32, y: s32, width: s32): void {
         Model.EnsureVisible(name_bounds);
     }
     y += Model.Scale(54n);
-    Label(Model.Locale("habit_description_label"), x, y, width, label_height);
+    Label(Model.Locale("description_label"), x, y, width, label_height);
     y += label_height + Model.Scale(4n);
     let description_bounds = Shared.Bounds(x, y, width, Model.Scale(80n));
     was_focused = edit_state.description_focused;
@@ -740,13 +740,13 @@ function Details(x: s32, y: s32, width: s32): void {
         Model.EnsureVisible(description_bounds);
     }
     y += Model.Scale(90n);
-    Label(Model.Locale("habit_color_label"), x, y, width, label_height);
+    Label(Model.Locale("color_label"), x, y, width, label_height);
     y += label_height + Model.Scale(4n);
     Colors(x, y, width);
     let columns = Model.Columns(width);
     let colors: s32 = edit_state.more_colors ? 12n : 7n;
     y += ((colors + columns - 1n) / columns) * Model.Scale(44n) + Model.Scale(10n);
-    Label(Model.Locale("habit_icon_label"), x, y, width, label_height);
+    Label(Model.Locale("icon_label"), x, y, width, label_height);
     y += label_height + Model.Scale(4n);
     Icons(x, y, width);
 }
@@ -794,7 +794,7 @@ function CoinField(bounds: Rectangle): void {
 
 function Difficulty(x: s32, y: s32, width: s32): void {
     const edit_state = Model.CurrentEditor();
-    Label(Model.Locale("habit_difficulty_label"), x, y, width, Model.Scale(26n));
+    Label(Model.Locale("difficulty_label"), x, y, width, Model.Scale(26n));
     let options: [
         NativeSegmentedControl.SegmentOption,
         NativeSegmentedControl.SegmentOption,
@@ -841,7 +841,7 @@ function Difficulty(x: s32, y: s32, width: s32): void {
                 Model.Scale(30n)
             ),
             text: edit_state.custom_coins
-                ? Model.Locale("habit_coins_signed_hint")
+                ? Model.Locale("coins_signed_hint")
                 : Model.DifficultyEarns(edit_state.difficulty, edit_state.counter_enabled),
             size: edit_state.small_font,
             class_name: edit_state.muted_class,
@@ -851,7 +851,7 @@ function Difficulty(x: s32, y: s32, width: s32): void {
     />;
     y += Model.Scale(112n);
     Label(
-        Model.Locale("habit_custom_coins"),
+        Model.Locale("custom_coins"),
         x,
         y + Model.Scale(10n),
         width - Model.Scale(110n),
@@ -881,7 +881,7 @@ function Difficulty(x: s32, y: s32, width: s32): void {
     if (edit_state.custom_coins) {
         y += Model.Scale(52n);
         Label(
-            Model.Locale("habit_coins_per_occurrence"),
+            Model.Locale("coins_per_occurrence"),
             x,
             y + Model.Scale(10n),
             width - Model.Scale(128n),
@@ -1060,7 +1060,7 @@ function GoalBound(
             key: NativeLayout.KeyHash("habit/edit/goal-time") + u64(code),
             id: 7940n + code,
             bounds: Shared.Bounds(x, y, picker_width, Model.Scale(44n)),
-            label: Model.Locale(high ? "habit_goal_before" : "habit_goal_after"),
+            label: Model.Locale(high ? "goal_before" : "goal_after"),
             value: high ? question.goal_high : question.goal_low,
             now: edit_state.now,
             now_label: Model.Locale("statistics_now_label"),
@@ -1089,7 +1089,7 @@ function Goal(slot: s32, question: NativeRef<HabitsEditQuestion>, x: s32, y: s32
         return y;
     }
     let menu_width = Model.GoalMenuWidth(width);
-    RowLabel(Model.Locale("habit_goal_label"), x, y, width - menu_width - Model.Scale(8n));
+    RowLabel(Model.Locale("goal_label"), x, y, width - menu_width - Model.Scale(8n));
     let selected: s32 = s32(0n);
     for (let option = s32(0n); option < count; option += s32(1)) {
         if (nativeAt(kinds, option) === question.goal_kind) {
@@ -1132,7 +1132,7 @@ function Goal(slot: s32, question: NativeRef<HabitsEditQuestion>, x: s32, y: s32
                     Model.Scale(40n),
                     Model.Scale(44n)
                 ),
-                text: Model.Locale("habit_goal_and"),
+                text: Model.Locale("goal_and"),
                 align: TextAlign.TextAlignCenter,
                 vertical_align: TextAlign.TextAlignCenter
             }}
@@ -1150,8 +1150,8 @@ function Goal(slot: s32, question: NativeRef<HabitsEditQuestion>, x: s32, y: s32
 // is empty.
 function SpanLength(bound: s32, label: string, x: s32, y: s32, width: s32): s32 {
     const edit_state = Model.CurrentEditor();
-    let unit_width = Model.Width(Model.Locale("habit_unit_hours"), edit_state.font);
-    let minutes_unit = Model.Width(Model.Locale("habit_unit_minutes"), edit_state.font);
+    let unit_width = Model.Width(Model.Locale("unit_hours"), edit_state.font);
+    let minutes_unit = Model.Width(Model.Locale("unit_minutes"), edit_state.font);
     if (minutes_unit > unit_width) {
         unit_width = minutes_unit;
     }
@@ -1161,7 +1161,7 @@ function SpanLength(bound: s32, label: string, x: s32, y: s32, width: s32): s32 
     let fields_width = hours_width + unit_width + minutes_width + unit_width;
     RowLabel(label, x, y, width - fields_width - Model.Scale(8n));
     let field_x = x + width - fields_width;
-    let units: [string, string] = ["habit_unit_hours", "habit_unit_minutes"];
+    let units: [string, string] = ["unit_hours", "unit_minutes"];
     let parts = Model.NewParts();
     for (let part = s32(0n); part <= 1n; part += s32(1)) {
         let part_width = part === 0n ? hours_width : minutes_width;
@@ -1223,14 +1223,14 @@ function SpanGoal(x: s32, y: s32, width: s32): void {
         Habit.HABIT_GOAL_AT_MOST,
         Habit.HABIT_GOAL_BETWEEN
     ];
-    nativeAt(options, 0n).label = Model.Locale("habit_span_goal_any");
-    nativeAt(options, 1n).label = Model.Locale("habit_span_goal_shorter");
-    nativeAt(options, 2n).label = Model.Locale("habit_span_goal_longer");
-    nativeAt(options, 3n).label = Model.Locale("habit_goal_at_least");
-    nativeAt(options, 4n).label = Model.Locale("habit_goal_at_most");
-    nativeAt(options, 5n).label = Model.Locale("habit_goal_between");
+    nativeAt(options, 0n).label = Model.Locale("span_goal_any");
+    nativeAt(options, 1n).label = Model.Locale("span_goal_shorter");
+    nativeAt(options, 2n).label = Model.Locale("span_goal_longer");
+    nativeAt(options, 3n).label = Model.Locale("goal_at_least");
+    nativeAt(options, 4n).label = Model.Locale("goal_at_most");
+    nativeAt(options, 5n).label = Model.Locale("goal_between");
     let menu_width = Model.GoalMenuWidth(width);
-    RowLabel(Model.Locale("habit_goal_label"), x, y, width - menu_width - Model.Scale(8n));
+    RowLabel(Model.Locale("goal_label"), x, y, width - menu_width - Model.Scale(8n));
     let selected: s32 = s32(0n);
     for (let option = s32(0n); option <= 5n; option += s32(1)) {
         if (nativeAt(kinds, option) === edit_state.span_kind) {
@@ -1266,7 +1266,7 @@ function SpanGoal(x: s32, y: s32, width: s32): void {
         let low = SpanLength(
             0n,
             Model.Locale(
-                kind === Habit.HABIT_GOAL_BETWEEN ? "habit_goal_between" : "habit_goal_at_least"
+                kind === Habit.HABIT_GOAL_BETWEEN ? "goal_between" : "goal_at_least"
             ),
             x,
             y,
@@ -1281,7 +1281,7 @@ function SpanGoal(x: s32, y: s32, width: s32): void {
         let high = SpanLength(
             1n,
             Model.Locale(
-                kind === Habit.HABIT_GOAL_BETWEEN ? "habit_goal_and" : "habit_goal_at_most"
+                kind === Habit.HABIT_GOAL_BETWEEN ? "goal_and" : "goal_at_most"
             ),
             x,
             y,
@@ -1311,7 +1311,7 @@ function QuestionField(
             key: NativeLayout.KeyHash("habit/edit/question") + u64(index),
             bounds: bounds,
             value: question.text,
-            placeholder: Model.Locale("habit_question_placeholder"),
+            placeholder: Model.Locale("question_placeholder"),
             focused: focused,
             focus_id: 7720n + index,
             max_bytes: Habit.HABIT_QUESTION_TEXT_SIZE - 1n
@@ -1337,7 +1337,7 @@ function QuestionField(
 // question.
 function Questions(x: s32, y: s32, width: s32): void {
     const edit_state = Model.CurrentEditor();
-    Label(Model.Locale("habit_questions_label"), x, y + Model.Scale(12n), width, Model.Scale(28n));
+    Label(Model.Locale("questions_label"), x, y + Model.Scale(12n), width, Model.Scale(28n));
     y += Model.Scale(48n);
     let remove_width = Model.Scale(44n);
     let type_width = Model.Scale(160n);
@@ -1394,7 +1394,7 @@ function Questions(x: s32, y: s32, width: s32): void {
             Model.Ask(Habits.HABITS_EDIT_REMOVE_QUESTION, index);
         }
         RowLabel(
-            Model.Locale("habit_answer_as"),
+            Model.Locale("answer_as"),
             inner_x,
             y + Model.Scale(48n),
             inner_width - type_width - Model.Scale(8n)
@@ -1447,7 +1447,7 @@ function Questions(x: s32, y: s32, width: s32): void {
             props={{
                 id: 7760n,
                 bounds: Shared.Bounds(x, y, width, Model.Scale(44n)),
-                label: Model.Filled("+  %s", 0n, Model.Locale("habit_question_add")),
+                label: Model.Filled("+  %s", 0n, Model.Locale("question_add")),
                 disabled: edit_state.question_count >= Habit.HABIT_QUESTION_MAX,
                 tone: ButtonTone.ButtonToneNeutral,
                 emphasis: ButtonEmphasis.ButtonEmphasisSoft
@@ -1464,7 +1464,7 @@ function Tracking(x: s32, y: s32, width: s32): void {
     y += Model.Scale(Model.DifficultyHeight());
     let counter = RowToggle(
         7610n,
-        Model.Locale("habit_counter_mode"),
+        Model.Locale("counter_mode"),
         edit_state.counter_enabled,
         x,
         y,
@@ -1480,7 +1480,7 @@ function Tracking(x: s32, y: s32, width: s32): void {
     y += Model.Scale(52n);
     if (edit_state.counter_enabled) {
         Label(
-            Model.Locale("habit_counter_target"),
+            Model.Locale("counter_target"),
             x,
             y + Model.Scale(10n),
             width - Model.Scale(164n),
@@ -1521,7 +1521,7 @@ function Tracking(x: s32, y: s32, width: s32): void {
         }
         y += Model.Scale(52n);
     }
-    let span = RowToggle(7612n, Model.Locale("habit_span_mode"), edit_state.span, x, y, width);
+    let span = RowToggle(7612n, Model.Locale("span_mode"), edit_state.span, x, y, width);
     if (span.changed) {
         edit_state.span = span.value;
         if (span.value) {
@@ -1552,7 +1552,7 @@ function Tracking(x: s32, y: s32, width: s32): void {
             props={{
                 id: 7630n,
                 bounds: Shared.Bounds(x, y, width, Model.Scale(44n)),
-                label: Model.Filled("%s · %d", linked, Model.Locale("habit_link_practices")),
+                label: Model.Filled("%s · %d", linked, Model.Locale("link_practices")),
                 tone: ButtonTone.ButtonToneNeutral,
                 emphasis: ButtonEmphasis.ButtonEmphasisSoft
             }}
@@ -1571,7 +1571,7 @@ function Form(): void {
     let title = <TitleBar
         session={edit_state.session}
         props={{
-            title: Model.Locale(edit_state.is_new ? "habit_new_title" : "habit_edit_title"),
+            title: Model.Locale(edit_state.is_new ? "new_title" : "edit_title"),
             height: top,
             strong_title: true,
             bounds: Shared.Bounds(0n, 0n, edit_state.view_width, top),
@@ -1610,9 +1610,9 @@ function Form(): void {
             nativeDeref(edit_state).scroll = scrolled.scroll_offset;
             let y = s32(scrolled.content.y) + Model.Scale(8n);
             let titles: [string, string, string] = [
-                Model.Locale("habit_details_title"),
-                Model.Locale("habit_routine_title"),
-                Model.Locale("habit_tracking_title")
+                Model.Locale("details_title"),
+                Model.Locale("routine_title"),
+                Model.Locale("tracking_title")
             ];
             for (let section = s32(0n); section <= 2n; section += s32(1)) {
                 let body_width = width - Model.Scale(24n);
@@ -1690,7 +1690,7 @@ function Form(): void {
     if (edit_state.name_error !== 0n) {
         Label(
             Model.Locale(
-                edit_state.name_error === 1n ? "habit_name_required" : "habit_name_duplicate"
+                edit_state.name_error === 1n ? "name_required" : "name_duplicate"
             ),
             x,
             edit_state.view_height - footer + Model.Scale(8n),
@@ -1713,7 +1713,7 @@ function Form(): void {
                         delete_width,
                         Model.Scale(44n)
                     ),
-                    label: Model.Locale("habit_delete_button"),
+                    label: Model.Locale("delete_habit_button"),
                     tone: ButtonTone.ButtonToneDanger,
                     emphasis: ButtonEmphasis.ButtonEmphasisSoft
                 }}
@@ -1735,7 +1735,7 @@ function Form(): void {
                     action_width,
                     Model.Scale(44n)
                 ),
-                label: Model.Locale(edit_state.is_new ? "habit_create_button" : "save_button"),
+                label: Model.Locale(edit_state.is_new ? "create_button" : "save_button"),
                 tone: ButtonTone.ButtonToneAccent,
                 emphasis: ButtonEmphasis.ButtonEmphasisFilled
             }}
@@ -1757,7 +1757,7 @@ function PracticePicker(): void {
         session={edit_state.session}
         props={{
             key: NativeLayout.KeyHash("habit/edit/practices"),
-            title: Model.Locale("habit_link_practices"),
+            title: Model.Locale("link_practices"),
             width: width,
             height: Model.Scale(160n + edit_state.practice_count * 42n),
             scale: edit_state.scale
@@ -1767,7 +1767,7 @@ function PracticePicker(): void {
             let x = s32(content.x);
             let y = s32(content.y);
             let width = s32(content.width);
-            let hint = Model.Locale("habit_link_practices_hint");
+            let hint = Model.Locale("link_practices_hint");
             let hint_height = TextHeight(edit_state.session, {
                 text: hint,
                 size: edit_state.font,

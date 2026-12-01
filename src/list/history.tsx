@@ -171,7 +171,7 @@ export function Weekly(index: s32, x: s32, width: s32, top: s32, bottom: s32): v
                         props={{
                             id: 4500n,
                             bounds: Shared.Bounds(x, button_y, width, Model.Scale(42n)),
-                            label: Model.Locale("habit_load_more_button"),
+                            label: Model.Locale("load_more_button"),
                             tone: ButtonTone.ButtonToneNeutral,
                             emphasis: ButtonEmphasis.ButtonEmphasisSoft,
                             disabled: list_state.modal_active
@@ -254,18 +254,18 @@ export function Calendar(index: s32, x: s32, width: s32, top: s32): void {
         string,
         string
     ] = [
-        "habit_month_1",
-        "habit_month_2",
-        "habit_month_3",
-        "habit_month_4",
-        "habit_month_5",
-        "habit_month_6",
-        "habit_month_7",
-        "habit_month_8",
-        "habit_month_9",
-        "habit_month_10",
-        "habit_month_11",
-        "habit_month_12"
+        "month_1",
+        "month_2",
+        "month_3",
+        "month_4",
+        "month_5",
+        "month_6",
+        "month_7",
+        "month_8",
+        "month_9",
+        "month_10",
+        "month_11",
+        "month_12"
     ];
     <Text
         session={list_state.session}

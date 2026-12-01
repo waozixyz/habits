@@ -218,7 +218,7 @@ SectionTitleHeight :: (title: string, width: s32) -> s32 {
 // One reward: its symbol and name, which open it in the form, and its price
 // beside Buy, which needs the coins.
 RewardBuyWidth :: () -> s32 {
-    width := Width(Locale("habit_shop_buy_button"), shop.font) + Scale(36)
+    width := Width(Locale("shop_buy_button"), shop.font) + Scale(36)
     return ifx width < Scale(84) then Scale(84) else width
 }
 
@@ -254,7 +254,7 @@ IconGridHeight :: (width: s32) -> s32 {
 }
 
 ActionLabel :: () -> string {
-    return Locale(ifx Editing() then "save_button" else "habit_shop_add_button")
+    return Locale(ifx Editing() then "save_button" else "shop_add_button")
 }
 
 ActionWidth :: (label: string) -> s32 {
@@ -268,7 +268,7 @@ ActionWidth :: (label: string) -> s32 {
 // Whether the form's Add or Save goes on its own line at this width.
 FormWraps :: (width: s32) -> bool {
     inner_w := width - Scale(SHOP_FORM_PADDING) * 2
-    label_w := Width(Locale("habit_shop_price_label"), shop.font) + Scale(10)
+    label_w := Width(Locale("shop_price_label"), shop.font) + Scale(10)
     controls := label_w + Scale(44) + Scale(76) + Scale(44) + Scale(22) + Scale(16)
     return controls + ActionWidth(ActionLabel()) > inner_w
 }

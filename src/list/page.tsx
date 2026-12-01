@@ -22,8 +22,8 @@ function PageHeader(x: s32, y: s32, width: s32, title: string): s32 {
 function ViewSwitch(x: s32, width: s32, top: s32): s32 {
     const list_state = Model.CurrentList();
     let options: [NativeSegmentedControl.SegmentOption, NativeSegmentedControl.SegmentOption] = [
-        { key: 0n, label: Model.Locale("habit_focus_week"), disabled: false },
-        { key: 0n, label: Model.Locale("habit_focus_calendar"), disabled: false }
+        { key: 0n, label: Model.Locale("focus_week"), disabled: false },
+        { key: 0n, label: Model.Locale("focus_calendar"), disabled: false }
     ];
     let selection = <SegmentedControl
         session={list_state.session}

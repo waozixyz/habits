@@ -95,7 +95,7 @@ function TextAnswers(
             width,
             Model.Scale(Model.STATS_FIGURE_HEIGHT) + chart.recent_count * row_height
         ),
-        Model.Locale("habit_stats_answered"),
+        Model.Locale("stats_answered"),
         answered
     );
     let inset = Model.Scale(5n) + Model.Scale(Model.STATS_CARD_PADDING);
@@ -146,7 +146,7 @@ function Answers(x: s32, y: s32, width: s32): void {
     if (stats_state.question_count <= 0n || Model.ShownAnswers() <= 0n) {
         return;
     }
-    y += SectionTitle(Model.Locale("habit_stats_answers_title"), x, y, width) + Model.Scale(10n);
+    y += SectionTitle(Model.Locale("stats_answers_title"), x, y, width) + Model.Scale(10n);
     for (
         let chart_index = s32(1n);
         chart_index <= stats_state.question_count;
@@ -168,7 +168,7 @@ function Changes(x: s32, y: s32, width: s32): void {
     if (stats_state.change_count <= 0n) {
         return;
     }
-    y += SectionTitle(Model.Locale("habit_changes_title"), x, y, width) + Model.Scale(10n);
+    y += SectionTitle(Model.Locale("changes_title"), x, y, width) + Model.Scale(10n);
     let padding = Model.Scale(Model.STATS_CARD_PADDING);
     Card(x, y, width, Model.ChangeRowsHeight(width) + padding * 2n);
     let row_x = x + padding;
@@ -389,7 +389,7 @@ function CompletionTrends(x: s32, y: s32, width: s32): void {
                 plot_width + Model.Scale(16n),
                 bottom - top + Model.Scale(16n)
             ),
-            label: Model.Locale("habit_stats_answers_title"),
+            label: Model.Locale("stats_answers_title"),
             invisible: true,
             disabled: stats_state.modal_active
         }}
@@ -626,16 +626,16 @@ function SectionTitle(title: string, x: s32, y: s32, width: s32): s32 {
 function MoodPanel(x: s32, y: s32, width: s32): void {
     const stats_state = Model.CurrentStatistics();
     let gap = Model.Scale(Model.STATS_CARD_GAP);
-    y += SectionTitle(Model.Locale("habit_stats_mood_title"), x, y, width) + Model.Scale(10n);
+    y += SectionTitle(Model.Locale("stats_mood_title"), x, y, width) + Model.Scale(10n);
     let hundredths = s32(stats_state.mood_average * 100.0);
     const average_label = Model.MoodAverageLabel(hundredths);
     FigurePair(
         x,
         y,
         width,
-        Model.Locale("habit_stats_mood_average"),
+        Model.Locale("stats_mood_average"),
         average_label,
-        Model.Locale("habit_stats_mood_checkins"),
+        Model.Locale("stats_mood_checkins"),
         Shared.Number(s64(stats_state.mood_total))
     );
     let bars_height = Model.Scale(Model.STATS_MOOD_BARS_HEIGHT);
@@ -881,7 +881,7 @@ function HoldGraph(x: s32, y: s32, width: s32): void {
     }
     if (count <= 0n) {
         let empty = Model.Locale(
-            days === 31n ? "habit_stats_no_rounds_month" : "habit_stats_no_rounds_week"
+            days === 31n ? "stats_no_rounds_month" : "stats_no_rounds_week"
         );
         <Text
             session={stats_state.session}
@@ -1001,7 +1001,7 @@ function AnswerChart(chart_index: s32, chart: HabitsStatsChart, x: s32, y: s32, 
                 width - inset * 2n,
                 chart_height - inset * 2n
             ),
-            semantic_label: Model.Locale("habit_stats_answers_title"),
+            semantic_label: Model.Locale("stats_answers_title"),
             slots: Model.STATS_DAYS,
             min_value: low,
             max_value: high,
@@ -1023,8 +1023,8 @@ function AnswerChart(chart_index: s32, chart: HabitsStatsChart, x: s32, y: s32, 
 
 function Answer(chart_index: s32, chart: HabitsStatsChart, x: s32, y: s32, width: s32): void {
     y += SectionTitle(chart.title, x, y, width) + Model.Scale(10n);
-    let first_label = Model.Locale("habit_stats_average");
-    let second_label = Model.Locale("habit_stats_total");
+    let first_label = Model.Locale("stats_average");
+    let second_label = Model.Locale("stats_total");
     let first = "-";
     let second = "-";
     let answered = Model.Filled("%d/%d", chart.days, Model.STATS_DAYS);
@@ -1033,8 +1033,8 @@ function Answer(chart_index: s32, chart: HabitsStatsChart, x: s32, y: s32, width
         return;
     }
     if (chart.answer_type === Habit.HABIT_ANSWER_YES_NO) {
-        first_label = Model.Locale("habit_answer_yes");
-        second_label = Model.Locale("habit_stats_answered");
+        first_label = Model.Locale("answer_yes");
+        second_label = Model.Locale("stats_answered");
         second = answered;
         if (chart.answered > 0n) {
             let percent = (chart.yes * 100n + chart.answered / 2n) / chart.answered;
@@ -1044,7 +1044,7 @@ function Answer(chart_index: s32, chart: HabitsStatsChart, x: s32, y: s32, width
         if (chart.answer_type === Habit.HABIT_ANSWER_TIME) {
             first = Model.TimeText(s32((chart.average + 50n) / 100n));
             second = Model.TimeRangeLabel(chart.lowest, chart.highest);
-            second_label = Model.Locale("habit_stats_time_range");
+            second_label = Model.Locale("stats_time_range");
         } else {
             first = Model.DecimalText(chart.average);
             second = Shared.Number(chart.sum);
@@ -1052,7 +1052,7 @@ function Answer(chart_index: s32, chart: HabitsStatsChart, x: s32, y: s32, width
     }
     // With a goal, the second figure is how many were on target.
     if (chart.judged > 0n) {
-        second_label = Model.Locale("habit_stats_on_target");
+        second_label = Model.Locale("stats_on_target");
         second = Model.OnTargetText(chart);
     }
     FigurePair(x, y, width, first_label, first, second_label, second);
@@ -1070,19 +1070,19 @@ function Answer(chart_index: s32, chart: HabitsStatsChart, x: s32, y: s32, width
 function Spans(x: s32, y: s32, width: s32): void {
     const stats_state = Model.CurrentStatistics();
     let lengths = ViewData.ReadStatsChart(0n);
-    y += SectionTitle(Model.Locale("habit_stats_spans_title"), x, y, width) + Model.Scale(10n);
+    y += SectionTitle(Model.Locale("stats_spans_title"), x, y, width) + Model.Scale(10n);
     let first = "-";
     let second = "-";
-    let second_label = Model.Locale("habit_stats_longest");
+    let second_label = Model.Locale("stats_longest");
     if (lengths.point_count > 0n) {
         first = Model.SpanText(s32((lengths.average + 50n) / 100n));
         second = Model.SpanText(lengths.highest);
     }
     if (lengths.judged > 0n) {
-        second_label = Model.Locale("habit_stats_on_target");
+        second_label = Model.Locale("stats_on_target");
         second = Model.OnTargetText(lengths);
     }
-    FigurePair(x, y, width, Model.Locale("habit_stats_average"), first, second_label, second);
+    FigurePair(x, y, width, Model.Locale("stats_average"), first, second_label, second);
     y += Model.Scale(Model.STATS_FIGURE_HEIGHT) + Model.Scale(Model.STATS_CARD_GAP);
     AnswerChart(0n, lengths, x, y, width);
     y += Model.Scale(Model.STATS_CHART_HEIGHT) + Model.Scale(Model.STATS_CARD_GAP);
@@ -1096,9 +1096,9 @@ function Spans(x: s32, y: s32, width: s32): void {
         x,
         y,
         width,
-        Model.Locale("habit_stats_started"),
+        Model.Locale("stats_started"),
         started,
-        Model.Locale("habit_stats_ended"),
+        Model.Locale("stats_ended"),
         ended
     );
 }
@@ -1111,7 +1111,7 @@ function PageHeader(x: s32, y: s32, width: s32): s32 {
         Shared.Bounds(x, y, width, 0n),
         4300n,
         Model.CurrentStatistics().name,
-        Model.Locale("habit_statistics_title"),
+        Model.Locale("statistics_title"),
         false,
         Model.Locale("back_button")
     );
@@ -1119,7 +1119,7 @@ function PageHeader(x: s32, y: s32, width: s32): s32 {
 
 function HourlyActivity(x: s32, y: s32, width: s32): void {
     const stats = Model.CurrentStatistics();
-    const title = Model.Locale("habit_stats_hourly_title");
+    const title = Model.Locale("stats_hourly_title");
     y += SectionTitle(title, x, y, width) + Model.Scale(10n);
     if (stats.hourly_activity.total === 0n) {
         let height = Model.Scale(74n);
@@ -1129,7 +1129,7 @@ function HourlyActivity(x: s32, y: s32, width: s32): void {
             session={stats.session}
             props={{
                 bounds: Shared.Bounds(x + padding, y, width - 2n * padding, height),
-                text: Model.Locale("habit_stats_hourly_empty"),
+                text: Model.Locale("stats_hourly_empty"),
                 class_name: stats.muted_class,
                 vertical_align: TextAlign.TextAlignCenter
             }}
@@ -1192,7 +1192,7 @@ function Content(x: s32, y: s32, width: s32): void {
             width,
             Model.Locale("tab_habits"),
             Shared.Number(s64(stats_state.habit_count)),
-            Model.Locale("habit_stats_last_30_days"),
+            Model.Locale("stats_last_30_days"),
             Shared.Number(s64(stats_state.last_30_done))
         );
     } else {
@@ -1200,9 +1200,9 @@ function Content(x: s32, y: s32, width: s32): void {
             x,
             y,
             width,
-            Model.Locale("habit_stats_current_streak"),
+            Model.Locale("stats_current_streak"),
             Model.DayCountText(stats_state.current_streak),
-            Model.Locale("habit_stats_last_30_days"),
+            Model.Locale("stats_last_30_days"),
             Model.Filled("%d/%d", stats_state.last_30_done, stats_state.last_30_due)
         );
     }
@@ -1210,7 +1210,7 @@ function Content(x: s32, y: s32, width: s32): void {
     y +=
         SectionTitle(
             Model.Locale(
-                stats_state.overview ? "habit_stats_metric_trends" : "habit_stats_daily_completions"
+                stats_state.overview ? "stats_metric_trends" : "stats_daily_completions"
             ),
             x,
             y,
@@ -1239,14 +1239,14 @@ function Content(x: s32, y: s32, width: s32): void {
     }
     if (stats_state.hold_days > 0n) {
         y +=
-            SectionTitle(Model.Locale("habit_stats_wim_hof_hold_rounds"), x, y, width) +
+            SectionTitle(Model.Locale("stats_wim_hof_hold_rounds"), x, y, width) +
             Model.Scale(10n);
         HoldRange(x, y, Model.Scale(118n));
         y += Model.Scale(42n);
         HoldGraph(x, y, width);
         y += Model.Scale(Model.STATS_HOLD_GRAPH_HEIGHT) + gap;
     }
-    y += SectionTitle(Model.Locale("habit_stats_weekday_pattern"), x, y, width) + Model.Scale(10n);
+    y += SectionTitle(Model.Locale("stats_weekday_pattern"), x, y, width) + Model.Scale(10n);
     let chart_height = Model.Scale(Model.STATS_CHART_HEIGHT);
     Card(x, y, width, chart_height);
     let counts: [s32, s32, s32, s32, s32, s32, s32] = [
@@ -1314,14 +1314,14 @@ function Content(x: s32, y: s32, width: s32): void {
     y += chart_height + gap;
     if (stats_state.linked) {
         y +=
-            SectionTitle(Model.Locale("habit_stats_practice_time"), x, y, width) + Model.Scale(10n);
+            SectionTitle(Model.Locale("stats_practice_time"), x, y, width) + Model.Scale(10n);
         FigurePair(
             x,
             y,
             width,
-            Model.Locale("habit_stats_best_hold"),
+            Model.Locale("stats_best_hold"),
             stats_state.best_time,
-            Model.Locale("habit_stats_total_hold"),
+            Model.Locale("stats_total_hold"),
             stats_state.total_time
         );
     } else {
@@ -1329,7 +1329,7 @@ function Content(x: s32, y: s32, width: s32): void {
             x,
             y,
             width,
-            Model.Locale("habit_stats_best_streak"),
+            Model.Locale("stats_best_streak"),
             Model.DayCountText(stats_state.best_streak)
         );
     }

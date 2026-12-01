@@ -160,7 +160,7 @@ CollectTrends :: (index: s32) {
         CollectCountTrend(index)
     }
     if habit.span {
-        AnswerTrend(index, "span", Locale("habit_stats_spans_title"), *stats_answers[0])
+        AnswerTrend(index, "span", Locale("stats_spans_title"), *stats_answers[0])
     }
     for question: cast(s32)0..model.question_count - 1 {
         chart := *stats_answers[question + 1]
@@ -223,7 +223,7 @@ CollectCountTrend :: (index: s32) {
 LoadStatsOverview :: () {
     stats.trend_count = 0
     stats.habit_count = 0
-    stats_totals[0] = .{.title = Locale("habit_stats_all_habits"), .highest = 1,
+    stats_totals[0] = .{.title = Locale("stats_all_habits"), .highest = 1,
         .point_count = STATS_DAYS, .shown = true}
     for slot: 0..STATS_DAYS - 1 {
         stats_daily[0][slot] = 0
@@ -415,7 +415,7 @@ ReadStats :: () -> HabitsStatsFrame {
         stats_dates[slot] = Ago(STATS_DAYS - 1 - slot)
     }
     if stats.overview {
-        stats.name = Locale("habit_stats_all_habits")
+        stats.name = Locale("stats_all_habits")
         stats.color = accent_color
         LoadStatsOverview()
     } else {

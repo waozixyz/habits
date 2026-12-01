@@ -123,7 +123,7 @@ function CountDialog(): void {
             let width = s32(content.width);
             let day_text = Model.DayText(frame_state.day);
             if (frame_state.today) {
-                day_text = ViewData.Locale("habits_today");
+                day_text = ViewData.Locale("today");
             }
             CountLabel(Shared.Bounds(x, y, width, Model.Scale(24n)), day_text);
             y += Model.Scale(24n);
@@ -174,7 +174,7 @@ function CountDialog(): void {
                         props={{
                             id: 5720004n,
                             bounds: Shared.Bounds(x, y, width, button_h),
-                            label: ViewData.Locale("habit_day_entries"),
+                            label: ViewData.Locale("day_entries"),
                             tone: ButtonTone.ButtonToneNeutral,
                             emphasis: ButtonEmphasis.ButtonEmphasisOutline
                         }}

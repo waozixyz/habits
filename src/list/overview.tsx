@@ -158,7 +158,7 @@ export function Overview(): void {
                             table_width - nativeDeref(pad_ref) * s32(2),
                             Model.Scale(s32(48))
                         ),
-                        text: Model.Locale("habit_empty_title"),
+                        text: Model.Locale("empty_title"),
                         size: list_state.font,
                         wrap: NativeText.Wrap.TextWrapNone
                     }}
@@ -254,7 +254,7 @@ export function Overview(): void {
                             table_width - nativeDeref(pad_ref) * s32(2),
                             Model.Scale(Model.LIST_DEACTIVATED_HINT_HEIGHT)
                         ),
-                        text: Model.Locale("habits_deactivated_hint"),
+                        text: Model.Locale("deactivated_hint"),
                         size: list_state.small_font,
                         vertical_align: TextAlign.TextAlignCenter,
                         wrap: NativeText.Wrap.TextWrapAuto

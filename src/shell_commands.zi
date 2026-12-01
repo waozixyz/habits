@@ -65,8 +65,8 @@ SeedOverview :: () -> bool {
     rows: [7]Records.HabitsHabitRecord
     count: s32 = 0
     if Frames.habit_count == 0 {
-        rows[0] = PreviewHabit("meditation", Frames.Locale("habit_default_meditation_name"), 0, 126, 183, 230)
-        rows[0].description = Frames.Locale("habit_default_meditation_description")
+        rows[0] = PreviewHabit("meditation", Frames.Locale("default_meditation_name"), 0, 126, 183, 230)
+        rows[0].description = Frames.Locale("default_meditation_description")
         count = 1
     } else {
         rows[0] = Frames.habits[0].*
@@ -84,8 +84,8 @@ SeedOverview :: () -> bool {
         if Frames.habit_count >= 2 {
             rows[1] = Frames.habits[1].*
         } else {
-            rows[1] = PreviewHabit("yoga", Frames.Locale("habit_default_yoga_name"), 1, 239, 178, 102)
-            rows[1].description = Frames.Locale("habit_default_yoga_description")
+            rows[1] = PreviewHabit("yoga", Frames.Locale("default_yoga_name"), 1, 239, 178, 102)
+            rows[1].description = Frames.Locale("default_yoga_description")
             rows[1].sync_mode = HABIT_SYNC_ACTIVITIES
             rows[1].sync_activity = HABIT_LINK_SUN_SALUTATION
         }

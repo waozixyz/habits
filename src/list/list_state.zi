@@ -222,10 +222,10 @@ Weekday :: (day: s32) -> s32 {
 
 WeekdayLabel :: (day: s32, column: s32) -> string {
     if column == 0 {
-        return Locale("habits_today")
+        return Locale("today")
     }
-    keys: [7]string = .["habit_day_mon", "habit_day_tue", "habit_day_wed",
-    "habit_day_thu", "habit_day_fri", "habit_day_sat", "habit_day_sun"]
+    keys: [7]string = .["day_mon", "day_tue", "day_wed",
+    "day_thu", "day_fri", "day_sat", "day_sun"]
     return Locale(keys[Weekday(day)])
 }
 
@@ -445,7 +445,7 @@ RowDetailHeight :: (index: s32) -> s32 {
 }
 
 DayCountText :: (count: s32) -> string {
-    key := ifx count == 1 then "habit_stats_day_singular" else "habit_stats_day_plural"
+    key := ifx count == 1 then "stats_day_singular" else "stats_day_plural"
     return Filled(Locale(key), count, 0)
 }
 

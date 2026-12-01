@@ -46,7 +46,7 @@ RewardIconLabelKey :: (icon: s32) -> string {
     if icon == REWARD_ICON_CANDLE {
         return "reward_icon_candle"
     }
-    return "habit_icon_label"
+    return "icon_label"
 }
 
 // Reward-only vectors retain stable saved IDs.

@@ -23,15 +23,15 @@ HabitStatsAverageText :: (answer_type: s32, average_x100: s64,
 
 HabitAnswerTypeLabel :: (answer_type: s32) -> string {
     if answer_type == HABIT_ANSWER_NUMBER {
-        return Locale("habit_answer_number")
+        return Locale("answer_number")
     }
     if answer_type == HABIT_ANSWER_TIME {
-        return Locale("habit_answer_time")
+        return Locale("answer_time")
     }
     if answer_type == HABIT_ANSWER_YES_NO {
-        return Locale("habit_answer_yes_no")
+        return Locale("answer_yes_no")
     }
-    return Locale("habit_answer_text")
+    return Locale("answer_text")
 }
 
 // The name of a goal's kind for an answer type, as the editor offers it.
@@ -40,39 +40,39 @@ HabitGoalKindLabel :: (kind: s32, answer_type: s32) -> string {
     time := answer_type == HABIT_ANSWER_TIME
     if answer_type == HABIT_ANSWER_SPAN {
         if kind == HABIT_GOAL_ABOVE_AVERAGE {
-            return Locale("habit_span_goal_longer")
+            return Locale("span_goal_longer")
         }
         if kind == HABIT_GOAL_BELOW_AVERAGE {
-            return Locale("habit_span_goal_shorter")
+            return Locale("span_goal_shorter")
         }
         if kind == HABIT_GOAL_NONE {
-            return Locale("habit_span_goal_any")
+            return Locale("span_goal_any")
         }
     }
     if kind == HABIT_GOAL_ABOVE_AVERAGE {
-        return Locale(ifx time then "habit_goal_later_than_average"
-            else "habit_goal_above_average")
+        return Locale(ifx time then "goal_later_than_average"
+            else "goal_above_average")
     }
     if kind == HABIT_GOAL_BELOW_AVERAGE {
-        return Locale(ifx time then "habit_goal_earlier_than_average"
-            else "habit_goal_below_average")
+        return Locale(ifx time then "goal_earlier_than_average"
+            else "goal_below_average")
     }
     if kind == HABIT_GOAL_AT_LEAST {
-        return Locale(ifx time then "habit_goal_after" else "habit_goal_at_least")
+        return Locale(ifx time then "goal_after" else "goal_at_least")
     }
     if kind == HABIT_GOAL_AT_MOST {
-        return Locale(ifx time then "habit_goal_before" else "habit_goal_at_most")
+        return Locale(ifx time then "goal_before" else "goal_at_most")
     }
     if kind == HABIT_GOAL_BETWEEN {
-        return Locale("habit_goal_between")
+        return Locale("goal_between")
     }
     if kind == HABIT_GOAL_YES {
-        return Locale("habit_answer_yes")
+        return Locale("answer_yes")
     }
     if kind == HABIT_GOAL_NO {
-        return Locale("habit_answer_no")
+        return Locale("answer_no")
     }
-    return Locale("habit_goal_any")
+    return Locale("goal_any")
 }
 
 // A goal with its bounds: "At least 5", "Before 08:00", "Between 22:00 and
@@ -83,7 +83,7 @@ HabitGoalDescribe :: (goal: HabitGoal, answer_type: s32, average_x100: s64,
     low: [24]u8
     high: [24]u8
     args: [4]FormatArg
-    conjunction := Locale("habit_goal_and")
+    conjunction := Locale("goal_and")
     args[0].text = HabitGoalKindLabel(goal.kind, answer_type)
     args[0].is_text = true
     template := "%s"
@@ -117,7 +117,7 @@ HabitGoalDescribe :: (goal: HabitGoal, answer_type: s32, average_x100: s64,
 // "count:N" or "span".
 HabitTrackingDescribe :: (text: string, output: []u8) -> string {
     if text == "span" {
-        return Locale("habit_tracking_span")
+        return Locale("tracking_span")
     }
     if text.count > 6 && text[0] == cast(u8)99 && text[5] == cast(u8)58 {
         target: s32 = 0
@@ -128,10 +128,10 @@ HabitTrackingDescribe :: (text: string, output: []u8) -> string {
         }
         args: [1]FormatArg
         args[0].number = target
-        unused FormatTemplate(Locale("habit_tracking_count"), args[:], output)
+        unused FormatTemplate(Locale("tracking_count"), args[:], output)
         return AppTextFromCString(*output[0], cast(s32)output.count)
     }
-    return Locale("habit_tracking_check")
+    return Locale("tracking_check")
 }
 
 // A reminder hour from a change's stored text, or off.
@@ -146,15 +146,15 @@ HabitReminderDescribe :: (text: string, output: []u8) -> string {
 // How hard a habit is, as its editor names it.
 HabitDifficultyLabel :: (difficulty: s32) -> string {
     if difficulty == HABIT_DIFFICULTY_EASY {
-        return Locale("habit_difficulty_easy")
+        return Locale("difficulty_easy")
     }
     if difficulty == HABIT_DIFFICULTY_HARD {
-        return Locale("habit_difficulty_hard")
+        return Locale("difficulty_hard")
     }
     if difficulty == HABIT_DIFFICULTY_VERY_HARD {
-        return Locale("habit_difficulty_very_hard")
+        return Locale("difficulty_very_hard")
     }
-    return Locale("habit_difficulty_medium")
+    return Locale("difficulty_medium")
 }
 
 // Describe the record values that have a localized display form.
@@ -198,61 +198,61 @@ HabitChangeDescribe :: (change: *HabitChange, output: []u8) -> string {
     // The values the line's template takes, in order.
     used: s32 = 0
     if change.kind == HABIT_CHANGE_CREATED {
-        key = "habit_change_created"
+        key = "change_created"
     } else if change.kind == HABIT_CHANGE_NAME {
-        key = "habit_change_name"
+        key = "change_name"
         args[0].text = before
         args[1].text = after
         used = 2
     } else if change.kind == HABIT_CHANGE_COLOR {
-        key = "habit_change_color"
+        key = "change_color"
     } else if change.kind == HABIT_CHANGE_ICON {
-        key = "habit_change_icon"
+        key = "change_icon"
     } else if change.kind == HABIT_CHANGE_DESCRIPTION {
-        key = "habit_change_description"
+        key = "change_description"
     } else if change.kind == HABIT_CHANGE_SCHEDULE {
-        key = "habit_change_schedule"
+        key = "change_schedule"
     } else if change.kind == HABIT_CHANGE_REMINDER {
-        key = "habit_change_reminder"
+        key = "change_reminder"
         args[0].text = first_label
         args[1].text = second_label
         used = 2
     } else if change.kind == HABIT_CHANGE_DIFFICULTY {
-        key = "habit_change_difficulty"
+        key = "change_difficulty"
         args[0].text = first_label
         args[1].text = second_label
         used = 2
     } else if change.kind == HABIT_CHANGE_COINS {
-        key = "habit_change_coins"
+        key = "change_coins"
         args[0].text = first_label
         args[1].text = second_label
         used = 2
     } else if change.kind == HABIT_CHANGE_TRACKING {
-        key = "habit_change_tracking"
+        key = "change_tracking"
         args[0].text = first_label
         args[1].text = second_label
         used = 2
     } else if change.kind == HABIT_CHANGE_PRACTICES {
-        key = "habit_change_practices"
+        key = "change_practices"
     } else if change.kind == HABIT_CHANGE_PAUSED {
-        key = "habit_change_paused"
+        key = "change_paused"
     } else if change.kind == HABIT_CHANGE_RESUMED {
-        key = "habit_change_resumed"
+        key = "change_resumed"
     } else if change.kind == HABIT_CHANGE_QUESTION_ADDED {
-        key = "habit_change_question_added"
+        key = "change_question_added"
         args[0].text = question
         used = 1
     } else if change.kind == HABIT_CHANGE_QUESTION_REMOVED {
-        key = "habit_change_question_removed"
+        key = "change_question_removed"
         args[0].text = question
         used = 1
     } else if change.kind == HABIT_CHANGE_QUESTION_WORDS {
-        key = "habit_change_question_words"
+        key = "change_question_words"
         args[0].text = before
         args[1].text = after
         used = 2
     } else if change.kind == HABIT_CHANGE_QUESTION_ANSWER {
-        key = "habit_change_question_answer"
+        key = "change_question_answer"
         args[0].text = question
         args[1].text = first_label
         args[2].text = second_label
@@ -263,10 +263,10 @@ HabitChangeDescribe :: (change: *HabitChange, output: []u8) -> string {
         // goal kinds only, so bounds read as numbers unless they are times
         // of a time question; the words are the question's then.
         answer_type: s32 = HABIT_ANSWER_SPAN
-        key = "habit_change_span_goal"
+        key = "change_span_goal"
         if change.kind == HABIT_CHANGE_QUESTION_GOAL {
             answer_type = HabitChangeAnswerType(change)
-            key = "habit_change_question_goal"
+            key = "change_question_goal"
         }
         old_goal := HabitGoalFromText(before)
         new_goal := HabitGoalFromText(after)
@@ -280,7 +280,7 @@ HabitChangeDescribe :: (change: *HabitChange, output: []u8) -> string {
             second_goal[:])
         used = index + 2
     } else if change.kind == HABIT_CHANGE_DELETED {
-        key = "habit_change_deleted"
+        key = "change_deleted"
     }
     if key.count == 0 {
         return ""

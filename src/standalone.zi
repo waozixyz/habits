@@ -31,14 +31,14 @@ Draw :: (frame: App.Frame) {
         Profile.open_problem = ""
     }
     Habits.SetLocale(Context.AppLocale("language"))
-    Profile.picture = Entity.ProfilePicture(Frames.Locale("habit_entity_profile"))
+    Profile.picture = Entity.ProfilePicture(Frames.Locale("entity_profile"))
     Profile.open_requested = false
     Habits.Draw(.{.slot = frame.slot, .epoch = frame.epoch}, frame.viewport, Theme.CurrentTheme().dark)
     if Profile.open_requested {
         if !Entity.ProfileAvailable() {
-            Profile.open_problem = "habit_entity_unavailable"
+            Profile.open_problem = "entity_unavailable"
         } else if !Entity.OpenProfile() {
-            Profile.open_problem = "habit_entity_open_failed"
+            Profile.open_problem = "entity_open_failed"
         }
     }
 }

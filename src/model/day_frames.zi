@@ -263,7 +263,7 @@ ReadDayEntry :: (index: s32) -> HabitsDayEntry {
     when: Vec(u8)
     if habits[active].span {
         if running {
-            BuilderPrint(*when, "% - %", start, Locale("habit_span_running"))
+            BuilderPrint(*when, "% - %", start, Locale("span_running"))
         } else {
             length: [24]u8
             BuilderPrint(*when, "% - %  ·  %", start, WriteClockText(MinuteAt(value.ended_at), ended[:]),
@@ -290,7 +290,7 @@ ReadDayEntry :: (index: s32) -> HabitsDayEntry {
             }
             shown := answer.value
             if answer.answer_type == HABIT_ANSWER_YES_NO {
-                shown = Locale(ifx shown == "yes" then "habit_answer_yes" else "habit_answer_no")
+                shown = Locale(ifx shown == "yes" then "answer_yes" else "answer_no")
             }
             BuilderPrint(*summary, "%\n%", answer.question, shown)
         }

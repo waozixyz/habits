@@ -227,7 +227,7 @@ SpreadBounds :: (x: s32, y: s32, width: s32, count: s32, index: s32) -> Rectangl
 }
 
 HintHeight :: (width: s32) -> s32 {
-    return TextHeight(edit.session, Text.Props.{.text = Locale("habit_formula_hint"),
+    return TextHeight(edit.session, Text.Props.{.text = Locale("formula_hint"),
             .size = edit.small_font, .bounds = Bounds(0, 0, width, 0),
             .wrap = cast(Text.Wrap)TextWrapAuto})
 }
@@ -281,15 +281,15 @@ SetRepeat :: (repeat: s32) {
 // How a schedule repeats in words, such as "Every 2 weeks".
 RepeatPhrase :: (repeat: s32, every: s32) -> string {
     if repeat == HABIT_REPEAT_FORMULA {
-        return Locale("habit_repeat_formula")
+        return Locale("repeat_formula")
     }
     if repeat == HABIT_REPEAT_NONE {
-        return Locale("habit_repeat_none")
+        return Locale("repeat_none")
     }
-    one: [4]string = .["habit_every_day", "habit_every_week", "habit_every_month",
-    "habit_every_year"]
-    other: [4]string = .["habit_every_n_days", "habit_every_n_weeks",
-    "habit_every_n_months", "habit_every_n_years"]
+    one: [4]string = .["every_day", "every_week", "every_month",
+    "every_year"]
+    other: [4]string = .["every_n_days", "every_n_weeks",
+    "every_n_months", "every_n_years"]
     index := repeat - HABIT_REPEAT_DAILY
     if every <= 1 {
         return Locale(one[index])
@@ -311,34 +311,34 @@ DifficultyHeight :: () -> s32 {
 
 DifficultyLabel :: (difficulty: s32) -> string {
     if difficulty == HABIT_DIFFICULTY_EASY {
-        return Locale("habit_difficulty_easy")
+        return Locale("difficulty_easy")
     }
     if difficulty == HABIT_DIFFICULTY_HARD {
-        return Locale("habit_difficulty_hard")
+        return Locale("difficulty_hard")
     }
     if difficulty == HABIT_DIFFICULTY_VERY_HARD {
-        return Locale("habit_difficulty_very_hard")
+        return Locale("difficulty_very_hard")
     }
-    return Locale("habit_difficulty_medium")
+    return Locale("difficulty_medium")
 }
 
 DifficultyEarns :: (difficulty: s32, counting: bool) -> string {
     if counting {
         out: Vec(u8)
-        BuilderPrint(*out, "%: %", Locale("habit_coins_per_occurrence"),
+        BuilderPrint(*out, "%: %", Locale("coins_per_occurrence"),
             CoinText(HabitDifficultyHalfCoins(difficulty)))
         return BuilderFinish(out)
     }
     if difficulty == HABIT_DIFFICULTY_EASY {
-        return Locale("habit_difficulty_earns_easy")
+        return Locale("difficulty_earns_easy")
     }
     if difficulty == HABIT_DIFFICULTY_HARD {
-        return Locale("habit_difficulty_earns_hard")
+        return Locale("difficulty_earns_hard")
     }
     if difficulty == HABIT_DIFFICULTY_VERY_HARD {
-        return Locale("habit_difficulty_earns_very_hard")
+        return Locale("difficulty_earns_very_hard")
     }
-    return Locale("habit_difficulty_earns_medium")
+    return Locale("difficulty_earns_medium")
 }
 
 // Signed coins as the editor types them: 2, -1.5 or 0.5.
@@ -383,27 +383,27 @@ GoalOptions :: (answer_type: s32, options: []Dropdown.Option, kinds: []s32) -> s
     if answer_type == HABIT_ANSWER_TEXT {
         return 0
     }
-    options[0].label = Locale("habit_goal_any")
+    options[0].label = Locale("goal_any")
     kinds[0] = HABIT_GOAL_NONE
     if answer_type == HABIT_ANSWER_YES_NO {
-        options[1].label = Locale("habit_answer_yes")
+        options[1].label = Locale("answer_yes")
         kinds[1] = HABIT_GOAL_YES
-        options[2].label = Locale("habit_answer_no")
+        options[2].label = Locale("answer_no")
         kinds[2] = HABIT_GOAL_NO
         return 3
     }
     time := answer_type == HABIT_ANSWER_TIME
-    options[1].label = Locale(ifx time then "habit_goal_later_than_average"
-        else "habit_goal_above_average")
+    options[1].label = Locale(ifx time then "goal_later_than_average"
+        else "goal_above_average")
     kinds[1] = HABIT_GOAL_ABOVE_AVERAGE
-    options[2].label = Locale(ifx time then "habit_goal_earlier_than_average"
-        else "habit_goal_below_average")
+    options[2].label = Locale(ifx time then "goal_earlier_than_average"
+        else "goal_below_average")
     kinds[2] = HABIT_GOAL_BELOW_AVERAGE
-    options[3].label = Locale(ifx time then "habit_goal_after" else "habit_goal_at_least")
+    options[3].label = Locale(ifx time then "goal_after" else "goal_at_least")
     kinds[3] = HABIT_GOAL_AT_LEAST
-    options[4].label = Locale(ifx time then "habit_goal_before" else "habit_goal_at_most")
+    options[4].label = Locale(ifx time then "goal_before" else "goal_at_most")
     kinds[4] = HABIT_GOAL_AT_MOST
-    options[5].label = Locale("habit_goal_between")
+    options[5].label = Locale("goal_between")
     kinds[5] = HABIT_GOAL_BETWEEN
     return 6
 }
@@ -525,15 +525,15 @@ QuestionsHeight :: () -> s32 {
 
 AnswerLabel :: (answer_type: s32) -> string {
     if answer_type == HABIT_ANSWER_NUMBER {
-        return Locale("habit_answer_number")
+        return Locale("answer_number")
     }
     if answer_type == HABIT_ANSWER_TIME {
-        return Locale("habit_answer_time")
+        return Locale("answer_time")
     }
     if answer_type == HABIT_ANSWER_YES_NO {
-        return Locale("habit_answer_yes_no")
+        return Locale("answer_yes_no")
     }
-    return Locale("habit_answer_text")
+    return Locale("answer_text")
 }
 
 // "Ask when done": each question's words with a button that removes it,

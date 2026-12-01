@@ -144,8 +144,8 @@ DateText :: (day: s32) -> string {
 }
 
 DayCountText :: (count: s32) -> string {
-    return Filled(Locale(ifx count == 1 then "habit_stats_day_singular"
-        else "habit_stats_day_plural"), count, 0)
+    return Filled(Locale(ifx count == 1 then "stats_day_singular"
+        else "stats_day_plural"), count, 0)
 }
 
 TrendDate :: (label: string) -> string {
@@ -235,7 +235,7 @@ MoodColor :: (mood: s32) -> Color {
 }
 
 MoodPanelHeight :: (width: s32) -> s32 {
-    return SectionTitleHeight(Locale("habit_stats_mood_title"), width) + Scale(10) +
+    return SectionTitleHeight(Locale("stats_mood_title"), width) + Scale(10) +
     Scale(STATS_FIGURE_HEIGHT) + Scale(STATS_CARD_GAP) + Scale(STATS_MOOD_BARS_HEIGHT)
 }
 
@@ -262,7 +262,7 @@ AnswerHeight :: (chart: HabitsStatsChart, width: s32) -> s32 {
 }
 
 SpanHeight :: (width: s32) -> s32 {
-    return SectionTitleHeight(Locale("habit_stats_spans_title"), width) + Scale(10) +
+    return SectionTitleHeight(Locale("stats_spans_title"), width) + Scale(10) +
     Scale(STATS_FIGURE_HEIGHT) * 2 + Scale(STATS_CHART_HEIGHT) + Scale(STATS_CARD_GAP) * 2 +
     Scale(STATS_SECTION_GAP)
 }
@@ -283,7 +283,7 @@ AnswersHeight :: (width: s32) -> s32 {
     }
     height: s32 = 0
     if ShownAnswers() > 0 {
-        height += SectionTitleHeight(Locale("habit_stats_answers_title"), width) + Scale(10)
+        height += SectionTitleHeight(Locale("stats_answers_title"), width) + Scale(10)
     }
     for chart: cast(s32)1..stats.question_count {
         answer := ViewData.ReadStatsChart(chart)
@@ -365,7 +365,7 @@ ChangesHeight :: (width: s32) -> s32 {
     if stats.change_count <= 0 {
         return 0
     }
-    return SectionTitleHeight(Locale("habit_changes_title"), width) + Scale(10) +
+    return SectionTitleHeight(Locale("changes_title"), width) + Scale(10) +
     ChangeRowsHeight(width) + Scale(STATS_CARD_PADDING) * 2 + Scale(STATS_SECTION_GAP)
 }
 
@@ -382,7 +382,7 @@ HourlyPoints :: () -> []BandChartPoint {
 
 HourlyHeight :: (width: s32) -> s32 {
     chart_height: s32 = ifx stats.hourly_activity.total == 0 then 74 else STATS_HOURLY_HEIGHT
-    return SectionTitleHeight(Locale("habit_stats_hourly_title"), width) +
+    return SectionTitleHeight(Locale("stats_hourly_title"), width) +
         Scale(10) + Scale(chart_height) + Scale(STATS_SECTION_GAP)
 }
 
@@ -390,7 +390,7 @@ ContentHeight :: (width: s32) -> s32 {
     gap := Scale(STATS_SECTION_GAP)
     height := Scale(8) + Scale(STATS_FIGURE_HEIGHT) + gap
     trend_height := ifx stats.overview && stats.trend_count > 0 then HabitsTrendsHeight(width) else Scale(STATS_TREND_HEIGHT)
-    height += SectionTitleHeight(Locale(ifx stats.overview then "habit_stats_metric_trends" else "habit_stats_daily_completions"), width) + Scale(10) + trend_height + gap
+    height += SectionTitleHeight(Locale(ifx stats.overview then "stats_metric_trends" else "stats_daily_completions"), width) + Scale(10) + trend_height + gap
     height += HourlyHeight(width)
     if stats.overview {
         return height
@@ -402,13 +402,13 @@ ContentHeight :: (width: s32) -> s32 {
         height += MoodPanelHeight(width) + gap
     }
     if stats.hold_days > 0 {
-        height += SectionTitleHeight(Locale("habit_stats_wim_hof_hold_rounds"), width) +
+        height += SectionTitleHeight(Locale("stats_wim_hof_hold_rounds"), width) +
         Scale(10) + Scale(42) + Scale(STATS_HOLD_GRAPH_HEIGHT) + gap
     }
-    height += SectionTitleHeight(Locale("habit_stats_weekday_pattern"), width) + Scale(10) +
+    height += SectionTitleHeight(Locale("stats_weekday_pattern"), width) + Scale(10) +
     Scale(STATS_CHART_HEIGHT) + gap
     if stats.linked {
-        height += SectionTitleHeight(Locale("habit_stats_practice_time"), width) + Scale(10)
+        height += SectionTitleHeight(Locale("stats_practice_time"), width) + Scale(10)
     }
     height += Scale(STATS_FIGURE_HEIGHT) + gap
     return height + AnswersHeight(width) + ChangesHeight(width)

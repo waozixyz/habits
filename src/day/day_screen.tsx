@@ -148,7 +148,7 @@ function DayEntries(x: s32, width: s32, y: s32, draw: boolean): s32 {
     let pad = Model.Scale(Model.DAY_CARD_PADDING);
     let heading_height = Model.Scale(34n);
     if (draw) {
-        let heading = Model.Locale("habit_day_entries");
+        let heading = Model.Locale("day_entries");
         let strong = Shared.Strong(heading);
         <Text
             session={Model.CurrentSession()}
@@ -210,7 +210,7 @@ function DayEntries(x: s32, width: s32, y: s32, draw: boolean): s32 {
                         icon_width,
                         icon_width
                     ),
-                    Model.Locale("habit_edit_title"),
+                    Model.Locale("edit_title"),
                     IconType.IconEdit,
                     day_state.modal_active
                 )
@@ -252,7 +252,7 @@ function DayEntries(x: s32, width: s32, y: s32, draw: boolean): s32 {
                                 inner_width,
                                 Model.Scale(44n)
                             ),
-                            label: Model.Locale("habit_span_end_now"),
+                            label: Model.Locale("span_end_now"),
                             tone: ButtonTone.ButtonToneAccent,
                             emphasis: ButtonEmphasis.ButtonEmphasisFilled,
                             disabled: day_state.modal_active
@@ -272,7 +272,7 @@ function DayEntries(x: s32, width: s32, y: s32, draw: boolean): s32 {
                 props={{
                     id: 5739991n,
                     bounds: Shared.Bounds(x, y, width, Model.Scale(48n)),
-                    label: Model.Locale("habit_entry_add"),
+                    label: Model.Locale("entry_add"),
                     tone: ButtonTone.ButtonToneNeutral,
                     emphasis: ButtonEmphasis.ButtonEmphasisSoft,
                     disabled: day_state.modal_active
@@ -602,7 +602,7 @@ function PracticeCard(
                             icon_width,
                             icon_width
                         ),
-                        Model.Locale("habit_edit_title"),
+                        Model.Locale("edit_title"),
                         IconType.IconEdit,
                         day_state.modal_active
                     )
@@ -728,7 +728,7 @@ function DayContent(content_x: s32, content_width: s32, y: s32, draw: boolean): 
                         label_width - Model.Scale(8n),
                         button_height
                     ),
-                    text: Model.Filled(Model.Locale("habit_session_total_count"), day_state.count),
+                    text: Model.Filled(Model.Locale("session_total_count"), day_state.count),
                     vertical_align: TextAlign.TextAlignCenter,
                     wrap: NativeText.Wrap.TextWrapNone
                 }}
@@ -1098,8 +1098,8 @@ function YesNo(answer: NativeRef<HabitsAnswer>, id: s32, x: s32, y: s32, width: 
     let half = (width - gap) / 2n;
     let values: [string, string] = ["yes", "no"];
     let labels: [string, string] = [
-        Model.Locale("habit_answer_yes"),
-        Model.Locale("habit_answer_no")
+        Model.Locale("answer_yes"),
+        Model.Locale("answer_no")
     ];
     let changed = false;
     for (let option = s32(0n); option <= 1n; option += s32(1)) {
@@ -1131,7 +1131,7 @@ function YesNo(answer: NativeRef<HabitsAnswer>, id: s32, x: s32, y: s32, width: 
 function AnswerFields(x: s32, y: s32, width: s32): void {
     const entry_state: NativeRef<HabitsEntryFrame> = Model.CurrentEntry();
     if (entry_state.span) {
-        let start_label = Model.Locale("habit_span_start");
+        let start_label = Model.Locale("span_start");
         if (entry_state.start_answer >= 0n) {
             start_label = ViewData.ReadAnswer(entry_state.start_answer).question;
         }
@@ -1139,7 +1139,7 @@ function AnswerFields(x: s32, y: s32, width: s32): void {
         y += Model.Scale(Model.DAY_ANSWER_ROW_HEIGHT);
         // Without an end the span keeps running; the end is only ever set
         // here, by picking it or by Now.
-        let end_label = Model.Locale("habit_span_end");
+        let end_label = Model.Locale("span_end");
         if (entry_state.end_answer >= 0n) {
             end_label = ViewData.ReadAnswer(entry_state.end_answer).question;
         }
@@ -1151,7 +1151,7 @@ function AnswerFields(x: s32, y: s32, width: s32): void {
             width,
             entry_state.end,
             true,
-            Model.Locale("habit_span_running")
+            Model.Locale("span_running")
         );
         let picker_width = Model.Scale(160n);
         let now_width = Model.Scale(96n);
@@ -1279,7 +1279,7 @@ function EntryDialog(): void {
             let width = s32(content.width);
             let day_text =
                 entry_state.day === entry_state.today
-                    ? Model.Locale("habits_today")
+                    ? Model.Locale("today")
                     : Model.DateText(entry_state.day);
             <Text
                 session={Model.CurrentSession()}

@@ -31,8 +31,8 @@ PurchaseDate :: (date: s32) -> string {
 
 RewardStatisticsText :: (reward: HabitsShopReward) -> string {
     out: Vec(u8)
-    BuilderPrint(*out, "%: % · %: %", Shop.Locale("habit_shop_stats_purchases"),
-        reward.statistics.purchase_count, Shop.Locale("habit_shop_stats_month"),
+    BuilderPrint(*out, "%: % · %: %", Shop.Locale("shop_stats_purchases"),
+        reward.statistics.purchase_count, Shop.Locale("shop_stats_month"),
         reward.statistics.month_count)
     return BuilderFinish(out)
 }
@@ -41,7 +41,7 @@ RewardStatisticsHeight :: (reward: HabitsShopReward, width: s32) -> s32 {
     inner := width - Shop.Scale(Shop.SHOP_CARD_PADDING * 2 + 10)
     height := Shop.ParagraphHeight(RewardStatisticsText(reward), inner, Shop.CurrentShop().small_font)
     if reward.statistics.purchase_count > 0 {
-        height += Shop.Scale(4) + Shop.ParagraphHeight(Shop.Filled(Shop.Locale("habit_shop_stats_last"),
+        height += Shop.Scale(4) + Shop.ParagraphHeight(Shop.Filled(Shop.Locale("shop_stats_last"),
             PurchaseDate(reward.statistics.last_date)), inner, Shop.CurrentShop().small_font)
     }
     return height + Shop.Scale(14)
@@ -55,8 +55,8 @@ StatisticsColor :: (index: s32) -> Color {
 }
 
 StatisticsLabel :: (index: s32) -> string {
-    keys: [4]string = .["habit_shop_stats_purchases", "habit_shop_stats_spent",
-    "habit_shop_stats_week", "habit_shop_stats_month"]
+    keys: [4]string = .["shop_stats_purchases", "shop_stats_spent",
+    "shop_stats_week", "shop_stats_month"]
     return Shop.Locale(keys[index])
 }
 
@@ -102,13 +102,13 @@ StatisticsCardHeight :: (width: s32) -> s32 {
 }
 
 StatisticsHeight :: (width: s32) -> s32 {
-    title_h := Shop.SectionTitleHeight(Shop.Locale("habit_shop_stats_title"), width) + Shop.Scale(10)
+    title_h := Shop.SectionTitleHeight(Shop.Locale("shop_stats_title"), width) + Shop.Scale(10)
     if Shop.CurrentShop().statistics.purchase_count == 0 {
-        return title_h + Shop.ParagraphHeight(Shop.Locale("habit_shop_stats_empty"), width,
+        return title_h + Shop.ParagraphHeight(Shop.Locale("shop_stats_empty"), width,
             Shop.CurrentShop().small_font)
     }
     rows := 4 / StatisticsColumns(width)
-    last := Shop.Filled(Shop.Locale("habit_shop_stats_last"), PurchaseDate(Shop.CurrentShop().statistics.last_date))
+    last := Shop.Filled(Shop.Locale("shop_stats_last"), PurchaseDate(Shop.CurrentShop().statistics.last_date))
     return title_h + rows * StatisticsCardHeight(width) + rows * Shop.Scale(8) +
     Shop.ParagraphHeight(last, width, Shop.CurrentShop().small_font)
 }

@@ -243,7 +243,7 @@ export function RowDetail(index: s32, first_active: boolean, bounds: Rectangle, 
     let metric_width = (width - metric_gap) / 2n;
     FigureCard(
         Shared.Bounds(x, metric_y, metric_width, Model.Scale(Model.LIST_FIGURE_CARD_HEIGHT)),
-        Model.Locale("habit_stats_current_streak"),
+        Model.Locale("stats_current_streak"),
         Model.DayCountText(row.streak),
         row.color
     );

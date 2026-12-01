@@ -330,13 +330,13 @@ main :: () -> s32 {
     entity_bytes := ReadBundle(Assets.ResolveAppAsset("entity.zx", entity_asset[:]))
     defer { EntityModel.EntityFree(entity_bytes) }
     if entity_bytes.count == 0 {
-        print("% (entity.zx)\n", Catalog.Text(language_index, "habit_entity_unavailable"))
+        print("% (entity.zx)\n", Catalog.Text(language_index, "entity_unavailable"))
         return 1
     }
     entity_root: [4096]u8
     if !Entity.EntityHostOpen(entity_bytes,
         EntityFiles.NativeRoot(entity_root[:]), "habits", true) {
-        print("% %\n", Catalog.Text(language_index, "habit_entity_open_failed"), Entity.EntityHostProblem())
+        print("% %\n", Catalog.Text(language_index, "entity_open_failed"), Entity.EntityHostProblem())
         Entity.EntityHostDispose()
         return 1
     }
@@ -350,7 +350,7 @@ main :: () -> s32 {
     }
     bundle := OpenBundle(*path_storage[0])
     if bundle == null {
-        print("% (habits.zx)\n", Catalog.Text(language_index, "habit_start_failed"))
+        print("% (habits.zx)\n", Catalog.Text(language_index, "start_failed"))
         return 1
     }
     argv: [1]*u8
@@ -369,7 +369,7 @@ main :: () -> s32 {
     data_root: [4096]u8
     data := HabitsDataRoot(data_root[:])
     if !Bundle.BundleAppOpenBundle(*host, bundle, data, null, locale, bindings[:]) {
-        print("% %\n", Catalog.Text(language_index, "habit_start_failed"), host.error)
+        print("% %\n", Catalog.Text(language_index, "start_failed"), host.error)
         return 1
     }
     defer {
@@ -387,7 +387,7 @@ main :: () -> s32 {
     icon_bytes := ReadBundle(Assets.ResolveAppAsset("icons/app-icon.png", icon_asset[:]))
     defer { EntityModel.EntityFree(icon_bytes) }
     if icon_bytes.count == 0 || !WindowIcon.SetWindowIcon(icon_bytes, ".png") {
-        print("% (icons/app-icon.png)\n", Catalog.Text(language_index, "habit_start_failed"))
+        print("% (icons/app-icon.png)\n", Catalog.Text(language_index, "start_failed"))
         return 1
     }
     habits_bundle = bundle

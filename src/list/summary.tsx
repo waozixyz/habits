@@ -18,7 +18,7 @@ export function DrawHabitsSummary(x: s32, y: s32, width: s32): s32 {
     let heading_height = Model.Scale(34n);
     let button_height = Model.Scale(42n);
     let gap = Model.Scale(12n);
-    let add_label = Model.Locale("habit_new_button");
+    let add_label = Model.Locale("new_button");
     let add_width = Model.Width(add_label, list_state.font) + Model.Scale(40n);
     if (add_width < Model.Scale(120n)) {
         add_width = Model.Scale(120n);
@@ -49,7 +49,7 @@ export function DrawHabitsSummary(x: s32, y: s32, width: s32): s32 {
             }
         }
     }
-    let summary = Model.Filled(Model.Locale("habits_done_count_label"), done, due);
+    let summary = Model.Filled(Model.Locale("done_count_label"), done, due);
     let minimum_action_size: s32 = s32(44n);
     let action_size = Model.Scale(minimum_action_size);
     let action_gap = Model.Scale(8n);
@@ -97,7 +97,7 @@ export function DrawHabitsSummary(x: s32, y: s32, width: s32): s32 {
                     id: 83200n,
                     key: u64(83200n),
                     bounds: Shared.Bounds(x + width - profile_size, header_y, profile_size, profile_size),
-                    label: Model.Locale("habit_entity_profile"),
+                    label: Model.Locale("entity_profile"),
                     icon_only: true,
                     circle: true,
                     emphasis: ButtonEmphasis.ButtonEmphasisGhost,
@@ -133,7 +133,7 @@ export function DrawHabitsSummary(x: s32, y: s32, width: s32): s32 {
             props={{
                 id: 4120n,
                 bounds: Shared.Bounds(shop_x, action_y, shop_right - shop_x, action_size),
-                label: Model.Locale("habits_shop_button"),
+                label: Model.Locale("shop_button"),
                 invisible: true,
                 disabled: list_state.modal_active || list_state.records_loading
             }}
@@ -148,7 +148,7 @@ export function DrawHabitsSummary(x: s32, y: s32, width: s32): s32 {
             props={{
                 id: 4121n,
                 bounds: Shared.Bounds(statistics_x, action_y, action_size, action_size),
-                label: Model.Locale("habit_statistics_title"),
+                label: Model.Locale("statistics_title"),
                 icon_only: true,
                 icon_type: s32(IconType.IconStat),
                 tone: ButtonTone.ButtonToneNeutral,
@@ -226,7 +226,7 @@ export function DrawHabitsSummary(x: s32, y: s32, width: s32): s32 {
             session={list_state.session}
             props={{
                 bounds: Shared.Bounds(x, bottom, summary_width, Model.Scale(20n)),
-                text: Model.Locale("habit_sync_unavailable"),
+                text: Model.Locale("sync_unavailable"),
                 size: list_state.small_font,
                 vertical_align: TextAlign.TextAlignCenter,
                 wrap: NativeText.Wrap.TextWrapNone

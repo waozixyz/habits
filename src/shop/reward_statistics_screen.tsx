@@ -33,9 +33,9 @@ import { Card, PageHeader, SectionTitle } from "./shop_screen";
 
 function Statistics(x: s32, y: s32, width: s32): void {
     const shop_state = Shop.CurrentShop();
-    y += SectionTitle(Shop.Locale("habit_shop_stats_title"), x, y, width) + Scale(10n);
+    y += SectionTitle(Shop.Locale("shop_stats_title"), x, y, width) + Scale(10n);
     if (shop_state.statistics.purchase_count === 0n) {
-        let text = Shop.Locale("habit_shop_stats_empty");
+        let text = Shop.Locale("shop_stats_empty");
         <Text
             session={shop_state.session}
             props={{
@@ -103,7 +103,7 @@ function Statistics(x: s32, y: s32, width: s32): void {
         />;
     }
     let last = Filled(
-        Shop.Locale("habit_shop_stats_last"),
+        Shop.Locale("shop_stats_last"),
         PurchaseDate(shop_state.statistics.last_date)
     );
     let last_y = y + (4n / columns) * (card_h + Scale(8n));
@@ -154,7 +154,7 @@ function StatisticsReward(index: s32, x: s32, y: s32, width: s32): s32 {
     />;
     if (reward.statistics.purchase_count > 0n) {
         let last = Filled(
-            Shop.Locale("habit_shop_stats_last"),
+            Shop.Locale("shop_stats_last"),
             PurchaseDate(reward.statistics.last_date)
         );
         <Text
@@ -185,7 +185,7 @@ function ShopStatisticsPage(): void {
         x += (width - Scale(SHOP_COLUMN_MAX)) / 2n;
         width = Scale(SHOP_COLUMN_MAX);
     }
-    let top = PageHeader(x, s32(bounds.y), width, Shop.Locale("habit_shop_stats_title"), "");
+    let top = PageHeader(x, s32(bounds.y), width, Shop.Locale("shop_stats_title"), "");
     if (top < 0n) {
         shop_state.action = HABITS_SHOP_STATS_BACK;
         return;

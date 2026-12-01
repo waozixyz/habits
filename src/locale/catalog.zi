@@ -175,7 +175,7 @@ catalog_0: [32]Translation = .[
         "7분 운동",
         "7分钟训练",
     ]},
-    Translation.{.key = "habit_answer_as", .text = string.[
+    Translation.{.key = "answer_as", .text = string.[
         "Answer as",
         "Responder con",
         "Odpověď jako",
@@ -187,7 +187,7 @@ catalog_0: [32]Translation = .[
         "답변 형식",
         "回答方式",
     ]},
-    Translation.{.key = "habit_answer_no", .text = string.[
+    Translation.{.key = "answer_no", .text = string.[
         "No",
         "No",
         "Ne",
@@ -199,7 +199,7 @@ catalog_0: [32]Translation = .[
         "아니요",
         "否",
     ]},
-    Translation.{.key = "habit_answer_number", .text = string.[
+    Translation.{.key = "answer_number", .text = string.[
         "Number",
         "Número",
         "Číslo",
@@ -211,7 +211,7 @@ catalog_0: [32]Translation = .[
         "숫자",
         "数字",
     ]},
-    Translation.{.key = "habit_answer_text", .text = string.[
+    Translation.{.key = "answer_text", .text = string.[
         "Text",
         "Texto",
         "Text",
@@ -223,7 +223,7 @@ catalog_0: [32]Translation = .[
         "텍스트",
         "文本",
     ]},
-    Translation.{.key = "habit_answer_time", .text = string.[
+    Translation.{.key = "answer_time", .text = string.[
         "Time",
         "Hora",
         "Čas",
@@ -235,7 +235,7 @@ catalog_0: [32]Translation = .[
         "시간",
         "时间",
     ]},
-    Translation.{.key = "habit_answer_yes", .text = string.[
+    Translation.{.key = "answer_yes", .text = string.[
         "Yes",
         "Sí",
         "Ano",
@@ -247,7 +247,7 @@ catalog_0: [32]Translation = .[
         "예",
         "是",
     ]},
-    Translation.{.key = "habit_answer_yes_no", .text = string.[
+    Translation.{.key = "answer_yes_no", .text = string.[
         "Yes or no",
         "Sí o no",
         "Ano, nebo ne",
@@ -259,7 +259,7 @@ catalog_0: [32]Translation = .[
         "예/아니요",
         "是或否",
     ]},
-    Translation.{.key = "habit_change_coins", .text = string.[
+    Translation.{.key = "change_coins", .text = string.[
         "Coins: %s » %s",
         "Monedas: %s » %s",
         "Mince: %s » %s",
@@ -271,7 +271,7 @@ catalog_0: [32]Translation = .[
         "코인: %s » %s",
         "金币：%s » %s",
     ]},
-    Translation.{.key = "habit_change_color", .text = string.[
+    Translation.{.key = "change_color", .text = string.[
         "Color changed",
         "Color cambiado",
         "Barva změněna",
@@ -283,7 +283,7 @@ catalog_0: [32]Translation = .[
         "색상 변경",
         "颜色已更改",
     ]},
-    Translation.{.key = "habit_change_created", .text = string.[
+    Translation.{.key = "change_created", .text = string.[
         "Created",
         "Creado",
         "Vytvořeno",
@@ -295,7 +295,7 @@ catalog_0: [32]Translation = .[
         "만듦",
         "已创建",
     ]},
-    Translation.{.key = "habit_change_deleted", .text = string.[
+    Translation.{.key = "change_deleted", .text = string.[
         "Deleted",
         "Eliminado",
         "Smazáno",
@@ -307,7 +307,7 @@ catalog_0: [32]Translation = .[
         "삭제",
         "已删除",
     ]},
-    Translation.{.key = "habit_change_description", .text = string.[
+    Translation.{.key = "change_description", .text = string.[
         "Description changed",
         "Descripción cambiada",
         "Popis změněn",
@@ -319,7 +319,7 @@ catalog_0: [32]Translation = .[
         "설명 변경",
         "描述已更改",
     ]},
-    Translation.{.key = "habit_change_difficulty", .text = string.[
+    Translation.{.key = "change_difficulty", .text = string.[
         "Difficulty: %s » %s",
         "Dificultad: %s » %s",
         "Obtížnost: %s » %s",
@@ -331,7 +331,7 @@ catalog_0: [32]Translation = .[
         "난이도: %s » %s",
         "难度：%s » %s",
     ]},
-    Translation.{.key = "habit_change_icon", .text = string.[
+    Translation.{.key = "change_icon", .text = string.[
         "Icon changed",
         "Icono cambiado",
         "Ikona změněna",
@@ -343,7 +343,7 @@ catalog_0: [32]Translation = .[
         "아이콘 변경",
         "图标已更改",
     ]},
-    Translation.{.key = "habit_change_name", .text = string.[
+    Translation.{.key = "change_name", .text = string.[
         "Renamed: %s » %s",
         "Nombre cambiado: %s » %s",
         "Přejmenováno: %s » %s",
@@ -355,7 +355,7 @@ catalog_0: [32]Translation = .[
         "이름 변경: %s » %s",
         "已重命名：%s » %s",
     ]},
-    Translation.{.key = "habit_change_paused", .text = string.[
+    Translation.{.key = "change_paused", .text = string.[
         "Paused",
         "En pausa",
         "Pozastaveno",
@@ -367,7 +367,7 @@ catalog_0: [32]Translation = .[
         "일시 중지",
         "已暂停",
     ]},
-    Translation.{.key = "habit_change_practices", .text = string.[
+    Translation.{.key = "change_practices", .text = string.[
         "Linked practices changed",
         "Prácticas vinculadas cambiadas",
         "Propojená cvičení změněna",
@@ -379,7 +379,7 @@ catalog_0: [32]Translation = .[
         "연결된 연습 변경",
         "关联练习已更改",
     ]},
-    Translation.{.key = "habit_change_question_added", .text = string.[
+    Translation.{.key = "change_question_added", .text = string.[
         "Question added: %s",
         "Pregunta añadida: %s",
         "Přidána otázka: %s",
@@ -394,7 +394,7 @@ catalog_0: [32]Translation = .[
 ];
 
 catalog_1: [32]Translation = .[
-    Translation.{.key = "habit_change_question_answer", .text = string.[
+    Translation.{.key = "change_question_answer", .text = string.[
         "%s: answer as %s » %s",
         "%s: responder con %s » %s",
         "%s: odpověď jako %s » %s",
@@ -406,7 +406,7 @@ catalog_1: [32]Translation = .[
         "%s: 답변 형식 %s » %s",
         "%s：回答方式 %s » %s",
     ]},
-    Translation.{.key = "habit_change_question_goal", .text = string.[
+    Translation.{.key = "change_question_goal", .text = string.[
         "%s: good when %s » %s",
         "%s: bien cuando %s » %s",
         "%s: dobré, když %s » %s",
@@ -418,7 +418,7 @@ catalog_1: [32]Translation = .[
         "%s: 좋은 기준 %s » %s",
         "%s：达标条件 %s » %s",
     ]},
-    Translation.{.key = "habit_change_question_removed", .text = string.[
+    Translation.{.key = "change_question_removed", .text = string.[
         "Question removed: %s",
         "Pregunta eliminada: %s",
         "Odebrána otázka: %s",
@@ -430,7 +430,7 @@ catalog_1: [32]Translation = .[
         "질문 삭제: %s",
         "已删除问题：%s",
     ]},
-    Translation.{.key = "habit_change_question_words", .text = string.[
+    Translation.{.key = "change_question_words", .text = string.[
         "Question reworded: %s » %s",
         "Pregunta reformulada: %s » %s",
         "Otázka přeformulována: %s » %s",
@@ -442,7 +442,7 @@ catalog_1: [32]Translation = .[
         "질문 문구 변경: %s » %s",
         "问题措辞已更改：%s » %s",
     ]},
-    Translation.{.key = "habit_change_reminder", .text = string.[
+    Translation.{.key = "change_reminder", .text = string.[
         "Reminder: %s » %s",
         "Recordatorio: %s » %s",
         "Připomínka: %s » %s",
@@ -454,7 +454,7 @@ catalog_1: [32]Translation = .[
         "알림: %s » %s",
         "提醒：%s » %s",
     ]},
-    Translation.{.key = "habit_change_resumed", .text = string.[
+    Translation.{.key = "change_resumed", .text = string.[
         "Resumed",
         "Reanudado",
         "Obnoveno",
@@ -466,7 +466,7 @@ catalog_1: [32]Translation = .[
         "다시 시작",
         "已恢复",
     ]},
-    Translation.{.key = "habit_change_schedule", .text = string.[
+    Translation.{.key = "change_schedule", .text = string.[
         "Schedule changed",
         "Horario cambiado",
         "Plán změněn",
@@ -478,7 +478,7 @@ catalog_1: [32]Translation = .[
         "일정 변경",
         "日程已更改",
     ]},
-    Translation.{.key = "habit_change_span_goal", .text = string.[
+    Translation.{.key = "change_span_goal", .text = string.[
         "Spans good when %s » %s",
         "Periodos bien cuando %s » %s",
         "Úseky dobré, když %s » %s",
@@ -490,7 +490,7 @@ catalog_1: [32]Translation = .[
         "기간 좋은 기준 %s » %s",
         "时段达标条件 %s » %s",
     ]},
-    Translation.{.key = "habit_change_tracking", .text = string.[
+    Translation.{.key = "change_tracking", .text = string.[
         "Tracking: %s » %s",
         "Seguimiento: %s » %s",
         "Sledování: %s » %s",
@@ -502,7 +502,7 @@ catalog_1: [32]Translation = .[
         "기록 방식: %s » %s",
         "记录方式：%s » %s",
     ]},
-    Translation.{.key = "habit_changes_title", .text = string.[
+    Translation.{.key = "changes_title", .text = string.[
         "Changes",
         "Cambios",
         "Změny",
@@ -514,7 +514,7 @@ catalog_1: [32]Translation = .[
         "변경 기록",
         "更改记录",
     ]},
-    Translation.{.key = "habit_coins_per_occurrence", .text = string.[
+    Translation.{.key = "coins_per_occurrence", .text = string.[
         "Coins per occurrence",
         "Monedas por ocasión",
         "Mince za výskyt",
@@ -526,7 +526,7 @@ catalog_1: [32]Translation = .[
         "발생 1회당 코인",
         "每次发生的金币",
     ]},
-    Translation.{.key = "habit_coins_signed_hint", .text = string.[
+    Translation.{.key = "coins_signed_hint", .text = string.[
         "Negative values deduct coins; 0 gives none.",
         "Los valores negativos restan monedas; 0 no da ninguna.",
         "Záporné hodnoty odečítají mince; 0 nedává žádné.",
@@ -538,7 +538,7 @@ catalog_1: [32]Translation = .[
         "음수는 코인을 차감하며, 0은 코인을 주지 않습니다.",
         "负数扣除金币；0 不增减金币。",
     ]},
-    Translation.{.key = "habit_color_label", .text = string.[
+    Translation.{.key = "color_label", .text = string.[
         "Color",
         "Color",
         "Barva",
@@ -550,7 +550,7 @@ catalog_1: [32]Translation = .[
         "색상",
         "颜色",
     ]},
-    Translation.{.key = "habit_counter_mode", .text = string.[
+    Translation.{.key = "counter_mode", .text = string.[
         "Counter mode",
         "Modo contador",
         "Režim počítadla",
@@ -562,7 +562,7 @@ catalog_1: [32]Translation = .[
         "카운터 모드",
         "计数模式",
     ]},
-    Translation.{.key = "habit_counter_target", .text = string.[
+    Translation.{.key = "counter_target", .text = string.[
         "Daily target",
         "Meta diaria",
         "Denní cíl",
@@ -574,7 +574,7 @@ catalog_1: [32]Translation = .[
         "일일 목표",
         "每日目标",
     ]},
-    Translation.{.key = "habit_create_button", .text = string.[
+    Translation.{.key = "create_button", .text = string.[
         "Create habit",
         "Crear hábito",
         "Vytvořit návyk",
@@ -586,7 +586,7 @@ catalog_1: [32]Translation = .[
         "습관 만들기",
         "创建习惯",
     ]},
-    Translation.{.key = "habit_custom_coins", .text = string.[
+    Translation.{.key = "custom_coins", .text = string.[
         "Custom coins",
         "Monedas personalizadas",
         "Vlastní mince",
@@ -598,7 +598,7 @@ catalog_1: [32]Translation = .[
         "코인 직접 설정",
         "自定义金币",
     ]},
-    Translation.{.key = "habit_day_entries", .text = string.[
+    Translation.{.key = "day_entries", .text = string.[
         "Entries",
         "Registros",
         "Záznamy",
@@ -610,7 +610,7 @@ catalog_1: [32]Translation = .[
         "기록",
         "记录",
     ]},
-    Translation.{.key = "habit_day_fri", .text = string.[
+    Translation.{.key = "day_fri", .text = string.[
         "Fri",
         "Vie",
         "Pá",
@@ -622,7 +622,7 @@ catalog_1: [32]Translation = .[
         "금",
         "周五",
     ]},
-    Translation.{.key = "habit_day_mon", .text = string.[
+    Translation.{.key = "day_mon", .text = string.[
         "Mon",
         "Lun",
         "Po",
@@ -634,7 +634,7 @@ catalog_1: [32]Translation = .[
         "월",
         "周一",
     ]},
-    Translation.{.key = "habit_day_sat", .text = string.[
+    Translation.{.key = "day_sat", .text = string.[
         "Sat",
         "Sáb",
         "So",
@@ -646,7 +646,7 @@ catalog_1: [32]Translation = .[
         "토",
         "周六",
     ]},
-    Translation.{.key = "habit_day_sun", .text = string.[
+    Translation.{.key = "day_sun", .text = string.[
         "Sun",
         "Dom",
         "Ne",
@@ -658,7 +658,7 @@ catalog_1: [32]Translation = .[
         "일",
         "周日",
     ]},
-    Translation.{.key = "habit_day_thu", .text = string.[
+    Translation.{.key = "day_thu", .text = string.[
         "Thu",
         "Jue",
         "Čt",
@@ -670,7 +670,7 @@ catalog_1: [32]Translation = .[
         "목",
         "周四",
     ]},
-    Translation.{.key = "habit_day_total_count_suffix", .text = string.[
+    Translation.{.key = "day_total_count_suffix", .text = string.[
         " / total %d",
         " / total %d",
         " / celkem %d",
@@ -682,7 +682,7 @@ catalog_1: [32]Translation = .[
         " / 총 %d",
         " / 总计 %d",
     ]},
-    Translation.{.key = "habit_day_tue", .text = string.[
+    Translation.{.key = "day_tue", .text = string.[
         "Tue",
         "Mar",
         "Út",
@@ -694,7 +694,7 @@ catalog_1: [32]Translation = .[
         "화",
         "周二",
     ]},
-    Translation.{.key = "habit_day_wed", .text = string.[
+    Translation.{.key = "day_wed", .text = string.[
         "Wed",
         "Mié",
         "St",
@@ -706,7 +706,7 @@ catalog_1: [32]Translation = .[
         "수",
         "周三",
     ]},
-    Translation.{.key = "habit_default_exercise_description", .text = string.[
+    Translation.{.key = "default_exercise_description", .text = string.[
         "Complete the 7 Minute Workout.",
         "Completa el entrenamiento de 7 minutos.",
         "Dokončete sedmiminutový trénink.",
@@ -718,7 +718,7 @@ catalog_1: [32]Translation = .[
         "7분 운동을 완료하세요.",
         "完成7分钟锻炼。",
     ]},
-    Translation.{.key = "habit_default_exercise_name", .text = string.[
+    Translation.{.key = "default_exercise_name", .text = string.[
         "Exercise",
         "Ejercicio",
         "Cvičení",
@@ -730,7 +730,7 @@ catalog_1: [32]Translation = .[
         "운동",
         "锻炼",
     ]},
-    Translation.{.key = "habit_default_meditation_description", .text = string.[
+    Translation.{.key = "default_meditation_description", .text = string.[
         "Breathing and meditation sessions.",
         "Sesiones de respiración y meditación.",
         "Dýchací a meditační sezení.",
@@ -742,7 +742,7 @@ catalog_1: [32]Translation = .[
         "호흡과 명상 세션.",
         "呼吸和冥想课程。",
     ]},
-    Translation.{.key = "habit_default_meditation_name", .text = string.[
+    Translation.{.key = "default_meditation_name", .text = string.[
         "Meditation",
         "Meditación",
         "Meditace",
@@ -754,7 +754,7 @@ catalog_1: [32]Translation = .[
         "명상",
         "冥想",
     ]},
-    Translation.{.key = "habit_default_name_format", .text = string.[
+    Translation.{.key = "default_name_format", .text = string.[
         "Habit %d",
         "Hábito %d",
         "Návyk %d",
@@ -766,7 +766,7 @@ catalog_1: [32]Translation = .[
         "습관 %d",
         "习惯 %d",
     ]},
-    Translation.{.key = "habit_default_yoga_description", .text = string.[
+    Translation.{.key = "default_yoga_description", .text = string.[
         "Yoga practice sessions.",
         "Sesiones de práctica de yoga.",
         "Jógová cvičení.",
@@ -781,7 +781,7 @@ catalog_1: [32]Translation = .[
 ];
 
 catalog_2: [32]Translation = .[
-    Translation.{.key = "habit_default_yoga_name", .text = string.[
+    Translation.{.key = "default_yoga_name", .text = string.[
         "Yoga",
         "Yoga",
         "Jóga",
@@ -793,7 +793,7 @@ catalog_2: [32]Translation = .[
         "요가",
         "瑜伽",
     ]},
-    Translation.{.key = "habit_delete_button", .text = string.[
+    Translation.{.key = "delete_habit_button", .text = string.[
         "Delete Habit",
         "Eliminar hábito",
         "Smazat návyk",
@@ -805,7 +805,7 @@ catalog_2: [32]Translation = .[
         "습관 삭제",
         "删除习惯",
     ]},
-    Translation.{.key = "habit_delete_message", .text = string.[
+    Translation.{.key = "delete_message", .text = string.[
         "Delete this habit? This cannot be undone.",
         "¿Eliminar este hábito? Esta acción no se puede deshacer.",
         "Smazat tento návyk? Tuto akci nelze vrátit zpět.",
@@ -817,7 +817,7 @@ catalog_2: [32]Translation = .[
         "이 습관을 삭제할까요? 이 작업은 되돌릴 수 없습니다.",
         "删除此习惯？此操作无法撤销。",
     ]},
-    Translation.{.key = "habit_delete_title", .text = string.[
+    Translation.{.key = "delete_title", .text = string.[
         "Delete habit?",
         "¿Eliminar hábito?",
         "Smazat návyk?",
@@ -829,7 +829,7 @@ catalog_2: [32]Translation = .[
         "습관을 삭제할까요?",
         "删除习惯？",
     ]},
-    Translation.{.key = "habit_description_label", .text = string.[
+    Translation.{.key = "description_label", .text = string.[
         "Description (optional)",
         "Descripción (opcional)",
         "Popis (volitelný)",
@@ -841,7 +841,7 @@ catalog_2: [32]Translation = .[
         "설명 (선택 사항)",
         "描述（选填）",
     ]},
-    Translation.{.key = "habit_details_title", .text = string.[
+    Translation.{.key = "details_title", .text = string.[
         "Details",
         "Detalles",
         "Podrobnosti",
@@ -853,7 +853,7 @@ catalog_2: [32]Translation = .[
         "세부 정보",
         "详情",
     ]},
-    Translation.{.key = "habit_difficulty_earns_easy", .text = string.[
+    Translation.{.key = "difficulty_earns_easy", .text = string.[
         "Earns ½ coin each day you do it.",
         "Gana ½ moneda cada día que lo cumples.",
         "Za každý den, kdy ho splníš, získáš ½ mince.",
@@ -865,7 +865,7 @@ catalog_2: [32]Translation = .[
         "해낸 날마다 코인 ½개를 받아요.",
         "每完成一天可获得 ½ 枚金币。",
     ]},
-    Translation.{.key = "habit_difficulty_earns_hard", .text = string.[
+    Translation.{.key = "difficulty_earns_hard", .text = string.[
         "Earns 2 coins each day you do it.",
         "Gana 2 monedas cada día que lo cumples.",
         "Za každý den, kdy ho splníš, získáš 2 mince.",
@@ -877,7 +877,7 @@ catalog_2: [32]Translation = .[
         "해낸 날마다 코인 2개를 받아요.",
         "每完成一天可获得 2 枚金币。",
     ]},
-    Translation.{.key = "habit_difficulty_earns_medium", .text = string.[
+    Translation.{.key = "difficulty_earns_medium", .text = string.[
         "Earns 1 coin each day you do it.",
         "Gana 1 moneda cada día que lo cumples.",
         "Za každý den, kdy ho splníš, získáš 1 minci.",
@@ -889,7 +889,7 @@ catalog_2: [32]Translation = .[
         "해낸 날마다 코인 1개를 받아요.",
         "每完成一天可获得 1 枚金币。",
     ]},
-    Translation.{.key = "habit_difficulty_earns_very_hard", .text = string.[
+    Translation.{.key = "difficulty_earns_very_hard", .text = string.[
         "Earns 3 coins each day you do it.",
         "Gana 3 monedas cada día que lo cumples.",
         "Za každý den, kdy ho splníš, získáš 3 mince.",
@@ -901,7 +901,7 @@ catalog_2: [32]Translation = .[
         "해낸 날마다 코인 3개를 받아요.",
         "每完成一天可获得 3 枚金币。",
     ]},
-    Translation.{.key = "habit_difficulty_easy", .text = string.[
+    Translation.{.key = "difficulty_easy", .text = string.[
         "Easy",
         "Fácil",
         "Snadný",
@@ -913,7 +913,7 @@ catalog_2: [32]Translation = .[
         "쉬움",
         "简单",
     ]},
-    Translation.{.key = "habit_difficulty_hard", .text = string.[
+    Translation.{.key = "difficulty_hard", .text = string.[
         "Hard",
         "Difícil",
         "Těžký",
@@ -925,7 +925,7 @@ catalog_2: [32]Translation = .[
         "어려움",
         "困难",
     ]},
-    Translation.{.key = "habit_difficulty_label", .text = string.[
+    Translation.{.key = "difficulty_label", .text = string.[
         "Difficulty",
         "Dificultad",
         "Obtížnost",
@@ -937,7 +937,7 @@ catalog_2: [32]Translation = .[
         "난이도",
         "难度",
     ]},
-    Translation.{.key = "habit_difficulty_medium", .text = string.[
+    Translation.{.key = "difficulty_medium", .text = string.[
         "Medium",
         "Media",
         "Střední",
@@ -949,7 +949,7 @@ catalog_2: [32]Translation = .[
         "보통",
         "中等",
     ]},
-    Translation.{.key = "habit_difficulty_very_hard", .text = string.[
+    Translation.{.key = "difficulty_very_hard", .text = string.[
         "Very hard",
         "Muy difícil",
         "Velmi těžký",
@@ -961,7 +961,7 @@ catalog_2: [32]Translation = .[
         "매우 어려움",
         "非常困难",
     ]},
-    Translation.{.key = "habit_edit_title", .text = string.[
+    Translation.{.key = "edit_title", .text = string.[
         "Edit Habit",
         "Editar hábito",
         "Upravit návyk",
@@ -973,7 +973,7 @@ catalog_2: [32]Translation = .[
         "습관 편집",
         "编辑习惯",
     ]},
-    Translation.{.key = "habit_empty_title", .text = string.[
+    Translation.{.key = "empty_title", .text = string.[
         "No habits created",
         "No hay hábitos creados",
         "Nejsou vytvořeny žádné návyky",
@@ -985,7 +985,7 @@ catalog_2: [32]Translation = .[
         "생성된 습관 없음",
         "尚未创建习惯",
     ]},
-    Translation.{.key = "habit_entry_add", .text = string.[
+    Translation.{.key = "entry_add", .text = string.[
         "Add entry",
         "Añadir registro",
         "Přidat záznam",
@@ -997,7 +997,7 @@ catalog_2: [32]Translation = .[
         "기록 추가",
         "添加记录",
     ]},
-    Translation.{.key = "habit_every_day", .text = string.[
+    Translation.{.key = "every_day", .text = string.[
         "Every day",
         "Todos los días",
         "Každý den",
@@ -1009,7 +1009,7 @@ catalog_2: [32]Translation = .[
         "매일",
         "每天",
     ]},
-    Translation.{.key = "habit_every_month", .text = string.[
+    Translation.{.key = "every_month", .text = string.[
         "Every month",
         "Cada mes",
         "Každý měsíc",
@@ -1021,7 +1021,7 @@ catalog_2: [32]Translation = .[
         "매월",
         "每月",
     ]},
-    Translation.{.key = "habit_every_n_days", .text = string.[
+    Translation.{.key = "every_n_days", .text = string.[
         "Every %d days",
         "Cada %d días",
         "Každých %d dní",
@@ -1033,7 +1033,7 @@ catalog_2: [32]Translation = .[
         "%d일마다",
         "每 %d 天",
     ]},
-    Translation.{.key = "habit_every_n_months", .text = string.[
+    Translation.{.key = "every_n_months", .text = string.[
         "Every %d months",
         "Cada %d meses",
         "Každých %d měs.",
@@ -1045,7 +1045,7 @@ catalog_2: [32]Translation = .[
         "%d개월마다",
         "每 %d 个月",
     ]},
-    Translation.{.key = "habit_every_n_weeks", .text = string.[
+    Translation.{.key = "every_n_weeks", .text = string.[
         "Every %d weeks",
         "Cada %d semanas",
         "Každých %d týd.",
@@ -1057,7 +1057,7 @@ catalog_2: [32]Translation = .[
         "%d주마다",
         "每 %d 周",
     ]},
-    Translation.{.key = "habit_every_n_years", .text = string.[
+    Translation.{.key = "every_n_years", .text = string.[
         "Every %d years",
         "Cada %d años",
         "Každých %d let",
@@ -1069,7 +1069,7 @@ catalog_2: [32]Translation = .[
         "%d년마다",
         "每 %d 年",
     ]},
-    Translation.{.key = "habit_every_week", .text = string.[
+    Translation.{.key = "every_week", .text = string.[
         "Every week",
         "Cada semana",
         "Každý týden",
@@ -1081,7 +1081,7 @@ catalog_2: [32]Translation = .[
         "매주",
         "每周",
     ]},
-    Translation.{.key = "habit_every_year", .text = string.[
+    Translation.{.key = "every_year", .text = string.[
         "Every year",
         "Cada año",
         "Každý rok",
@@ -1093,7 +1093,7 @@ catalog_2: [32]Translation = .[
         "매년",
         "每年",
     ]},
-    Translation.{.key = "habit_focus_calendar", .text = string.[
+    Translation.{.key = "focus_calendar", .text = string.[
         "Calendar",
         "Calendario",
         "Kalendář",
@@ -1105,7 +1105,7 @@ catalog_2: [32]Translation = .[
         "달력",
         "日历",
     ]},
-    Translation.{.key = "habit_focus_week", .text = string.[
+    Translation.{.key = "focus_week", .text = string.[
         "Week",
         "Semana",
         "Týden",
@@ -1117,7 +1117,7 @@ catalog_2: [32]Translation = .[
         "주간",
         "本周",
     ]},
-    Translation.{.key = "habit_formula_hint", .text = string.[
+    Translation.{.key = "formula_hint", .text = string.[
         "The habit is planned on days where the formula is true. Use days, weeks, months, years (since the schedule was set), weekday (Mon 1 to Sun 7), day, month, year, yearday, daysleft (left in the month) and nth (which such weekday in the month), with + - * / %, = != < > <= >=, and, or, not. Example: days % 3 = 0",
         "El hábito se planifica los días en que la fórmula es verdadera. Usa days, weeks, months, years (desde que se fijó el plan), weekday (lun 1 a dom 7), day, month, year, yearday, daysleft (los que quedan en el mes) y nth (qué número de ese día de la semana es en el mes), con + - * / %, = != < > <= >=, and, or, not. Ejemplo: days % 3 = 0",
         "Návyk je naplánován na dny, kdy je vzorec pravdivý. Použijte days, weeks, months, years (od nastavení plánu), weekday (po 1 až ne 7), day, month, year, yearday, daysleft (zbývá v měsíci) a nth (kolikátý takový den v týdnu v měsíci) s + - * / %, = != < > <= >=, and, or, not. Příklad: days % 3 = 0",
@@ -1129,7 +1129,7 @@ catalog_2: [32]Translation = .[
         "수식이 참인 날에 습관이 계획됩니다. days, weeks, months, years(일정을 설정한 날부터), weekday(월 1~일 7), day, month, year, yearday, daysleft(이번 달 남은 날), nth(그 요일이 이번 달 몇 번째인지)와 + - * / %, = != < > <= >=, and, or, not을 사용하세요. 예: days % 3 = 0",
         "公式为真的日子会安排该习惯。可使用 days、weeks、months、years（自设定日程起）、weekday（周一 1 至周日 7）、day、month、year、yearday、daysleft（本月剩余天数）和 nth（该星期几是本月第几个），以及 + - * / %、= != < > <= >=、and、or、not。示例：days % 3 = 0",
     ]},
-    Translation.{.key = "habit_formula_invalid", .text = string.[
+    Translation.{.key = "formula_invalid", .text = string.[
         "This formula can't be read.",
         "No se puede leer esta fórmula.",
         "Tento vzorec nelze přečíst.",
@@ -1141,7 +1141,7 @@ catalog_2: [32]Translation = .[
         "이 수식을 읽을 수 없습니다.",
         "无法读取此公式。",
     ]},
-    Translation.{.key = "habit_goal_above_average", .text = string.[
+    Translation.{.key = "goal_above_average", .text = string.[
         "Above my average",
         "Por encima de mi promedio",
         "Nad mým průměrem",
@@ -1153,7 +1153,7 @@ catalog_2: [32]Translation = .[
         "내 평균보다 높음",
         "高于我的平均",
     ]},
-    Translation.{.key = "habit_goal_after", .text = string.[
+    Translation.{.key = "goal_after", .text = string.[
         "After",
         "Después de",
         "Po",
@@ -1168,7 +1168,7 @@ catalog_2: [32]Translation = .[
 ];
 
 catalog_3: [32]Translation = .[
-    Translation.{.key = "habit_goal_and", .text = string.[
+    Translation.{.key = "goal_and", .text = string.[
         "and",
         "y",
         "a",
@@ -1180,7 +1180,7 @@ catalog_3: [32]Translation = .[
         "~",
         "到",
     ]},
-    Translation.{.key = "habit_goal_any", .text = string.[
+    Translation.{.key = "goal_any", .text = string.[
         "Any",
         "Cualquiera",
         "Cokoli",
@@ -1192,7 +1192,7 @@ catalog_3: [32]Translation = .[
         "상관없음",
         "不限",
     ]},
-    Translation.{.key = "habit_goal_at_least", .text = string.[
+    Translation.{.key = "goal_at_least", .text = string.[
         "At least",
         "Al menos",
         "Alespoň",
@@ -1204,7 +1204,7 @@ catalog_3: [32]Translation = .[
         "이상",
         "至少",
     ]},
-    Translation.{.key = "habit_goal_at_most", .text = string.[
+    Translation.{.key = "goal_at_most", .text = string.[
         "At most",
         "Como máximo",
         "Nejvýše",
@@ -1216,7 +1216,7 @@ catalog_3: [32]Translation = .[
         "이하",
         "至多",
     ]},
-    Translation.{.key = "habit_goal_before", .text = string.[
+    Translation.{.key = "goal_before", .text = string.[
         "Before",
         "Antes de",
         "Před",
@@ -1228,7 +1228,7 @@ catalog_3: [32]Translation = .[
         "이전",
         "之前",
     ]},
-    Translation.{.key = "habit_goal_below_average", .text = string.[
+    Translation.{.key = "goal_below_average", .text = string.[
         "Below my average",
         "Por debajo de mi promedio",
         "Pod mým průměrem",
@@ -1240,7 +1240,7 @@ catalog_3: [32]Translation = .[
         "내 평균보다 낮음",
         "低于我的平均",
     ]},
-    Translation.{.key = "habit_goal_between", .text = string.[
+    Translation.{.key = "goal_between", .text = string.[
         "Between",
         "Entre",
         "Mezi",
@@ -1252,7 +1252,7 @@ catalog_3: [32]Translation = .[
         "사이",
         "介于",
     ]},
-    Translation.{.key = "habit_goal_earlier_than_average", .text = string.[
+    Translation.{.key = "goal_earlier_than_average", .text = string.[
         "Earlier than my average",
         "Más temprano que mi promedio",
         "Dříve než můj průměr",
@@ -1264,7 +1264,7 @@ catalog_3: [32]Translation = .[
         "내 평균보다 이름",
         "早于我的平均",
     ]},
-    Translation.{.key = "habit_goal_label", .text = string.[
+    Translation.{.key = "goal_label", .text = string.[
         "Good when",
         "Bien cuando",
         "Dobré, když",
@@ -1276,7 +1276,7 @@ catalog_3: [32]Translation = .[
         "좋은 기준",
         "达标条件",
     ]},
-    Translation.{.key = "habit_goal_later_than_average", .text = string.[
+    Translation.{.key = "goal_later_than_average", .text = string.[
         "Later than my average",
         "Más tarde que mi promedio",
         "Později než můj průměr",
@@ -1288,7 +1288,7 @@ catalog_3: [32]Translation = .[
         "내 평균보다 늦음",
         "晚于我的平均",
     ]},
-    Translation.{.key = "habit_icon_label", .text = string.[
+    Translation.{.key = "icon_label", .text = string.[
         "Icon",
         "Icono",
         "Ikona",
@@ -1300,7 +1300,7 @@ catalog_3: [32]Translation = .[
         "아이콘",
         "图标",
     ]},
-    Translation.{.key = "habit_keep_editing", .text = string.[
+    Translation.{.key = "keep_editing", .text = string.[
         "Keep editing",
         "Seguir editando",
         "Pokračovat v úpravách",
@@ -1324,7 +1324,7 @@ catalog_3: [32]Translation = .[
         "일기 작성",
         "日记记录",
     ]},
-    Translation.{.key = "habit_link_practices", .text = string.[
+    Translation.{.key = "link_practices", .text = string.[
         "Link to",
         "Vincular con",
         "Propojit s",
@@ -1336,7 +1336,7 @@ catalog_3: [32]Translation = .[
         "연결 대상",
         "关联到",
     ]},
-    Translation.{.key = "habit_link_practices_hint", .text = string.[
+    Translation.{.key = "link_practices_hint", .text = string.[
         "Choose what checks off this habit: a finished practice, or a day you write in Diary.",
         "Elige qué marca este hábito: una práctica completada o un día en que escribes en el Diario.",
         "Vyberte, co tento návyk splní: dokončené cvičení nebo den, kdy píšete do deníku.",
@@ -1348,7 +1348,7 @@ catalog_3: [32]Translation = .[
         "이 습관을 체크할 항목을 고르세요: 완료한 연습 또는 일기를 쓴 날.",
         "选择完成此习惯的方式：完成一次练习，或在日记中写下当天的内容。",
     ]},
-    Translation.{.key = "habit_load_more_button", .text = string.[
+    Translation.{.key = "load_more_button", .text = string.[
         "Load more",
         "Cargar más",
         "Načíst další",
@@ -1360,7 +1360,7 @@ catalog_3: [32]Translation = .[
         "더 불러오기",
         "加载更多",
     ]},
-    Translation.{.key = "habit_mixed_practice_label", .text = string.[
+    Translation.{.key = "mixed_practice_label", .text = string.[
         "Mixed practice",
         "Práctica mixta",
         "Smíšené cvičení",
@@ -1372,7 +1372,7 @@ catalog_3: [32]Translation = .[
         "혼합 연습",
         "混合练习",
     ]},
-    Translation.{.key = "habit_month_1", .text = string.[
+    Translation.{.key = "month_1", .text = string.[
         "January %d",
         "Enero de %d",
         "Leden %d",
@@ -1384,7 +1384,7 @@ catalog_3: [32]Translation = .[
         "%d년 1월",
         "%d年1月",
     ]},
-    Translation.{.key = "habit_month_10", .text = string.[
+    Translation.{.key = "month_10", .text = string.[
         "October %d",
         "Octubre de %d",
         "Říjen %d",
@@ -1396,7 +1396,7 @@ catalog_3: [32]Translation = .[
         "%d년 10월",
         "%d年10月",
     ]},
-    Translation.{.key = "habit_month_11", .text = string.[
+    Translation.{.key = "month_11", .text = string.[
         "November %d",
         "Noviembre de %d",
         "Listopad %d",
@@ -1408,7 +1408,7 @@ catalog_3: [32]Translation = .[
         "%d년 11월",
         "%d年11月",
     ]},
-    Translation.{.key = "habit_month_12", .text = string.[
+    Translation.{.key = "month_12", .text = string.[
         "December %d",
         "Diciembre de %d",
         "Prosinec %d",
@@ -1420,7 +1420,7 @@ catalog_3: [32]Translation = .[
         "%d년 12월",
         "%d年12月",
     ]},
-    Translation.{.key = "habit_month_2", .text = string.[
+    Translation.{.key = "month_2", .text = string.[
         "February %d",
         "Febrero de %d",
         "Únor %d",
@@ -1432,7 +1432,7 @@ catalog_3: [32]Translation = .[
         "%d년 2월",
         "%d年2月",
     ]},
-    Translation.{.key = "habit_month_3", .text = string.[
+    Translation.{.key = "month_3", .text = string.[
         "March %d",
         "Marzo de %d",
         "Březen %d",
@@ -1444,7 +1444,7 @@ catalog_3: [32]Translation = .[
         "%d년 3월",
         "%d年3月",
     ]},
-    Translation.{.key = "habit_month_4", .text = string.[
+    Translation.{.key = "month_4", .text = string.[
         "April %d",
         "Abril de %d",
         "Duben %d",
@@ -1456,7 +1456,7 @@ catalog_3: [32]Translation = .[
         "%d년 4월",
         "%d年4月",
     ]},
-    Translation.{.key = "habit_month_5", .text = string.[
+    Translation.{.key = "month_5", .text = string.[
         "May %d",
         "Mayo de %d",
         "Květen %d",
@@ -1468,7 +1468,7 @@ catalog_3: [32]Translation = .[
         "%d년 5월",
         "%d年5月",
     ]},
-    Translation.{.key = "habit_month_6", .text = string.[
+    Translation.{.key = "month_6", .text = string.[
         "June %d",
         "Junio de %d",
         "Červen %d",
@@ -1480,7 +1480,7 @@ catalog_3: [32]Translation = .[
         "%d년 6월",
         "%d年6月",
     ]},
-    Translation.{.key = "habit_month_7", .text = string.[
+    Translation.{.key = "month_7", .text = string.[
         "July %d",
         "Julio de %d",
         "Červenec %d",
@@ -1492,7 +1492,7 @@ catalog_3: [32]Translation = .[
         "%d년 7월",
         "%d年7月",
     ]},
-    Translation.{.key = "habit_month_8", .text = string.[
+    Translation.{.key = "month_8", .text = string.[
         "August %d",
         "Agosto de %d",
         "Srpen %d",
@@ -1504,7 +1504,7 @@ catalog_3: [32]Translation = .[
         "%d년 8월",
         "%d年8月",
     ]},
-    Translation.{.key = "habit_month_9", .text = string.[
+    Translation.{.key = "month_9", .text = string.[
         "September %d",
         "Septiembre de %d",
         "Září %d",
@@ -1516,7 +1516,7 @@ catalog_3: [32]Translation = .[
         "%d년 9월",
         "%d年9月",
     ]},
-    Translation.{.key = "habit_month_by_day", .text = string.[
+    Translation.{.key = "month_by_day", .text = string.[
         "On days",
         "Por días",
         "Podle dnů",
@@ -1528,7 +1528,7 @@ catalog_3: [32]Translation = .[
         "날짜로",
         "按日期",
     ]},
-    Translation.{.key = "habit_month_by_weekday", .text = string.[
+    Translation.{.key = "month_by_weekday", .text = string.[
         "On a weekday",
         "Por día de la semana",
         "Podle dne v týdnu",
@@ -1540,7 +1540,7 @@ catalog_3: [32]Translation = .[
         "요일로",
         "按星期",
     ]},
-    Translation.{.key = "habit_month_last_day", .text = string.[
+    Translation.{.key = "month_last_day", .text = string.[
         "Last day of the month",
         "Último día del mes",
         "Poslední den v měsíci",
@@ -1555,7 +1555,7 @@ catalog_3: [32]Translation = .[
 ];
 
 catalog_4: [32]Translation = .[
-    Translation.{.key = "habit_month_name_1", .text = string.[
+    Translation.{.key = "month_name_1", .text = string.[
         "January",
         "Enero",
         "Leden",
@@ -1567,7 +1567,7 @@ catalog_4: [32]Translation = .[
         "1월",
         "1月",
     ]},
-    Translation.{.key = "habit_month_name_10", .text = string.[
+    Translation.{.key = "month_name_10", .text = string.[
         "October",
         "Octubre",
         "Říjen",
@@ -1579,7 +1579,7 @@ catalog_4: [32]Translation = .[
         "10월",
         "10月",
     ]},
-    Translation.{.key = "habit_month_name_11", .text = string.[
+    Translation.{.key = "month_name_11", .text = string.[
         "November",
         "Noviembre",
         "Listopad",
@@ -1591,7 +1591,7 @@ catalog_4: [32]Translation = .[
         "11월",
         "11月",
     ]},
-    Translation.{.key = "habit_month_name_12", .text = string.[
+    Translation.{.key = "month_name_12", .text = string.[
         "December",
         "Diciembre",
         "Prosinec",
@@ -1603,7 +1603,7 @@ catalog_4: [32]Translation = .[
         "12월",
         "12月",
     ]},
-    Translation.{.key = "habit_month_name_2", .text = string.[
+    Translation.{.key = "month_name_2", .text = string.[
         "February",
         "Febrero",
         "Únor",
@@ -1615,7 +1615,7 @@ catalog_4: [32]Translation = .[
         "2월",
         "2月",
     ]},
-    Translation.{.key = "habit_month_name_3", .text = string.[
+    Translation.{.key = "month_name_3", .text = string.[
         "March",
         "Marzo",
         "Březen",
@@ -1627,7 +1627,7 @@ catalog_4: [32]Translation = .[
         "3월",
         "3月",
     ]},
-    Translation.{.key = "habit_month_name_4", .text = string.[
+    Translation.{.key = "month_name_4", .text = string.[
         "April",
         "Abril",
         "Duben",
@@ -1639,7 +1639,7 @@ catalog_4: [32]Translation = .[
         "4월",
         "4月",
     ]},
-    Translation.{.key = "habit_month_name_5", .text = string.[
+    Translation.{.key = "month_name_5", .text = string.[
         "May",
         "Mayo",
         "Květen",
@@ -1651,7 +1651,7 @@ catalog_4: [32]Translation = .[
         "5월",
         "5月",
     ]},
-    Translation.{.key = "habit_month_name_6", .text = string.[
+    Translation.{.key = "month_name_6", .text = string.[
         "June",
         "Junio",
         "Červen",
@@ -1663,7 +1663,7 @@ catalog_4: [32]Translation = .[
         "6월",
         "6月",
     ]},
-    Translation.{.key = "habit_month_name_7", .text = string.[
+    Translation.{.key = "month_name_7", .text = string.[
         "July",
         "Julio",
         "Červenec",
@@ -1675,7 +1675,7 @@ catalog_4: [32]Translation = .[
         "7월",
         "7月",
     ]},
-    Translation.{.key = "habit_month_name_8", .text = string.[
+    Translation.{.key = "month_name_8", .text = string.[
         "August",
         "Agosto",
         "Srpen",
@@ -1687,7 +1687,7 @@ catalog_4: [32]Translation = .[
         "8월",
         "8月",
     ]},
-    Translation.{.key = "habit_month_name_9", .text = string.[
+    Translation.{.key = "month_name_9", .text = string.[
         "September",
         "Septiembre",
         "Září",
@@ -1699,7 +1699,7 @@ catalog_4: [32]Translation = .[
         "9월",
         "9月",
     ]},
-    Translation.{.key = "habit_name_duplicate", .text = string.[
+    Translation.{.key = "name_duplicate", .text = string.[
         "This name is already in use.",
         "Este nombre ya está en uso.",
         "Tento název se již používá.",
@@ -1711,7 +1711,7 @@ catalog_4: [32]Translation = .[
         "이미 사용 중인 이름입니다.",
         "此名称已被使用。",
     ]},
-    Translation.{.key = "habit_name_label", .text = string.[
+    Translation.{.key = "name_label", .text = string.[
         "Name",
         "Nombre",
         "Název",
@@ -1723,7 +1723,7 @@ catalog_4: [32]Translation = .[
         "이름",
         "名称",
     ]},
-    Translation.{.key = "habit_name_required", .text = string.[
+    Translation.{.key = "name_required", .text = string.[
         "Enter a habit name.",
         "Escribe un nombre.",
         "Zadejte název návyku.",
@@ -1735,7 +1735,7 @@ catalog_4: [32]Translation = .[
         "습관 이름을 입력하세요.",
         "请输入习惯名称。",
     ]},
-    Translation.{.key = "habit_new_button", .text = string.[
+    Translation.{.key = "new_button", .text = string.[
         "+ New Habit",
         "+ Nuevo hábito",
         "+ Nový návyk",
@@ -1747,7 +1747,7 @@ catalog_4: [32]Translation = .[
         "+ 새 습관",
         "+ 新习惯",
     ]},
-    Translation.{.key = "habit_new_title", .text = string.[
+    Translation.{.key = "new_title", .text = string.[
         "New Habit",
         "Nuevo hábito",
         "Nový návyk",
@@ -1759,7 +1759,7 @@ catalog_4: [32]Translation = .[
         "새 습관",
         "新习惯",
     ]},
-    Translation.{.key = "habit_question_add", .text = string.[
+    Translation.{.key = "question_add", .text = string.[
         "Add question",
         "Añadir pregunta",
         "Přidat otázku",
@@ -1771,7 +1771,7 @@ catalog_4: [32]Translation = .[
         "질문 추가",
         "添加问题",
     ]},
-    Translation.{.key = "habit_question_placeholder", .text = string.[
+    Translation.{.key = "question_placeholder", .text = string.[
         "A question, e.g. When did I start eating?",
         "Una pregunta, p. ej. ¿Cuándo empecé a comer?",
         "Otázka, např. Kdy jsem začal jíst?",
@@ -1783,7 +1783,7 @@ catalog_4: [32]Translation = .[
         "질문 (예: 언제 먹기 시작했나요?)",
         "问题，例如：我几点开始吃饭？",
     ]},
-    Translation.{.key = "habit_questions_label", .text = string.[
+    Translation.{.key = "questions_label", .text = string.[
         "Ask when done",
         "Preguntar al completar",
         "Zeptat se po splnění",
@@ -1795,7 +1795,7 @@ catalog_4: [32]Translation = .[
         "완료할 때 질문",
         "完成时提问",
     ]},
-    Translation.{.key = "habit_reminder_label", .text = string.[
+    Translation.{.key = "reminder_label", .text = string.[
         "Remind me at",
         "Recordarme a las",
         "Připomenout v",
@@ -1807,7 +1807,7 @@ catalog_4: [32]Translation = .[
         "알림 시간",
         "提醒时间",
     ]},
-    Translation.{.key = "habit_reminder_off", .text = string.[
+    Translation.{.key = "reminder_off", .text = string.[
         "Off",
         "Desactivado",
         "Vypnuto",
@@ -1819,7 +1819,7 @@ catalog_4: [32]Translation = .[
         "끄기",
         "关闭",
     ]},
-    Translation.{.key = "habit_reminder_title", .text = string.[
+    Translation.{.key = "reminder_title", .text = string.[
         "Time for a habit",
         "Hora de un hábito",
         "Čas na návyk",
@@ -1831,7 +1831,7 @@ catalog_4: [32]Translation = .[
         "습관을 실천할 시간이에요",
         "习惯时间到了",
     ]},
-    Translation.{.key = "habit_repeat_formula", .text = string.[
+    Translation.{.key = "repeat_formula", .text = string.[
         "Formula",
         "Fórmula",
         "Vzorec",
@@ -1843,7 +1843,7 @@ catalog_4: [32]Translation = .[
         "수식",
         "公式",
     ]},
-    Translation.{.key = "habit_repeat_none", .text = string.[
+    Translation.{.key = "repeat_none", .text = string.[
         "No set days",
         "Sin días fijos",
         "Bez pevných dnů",
@@ -1855,7 +1855,7 @@ catalog_4: [32]Translation = .[
         "정해진 날 없음",
         "不固定日期",
     ]},
-    Translation.{.key = "habit_routine_title", .text = string.[
+    Translation.{.key = "routine_title", .text = string.[
         "Schedule & reminder",
         "Horario y recordatorio",
         "Rozvrh a připomenutí",
@@ -1867,7 +1867,7 @@ catalog_4: [32]Translation = .[
         "일정 및 알림",
         "计划与提醒",
     ]},
-    Translation.{.key = "habit_schedule_custom", .text = string.[
+    Translation.{.key = "schedule_custom", .text = string.[
         "Custom",
         "Personalizado",
         "Vlastní",
@@ -1879,7 +1879,7 @@ catalog_4: [32]Translation = .[
         "맞춤",
         "自定义",
     ]},
-    Translation.{.key = "habit_session_total_count", .text = string.[
+    Translation.{.key = "session_total_count", .text = string.[
         "Total count %d",
         "Total %d",
         "Celkem %d",
@@ -1891,7 +1891,7 @@ catalog_4: [32]Translation = .[
         "총 %d",
         "总计 %d",
     ]},
-    Translation.{.key = "habit_shop_add_button", .text = string.[
+    Translation.{.key = "shop_add_button", .text = string.[
         "Add",
         "Añadir",
         "Přidat",
@@ -1903,7 +1903,7 @@ catalog_4: [32]Translation = .[
         "추가",
         "添加",
     ]},
-    Translation.{.key = "habit_shop_add_title", .text = string.[
+    Translation.{.key = "shop_add_title", .text = string.[
         "Add a reward",
         "Añadir recompensa",
         "Přidat odměnu",
@@ -1915,7 +1915,7 @@ catalog_4: [32]Translation = .[
         "보상 추가",
         "添加奖励",
     ]},
-    Translation.{.key = "habit_shop_balance_label", .text = string.[
+    Translation.{.key = "shop_balance_label", .text = string.[
         "coins to spend",
         "monedas para gastar",
         "k utracení",
@@ -1927,7 +1927,7 @@ catalog_4: [32]Translation = .[
         "쓸 수 있는 코인",
         "可用金币",
     ]},
-    Translation.{.key = "habit_shop_borrow_label", .text = string.[
+    Translation.{.key = "shop_borrow_label", .text = string.[
         "Borrow up to",
         "Pedir prestado hasta",
         "Půjčit si až",
@@ -1942,7 +1942,7 @@ catalog_4: [32]Translation = .[
 ];
 
 catalog_5: [32]Translation = .[
-    Translation.{.key = "habit_shop_buy_button", .text = string.[
+    Translation.{.key = "shop_buy_button", .text = string.[
         "Buy",
         "Comprar",
         "Koupit",
@@ -1954,7 +1954,7 @@ catalog_5: [32]Translation = .[
         "사기",
         "购买",
     ]},
-    Translation.{.key = "habit_shop_buy_left", .text = string.[
+    Translation.{.key = "shop_buy_left", .text = string.[
         "Coins left afterwards: %s",
         "Monedas que te quedarán: %s",
         "Zbylé mince: %s",
@@ -1966,7 +1966,7 @@ catalog_5: [32]Translation = .[
         "구매 후 남는 코인: %s",
         "购买后剩余金币：%s",
     ]},
-    Translation.{.key = "habit_shop_buy_title", .text = string.[
+    Translation.{.key = "shop_buy_title", .text = string.[
         "Buy this reward?",
         "¿Comprar esta recompensa?",
         "Koupit tuto odměnu?",
@@ -1978,7 +1978,7 @@ catalog_5: [32]Translation = .[
         "이 보상을 살까요?",
         "购买这个奖励？",
     ]},
-    Translation.{.key = "habit_shop_daily_claim", .text = string.[
+    Translation.{.key = "shop_daily_claim", .text = string.[
         "Claim +%s",
         "Reclamar +%s",
         "Vyzvednout +%s",
@@ -1990,7 +1990,7 @@ catalog_5: [32]Translation = .[
         "+%s 받기",
         "领取 +%s",
     ]},
-    Translation.{.key = "habit_shop_daily_claimed", .text = string.[
+    Translation.{.key = "shop_daily_claimed", .text = string.[
         "Claimed today. Come back tomorrow.",
         "Reclamado hoy. Vuelve mañana.",
         "Dnes vyzvednuto. Vraťte se zítra.",
@@ -2002,7 +2002,7 @@ catalog_5: [32]Translation = .[
         "오늘 받았어요. 내일 또 오세요.",
         "今天已领取，明天再来。",
     ]},
-    Translation.{.key = "habit_shop_daily_title", .text = string.[
+    Translation.{.key = "shop_daily_title", .text = string.[
         "Daily reward",
         "Recompensa diaria",
         "Denní odměna",
@@ -2014,7 +2014,7 @@ catalog_5: [32]Translation = .[
         "일일 보상",
         "每日奖励",
     ]},
-    Translation.{.key = "habit_shop_edit_title", .text = string.[
+    Translation.{.key = "shop_edit_title", .text = string.[
         "Change reward",
         "Cambiar recompensa",
         "Změnit odměnu",
@@ -2026,7 +2026,7 @@ catalog_5: [32]Translation = .[
         "보상 변경",
         "修改奖励",
     ]},
-    Translation.{.key = "habit_shop_empty", .text = string.[
+    Translation.{.key = "shop_empty", .text = string.[
         "No rewards yet. Add something you enjoy and give it a price.",
         "Aún no hay recompensas. Añade algo que disfrutes y ponle un precio.",
         "Zatím žádné odměny. Přidej něco, co tě těší, a urči tomu cenu.",
@@ -2038,7 +2038,7 @@ catalog_5: [32]Translation = .[
         "아직 보상이 없어요. 즐기는 것을 추가하고 가격을 정해 보세요.",
         "还没有奖励。添加你喜欢的东西，并给它定个价。",
     ]},
-    Translation.{.key = "habit_shop_name_placeholder", .text = string.[
+    Translation.{.key = "shop_name_placeholder", .text = string.[
         "Something you enjoy",
         "Algo que disfrutas",
         "Něco, co tě těší",
@@ -2050,7 +2050,7 @@ catalog_5: [32]Translation = .[
         "즐기는 것",
         "你喜欢的东西",
     ]},
-    Translation.{.key = "habit_shop_price_label", .text = string.[
+    Translation.{.key = "shop_price_label", .text = string.[
         "Price",
         "Precio",
         "Cena",
@@ -2062,7 +2062,7 @@ catalog_5: [32]Translation = .[
         "가격",
         "价格",
     ]},
-    Translation.{.key = "habit_shop_rewards_title", .text = string.[
+    Translation.{.key = "shop_rewards_title", .text = string.[
         "Your rewards",
         "Tus recompensas",
         "Tvoje odměny",
@@ -2074,7 +2074,7 @@ catalog_5: [32]Translation = .[
         "나의 보상",
         "你的奖励",
     ]},
-    Translation.{.key = "habit_shop_stats_empty", .text = string.[
+    Translation.{.key = "shop_stats_empty", .text = string.[
         "Buy a reward to start your purchase history.",
         "Compra una recompensa para empezar tu historial de compras.",
         "Historii nákupů začnete koupí odměny.",
@@ -2086,7 +2086,7 @@ catalog_5: [32]Translation = .[
         "보상을 구매하면 구매 기록이 표시됩니다.",
         "购买奖励后即可查看购买记录。",
     ]},
-    Translation.{.key = "habit_shop_stats_last", .text = string.[
+    Translation.{.key = "shop_stats_last", .text = string.[
         "Last bought: %s",
         "Última compra: %s",
         "Poslední nákup: %s",
@@ -2098,7 +2098,7 @@ catalog_5: [32]Translation = .[
         "마지막 구매: %s",
         "上次购买：%s",
     ]},
-    Translation.{.key = "habit_shop_stats_month", .text = string.[
+    Translation.{.key = "shop_stats_month", .text = string.[
         "Last 30 days",
         "Últimos 30 días",
         "Posledních 30 dní",
@@ -2110,7 +2110,7 @@ catalog_5: [32]Translation = .[
         "최근 30일",
         "最近30天",
     ]},
-    Translation.{.key = "habit_shop_stats_purchases", .text = string.[
+    Translation.{.key = "shop_stats_purchases", .text = string.[
         "Purchases",
         "Compras",
         "Nákupy",
@@ -2122,7 +2122,7 @@ catalog_5: [32]Translation = .[
         "구매 횟수",
         "购买次数",
     ]},
-    Translation.{.key = "habit_shop_stats_spent", .text = string.[
+    Translation.{.key = "shop_stats_spent", .text = string.[
         "Coins spent",
         "Monedas gastadas",
         "Utracené mince",
@@ -2134,7 +2134,7 @@ catalog_5: [32]Translation = .[
         "사용한 코인",
         "花费金币",
     ]},
-    Translation.{.key = "habit_shop_stats_title", .text = string.[
+    Translation.{.key = "shop_stats_title", .text = string.[
         "Purchase statistics",
         "Estadísticas de compras",
         "Statistiky nákupů",
@@ -2146,7 +2146,7 @@ catalog_5: [32]Translation = .[
         "구매 통계",
         "购买统计",
     ]},
-    Translation.{.key = "habit_shop_stats_week", .text = string.[
+    Translation.{.key = "shop_stats_week", .text = string.[
         "Last 7 days",
         "Últimos 7 días",
         "Posledních 7 dní",
@@ -2158,7 +2158,7 @@ catalog_5: [32]Translation = .[
         "최근 7일",
         "最近7天",
     ]},
-    Translation.{.key = "habit_shop_subtitle", .text = string.[
+    Translation.{.key = "shop_subtitle", .text = string.[
         "Treat yourself with the coins your habits earn",
         "Date un gusto con las monedas que ganan tus hábitos",
         "Odměň se mincemi, které ti vydělají návyky",
@@ -2170,7 +2170,7 @@ catalog_5: [32]Translation = .[
         "습관으로 모은 코인으로 나에게 보상을",
         "用习惯赚来的金币犒劳自己",
     ]},
-    Translation.{.key = "habit_shop_title", .text = string.[
+    Translation.{.key = "shop_title", .text = string.[
         "Shop",
         "Tienda",
         "Obchod",
@@ -2182,7 +2182,7 @@ catalog_5: [32]Translation = .[
         "상점",
         "商店",
     ]},
-    Translation.{.key = "habit_span_end", .text = string.[
+    Translation.{.key = "span_end", .text = string.[
         "End",
         "Fin",
         "Konec",
@@ -2194,7 +2194,7 @@ catalog_5: [32]Translation = .[
         "끝",
         "结束",
     ]},
-    Translation.{.key = "habit_span_end_now", .text = string.[
+    Translation.{.key = "span_end_now", .text = string.[
         "End now",
         "Terminar ahora",
         "Ukončit teď",
@@ -2206,7 +2206,7 @@ catalog_5: [32]Translation = .[
         "지금 끝내기",
         "立即结束",
     ]},
-    Translation.{.key = "habit_span_goal_any", .text = string.[
+    Translation.{.key = "span_goal_any", .text = string.[
         "Any length",
         "Cualquier duración",
         "Jakákoli délka",
@@ -2218,7 +2218,7 @@ catalog_5: [32]Translation = .[
         "길이 상관없음",
         "时长不限",
     ]},
-    Translation.{.key = "habit_span_goal_longer", .text = string.[
+    Translation.{.key = "span_goal_longer", .text = string.[
         "Longer than my average",
         "Más largo que mi promedio",
         "Delší než můj průměr",
@@ -2230,7 +2230,7 @@ catalog_5: [32]Translation = .[
         "내 평균보다 김",
         "长于我的平均",
     ]},
-    Translation.{.key = "habit_span_goal_shorter", .text = string.[
+    Translation.{.key = "span_goal_shorter", .text = string.[
         "Shorter than my average",
         "Más corto que mi promedio",
         "Kratší než můj průměr",
@@ -2242,7 +2242,7 @@ catalog_5: [32]Translation = .[
         "내 평균보다 짧음",
         "短于我的平均",
     ]},
-    Translation.{.key = "habit_span_mode", .text = string.[
+    Translation.{.key = "span_mode", .text = string.[
         "Measure start to end",
         "Medir de inicio a fin",
         "Měřit od začátku do konce",
@@ -2254,7 +2254,7 @@ catalog_5: [32]Translation = .[
         "시작부터 끝까지 측정",
         "从开始到结束计时",
     ]},
-    Translation.{.key = "habit_span_running", .text = string.[
+    Translation.{.key = "span_running", .text = string.[
         "running",
         "en curso",
         "běží",
@@ -2266,7 +2266,7 @@ catalog_5: [32]Translation = .[
         "진행 중",
         "进行中",
     ]},
-    Translation.{.key = "habit_span_start", .text = string.[
+    Translation.{.key = "span_start", .text = string.[
         "Start",
         "Inicio",
         "Začátek",
@@ -2278,7 +2278,7 @@ catalog_5: [32]Translation = .[
         "시작",
         "开始",
     ]},
-    Translation.{.key = "habit_statistics_title", .text = string.[
+    Translation.{.key = "statistics_title", .text = string.[
         "Statistics",
         "Estadísticas",
         "Statistiky",
@@ -2290,7 +2290,7 @@ catalog_5: [32]Translation = .[
         "통계",
         "统计",
     ]},
-    Translation.{.key = "habit_stats_all_habits", .text = string.[
+    Translation.{.key = "stats_all_habits", .text = string.[
         "All habits",
         "Todos los hábitos",
         "Všechny návyky",
@@ -2302,7 +2302,7 @@ catalog_5: [32]Translation = .[
         "모든 습관",
         "所有习惯",
     ]},
-    Translation.{.key = "habit_stats_answered", .text = string.[
+    Translation.{.key = "stats_answered", .text = string.[
         "Answered",
         "Respondidas",
         "Zodpovězeno",
@@ -2314,7 +2314,7 @@ catalog_5: [32]Translation = .[
         "답변한 날",
         "已回答",
     ]},
-    Translation.{.key = "habit_stats_answers_title", .text = string.[
+    Translation.{.key = "stats_answers_title", .text = string.[
         "Answers, last 30 days",
         "Respuestas, últimos 30 días",
         "Odpovědi za posledních 30 dní",
@@ -2329,7 +2329,7 @@ catalog_5: [32]Translation = .[
 ];
 
 catalog_6: [32]Translation = .[
-    Translation.{.key = "habit_stats_average", .text = string.[
+    Translation.{.key = "stats_average", .text = string.[
         "Average",
         "Promedio",
         "Průměr",
@@ -2341,7 +2341,7 @@ catalog_6: [32]Translation = .[
         "평균",
         "平均",
     ]},
-    Translation.{.key = "habit_stats_best_hold", .text = string.[
+    Translation.{.key = "stats_best_hold", .text = string.[
         "Best hold",
         "Mejor retención",
         "Nejlepší zádrž",
@@ -2353,7 +2353,7 @@ catalog_6: [32]Translation = .[
         "최고 숨 참기",
         "最佳屏息",
     ]},
-    Translation.{.key = "habit_stats_best_streak", .text = string.[
+    Translation.{.key = "stats_best_streak", .text = string.[
         "Best streak",
         "Mejor racha",
         "Nejlepší série",
@@ -2365,7 +2365,7 @@ catalog_6: [32]Translation = .[
         "최고 연속 기록",
         "最佳连续记录",
     ]},
-    Translation.{.key = "habit_stats_current_streak", .text = string.[
+    Translation.{.key = "stats_current_streak", .text = string.[
         "Current streak",
         "Racha actual",
         "Aktuální série",
@@ -2377,7 +2377,7 @@ catalog_6: [32]Translation = .[
         "현재 연속 기록",
         "当前连续记录",
     ]},
-    Translation.{.key = "habit_stats_daily_completions", .text = string.[
+    Translation.{.key = "stats_daily_completions", .text = string.[
         "Daily completions",
         "Hábitos completados por día",
         "Denní splnění",
@@ -2389,7 +2389,7 @@ catalog_6: [32]Translation = .[
         "일별 완료 수",
         "每日完成次数",
     ]},
-    Translation.{.key = "habit_stats_day_plural", .text = string.[
+    Translation.{.key = "stats_day_plural", .text = string.[
         "%d days",
         "%d días",
         "%d dní",
@@ -2401,7 +2401,7 @@ catalog_6: [32]Translation = .[
         "%d일",
         "%d天",
     ]},
-    Translation.{.key = "habit_stats_day_singular", .text = string.[
+    Translation.{.key = "stats_day_singular", .text = string.[
         "%d day",
         "%d día",
         "%d den",
@@ -2413,7 +2413,7 @@ catalog_6: [32]Translation = .[
         "%d일",
         "%d天",
     ]},
-    Translation.{.key = "habit_stats_ended", .text = string.[
+    Translation.{.key = "stats_ended", .text = string.[
         "Ended",
         "Terminó",
         "Konec průměrně",
@@ -2425,7 +2425,7 @@ catalog_6: [32]Translation = .[
         "평균 종료",
         "平均结束",
     ]},
-    Translation.{.key = "habit_stats_last_30_days", .text = string.[
+    Translation.{.key = "stats_last_30_days", .text = string.[
         "Last 30 days",
         "Últimos 30 días",
         "Posledních 30 dní",
@@ -2437,7 +2437,7 @@ catalog_6: [32]Translation = .[
         "지난 30일",
         "过去30天",
     ]},
-    Translation.{.key = "habit_stats_longest", .text = string.[
+    Translation.{.key = "stats_longest", .text = string.[
         "Longest",
         "Más largo",
         "Nejdelší",
@@ -2449,7 +2449,7 @@ catalog_6: [32]Translation = .[
         "최장",
         "最长",
     ]},
-    Translation.{.key = "habit_stats_metric_trends", .text = string.[
+    Translation.{.key = "stats_metric_trends", .text = string.[
         "Measurements, last 30 days",
         "Mediciones, últimos 30 días",
         "Naměřené hodnoty za posledních 30 dní",
@@ -2461,7 +2461,7 @@ catalog_6: [32]Translation = .[
         "최근 30일 측정값",
         "最近30天的测量值",
     ]},
-    Translation.{.key = "habit_stats_mood_average", .text = string.[
+    Translation.{.key = "stats_mood_average", .text = string.[
         "Average mood",
         "Ánimo promedio",
         "Průměrná nálada",
@@ -2473,7 +2473,7 @@ catalog_6: [32]Translation = .[
         "평균 기분",
         "平均心情",
     ]},
-    Translation.{.key = "habit_stats_mood_checkins", .text = string.[
+    Translation.{.key = "stats_mood_checkins", .text = string.[
         "Check-ins",
         "Registros",
         "Záznamy",
@@ -2485,7 +2485,7 @@ catalog_6: [32]Translation = .[
         "체크인",
         "打卡",
     ]},
-    Translation.{.key = "habit_stats_mood_title", .text = string.[
+    Translation.{.key = "stats_mood_title", .text = string.[
         "Mood after practice",
         "Ánimo después de practicar",
         "Nálada po cvičení",
@@ -2497,7 +2497,7 @@ catalog_6: [32]Translation = .[
         "연습 후 기분",
         "练习后的心情",
     ]},
-    Translation.{.key = "habit_stats_no_rounds_month", .text = string.[
+    Translation.{.key = "stats_no_rounds_month", .text = string.[
         "No rounds in the last month",
         "No hay rondas en el último mes",
         "Za poslední měsíc nejsou žádná kola",
@@ -2509,7 +2509,7 @@ catalog_6: [32]Translation = .[
         "지난달 라운드 없음",
         "过去一个月没有轮次",
     ]},
-    Translation.{.key = "habit_stats_no_rounds_week", .text = string.[
+    Translation.{.key = "stats_no_rounds_week", .text = string.[
         "No rounds in the last week",
         "No hay rondas en la última semana",
         "Za poslední týden nejsou žádná kola",
@@ -2521,7 +2521,7 @@ catalog_6: [32]Translation = .[
         "지난주 라운드 없음",
         "过去一周没有轮次",
     ]},
-    Translation.{.key = "habit_stats_on_target", .text = string.[
+    Translation.{.key = "stats_on_target", .text = string.[
         "On target",
         "En objetivo",
         "V cíli",
@@ -2533,7 +2533,7 @@ catalog_6: [32]Translation = .[
         "목표 달성",
         "达标",
     ]},
-    Translation.{.key = "habit_stats_point_off_target", .text = string.[
+    Translation.{.key = "stats_point_off_target", .text = string.[
         "off target: %s",
         "fuera de objetivo: %s",
         "mimo cíl: %s",
@@ -2545,7 +2545,7 @@ catalog_6: [32]Translation = .[
         "목표 미달: %s",
         "未达标：%s",
     ]},
-    Translation.{.key = "habit_stats_point_on_target", .text = string.[
+    Translation.{.key = "stats_point_on_target", .text = string.[
         "on target: %s",
         "en objetivo: %s",
         "v cíli: %s",
@@ -2557,7 +2557,7 @@ catalog_6: [32]Translation = .[
         "목표 달성: %s",
         "达标：%s",
     ]},
-    Translation.{.key = "habit_stats_practice_time", .text = string.[
+    Translation.{.key = "stats_practice_time", .text = string.[
         "Practice time",
         "Tiempo de práctica",
         "Čas cvičení",
@@ -2569,7 +2569,7 @@ catalog_6: [32]Translation = .[
         "연습 시간",
         "练习时间",
     ]},
-    Translation.{.key = "habit_stats_spans_title", .text = string.[
+    Translation.{.key = "stats_spans_title", .text = string.[
         "Spans, last 30 days",
         "Periodos, últimos 30 días",
         "Úseky za posledních 30 dní",
@@ -2581,7 +2581,7 @@ catalog_6: [32]Translation = .[
         "기간 (최근 30일)",
         "时段（最近30天）",
     ]},
-    Translation.{.key = "habit_stats_started", .text = string.[
+    Translation.{.key = "stats_started", .text = string.[
         "Started",
         "Empezó",
         "Začátek průměrně",
@@ -2593,7 +2593,7 @@ catalog_6: [32]Translation = .[
         "평균 시작",
         "平均开始",
     ]},
-    Translation.{.key = "habit_stats_time_range", .text = string.[
+    Translation.{.key = "stats_time_range", .text = string.[
         "Earliest - latest",
         "Más temprano - más tarde",
         "Nejdříve - nejpozději",
@@ -2605,7 +2605,7 @@ catalog_6: [32]Translation = .[
         "가장 이른 - 가장 늦은",
         "最早 - 最晚",
     ]},
-    Translation.{.key = "habit_stats_total", .text = string.[
+    Translation.{.key = "stats_total", .text = string.[
         "Total",
         "Suma",
         "Celkem",
@@ -2617,7 +2617,7 @@ catalog_6: [32]Translation = .[
         "합계",
         "总计",
     ]},
-    Translation.{.key = "habit_stats_total_hold", .text = string.[
+    Translation.{.key = "stats_total_hold", .text = string.[
         "Total hold",
         "Retención total",
         "Celková zádrž",
@@ -2629,7 +2629,7 @@ catalog_6: [32]Translation = .[
         "총 숨 참기",
         "屏息总时长",
     ]},
-    Translation.{.key = "habit_stats_weekday_pattern", .text = string.[
+    Translation.{.key = "stats_weekday_pattern", .text = string.[
         "Weekday pattern",
         "Patrón semanal",
         "Vzorec podle dnů v týdnu",
@@ -2641,7 +2641,7 @@ catalog_6: [32]Translation = .[
         "요일 패턴",
         "星期模式",
     ]},
-    Translation.{.key = "habit_stats_wim_hof_hold_rounds", .text = string.[
+    Translation.{.key = "stats_wim_hof_hold_rounds", .text = string.[
         "Wim Hof hold rounds",
         "Rondas de retención Wim Hof",
         "Kola zádrže dechu Wim Hof",
@@ -2653,7 +2653,7 @@ catalog_6: [32]Translation = .[
         "윔 호프 숨 참기 라운드",
         "Wim Hof 屏息轮次",
     ]},
-    Translation.{.key = "habit_tracking_check", .text = string.[
+    Translation.{.key = "tracking_check", .text = string.[
         "Mark the day",
         "Marcar el día",
         "Označit den",
@@ -2665,7 +2665,7 @@ catalog_6: [32]Translation = .[
         "날짜 체크",
         "标记当天",
     ]},
-    Translation.{.key = "habit_tracking_count", .text = string.[
+    Translation.{.key = "tracking_count", .text = string.[
         "Count to %d",
         "Contar hasta %d",
         "Počítat do %d",
@@ -2677,7 +2677,7 @@ catalog_6: [32]Translation = .[
         "%d까지 세기",
         "计数到 %d",
     ]},
-    Translation.{.key = "habit_tracking_hint", .text = string.[
+    Translation.{.key = "tracking_hint", .text = string.[
         "Linked practices and counts",
         "Prácticas vinculadas y recuentos",
         "Propojená cvičení a počítání",
@@ -2689,7 +2689,7 @@ catalog_6: [32]Translation = .[
         "연결된 연습 및 횟수",
         "关联练习与次数",
     ]},
-    Translation.{.key = "habit_tracking_span", .text = string.[
+    Translation.{.key = "tracking_span", .text = string.[
         "Start to end",
         "De inicio a fin",
         "Od začátku do konce",
@@ -2701,7 +2701,7 @@ catalog_6: [32]Translation = .[
         "시작부터 끝까지",
         "从开始到结束",
     ]},
-    Translation.{.key = "habit_tracking_title", .text = string.[
+    Translation.{.key = "tracking_title", .text = string.[
         "Tracking options",
         "Seguimiento",
         "Možnosti sledování",
@@ -2716,7 +2716,7 @@ catalog_6: [32]Translation = .[
 ];
 
 catalog_7: [32]Translation = .[
-    Translation.{.key = "habit_unit_hours", .text = string.[
+    Translation.{.key = "unit_hours", .text = string.[
         "h",
         "h",
         "h",
@@ -2728,7 +2728,7 @@ catalog_7: [32]Translation = .[
         "시간",
         "小时",
     ]},
-    Translation.{.key = "habit_unit_minutes", .text = string.[
+    Translation.{.key = "unit_minutes", .text = string.[
         "m",
         "min",
         "min",
@@ -2740,7 +2740,7 @@ catalog_7: [32]Translation = .[
         "분",
         "分钟",
     ]},
-    Translation.{.key = "habit_unsaved_message", .text = string.[
+    Translation.{.key = "unsaved_message", .text = string.[
         "Save your changes to this habit before leaving?",
         "¿Quieres guardar los cambios de este hábito antes de salir?",
         "Chcete před odchodem uložit změny tohoto návyku?",
@@ -2752,7 +2752,7 @@ catalog_7: [32]Translation = .[
         "나가기 전에 이 습관의 변경 사항을 저장할까요?",
         "离开前要保存对此习惯的更改吗？",
     ]},
-    Translation.{.key = "habit_unsaved_title", .text = string.[
+    Translation.{.key = "unsaved_title", .text = string.[
         "Unsaved changes",
         "Cambios sin guardar",
         "Neuložené změny",
@@ -2764,7 +2764,7 @@ catalog_7: [32]Translation = .[
         "저장하지 않은 변경 사항",
         "未保存的更改",
     ]},
-    Translation.{.key = "habit_week_fifth", .text = string.[
+    Translation.{.key = "week_fifth", .text = string.[
         "Fifth",
         "Quinta",
         "Pátý",
@@ -2776,7 +2776,7 @@ catalog_7: [32]Translation = .[
         "다섯째",
         "第五",
     ]},
-    Translation.{.key = "habit_week_first", .text = string.[
+    Translation.{.key = "week_first", .text = string.[
         "First",
         "Primera",
         "První",
@@ -2788,7 +2788,7 @@ catalog_7: [32]Translation = .[
         "첫째",
         "第一",
     ]},
-    Translation.{.key = "habit_week_fourth", .text = string.[
+    Translation.{.key = "week_fourth", .text = string.[
         "Fourth",
         "Cuarta",
         "Čtvrtý",
@@ -2800,7 +2800,7 @@ catalog_7: [32]Translation = .[
         "넷째",
         "第四",
     ]},
-    Translation.{.key = "habit_week_last", .text = string.[
+    Translation.{.key = "week_last", .text = string.[
         "Last",
         "Última",
         "Poslední",
@@ -2812,7 +2812,7 @@ catalog_7: [32]Translation = .[
         "마지막",
         "最后",
     ]},
-    Translation.{.key = "habit_week_of_month_label", .text = string.[
+    Translation.{.key = "week_of_month_label", .text = string.[
         "Week of the month",
         "Semana del mes",
         "Týden v měsíci",
@@ -2824,7 +2824,7 @@ catalog_7: [32]Translation = .[
         "몇째 주",
         "每月第几周",
     ]},
-    Translation.{.key = "habit_week_second", .text = string.[
+    Translation.{.key = "week_second", .text = string.[
         "Second",
         "Segunda",
         "Druhý",
@@ -2836,7 +2836,7 @@ catalog_7: [32]Translation = .[
         "둘째",
         "第二",
     ]},
-    Translation.{.key = "habit_week_third", .text = string.[
+    Translation.{.key = "week_third", .text = string.[
         "Third",
         "Tercera",
         "Třetí",
@@ -2848,7 +2848,7 @@ catalog_7: [32]Translation = .[
         "셋째",
         "第三",
     ]},
-    Translation.{.key = "habits_deactivated_hint", .text = string.[
+    Translation.{.key = "deactivated_hint", .text = string.[
         "Drag a habit here to make it inactive, or up into your habits to make it active again.",
         "Arrastra un hábito aquí para desactivarlo, o hacia arriba, a tus hábitos, para volver a activarlo.",
         "Přetáhněte sem návyk, aby byl neaktivní, nebo nahoru mezi své návyky, aby byl znovu aktivní.",
@@ -2860,7 +2860,7 @@ catalog_7: [32]Translation = .[
         "습관을 여기로 드래그하면 비활성화되고, 위쪽 습관 목록으로 드래그하면 다시 활성화됩니다.",
         "将习惯拖到这里即可停用，向上拖入习惯列表即可重新启用。",
     ]},
-    Translation.{.key = "habits_done_count_label", .text = string.[
+    Translation.{.key = "done_count_label", .text = string.[
         "%d / %d habits done",
         "%d / %d hábitos completados",
         "%d / %d návyků hotovo",
@@ -2872,7 +2872,7 @@ catalog_7: [32]Translation = .[
         "%d / %d개 습관 완료",
         "%d / %d 个习惯已完成",
     ]},
-    Translation.{.key = "habits_guide_coins", .text = string.[
+    Translation.{.key = "guide_coins", .text = string.[
         "Every habit you complete earns you coins, and harder ones earn more. Tap the shop to spend them on rewards you pick yourself!",
         "Cada hábito que cumples te da monedas, y los más difíciles dan más. ¡Toca la tienda para gastarlas en recompensas que eliges tú!",
         "Každý splněný návyk ti vydělá mince a těžší návyky vydělají víc. Ťukni na obchod a utrať je za odměny, které si sám vybereš!",
@@ -2884,7 +2884,7 @@ catalog_7: [32]Translation = .[
         "습관을 해낼 때마다 코인을 받고, 어려운 습관일수록 더 많이 받아요. 상점을 눌러 직접 고른 보상에 써 보세요!",
         "每完成一个习惯都能获得金币，越难的习惯获得越多。点一下商店，把金币花在你自己挑的奖励上吧！",
     ]},
-    Translation.{.key = "habits_guide_meditation_edit", .text = string.[
+    Translation.{.key = "guide_meditation_edit", .text = string.[
         "In Edit, you can change the name, icon, color and schedule, link practices, and choose what to track: a count, a span from start to end, or questions.",
         "En Editar puedes cambiar el nombre, el icono, el color y el horario, vincular prácticas y elegir qué registrar: un contador, un periodo de inicio a fin o preguntas.",
         "V úpravách změníš název, ikonu, barvu i rozvrh, propojíš cvičení a vybereš, co sledovat: počítadlo, úsek od začátku do konce nebo otázky.",
@@ -2896,7 +2896,7 @@ catalog_7: [32]Translation = .[
         "편집에서는 이름, 아이콘, 색상, 일정을 바꾸고, 연습을 연결하고, 무엇을 기록할지 고를 수 있어요. 횟수, 시작부터 끝까지의 기간, 질문 중에서 골라 보세요.",
         "在编辑里，你可以修改名称、图标、颜色和计划，关联练习，并选择要记录的内容：计数、从开始到结束的时段，或问题。",
     ]},
-    Translation.{.key = "habits_guide_meditation_session_data", .text = string.[
+    Translation.{.key = "guide_meditation_session_data", .text = string.[
         "When you finish a linked practice, its day fills in by itself. Tap a filled day anytime to see its sessions and answers.",
         "Cuando terminas una práctica vinculada, su día se completa solo. Toca un día completado cuando quieras para ver sus sesiones y respuestas.",
         "Když dokončíš propojené cvičení, jeho den se vyplní sám. Klepni kdykoli na vyplněný den a uvidíš jeho sezení a odpovědi.",
@@ -2908,7 +2908,7 @@ catalog_7: [32]Translation = .[
         "연결된 연습을 마치면 그날이 저절로 채워져요. 채워진 날을 언제든 탭하면 세션과 답변을 볼 수 있어요.",
         "完成关联的练习后，那一天会自动记上。随时点按已记录的日子，就能查看当天的练习记录和回答。",
     ]},
-    Translation.{.key = "habits_guide_meditation_statistics", .text = string.[
+    Translation.{.key = "guide_meditation_statistics", .text = string.[
         "Statistics shows how you're growing: your streaks, your last 30 days, and what your answers, spans and practices add up to.",
         "Estadísticas te muestra cómo vas creciendo: tus rachas, tus últimos 30 días y lo que suman tus respuestas, periodos y prácticas.",
         "Statistiky ti ukážou, jak rosteš: tvé série, posledních 30 dní a co říkají tvé odpovědi, úseky a cvičení.",
@@ -2920,7 +2920,7 @@ catalog_7: [32]Translation = .[
         "통계에서는 연속 기록과 최근 30일, 그리고 답변과 기간, 연습이 쌓인 결과로 얼마나 성장했는지 보여 줘요.",
         "统计会告诉你成长了多少：你的连续记录、过去30天，以及回答、时段和练习的累积成果。",
     ]},
-    Translation.{.key = "habits_guide_meditation_views", .text = string.[
+    Translation.{.key = "guide_meditation_views", .text = string.[
         "This opens the habit's history, week by week or as a calendar, so you can look back and fill in any day.",
         "Aquí se abre el historial del hábito, semana a semana o en un calendario, para que mires atrás y completes cualquier día.",
         "Tady se otevře historie návyku, po týdnech nebo jako kalendář, ať se můžeš ohlédnout zpět a doplnit kterýkoli den.",
@@ -2932,7 +2932,7 @@ catalog_7: [32]Translation = .[
         "여기서 습관의 기록을 주별이나 달력으로 볼 수 있어요. 지난날을 돌아보고 어느 날이든 채울 수 있어요.",
         "这里会打开习惯的历史记录，可以按周查看，也可以用日历查看，方便你回顾并补记任何一天。",
     ]},
-    Translation.{.key = "habits_guide_overview_grid", .text = string.[
+    Translation.{.key = "guide_overview_grid", .text = string.[
         "Each circle is a day. Tap it to check the day off, or to count, answer questions, or start and end a span. Tap a habit for more, or drag it to reorder it or move it to Inactive.",
         "Cada círculo es un día. Tócalo para marcar el día, contar, responder preguntas o iniciar y terminar un periodo. Toca un hábito para ver más, o arrástralo para reordenarlo o moverlo a Hábitos inactivos.",
         "Každý kroužek je jeden den. Klepnutím den odškrtneš, započítáš, odpovíš na otázky nebo spustíš a ukončíš úsek. Klepni na návyk pro víc, nebo ho přetáhni a změň pořadí či ho přesuň do neaktivních.",
@@ -2944,7 +2944,7 @@ catalog_7: [32]Translation = .[
         "동그라미 하나가 하루예요. 탭해서 그날을 완료로 표시하거나, 횟수를 세거나, 질문에 답하거나, 기간을 시작하고 끝낼 수 있어요. 습관을 탭하면 더 많은 내용이 보이고, 끌어서 순서를 바꾸거나 비활성 습관으로 옮길 수 있어요.",
         "每个圆圈代表一天。点按它可以完成当天、计数、回答问题，或开始和结束一个时段。点按习惯可以查看更多，拖动它可以调整顺序，或移到已停用的习惯。",
     ]},
-    Translation.{.key = "habits_guide_overview_progress", .text = string.[
+    Translation.{.key = "guide_overview_progress", .text = string.[
         "Here I keep count of today's habits and how many you've done. Watch the bar fill up as you go!",
         "Aquí llevo la cuenta de tus hábitos de hoy y de cuántos has hecho. ¡Mira cómo se llena la barra!",
         "Tady počítám tvé dnešní návyky a kolik z nich už máš splněných. Sleduj, jak se lišta plní!",
@@ -2956,7 +2956,7 @@ catalog_7: [32]Translation = .[
         "여기서 오늘의 습관과 몇 개를 마쳤는지 세고 있어요. 막대가 차오르는 걸 지켜보세요!",
         "我在这里帮你数今天的习惯，以及已经完成了几个。看着进度条一点点填满吧！",
     ]},
-    Translation.{.key = "habits_inactive_section", .text = string.[
+    Translation.{.key = "inactive_section", .text = string.[
         "Inactive habits (%d)",
         "Hábitos inactivos (%d)",
         "Neaktivní návyky (%d)",
@@ -2968,7 +2968,7 @@ catalog_7: [32]Translation = .[
         "비활성 습관 (%d)",
         "已停用的习惯 (%d)",
     ]},
-    Translation.{.key = "habits_shop_button", .text = string.[
+    Translation.{.key = "shop_button", .text = string.[
         "Shop",
         "Tienda",
         "Obchod",
@@ -2980,7 +2980,7 @@ catalog_7: [32]Translation = .[
         "상점",
         "商店",
     ]},
-    Translation.{.key = "habits_today", .text = string.[
+    Translation.{.key = "today", .text = string.[
         "Today",
         "Hoy",
         "Dnes",
@@ -3103,7 +3103,7 @@ catalog_7: [32]Translation = .[
 ];
 
 catalog_8: [28]Translation = .[
-    Translation.{.key = "habit_stats_hourly_title", .text = string.[
+    Translation.{.key = "stats_hourly_title", .text = string.[
         "Activity by hour",
         "Actividad por hora",
         "Aktivita podle hodin",
@@ -3115,7 +3115,7 @@ catalog_8: [28]Translation = .[
         "시간대별 활동",
         "按小时统计的活动",
     ]},
-    Translation.{.key = "habit_stats_hourly_empty", .text = string.[
+    Translation.{.key = "stats_hourly_empty", .text = string.[
         "No local times recorded in the last 30 days.",
         "No se registraron horas locales en los últimos 30 días.",
         "Za posledních 30 dní nebyly zaznamenány žádné místní časy.",
@@ -3319,7 +3319,7 @@ catalog_8: [28]Translation = .[
         "변경 사항을 저장하지 못했습니다. 다시 시도해 주세요.",
         "无法保存更改，请立即同步。",
     ]},
-    Translation.{.key = "habit_links_unavailable", .text = string.[
+    Translation.{.key = "links_unavailable", .text = string.[
         "Linked activities are unavailable",
         "Las actividades vinculadas no están disponibles",
         "Propojené aktivity nejsou dostupné",
@@ -3331,7 +3331,7 @@ catalog_8: [28]Translation = .[
         "연결된 활동을 사용할 수 없습니다",
         "关联活动不可用",
     ]},
-    Translation.{.key = "habit_records_unavailable", .text = string.[
+    Translation.{.key = "records_unavailable", .text = string.[
         "Habit records are unavailable",
         "Los registros de hábitos no están disponibles",
         "Záznamy návyků nejsou dostupné",
@@ -3379,7 +3379,7 @@ catalog_8: [28]Translation = .[
         "%d / %d단계",
         "步骤 %d / %d",
     ]},
-    Translation.{.key = "habit_entity_profile", .text = string.[
+    Translation.{.key = "entity_profile", .text = string.[
         "Entity profile",
         "Perfil de Entity",
         "Profil Entity",
@@ -3391,7 +3391,7 @@ catalog_8: [28]Translation = .[
         "Entity 프로필",
         "Entity 个人资料",
     ]},
-    Translation.{.key = "habit_entity_unavailable", .text = string.[
+    Translation.{.key = "entity_unavailable", .text = string.[
         "Entity is unavailable.",
         "Entity no está disponible.",
         "Entity není k dispozici.",
@@ -3403,7 +3403,7 @@ catalog_8: [28]Translation = .[
         "Entity를 사용할 수 없습니다.",
         "Entity 当前不可用。",
     ]},
-    Translation.{.key = "habit_entity_open_failed", .text = string.[
+    Translation.{.key = "entity_open_failed", .text = string.[
         "Could not open the Entity profile.",
         "No se pudo abrir el perfil de Entity.",
         "Profil Entity se nepodařilo otevřít.",
@@ -3415,7 +3415,7 @@ catalog_8: [28]Translation = .[
         "Entity 프로필을 열 수 없습니다.",
         "无法打开 Entity 个人资料。",
     ]},
-    Translation.{.key = "habit_sync_unavailable", .text = string.[
+    Translation.{.key = "sync_unavailable", .text = string.[
         "Habit sync unavailable",
         "Sincronización de hábitos no disponible",
         "Synchronizace návyků není dostupná",
@@ -3427,7 +3427,7 @@ catalog_8: [28]Translation = .[
         "습관 동기화를 사용할 수 없습니다",
         "无法同步习惯",
     ]},
-    Translation.{.key = "habit_start_failed", .text = string.[
+    Translation.{.key = "start_failed", .text = string.[
         "Could not start Habits.",
         "No se pudo iniciar Hábitos.",
         "Návyky se nepodařilo spustit.",

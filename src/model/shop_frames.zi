@@ -259,7 +259,7 @@ ReadHabitActivity :: (index: s32) -> HabitsShopActivity {
     }
     activity := shop_history[index]
     date_buffer: [16]u8
-    date := ifx activity.date == today then Locale("habits_today") else WriteDateText(activity.date, date_buffer[:])
+    date := ifx activity.date == today then Locale("today") else WriteDateText(activity.date, date_buffer[:])
     return HabitsShopActivity.{.name = Hold(activity.name), .icon = activity.icon,
         .halves = activity.halves, .day = Hold(date)}
 }
@@ -345,7 +345,7 @@ ClaimDailyCoins :: () {
     BuilderPrint(*builder, "daily:%", today)
     defer { VecFree(builder) }
     row := Records.HabitsWalletRecord.{.id = TextView(VecSlice(builder, 0, builder.count)),
-        .name = Locale("habit_shop_daily_title"), .kind = Records.HABITS_WALLET_DAILY,
+        .name = Locale("shop_daily_title"), .kind = Records.HABITS_WALLET_DAILY,
         .coins = cast(s64)HabitDailyRewardCoins(DailyReward()), .at = now, .local_date = today, .updated_at = now}
     if CommitWalletAward(row, Records.HABITS_ENTITY_COINS) {
         shop.daily_claimed = true

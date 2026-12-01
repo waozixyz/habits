@@ -87,7 +87,7 @@ export function InactiveHeader(bounds: Rectangle, count: s32, pad: s32): void {
             props={{
                 id: 4110n,
                 bounds: Model.RowTouch(bounds),
-                label: Model.Filled(Model.Locale("habits_inactive_section"), count, 0n),
+                label: Model.Filled(Model.Locale("inactive_section"), count, 0n),
                 content_alignment: ContentAlignment.ContentAlignmentStart,
                 tone: ButtonTone.ButtonToneNeutral,
                 emphasis: ButtonEmphasis.ButtonEmphasisGhost,
