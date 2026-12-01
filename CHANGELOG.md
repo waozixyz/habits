@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Repin Kryon, Entity and Plot for the locked Ziran 101b3d2 toolchain.
+
 ## [1.3.20] - 2026-11-30
 
 - Give standalone Habits its own desktop and web icon.
