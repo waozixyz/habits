@@ -26,7 +26,7 @@ export function Overview(): void {
     let width = s32(list_state.bounds.width);
     let height = s32(list_state.bounds.height);
     let summary_y = DrawHabitsSummary(x, y, width);
-    if (list_state.action !== HABITS_LIST_NONE) {
+    if (list_state.action !== HABITS_LIST_NONE || list_state.records_loading) {
         return;
     }
     let released = Model.FollowDrag();

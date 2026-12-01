@@ -15,6 +15,7 @@ Entity :: #import "entity/native_host";
 EntityFiles :: #import "entity/native_files";
 EntityModel :: #import "entity/model";
 EntityRecords :: #import "entity/entity_records";
+AccountSync :: #import, file "host/habits_account_sync.zi";
 Guest :: #import "std/guest_host";
 Catalog :: #import, file "locale/catalog.zi";
 Nav :: #import, file "standalone_entity/nav.tsx";
@@ -43,6 +44,7 @@ SetProcessEnvironmentValue :: (name: *u8, value: *u8,
 #scope_file
 
 profile_visible: bool;
+account_sync: AccountSync.HabitsAccountSync;
 system_palette: Palette.SystemPalette;
 next_theme_read: s64;
 habits_bundle: *void;
@@ -182,7 +184,8 @@ BindGuest :: (bundle: *void, guest: *Guest.State, host: *Bundle.BundleApp,
 }
 
 Allows :: (context: *void, name: string) -> bool {
-    return name == "entity.profile" || name == "entity.records" || Bundle.BundleAppAllows(context, name)
+    return name == "entity.profile" || name == "entity.records" || AccountSync.HabitsAccountService(name) ||
+        Bundle.BundleAppAllows(context, name)
 }
 
 ProfileAnswer :: (request: string) -> string {
@@ -214,6 +217,10 @@ Services :: (context: *void, module: *u8, function: *u8, arguments: *HostValue,
         }
         if service == "entity.records" {
             result.* = Entity.EntityHostText(EntityRecords.EntityRecordsAnswer(request))
+            return 1
+        }
+        if AccountSync.HabitsAccountService(service) {
+            result.* = Entity.EntityHostText(AccountSync.HabitsAccountAnswer(*account_sync, service, request))
             return 1
         }
     }
@@ -274,7 +281,7 @@ DrawProfile :: (session: Session, label: string, dark: bool) -> bool {
     return EndFrame(session) == FrameStatus.FrameOk
 }
 
-DrawWindow :: (host: *Bundle.BundleApp, profile: Session, label: string) -> bool {
+DrawWindow :: (host: *Bundle.BundleApp, profile: Session, label: string, data_root: string) -> bool {
     defer {
         for path: profile_asset_paths {
             EntityModel.EntityFree(path)
@@ -303,7 +310,12 @@ DrawWindow :: (host: *Bundle.BundleApp, profile: Session, label: string) -> bool
         }
     }
     unused Desktop.DesktopCursor(session)
+    had_account := account_sync.owner[0] != 0
     Entity.EntityHostPump()
+    AccountSync.HabitsAccountPump(*account_sync, data_root, now)
+    if profile_visible && !had_account && account_sync.owner[0] != 0 && Entity.EntityHostSave() {
+        profile_visible = false
+    }
     return Desktop.EndDesktopFrame()
 }
 
@@ -329,6 +341,7 @@ main :: () -> s32 {
         return 1
     }
     defer { Entity.EntityHostDispose() }
+    defer { AccountSync.HabitsAccountClose(*account_sync) }
     habits_asset: [4096]u8
     path := Assets.ResolveAppAsset("habits.zx", habits_asset[:])
     path_storage: [4096]u8
@@ -354,7 +367,8 @@ main :: () -> s32 {
         return 1
     }
     data_root: [4096]u8
-    if !Bundle.BundleAppOpenBundle(*host, bundle, HabitsDataRoot(data_root[:]), null, locale, bindings[:]) {
+    data := HabitsDataRoot(data_root[:])
+    if !Bundle.BundleAppOpenBundle(*host, bundle, data, null, locale, bindings[:]) {
         print("% %\n", Catalog.Text(language_index, "habit_start_failed"), host.error)
         return 1
     }
@@ -391,9 +405,10 @@ main :: () -> s32 {
     }
     defer { unused CloseSession(profile) }
     label := Catalog.Text(language_index, "back_button")
+    AccountSync.HabitsAccountPump(*account_sync, data, MonotonicMilliseconds())
     good := true
     while good && Desktop.PollDesktop() {
-        good = DrawWindow(*host, profile, label)
+        good = DrawWindow(*host, profile, label, data)
         if Desktop.WindowTakeCloseRequestHost() {
             break
         }

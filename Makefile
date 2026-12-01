@@ -68,7 +68,7 @@ build-desktop-entity: locale-check $(WINDOW_ICON)
 		cp "$$kryon/icons/ui.webp" "$(ENTITY_ASSETS)/icons/ui.webp"; \
 		cp "$(WINDOW_ICON)" "$(ENTITY_ASSETS)/icons/app-icon.png"; \
 		mv "$$stage/habits.zx" "$$stage/entity.zx" "$(ENTITY_ASSETS)/"
-	LDLIBS="$(LDLIBS) -l:libgtk-3.so.0 -l:libgdk-3.so.0" \
+	LDLIBS="$(LDLIBS) -l:libgtk-3.so.0 -l:libgdk-3.so.0 -l:libsqlite3.so.0" \
 		$(ZIRAN) tool kryon build --profile desktop_entity $(PACKAGE_FLAGS)
 
 run-desktop-entity: build-desktop-entity
@@ -102,6 +102,15 @@ web: locale-check $(WEB_FAVICON_TARGETS)
 			mv -f "$$updated" "$$page"; \
 			trap - EXIT; \
 		fi
+
+.PHONY: account-storage-test
+account-storage-test:
+	$(ZIRAN) build --project $(PACKAGE_FLAGS) --target=c --root tests \
+		--entry account_storage_test:main -o $(CACHE)/account-storage-test tests/account_storage_test.zi
+	$(CC) -std=c11 -O0 -I$(CACHE)/account-storage-test $(CACHE)/account-storage-test/*.c \
+		-l:libsqlite3.so.0 -lm -o $(CACHE)/account-storage-test/run
+	env -u DISPLAY -u WAYLAND_DISPLAY -u XAUTHORITY -u DBUS_SESSION_BUS_ADDRESS \
+		HARMONY_DESKTOP_RECOVERY=0 $(CACHE)/account-storage-test/run
 
 test: locale-check $(BEHAVIOR_TESTS)
 	@set -eu; for test in $(BEHAVIOR_TESTS); do \

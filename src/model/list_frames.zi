@@ -1,3 +1,19 @@
+RefreshAccountSync :: (standalone: bool) {
+    list.account_sync_pending = false
+    list.records_loading = false
+    list.account_sync_unavailable = false
+    if standalone && host.sync != null {
+        sync: Records.HabitsSyncState
+        result := host.sync(host.context, Records.HABITS_SYNC_STATUS, *sync)
+        list.account_sync_unavailable = result == .Failed
+        list.account_sync_pending = result == .Ok && sync.pending
+        list.records_loading = list.account_sync_pending && status == .Unavailable
+    } else if host.sync == null && host.account != null {
+        account: Records.HabitsAccount
+        list.account_sync_unavailable = host.account(host.context, *account) == .Ok && account.id.count != 0
+    }
+}
+
 ReadList :: () -> HabitsListFrame {
     list.session = session
     list.bounds = bounds
@@ -15,11 +31,6 @@ ReadList :: () -> HabitsListFrame {
     list.habit_count = ifx guide_empty then 0 else habit_count
     list.habit_limit = HABIT_MAX
     list.halves = Balance()
-    list.account_sync_unavailable = false
-    if host.sync == null && host.account != null {
-        account: Records.HabitsAccount
-        list.account_sync_unavailable = host.account(host.context, *account) == .Ok && account.id.count != 0
-    }
     list.selected = selected
     list.modal_active = dialog != DIALOG_NONE || guide_visible
     #if #defined(ANDROID_BUILD) || #defined(PLATFORM_WEB) {

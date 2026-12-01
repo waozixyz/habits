@@ -1,0 +1,80 @@
+Sql :: #import, file "habits_sqlite.zi";
+Merge :: #import, file "habit_sync_apply.zi";
+#import "std/text_buffer"
+#import "std/vec"
+
+HabitSyncInboxOpen :: (db: *void) -> bool {
+    return Sql.Exec(db, "CREATE TEMP TABLE IF NOT EXISTS habits_inbox(collection TEXT, id TEXT, updated INTEGER, deleted INTEGER, document TEXT, UNIQUE(collection,id))")
+}
+
+HabitSyncInboxClear :: (db: *void) -> bool {
+    return Sql.Exec(db, "DELETE FROM habits_inbox")
+}
+
+HabitSyncInboxStage :: (db: *void, collection: string, id: string, updated: s64, deleted: s64, document: string) -> bool {
+    table := Merge.HabitSyncTable(collection)
+    if table == "" { return false }
+    statement: *void
+    if !Sql.Prepare(db, StageSQL, *statement) { return false }
+    defer { Sql.Finalize(statement) }
+    return Sql.BindText(statement, 1, collection) && Sql.BindText(statement, 2, id) &&
+    Sql.BindInt(statement, 3, updated) == Sql.OK && Sql.BindInt(statement, 4, deleted) == Sql.OK &&
+    Sql.BindText(statement, 5, document) && Sql.Step(statement) == Sql.DONE && Sql.Changes(db) == 1
+}
+
+HabitSyncInboxApply :: (db: *void, owner: string, refill: bool) -> bool {
+    if !ApplyRows(db, owner) { return false }
+    habit_rows: *void
+    if !Sql.Prepare(db, HabitsBatchSQL, *habit_rows) { return false }
+    defer { Sql.Finalize(habit_rows) }
+    if Sql.Step(habit_rows) != Sql.ROW { return false }
+    response := Sql.Column(habit_rows, 0)
+    if response != "" && (!Merge.HabitSyncReconcile(db, owner, response) ||
+        !Merge.HabitSyncApplyHabits(db, owner, response) ||
+        (refill && !Merge.HabitSyncFillMissing(db, owner, response))) { return false }
+    return Merge.HabitSyncMergeDuplicateNames(db, owner) &&
+    Sql.Exec(db, CopyRowsSQL) && HabitSyncInboxClear(db)
+}
+
+#scope_file
+
+ApplyRows :: (db: *void, owner: string) -> bool {
+    statement: *void
+    if !Sql.Prepare(db, "SELECT collection,id,updated,deleted,document FROM habits_inbox ORDER BY rowid", *statement) { return false }
+    defer { Sql.Finalize(statement) }
+    result := Sql.Step(statement)
+    while result == Sql.ROW {
+        table := Merge.HabitSyncTable(Sql.Column(statement, 0))
+        deleted := Sql.Int(statement, 3)
+        if deleted > 0 {
+            updated := Sql.Int(statement, 2)
+            if !Merge.HabitSyncDelete(db, owner, table, Sql.Column(statement, 1), deleted, updated) { return false }
+        } else if table != "habits" {
+            response: Vec(u8)
+            defer { VecFree(response) }
+            BuilderPrint(*response, "{\"changes\":{\"%\":[%]}}", table, Sql.Column(statement, 4))
+            if !Merge.HabitSyncApplyRows(db, owner, table, TextView(VecSlice(response, 0, response.count))) { return false }
+        }
+        result = Sql.Step(statement)
+    }
+    return result == Sql.DONE
+}
+
+StageSQL :: #string SQL
+INSERT INTO habits_inbox(collection,id,updated,deleted,document)
+SELECT ?1,?2,?3,?4,?5 WHERE ?4>0 OR
+    CASE WHEN ?1='private.inbe.v1.habit-days' THEN json_extract(?5,'$.habit_id') || ':' || json_extract(?5,'$.local_date')
+         ELSE json_extract(?5,'$.id') END=?2
+ON CONFLICT(collection,id) DO UPDATE SET updated=excluded.updated,deleted=excluded.deleted,document=excluded.document
+SQL
+
+HabitsBatchSQL :: #string SQL
+SELECT CASE WHEN count(*)>0 THEN json_object('changes',json_object('habits',json_group_array(json(document)))) END
+FROM (SELECT document FROM habits_inbox WHERE collection='private.inbe.v1.habits' AND deleted=0 ORDER BY rowid)
+SQL
+
+CopyRowsSQL :: #string SQL
+INSERT INTO sync_record_copies(collection,id,json)
+SELECT collection,id,document FROM habits_inbox WHERE deleted=0
+ON CONFLICT(collection,id) DO UPDATE SET json=excluded.json
+SQL

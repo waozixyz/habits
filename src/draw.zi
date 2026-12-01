@@ -124,6 +124,7 @@ DrawEditConfirmation :: (current: Session, deleting: bool) {
 
 Draw :: (current: Session, area: Rectangle, dark: bool) {
     Frames.BeginFrame(current, area, dark)
+    Frames.RefreshAccountSync(Profile.visible)
     #if #defined(KRYON_HOSTED_UI) {
         defer { Context.AppKeyboard(KeyboardFocused()) }
     }
@@ -132,7 +133,12 @@ Draw :: (current: Session, area: Rectangle, dark: bool) {
     }
     if Frames.status != .Ok {
         Frames.guide_visible = false
-        unused Notice(current, Frames.Locale("habit_records_unavailable"), "habits.v1.records.read")
+        if Frames.list.records_loading {
+            Frames.ListOverview()
+            List.HabitsListView()
+        } else {
+            unused Notice(current, Frames.Locale("habit_records_unavailable"), "habits.v1.records.read")
+        }
         return
     }
     if Frames.active < 0 && (Frames.page == Frames.PAGE_DAY || Frames.dialog == Frames.DIALOG_COUNT ||

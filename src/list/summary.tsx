@@ -120,7 +120,7 @@ export function DrawHabitsSummary(x: s32, y: s32, width: s32): s32 {
                 tone: ButtonTone.ButtonToneAccent,
                 emphasis: ButtonEmphasis.ButtonEmphasisFilled,
                 pill: true,
-                disabled: list_state.modal_active || Model.row_count >= list_state.habit_limit
+                disabled: list_state.modal_active || list_state.records_loading || Model.row_count >= list_state.habit_limit
             }}
         />
     ) {
@@ -135,7 +135,7 @@ export function DrawHabitsSummary(x: s32, y: s32, width: s32): s32 {
                 bounds: Shared.Bounds(shop_x, action_y, shop_right - shop_x, action_size),
                 label: Model.Locale("habits_shop_button"),
                 invisible: true,
-                disabled: list_state.modal_active
+                disabled: list_state.modal_active || list_state.records_loading
             }}
         />
     ) {
@@ -153,7 +153,7 @@ export function DrawHabitsSummary(x: s32, y: s32, width: s32): s32 {
                 icon_type: s32(IconType.IconStat),
                 tone: ButtonTone.ButtonToneNeutral,
                 emphasis: ButtonEmphasis.ButtonEmphasisGhost,
-                disabled: list_state.modal_active
+                disabled: list_state.modal_active || list_state.records_loading
             }}
         />
     ) {
@@ -176,15 +176,17 @@ export function DrawHabitsSummary(x: s32, y: s32, width: s32): s32 {
     list_state.anchor_coins = Shared.Bounds(shop_x, action_y, shop_right - shop_x, action_size);
     let progress_y = summary_y + Model.Scale(28n);
     let progress_height = Model.Scale(6n);
-    <Text
-        session={list_state.session}
-        props={{
-            bounds: Shared.Bounds(x, summary_y, summary_width, Model.Scale(24n)),
-            text: summary,
-            size: list_state.font,
-            wrap: NativeText.Wrap.TextWrapNone
-        }}
-    />;
+    if (!list_state.records_loading) {
+        <Text
+            session={list_state.session}
+            props={{
+                bounds: Shared.Bounds(x, summary_y, summary_width, Model.Scale(24n)),
+                text: summary,
+                size: list_state.font,
+                wrap: NativeText.Wrap.TextWrapNone
+            }}
+        />;
+    }
     list_state.anchor_progress = Shared.Bounds(x, summary_y, summary_width, Model.Scale(24n));
     let progress_width = summary_width;
     if (progress_width > Model.Scale(420n)) {
@@ -195,7 +197,19 @@ export function DrawHabitsSummary(x: s32, y: s32, width: s32): s32 {
         float32(Model.Scale(3n)),
         Shared.Alpha(list_state.text_color, 0.12)
     );
-    if (due > 0n && done > 0n) {
+    if (list_state.account_sync_pending) {
+        let segment = progress_width / 3n;
+        let phase = s32(s64(list_state.now * 1000.0) % 1800n);
+        if (phase > 900n) {
+            phase = 1800n - phase;
+        }
+        let offset = ((progress_width - segment) * phase) / 900n;
+        Fill(
+            Shared.Bounds(x + offset, progress_y, segment, progress_height),
+            float32(Model.Scale(3n)),
+            list_state.accent_color
+        );
+    } else if (due > 0n && done > 0n) {
         let progress_fill = (progress_width * done) / due;
         if (progress_fill > progress_width) {
             progress_fill = progress_width;
