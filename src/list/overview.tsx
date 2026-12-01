@@ -117,13 +117,13 @@ export function Overview(): void {
     const table_x_ref = nativeRef(table_x);
     let scrolled = Scroll({
         session: list_state.session,
-        props: {
+        props: nativeInit<NativeScroll.Props>({
             key: NativeLayout.KeyHash("inbe/habits/overview"),
             bounds: Shared.Bounds(x, rows_y, width, panel_rows_height),
             content_height: content_height,
             keep_scrollbar: keep_scrollbar,
             scroll_offset: list_state.scroll
-        },
+        }),
         children: (scrolled: NativeScroll.ScrollResult): void => {
             nativeDeref(list_state).scroll = scrolled.scroll_offset;
 

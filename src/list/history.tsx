@@ -11,6 +11,7 @@ import * as NativeButton from "kryon/button";
 import { ButtonEmphasis, ButtonTone } from "kryon/control_props";
 import { Rectangle } from "kryon/geometry";
 import * as NativeLayout from "kryon/layout";
+import * as NativePress from "kryon/press";
 import * as NativeScroll from "kryon/scroll";
 import * as NativeText from "kryon/text";
 import { TextAlign } from "kryon/text_align";
@@ -37,14 +38,14 @@ function DayButton(
     let disabled = list_state.modal_active || (!scheduled && !recorded);
     let filled = complete && !dot;
     let faded_label = !scheduled && !filled;
-    let face: NativeButton.Props = {
+    let face: NativeButton.Props = nativeInit<NativeButton.Props>({
         bounds: bounds,
         label: dot || faded_label ? "" : label,
         tone: filled ? ButtonTone.ButtonToneAccent : ButtonTone.ButtonToneNeutral,
         emphasis: ButtonEmphasis.ButtonEmphasisSoft,
         selected: filled,
         disabled: disabled
-    };
+    });
     if (filled && scheduled) {
         face.emphasis = ButtonEmphasis.ButtonEmphasisFilled;
     } else if (!scheduled && !filled) {
@@ -54,7 +55,7 @@ function DayButton(
         face.tone = ButtonTone.ButtonToneAccent;
         face.emphasis = ButtonEmphasis.ButtonEmphasisSoft;
     }
-    let press = PressButton(face, { id: id });
+    let press = PressButton(face, nativeInit<NativePress.Props>({ id: id }));
     if (faded_label && !dot) {
         <Text
             session={list_state.session}
@@ -89,7 +90,7 @@ function DayButton(
                 accent = Model.OffDay(row.color);
             }
             DayDot(
-                s32(bounds.x + bounds.width / 2n),
+                s32(bounds.x + bounds.width * 0.5),
                 s32(bounds.y + bounds.height) - Model.Scale(4n) - radius,
                 radius,
                 accent,
@@ -124,12 +125,12 @@ export function Weekly(index: s32, x: s32, width: s32, top: s32, bottom: s32): v
     let viewport = Shared.Bounds(x, top, width, bottom - top);
     const scrolled = Scroll({
         session: list_state.session,
-        props: {
+        props: nativeInit<NativeScroll.Props>({
             key: NativeLayout.KeyHash("habits/week"),
             bounds: viewport,
             content_height: content_height,
             scroll_offset: list_state.scroll
-        },
+        }),
         children: (scrolled: NativeScroll.ScrollResult): void => {
             const list_state = Model.CurrentList();
             list_state.scroll = scrolled.scroll_offset;
@@ -164,14 +165,14 @@ export function Weekly(index: s32, x: s32, width: s32, top: s32, bottom: s32): v
                 if (
                     Button({
                         session: list_state.session,
-                        props: {
+                        props: nativeInit<NativeButton.Props>({
                             id: 4500n,
                             bounds: Shared.Bounds(x, button_y, width, Model.Scale(42n)),
                             label: Model.Locale("habit_load_more_button"),
                             tone: ButtonTone.ButtonToneNeutral,
                             emphasis: ButtonEmphasis.ButtonEmphasisSoft,
                             disabled: list_state.modal_active
-                        }
+                        })
                     })
                 ) {
                     list_state.weekly_days = list_state.weekly_days + HABIT_WEEKLY_LOAD_DAYS;
@@ -209,14 +210,14 @@ export function Calendar(index: s32, x: s32, width: s32, top: s32): void {
     if (
         Button({
             session: list_state.session,
-            props: {
+            props: nativeInit<NativeButton.Props>({
                 id: 4600n,
                 bounds: Shared.Bounds(x, top, arrow_width, header_height),
                 label: "<",
                 tone: ButtonTone.ButtonToneNeutral,
                 emphasis: ButtonEmphasis.ButtonEmphasisSoft,
                 disabled: list_state.modal_active
-            }
+            })
         })
     ) {
         list_state.month_offset = list_state.month_offset - 1n;
@@ -224,14 +225,14 @@ export function Calendar(index: s32, x: s32, width: s32, top: s32): void {
     if (
         Button({
             session: list_state.session,
-            props: {
+            props: nativeInit<NativeButton.Props>({
                 id: 4601n,
                 bounds: Shared.Bounds(x + width - arrow_width, top, arrow_width, header_height),
                 label: ">",
                 tone: ButtonTone.ButtonToneNeutral,
                 emphasis: ButtonEmphasis.ButtonEmphasisSoft,
                 disabled: list_state.modal_active || list_state.month_offset >= 0n
-            }
+            })
         })
     ) {
         list_state.month_offset = list_state.month_offset + 1n;

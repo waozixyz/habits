@@ -669,6 +669,16 @@ SetEditor :: (value: HabitsEditFrame) {
     edit = value
 }
 
+SetFormViewport :: (top: s32, height: s32, content: s32) {
+    form_top = top
+    form_height = height
+    form_content = content
+}
+
+SetPracticeScroll :: (offset: s32) {
+    practice_scroll = offset
+}
+
 ClearEditorFrame :: () {
     edit = .{}
 }

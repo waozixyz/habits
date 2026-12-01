@@ -1,8 +1,10 @@
 import * as Shared from "../shared/surface.zi";
 import * as Model from "./list_state.zi";
 import { HABITS_LIST_DEACTIVATE, HABITS_LIST_MOVE, HABITS_LIST_REACTIVATE } from "../habits_types.zi";
+import * as NativeButton from "kryon/button";
 import { ButtonEmphasis, ButtonTone, ContentAlignment } from "kryon/control_props";
 import { Rectangle } from "kryon/geometry";
+import * as NativePress from "kryon/press";
 import * as NativeText from "kryon/text";
 import { TextAlign } from "kryon/text_align";
 import { Button } from "kryon/tsx/button";
@@ -63,16 +65,16 @@ export function DeactivatedRow(index: s32, bounds: Rectangle): void {
     let touch = Model.RowTouch(bounds);
     let lifted = list_state.dragging && list_state.drag_habit === index && list_state.drag_lifted;
     let press = PressButton(
-        {
+        nativeInit<NativeButton.Props>({
             bounds: touch,
             tone: ButtonTone.ButtonToneNeutral,
             emphasis: ButtonEmphasis.ButtonEmphasisGhost
-        },
-        {
+        }),
+        nativeInit<NativePress.Props>({
             id: 4900n + index,
             hold_seconds: Model.LIST_CARD_HOLD_SECONDS,
             capture: !list_state.touch || lifted
-        }
+        })
     );
     Model.RowDrag(index, touch, press);
     DragFace(index, bounds);
@@ -84,7 +86,7 @@ export function InactiveHeader(bounds: Rectangle, count: s32, pad: s32): void {
     if (
         Button({
             session: list_state.session,
-            props: {
+            props: nativeInit<NativeButton.Props>({
                 id: 4110n,
                 bounds: Model.RowTouch(bounds),
                 label: Model.Filled(Model.Locale("habits_inactive_section"), count, 0n),
@@ -92,7 +94,7 @@ export function InactiveHeader(bounds: Rectangle, count: s32, pad: s32): void {
                 tone: ButtonTone.ButtonToneNeutral,
                 emphasis: ButtonEmphasis.ButtonEmphasisGhost,
                 disabled: list_state.modal_active
-            }
+            })
         })
     ) {
         list_state.show_deactivated = !open;
@@ -115,7 +117,7 @@ export function InactiveHeader(bounds: Rectangle, count: s32, pad: s32): void {
 export function Drop(
     viewport: Rectangle,
     max_scroll: s32,
-    cards: Rectangle[],
+    cards: NativeSlice<Rectangle>,
     count: s32,
     section: Rectangle,
     released: boolean

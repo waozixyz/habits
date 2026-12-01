@@ -280,6 +280,13 @@ SetSession :: (value: Session) {
     look_session = value
 }
 
+SetLook :: (scale: float32, font: s32, small_font: s32, muted: s32) {
+    look_scale = scale
+    look_font = font
+    look_small_font = small_font
+    look_muted = muted
+}
+
 EntryClipboard :: (result: TextField.Result) {
     if result.clipboard_write {
         entry.clipboard_write = true

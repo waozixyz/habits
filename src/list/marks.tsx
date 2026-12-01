@@ -4,6 +4,7 @@ import * as Model from "./list_state.zi";
 import { HABITS_LIST_DAY } from "../habits_types.zi";
 import { Color, DarkenColor } from "kryon/drawing_props";
 import { Rectangle } from "kryon/geometry";
+import * as NativePress from "kryon/press";
 import * as NativeText from "kryon/text";
 import { TextAlign } from "kryon/text_align";
 import { Press } from "kryon/tsx/press";
@@ -170,13 +171,13 @@ export function DayCell(
     let id = 5200000n + index * 16n + column;
     let press = Press({
         session: list_state.session,
-        props: {
+        props: nativeInit<NativePress.Props>({
             key: u64(id),
             id: id,
             bounds: bounds,
             now: list_state.now,
             disabled: list_state.modal_active || !shown
-        }
+        })
     });
     if (first_active && column === 0n) {
         list_state.first_day = bounds;

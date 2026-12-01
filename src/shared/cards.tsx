@@ -1,4 +1,5 @@
 import * as Shared from "./surface.zi";
+import * as NativeButton from "kryon/button";
 import { Rectangle } from "kryon/geometry";
 import { Color } from "kryon/drawing_props";
 import { ButtonEmphasis } from "kryon/control_props";
@@ -144,7 +145,7 @@ export function PageHeader(
     if (
         Button({
             session: surface.session,
-            props: {
+            props: nativeInit<NativeButton.Props>({
                 id: id,
                 bounds: back_bounds,
                 label: back,
@@ -152,7 +153,7 @@ export function PageHeader(
                 icon_type: s32(IconType.IconLeft),
                 fit_content: true,
                 disabled: surface.modal_active
-            }
+            })
         })
     ) {
         return -1n;

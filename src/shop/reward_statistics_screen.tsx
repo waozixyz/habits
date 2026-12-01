@@ -198,12 +198,12 @@ function ShopStatisticsPage(): void {
     }
     const scrolled = Scroll({
         session: shop_state.session,
-        props: {
+        props: nativeInit<NativeScroll.Props>({
             key: NativeLayout.KeyHash("habits/shop/statistics"),
             bounds: Shared.Bounds(x, top, width, s32(bounds.y + bounds.height) - top),
             content_height: content_h,
             scroll_offset: shop_state.scroll
-        },
+        }),
         children: (scrolled: NativeScroll.ScrollResult): void => {
             const shop_state = Shop.CurrentShop();
             shop_state.scroll = scrolled.scroll_offset;

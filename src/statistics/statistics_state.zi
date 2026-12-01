@@ -478,6 +478,20 @@ SetStatistics :: (value: HabitsStatsFrame) {
     stats = value
 }
 
+SelectChartSlot :: (chart: s32, slot: s32) {
+    trend_selected_chart = chart
+    trend_selected_slot = slot
+}
+
+SelectTrendPoint :: (habit: s32, slot: s32) {
+    trend_selected_habit = habit
+    trend_selected_slot = slot
+}
+
+DeselectTrendHabit :: () {
+    trend_selected_habit = -1
+}
+
 TrendMinimum :: (chart: HabitsStatsChart) -> s32 {
     // Counts and elapsed durations have a true zero. Clock times and signed
     // observations keep their measured lower bound.
