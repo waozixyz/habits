@@ -62,6 +62,9 @@ jobs:
     name: Web app
     runs-on: build-native
     timeout-minutes: 120
+    env:
+      EMSDK_VERSION: '6.0.6'
+      EMSDK_ARCHIVE_SHA256: 'ce6a639f150493bb827a809ff20bcf727dffba2cfb28b019e14d59a6b7ead26e'
     steps:
       - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
         with:
@@ -73,29 +76,73 @@ jobs:
           path: ziranlang/ziran
           fetch: 'true'
           jobs: '1'
-      - name: Set up Emscripten SDK
-        uses: https://github.com/emscripten-core/setup-emsdk@667eb33f24e84e7f362c16d8d7fff0629a73e15e # v15
-        with:
-          version: '6.0.6'
+      - name: Install and activate Emscripten SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          cache_root="${XDG_CACHE_HOME:-$HOME/.cache}"
+          sdk_root="$cache_root/emsdk/$EMSDK_VERSION"
+          em_cache="$cache_root/emscripten/$EMSDK_VERSION"
+          stamp="$em_cache/sanity.txt"
+          if [ -f "$stamp" ]; then
+            echo "Previous Emscripten cache stamp: $(cat "$stamp")"
+          else
+            echo "Previous Emscripten cache stamp: none (cold cache)"
+          fi
+          if [ ! -x "$sdk_root/emsdk" ]; then
+            if [ -e "$sdk_root" ]; then
+              echo "Existing Emscripten SDK path is not a usable installation: $sdk_root" >&2
+              exit 1
+            fi
+            mkdir -p "$(dirname "$sdk_root")" "$RUNNER_TEMP"
+            archive="$RUNNER_TEMP/emsdk-$EMSDK_VERSION.tar.gz"
+            curl -fsSL "https://github.com/emscripten-core/emsdk/archive/refs/tags/$EMSDK_VERSION.tar.gz" -o "$archive"
+            if ! echo "$EMSDK_ARCHIVE_SHA256  $archive" | sha256sum -c - >/dev/null; then
+              echo "Emscripten installer digest mismatch for $archive" >&2
+              exit 1
+            fi
+            staging="$(mktemp -d "$(dirname "$sdk_root")/.emsdk-staging-XXXXXX")"
+            trap 'rm -rf "$staging"' EXIT
+            tar -xzf "$archive" -C "$staging"
+            mv -T "$staging/emsdk-$EMSDK_VERSION" "$sdk_root"
+            rmdir "$staging"
+            trap - EXIT
+          fi
+          export EM_CACHE="$em_cache"
+          export EMSDK="$sdk_root"
+          export EM_CONFIG="$sdk_root/.emscripten"
+          "$sdk_root/emsdk" install "$EMSDK_VERSION"
+          "$sdk_root/emsdk" activate "$EMSDK_VERSION"
+          if [ ! -f "$sdk_root/.emscripten" ]; then
+            echo "Emscripten activation did not produce the expected SDK: EMSDK=$sdk_root" >&2
+            exit 1
+          fi
+          echo "EMSDK=$sdk_root" >> "$GITHUB_ENV"
+          echo "EM_CONFIG=$sdk_root/.emscripten" >> "$GITHUB_ENV"
+          echo "EM_CACHE=$em_cache" >> "$GITHUB_ENV"
+          echo "$sdk_root/upstream/emscripten" >> "$GITHUB_PATH"
+          echo "Emscripten SDK: $sdk_root"
+          echo "Emscripten config: $sdk_root/.emscripten"
+          echo "Emscripten link cache: $em_cache"
       - name: Build the web application
         shell: bash
         env:
           SDK_ROOT: ${{ steps.ziran.outputs.root }}
         run: |
           set -euo pipefail
-          : "${EMSDK:?setup-emsdk did not export EMSDK}"
+          : "${EMSDK:?Emscripten setup did not export EMSDK}"
           emcc_bin="$EMSDK/upstream/emscripten/emcc"
           em_config="$EMSDK/.emscripten"
           if [ ! -x "$emcc_bin" ] || [ ! -f "$em_config" ]; then
-            echo "setup-emsdk did not activate the expected SDK: EMSDK=$EMSDK" >&2
+            echo "Emscripten setup did not activate the expected SDK: EMSDK=$EMSDK" >&2
             exit 1
           fi
           export EMCC="$emcc_bin"
           export EM_CONFIG="$em_config"
           actual=$("$emcc_bin" --version | sed -n '1s/^emcc .*) \([^ ]*\).*/\1/p')
           echo "Using Emscripten $actual from $emcc_bin"
-          if [ "$actual" != "6.0.6" ]; then
-            echo "Expected Emscripten 6.0.6, found $actual in $EMSDK" >&2
+          if [ "$actual" != "$EMSDK_VERSION" ]; then
+            echo "Expected Emscripten $EMSDK_VERSION, found $actual in $EMSDK" >&2
             exit 1
           fi
           make -j1 ZIRAN="$SDK_ROOT/build/bin/ziran" PACKAGE_FLAGS='--locked --offline' \
