@@ -11,7 +11,6 @@ env:
   CMAKE_BUILD_PARALLEL_LEVEL: '1'
 
 jobs:
-  # Cold runners also build the locked compiler and native artifacts.
   tests-and-bundles:
     name: Tests and bundles
     runs-on: build-native
@@ -24,7 +23,7 @@ jobs:
         run: python3 scripts/generate-locales.py --check
       - name: Set up the locked Ziran toolchain and package cache
         id: ziran
-        uses: https://git.waozi.xyz/ziranlang/ziran/.github/actions/setup@62d90ff97d10373f44f428bfff538f75185512e5
+        uses: https://git.waozi.xyz/ziranlang/ziran/.github/actions/setup@d1be84017b5eee838b53056e2c1e4a874dd3bd44
         with:
           path: ziranlang/ziran
           fetch: 'true'
@@ -46,7 +45,7 @@ jobs:
           persist-credentials: false
       - name: Set up the locked Ziran toolchain and package cache
         id: ziran
-        uses: https://git.waozi.xyz/ziranlang/ziran/.github/actions/setup@62d90ff97d10373f44f428bfff538f75185512e5
+        uses: https://git.waozi.xyz/ziranlang/ziran/.github/actions/setup@d1be84017b5eee838b53056e2c1e4a874dd3bd44
         with:
           path: ziranlang/ziran
           fetch: 'true'
@@ -71,7 +70,7 @@ jobs:
           persist-credentials: false
       - name: Set up the locked Ziran toolchain and package cache
         id: ziran
-        uses: https://git.waozi.xyz/ziranlang/ziran/.github/actions/setup@62d90ff97d10373f44f428bfff538f75185512e5
+        uses: https://git.waozi.xyz/ziranlang/ziran/.github/actions/setup@d1be84017b5eee838b53056e2c1e4a874dd3bd44
         with:
           path: ziranlang/ziran
           fetch: 'true'
