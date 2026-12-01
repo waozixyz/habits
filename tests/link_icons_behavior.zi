@@ -11,29 +11,15 @@ rows: [7]Records.HabitsHabitRecord = .[
     .{.id = "letter", .name = "Letter", .sync_activity = 11, .icon = Icons.HABIT_ICON_LETTER},
     .{.id = "custom", .name = "Custom", .sync_activity = 11, .icon = Icons.HABIT_ICON_QUILL_PEN}];
 
-targets: [6]Records.HabitsLinkTarget = .[
-    .{.mask = 1, .icon = Icons.HABIT_ICON_LUNGS},
-    .{.mask = 2, .icon = Icons.HABIT_ICON_LOTUS},
-    .{.mask = 8, .icon = Icons.HABIT_ICON_LUNGS},
-    .{.mask = 16, .icon = Icons.HABIT_ICON_YIN_YANG},
-    .{.mask = 4, .icon = Icons.HABIT_ICON_YOGA},
-    .{.mask = 16777216, .icon = Icons.HABIT_ICON_QUILL_PEN}];
-
 ReadRecords :: (context: *void, output: *Records.HabitsRecords) -> Records.HabitsStatus {
     unused context
     output.* = .{.habits = rows[:], .initialized = true}
     return .Ok
 }
 
-ReadLinks :: (context: *void, output: *Records.HabitsLinks) -> Records.HabitsStatus {
-    unused context
-    output.* = .{.targets = targets[:]}
-    return .Ok
-}
-
 #program_export
 Answer :: () -> s32 {
-    Frames.SetHost(.{.records = .{.read = ReadRecords}, .links = .{.read = ReadLinks}})
+    Frames.SetHost(.{.records = .{.read = ReadRecords}})
     Frames.Load()
     if Frames.habit_count != rows.count { return 1 }
     if Frames.ReadListRow(0).icon != Icons.HABIT_ICON_LOTUS { return 2 }

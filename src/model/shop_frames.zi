@@ -198,7 +198,7 @@ LoadShop :: () {
             habit := habits[index]
             halves := Earned(habit, day_row)
             if halves != 0 {
-                AddActivity(ShopActivity.{.name = habit.name, .icon = habit.icon,
+                AddActivity(ShopActivity.{.name = habit.name, .icon = HabitShownIcon(habit.icon, habit.sync_activity),
                     .halves = halves, .at = day_row.updated_at, .date = day_row.local_date})
             }
         }

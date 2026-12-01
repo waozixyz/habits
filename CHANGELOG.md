@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Show the practice and diary icons on linked habits in standalone Habits.
 - Sync standalone Habits with the account and show pending work in the overview progress bar.
 - Restore the summary actions row, header padding and avatar ink.
 - Align Habits controls, improve counter contrast, and show the correct standalone profile picture.
