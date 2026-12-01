@@ -78,8 +78,25 @@ jobs:
         with:
           version: '6.0.6'
       - name: Build the web application
+        shell: bash
         env:
           SDK_ROOT: ${{ steps.ziran.outputs.root }}
         run: |
+          set -euo pipefail
+          : "${EMSDK:?setup-emsdk did not export EMSDK}"
+          emcc_bin="$EMSDK/upstream/emscripten/emcc"
+          em_config="$EMSDK/.emscripten"
+          if [ ! -x "$emcc_bin" ] || [ ! -f "$em_config" ]; then
+            echo "setup-emsdk did not activate the expected SDK: EMSDK=$EMSDK" >&2
+            exit 1
+          fi
+          export EMCC="$emcc_bin"
+          export EM_CONFIG="$em_config"
+          actual=$("$emcc_bin" --version | sed -n '1s/^emcc .*) \([^ ]*\).*/\1/p')
+          echo "Using Emscripten $actual from $emcc_bin"
+          if [ "$actual" != "6.0.6" ]; then
+            echo "Expected Emscripten 6.0.6, found $actual in $EMSDK" >&2
+            exit 1
+          fi
           make -j1 ZIRAN="$SDK_ROOT/build/bin/ziran" PACKAGE_FLAGS='--locked --offline' \
             web
