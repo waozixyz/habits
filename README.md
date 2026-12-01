@@ -31,6 +31,7 @@ install directory, which defaults to `~/.local`.
 `make web` produces `build/Habits-web.html` and `build/web-icons/`. Serve them
 together over HTTP or HTTPS to use the browser's document storage and open
 the Entity account screen from the profile button.
+Intermediate files stay in `build/.ziran/`, and `make clean` removes `build/`.
 
 ## Translations and achievements
 

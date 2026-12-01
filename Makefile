@@ -6,8 +6,9 @@ BUNDLE ?= $(abspath build/habits.zx)
 ZI2ZX ?= $(dir $(shell command -v $(ZIRAN)))zi2zx
 SOURCES := $(shell rg --files src assets)
 ENTITY_PLATFORM := linux-x86_64-gnu
-ENTITY_ASSETS := build/desktop-entity-assets
-WEB_ICONS := build/web-assets/icons
+CACHE := build/.ziran
+ENTITY_ASSETS := $(CACHE)/desktop-entity-assets
+WEB_ICONS := $(CACHE)/web-assets/icons
 WEB_FAVICONS := build/web-icons
 MAGICK ?= magick
 ICON_MASTER := assets/habits/icon.png
@@ -20,9 +21,9 @@ WINDOW_ICON := build/icons/hicolor/256x256/apps/$(DESKTOP_APP_ID).png
 WEB_FAVICON_TARGETS := $(WEB_FAVICONS)/favicon-16x16.png $(WEB_FAVICONS)/favicon-32x32.png \
 	$(WEB_FAVICONS)/apple-touch-icon.png $(WEB_FAVICONS)/icon-192.png \
 	$(WEB_FAVICONS)/icon-512.png $(WEB_FAVICONS)/site.webmanifest
-BEHAVIOR_TESTS := $(patsubst tests/%.zi,build/tests/%.zx,$(wildcard tests/*_behavior.zi))
+BEHAVIOR_TESTS := $(patsubst tests/%.zi,$(CACHE)/tests/%.zx,$(wildcard tests/*_behavior.zi))
 
-.PHONY: build-bundle build-embedded build-desktop-entity native run-desktop-entity web test locales locale-check install-desktop validate-desktop
+.PHONY: build-bundle build-embedded build-desktop-entity native run-desktop-entity web test locales locale-check install-desktop validate-desktop clean
 locales:
 	python3 scripts/generate-locales.py
 
@@ -32,11 +33,12 @@ locale-check:
 build-bundle: $(BUNDLE)
 
 $(BUNDLE): Makefile ziran.toml ziran.lock $(SOURCES) | locale-check
-	mkdir -p $(dir $@)
+	mkdir -p $(dir $@) $(CACHE)
 	@set -eu; \
 		kryon=$$($(ZIRAN) pkg path kryon $(PACKAGE_FLAGS)); \
-		atlas=$$(mktemp -d "$(dir $@).kryon-icons.XXXXXXXX"); \
+		atlas=$$(mktemp -d "$(CACHE)/kryon-icons.XXXXXXXX"); \
 		trap 'rm -rf -- "$$atlas"' EXIT; \
+		trap 'exit 1' HUP INT TERM; \
 		cp "$$kryon/icons/ui.webp" "$$atlas/ui.webp"; \
 		$(ZIRAN) bundle --project $(PACKAGE_FLAGS) --root src --entry app:main \
 			--asset-dir assets=assets --asset-dir "icons=$$atlas" -o "$@" src/app.tsx
@@ -57,6 +59,7 @@ build-desktop-entity: locale-check $(WINDOW_ICON)
 		kryon=$$($(ZIRAN) pkg path kryon $(PACKAGE_FLAGS)); \
 		stage=$$(mktemp -d "$(ENTITY_ASSETS)/.stage.XXXXXXXX"); \
 		trap 'rm -rf -- "$$stage"' EXIT; \
+		trap 'exit 1' HUP INT TERM; \
 		$(ZIRAN) bundle --project --offline $(PACKAGE_FLAGS) --define KRYON_HOSTED_UI \
 			--root src --entry guest:main --asset-dir assets=assets \
 			-o "$$stage/habits.zx" src/standalone_entity/guest.zi; \
@@ -83,8 +86,9 @@ web: locale-check $(WEB_FAVICON_TARGETS)
 			at=$$(grep -a -b -o -m 1 -e "$$title" "$$page" | cut -d: -f1); \
 			test -n "$$at"; \
 			length=$$(printf '%s' "$$title" | wc -c); \
-			updated=$$(mktemp "$$page.XXXXXXXX"); \
+			updated=$$(mktemp "$(CACHE)/Habits-web.XXXXXXXX"); \
 			trap 'rm -f -- "$$updated"' EXIT; \
+			trap 'exit 1' HUP INT TERM; \
 			head -c "$$((at + length))" "$$page" > "$$updated"; \
 			printf '\n%s' \
 				'  <link rel="icon" type="image/png" sizes="16x16" href="web-icons/favicon-16x16.png">' \
@@ -108,15 +112,15 @@ test: locale-check $(BEHAVIOR_TESTS)
 		echo "PASS $$test"; \
 	done
 
-build/tests/habit_form_behavior.zx: TEST_BUNDLE_FLAGS := --module-path tests --define KRYON_HOSTED_UI \
+$(CACHE)/tests/habit_form_behavior.zx: TEST_BUNDLE_FLAGS := --module-path tests --define KRYON_HOSTED_UI \
     --bind kryon__app_context:AppAreaInputHost=habit_form_behavior:AppAreaInputHost \
     --bind kryon__app_context:AppFieldInputHost=habit_form_behavior:AppFieldInputHost
 
-build/tests/habit_profile_picture_behavior.zx: TEST_BUNDLE_FLAGS := --module-path tests --define KRYON_HOSTED_UI \
+$(CACHE)/tests/habit_profile_picture_behavior.zx: TEST_BUNDLE_FLAGS := --module-path tests --define KRYON_HOSTED_UI \
     --bind kryon__app_context:AppSupportsHost=habit_profile_picture_behavior:AppSupportsHost \
     --bind kryon__app_context:AppServiceHost=habit_profile_picture_behavior:AppServiceHost
 
-build/tests/%.zx: tests/%.zi Makefile ziran.toml ziran.lock $(SOURCES)
+$(CACHE)/tests/%.zx: tests/%.zi Makefile ziran.toml ziran.lock $(SOURCES)
 	mkdir -p $(dir $@)
 	$(ZIRAN) bundle --project $(PACKAGE_FLAGS) $(TEST_BUNDLE_FLAGS) --root tests --entry "$*:Answer" -o "$@" "$<"
 
@@ -126,6 +130,7 @@ build/icons/hicolor/%/apps/$(DESKTOP_APP_ID).png: $(ICON_MASTER) Makefile
 		mkdir -p "$(@D)"; \
 		partial="$@.partial$$$$"; \
 		trap 'rm -f -- "$$partial"' EXIT; \
+		trap 'exit 1' HUP INT TERM; \
 		$(MAGICK) "$(ICON_MASTER)" -resize "$*" PNG:"$$partial"; \
 		chmod 644 "$$partial"; \
 		mv -f "$$partial" "$@"
@@ -141,6 +146,7 @@ $(filter %.png,$(WEB_FAVICON_TARGETS)): $(ICON_MASTER) Makefile
 		mkdir -p "$(@D)"; \
 		partial="$@.partial$$$$"; \
 		trap 'rm -f -- "$$partial"' EXIT; \
+		trap 'exit 1' HUP INT TERM; \
 		$(MAGICK) "$(ICON_MASTER)" -resize "$(WEB_ICON_SIZE)" PNG:"$$partial"; \
 		chmod 644 "$$partial"; \
 		mv -f "$$partial" "$@"
@@ -150,6 +156,7 @@ $(WEB_FAVICONS)/site.webmanifest: web/manifest.webmanifest Makefile
 		mkdir -p "$(@D)"; \
 		partial="$@.partial$$$$"; \
 		trap 'rm -f -- "$$partial"' EXIT; \
+		trap 'exit 1' HUP INT TERM; \
 		install -m 644 web/manifest.webmanifest "$$partial"; \
 		mv -f "$$partial" "$@"
 
@@ -169,3 +176,6 @@ install-desktop: build-desktop-entity $(HICOLOR_ICONS) validate-desktop
 
 validate-desktop:
 	desktop-file-validate packaging/$(DESKTOP_APP_ID).desktop
+
+clean:
+	rm -rf build
