@@ -1348,6 +1348,18 @@ catalog_3: [32]Translation = .[
         "이 습관을 체크할 항목을 고르세요: 완료한 연습 또는 일기를 쓴 날.",
         "选择完成此习惯的方式：完成一次练习，或在日记中写下当天的内容。",
     ]},
+    Translation.{.key = "linked_practices_title", .text = string.[
+        "Linked practices",
+        "Prácticas vinculadas",
+        "Propojená cvičení",
+        "Verknüpfte Übungen",
+        "Pratiques liées",
+        "Práticas vinculadas",
+        "Связанные практики",
+        "連携した練習",
+        "연결된 연습",
+        "关联的练习",
+    ]},
     Translation.{.key = "load_more_button", .text = string.[
         "Load more",
         "Cargar más",
@@ -1540,6 +1552,9 @@ catalog_3: [32]Translation = .[
         "요일로",
         "按星期",
     ]},
+];
+
+catalog_4: [32]Translation = .[
     Translation.{.key = "month_last_day", .text = string.[
         "Last day of the month",
         "Último día del mes",
@@ -1552,9 +1567,6 @@ catalog_3: [32]Translation = .[
         "매월 마지막 날",
         "每月最后一天",
     ]},
-];
-
-catalog_4: [32]Translation = .[
     Translation.{.key = "month_name_1", .text = string.[
         "January",
         "Enero",
@@ -1927,6 +1939,9 @@ catalog_4: [32]Translation = .[
         "쓸 수 있는 코인",
         "可用金币",
     ]},
+];
+
+catalog_5: [32]Translation = .[
     Translation.{.key = "shop_borrow_label", .text = string.[
         "Borrow up to",
         "Pedir prestado hasta",
@@ -1939,9 +1954,6 @@ catalog_4: [32]Translation = .[
         "최대 빌리기",
         "最多借用",
     ]},
-];
-
-catalog_5: [32]Translation = .[
     Translation.{.key = "shop_buy_button", .text = string.[
         "Buy",
         "Comprar",
@@ -2314,6 +2326,9 @@ catalog_5: [32]Translation = .[
         "답변한 날",
         "已回答",
     ]},
+];
+
+catalog_6: [32]Translation = .[
     Translation.{.key = "stats_answers_title", .text = string.[
         "Answers, last 30 days",
         "Respuestas, últimos 30 días",
@@ -2326,9 +2341,6 @@ catalog_5: [32]Translation = .[
         "답변 (최근 30일)",
         "回答（最近30天）",
     ]},
-];
-
-catalog_6: [32]Translation = .[
     Translation.{.key = "stats_average", .text = string.[
         "Average",
         "Promedio",
@@ -2701,6 +2713,9 @@ catalog_6: [32]Translation = .[
         "시작부터 끝까지",
         "从开始到结束",
     ]},
+];
+
+catalog_7: [32]Translation = .[
     Translation.{.key = "tracking_title", .text = string.[
         "Tracking options",
         "Seguimiento",
@@ -2713,9 +2728,6 @@ catalog_6: [32]Translation = .[
         "기록 설정",
         "记录选项",
     ]},
-];
-
-catalog_7: [32]Translation = .[
     Translation.{.key = "unit_hours", .text = string.[
         "h",
         "h",
@@ -3088,6 +3100,9 @@ catalog_7: [32]Translation = .[
         "스파 캔들",
         "水疗蜡烛",
     ]},
+];
+
+catalog_8: [29]Translation = .[
     Translation.{.key = "reward_icon_chocolate", .text = string.[
         "Chocolate bar",
         "Tableta de chocolate",
@@ -3100,9 +3115,6 @@ catalog_7: [32]Translation = .[
         "초콜릿 바",
         "巧克力棒",
     ]},
-];
-
-catalog_8: [28]Translation = .[
     Translation.{.key = "stats_hourly_title", .text = string.[
         "Activity by hour",
         "Actividad por hora",

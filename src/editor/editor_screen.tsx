@@ -10,14 +10,14 @@ import { HabitsCoinColor } from "../shared/coin_color";
 import * as Coins from "habit_coins";
 import * as Model from "./editor_state.zi";
 import { HABIT_ICON_LETTER, HabitIconShape } from "habit_icons";
-import { HABIT_LINK_DIARY, HabitLinkSelect } from "../model/link_rules.zi";
+import { HABIT_LINK_DIARY, HabitLinkedIcon, HabitLinkSelect } from "../model/link_rules.zi";
 import { HabitGoalDefault, HabitSpanGoalDefault, HabitTimeTypedNumber } from "habit_questions";
 import { HabitScheduleDateOf, HabitScheduleMonthLength } from "habit_schedule";
 import * as Habit from "habit_model_types";
 import * as Habits from "../habits_types.zi";
 import { HabitsEditQuestion } from "../habits_ui_types.zi";
 import * as NativeButton from "kryon/button";
-import { ButtonEmphasis, ButtonTone } from "kryon/control_props";
+import { ButtonEmphasis, ButtonTone, ContentAlignment } from "kryon/control_props";
 import { Rectangle } from "kryon/geometry";
 import * as NativeLayout from "kryon/layout";
 import * as NativeModal from "kryon/modal";
@@ -1540,27 +1540,43 @@ function Tracking(x: s32, y: s32, width: s32): void {
         SpanGoal(x, y, width);
         y += Model.SpanGoalHeight();
     }
-    let linked: s32 = s32(0n);
+    Questions(x, y, width);
+}
+
+function PracticeRow(id: s32, label: string, icon: s32, x: s32, y: s32, width: s32): boolean {
+    const edit_state = Model.CurrentEditor();
+    return <Button
+        session={edit_state.session}
+        props={{
+            id: id,
+            bounds: Shared.Bounds(x, y, width, Model.Scale(44n)),
+            label: label,
+            icon_shape: icon !== 0n ? HabitIconShape(icon) : "",
+            content_alignment: ContentAlignment.ContentAlignmentStart,
+            tone: ButtonTone.ButtonToneNeutral,
+            emphasis: ButtonEmphasis.ButtonEmphasisSoft
+        }}
+    />;
+}
+
+function LinkedPractices(x: s32, y: s32, width: s32): void {
+    const edit_state = Model.CurrentEditor();
+    let shown = s32(0n);
     for (let index = s32(0n); index < edit_state.practice_count; index += s32(1)) {
-        if (Model.PracticeLinked(ViewData.ReadEditPractice(index).mask)) {
-            linked += 1n;
+        let practice = ViewData.ReadEditPractice(index);
+        if (!Model.PracticeLinked(practice.mask)) {
+            continue;
         }
+        let row_y = y + shown * Model.Scale(52n);
+        let icon = HabitLinkedIcon(practice.mask);
+        if (PracticeRow(7630n + index, practice.label, icon, x, row_y, width)) {
+            Model.Ask(Habits.HABITS_EDIT_PRACTICES, -1n);
+        }
+        shown += 1n;
     }
-    if (
-        <Button
-            session={edit_state.session}
-            props={{
-                id: 7630n,
-                bounds: Shared.Bounds(x, y, width, Model.Scale(44n)),
-                label: Model.Filled("%s · %d", linked, Model.Locale("link_practices")),
-                tone: ButtonTone.ButtonToneNeutral,
-                emphasis: ButtonEmphasis.ButtonEmphasisSoft
-            }}
-        />
-    ) {
+    if (shown === 0n && PracticeRow(7630n, Model.Locale("link_practices"), 0n, x, y, width)) {
         Model.Ask(Habits.HABITS_EDIT_PRACTICES, -1n);
     }
-    Questions(x, y + Model.Scale(44n), width);
 }
 
 function Form(): void {
@@ -1609,12 +1625,13 @@ function Form(): void {
             const edit_state = Model.CurrentEditor();
             nativeDeref(edit_state).scroll = scrolled.scroll_offset;
             let y = s32(scrolled.content.y) + Model.Scale(8n);
-            let titles: [string, string, string] = [
+            let titles: [string, string, string, string] = [
                 Model.Locale("details_title"),
                 Model.Locale("routine_title"),
-                Model.Locale("tracking_title")
+                Model.Locale("tracking_title"),
+                Model.Locale("linked_practices_title")
             ];
-            for (let section = s32(0n); section <= 2n; section += s32(1)) {
+            for (let section = s32(0n); section <= 3n; section += s32(1)) {
                 let body_width = width - Model.Scale(24n);
                 let body_height = Model.SectionBody(section, body_width);
                 <Text
@@ -1650,8 +1667,10 @@ function Form(): void {
                     Details(body_x, body_y, body_width);
                 } else if (section === 1n) {
                     Routine(body_x, body_y, body_width);
-                } else {
+                } else if (section === 2n) {
                     Tracking(body_x, body_y, body_width);
+                } else {
+                    LinkedPractices(body_x, body_y, body_width);
                 }
                 y += Model.SectionHeight(section, body_width) + Model.Scale(12n);
             }

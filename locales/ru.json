@@ -111,6 +111,7 @@
     "habit_link_diary": "Запись в Дневнике",
     "link_practices": "Связать с",
     "link_practices_hint": "Выберите, что отмечает эту привычку: завершённая практика или день, когда вы пишете в Дневник.",
+    "linked_practices_title": "Связанные практики",
     "load_more_button": "Загрузить еще",
     "mixed_practice_label": "Смешанная практика",
     "month_1": "Январь %d",

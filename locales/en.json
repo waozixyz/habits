@@ -111,6 +111,7 @@
     "habit_link_diary": "Diary entry",
     "link_practices": "Link to",
     "link_practices_hint": "Choose what checks off this habit: a finished practice, or a day you write in Diary.",
+    "linked_practices_title": "Linked practices",
     "load_more_button": "Load more",
     "mixed_practice_label": "Mixed practice",
     "month_1": "January %d",

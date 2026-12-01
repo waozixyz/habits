@@ -111,6 +111,7 @@
     "habit_link_diary": "Entrée du Journal",
     "link_practices": "Lier à",
     "link_practices_hint": "Choisissez ce qui coche cette habitude : une pratique terminée, ou un jour où vous écrivez dans le Journal.",
+    "linked_practices_title": "Pratiques liées",
     "load_more_button": "Charger plus",
     "mixed_practice_label": "Pratique mixte",
     "month_1": "Janvier %d",

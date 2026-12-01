@@ -111,6 +111,7 @@
     "habit_link_diary": "日記の記入",
     "link_practices": "連携先",
     "link_practices_hint": "この習慣にチェックを付けるものを選びます：完了した練習、または日記を書いた日。",
+    "linked_practices_title": "連携した練習",
     "load_more_button": "さらに読み込む",
     "mixed_practice_label": "混合練習",
     "month_1": "%d年1月",

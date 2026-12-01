@@ -111,6 +111,7 @@
     "habit_link_diary": "일기 작성",
     "link_practices": "연결 대상",
     "link_practices_hint": "이 습관을 체크할 항목을 고르세요: 완료한 연습 또는 일기를 쓴 날.",
+    "linked_practices_title": "연결된 연습",
     "load_more_button": "더 불러오기",
     "mixed_practice_label": "혼합 연습",
     "month_1": "%d년 1월",

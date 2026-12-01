@@ -552,10 +552,13 @@ SectionBody :: (section: s32, width: s32) -> s32 {
     if section == 1 {
         return ScheduleHeight(width)
     }
-    // The difficulty, counter mode, the span toggle and practice links, with
-    // the target or which spans are good under their toggle, then the
-    // questions.
-    height := Scale(DifficultyHeight() + 52 + 52 + 44) + QuestionsHeight()
+    if section == 3 {
+        rows := LinkedPracticeRows()
+        return rows * Scale(44) + (rows - 1) * Scale(8)
+    }
+    // The difficulty, counter mode and the span toggle, with the target or
+    // which spans are good under their toggle, then the questions.
+    height := Scale(DifficultyHeight() + 52 + 52) + QuestionsHeight()
     if edit.counter_enabled {
         height += Scale(52)
     }
@@ -572,7 +575,7 @@ SectionHeight :: (section: s32, width: s32) -> s32 {
 
 ContentHeight :: (width: s32) -> s32 {
     height := Scale(16)
-    for section: cast(s32)0..2 {
+    for section: cast(s32)0..3 {
         height += SectionHeight(section, width - Scale(24)) + Scale(12)
     }
     return height
@@ -642,6 +645,16 @@ ToggleDayMask :: (mask: s32, day: s32) -> s32 {
 
 PracticeLinked :: (mask: s32) -> bool {
     return (edit.sync_activity & mask) != 0
+}
+
+LinkedPracticeRows :: () -> s32 {
+    rows: s32 = 0
+    for index: cast(s32)0..edit.practice_count - 1 {
+        if PracticeLinked(ViewData.ReadEditPractice(index).mask) {
+            rows += 1
+        }
+    }
+    return ifx rows == 0 then 1 else rows
 }
 
 FirstLetterEnd :: (name: string) -> s64 {

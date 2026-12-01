@@ -167,7 +167,7 @@ ReadEdit :: () -> HabitsEditFrame {
     editor.highlight_color = coin_color
     editor.today = today
     editor.now = minute
-    editor.practice_count = cast(s32)links.targets.count
+    editor.practice_count = HABIT_PRACTICE_COUNT
     frame_questions = editor_questions
     frame := editor
     frame.name = BufferText(editor_name[:])
@@ -232,11 +232,11 @@ LinkLabel :: (target: Records.HabitsLinkTarget) -> string {
 }
 
 ReadEditPractice :: (index: s32) -> HabitsEditPractice {
-    if index < 0 || index >= links.targets.count {
+    mask := HabitPracticeMask(index)
+    if mask == 0 {
         return .{}
     }
-    target := links.targets[index]
-    return HabitsEditPractice.{.mask = target.mask, .label = Hold(LinkLabel(target))}
+    return HabitsEditPractice.{.mask = mask, .label = Hold(Locale(HabitPracticeNameKey(index)))}
 }
 
 SaveEditor :: () -> bool {
@@ -432,11 +432,7 @@ WriteEdit :: (observed: HabitsEditFrame) {
     } else if action == HABITS_EDIT_DELETE && !editor.is_new {
         dialog = DIALOG_DELETE
     } else if action == HABITS_EDIT_PRACTICES {
-        if link_status != .Ok {
-            link_notice = true
-        } else {
-            editor.picking_practices = true
-        }
+        editor.picking_practices = true
     } else if action == HABITS_EDIT_PRACTICES_DONE {
         editor.picking_practices = false
     } else if action == HABITS_EDIT_ADD_QUESTION && editor.question_count < HABIT_QUESTION_MAX {

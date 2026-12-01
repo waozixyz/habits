@@ -6,6 +6,8 @@ HABIT_LINK_MEDITATION :: 2
 HABIT_LINK_SUN_SALUTATION :: 4
 HABIT_LINK_PATTERNS :: 8
 HABIT_LINK_TAI_CHI :: 16
+HABIT_LINK_ASTRAL_PROJECTION :: 32
+HABIT_LINK_WORKOUT :: 64
 // Meditation, Sun Salutation, Tai Chi, Astral Projection and Workout.
 HABIT_LINK_WITHOUT_ROUNDS :: 118
 HABIT_LINK_DEFAULT_PRACTICES :: 11
@@ -36,4 +38,22 @@ HabitLinkedIcon :: (sync_activity: s32) -> s32 {
 HabitShownIcon :: (icon: s32, sync_activity: s32) -> s32 {
     if icon != 0 { return icon }
     return HabitLinkedIcon(sync_activity)
+}
+
+HABIT_PRACTICE_COUNT :: 8
+
+HabitPracticeMask :: (index: s32) -> s32 {
+    masks := s32.[HABIT_LINK_WIM_HOF, HABIT_LINK_MEDITATION, HABIT_LINK_SUN_SALUTATION,
+        HABIT_LINK_PATTERNS, HABIT_LINK_TAI_CHI, HABIT_LINK_ASTRAL_PROJECTION, HABIT_LINK_WORKOUT,
+        HABIT_LINK_DIARY]
+    if index < 0 || index >= HABIT_PRACTICE_COUNT { return 0 }
+    return masks[index]
+}
+
+HabitPracticeNameKey :: (index: s32) -> string {
+    keys := string.["exercise_wim_hof", "exercise_meditation", "exercise_sun_salutation",
+        "exercise_patterns", "exercise_tai_chi", "exercise_astral_projection", "exercise_workout",
+        "habit_link_diary"]
+    if index < 0 || index >= HABIT_PRACTICE_COUNT { return "" }
+    return keys[index]
 }

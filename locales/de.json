@@ -111,6 +111,7 @@
     "habit_link_diary": "Tagebucheintrag",
     "link_practices": "Verknüpfen mit",
     "link_practices_hint": "Wähle, was diese Gewohnheit abhakt: eine abgeschlossene Übung oder ein Tag, an dem du ins Tagebuch schreibst.",
+    "linked_practices_title": "Verknüpfte Übungen",
     "load_more_button": "Mehr laden",
     "mixed_practice_label": "Gemischte Übung",
     "month_1": "Januar %d",
