@@ -31,6 +31,15 @@ ReadList :: () -> HabitsListFrame {
     return list
 }
 
+LinkedIconPriority :: (icon: s32) -> s32 {
+    if icon == HABIT_ICON_LOTUS { return 5 }
+    if icon == HABIT_ICON_YOGA { return 4 }
+    if icon == HABIT_ICON_YIN_YANG { return 3 }
+    if icon == HABIT_ICON_LUNGS { return 2 }
+    if icon == HABIT_ICON_QUILL_PEN { return 1 }
+    return 0
+}
+
 ReadListRow :: (index: s32) -> HabitsListRow {
     if index < 0 || index >= habit_count {
         return .{}
@@ -38,10 +47,14 @@ ReadListRow :: (index: s32) -> HabitsListRow {
     habit := habits[index]
     icon := habit.icon
     if icon == 0 {
+        priority: s32 = -1
         for target: links.targets {
             if (target.mask & habit.sync_activity) != 0 && target.icon > 0 {
-                icon = target.icon
-                break
+                rank := LinkedIconPriority(target.icon)
+                if rank > priority {
+                    icon = target.icon
+                    priority = rank
+                }
             }
         }
     }
