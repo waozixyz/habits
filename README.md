@@ -1,6 +1,6 @@
 # Habits
 
-<img src="design/icon/master.png" alt="" width="80" height="80">
+<img src="assets/habits/icon.png" alt="" width="80" height="80">
 
 Habits is a Kryon app for tracking recurring goals, reviewing your history,
 and earning rewards. The standalone app stores your habits on your device
