@@ -5,15 +5,17 @@ on: [push, pull_request]
 permissions:
   contents: read
 
+env:
+  ZIRAN_JOBS: '1'
+  ZIRAN_PINNED_LAUNCHER: '1'
+  CMAKE_BUILD_PARALLEL_LEVEL: '1'
+
 jobs:
-  builds:
+  # Cold runners also build the locked compiler and native artifacts.
+  tests-and-bundles:
+    name: Tests and bundles
     runs-on: build-native
-    # Cold runners also build the locked compiler and native artifacts.
     timeout-minutes: 120
-    env:
-      ZIRAN_JOBS: '1'
-      ZIRAN_PINNED_LAUNCHER: '1'
-      CMAKE_BUILD_PARALLEL_LEVEL: '1'
     steps:
       - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
         with:
@@ -27,12 +29,57 @@ jobs:
           path: ziranlang/ziran
           fetch: 'true'
           jobs: '1'
-      - uses: https://github.com/emscripten-core/setup-emsdk@667eb33f24e84e7f362c16d8d7fff0629a73e15e # v15
-        with:
-          version: '6.0.6'
-      - name: Test and build all Habits targets
+      - name: Run behavior tests and build the standalone and embedded bundles
         env:
           SDK_ROOT: ${{ steps.ziran.outputs.root }}
         run: |
           make -j1 ZIRAN="$SDK_ROOT/build/bin/ziran" PACKAGE_FLAGS='--locked --offline' \
-            test build-bundle build-embedded native web
+            test build-bundle build-embedded
+
+  native:
+    name: Native app
+    runs-on: build-native
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          persist-credentials: false
+      - name: Set up the locked Ziran toolchain and package cache
+        id: ziran
+        uses: https://git.waozi.xyz/ziranlang/ziran/.github/actions/setup@62d90ff97d10373f44f428bfff538f75185512e5
+        with:
+          path: ziranlang/ziran
+          fetch: 'true'
+          jobs: '1'
+      - name: Build the native application
+        env:
+          SDK_ROOT: ${{ steps.ziran.outputs.root }}
+        run: |
+          make -j1 ZIRAN="$SDK_ROOT/build/bin/ziran" PACKAGE_FLAGS='--locked --offline' \
+            native
+
+  web:
+    name: Web app
+    runs-on: build-native
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          persist-credentials: false
+      - name: Set up the locked Ziran toolchain and package cache
+        id: ziran
+        uses: https://git.waozi.xyz/ziranlang/ziran/.github/actions/setup@62d90ff97d10373f44f428bfff538f75185512e5
+        with:
+          path: ziranlang/ziran
+          fetch: 'true'
+          jobs: '1'
+      - name: Set up Emscripten SDK
+        uses: https://github.com/emscripten-core/setup-emsdk@667eb33f24e84e7f362c16d8d7fff0629a73e15e # v15
+        with:
+          version: '6.0.6'
+      - name: Build the web application
+        env:
+          SDK_ROOT: ${{ steps.ziran.outputs.root }}
+        run: |
+          make -j1 ZIRAN="$SDK_ROOT/build/bin/ziran" PACKAGE_FLAGS='--locked --offline' \
+            web
