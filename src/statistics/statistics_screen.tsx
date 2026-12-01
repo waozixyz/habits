@@ -1185,7 +1185,6 @@ function HourlyActivity(x: s32, y: s32, width: s32): void {
 function Content(x: s32, y: s32, width: s32): void {
     const stats_state = Model.CurrentStatistics();
     let gap = Model.Scale(Model.STATS_SECTION_GAP);
-    let card_gap = Model.Scale(Model.STATS_CARD_GAP);
     if (stats_state.overview) {
         FigurePair(
             x,
@@ -1338,7 +1337,6 @@ function Content(x: s32, y: s32, width: s32): void {
     Answers(x, y, width);
     y += Model.AnswersHeight(width);
     Changes(x, y, width);
-    card_gap;
 }
 
 export function HabitsStatsView(): void {

@@ -6,7 +6,7 @@
 - Align Habits controls, improve counter contrast, and show the correct standalone profile picture.
 - Restore the original icon order for habits linked to multiple activities.
 - Match the host theme when Habits is embedded.
-- Repin Kryon, Entity and Plot for the locked Ziran 101b3d2 toolchain.
+- Repin Kryon, Entity and Plot for Ziran 0.10.5.
 
 ## [1.3.20] - 2026-11-30
 
