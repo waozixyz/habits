@@ -23,7 +23,6 @@ import * as NativeScroll from "kryon/scroll";
 import { SemanticKind } from "kryon/semantic";
 import * as NativeText from "kryon/text";
 import { TextAlign } from "kryon/text_align";
-import * as NativeTimePicker from "kryon/time_picker";
 import { Box } from "kryon/tsx/box";
 import { Button } from "kryon/tsx/button";
 import { Shape } from "kryon/tsx/shape";
@@ -33,25 +32,28 @@ import { ControlledTextField } from "kryon/tsx/text_field";
 import { TimePicker } from "kryon/tsx/time_picker";
 import { TitleBar } from "kryon/tsx/title_bar";
 
-function EntryActionProps(
+function EntryAction(
     key: u64,
     id: s32,
     bounds: Rectangle,
     label: string,
     icon: IconType,
     disabled: boolean
-): NativeButton.Props {
-    return nativeInit<NativeButton.Props>({
-        key: key,
-        id: id,
-        bounds: bounds,
-        label: label,
-        icon_type: s32(icon),
-        icon_only: true,
-        tone: ButtonTone.ButtonToneNeutral,
-        emphasis: ButtonEmphasis.ButtonEmphasisSoft,
-        disabled: disabled
-    });
+): boolean {
+    return <Button
+        session={Model.CurrentSession()}
+        props={{
+            key: key,
+            id: id,
+            bounds: bounds,
+            label: label,
+            icon_type: s32(icon),
+            icon_only: true,
+            tone: ButtonTone.ButtonToneNeutral,
+            emphasis: ButtonEmphasis.ButtonEmphasisSoft,
+            disabled: disabled
+        }}
+    />;
 }
 
 function Card(bounds: Rectangle): void {
@@ -84,18 +86,17 @@ function EntryAnswers(summary: string, x: s32, y: s32, width: s32, draw: boolean
         let text_height = Model.ParagraphHeight(text, width, font);
         if (draw) {
             let strong = Shared.Strong(text);
-            let props: NativeText.Props = nativeInit<NativeText.Props>({
-                bounds: Shared.Bounds(x, y + height, width, text_height),
-                text: text,
-                size: font,
-                wrap: NativeText.Wrap.TextWrapAuto
-            });
-            if (value) {
-                props.strong = nativeSlice(strong);
-            } else {
-                props.class_name = Model.look_muted;
-            }
-            <Text session={Model.CurrentSession()} props={props} />;
+            <Text
+                session={Model.CurrentSession()}
+                props={{
+                    bounds: Shared.Bounds(x, y + height, width, text_height),
+                    text: text,
+                    size: font,
+                    wrap: NativeText.Wrap.TextWrapAuto,
+                    strong: value ? nativeSlice(strong) : nativeSlice(strong, 0n, 0n),
+                    class_name: value ? 0n : Model.look_muted
+                }}
+            />;
         }
         height += text_height;
         height += value ? Model.Scale(10n) : Model.Scale(2n);
@@ -173,25 +174,23 @@ function DayEntries(x: s32, width: s32, y: s32, draw: boolean): s32 {
             let buttons_width = icon_width * 2n + Model.Scale(10n);
             if (day_state.span || item.summary.count === 0n) {
                 let strong = Shared.Strong(item.when);
-                let when: NativeText.Props = nativeInit<NativeText.Props>({
-                    bounds: Shared.Bounds(
-                        inner_x,
-                        y + pad,
-                        inner_width - buttons_width - Model.Scale(8n),
-                        icon_width
-                    ),
-                    text: item.when,
-                    size: Model.look_font,
-                    vertical_align: TextAlign.TextAlignCenter,
-                    wrap: NativeText.Wrap.TextWrapEllipsis
-                });
-                if (day_state.span) {
-                    when.size = Model.look_font + Model.Scale(4n);
-                    when.strong = nativeSlice(strong);
-                } else {
-                    when.class_name = Model.look_muted;
-                }
-                <Text session={Model.CurrentSession()} props={when} />;
+                <Text
+                    session={Model.CurrentSession()}
+                    props={{
+                        bounds: Shared.Bounds(
+                            inner_x,
+                            y + pad,
+                            inner_width - buttons_width - Model.Scale(8n),
+                            icon_width
+                        ),
+                        text: item.when,
+                        size: day_state.span ? Model.look_font + Model.Scale(4n) : Model.look_font,
+                        vertical_align: TextAlign.TextAlignCenter,
+                        wrap: NativeText.Wrap.TextWrapEllipsis,
+                        strong: day_state.span ? nativeSlice(strong) : nativeSlice(strong, 0n, 0n),
+                        class_name: day_state.span ? 0n : Model.look_muted
+                    }}
+                />;
             } else {
                 EntryAnswers(
                     item.summary,
@@ -202,42 +201,36 @@ function DayEntries(x: s32, width: s32, y: s32, draw: boolean): s32 {
                 );
             }
             if (
-                Button({
-                    session: Model.CurrentSession(),
-                    props: EntryActionProps(
-                        u64(5740000n + index * 2n),
-                        5740000n + index * 2n,
-                        Shared.Bounds(
-                            inner_x + inner_width - buttons_width,
-                            y + pad,
-                            icon_width,
-                            icon_width
-                        ),
-                        Model.Locale("habit_edit_title"),
-                        IconType.IconEdit,
-                        day_state.modal_active
-                    )
-                })
+                EntryAction(
+                    u64(5740000n + index * 2n),
+                    5740000n + index * 2n,
+                    Shared.Bounds(
+                        inner_x + inner_width - buttons_width,
+                        y + pad,
+                        icon_width,
+                        icon_width
+                    ),
+                    Model.Locale("habit_edit_title"),
+                    IconType.IconEdit,
+                    day_state.modal_active
+                )
             ) {
                 Model.DayAsk(Habits.HABITS_DAY_SCREEN_EDIT_ENTRY, index, 0n);
             }
             if (
-                Button({
-                    session: Model.CurrentSession(),
-                    props: EntryActionProps(
-                        u64(5740001n + index * 2n),
-                        5740001n + index * 2n,
-                        Shared.Bounds(
-                            inner_x + inner_width - icon_width,
-                            y + pad,
-                            icon_width,
-                            icon_width
-                        ),
-                        Model.Locale("delete_button"),
-                        IconType.IconTrash,
-                        day_state.modal_active
-                    )
-                })
+                EntryAction(
+                    u64(5740001n + index * 2n),
+                    5740001n + index * 2n,
+                    Shared.Bounds(
+                        inner_x + inner_width - icon_width,
+                        y + pad,
+                        icon_width,
+                        icon_width
+                    ),
+                    Model.Locale("delete_button"),
+                    IconType.IconTrash,
+                    day_state.modal_active
+                )
             ) {
                 Model.DayAsk(Habits.HABITS_DAY_SCREEN_DELETE_ENTRY, index, 0n);
             }
@@ -249,9 +242,9 @@ function DayEntries(x: s32, width: s32, y: s32, draw: boolean): s32 {
             }
             if (item.running) {
                 if (
-                    Button({
-                        session: Model.CurrentSession(),
-                        props: nativeInit<NativeButton.Props>({
+                    <Button
+                        session={Model.CurrentSession()}
+                        props={{
                             id: 5739990n,
                             bounds: Shared.Bounds(
                                 inner_x,
@@ -263,8 +256,8 @@ function DayEntries(x: s32, width: s32, y: s32, draw: boolean): s32 {
                             tone: ButtonTone.ButtonToneAccent,
                             emphasis: ButtonEmphasis.ButtonEmphasisFilled,
                             disabled: day_state.modal_active
-                        })
-                    })
+                        }}
+                    />
                 ) {
                     Model.DayAsk(Habits.HABITS_DAY_SCREEN_END_SPAN, index, 0n);
                 }
@@ -274,17 +267,17 @@ function DayEntries(x: s32, width: s32, y: s32, draw: boolean): s32 {
     }
     if (draw) {
         if (
-            Button({
-                session: Model.CurrentSession(),
-                props: nativeInit<NativeButton.Props>({
+            <Button
+                session={Model.CurrentSession()}
+                props={{
                     id: 5739991n,
                     bounds: Shared.Bounds(x, y, width, Model.Scale(48n)),
                     label: Model.Locale("habit_entry_add"),
                     tone: ButtonTone.ButtonToneNeutral,
                     emphasis: ButtonEmphasis.ButtonEmphasisSoft,
                     disabled: day_state.modal_active
-                })
-            })
+                }}
+            />
         ) {
             Model.DayAsk(Habits.HABITS_DAY_SCREEN_ADD_ENTRY, -1n, 0n);
         }
@@ -485,22 +478,19 @@ function PracticeCard(
             />;
             if (
                 !day_state.editing &&
-                Button({
-                    session: Model.CurrentSession(),
-                    props: EntryActionProps(
-                        u64(5750000n + index),
-                        0n,
-                        Shared.Bounds(
-                            trash_x,
-                            y + (summary_height - icon_width) / 2n,
-                            icon_width,
-                            icon_width
-                        ),
-                        Model.Locale("delete_button"),
-                        IconType.IconTrash,
-                        day_state.modal_active
-                    )
-                })
+                EntryAction(
+                    u64(5750000n + index),
+                    0n,
+                    Shared.Bounds(
+                        trash_x,
+                        y + (summary_height - icon_width) / 2n,
+                        icon_width,
+                        icon_width
+                    ),
+                    Model.Locale("delete_button"),
+                    IconType.IconTrash,
+                    day_state.modal_active
+                )
             ) {
                 Model.DayAsk(Habits.HABITS_DAY_SCREEN_DELETE_SESSION, index, 0n);
             }
@@ -603,22 +593,19 @@ function PracticeCard(
                 let key = u64(5760000n + index * 64n + round * 2n);
                 if (
                     !day_state.editing &&
-                    Button({
-                        session: Model.CurrentSession(),
-                        props: EntryActionProps(
-                            key,
-                            0n,
-                            Shared.Bounds(
-                                round_edit_x,
-                                y + (row_height - icon_width) / 2n,
-                                icon_width,
-                                icon_width
-                            ),
-                            Model.Locale("habit_edit_title"),
-                            IconType.IconEdit,
-                            day_state.modal_active
-                        )
-                    })
+                    EntryAction(
+                        key,
+                        0n,
+                        Shared.Bounds(
+                            round_edit_x,
+                            y + (row_height - icon_width) / 2n,
+                            icon_width,
+                            icon_width
+                        ),
+                        Model.Locale("habit_edit_title"),
+                        IconType.IconEdit,
+                        day_state.modal_active
+                    )
                 ) {
                     day_state.editing = true;
                     day_state.edit_session = index;
@@ -630,22 +617,19 @@ function PracticeCard(
                 }
                 if (
                     !day_state.editing &&
-                    Button({
-                        session: Model.CurrentSession(),
-                        props: EntryActionProps(
-                            key + u64(1n),
-                            0n,
-                            Shared.Bounds(
-                                round_trash_x,
-                                y + (row_height - icon_width) / 2n,
-                                icon_width,
-                                icon_width
-                            ),
-                            Model.Locale("delete_button"),
-                            IconType.IconTrash,
-                            day_state.modal_active
-                        )
-                    })
+                    EntryAction(
+                        key + u64(1n),
+                        0n,
+                        Shared.Bounds(
+                            round_trash_x,
+                            y + (row_height - icon_width) / 2n,
+                            icon_width,
+                            icon_width
+                        ),
+                        Model.Locale("delete_button"),
+                        IconType.IconTrash,
+                        day_state.modal_active
+                    )
                 ) {
                     Model.DayAsk(Habits.HABITS_DAY_SCREEN_DELETE_ROUND, index, round);
                 }
@@ -711,9 +695,9 @@ function DayContent(content_x: s32, content_width: s32, y: s32, draw: boolean): 
         y += Model.Scale(6n);
         if (draw) {
             if (
-                Button({
-                    session: Model.CurrentSession(),
-                    props: nativeInit<NativeButton.Props>({
+                <Button
+                    session={Model.CurrentSession()}
+                    props={{
                         id: 5739992n,
                         bounds: Shared.Bounds(minus_x, y, step_width, button_height),
                         label: "-",
@@ -721,8 +705,8 @@ function DayContent(content_x: s32, content_width: s32, y: s32, draw: boolean): 
                         emphasis: ButtonEmphasis.ButtonEmphasisSoft,
                         disabled:
                             day_state.modal_active || day_state.count <= day_state.minimum_count
-                    })
-                })
+                    }}
+                />
             ) {
                 Model.DayAsk(Habits.HABITS_DAY_SCREEN_STEP_COUNT, -1n, 0n);
                 day_state.action_step = -1n;
@@ -750,17 +734,17 @@ function DayContent(content_x: s32, content_width: s32, y: s32, draw: boolean): 
                 }}
             />;
             if (
-                Button({
-                    session: Model.CurrentSession(),
-                    props: nativeInit<NativeButton.Props>({
+                <Button
+                    session={Model.CurrentSession()}
+                    props={{
                         id: 5739993n,
                         bounds: Shared.Bounds(plus_x, y, step_width, button_height),
                         label: "+",
                         tone: ButtonTone.ButtonToneNeutral,
                         emphasis: ButtonEmphasis.ButtonEmphasisSoft,
                         disabled: day_state.modal_active
-                    })
-                })
+                    }}
+                />
             ) {
                 Model.DayAsk(Habits.HABITS_DAY_SCREEN_STEP_COUNT, -1n, 0n);
                 day_state.action_step = 1n;
@@ -839,9 +823,9 @@ function NumberPad(): void {
         let column = key % 3n;
         let row = key / 3n;
         if (
-            Button({
-                session: Model.CurrentSession(),
-                props: nativeInit<NativeButton.Props>({
+            <Button
+                session={Model.CurrentSession()}
+                props={{
                     key: u64(5770000n + key),
                     bounds: Shared.Bounds(
                         x + column * (key_width + gap),
@@ -852,8 +836,8 @@ function NumberPad(): void {
                     label: nativeAt(labels, key),
                     tone: ButtonTone.ButtonToneNeutral,
                     emphasis: ButtonEmphasis.ButtonEmphasisSoft
-                })
-            })
+                }}
+            />
         ) {
             if (key === 9n) {
                 Model.DeleteBeforeCursor();
@@ -865,24 +849,24 @@ function NumberPad(): void {
     let action_y = y + pad + header_height + key_height * 4n + gap * 4n;
     let action_width = (width - gap) / 2n;
     if (
-        Button({
-            session: Model.CurrentSession(),
-            props: nativeInit<NativeButton.Props>({
+        <Button
+            session={Model.CurrentSession()}
+            props={{
                 key: u64(5770011n),
                 bounds: Shared.Bounds(x, action_y, action_width, action_height),
                 label: Model.Locale("cancel_button"),
                 tone: ButtonTone.ButtonToneNeutral,
                 emphasis: ButtonEmphasis.ButtonEmphasisSoft
-            })
-        })
+            }}
+        />
     ) {
         Model.CancelRound();
         return;
     }
     if (
-        Button({
-            session: Model.CurrentSession(),
-            props: nativeInit<NativeButton.Props>({
+        <Button
+            session={Model.CurrentSession()}
+            props={{
                 key: u64(5770012n),
                 bounds: Shared.Bounds(
                     x + action_width + gap,
@@ -891,8 +875,8 @@ function NumberPad(): void {
                     action_height
                 ),
                 label: Model.Locale("save_button")
-            })
-        })
+            }}
+        />
     ) {
         Model.SaveRound();
     }
@@ -934,9 +918,9 @@ function DayScreen(): void {
     );
     if (
         !day_state.modal_active &&
-        Button({
-            session: Model.CurrentSession(),
-            props: nativeInit<NativeButton.Props>({
+        <Button
+            session={Model.CurrentSession()}
+            props={{
                 id: 9101n,
                 bounds: close_bounds,
                 label: close_label,
@@ -945,8 +929,8 @@ function DayScreen(): void {
                 circle: true,
                 tone: ButtonTone.ButtonToneNeutral,
                 emphasis: ButtonEmphasis.ButtonEmphasisSoft
-            })
-        })
+            }}
+        />
     ) {
         Model.CancelRound();
         Model.DayAsk(Habits.HABITS_DAY_SCREEN_CLOSE, -1n, 0n);
@@ -960,20 +944,20 @@ function DayScreen(): void {
         content_width = max_width;
     }
     let content_height = DayContent(content_x, content_width, y, false) - y;
-    const scroll = Scroll({
-        session: Model.CurrentSession(),
-        props: nativeInit<NativeScroll.Props>({
+    const scroll = <Scroll
+        session={Model.CurrentSession()}
+        props={{
             key: NativeLayout.KeyHash("habits/day/scroll"),
             bounds: Shared.Bounds(0n, y, day_state.view_width, viewport_height),
             content_height: content_height,
             scroll_offset: day_state.scroll
-        }),
-        children: (scroll: NativeScroll.ScrollResult): void => {
+        }}
+        children={(scroll: NativeScroll.ScrollResult): void => {
             const day_state: NativeRef<HabitsDayFrame> = Model.CurrentDay();
             nativeDeref(day_state).scroll = scroll.scroll_offset;
             DayContent(content_x, content_width, s32(scroll.content.y), true);
-        }
-    });
+        }}
+    />;
     if (!scroll.opened) {
         day_state.scroll = scroll.scroll_offset;
     }
@@ -1031,9 +1015,9 @@ function TimeField(
     if (picker_width > width) {
         picker_width = width;
     }
-    let picked = TimePicker({
-        session: Model.CurrentSession(),
-        props: nativeInit<NativeTimePicker.Props>({
+    let picked = <TimePicker
+        session={Model.CurrentSession()}
+        props={{
             key: NativeLayout.KeyHash("habits/answers/time") + u64(key),
             id: 7960n + key,
             bounds: Shared.Bounds(
@@ -1050,8 +1034,8 @@ function TimeField(
             clear_label: clearable ? Model.Locale("clear_button") : "",
             placeholder: placeholder,
             scale: Model.look_scale
-        })
-    });
+        }}
+    />;
     if (picked.changed) {
         return picked.value;
     }
@@ -1121,9 +1105,9 @@ function YesNo(answer: NativeRef<HabitsAnswer>, id: s32, x: s32, y: s32, width: 
     for (let option = s32(0n); option <= 1n; option += s32(1)) {
         let chosen = answer.value === nativeAt(values, option);
         if (
-            Button({
-                session: Model.CurrentSession(),
-                props: nativeInit<NativeButton.Props>({
+            <Button
+                session={Model.CurrentSession()}
+                props={{
                     id: id + option,
                     bounds: Shared.Bounds(x + option * (half + gap), y, half, Model.Scale(44n)),
                     label: nativeAt(labels, option),
@@ -1132,8 +1116,8 @@ function YesNo(answer: NativeRef<HabitsAnswer>, id: s32, x: s32, y: s32, width: 
                         ? ButtonEmphasis.ButtonEmphasisFilled
                         : ButtonEmphasis.ButtonEmphasisSoft,
                     disabled: entry_state.modal_active
-                })
-            })
+                }}
+            />
         ) {
             answer.value = chosen ? "" : nativeAt(values, option);
             changed = true;
@@ -1173,9 +1157,9 @@ function AnswerFields(x: s32, y: s32, width: s32): void {
         let now_width = Model.Scale(96n);
         if (picker_width + Model.Scale(8n) + now_width <= width) {
             if (
-                Button({
-                    session: Model.CurrentSession(),
-                    props: nativeInit<NativeButton.Props>({
+                <Button
+                    session={Model.CurrentSession()}
+                    props={{
                         id: 5730005n,
                         bounds: Shared.Bounds(
                             x + picker_width + Model.Scale(8n),
@@ -1187,8 +1171,8 @@ function AnswerFields(x: s32, y: s32, width: s32): void {
                         tone: ButtonTone.ButtonToneAccent,
                         emphasis: ButtonEmphasis.ButtonEmphasisSoft,
                         disabled: entry_state.modal_active
-                    })
-                })
+                    }}
+                />
             ) {
                 entry_state.end = entry_state.now;
             }
@@ -1244,20 +1228,20 @@ function AnswerFields(x: s32, y: s32, width: s32): void {
 // The fields in a scrolling area, for entries that do not all fit.
 function AnswerArea(bounds: Rectangle): void {
     const entry_state: NativeRef<HabitsEntryFrame> = Model.CurrentEntry();
-    const scroll = Scroll({
-        session: Model.CurrentSession(),
-        props: nativeInit<NativeScroll.Props>({
+    const scroll = <Scroll
+        session={Model.CurrentSession()}
+        props={{
             key: NativeLayout.KeyHash("habits/answers/scroll"),
             bounds: bounds,
             content_height: Model.AnswersHeight(),
             scroll_offset: entry_state.scroll,
             scale: Model.look_scale
-        }),
-        children: (scroll: NativeScroll.ScrollResult): void => {
+        }}
+        children={(scroll: NativeScroll.ScrollResult): void => {
             nativeDeref(entry_state).scroll = scroll.scroll_offset;
             AnswerFields(s32(scroll.content.x), s32(scroll.content.y), s32(scroll.content.width));
-        }
-    });
+        }}
+    />;
     if (!scroll.opened) {
         entry_state.scroll = scroll.scroll_offset;
     }
@@ -1275,9 +1259,9 @@ function EntryDialog(): void {
     let date_room = date_height - date_lift + Model.Scale(10n);
     let area_height = Model.AnswerAreaHeight(date_room + gap + button_height);
     let content_height = date_room + area_height + gap + button_height;
-    let frame = ResolvedModal({
-        session: Model.CurrentSession(),
-        props: nativeInit<NativeModal.Props>({
+    let frame = <ResolvedModal
+        session={Model.CurrentSession()}
+        props={{
             key: NativeLayout.KeyHash("habits/entry-dialog"),
             title: entry_state.name,
             strong_title: true,
@@ -1287,8 +1271,8 @@ function EntryDialog(): void {
             scale: Model.look_scale,
             has_right_action: true,
             right_label: Model.Locale("cancel_button")
-        }),
-        children: (frame: NativeModal.ModalFrameResult): void => {
+        }}
+        children={(frame: NativeModal.ModalFrameResult): void => {
             let content = frame.layout.content;
             let x = s32(content.x);
             let y = s32(content.y);
@@ -1313,23 +1297,23 @@ function EntryDialog(): void {
             if (entry_state.existing) {
                 let half = (width - gap) / 2n;
                 if (
-                    Button({
-                        session: Model.CurrentSession(),
-                        props: nativeInit<NativeButton.Props>({
+                    <Button
+                        session={Model.CurrentSession()}
+                        props={{
                             id: 5730001n,
                             bounds: Shared.Bounds(x, y, half, button_height),
                             label: Model.Locale("delete_button"),
                             tone: ButtonTone.ButtonToneDanger,
                             emphasis: ButtonEmphasis.ButtonEmphasisSoft
-                        })
-                    })
+                        }}
+                    />
                 ) {
                     Model.EntryAsk(Habits.HABITS_ENTRY_DELETE);
                 }
                 if (
-                    Button({
-                        session: Model.CurrentSession(),
-                        props: nativeInit<NativeButton.Props>({
+                    <Button
+                        session={Model.CurrentSession()}
+                        props={{
                             id: 5730002n,
                             bounds: Shared.Bounds(
                                 x + half + gap,
@@ -1340,8 +1324,8 @@ function EntryDialog(): void {
                             label: Model.Locale("save_button"),
                             tone: ButtonTone.ButtonToneAccent,
                             emphasis: ButtonEmphasis.ButtonEmphasisFilled
-                        })
-                    })
+                        }}
+                    />
                 ) {
                     Model.EntryAsk(Habits.HABITS_ENTRY_SAVE);
                 }
@@ -1351,38 +1335,38 @@ function EntryDialog(): void {
                 if (entry_state.answer_count > 0n) {
                     let half = (width - gap) / 2n;
                     if (
-                        Button({
-                            session: Model.CurrentSession(),
-                            props: nativeInit<NativeButton.Props>({
+                        <Button
+                            session={Model.CurrentSession()}
+                            props={{
                                 id: 5730004n,
                                 bounds: Shared.Bounds(x, y, half, button_height),
                                 label: Model.Locale("skip_button"),
                                 tone: ButtonTone.ButtonToneNeutral,
                                 emphasis: ButtonEmphasis.ButtonEmphasisSoft
-                            })
-                        })
+                            }}
+                        />
                     ) {
                         Model.EntryAsk(Habits.HABITS_ENTRY_SKIP);
                     }
                     done_x = x + half + gap;
                 }
                 if (
-                    Button({
-                        session: Model.CurrentSession(),
-                        props: nativeInit<NativeButton.Props>({
+                    <Button
+                        session={Model.CurrentSession()}
+                        props={{
                             id: 5730003n,
                             bounds: Shared.Bounds(done_x, y, x + width - done_x, button_height),
                             label: Model.Locale("done_button"),
                             tone: ButtonTone.ButtonToneAccent,
                             emphasis: ButtonEmphasis.ButtonEmphasisFilled
-                        })
-                    })
+                        }}
+                    />
                 ) {
                     Model.EntryAsk(Habits.HABITS_ENTRY_SAVE);
                 }
             }
-        }
-    });
+        }}
+    />;
     if (frame.dismissed || frame.right_clicked) {
         Model.EntryAsk(Habits.HABITS_ENTRY_CANCEL);
         return;

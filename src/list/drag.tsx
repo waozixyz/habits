@@ -1,10 +1,8 @@
 import * as Shared from "../shared/surface.zi";
 import * as Model from "./list_state.zi";
 import { HABITS_LIST_DEACTIVATE, HABITS_LIST_MOVE, HABITS_LIST_REACTIVATE } from "../habits_types.zi";
-import * as NativeButton from "kryon/button";
 import { ButtonEmphasis, ButtonTone, ContentAlignment } from "kryon/control_props";
 import { Rectangle } from "kryon/geometry";
-import * as NativePress from "kryon/press";
 import * as NativeText from "kryon/text";
 import { TextAlign } from "kryon/text_align";
 import { Button } from "kryon/tsx/button";
@@ -64,18 +62,18 @@ export function DeactivatedRow(index: s32, bounds: Rectangle): void {
     const list_state = Model.CurrentList();
     let touch = Model.RowTouch(bounds);
     let lifted = list_state.dragging && list_state.drag_habit === index && list_state.drag_lifted;
-    let press = PressButton(
-        nativeInit<NativeButton.Props>({
+    let press = <PressButton
+        face={{
             bounds: touch,
             tone: ButtonTone.ButtonToneNeutral,
             emphasis: ButtonEmphasis.ButtonEmphasisGhost
-        }),
-        nativeInit<NativePress.Props>({
+        }}
+        press={{
             id: 4900n + index,
             hold_seconds: Model.LIST_CARD_HOLD_SECONDS,
             capture: !list_state.touch || lifted
-        })
-    );
+        }}
+    />;
     Model.RowDrag(index, touch, press);
     DragFace(index, bounds);
 }
@@ -84,9 +82,9 @@ export function InactiveHeader(bounds: Rectangle, count: s32, pad: s32): void {
     const list_state = Model.CurrentList();
     let open = list_state.show_deactivated;
     if (
-        Button({
-            session: list_state.session,
-            props: nativeInit<NativeButton.Props>({
+        <Button
+            session={list_state.session}
+            props={{
                 id: 4110n,
                 bounds: Model.RowTouch(bounds),
                 label: Model.Filled(Model.Locale("habits_inactive_section"), count, 0n),
@@ -94,8 +92,8 @@ export function InactiveHeader(bounds: Rectangle, count: s32, pad: s32): void {
                 tone: ButtonTone.ButtonToneNeutral,
                 emphasis: ButtonEmphasis.ButtonEmphasisGhost,
                 disabled: list_state.modal_active
-            })
-        })
+            }}
+        />
     ) {
         list_state.show_deactivated = !open;
         list_state.save = true;

@@ -10,8 +10,6 @@ import * as Model from "./statistics_state.zi";
 import * as Habit from "habit_model_types";
 import { HABITS_STATS_BACK, HABITS_STATS_NONE, HABITS_STATS_TOGGLE_TREND } from "../habits_types.zi";
 import { HabitsStatsChart, HabitsStatsPoint } from "../habits_ui_types.zi";
-import * as NativeButton from "kryon/button";
-import * as NativeCheckbox from "kryon/checkbox";
 import { ButtonEmphasis, ButtonTone } from "kryon/control_props";
 import { Color, LightenColor } from "kryon/drawing_props";
 import { Rectangle } from "kryon/geometry";
@@ -269,9 +267,9 @@ function CompletionTrend(chart_index: s32, x: s32, y: s32, width: s32): void {
     }
     let previous_x = left;
     let previous_y = bottom;
-    let selected: HabitsStatsPoint = nativeInit<HabitsStatsPoint>({});
-    let first: HabitsStatsPoint = nativeInit<HabitsStatsPoint>({});
-    let last: HabitsStatsPoint = nativeInit<HabitsStatsPoint>({});
+    let selected_label = "";
+    let first_label = "";
+    let last_label = "";
     for (let slot = s32(0n); slot < count; slot += s32(1)) {
         let point = ViewData.ReadStatsPoint(chart_index, slot);
         let point_x = left + ((right - left) * slot) / (Model.STATS_DAYS - 1n);
@@ -286,9 +284,9 @@ function CompletionTrend(chart_index: s32, x: s32, y: s32, width: s32): void {
             stats_state.color
         );
         if (
-            Button({
-                session: stats_state.session,
-                props: nativeInit<NativeButton.Props>({
+            <Button
+                session={stats_state.session}
+                props={{
                     id: 6100000n + -chart_index * Model.STATS_DAYS + slot,
                     bounds: Shared.Bounds(
                         point_x - Model.Scale(8n),
@@ -299,17 +297,17 @@ function CompletionTrend(chart_index: s32, x: s32, y: s32, width: s32): void {
                     label: point.label,
                     invisible: true,
                     disabled: stats_state.modal_active
-                })
-            })
+                }}
+            />
         ) {
             Model.SelectChartSlot(chart_index, slot);
         }
         if (slot === 0n) {
-            first = point;
+            first_label = point.label;
         }
-        last = point;
+        last_label = point.label;
         if (slot === Model.trend_selected_slot) {
-            selected = point;
+            selected_label = point.label;
         }
         previous_x = point_x;
         previous_y = point_y;
@@ -323,7 +321,7 @@ function CompletionTrend(chart_index: s32, x: s32, y: s32, width: s32): void {
                 (right - left) / 2n,
                 Model.Scale(18n)
             ),
-            text: Model.TrendDate(first.label),
+            text: Model.TrendDate(first_label),
             size: stats_state.small_font,
             class_name: stats_state.muted_class
         }}
@@ -337,20 +335,20 @@ function CompletionTrend(chart_index: s32, x: s32, y: s32, width: s32): void {
                 (right - left) / 2n,
                 Model.Scale(18n)
             ),
-            text: Model.TrendDate(last.label),
+            text: Model.TrendDate(last_label),
             size: stats_state.small_font,
             class_name: stats_state.muted_class,
             align: TextAlign.TextAlignEnd
         }}
     />;
     if (Model.trend_selected_chart !== chart_index) {
-        selected = last;
+        selected_label = last_label;
     }
     <Text
         session={stats_state.session}
         props={{
             bounds: Shared.Bounds(left, bottom + Model.Scale(28n), right - left, Model.Scale(20n)),
-            text: selected.label,
+            text: selected_label,
             size: stats_state.small_font,
             class_name: stats_state.muted_class,
             align: TextAlign.TextAlignCenter,
@@ -381,9 +379,9 @@ function CompletionTrends(x: s32, y: s32, width: s32): void {
     }
     let selected = Model.trend_selected_habit;
     let pointer = SamplePointer();
-    let choose = Button({
-        session: stats_state.session,
-        props: nativeInit<NativeButton.Props>({
+    let choose = <Button
+        session={stats_state.session}
+        props={{
             id: 6100000n,
             bounds: Shared.Bounds(
                 left - Model.Scale(8n),
@@ -394,8 +392,8 @@ function CompletionTrends(x: s32, y: s32, width: s32): void {
             label: Model.Locale("habit_stats_answers_title"),
             invisible: true,
             disabled: stats_state.modal_active
-        })
-    });
+        }}
+    />;
     let nearest_distance = float32(Model.Scale(14n) * Model.Scale(14n));
     let nearest_series: s32 = s32(-1n);
     let nearest_point: s32 = s32(-1n);
@@ -409,7 +407,7 @@ function CompletionTrends(x: s32, y: s32, width: s32): void {
     let last = Model.TrendDate(ViewData.ReadStatsPoint(-1n, Model.STATS_DAYS - 1n).label);
     let detail: string = "";
     let visible_count: s32 = s32(0n);
-    let axis_chart: HabitsStatsChart = nativeInit<HabitsStatsChart>({});
+    let axis_chart_index = s32(0n);
     let selected_axis = false;
     for (let offset = s32(1n); offset <= stats_state.trend_count; offset += s32(1)) {
         let index = (selected + offset) % stats_state.trend_count;
@@ -428,16 +426,16 @@ function CompletionTrends(x: s32, y: s32, width: s32): void {
                 radius: float32(Model.Scale(8n))
             }}
         />;
-        const visibility = Checkbox({
-            session: stats_state.session,
-            props: nativeInit<NativeCheckbox.Props>({
+        const visibility = <Checkbox
+            session={stats_state.session}
+            props={{
                 id: 6101000n + index,
                 bounds: Shared.Bounds(entry_x + legend_inset, entry_y, entry_width - legend_inset * 2n, entry_height),
                 label: chart.title,
                 checked: chart.shown,
                 disabled: stats_state.modal_active
-            })
-        });
+            }}
+        />;
         if (visibility.changed) {
             stats_state.action = HABITS_STATS_TOGGLE_TREND + index;
             if (!visibility.checked && Model.trend_selected_habit === index) {
@@ -451,7 +449,7 @@ function CompletionTrends(x: s32, y: s32, width: s32): void {
         const highest = Model.TrendMaximum(chart);
         if (chart.point_count > 0n) {
             if (visible_count === 0n || index === selected) {
-                axis_chart = chart;
+                axis_chart_index = chart_index;
             }
             selected_axis = selected_axis || index === selected;
             visible_count += 1n;
@@ -534,6 +532,7 @@ function CompletionTrends(x: s32, y: s32, width: s32): void {
     let axis_label_width = axis_width - Model.Scale(12n);
     if (visible_count > 0n) {
         let exact = selected_axis || visible_count === 1n;
+        let axis_chart = ViewData.ReadStatsChart(axis_chart_index);
         AxisLabel(
             Shared.Bounds(axis_x, top - label_height / 2n, axis_label_width, label_height),
             exact ? Model.TrendTopLabel(axis_chart) : "100%",
@@ -702,9 +701,9 @@ function HoldRange(x: s32, y: s32, width: s32): void {
         let segment_x = x + index * segment;
         let segment_width = index === 1n ? x + width - segment_x : segment;
         if (
-            Button({
-                session: stats_state.session,
-                props: nativeInit<NativeButton.Props>({
+            <Button
+                session={stats_state.session}
+                props={{
                     id: 24700n + index,
                     bounds: Shared.Bounds(segment_x, y, segment_width, Model.Scale(34n)),
                     label: nativeAt(labels, index),
@@ -715,8 +714,8 @@ function HoldRange(x: s32, y: s32, width: s32): void {
                     emphasis: ButtonEmphasis.ButtonEmphasisSoft,
                     selected: index === selected,
                     disabled: stats_state.modal_active
-                })
-            }) &&
+                }}
+            /> &&
             selected !== index
         ) {
             stats_state.hold_days = nativeAt(values, index);
@@ -755,12 +754,14 @@ function HoldGraph(x: s32, y: s32, width: s32): void {
         }
         nativeSet(day_points, slot, nativeAt(day_points, slot) + 1n);
         nativeSet(day_totals, slot, nativeAt(day_totals, slot) + hold.seconds);
-        nativeSet(hold_points, count, nativeInit<Model.HoldPoint>({
+        nativeSet(hold_points, count, {
             time_key: s64(-hold.days_ago) * 86400n + s64(hold.time),
             round: hold.round,
             slot: slot,
-            seconds: hold.seconds
-        }));
+            seconds: hold.seconds,
+            x: 0n,
+            y: 0n
+        });
         count += 1n;
     }
     // Oldest first, a session's rounds in order.
@@ -1142,7 +1143,7 @@ function HourlyActivity(x: s32, y: s32, width: s32): void {
     let points = Model.HourlyPoints();
     let slots = s32(points.count);
     let axis_label_height = Model.Scale(20n);
-    const props = nativeInit<BandChartProps>({
+    const props: BandChartProps = {
         key: NativeLayout.KeyHash("habits/statistics/hourly"),
         bounds: Shared.Bounds(x + inset, y + inset, width - inset * 2n, chart_bottom - y - inset),
         semantic_label: title,
@@ -1155,10 +1156,11 @@ function HourlyActivity(x: s32, y: s32, width: s32): void {
         font: stats.small_font,
         good_color: stats.color,
         other_color: Shared.Alpha(stats.color, 0.0),
+        band_color: { r: 0n, g: 0n, b: 0n, a: 0n },
         grid_color: Shared.Alpha(stats.text_color, 0.18),
         text_color: Shared.Alpha(stats.text_color, 0.45),
         label_fill: stats.card_fill
-    });
+    };
     let scale_label_width = Model.Width(props.top_label, props.font);
     let zero_width = Model.Width(props.bottom_label, props.font);
     if (zero_width > scale_label_width) {
@@ -1361,9 +1363,9 @@ export function HabitsStatsView(): void {
     if (viewport_height < 0n) {
         viewport_height = 0n;
     }
-    const scrolled = Scroll({
-        session: stats_state.session,
-        props: nativeInit<NativeScroll.Props>({
+    const scrolled = <Scroll
+        session={stats_state.session}
+        props={{
             key: NativeLayout.KeyHash("habits/statistics/scroll"),
             bounds: Shared.Bounds(
                 0n,
@@ -1373,13 +1375,13 @@ export function HabitsStatsView(): void {
             ),
             content_height: Model.ContentHeight(width),
             scroll_offset: stats_state.scroll
-        }),
-        children: (scrolled: NativeScroll.ScrollResult): void => {
+        }}
+        children={(scrolled: NativeScroll.ScrollResult): void => {
             const stats_state = Model.CurrentStatistics();
             stats_state.scroll = scrolled.scroll_offset;
             Content(x, s32(scrolled.content.y) + Model.Scale(8n), width);
-        }
-    });
+        }}
+    />;
     if (!scrolled.opened) {
         stats_state.scroll = scrolled.scroll_offset;
     }

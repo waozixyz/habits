@@ -1,11 +1,9 @@
 import * as Shared from "../shared/surface.zi";
 import * as Model from "./list_state.zi";
 import { HABITS_LIST_EDIT, HABITS_LIST_HISTORY, HABITS_LIST_STATISTICS } from "../habits_types.zi";
-import * as NativeButton from "kryon/button";
 import { ButtonEmphasis, ButtonTone } from "kryon/control_props";
 import { Rectangle } from "kryon/geometry";
 import { IconType } from "kryon/icon";
-import * as NativePress from "kryon/press";
 import * as NativeText from "kryon/text";
 import { TextAlign } from "kryon/text_align";
 import { Button } from "kryon/tsx/button";
@@ -40,17 +38,17 @@ export function TableHeader(x: s32, y: s32, layout: HabitTableLayout, height: s3
 export function NameResize(x: s32, y: s32, height: s32, name_width: s32): void {
     const list_state = Model.CurrentList();
     let handle_width = Model.Scale(Model.LIST_NAME_RESIZE_HANDLE_WIDTH);
-    let press = PressButton(
-        nativeInit<NativeButton.Props>({
+    let press = <PressButton
+        face={{
             bounds: Shared.Bounds(x - handle_width - Model.Scale(2n), y, handle_width, height),
             label: Model.Locale("session_resize_button"),
             icon_only: true,
             icon_shape: Model.LIST_RESIZE_SHAPE,
             tone: ButtonTone.ButtonToneNeutral,
             emphasis: ButtonEmphasis.ButtonEmphasisGhost
-        }),
-        nativeInit<NativePress.Props>({ id: 4100000n, capture: true })
-    );
+        }}
+        press={{ id: 4100000n, capture: true }}
+    />;
     let unit = float32(Model.Scale(1n));
     if (unit <= 0.0) {
         unit = 1.0;
@@ -124,19 +122,19 @@ export function Row(
     const list_state = Model.CurrentList();
     let touch = Model.RowTouch(bounds);
     let lifted = list_state.dragging && list_state.drag_habit === index && list_state.drag_lifted;
-    let press = PressButton(
-        nativeInit<NativeButton.Props>({
+    let press = <PressButton
+        face={{
             bounds: touch,
             tone: ButtonTone.ButtonToneNeutral,
             emphasis: ButtonEmphasis.ButtonEmphasisGhost,
             selected: open
-        }),
-        nativeInit<NativePress.Props>({
+        }}
+        press={{
             id: 4200n + index,
             hold_seconds: Model.LIST_CARD_HOLD_SECONDS,
             capture: !list_state.touch || lifted
-        })
-    );
+        }}
+    />;
     let tapped = Model.RowDrag(index, touch, press);
     RowFace(index, bounds, layout, pad);
     let x = s32(bounds.x) + pad + layout.name_width;
@@ -212,9 +210,9 @@ export function RowDetail(index: s32, first_active: boolean, bounds: Rectangle, 
             action_size
         );
         if (
-            Button({
-                session: list_state.session,
-                props: nativeInit<NativeButton.Props>({
+            <Button
+                session={list_state.session}
+                props={{
                     id: 5600000n + index * 3n + column,
                     bounds: action_bounds,
                     icon_type: nativeAt(icons, column),
@@ -222,8 +220,8 @@ export function RowDetail(index: s32, first_active: boolean, bounds: Rectangle, 
                     tone: ButtonTone.ButtonToneNeutral,
                     emphasis: ButtonEmphasis.ButtonEmphasisOutline,
                     disabled: list_state.modal_active
-                })
-            })
+                }}
+            />
         ) {
             Model.Ask(nativeAt(actions, column), index, 0n);
         }

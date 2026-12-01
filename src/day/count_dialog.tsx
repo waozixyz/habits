@@ -5,7 +5,6 @@ import * as Shared from "../shared/surface.zi";
 import { color_with_alpha } from "../shared/coin_color.zi";
 import * as Model from "./count_state.zi";
 import * as Habits from "../habits_types.zi";
-import * as NativeButton from "kryon/button";
 import { ButtonEmphasis, ButtonTone } from "kryon/control_props";
 import { Rectangle } from "kryon/geometry";
 import * as NativeLayout from "kryon/layout";
@@ -35,16 +34,16 @@ function CountLabel(bounds: Rectangle, text: string): void {
 // read clearly where a "-" or "+" glyph is thin and small.
 function StepButton(id: s32, bounds: Rectangle, plus: boolean, disabled: boolean): boolean {
     const frame_state = Model.CurrentFrame();
-    let clicked = Button({
-        session: frame_state.session,
-        props: nativeInit<NativeButton.Props>({
+    let clicked = <Button
+        session={frame_state.session}
+        props={{
             id: id,
             bounds: bounds,
             tone: ButtonTone.ButtonToneNeutral,
             emphasis: ButtonEmphasis.ButtonEmphasisSoft,
             disabled: disabled
-        })
-    });
+        }}
+    />;
     let side = bounds.height;
     if (bounds.width < side) {
         side = bounds.width;
@@ -105,9 +104,9 @@ function CountDialog(): void {
     if (frame_state.asks) {
         content_h += button_h + gap;
     }
-    let dialog = ResolvedModal({
-        session: frame_state.session,
-        props: nativeInit<NativeModal.Props>({
+    let dialog = <ResolvedModal
+        session={frame_state.session}
+        props={{
             key: NativeLayout.KeyHash("habits/count-dialog"),
             title: frame_state.name,
             strong_title: true,
@@ -116,8 +115,8 @@ function CountDialog(): void {
             scale: frame_state.scale,
             has_right_action: true,
             right_label: ViewData.Locale("close_button")
-        }),
-        children: (dialog: NativeModal.ModalFrameResult): void => {
+        }}
+        children={(dialog: NativeModal.ModalFrameResult): void => {
             let content = dialog.layout.content;
             let x = s32(content.x);
             let y = s32(content.y);
@@ -170,16 +169,16 @@ function CountDialog(): void {
             y += step_h + gap;
             if (frame_state.asks) {
                 if (
-                    Button({
-                        session: frame_state.session,
-                        props: nativeInit<NativeButton.Props>({
+                    <Button
+                        session={frame_state.session}
+                        props={{
                             id: 5720004n,
                             bounds: Shared.Bounds(x, y, width, button_h),
                             label: ViewData.Locale("habit_day_entries"),
                             tone: ButtonTone.ButtonToneNeutral,
                             emphasis: ButtonEmphasis.ButtonEmphasisOutline
-                        })
-                    })
+                        }}
+                    />
                 ) {
                     nativeDeref(frame_state).action = Habits.HABITS_COUNT_OPEN_DAY;
                     return;
@@ -193,16 +192,16 @@ function CountDialog(): void {
                         : "session_count_plural"
                 );
                 if (
-                    Button({
-                        session: frame_state.session,
-                        props: nativeInit<NativeButton.Props>({
+                    <Button
+                        session={frame_state.session}
+                        props={{
                             id: 5720002n,
                             bounds: Shared.Bounds(x, y, width, button_h),
                             label: Model.CountText(template, frame_state.linked_count),
                             tone: ButtonTone.ButtonToneNeutral,
                             emphasis: ButtonEmphasis.ButtonEmphasisOutline
-                        })
-                    })
+                        }}
+                    />
                 ) {
                     nativeDeref(frame_state).action = Habits.HABITS_COUNT_OPEN_DAY;
                     return;
@@ -210,21 +209,21 @@ function CountDialog(): void {
                 y += button_h + gap;
             }
             if (
-                Button({
-                    session: frame_state.session,
-                    props: nativeInit<NativeButton.Props>({
+                <Button
+                    session={frame_state.session}
+                    props={{
                         id: 5720003n,
                         bounds: Shared.Bounds(x, y, width, button_h),
                         label: ViewData.Locale("done_button"),
                         tone: ButtonTone.ButtonToneAccent,
                         emphasis: ButtonEmphasis.ButtonEmphasisFilled
-                    })
-                })
+                    }}
+                />
             ) {
                 nativeDeref(frame_state).action = Habits.HABITS_COUNT_CLOSE;
             }
-        }
-    });
+        }}
+    />;
     if (dialog.dismissed || dialog.right_clicked) {
         frame_state.action = Habits.HABITS_COUNT_CLOSE;
         return;

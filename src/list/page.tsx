@@ -22,21 +22,21 @@ function PageHeader(x: s32, y: s32, width: s32, title: string): s32 {
 function ViewSwitch(x: s32, width: s32, top: s32): s32 {
     const list_state = Model.CurrentList();
     let options: [NativeSegmentedControl.SegmentOption, NativeSegmentedControl.SegmentOption] = [
-        nativeInit<NativeSegmentedControl.SegmentOption>({ label: Model.Locale("habit_focus_week") }),
-        nativeInit<NativeSegmentedControl.SegmentOption>({ label: Model.Locale("habit_focus_calendar") })
+        { key: 0n, label: Model.Locale("habit_focus_week"), disabled: false },
+        { key: 0n, label: Model.Locale("habit_focus_calendar"), disabled: false }
     ];
-    let selection = SegmentedControl({
-        session: list_state.session,
-        props: nativeInit<NativeSegmentedControl.Props>({
+    let selection = <SegmentedControl
+        session={list_state.session}
+        props={{
             id: 4301n,
             bounds: Shared.Bounds(x, top, width, Model.Scale(42n)),
             height: Model.Scale(42n),
             selected_index: list_state.view_mode === HABIT_VIEW_CALENDAR ? 1n : 0n,
             has_selection: true,
             disabled: list_state.modal_active
-        }),
-        options: nativeSlice(options)
-    });
+        }}
+        options={nativeSlice(options)}
+    />;
     if (selection.changed) {
         list_state.view_mode =
             selection.selected_index === 1n ? HABIT_VIEW_CALENDAR : HABIT_VIEW_WEEKLY;

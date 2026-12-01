@@ -16,14 +16,15 @@ export function HabitsListView(): void {
     list_state.action_target = -1n;
     list_state.action_decrement = false;
     list_state.save = false;
-    list_state.anchor_progress = nativeInit<Rectangle>({});
-    list_state.anchor_coins = nativeInit<Rectangle>({});
-    list_state.anchor_table = nativeInit<Rectangle>({});
-    list_state.anchor_history = nativeInit<Rectangle>({});
-    list_state.anchor_statistics = nativeInit<Rectangle>({});
-    list_state.anchor_edit = nativeInit<Rectangle>({});
-    list_state.anchor_day = nativeInit<Rectangle>({});
-    list_state.first_day = nativeInit<Rectangle>({});
+    let none: Rectangle = { x: 0, y: 0, width: 0, height: 0 };
+    list_state.anchor_progress = none;
+    list_state.anchor_coins = none;
+    list_state.anchor_table = none;
+    list_state.anchor_history = none;
+    list_state.anchor_statistics = none;
+    list_state.anchor_edit = none;
+    list_state.anchor_day = none;
+    list_state.first_day = none;
     Model.SetPointerFrame(SamplePointer());
     Model.ReadRows();
     let page =

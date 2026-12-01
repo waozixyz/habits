@@ -41,11 +41,15 @@ export function Outline(bounds: Rectangle): void {
     />;
 }
 
-export function PressButton(
-    face: NativeButton.Props,
-    press: NativePress.Props
-): NativePress.PressResult {
+export interface PressButtonProps {
+    face: NativeButton.Props;
+    press: NativePress.Props;
+}
+
+export function PressButton(widget: PressButtonProps): NativePress.PressResult {
     const list_state = Model.CurrentList();
+    let face = widget.face;
+    let press = widget.press;
     face.key = u64(Model.LIST_FACE_KEYS + press.id);
     face.id = 0n;
     face.disabled = face.disabled || list_state.modal_active;

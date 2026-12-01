@@ -196,15 +196,15 @@ function ShopStatisticsPage(): void {
     for (let index = s32(0n); index < shop_state.reward_count; index += s32(1)) {
         content_h += StatisticsRewardHeight(ViewData.ReadHabitReward(index), content_width) + gap;
     }
-    const scrolled = Scroll({
-        session: shop_state.session,
-        props: nativeInit<NativeScroll.Props>({
+    const scrolled = <Scroll
+        session={shop_state.session}
+        props={{
             key: NativeLayout.KeyHash("habits/shop/statistics"),
             bounds: Shared.Bounds(x, top, width, s32(bounds.y + bounds.height) - top),
             content_height: content_h,
             scroll_offset: shop_state.scroll
-        }),
-        children: (scrolled: NativeScroll.ScrollResult): void => {
+        }}
+        children={(scrolled: NativeScroll.ScrollResult): void => {
             const shop_state = Shop.CurrentShop();
             shop_state.scroll = scrolled.scroll_offset;
             let y = s32(scrolled.content.y);
@@ -213,8 +213,8 @@ function ShopStatisticsPage(): void {
             for (let index = s32(0n); index < shop_state.reward_count; index += s32(1)) {
                 y += StatisticsReward(index, x, y, content_width) + gap;
             }
-        }
-    });
+        }}
+    />;
     if (!scrolled.opened) {
         shop_state.scroll = scrolled.scroll_offset;
     }

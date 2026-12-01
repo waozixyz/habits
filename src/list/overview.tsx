@@ -109,22 +109,22 @@ export function Overview(): void {
             }
         }
     }
-    let layout = nativeInit<HabitTableLayout>({});
+    let layout: HabitTableLayout = { name_width: 0n, day_width: 0n, days: 0n, names: false };
     const layout_ref = nativeRef(layout);
     let pad = s32(0);
     const pad_ref = nativeRef(pad);
     let table_x = s32(0);
     const table_x_ref = nativeRef(table_x);
-    let scrolled = Scroll({
-        session: list_state.session,
-        props: nativeInit<NativeScroll.Props>({
+    let scrolled = <Scroll
+        session={list_state.session}
+        props={{
             key: NativeLayout.KeyHash("inbe/habits/overview"),
             bounds: Shared.Bounds(x, rows_y, width, panel_rows_height),
             content_height: content_height,
             keep_scrollbar: keep_scrollbar,
             scroll_offset: list_state.scroll
-        }),
-        children: (scrolled: NativeScroll.ScrollResult): void => {
+        }}
+        children={(scrolled: NativeScroll.ScrollResult): void => {
             nativeDeref(list_state).scroll = scrolled.scroll_offset;
 
             nativeSet(pad_ref, Model.Scale(s32(12)));
@@ -276,8 +276,8 @@ export function Overview(): void {
                     }
                 }
             }
-        }
-    });
+        }}
+    />;
     if (!scrolled.opened) {
         list_state.scroll = scrolled.scroll_offset;
         return;

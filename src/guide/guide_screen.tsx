@@ -1,7 +1,5 @@
 import * as Frames from "../model/frames.zi";
 import * as Geometry from "./guide_layout.zi";
-import * as NativeButton from "kryon/button";
-import * as NativeOverlay from "kryon/overlay";
 import { Box } from "kryon/tsx/box";
 import { Button } from "kryon/tsx/button";
 import { Text } from "kryon/tsx/text";
@@ -21,16 +19,16 @@ export function DrawGuide(): void {
     if (layout.panel.width <= 0.0) {
         return;
     }
-    let overlay = DismissibleOverlay({
-        session: frame.session,
-        props: nativeInit<NativeOverlay.Props>({
+    let overlay = <DismissibleOverlay
+        session={frame.session}
+        props={{
             key: u64(83100n),
             bounds: layout.panel,
             view_width: s32(frame.viewport.x + frame.viewport.width),
             view_height: s32(frame.viewport.y + frame.viewport.height),
             dismiss_disabled: true
-        })
-    });
+        }}
+    />;
     if (overlay.node < 0n || overlay.panel_node < 0n) {
         return;
     }
@@ -70,7 +68,7 @@ export function DrawGuide(): void {
         size: layout.font,
         wrap: Wrap.TextWrapAuto
     }} />;
-    let close = Button({ session: frame.session, props: nativeInit<NativeButton.Props>({
+    let close = <Button session={frame.session} props={{
         id: 83110n,
         bounds: layout.close,
         label: Frames.Locale("close_button"),
@@ -79,8 +77,8 @@ export function DrawGuide(): void {
         circle: true,
         tone: ButtonTone.ButtonToneNeutral,
         emphasis: ButtonEmphasis.ButtonEmphasisSoft
-    }) });
-    let previous = frame.step > 0n && Button({ session: frame.session, props: nativeInit<NativeButton.Props>({
+    }} />;
+    let previous = frame.step > 0n && <Button session={frame.session} props={{
         id: 83111n,
         bounds: layout.previous,
         label: Frames.Locale("back_button"),
@@ -89,8 +87,8 @@ export function DrawGuide(): void {
         fit_content: true,
         tone: ButtonTone.ButtonToneNeutral,
         emphasis: ButtonEmphasis.ButtonEmphasisSoft
-    }) });
-    let next = Button({ session: frame.session, props: nativeInit<NativeButton.Props>({
+    }} />;
+    let next = <Button session={frame.session} props={{
         id: 83112n,
         bounds: layout.next,
         label: frame.next,
@@ -101,7 +99,7 @@ export function DrawGuide(): void {
         fit_content: true,
         tone: ButtonTone.ButtonToneAccent,
         emphasis: ButtonEmphasis.ButtonEmphasisFilled
-    }) });
+    }} />;
     End(frame.session);
     let key = Frames.GuideKey();
     if (close || key === 1n) {

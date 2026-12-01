@@ -76,23 +76,27 @@ function CoinAmount(amount: string, bounds: Rectangle, font: s32): void {
     Cards.CoinAmount(Model.SurfaceStyle(), amount, bounds, font, NativeText.Wrap.TextWrapNone);
 }
 
-function ShopActionProps(
+function ShopAction(
     id: s32,
     label: string,
     bounds: Rectangle,
     tone: ButtonTone,
     emphasis: ButtonEmphasis,
     disabled: boolean
-): NativeButton.Props {
-    return nativeInit<NativeButton.Props>({
-        id: id,
-        bounds: bounds,
-        label: label,
-        tone: tone,
-        emphasis: emphasis,
-        fit_content: true,
-        disabled: disabled || Model.CurrentShop().modal_active
-    });
+): boolean {
+    const shop_state = Model.CurrentShop();
+    return <Button
+        session={shop_state.session}
+        props={{
+            id: id,
+            bounds: bounds,
+            label: label,
+            tone: tone,
+            emphasis: emphasis,
+            fit_content: true,
+            disabled: disabled || shop_state.modal_active
+        }}
+    />;
 }
 
 function NameField(bounds: Rectangle): boolean {
@@ -308,17 +312,14 @@ function DailyCard(x: s32, y: s32, width: s32): s32 {
         Shared.Number(s64(HabitDailyRewardCoins(shop_state.daily_day)))
     );
     if (
-        Button({
-            session: shop_state.session,
-            props: ShopActionProps(
-                8450n,
-                label,
-                Shared.Bounds(x, y, width, height),
-                ButtonTone.ButtonToneAccent,
-                ButtonEmphasis.ButtonEmphasisFilled,
-                false
-            )
-        })
+        ShopAction(
+            8450n,
+            label,
+            Shared.Bounds(x, y, width, height),
+            ButtonTone.ButtonToneAccent,
+            ButtonEmphasis.ButtonEmphasisFilled,
+            false
+        )
     ) {
         shop_state.name_focused = false;
         shop_state.price_focused = false;
@@ -354,17 +355,14 @@ function BorrowRow(x: s32, y: s32, width: s32): s32 {
     />;
     let control_x = inner_x + label_w;
     if (
-        Button({
-            session: shop_state.session,
-            props: ShopActionProps(
-                8440n,
-                "-",
-                Shared.Bounds(control_x, field_y, step, field_h),
-                ButtonTone.ButtonToneNeutral,
-                ButtonEmphasis.ButtonEmphasisSoft,
-                shop_state.borrow_limit <= 0n
-            )
-        })
+        ShopAction(
+            8440n,
+            "-",
+            Shared.Bounds(control_x, field_y, step, field_h),
+            ButtonTone.ButtonToneNeutral,
+            ButtonEmphasis.ButtonEmphasisSoft,
+            shop_state.borrow_limit <= 0n
+        )
     ) {
         shop_state.borrow_limit = shop_state.borrow_limit - 1n;
         Model.BorrowText();
@@ -374,17 +372,14 @@ function BorrowRow(x: s32, y: s32, width: s32): s32 {
     );
     let plus_x = control_x + step + Model.Scale(70n);
     if (
-        Button({
-            session: shop_state.session,
-            props: ShopActionProps(
-                8441n,
-                "+",
-                Shared.Bounds(plus_x, field_y, step, field_h),
-                ButtonTone.ButtonToneNeutral,
-                ButtonEmphasis.ButtonEmphasisSoft,
-                shop_state.borrow_limit >= Model.SHOP_BORROW_LIMIT_MAX
-            )
-        })
+        ShopAction(
+            8441n,
+            "+",
+            Shared.Bounds(plus_x, field_y, step, field_h),
+            ButtonTone.ButtonToneNeutral,
+            ButtonEmphasis.ButtonEmphasisSoft,
+            shop_state.borrow_limit >= Model.SHOP_BORROW_LIMIT_MAX
+        )
     ) {
         shop_state.borrow_limit = shop_state.borrow_limit + 1n;
         Model.BorrowText();
@@ -497,16 +492,16 @@ function RewardRow(index: s32, x: s32, y: s32, width: s32): s32 {
     let name_y = stacked ? y + pad : y;
     let name_h = stacked ? main_height - pad * 2n - Model.Scale(48n) : main_height;
     if (
-        Button({
-            session: shop_state.session,
-            props: nativeInit<NativeButton.Props>({
+        <Button
+            session={shop_state.session}
+            props={{
                 id: 8500n + index,
                 bounds: Shared.Bounds(x, name_y, stacked ? width : price_x - x, name_h),
                 invisible: true,
                 label: reward.name,
                 disabled: shop_state.modal_active
-            })
-        })
+            }}
+        />
     ) {
         Model.FormEdit(reward);
     }
@@ -534,19 +529,16 @@ function RewardRow(index: s32, x: s32, y: s32, width: s32): s32 {
     let affordable =
         shop_state.halves + s64(shop_state.borrow_limit) * 2n >= s64(reward.price) * 2n;
     if (
-        Button({
-            session: shop_state.session,
-            props: ShopActionProps(
-                8600n + index,
-                buy_label,
-                Shared.Bounds(buy_x, controls_y, buy_w, Model.Scale(40n)),
-                affordable ? ButtonTone.ButtonToneAccent : ButtonTone.ButtonToneNeutral,
-                affordable
-                    ? ButtonEmphasis.ButtonEmphasisFilled
-                    : ButtonEmphasis.ButtonEmphasisSoft,
-                !affordable
-            )
-        })
+        ShopAction(
+            8600n + index,
+            buy_label,
+            Shared.Bounds(buy_x, controls_y, buy_w, Model.Scale(40n)),
+            affordable ? ButtonTone.ButtonToneAccent : ButtonTone.ButtonToneNeutral,
+            affordable
+                ? ButtonEmphasis.ButtonEmphasisFilled
+                : ButtonEmphasis.ButtonEmphasisSoft,
+            !affordable
+        )
     ) {
         shop_state.buying = reward;
         shop_state.name_focused = false;
@@ -561,9 +553,9 @@ function RewardRow(index: s32, x: s32, y: s32, width: s32): s32 {
 function RewardIconChooser(bounds: Rectangle): void {
     const shop_state = Model.CurrentShop();
     if (
-        Button({
-            session: shop_state.session,
-            props: nativeInit<NativeButton.Props>({
+        <Button
+            session={shop_state.session}
+            props={{
                 id: 8425n,
                 bounds: bounds,
                 label: Model.Locale("habit_icon_label"),
@@ -579,8 +571,8 @@ function RewardIconChooser(bounds: Rectangle): void {
                     ? ButtonEmphasis.ButtonEmphasisOutline
                     : ButtonEmphasis.ButtonEmphasisSoft,
                 disabled: shop_state.modal_active
-            })
-        })
+            }}
+        />
     ) {
         shop_state.icon_open = !shop_state.icon_open;
         shop_state.name_focused = false;
@@ -598,9 +590,9 @@ function IconGrid(x: s32, y: s32, width: s32): void {
         let index = icon - 1n;
         let selected = shop_state.icon === icon;
         if (
-            Button({
-                session: shop_state.session,
-                props: nativeInit<NativeButton.Props>({
+            <Button
+                session={shop_state.session}
+                props={{
                     id: 8700n + icon,
                     bounds: Shared.Bounds(
                         x +
@@ -623,8 +615,8 @@ function IconGrid(x: s32, y: s32, width: s32): void {
                         ? ButtonEmphasis.ButtonEmphasisFilled
                         : ButtonEmphasis.ButtonEmphasisSoft,
                     disabled: shop_state.modal_active
-                })
-            })
+                }}
+            />
         ) {
             shop_state.icon = icon;
             shop_state.icon_open = false;
@@ -682,17 +674,14 @@ function Form(x: s32, y: s32, width: s32): void {
     let step = Model.Scale(44n);
     let control_x = inner_x + label_w;
     if (
-        Button({
-            session: shop_state.session,
-            props: ShopActionProps(
-                8420n,
-                "-",
-                Shared.Bounds(control_x, row_y, step, field_h),
-                ButtonTone.ButtonToneNeutral,
-                ButtonEmphasis.ButtonEmphasisSoft,
-                shop_state.price <= 1n
-            )
-        })
+        ShopAction(
+            8420n,
+            "-",
+            Shared.Bounds(control_x, row_y, step, field_h),
+            ButtonTone.ButtonToneNeutral,
+            ButtonEmphasis.ButtonEmphasisSoft,
+            shop_state.price <= 1n
+        )
     ) {
         shop_state.price = HabitRewardPriceClamp(shop_state.price - 1n);
         Model.PriceText();
@@ -706,17 +695,14 @@ function Form(x: s32, y: s32, width: s32): void {
     }
     let plus_x = control_x + step + Model.Scale(76n);
     if (
-        Button({
-            session: shop_state.session,
-            props: ShopActionProps(
-                8421n,
-                "+",
-                Shared.Bounds(plus_x, row_y, step, field_h),
-                ButtonTone.ButtonToneNeutral,
-                ButtonEmphasis.ButtonEmphasisSoft,
-                shop_state.price >= HABIT_REWARD_PRICE_MAX
-            )
-        })
+        ShopAction(
+            8421n,
+            "+",
+            Shared.Bounds(plus_x, row_y, step, field_h),
+            ButtonTone.ButtonToneNeutral,
+            ButtonEmphasis.ButtonEmphasisSoft,
+            shop_state.price >= HABIT_REWARD_PRICE_MAX
+        )
     ) {
         shop_state.price = HabitRewardPriceClamp(shop_state.price + 1n);
         Model.PriceText();
@@ -731,17 +717,14 @@ function Form(x: s32, y: s32, width: s32): void {
         row_y += field_h + Model.Scale(10n);
     }
     if (
-        Button({
-            session: shop_state.session,
-            props: ShopActionProps(
-                8422n,
-                action_label,
-                Shared.Bounds(action_x, row_y, action_w, field_h),
-                ButtonTone.ButtonToneAccent,
-                ButtonEmphasis.ButtonEmphasisFilled,
-                Model.TypedName().count === 0n
-            )
-        })
+        ShopAction(
+            8422n,
+            action_label,
+            Shared.Bounds(action_x, row_y, action_w, field_h),
+            ButtonTone.ButtonToneAccent,
+            ButtonEmphasis.ButtonEmphasisFilled,
+            Model.TypedName().count === 0n
+        )
     ) {
         submit = true;
     }
@@ -755,34 +738,28 @@ function Form(x: s32, y: s32, width: s32): void {
     row_y += field_h + Model.Scale(10n);
     let half = (inner_w - Model.Scale(10n)) / 2n;
     if (
-        Button({
-            session: shop_state.session,
-            props: ShopActionProps(
-                8423n,
-                Model.Locale("delete_button"),
-                Shared.Bounds(inner_x, row_y, half, Model.Scale(42n)),
-                ButtonTone.ButtonToneDanger,
-                ButtonEmphasis.ButtonEmphasisSoft,
-                false
-            )
-        })
+        ShopAction(
+            8423n,
+            Model.Locale("delete_button"),
+            Shared.Bounds(inner_x, row_y, half, Model.Scale(42n)),
+            ButtonTone.ButtonToneDanger,
+            ButtonEmphasis.ButtonEmphasisSoft,
+            false
+        )
     ) {
         ViewData.DeleteHabitReward(shop_state.editing);
         Model.FormReset();
         return;
     }
     if (
-        Button({
-            session: shop_state.session,
-            props: ShopActionProps(
-                8424n,
-                Model.Locale("cancel_button"),
-                Shared.Bounds(inner_x + half + Model.Scale(10n), row_y, half, Model.Scale(42n)),
-                ButtonTone.ButtonToneNeutral,
-                ButtonEmphasis.ButtonEmphasisOutline,
-                false
-            )
-        })
+        ShopAction(
+            8424n,
+            Model.Locale("cancel_button"),
+            Shared.Bounds(inner_x + half + Model.Scale(10n), row_y, half, Model.Scale(42n)),
+            ButtonTone.ButtonToneNeutral,
+            ButtonEmphasis.ButtonEmphasisOutline,
+            false
+        )
     ) {
         Model.FormReset();
     }
@@ -811,9 +788,9 @@ function ActivityHeader(x: s32, y: s32, width: s32): s32 {
     );
     let stats_label = Model.Locale("habit_shop_stats_title");
     if (
-        Button({
-            session: shop_state.session,
-            props: nativeInit<NativeButton.Props>({
+        <Button
+            session={shop_state.session}
+            props={{
                 id: 8430n,
                 bounds: stats_bounds,
                 label: stats_label,
@@ -822,8 +799,8 @@ function ActivityHeader(x: s32, y: s32, width: s32): s32 {
                 tone: ButtonTone.ButtonToneNeutral,
                 emphasis: ButtonEmphasis.ButtonEmphasisSoft,
                 disabled: shop_state.modal_active
-            })
-        })
+            }}
+        />
     ) {
         shop_state.name_focused = false;
         shop_state.price_focused = false;
@@ -893,9 +870,9 @@ function ShopPage(): void {
             content_h += Model.ActivityRowHeight(ViewData.ReadHabitActivity(index), content_width);
         }
     }
-    const scrolled = Scroll({
-        session: shop_state.session,
-        props: nativeInit<NativeScroll.Props>({
+    const scrolled = <Scroll
+        session={shop_state.session}
+        props={{
             key: NativeLayout.KeyHash("inbe/habits/shop"),
             bounds: {
                 x: float32(x),
@@ -905,8 +882,8 @@ function ShopPage(): void {
             },
             content_height: content_h,
             scroll_offset: shop_state.scroll
-        }),
-        children: (scrolled: NativeScroll.ScrollResult): void => {
+        }}
+        children={(scrolled: NativeScroll.ScrollResult): void => {
             const shop_state = Model.CurrentShop();
             nativeDeref(shop_state).scroll = scrolled.scroll_offset;
             let y = s32(scrolled.content.y);
@@ -943,8 +920,8 @@ function ShopPage(): void {
                     y += ActivityRow(index, x, y, content_width);
                 }
             }
-        }
-    });
+        }}
+    />;
     if (!scrolled.opened) {
         shop_state.scroll = scrolled.scroll_offset;
     }
@@ -963,16 +940,16 @@ function BuyDialog(): void {
     const cancelled_ref = nativeRef(cancelled);
     let bought = false;
     const bought_ref = nativeRef(bought);
-    let frame = ResolvedModal({
-        session: shop_state.session,
-        props: nativeInit<NativeModal.Props>({
+    let frame = <ResolvedModal
+        session={shop_state.session}
+        props={{
             key: NativeLayout.KeyHash("inbe/habits/shop/buy"),
             title: Model.Locale("habit_shop_buy_title"),
             width: width,
             height: Model.Scale(250n),
             scale: shop_state.scale
-        }),
-        children: (frame: NativeModal.ModalFrameResult): void => {
+        }}
+        children={(frame: NativeModal.ModalFrameResult): void => {
             let content = frame.layout.content;
             let x = s32(content.x);
             let y = s32(content.y);
@@ -1016,20 +993,20 @@ function BuyDialog(): void {
             />;
             let button_y = s32(content.y + content.height) - Model.Scale(44n);
             let half = (inner_w - Model.Scale(10n)) / 2n;
-            nativeSet(cancelled_ref, Button({
-                session: shop_state.session,
-                props: nativeInit<NativeButton.Props>({
+            nativeSet(cancelled_ref, <Button
+                session={shop_state.session}
+                props={{
                     id: 8430n,
                     bounds: Shared.Bounds(x, button_y, half, Model.Scale(42n)),
                     label: Model.Locale("cancel_button"),
                     tone: ButtonTone.ButtonToneNeutral,
                     emphasis: ButtonEmphasis.ButtonEmphasisOutline,
                     fit_content: true
-                })
-            }));
-            nativeSet(bought_ref, Button({
-                session: shop_state.session,
-                props: nativeInit<NativeButton.Props>({
+                }}
+            />);
+            nativeSet(bought_ref, <Button
+                session={shop_state.session}
+                props={{
                     id: 8431n,
                     bounds: Shared.Bounds(
                         x + half + Model.Scale(10n),
@@ -1042,10 +1019,10 @@ function BuyDialog(): void {
                     emphasis: ButtonEmphasis.ButtonEmphasisFilled,
                     fit_content: true,
                     disabled: left < -s64(shop_state.borrow_limit) * 2n
-                })
-            }));
-        }
-    });
+                }}
+            />);
+        }}
+    />;
     if (frame.dismissed) {
         shop_state.action = Habits.HABITS_SHOP_CLOSE;
         return;

@@ -1,7 +1,7 @@
 // The package and the native fallback share the editor's confirmations.
 import { Session } from "kryon/session";
 import { ButtonTone, ButtonEmphasis } from "kryon/control_props";
-import { ActionModalAction, ActionModalProps, ActionModalResult } from "kryon/modal";
+import { ActionModalAction, ActionModalResult } from "kryon/modal";
 import { ActionModal } from "kryon/tsx/action_modal";
 
 export interface HabitEditorDialogProps {
@@ -19,44 +19,54 @@ export interface HabitEditorDialogProps {
 export function HabitEditorDialog(props: HabitEditorDialogProps): ActionModalResult {
     if (props.deleting) {
         const actions: [ActionModalAction, ActionModalAction] = [
-            nativeInit<ActionModalAction>({
+            {
+                key: 0n,
                 label: props.cancel,
                 tone: ButtonTone.ButtonToneNeutral,
-                emphasis: ButtonEmphasis.ButtonEmphasisSoft
-            }),
-            nativeInit<ActionModalAction>({
+                emphasis: ButtonEmphasis.ButtonEmphasisSoft,
+                disabled: false
+            },
+            {
+                key: 0n,
                 label: props.delete_label,
                 tone: ButtonTone.ButtonToneDanger,
-                emphasis: ButtonEmphasis.ButtonEmphasisFilled
-            })
+                emphasis: ButtonEmphasis.ButtonEmphasisFilled,
+                disabled: false
+            }
         ];
-        return ActionModal({
-            session: props.session,
-            actions: nativeSlice(actions),
-            props: nativeInit<ActionModalProps>({ title: props.title, message: props.message })
-        });
+        return <ActionModal
+            session={props.session}
+            actions={nativeSlice(actions)}
+            props={{ title: props.title, message: props.message }}
+        />;
     }
 
     const actions: [ActionModalAction, ActionModalAction, ActionModalAction] = [
-        nativeInit<ActionModalAction>({
+        {
+            key: 0n,
             label: props.keep_editing,
             tone: ButtonTone.ButtonToneNeutral,
-            emphasis: ButtonEmphasis.ButtonEmphasisSoft
-        }),
-        nativeInit<ActionModalAction>({
+            emphasis: ButtonEmphasis.ButtonEmphasisSoft,
+            disabled: false
+        },
+        {
+            key: 0n,
             label: props.save,
             tone: ButtonTone.ButtonToneAccent,
-            emphasis: ButtonEmphasis.ButtonEmphasisFilled
-        }),
-        nativeInit<ActionModalAction>({
+            emphasis: ButtonEmphasis.ButtonEmphasisFilled,
+            disabled: false
+        },
+        {
+            key: 0n,
             label: props.discard,
             tone: ButtonTone.ButtonToneDanger,
-            emphasis: ButtonEmphasis.ButtonEmphasisSoft
-        })
+            emphasis: ButtonEmphasis.ButtonEmphasisSoft,
+            disabled: false
+        }
     ];
-    return ActionModal({
-        session: props.session,
-        actions: nativeSlice(actions),
-        props: nativeInit<ActionModalProps>({ title: props.title, message: props.message })
-    });
+    return <ActionModal
+        session={props.session}
+        actions={nativeSlice(actions)}
+        props={{ title: props.title, message: props.message }}
+    />;
 }

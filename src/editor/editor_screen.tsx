@@ -17,22 +17,16 @@ import * as Habit from "habit_model_types";
 import * as Habits from "../habits_types.zi";
 import { HabitsEditQuestion } from "../habits_ui_types.zi";
 import * as NativeButton from "kryon/button";
-import * as NativeCheckbox from "kryon/checkbox";
 import { ButtonEmphasis, ButtonTone } from "kryon/control_props";
-import * as NativeDropdown from "kryon/dropdown";
 import { Rectangle } from "kryon/geometry";
 import * as NativeLayout from "kryon/layout";
 import * as NativeModal from "kryon/modal";
 import * as NativeScroll from "kryon/scroll";
 import * as NativeSegmentedControl from "kryon/segmented_control";
 import { SemanticKind } from "kryon/semantic";
-import * as NativeSpinbox from "kryon/spinbox";
 import * as NativeText from "kryon/text";
 import { TextAlign } from "kryon/text_align";
-import * as NativeTextArea from "kryon/text_area";
 import { TextHeight } from "kryon/text_measure";
-import * as NativeTimePicker from "kryon/time_picker";
-import * as NativeTitleBar from "kryon/title_bar";
 import * as NativeToggle from "kryon/toggle";
 import { ToggleSize } from "kryon/toggle_measure";
 import { Box } from "kryon/tsx/box";
@@ -75,17 +69,17 @@ function RowLabel(text: string, x: s32, y: s32, width: s32): void {
 
 function Step(id: s32, label: string, bounds: Rectangle, disabled: boolean): boolean {
     const edit_state = Model.CurrentEditor();
-    return Button({
-        session: edit_state.session,
-        props: nativeInit<NativeButton.Props>({
+    return <Button
+        session={edit_state.session}
+        props={{
             id: id,
             bounds: bounds,
             label: label,
             disabled: disabled,
             tone: ButtonTone.ButtonToneNeutral,
             emphasis: ButtonEmphasis.ButtonEmphasisSoft
-        })
-    });
+        }}
+    />;
 }
 
 // A planned day's button lights up in the habit's colour, as its circles do
@@ -134,9 +128,9 @@ function WeekdayButtons(x: s32, y: s32, width: s32): s32 {
     for (let day = s32(0n); day <= 6n; day += s32(1)) {
         let selected = Model.DaySelected(edit_state.weekdays, day);
         let bounds = Model.SpreadBounds(x, y, width, 7n, day);
-        let clicked = Button({
-            session: edit_state.session,
-            props: nativeInit<NativeButton.Props>({
+        let clicked = <Button
+            session={edit_state.session}
+            props={{
                 id: 7710n + day,
                 bounds: bounds,
                 label: nativeAt(days, day),
@@ -145,8 +139,8 @@ function WeekdayButtons(x: s32, y: s32, width: s32): s32 {
                 selected: selected,
                 tone: ButtonTone.ButtonToneNeutral,
                 emphasis: ButtonEmphasis.ButtonEmphasisSoft
-            })
-        });
+            }}
+        />;
         if (selected) {
             LitDay(bounds, nativeAt(days, day));
         }
@@ -167,9 +161,9 @@ function MonthDayButtons(x: s32, y: s32, width: s32): s32 {
         let selected = Model.DaySelected(edit_state.month_days, day - 1n);
         let label = Shared.Number(s64(day));
         let bounds = Model.GridBounds(x, y, width, day - 1n);
-        let clicked = Button({
-            session: edit_state.session,
-            props: nativeInit<NativeButton.Props>({
+        let clicked = <Button
+            session={edit_state.session}
+            props={{
                 id: 7730n + day,
                 bounds: bounds,
                 label: label,
@@ -177,8 +171,8 @@ function MonthDayButtons(x: s32, y: s32, width: s32): s32 {
                 selected: selected,
                 tone: ButtonTone.ButtonToneNeutral,
                 emphasis: ButtonEmphasis.ButtonEmphasisSoft
-            })
-        });
+            }}
+        />;
         if (selected) {
             LitDay(bounds, label);
         }
@@ -192,9 +186,9 @@ function MonthDayButtons(x: s32, y: s32, width: s32): s32 {
     y += Model.GridHeight(31n, width);
     let last = edit_state.last_day;
     if (
-        Button({
-            session: edit_state.session,
-            props: nativeInit<NativeButton.Props>({
+        <Button
+            session={edit_state.session}
+            props={{
                 id: 7729n,
                 bounds: Shared.Bounds(x, y, width, Model.Scale(40n)),
                 label: Model.Locale("habit_month_last_day"),
@@ -203,8 +197,8 @@ function MonthDayButtons(x: s32, y: s32, width: s32): s32 {
                 emphasis: last
                     ? ButtonEmphasis.ButtonEmphasisFilled
                     : ButtonEmphasis.ButtonEmphasisSoft
-            })
-        })
+            }}
+        />
     ) {
         if (!last || edit_state.month_days !== 0n) {
             edit_state.last_day = !last;
@@ -218,20 +212,20 @@ function MonthDayButtons(x: s32, y: s32, width: s32): s32 {
 function Monthly(x: s32, y: s32, width: s32): s32 {
     const edit_state = Model.CurrentEditor();
     let options: [NativeSegmentedControl.SegmentOption, NativeSegmentedControl.SegmentOption] = [
-        nativeInit<NativeSegmentedControl.SegmentOption>({ label: Model.Locale("habit_month_by_day") }),
-        nativeInit<NativeSegmentedControl.SegmentOption>({ label: Model.Locale("habit_month_by_weekday") })
+        { key: 0n, label: Model.Locale("habit_month_by_day"), disabled: false },
+        { key: 0n, label: Model.Locale("habit_month_by_weekday"), disabled: false }
     ];
-    let selection = SegmentedControl({
-        session: edit_state.session,
-        props: nativeInit<NativeSegmentedControl.Props>({
+    let selection = <SegmentedControl
+        session={edit_state.session}
+        props={{
             id: 7720n,
             bounds: Shared.Bounds(x, y + Model.Scale(4n), width, Model.Scale(42n)),
             height: Model.Scale(42n),
             selected_index: edit_state.week_of_month !== 0n ? 1n : 0n,
             has_selection: true
-        }),
-        options: nativeSlice(options)
-    });
+        }}
+        options={nativeSlice(options)}
+    />;
     if (selection.changed) {
         let anchor_day = edit_state.start;
         if (anchor_day === 0n) {
@@ -272,9 +266,9 @@ function Monthly(x: s32, y: s32, width: s32): s32 {
     for (let index = s32(0n); index <= 5n; index += s32(1)) {
         nativeAt(weeks, index).label = Model.Locale(nativeAt(week_keys, index));
     }
-    let week_menu = Dropdown({
-        session: edit_state.session,
-        props: nativeInit<NativeDropdown.Props>({
+    let week_menu = <Dropdown
+        session={edit_state.session}
+        props={{
             id: 7721n,
             bounds: Shared.Bounds(
                 x + width - control_width,
@@ -283,9 +277,9 @@ function Monthly(x: s32, y: s32, width: s32): s32 {
                 Model.Scale(44n)
             ),
             selected_index: edit_state.week_of_month > 0n ? edit_state.week_of_month - 1n : 5n
-        }),
-        options: nativeSlice(weeks)
-    });
+        }}
+        options={nativeSlice(weeks)}
+    />;
     if (week_menu.changed) {
         edit_state.week_of_month = week_menu.selected_index + 1n;
         if (week_menu.selected_index === 5n) {
@@ -336,22 +330,22 @@ function Yearly(x: s32, y: s32, width: s32): void {
     for (let month = s32(0n); month <= 11n; month += s32(1)) {
         nativeAt(months, month).label = Model.Locale(nativeAt(keys, month));
     }
-    let month_menu = Dropdown({
-        session: edit_state.session,
-        props: nativeInit<NativeDropdown.Props>({
+    let month_menu = <Dropdown
+        session={edit_state.session}
+        props={{
             id: 7724n,
             bounds: Shared.Bounds(x, y + Model.Scale(4n), month_width, Model.Scale(44n)),
             selected_index: date.month - 1n
-        }),
-        options: nativeSlice(months)
-    });
+        }}
+        options={nativeSlice(months)}
+    />;
     let chosen_month = date.month;
     if (month_menu.changed) {
         chosen_month = month_menu.selected_index + 1n;
     }
-    let stepped = Spinbox({
-        session: edit_state.session,
-        props: nativeInit<NativeSpinbox.Props>({
+    let stepped = <Spinbox
+        session={edit_state.session}
+        props={{
             id: 7725n,
             bounds: Shared.Bounds(
                 x + month_width + gap,
@@ -366,8 +360,8 @@ function Yearly(x: s32, y: s32, width: s32): void {
             value: date.day,
             wrap: true,
             value_text: Shared.Number(s64(date.day))
-        })
-    });
+        }}
+    />;
     let chosen_day = date.day;
     if (stepped.changed) {
         chosen_day = stepped.value;
@@ -430,15 +424,15 @@ function Routine(x: s32, y: s32, width: s32): void {
     for (let index = s32(0n); index <= 5n; index += s32(1)) {
         nativeAt(repeats, index).label = Model.RepeatPhrase(index + 1n, edit_state.every);
     }
-    let repeat_menu = Dropdown({
-        session: edit_state.session,
-        props: nativeInit<NativeDropdown.Props>({
+    let repeat_menu = <Dropdown
+        session={edit_state.session}
+        props={{
             id: 7700n,
             bounds: Shared.Bounds(x, y + Model.Scale(4n), menu_width, Model.Scale(44n)),
             selected_index: edit_state.repeat - 1n
-        }),
-        options: nativeSlice(repeats)
-    });
+        }}
+        options={nativeSlice(repeats)}
+    />;
     if (repeat_menu.changed) {
         Model.SetRepeat(repeat_menu.selected_index + 1n);
     }
@@ -516,9 +510,9 @@ function Routine(x: s32, y: s32, width: s32): void {
     for (let hour = s32(0n); hour <= 23n; hour += s32(1)) {
         nativeAt(hours, hour + 1n).label = Model.ReminderHourLabel(hour);
     }
-    let hour_menu = Dropdown({
-        session: edit_state.session,
-        props: nativeInit<NativeDropdown.Props>({
+    let hour_menu = <Dropdown
+        session={edit_state.session}
+        props={{
             id: 7400n,
             bounds: Shared.Bounds(
                 x + width - Model.Scale(136n),
@@ -527,9 +521,9 @@ function Routine(x: s32, y: s32, width: s32): void {
                 Model.Scale(44n)
             ),
             selected_index: edit_state.reminder_hour + 1n
-        }),
-        options: nativeSlice(hours)
-    });
+        }}
+        options={nativeSlice(hours)}
+    />;
     if (hour_menu.changed) {
         edit_state.reminder_hour = hour_menu.selected_index - 1n;
     }
@@ -576,9 +570,9 @@ function NameField(bounds: Rectangle): boolean {
 function DescriptionField(bounds: Rectangle): boolean {
     const edit_state = Model.CurrentEditor();
     let focused = edit_state.description_focused;
-    let result = TextArea({
-        session: edit_state.session,
-        props: nativeInit<NativeTextArea.Props>({
+    let result = <TextArea
+        session={edit_state.session}
+        props={{
             key: NativeLayout.KeyHash("habit/edit/description"),
             bounds: bounds,
             value: edit_state.description,
@@ -590,9 +584,9 @@ function DescriptionField(bounds: Rectangle): boolean {
             max_bytes: Habit.HABIT_DESCRIPTION_SIZE - 1n,
             max_codepoints: Habit.HABIT_DESCRIPTION_SIZE - 1n,
             wrap: true,
-            input: focused ? edit_state.area_input : nativeInit<NativeTextArea.Input>({})
-        })
-    });
+            input: focused ? edit_state.area_input : {}
+        }}
+    />;
     if (result.edit.changed) {
         edit_state.description = Shared.Replaced(
             edit_state.description,
@@ -629,9 +623,9 @@ function Colors(x: s32, y: s32, width: s32): void {
             edit_state.color.g === swatch.g &&
             edit_state.color.b === swatch.b;
         if (
-            Button({
-                session: edit_state.session,
-                props: nativeInit<NativeButton.Props>({
+            <Button
+                session={edit_state.session}
+                props={{
                     id: 7530n + index,
                     bounds: Shared.Bounds(
                         x + (index % columns) * Model.Scale(48n) + Model.Scale(4n),
@@ -646,8 +640,8 @@ function Colors(x: s32, y: s32, width: s32): void {
                     swatch_color: swatch,
                     tone: ButtonTone.ButtonToneNeutral,
                     emphasis: ButtonEmphasis.ButtonEmphasisFilled
-                })
-            })
+                }}
+            />
         ) {
             if (more) {
                 edit_state.more_colors = true;
@@ -682,39 +676,45 @@ function Icons(x: s32, y: s32, width: s32): void {
             chosen = HABIT_ICON_LETTER;
         }
         let selected = edit_state.icon === chosen;
-        let button: NativeButton.Props = nativeInit<NativeButton.Props>({
-            id: Model.EDIT_ICON_BUTTON_BASE + icon,
-            bounds: Model.GridBounds(x, y - Model.Scale(2n), width, slot),
-            circle: true,
-            selected: selected,
-            tone: selected ? ButtonTone.ButtonToneAccent : ButtonTone.ButtonToneNeutral,
-            emphasis: selected
-                ? ButtonEmphasis.ButtonEmphasisFilled
-                : ButtonEmphasis.ButtonEmphasisSoft
-        });
-        if (icon === 0n) {
-            button.label = name.count > 0n ? nativeSlice(name, 0n, first) : "-";
-        } else {
-            button.icon_shape = HabitIconShape(icon);
-            button.icon_only = true;
+        let letter = icon === 0n;
+        let label = "";
+        if (letter) {
+            label = name.count > 0n ? nativeSlice(name, 0n, first) : "-";
         }
-        if (Button({ session: edit_state.session, props: button })) {
+        if (
+            <Button
+                session={edit_state.session}
+                props={{
+                    id: Model.EDIT_ICON_BUTTON_BASE + icon,
+                    bounds: Model.GridBounds(x, y - Model.Scale(2n), width, slot),
+                    circle: true,
+                    selected: selected,
+                    tone: selected ? ButtonTone.ButtonToneAccent : ButtonTone.ButtonToneNeutral,
+                    emphasis: selected
+                        ? ButtonEmphasis.ButtonEmphasisFilled
+                        : ButtonEmphasis.ButtonEmphasisSoft,
+                    label: label,
+                    icon_shape: letter ? "" : HabitIconShape(icon),
+                    icon_only: !letter
+                }}
+            />
+        ) {
             edit_state.icon = chosen;
         }
     }
     if (collapsed) {
         if (
-            Button({
-                session: edit_state.session,
-                props: nativeInit<NativeButton.Props>({
+            <Button
+                session={edit_state.session}
+                props={{
                     id: 7559n,
                     bounds: Model.GridBounds(x, y - Model.Scale(2n), width, shown),
                     circle: true,
                     label: "...",
                     tone: ButtonTone.ButtonToneNeutral,
                     emphasis: ButtonEmphasis.ButtonEmphasisSoft
-                })
-            })
+                }}
+            />
         ) {
             edit_state.more_icons = true;
         }
@@ -801,22 +801,22 @@ function Difficulty(x: s32, y: s32, width: s32): void {
         NativeSegmentedControl.SegmentOption,
         NativeSegmentedControl.SegmentOption
     ] = [
-        nativeInit<NativeSegmentedControl.SegmentOption>({ label: Model.DifficultyLabel(Habit.HABIT_DIFFICULTY_EASY) }),
-        nativeInit<NativeSegmentedControl.SegmentOption>({ label: Model.DifficultyLabel(Habit.HABIT_DIFFICULTY_MEDIUM) }),
-        nativeInit<NativeSegmentedControl.SegmentOption>({ label: Model.DifficultyLabel(Habit.HABIT_DIFFICULTY_HARD) }),
-        nativeInit<NativeSegmentedControl.SegmentOption>({ label: Model.DifficultyLabel(Habit.HABIT_DIFFICULTY_VERY_HARD) })
+        { key: 0n, label: Model.DifficultyLabel(Habit.HABIT_DIFFICULTY_EASY), disabled: false },
+        { key: 0n, label: Model.DifficultyLabel(Habit.HABIT_DIFFICULTY_MEDIUM), disabled: false },
+        { key: 0n, label: Model.DifficultyLabel(Habit.HABIT_DIFFICULTY_HARD), disabled: false },
+        { key: 0n, label: Model.DifficultyLabel(Habit.HABIT_DIFFICULTY_VERY_HARD), disabled: false }
     ];
-    let selection = SegmentedControl({
-        session: edit_state.session,
-        props: nativeInit<NativeSegmentedControl.Props>({
+    let selection = <SegmentedControl
+        session={edit_state.session}
+        props={{
             id: 7605n,
             bounds: Shared.Bounds(x, y + Model.Scale(30n), width, Model.Scale(42n)),
             height: Model.Scale(42n),
             selected_index: Coins.HabitDifficultyIndex(edit_state.difficulty),
             has_selection: !edit_state.custom_coins
-        }),
-        options: nativeSlice(options)
-    });
+        }}
+        options={nativeSlice(options)}
+    />;
     if (selection.changed) {
         edit_state.difficulty = Coins.HabitDifficultyAt(selection.selected_index);
         edit_state.custom_coins = false;
@@ -857,9 +857,9 @@ function Difficulty(x: s32, y: s32, width: s32): void {
         width - Model.Scale(110n),
         Model.Scale(36n)
     );
-    let custom = Toggle({
-        session: edit_state.session,
-        props: nativeInit<NativeToggle.Props>({
+    let custom = <Toggle
+        session={edit_state.session}
+        props={{
             id: 7606n,
             bounds: Shared.Bounds(
                 x + width - Model.Scale(100n),
@@ -870,8 +870,8 @@ function Difficulty(x: s32, y: s32, width: s32): void {
             value: edit_state.custom_coins,
             off_label: Model.Locale("toggle_off"),
             on_label: Model.Locale("toggle_on")
-        })
-    });
+        }}
+    />;
     if (custom.changed) {
         edit_state.custom_coins = custom.value;
         if (custom.value) {
@@ -955,12 +955,17 @@ function RowToggle(
     width: s32
 ): NativeToggle.ToggleValueResult {
     const edit_state = Model.CurrentEditor();
-    let props = nativeInit<NativeToggle.Props>({
+    let props: NativeToggle.Props = {
+        key: 0n,
+        bounds: { x: 0, y: 0, width: 0, height: 0 },
         id: id,
+        class_name: 0n,
         value: value,
+        label: "",
         off_label: Model.Locale("toggle_off"),
-        on_label: Model.Locale("toggle_on")
-    });
+        on_label: Model.Locale("toggle_on"),
+        disabled: false
+    };
     let size = ToggleSize(edit_state.session, props);
     let toggle_width = s32(size.x);
     let toggle_height = s32(size.y);
@@ -1049,9 +1054,9 @@ function GoalBound(
     }
     let picker_width = Model.Scale(132n);
     let code = slot * 2n + (high ? 1n : 0n);
-    let picked = TimePicker({
-        session: edit_state.session,
-        props: nativeInit<NativeTimePicker.Props>({
+    let picked = <TimePicker
+        session={edit_state.session}
+        props={{
             key: NativeLayout.KeyHash("habit/edit/goal-time") + u64(code),
             id: 7940n + code,
             bounds: Shared.Bounds(x, y, picker_width, Model.Scale(44n)),
@@ -1061,8 +1066,8 @@ function GoalBound(
             now_label: Model.Locale("statistics_now_label"),
             done_label: Model.Locale("done_button"),
             scale: edit_state.scale
-        })
-    });
+        }}
+    />;
     if (picked.changed && picked.value >= 0n) {
         if (high) {
             question.goal_high = picked.value;
@@ -1091,9 +1096,9 @@ function Goal(slot: s32, question: NativeRef<HabitsEditQuestion>, x: s32, y: s32
             selected = option;
         }
     }
-    let chosen = Dropdown({
-        session: edit_state.session,
-        props: nativeInit<NativeDropdown.Props>({
+    let chosen = <Dropdown
+        session={edit_state.session}
+        props={{
             id: 7770n + slot,
             bounds: Shared.Bounds(
                 x + width - menu_width,
@@ -1102,9 +1107,9 @@ function Goal(slot: s32, question: NativeRef<HabitsEditQuestion>, x: s32, y: s32
                 Model.Scale(44n)
             ),
             selected_index: selected
-        }),
-        options: nativeSlice(options, 0n, count)
-    });
+        }}
+        options={nativeSlice(options, 0n, count)}
+    />;
     if (chosen.changed) {
         question.goal_kind = nativeAt(kinds, chosen.selected_index);
         Model.GoalTexts(question);
@@ -1232,9 +1237,9 @@ function SpanGoal(x: s32, y: s32, width: s32): void {
             selected = option;
         }
     }
-    let chosen = Dropdown({
-        session: edit_state.session,
-        props: nativeInit<NativeDropdown.Props>({
+    let chosen = <Dropdown
+        session={edit_state.session}
+        props={{
             id: 7615n,
             bounds: Shared.Bounds(
                 x + width - menu_width,
@@ -1243,9 +1248,9 @@ function SpanGoal(x: s32, y: s32, width: s32): void {
                 Model.Scale(44n)
             ),
             selected_index: selected
-        }),
-        options: nativeSlice(options)
-    });
+        }}
+        options={nativeSlice(options)}
+    />;
     if (chosen.changed) {
         edit_state.span_kind = nativeAt(kinds, chosen.selected_index);
         // A length starts at 8 hours, or keeps the one typed.
@@ -1394,9 +1399,9 @@ function Questions(x: s32, y: s32, width: s32): void {
             y + Model.Scale(48n),
             inner_width - type_width - Model.Scale(8n)
         );
-        let chosen = Dropdown({
-            session: edit_state.session,
-            props: nativeInit<NativeDropdown.Props>({
+        let chosen = <Dropdown
+            session={edit_state.session}
+            props={{
                 id: 7750n + index,
                 bounds: Shared.Bounds(
                     inner_x + inner_width - type_width,
@@ -1405,9 +1410,9 @@ function Questions(x: s32, y: s32, width: s32): void {
                     Model.Scale(44n)
                 ),
                 selected_index: question.answer_type - 1n
-            }),
-            options: nativeSlice(types)
-        });
+            }}
+            options={nativeSlice(types)}
+        />;
         if (chosen.changed) {
             // Another answer type starts with its own goal.
             question.answer_type = chosen.selected_index + 1n;
@@ -1437,17 +1442,17 @@ function Questions(x: s32, y: s32, width: s32): void {
         y = card_bottom + Model.Scale(Model.EDIT_QUESTION_GAP);
     }
     if (
-        Button({
-            session: edit_state.session,
-            props: nativeInit<NativeButton.Props>({
+        <Button
+            session={edit_state.session}
+            props={{
                 id: 7760n,
                 bounds: Shared.Bounds(x, y, width, Model.Scale(44n)),
                 label: Model.Filled("+  %s", 0n, Model.Locale("habit_question_add")),
                 disabled: edit_state.question_count >= Habit.HABIT_QUESTION_MAX,
                 tone: ButtonTone.ButtonToneNeutral,
                 emphasis: ButtonEmphasis.ButtonEmphasisSoft
-            })
-        })
+            }}
+        />
     ) {
         Model.Ask(Habits.HABITS_EDIT_ADD_QUESTION, -1n);
     }
@@ -1542,16 +1547,16 @@ function Tracking(x: s32, y: s32, width: s32): void {
         }
     }
     if (
-        Button({
-            session: edit_state.session,
-            props: nativeInit<NativeButton.Props>({
+        <Button
+            session={edit_state.session}
+            props={{
                 id: 7630n,
                 bounds: Shared.Bounds(x, y, width, Model.Scale(44n)),
                 label: Model.Filled("%s · %d", linked, Model.Locale("habit_link_practices")),
                 tone: ButtonTone.ButtonToneNeutral,
                 emphasis: ButtonEmphasis.ButtonEmphasisSoft
-            })
-        })
+            }}
+        />
     ) {
         Model.Ask(Habits.HABITS_EDIT_PRACTICES, -1n);
     }
@@ -1563,18 +1568,18 @@ function Form(): void {
     let top = Model.Scale(56n);
     let footer = Model.Scale(edit_state.name_error !== 0n ? 92n : 64n);
     let options = Model.NewOptions1NativeDropdownOption();
-    let title = TitleBar({
-        session: edit_state.session,
-        props: nativeInit<NativeTitleBar.Props>({
+    let title = <TitleBar
+        session={edit_state.session}
+        props={{
             title: Model.Locale(edit_state.is_new ? "habit_new_title" : "habit_edit_title"),
             height: top,
             strong_title: true,
             bounds: Shared.Bounds(0n, 0n, edit_state.view_width, top),
             has_leading_action: true,
             leading_label: Model.Locale("back_button")
-        }),
-        options: nativeSlice(options, 0n, 0n)
-    });
+        }}
+        options={nativeSlice(options, 0n, 0n)}
+    />;
     if (title.clicked_leading) {
         Model.Ask(Habits.HABITS_EDIT_BACK, -1n);
         return;
@@ -1592,15 +1597,15 @@ function Form(): void {
     }
     let content_height = Model.ContentHeight(width);
     Model.SetFormViewport(top, viewport_height, content_height);
-    const scrolled = Scroll({
-        session: edit_state.session,
-        props: nativeInit<NativeScroll.Props>({
+    const scrolled = <Scroll
+        session={edit_state.session}
+        props={{
             key: NativeLayout.KeyHash("habit/edit/scroll"),
             bounds: Shared.Bounds(0n, top, edit_state.view_width, viewport_height),
             content_height: content_height,
             scroll_offset: edit_state.scroll
-        }),
-        children: (scrolled: NativeScroll.ScrollResult): void => {
+        }}
+        children={(scrolled: NativeScroll.ScrollResult): void => {
             const edit_state = Model.CurrentEditor();
             nativeDeref(edit_state).scroll = scrolled.scroll_offset;
             let y = s32(scrolled.content.y) + Model.Scale(8n);
@@ -1650,8 +1655,8 @@ function Form(): void {
                 }
                 y += Model.SectionHeight(section, body_width) + Model.Scale(12n);
             }
-        }
-    });
+        }}
+    />;
     if (!scrolled.opened) {
         edit_state.scroll = scrolled.scroll_offset;
     }
@@ -1698,9 +1703,9 @@ function Form(): void {
     if (!edit_state.is_new) {
         let delete_width = Model.Scale(104n);
         if (
-            Button({
-                session: edit_state.session,
-                props: nativeInit<NativeButton.Props>({
+            <Button
+                session={edit_state.session}
+                props={{
                     id: 7650n,
                     bounds: Shared.Bounds(
                         x,
@@ -1711,8 +1716,8 @@ function Form(): void {
                     label: Model.Locale("habit_delete_button"),
                     tone: ButtonTone.ButtonToneDanger,
                     emphasis: ButtonEmphasis.ButtonEmphasisSoft
-                })
-            })
+                }}
+            />
         ) {
             Model.Ask(Habits.HABITS_EDIT_DELETE, -1n);
         }
@@ -1720,9 +1725,9 @@ function Form(): void {
         action_width -= delete_width + Model.Scale(8n);
     }
     if (
-        Button({
-            session: edit_state.session,
-            props: nativeInit<NativeButton.Props>({
+        <Button
+            session={edit_state.session}
+            props={{
                 id: 7651n,
                 bounds: Shared.Bounds(
                     action_x,
@@ -1733,8 +1738,8 @@ function Form(): void {
                 label: Model.Locale(edit_state.is_new ? "habit_create_button" : "save_button"),
                 tone: ButtonTone.ButtonToneAccent,
                 emphasis: ButtonEmphasis.ButtonEmphasisFilled
-            })
-        })
+            }}
+        />
     ) {
         Model.Ask(Habits.HABITS_EDIT_SAVE, -1n);
     }
@@ -1748,16 +1753,16 @@ function PracticePicker(): void {
     if (width > Model.Scale(400n)) {
         width = Model.Scale(400n);
     }
-    let frame = ResolvedModal({
-        session: edit_state.session,
-        props: nativeInit<NativeModal.Props>({
+    let frame = <ResolvedModal
+        session={edit_state.session}
+        props={{
             key: NativeLayout.KeyHash("habit/edit/practices"),
             title: Model.Locale("habit_link_practices"),
             width: width,
             height: Model.Scale(160n + edit_state.practice_count * 42n),
             scale: edit_state.scale
-        }),
-        children: (frame: NativeModal.ModalFrameResult): void => {
+        }}
+        children={(frame: NativeModal.ModalFrameResult): void => {
             let content = frame.layout.content;
             let x = s32(content.x);
             let y = s32(content.y);
@@ -1775,24 +1780,24 @@ function PracticePicker(): void {
             if (choices_height < Model.Scale(40n)) {
                 choices_height = Model.Scale(40n);
             }
-            const choices = Scroll({
-                session: edit_state.session,
-                props: nativeInit<NativeScroll.Props>({
+            const choices = <Scroll
+                session={edit_state.session}
+                props={{
                     key: NativeLayout.KeyHash("habit/edit/practice-list"),
                     bounds: Shared.Bounds(x, y, width, choices_height),
                     scale: edit_state.scale,
                     content_height: edit_state.practice_count * Model.Scale(42n),
                     scroll_offset: Model.practice_scroll
-                }),
-                children: (choices: NativeScroll.ScrollResult): void => {
+                }}
+                children={(choices: NativeScroll.ScrollResult): void => {
                     const edit_state = Model.CurrentEditor();
                     Model.SetPracticeScroll(choices.scroll_offset);
                     let y = s32(choices.content.y);
                     for (let index = s32(0n); index < edit_state.practice_count; index += s32(1)) {
                         let practice = ViewData.ReadEditPractice(index);
-                        let checkbox = Checkbox({
-                            session: edit_state.session,
-                            props: nativeInit<NativeCheckbox.Props>({
+                        let checkbox = <Checkbox
+                            session={edit_state.session}
+                            props={{
                                 id: 9120n + index,
                                 bounds: Shared.Bounds(
                                     x,
@@ -1805,8 +1810,8 @@ function PracticePicker(): void {
                                 disabled:
                                     Model.PracticeLinked(HABIT_LINK_DIARY) &&
                                     practice.mask !== HABIT_LINK_DIARY
-                            })
-                        });
+                            }}
+                        />;
                         if (checkbox.changed) {
                             nativeDeref(edit_state).sync_activity = HabitLinkSelect(
                                 edit_state.sync_activity,
@@ -1816,15 +1821,15 @@ function PracticePicker(): void {
                         }
                         y += Model.Scale(42n);
                     }
-                }
-            });
+                }}
+            />;
             if (!choices.opened) {
                 Model.SetPracticeScroll(choices.scroll_offset);
             }
             if (
-                Button({
-                    session: edit_state.session,
-                    props: nativeInit<NativeButton.Props>({
+                <Button
+                    session={edit_state.session}
+                    props={{
                         id: 9160n,
                         bounds: {
                             x: float32(x),
@@ -1835,13 +1840,13 @@ function PracticePicker(): void {
                         label: Model.Locale("done_button"),
                         tone: ButtonTone.ButtonToneAccent,
                         emphasis: ButtonEmphasis.ButtonEmphasisFilled
-                    })
-                })
+                    }}
+                />
             ) {
                 Model.Ask(Habits.HABITS_EDIT_PRACTICES_DONE, -1n);
             }
-        }
-    });
+        }}
+    />;
     if (frame.dismissed) {
         Model.Ask(Habits.HABITS_EDIT_PRACTICES_DONE, -1n);
         return;

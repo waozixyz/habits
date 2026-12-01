@@ -11,7 +11,6 @@ import * as NativeButton from "kryon/button";
 import { ButtonEmphasis, ButtonTone } from "kryon/control_props";
 import { Rectangle } from "kryon/geometry";
 import * as NativeLayout from "kryon/layout";
-import * as NativePress from "kryon/press";
 import * as NativeScroll from "kryon/scroll";
 import * as NativeText from "kryon/text";
 import { TextAlign } from "kryon/text_align";
@@ -38,24 +37,28 @@ function DayButton(
     let disabled = list_state.modal_active || (!scheduled && !recorded);
     let filled = complete && !dot;
     let faded_label = !scheduled && !filled;
-    let face: NativeButton.Props = nativeInit<NativeButton.Props>({
-        bounds: bounds,
-        label: dot || faded_label ? "" : label,
-        tone: filled ? ButtonTone.ButtonToneAccent : ButtonTone.ButtonToneNeutral,
-        emphasis: ButtonEmphasis.ButtonEmphasisSoft,
-        selected: filled,
-        disabled: disabled
-    });
+    let tone: ButtonTone = filled ? ButtonTone.ButtonToneAccent : ButtonTone.ButtonToneNeutral;
+    let emphasis: ButtonEmphasis = ButtonEmphasis.ButtonEmphasisSoft;
     if (filled && scheduled) {
-        face.emphasis = ButtonEmphasis.ButtonEmphasisFilled;
+        emphasis = ButtonEmphasis.ButtonEmphasisFilled;
     } else if (!scheduled && !filled) {
-        face.emphasis = ButtonEmphasis.ButtonEmphasisGhost;
+        emphasis = ButtonEmphasis.ButtonEmphasisGhost;
     }
     if (!filled && state.running) {
-        face.tone = ButtonTone.ButtonToneAccent;
-        face.emphasis = ButtonEmphasis.ButtonEmphasisSoft;
+        tone = ButtonTone.ButtonToneAccent;
+        emphasis = ButtonEmphasis.ButtonEmphasisSoft;
     }
-    let press = PressButton(face, nativeInit<NativePress.Props>({ id: id }));
+    let press = <PressButton
+        face={{
+            bounds: bounds,
+            label: dot || faded_label ? "" : label,
+            tone: tone,
+            emphasis: emphasis,
+            selected: filled,
+            disabled: disabled
+        }}
+        press={{ id: id }}
+    />;
     if (faded_label && !dot) {
         <Text
             session={list_state.session}
@@ -123,15 +126,15 @@ export function Weekly(index: s32, x: s32, width: s32, top: s32, bottom: s32): v
     list_state.weekly_days = count;
     let content_height = count * (row_height + gap) + Model.Scale(52n);
     let viewport = Shared.Bounds(x, top, width, bottom - top);
-    const scrolled = Scroll({
-        session: list_state.session,
-        props: nativeInit<NativeScroll.Props>({
+    const scrolled = <Scroll
+        session={list_state.session}
+        props={{
             key: NativeLayout.KeyHash("habits/week"),
             bounds: viewport,
             content_height: content_height,
             scroll_offset: list_state.scroll
-        }),
-        children: (scrolled: NativeScroll.ScrollResult): void => {
+        }}
+        children={(scrolled: NativeScroll.ScrollResult): void => {
             const list_state = Model.CurrentList();
             list_state.scroll = scrolled.scroll_offset;
             let first_row = (scrolled.scroll_offset - row_height) / (row_height + gap);
@@ -163,17 +166,17 @@ export function Weekly(index: s32, x: s32, width: s32, top: s32, bottom: s32): v
             if (count < HABIT_WEEKLY_MAX_DAYS) {
                 let button_y = s32(scrolled.content.y) + count * (row_height + gap);
                 if (
-                    Button({
-                        session: list_state.session,
-                        props: nativeInit<NativeButton.Props>({
+                    <Button
+                        session={list_state.session}
+                        props={{
                             id: 4500n,
                             bounds: Shared.Bounds(x, button_y, width, Model.Scale(42n)),
                             label: Model.Locale("habit_load_more_button"),
                             tone: ButtonTone.ButtonToneNeutral,
                             emphasis: ButtonEmphasis.ButtonEmphasisSoft,
                             disabled: list_state.modal_active
-                        })
-                    })
+                        }}
+                    />
                 ) {
                     list_state.weekly_days = list_state.weekly_days + HABIT_WEEKLY_LOAD_DAYS;
                     if (list_state.weekly_days > HABIT_WEEKLY_MAX_DAYS) {
@@ -182,8 +185,8 @@ export function Weekly(index: s32, x: s32, width: s32, top: s32, bottom: s32): v
                 }
             }
             list_state.anchor_day = Shared.Bounds(x, top, width, row_height);
-        }
-    });
+        }}
+    />;
     if (!scrolled.opened) {
         list_state.scroll = scrolled.scroll_offset;
     }
@@ -208,32 +211,32 @@ export function Calendar(index: s32, x: s32, width: s32, top: s32): void {
     let gap = Model.Scale(6n);
     let arrow_width = Model.Scale(48n);
     if (
-        Button({
-            session: list_state.session,
-            props: nativeInit<NativeButton.Props>({
+        <Button
+            session={list_state.session}
+            props={{
                 id: 4600n,
                 bounds: Shared.Bounds(x, top, arrow_width, header_height),
                 label: "<",
                 tone: ButtonTone.ButtonToneNeutral,
                 emphasis: ButtonEmphasis.ButtonEmphasisSoft,
                 disabled: list_state.modal_active
-            })
-        })
+            }}
+        />
     ) {
         list_state.month_offset = list_state.month_offset - 1n;
     }
     if (
-        Button({
-            session: list_state.session,
-            props: nativeInit<NativeButton.Props>({
+        <Button
+            session={list_state.session}
+            props={{
                 id: 4601n,
                 bounds: Shared.Bounds(x + width - arrow_width, top, arrow_width, header_height),
                 label: ">",
                 tone: ButtonTone.ButtonToneNeutral,
                 emphasis: ButtonEmphasis.ButtonEmphasisSoft,
                 disabled: list_state.modal_active || list_state.month_offset >= 0n
-            })
-        })
+            }}
+        />
     ) {
         list_state.month_offset = list_state.month_offset + 1n;
     }
