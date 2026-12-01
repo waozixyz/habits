@@ -1,11 +1,11 @@
-import * as Cards from "../shared/cards.tsx";
+import * as Cards from "../shared/cards";
 import * as Shared from "../shared/surface.zi";
 import * as Model from "./list_state.zi";
 import { HABIT_VIEW_CALENDAR, HABIT_VIEW_WEEKLY } from "habit_model_types";
 import { HABITS_LIST_BACK } from "../habits_types.zi";
 import * as NativeSegmentedControl from "kryon/segmented_control";
 import { SegmentedControl } from "kryon/tsx/segmented_control";
-import { Weekly, Calendar } from "./history.tsx";
+import { Weekly, Calendar } from "./history";
 
 function PageHeader(x: s32, y: s32, width: s32, title: string): s32 {
     return Cards.PageHeader(

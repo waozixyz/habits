@@ -10,7 +10,7 @@ import { Button } from "kryon/tsx/button";
 import { SvgIcon } from "kryon/tsx/svg_icon";
 import { Text } from "kryon/tsx/text";
 import * as NativeShopIcon from "mingcute/mingcute_regular_shop";
-import { Fill, CoinAmount } from "./visuals.tsx";
+import { Fill, CoinAmount } from "./visuals";
 
 export function DrawHabitsSummary(x: s32, y: s32, width: s32): s32 {
     const list_state = Model.CurrentList();

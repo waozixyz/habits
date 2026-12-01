@@ -1,4 +1,4 @@
-import * as Cards from "../shared/cards.tsx";
+import * as Cards from "../shared/cards";
 import * as Shared from "../shared/surface.zi";
 import * as Model from "./list_state.zi";
 import * as NativeButton from "kryon/button";

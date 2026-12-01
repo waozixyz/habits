@@ -17,8 +17,8 @@ import { TextAlign } from "kryon/text_align";
 import { Button } from "kryon/tsx/button";
 import { Scroll } from "kryon/tsx/scroll";
 import { Text } from "kryon/tsx/text";
-import { PressButton } from "./visuals.tsx";
-import { DayDot } from "./marks.tsx";
+import { PressButton } from "./visuals";
+import { DayDot } from "./marks";
 
 function DayButton(
     index: s32,

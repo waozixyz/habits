@@ -14,10 +14,10 @@ import {
     HabitTableLayoutFor,
     HabitTableResizeInvariant
 } from "./layout.zi";
-import { Fill } from "./visuals.tsx";
-import { TableHeader, NameResize, Row, RowDetail } from "./rows.tsx";
-import { DeactivatedRow, InactiveHeader, Drop } from "./drag.tsx";
-import { DrawHabitsSummary } from "./summary.tsx";
+import { Fill } from "./visuals";
+import { TableHeader, NameResize, Row, RowDetail } from "./rows";
+import { DeactivatedRow, InactiveHeader, Drop } from "./drag";
+import { DrawHabitsSummary } from "./summary";
 
 export function Overview(): void {
     const list_state = Model.CurrentList();

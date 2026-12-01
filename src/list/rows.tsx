@@ -9,8 +9,8 @@ import { TextAlign } from "kryon/text_align";
 import { Button } from "kryon/tsx/button";
 import { Text } from "kryon/tsx/text";
 import { HabitTableLayout } from "./layout.zi";
-import { Fill, PressButton, FigureCard } from "./visuals.tsx";
-import { HabitIcon, DayCell } from "./marks.tsx";
+import { Fill, PressButton, FigureCard } from "./visuals";
+import { HabitIcon, DayCell } from "./marks";
 
 export function TableHeader(x: s32, y: s32, layout: HabitTableLayout, height: s32): void {
     const list_state = Model.CurrentList();

@@ -8,6 +8,7 @@
 - Restore the original icon order for habits linked to multiple activities.
 - Match the host theme when Habits is embedded.
 - Repin Kryon, Entity and Plot for Ziran 0.10.5.
+- Import Habits screens without file extensions so host apps can build them.
 
 ## [1.3.20] - 2026-11-30
 

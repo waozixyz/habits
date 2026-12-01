@@ -11,7 +11,7 @@ import { Circle as FilledCircle } from "kryon/tsx/shape";
 import { SvgIcon } from "kryon/tsx/svg_icon";
 import { Text } from "kryon/tsx/text";
 import { WidgetPaletteRestore, WidgetPaletteUse } from "kryon/widget_palette";
-import { Circle } from "./visuals.tsx";
+import { Circle } from "./visuals";
 
 export function HabitIcon(index: s32, bounds: Rectangle): void {
     const list_state = Model.CurrentList();

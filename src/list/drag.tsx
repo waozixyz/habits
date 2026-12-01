@@ -8,8 +8,8 @@ import { TextAlign } from "kryon/text_align";
 import { Button } from "kryon/tsx/button";
 import { SvgIcon } from "kryon/tsx/svg_icon";
 import { Text } from "kryon/tsx/text";
-import { Fill, Outline, PressButton } from "./visuals.tsx";
-import { HabitIcon } from "./marks.tsx";
+import { Fill, Outline, PressButton } from "./visuals";
+import { HabitIcon } from "./marks";
 
 function Grip(bounds: Rectangle): void {
     const list_state = Model.CurrentList();

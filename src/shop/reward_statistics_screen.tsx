@@ -29,7 +29,7 @@ import {
     StatisticsRewardHeight,
     StatisticsValue,
 } from "./reward_statistics_state.zi";
-import { Card, PageHeader, SectionTitle } from "./shop_screen.tsx";
+import { Card, PageHeader, SectionTitle } from "./shop_screen";
 
 function Statistics(x: s32, y: s32, width: s32): void {
     const shop_state = Shop.CurrentShop();

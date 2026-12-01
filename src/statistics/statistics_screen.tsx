@@ -1,5 +1,5 @@
 import * as ViewData from "../model/frames.zi";
-import * as Cards from "../shared/cards.tsx";
+import * as Cards from "../shared/cards";
 import * as Shared from "../shared/surface.zi";
 // A habit's statistics: its streaks and its last 30 days, a span habit's
 // lengths and when its spans started and ended, the moods after its

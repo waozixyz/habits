@@ -1,6 +1,6 @@
 import * as ViewData from "../model/frames.zi";
 import { ResolvedModal } from "kryon/tsx/modal";
-import * as Cards from "../shared/cards.tsx";
+import * as Cards from "../shared/cards";
 import * as Shared from "../shared/surface.zi";
 // The habit shop: the coins the habits earned and the rewards the person
 // sets, each with its symbol and its price in coins, to spend them on. A
