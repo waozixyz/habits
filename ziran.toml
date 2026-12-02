@@ -75,3 +75,6 @@ native_artifacts = "entity:native-profile"
 native_platform = "emscripten-wasm32-emscripten"
 assets = "assets"
 preload = "build/.ziran/web-assets/icons@icons"
+
+[run]
+command = "make run-desktop-entity"
