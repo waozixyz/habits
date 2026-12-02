@@ -11,7 +11,7 @@ Text :: #import "kryon/text";
 #import "kryon/control_props"
 #import "kryon/tree"
 #import, file "../habits_ui_types.zi";
-#import, file "../habits_types.zi";
+#import, file "../habits_types.ts";
 #import, file "../shared/coin_color.ts";
 
 frame: HabitsUiFrame;

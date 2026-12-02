@@ -225,7 +225,7 @@ HabitsListRow :: struct {
     name: string
     description: string
     color: Color
-    // Its icon (habit_icons.zi), or 0 for its name's first letter.
+    // Its icon (habit_icons.ts), or 0 for its name's first letter.
     icon: s32
     deactivated: bool
     // A counting habit shows each day's count, and its target.

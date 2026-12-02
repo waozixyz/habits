@@ -8,9 +8,9 @@
 #load "statistics_frames.zi";
 #load "change_text.zi";
 #import, file "../shared/habit_text.zi";
-#import, file "../habits_types.zi";
+#import, file "../habits_types.ts";
 #import "habit_answer_stats";
 #import "habit_changes";
 #import "habit_session_rules";
 HourStats :: #import "hourly_activity";
-#import, file "link_rules.zi";
+#import, file "link_rules.ts";

@@ -48,7 +48,7 @@ build-embedded: build/habits-embedded.zx
 build/habits-embedded.zx: Makefile ziran.toml ziran.lock $(SOURCES) | locale-check
 	mkdir -p $(dir $@)
 	$(ZIRAN) bundle --project $(PACKAGE_FLAGS) --define KRYON_HOSTED_UI \
-		--root src --entry embedded:main --asset-dir assets=assets -o "$@" src/embedded.zi
+		--root src --entry embedded:main --asset-dir assets=assets -o "$@" src/embedded.ts
 
 native: build-desktop-entity
 
@@ -62,7 +62,7 @@ build-desktop-entity: locale-check $(WINDOW_ICON)
 		trap 'exit 1' HUP INT TERM; \
 		$(ZIRAN) bundle --project --offline $(PACKAGE_FLAGS) --define KRYON_HOSTED_UI \
 			--root src --entry guest:main --asset-dir assets=assets \
-			-o "$$stage/habits.zx" src/standalone_entity/guest.zi; \
+			-o "$$stage/habits.zx" src/standalone_entity/guest.ts; \
 		cp "$$(dirname "$$descriptor")/entity.zx" "$$stage/entity.zx"; \
 		mkdir -p "$(ENTITY_ASSETS)/icons"; \
 		cp "$$kryon/icons/ui.webp" "$(ENTITY_ASSETS)/icons/ui.webp"; \

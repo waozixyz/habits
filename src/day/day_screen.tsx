@@ -10,7 +10,7 @@ import * as Shared from "../shared/surface.zi";
 // for an entry's time, or a span's start and end, and its questions.
 import * as Model from "./day_state.zi";
 import * as Habit from "habit_model_types";
-import * as Habits from "../habits_types.zi";
+import * as Habits from "../habits_types";
 import { HabitsAnswer, HabitsDayEntry, HabitsDayFrame, HabitsEntryFrame } from "../habits_ui_types.zi";
 import * as NativeButton from "kryon/button";
 import { ButtonEmphasis, ButtonTone } from "kryon/control_props";

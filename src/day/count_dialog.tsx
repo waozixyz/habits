@@ -4,7 +4,7 @@ import * as Shared from "../shared/surface.zi";
 // The count dialog shows the day's count and opens the day's details.
 import { color_with_alpha } from "../shared/coin_color";
 import * as Model from "./count_state.zi";
-import * as Habits from "../habits_types.zi";
+import * as Habits from "../habits_types";
 import { ButtonEmphasis, ButtonTone } from "kryon/control_props";
 import { Rectangle } from "kryon/geometry";
 import * as NativeLayout from "kryon/layout";

@@ -1,6 +1,6 @@
 import * as Shared from "../shared/surface.zi";
 import * as Model from "./list_state.zi";
-import { HABITS_LIST_EDIT, HABITS_LIST_HISTORY, HABITS_LIST_STATISTICS } from "../habits_types.zi";
+import { HABITS_LIST_EDIT, HABITS_LIST_HISTORY, HABITS_LIST_STATISTICS } from "../habits_types";
 import { ButtonEmphasis, ButtonTone } from "kryon/control_props";
 import { Rectangle } from "kryon/geometry";
 import { IconType } from "kryon/icon";

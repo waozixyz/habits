@@ -16,7 +16,7 @@ Text :: #import "kryon/text";
 #import "plot/band_chart"
 #import "plot/band_chart_props"
 #import, file "../habits_ui_types.zi";
-#import, file "../habits_types.zi";
+#import, file "../habits_types.ts";
 #import "habit_model_types";
 HourStats :: #import "hourly_activity";
 

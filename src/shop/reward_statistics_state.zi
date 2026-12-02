@@ -2,7 +2,7 @@ Shared :: #import, file "../shared/surface.zi";
 #import, file "../shared/surface.zi";
 // Shop statistics state.
 Shop :: #import, file "shop_state.zi";
-#import, file "../habits_types.zi";
+#import, file "../habits_types.ts";
 #import, file "../habits_ui_types.zi";
 Text :: #import "kryon/text";
 #import "kryon/drawing_props"

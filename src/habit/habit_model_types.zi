@@ -134,7 +134,7 @@ HabitAnswer :: struct {
 
 // How hard a habit is. A done day earns half a coin when easy, then one
 // coin for each level: medium one, hard two, very hard three
-// (habit_coins.zi). Easy was added last, so stored levels keep their value.
+// (habit_coins.ts). Easy was added last, so stored levels keep their value.
 HABIT_DIFFICULTY_MEDIUM :: 0
 HABIT_DIFFICULTY_HARD :: 1
 HABIT_DIFFICULTY_VERY_HARD :: 2
@@ -168,7 +168,7 @@ HabitReward :: struct {
     id: [HABIT_REWARD_ID_SIZE]u8
     name: [HABIT_REWARD_NAME_SIZE]u8
     price: s32
-    // Its symbol, one of the habit icons (habit_icons.zi).
+    // Its symbol, one of the habit icons (habit_icons.ts).
     icon: s32
     statistics: HabitPurchaseStatistics
 }
@@ -209,7 +209,7 @@ Habit :: struct {
     // A deactivated habit keeps its days but leaves the habit list, its
     // schedule and its reminders until it is dragged back.
     deactivated: s32
-    // The habit's icon in the habit list: one of habit_icons.zi's icons,
+    // The habit's icon in the habit list: one of habit_icons.ts's icons,
     // HABIT_ICON_LETTER for its name's first letter, or 0 while none is
     // chosen and its practice's icon or a suggested one is shown.
     icon: s32

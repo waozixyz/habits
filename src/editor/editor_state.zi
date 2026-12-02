@@ -16,10 +16,10 @@ TextField :: #import "kryon/text_field";
 #import "kryon/toggle_measure"
 #import "kryon/tree"
 #import, file "../habits_ui_types.zi";
-#import, file "../habits_types.zi";
+#import, file "../habits_types.ts";
 #import "habit_model_types";
 #import "habit_icons";
-#import, file "../model/link_rules.zi";
+#import, file "../model/link_rules.ts";
 #import "habit_coins";
 #import, file "../shared/coin_color.ts";
 #import "habit_schedule";

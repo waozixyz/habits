@@ -1,4 +1,4 @@
-#import, file "../src/habit/habit_date.zi";
+#import, file "../src/habit/habit_date.ts";
 
 #program_export
 Answer :: () -> s32 {

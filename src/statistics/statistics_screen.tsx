@@ -8,7 +8,7 @@ import * as Shared from "../shared/surface.zi";
 // of the last 30 days, and its latest changes.
 import * as Model from "./statistics_state.zi";
 import * as Habit from "habit_model_types";
-import { HABITS_STATS_BACK, HABITS_STATS_NONE, HABITS_STATS_TOGGLE_TREND } from "../habits_types.zi";
+import { HABITS_STATS_BACK, HABITS_STATS_NONE, HABITS_STATS_TOGGLE_TREND } from "../habits_types";
 import { HabitsStatsChart, HabitsStatsPoint } from "../habits_ui_types.zi";
 import { ButtonEmphasis, ButtonTone } from "kryon/control_props";
 import { Color, LightenColor } from "kryon/drawing_props";

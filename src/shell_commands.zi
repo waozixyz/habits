@@ -4,7 +4,7 @@ Records :: #import, file "host/habits_records.zi";
 Dates :: #import "std/date_parse";
 Number :: #import "std/number_text";
 #import, file "shared/habit_text.zi";
-#import, file "model/link_rules.zi";
+#import, file "model/link_rules.ts";
 #import "habit_model_types";
 #import "habit_changes";
 #import "habit_icons";

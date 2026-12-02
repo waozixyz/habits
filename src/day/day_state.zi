@@ -16,7 +16,7 @@ Text :: #import "kryon/text";
 #import "kryon/semantic"
 #import "kryon/tree"
 #import, file "../habits_ui_types.zi";
-#import, file "../habits_types.zi";
+#import, file "../habits_types.ts";
 #import "habit_model_types";
 
 using Text.Wrap;

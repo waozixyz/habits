@@ -16,7 +16,7 @@ import {
     SHOP_SCROLLBAR_ROOM,
     Scale
 } from "./shop_state.zi";
-import { HABITS_SHOP_NONE, HABITS_SHOP_STATS_BACK } from "../habits_types.zi";
+import { HABITS_SHOP_NONE, HABITS_SHOP_STATS_BACK } from "../habits_types";
 import {
     PurchaseDate,
     RewardStatisticsText,
