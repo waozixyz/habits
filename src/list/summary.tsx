@@ -1,6 +1,6 @@
-import * as Shared from "../shared/surface.zi";
-import * as Model from "./list_state.zi";
-import * as Profile from "../profile/profile_state.zi";
+import * as Shared from "../shared/surface.ts";
+import * as Model from "./list_state.ts";
+import * as Profile from "../profile/profile_state.ts";
 import { HABITS_LIST_ADD, HABITS_LIST_ALL_STATISTICS, HABITS_LIST_SHOP } from "../habits_types";
 import { ButtonEmphasis, ButtonTone } from "kryon/control_props";
 import { IconType } from "kryon/icon";

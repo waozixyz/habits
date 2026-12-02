@@ -1,6 +1,6 @@
 import * as ViewData from "../model/frames.zi";
 import { ResolvedModal } from "kryon/tsx/modal";
-import * as Shared from "../shared/surface.zi";
+import * as Shared from "../shared/surface.ts";
 // The habit editor: a habit's details (its name, description, colour and
 // icon), its routine (how it repeats, its days and when it reminds), and how
 // it is tracked (how hard it is and the coins a done day earns, counting or
@@ -8,14 +8,14 @@ import * as Shared from "../shared/surface.zi";
 // done).
 import { HabitsCoinColor } from "../shared/coin_color";
 import * as Coins from "habit_coins";
-import * as Model from "./editor_state.zi";
+import * as Model from "./editor_state.ts";
 import { HABIT_ICON_LETTER, HabitIconShape } from "habit_icons";
 import { HABIT_LINK_DIARY, HabitLinkedIcon, HabitLinkSelect } from "../model/link_rules";
 import { HabitGoalDefault, HabitSpanGoalDefault, HabitTimeTypedNumber } from "habit_questions";
 import { HabitScheduleDateOf, HabitScheduleMonthLength } from "habit_schedule";
 import * as Habit from "habit_model_types";
 import * as Habits from "../habits_types";
-import { HabitsEditQuestion } from "../habits_ui_types.zi";
+import { HabitsEditQuestion } from "../habits_ui_types.ts";
 import * as NativeButton from "kryon/button";
 import { ButtonEmphasis, ButtonTone, ContentAlignment } from "kryon/control_props";
 import { Rectangle } from "kryon/geometry";

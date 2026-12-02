@@ -1,5 +1,5 @@
 import * as ViewData from "../model/frames.zi";
-import * as Shared from "../shared/surface.zi";
+import * as Shared from "../shared/surface.ts";
 // A separate, read-only view of the persisted shop purchase history.
 import * as NativeLayout from "kryon/layout";
 import * as NativeScroll from "kryon/scroll";
@@ -7,7 +7,7 @@ import * as NativeText from "kryon/text";
 import { Box } from "kryon/tsx/box";
 import { Scroll } from "kryon/tsx/scroll";
 import { Text } from "kryon/tsx/text";
-import * as Shop from "./shop_state.zi";
+import * as Shop from "./shop_state.ts";
 import {
     Filled,
     ParagraphHeight,
@@ -15,7 +15,7 @@ import {
     SHOP_GAP,
     SHOP_SCROLLBAR_ROOM,
     Scale
-} from "./shop_state.zi";
+} from "./shop_state.ts";
 import { HABITS_SHOP_NONE, HABITS_SHOP_STATS_BACK } from "../habits_types";
 import {
     PurchaseDate,
@@ -28,7 +28,7 @@ import {
     StatisticsNumberHeight,
     StatisticsRewardHeight,
     StatisticsValue,
-} from "./reward_statistics_state.zi";
+} from "./reward_statistics_state.ts";
 import { Card, PageHeader, SectionTitle } from "./shop_screen";
 
 function Statistics(x: s32, y: s32, width: s32): void {

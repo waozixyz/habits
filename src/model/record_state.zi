@@ -1,4 +1,4 @@
-Records :: #import, file "../host/habits_records.zi";
+Records :: #import, file "../host/habits_records.ts";
 Catalog :: #import, file "../locale/catalog.ts";
 #if TARGET == .ZX || TARGET == .WASM {
     GuestClock :: #import "std/guest_clock";
@@ -22,7 +22,7 @@ Context :: #import "kryon/app_context";
 }
 TextField :: #import "kryon/text_field";
 TextArea :: #import "kryon/text_area";
-#import, file "../habits_ui_types.zi";
+#import, file "../habits_ui_types.ts";
 #import "habit_model_types";
 #import "habit_calendar";
 #import "habit_schedule";

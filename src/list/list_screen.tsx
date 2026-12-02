@@ -1,5 +1,5 @@
 import * as ViewData from "../model/frames.zi";
-import * as Model from "./list_state.zi";
+import * as Model from "./list_state.ts";
 import { HABITS_SCREEN_HISTORY } from "habit_model_types";
 import { HABITS_LIST_NONE } from "../habits_types";
 import { Rectangle } from "kryon/geometry";

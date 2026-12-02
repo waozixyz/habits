@@ -1,4 +1,4 @@
-import * as Shared from "./surface.zi";
+import * as Shared from "./surface.ts";
 import { Rectangle } from "kryon/geometry";
 import { Color } from "kryon/drawing_props";
 import { ButtonEmphasis } from "kryon/control_props";

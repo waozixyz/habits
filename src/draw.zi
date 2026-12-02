@@ -1,4 +1,4 @@
-Records :: #import, file "host/habits_records.zi";
+Records :: #import, file "host/habits_records.ts";
 Frames :: #import, file "model/frames.zi";
 List :: #import, file "list/list_screen.tsx";
 Day :: #import, file "day/day_screen.tsx";
@@ -9,7 +9,7 @@ Statistics :: #import, file "statistics/statistics_screen.tsx";
 Shop :: #import, file "shop/shop_screen.tsx";
 ShopStatistics :: #import, file "shop/reward_statistics_screen.tsx";
 Guide :: #import, file "guide/guide_screen.tsx";
-Profile :: #import, file "profile/profile_state.zi";
+Profile :: #import, file "profile/profile_state.ts";
 Modal :: #import "kryon/modal";
 Box :: #import "kryon/tsx/box";
 Context :: #import "kryon/app_context";

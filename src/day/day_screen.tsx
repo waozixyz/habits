@@ -1,6 +1,6 @@
 import * as ViewData from "../model/frames.zi";
 import { ResolvedModal } from "kryon/tsx/modal";
-import * as Shared from "../shared/surface.zi";
+import * as Shared from "../shared/surface.ts";
 // A habit's day and the dialog that writes its entries. The day's screen
 // lists the day's entries, each with buttons that change or delete it and,
 // while a span runs, one that ends it, then the practice sessions linked to
@@ -8,10 +8,10 @@ import * as Shared from "../shared/surface.zi";
 // and a breathing session's rounds, each changed with the number pad or
 // deleted. A counting habit's count steps below them. The entry dialog asks
 // for an entry's time, or a span's start and end, and its questions.
-import * as Model from "./day_state.zi";
+import * as Model from "./day_state.ts";
 import * as Habit from "habit_model_types";
 import * as Habits from "../habits_types";
-import { HabitsAnswer, HabitsDayEntry, HabitsDayFrame, HabitsEntryFrame } from "../habits_ui_types.zi";
+import { HabitsAnswer, HabitsDayEntry, HabitsDayFrame, HabitsEntryFrame } from "../habits_ui_types.ts";
 import * as NativeButton from "kryon/button";
 import { ButtonEmphasis, ButtonTone } from "kryon/control_props";
 import { DarkenColor } from "kryon/drawing_props";

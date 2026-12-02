@@ -1,7 +1,7 @@
 import * as ViewData from "../model/frames.zi";
 import { ResolvedModal } from "kryon/tsx/modal";
 import * as Cards from "../shared/cards";
-import * as Shared from "../shared/surface.zi";
+import * as Shared from "../shared/surface.ts";
 // The habit shop: the coins the habits earned and the rewards the person
 // sets, each with its symbol and its price in coins, to spend them on. A
 // reward is added or changed in the form under the list; a tap on a
@@ -33,7 +33,7 @@ import {
     RewardIconLabelKey,
     RewardIconShape
 } from "reward_icons";
-import * as Model from "./shop_state.zi";
+import * as Model from "./shop_state.ts";
 
 export function RewardSymbol(icon: s32, bounds: Rectangle): void {
     const shop_state = Model.CurrentShop();

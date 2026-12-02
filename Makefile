@@ -3,8 +3,9 @@
 
 ZIRAN ?= ziran
 PACKAGE_FLAGS ?= --locked
+PACKAGE_LOOKUP_FLAGS = $(filter --locked --offline,$(PACKAGE_FLAGS))
 BUNDLE ?= $(abspath build/habits.zx)
-ZI2ZX ?= $(shell $(ZIRAN) pkg path ziran $(PACKAGE_FLAGS))/build/bin/zi2zx
+ZI2ZX ?= $(shell $(ZIRAN) pkg path ziran $(PACKAGE_LOOKUP_FLAGS))/build/bin/zi2zx
 SOURCES := $(shell rg --files src assets)
 ENTITY_PLATFORM := linux-x86_64-gnu
 CACHE := build/.ziran
@@ -27,7 +28,7 @@ WINDOW_ICON := build/icons/hicolor/256x256/apps/$(DESKTOP_APP_ID).png
 WEB_FAVICON_TARGETS := $(WEB_FAVICONS)/favicon-16x16.png $(WEB_FAVICONS)/favicon-32x32.png \
 	$(WEB_FAVICONS)/apple-touch-icon.png $(WEB_FAVICONS)/icon-192.png \
 	$(WEB_FAVICONS)/icon-512.png $(WEB_FAVICONS)/site.webmanifest
-BEHAVIOR_TESTS := $(patsubst tests/%.zi,$(CACHE)/tests/%.zx,$(wildcard tests/*_behavior.zi))
+BEHAVIOR_TESTS := $(patsubst tests/%.ts,$(CACHE)/tests/%.zx,$(wildcard tests/*_behavior.ts))
 
 .PHONY: build-bundle build-embedded build-desktop-entity native run-desktop-entity web test account-storage-test install-desktop validate-desktop clean
 
@@ -36,7 +37,7 @@ build-bundle: $(BUNDLE)
 $(BUNDLE): Makefile ziran.toml ziran.lock $(SOURCES)
 	mkdir -p $(dir $@) $(CACHE)
 	@set -eu; \
-		kryon=$$($(ZIRAN) pkg path kryon $(PACKAGE_FLAGS)); \
+		kryon=$$($(ZIRAN) pkg path kryon $(PACKAGE_LOOKUP_FLAGS)); \
 		atlas=$$(mktemp -d "$(CACHE)/kryon-icons.XXXXXXXX"); \
 		trap 'rm -rf -- "$$atlas"' EXIT; \
 		trap 'exit 1' HUP INT TERM; \
@@ -70,12 +71,12 @@ $(ENTITY_ASSETS)/habits.zx: Makefile ziran.toml ziran.lock $(SOURCES)
 
 $(ENTITY_ASSETS)/entity.zx: Makefile ziran.lock
 	@set -eu; \
-		descriptor=$$($(ZIRAN) pkg artifact entity:native-profile --platform $(ENTITY_PLATFORM) $(PACKAGE_FLAGS)); \
+		descriptor=$$($(ZIRAN) pkg artifact entity:native-profile --platform $(ENTITY_PLATFORM) $(PACKAGE_LOOKUP_FLAGS)); \
 		install -Dm644 "$$(dirname "$$descriptor")/entity.zx" "$@"
 
 $(ENTITY_ASSETS)/icons/ui.webp $(WEB_ICONS)/ui.webp: ziran.lock
 	@set -eu; \
-		kryon=$$($(ZIRAN) pkg path kryon $(PACKAGE_FLAGS)); \
+		kryon=$$($(ZIRAN) pkg path kryon $(PACKAGE_LOOKUP_FLAGS)); \
 		install -Dm644 "$$kryon/icons/ui.webp" "$@"
 
 $(ENTITY_ASSETS)/icons/app-icon.png: $(WINDOW_ICON)
@@ -118,10 +119,10 @@ account-storage-test: $(ACCOUNT_STORAGE_TEST)
 	env -u DISPLAY -u WAYLAND_DISPLAY -u XAUTHORITY -u DBUS_SESSION_BUS_ADDRESS \
 		HARMONY_DESKTOP_RECOVERY=0 $(ACCOUNT_STORAGE_TEST)
 
-$(ACCOUNT_STORAGE_TEST): tests/account_storage_test.zi Makefile ziran.toml ziran.lock $(SOURCES)
+$(ACCOUNT_STORAGE_TEST): tests/account_storage_test.ts Makefile ziran.toml ziran.lock $(SOURCES)
 	$(ZIRAN) build --project $(PACKAGE_FLAGS) --target=c --root tests \
-		--entry account_storage_test:main -o $(@D) tests/account_storage_test.zi
-	$(CC) -std=c11 -O0 -I$(@D) $(@D)/*.c -l:libsqlite3.so.0 -lm -o $@
+		--emit-main --entry account_storage_test:main -o $(@D) tests/account_storage_test.ts
+	$(CC) -std=c11 -O0 -I$(@D) $(@D)/*.c $(@D)/tests/account_storage_test.c -l:libsqlite3.so.0 -lm -o $@
 
 test: $(BEHAVIOR_TESTS)
 	@set -eu; for test in $(BEHAVIOR_TESTS); do \
@@ -140,7 +141,7 @@ $(CACHE)/tests/profile_picture_behavior.zx: TEST_BUNDLE_FLAGS := --module-path t
     --bind kryon__app_context:AppSupportsHost=profile_picture_behavior:AppSupportsHost \
     --bind kryon__app_context:AppServiceHost=profile_picture_behavior:AppServiceHost
 
-$(CACHE)/tests/%.zx: tests/%.zi Makefile ziran.toml ziran.lock $(SOURCES)
+$(CACHE)/tests/%.zx: tests/%.ts Makefile ziran.toml ziran.lock $(SOURCES)
 	mkdir -p $(dir $@)
 	$(ZIRAN) bundle --project $(PACKAGE_FLAGS) $(TEST_BUNDLE_FLAGS) --root tests --entry "$*:Answer" -o "$@" "$<"
 	touch "$@"
