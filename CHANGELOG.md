@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- Build with Ziran 0.10.6, and run the behaviour tests with the pinned toolchain.
+- Build with Ziran 0.10.7, and run the behaviour tests with the pinned toolchain.
 - List a habit's linked practices by name in their own editor section.
 - Show the practice and diary icons on linked habits in standalone Habits.
 - Sync standalone Habits with the account and show pending work in the overview progress bar.

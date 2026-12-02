@@ -10,7 +10,7 @@ tool = "kryon"
 
 [toolchain]
 git = "https://git.waozi.xyz/ziranlang/ziran.git"
-ref = "159e338e8c4fc946fcc4625d793e54e60ae65b64"
+ref = "f8e7d9c86bead3a0f778bbff5c2b4b15fc5227f1"
 
 [dependencies.crypto]
 git = "https://git.waozi.xyz/ziranlang/crypto.git"

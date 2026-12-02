@@ -220,8 +220,8 @@
     "name": "Habits"
   },
   "toolchain": {
-    "commit": "159e338e8c4fc946fcc4625d793e54e60ae65b64",
-    "ref": "159e338e8c4fc946fcc4625d793e54e60ae65b64",
+    "commit": "f8e7d9c86bead3a0f778bbff5c2b4b15fc5227f1",
+    "ref": "f8e7d9c86bead3a0f778bbff5c2b4b15fc5227f1",
     "url": "https://git.waozi.xyz/ziranlang/ziran.git"
   }
 }
