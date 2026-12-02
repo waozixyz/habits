@@ -32,7 +32,8 @@ pointer and nullable-reference fixes must land before further conversion.
   native checker. The equivalent unqualified form currently checks.
 - Keep checks scoped to their owning package, including during `ts2zi`.
 - Publish the required compiler fixes through Ziran's bootstrap gate, then
-  update only Habits' toolchain pin to the exact released revision. Never run
+  update only Habits' toolchain pin to that exact verified and pushed commit.
+  A public release is not required for development. Never run
   `ziran lock` or add a local toolchain override.
 
 ## Remaining Habits work
