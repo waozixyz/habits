@@ -1,63 +1,63 @@
 # Habits in TypeScript
 
 Move all authored Habits application and behavior-test code to TypeScript and
-TSX. The build runs `ts2zi`, checks the resulting Ziran, and lowers it to ZIR.
-Kryon uses that output for the standalone and embedded `.zx` bundles, native
-application, and web build. The same pipeline should work in Inner Breeze.
-The generic Ziran extension should show the TypeScript, Ziran, ZIR, and target
-outputs and point diagnostics to the authored TypeScript.
+TSX. Build through `ts2zi`, checked Ziran, ZIR and the requested target. Preserve
+standalone and Inner Breeze behavior and expose every stage in the generic
+Ziran extension with diagnostics pointing to the authored TypeScript.
 
 ## Current state
 
-Habits has 20 `.tsx` screens, 3 `.ts` modules, 49 `.zi` modules and 8 `.zi`
-behavior tests.
-The screens pass the Ziran 0.10.x TypeScript checker without `nativeInit`:
-components take partial native props as JSX, and records built outside JSX
-are complete literals. Habits pins Ziran 0.10.5 with Kryon, Plot and Entity
-revisions whose TSX adapters take `NativeSlice` props, so `ziran check
---project` runs ts2zi lowering on every screen.
+The source tree contains 12 `.ts` modules, 20 `.tsx` screens and 50 `.zi` files.
+The latter comprise 42 module roots and eight loaded frame fragments. All nine
+tests still use Ziran: eight behavior tests and the account-storage test.
+The locked toolchain is Ziran 0.10.7 at
+`f8e7d9c86bead3a0f778bbff5c2b4b15fc5227f1`.
 
-`ziran build --target=ts` lowers checked LIR into a byte-level TypeScript
-runtime, so its output cannot become authored Habits code. Conversion uses a
-new zi2ts mode that writes the native TypeScript dialect from checked ZIR, as
-`zi2go` writes Go. It is developed in the Ziran checkout and lands through
-the Ziran gate. `list/layout`, `shared/coin_color` and `model/rules` are
-converted with it; all three reproduce byte-identically through `ts2zi` and
-back. 34 of the 52 original modules export today. Ziran master adds the
-spellings they use (module constants, `NativeArray<T, N>`, numeric enums,
-`nativeZero<T>()`, `ProgramExport`, `nativeDefined`, `try/finally` for
-`defer` and `NativePtr<T>`), and Habits checks them after the next Ziran
-release.
+The private checked-source exporter survey handles 40 of the 42 remaining
+module roots. `document_store` and `host/habits_endpoints` require generic
+procedure export. Successful export alone does not establish correctness;
+pointer and nullable-reference fixes must land before further conversion.
 
-## Ziran work before conversion
+## Compiler work
 
-- Spellings for an empty borrowed slice, which blocks 10 modules, and for
-  borrowing an array or `Vec` element in place.
-- The exporter: `NativePtr<T>` record fields and globals.
-- Saving checked IR for generic procedures with default arguments is fixed
-  in 0.10.5. `DocumentRecords`, `HabitsConnectServices` and the standalone
-  Entity `Host` pass records of procedures across the host boundary and stay
-  out of TypeScript exports.
+- Gate the prepared pointer dialect changes upstream: shared conservative
+  nullability classification for declarations and source, borrowed places,
+  exact module selection, checked enum aliases and lossless raw strings.
+- Gate the prepared `ts2zi` callable and structural generic constraints.
+- Add checked symbolic generic requirements and preserve them in saved IR.
+  Export callback signatures and dependent pool fields from that metadata,
+  retaining declared type relationships. Do not infer them from concrete
+  specializations or unchecked source text.
+- Fix qualified generic fields such as `Vectors.Vec(WireGroup(T))` in the
+  native checker. The equivalent unqualified form currently checks.
+- Keep checks scoped to their owning package, including during `ts2zi`.
+- Publish the required compiler fixes through Ziran's bootstrap gate, then
+  update only Habits' toolchain pin to the exact released revision. Never run
+  `ziran lock` or add a local toolchain override.
 
-## Habits work
+## Remaining Habits work
 
-1. Give the `model/frames.zi` family explicit imports for the package-scope
-   names it uses (`HABIT_*` capacities, `FrameText`, the frame records), and
-   move its top-level `#if` declarations into the package configuration.
-   Have `AppTextFromCString` take a byte slice instead of a pointer and
-   length.
-2. Convert in groups as the exporter covers them: the habit rules and
-   models, then frame and screen state, and last the endpoints, document
-   store, entry points, locale catalog and behavior tests.
+1. Finish the pending locale and incremental-build cleanup. Author the locale
+   catalog in TypeScript, remove Python generation, preserve all locale keys
+   and translations, and validate the Inner Breeze translation consumer.
+2. Convert the remaining habit rules and models, then the loaded frame family
+   and screen state, then services, document storage, entry points and tests.
+   Use `zi2ts` output and fix converter failures upstream. Resolve package
+   imports and conditional declarations without changing their behavior.
+3. Verify source roundtrips and behavior for each group with the locked tools.
+   Run locale validation, `make test`, the account-storage test,
+   `make build-bundle`, `make build-embedded`, `make native` and `make web`.
+   Coordinate private-display standalone and embedded checks on Alpha.
+4. Commit and push each verified milestone. Report local tests separately
+   from Gitea Actions, read the pushed revision's CI result without waiting
+   for CI, and keep build, install and release status distinct.
+5. Verify the generic extension's Run/Inspect view shows TypeScript → Ziran →
+   ZIR → target for both standalone and embedded builds. Report any compiler
+   or extension gap upstream with its exact reproduction.
 
-Keep module and export names (the package's `[exports]` upstream contract),
-`HabitsMain` and `CanvasAppMain`, action codes, service endpoints, document
-keys, serialized field values, the locale key Inner Breeze passes by name
-(`habit_link_diary`), conditional builds (`KRYON_HOSTED_UI`, `PLATFORM_WEB`),
-fixed-size arrays and enum values stable.
-After each group, run locale validation, `make test`, `make build-bundle`,
-`make build-embedded`, `make native`, and `make web` with the locked
-toolchain, check standalone and embedded Habits on a private display, and
-confirm Gitea CI on the pushed revision. The last group must build through
-`ts2zi` from a clean export and expose the same host interfaces and data to
-Inner Breeze.
+Keep package export module names, exported names (`HabitsMain`,
+`CanvasAppMain`), action codes, service endpoints, document keys, serialized
+fields, locale keys including `habit_link_diary`, conditional builds
+(`KRYON_HOSTED_UI`, `PLATFORM_WEB`), fixed-size arrays and enum values stable.
+The final tree must contain no authored application or test `.zi` files and
+must preserve the same host interfaces and data when embedded in Inner Breeze.
