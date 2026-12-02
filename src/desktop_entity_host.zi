@@ -17,7 +17,7 @@ EntityModel :: #import "entity/model";
 EntityRecords :: #import "entity/entity_records";
 AccountSync :: #import, file "host/habits_account_sync.zi";
 Guest :: #import "std/guest_host";
-Catalog :: #import, file "locale/catalog.zi";
+Catalog :: #import, file "locale/catalog.ts";
 Nav :: #import, file "standalone_entity/nav.tsx";
 Plot :: #import "plot/band_chart_host";
 libc :: #system_library "libc";

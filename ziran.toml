@@ -10,7 +10,7 @@ tool = "kryon"
 
 [toolchain]
 git = "https://git.waozi.xyz/ziranlang/ziran.git"
-ref = "f8e7d9c86bead3a0f778bbff5c2b4b15fc5227f1"
+ref = "8adf49224089f3bb7b0104b3d439290c134862cc"
 
 [dependencies.crypto]
 git = "https://git.waozi.xyz/ziranlang/crypto.git"
@@ -40,15 +40,15 @@ habits_sql_records = "src/host/habits_sql_records.zi"
 habit_sync_apply = "src/host/habit_sync_apply.zi"
 habit_sync_sql = "src/host/habit_sync_sql.zi"
 habit_answer_stats = "src/habit/habit_answer_stats.zi"
-habit_calendar = "src/habit/habit_calendar.zi"
+habit_calendar = "src/habit/habit_calendar.ts"
 habit_changes = "src/habit/habit_changes.zi"
 habit_coins = "src/habit/habit_coins.ts"
 habit_date = "src/habit/habit_date.ts"
-habit_days = "src/habit/habit_days.zi"
+habit_days = "src/habit/habit_days.ts"
 habit_icons = "src/habit/habit_icons.ts"
-habit_model_types = "src/habit/habit_model_types.zi"
+habit_model_types = "src/habit/habit_model_types.ts"
 habit_questions = "src/habit/habit_questions.ts"
-habit_schedule = "src/habit/habit_schedule.zi"
+habit_schedule = "src/habit/habit_schedule.ts"
 reward_icons = "src/habit/reward_icons.ts"
 
 [tool.kryon]

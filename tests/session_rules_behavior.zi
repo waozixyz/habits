@@ -1,4 +1,4 @@
-#import, file "../src/habit/habit_session_rules.zi";
+#import, file "../src/habit/habit_session_rules.ts";
 
 #program_export
 Answer :: () -> s32 {

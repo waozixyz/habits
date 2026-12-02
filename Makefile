@@ -1,4 +1,5 @@
 .DEFAULT_GOAL := build-bundle
+.DELETE_ON_ERROR:
 
 ZIRAN ?= ziran
 PACKAGE_FLAGS ?= --locked
@@ -8,7 +9,12 @@ SOURCES := $(shell rg --files src assets)
 ENTITY_PLATFORM := linux-x86_64-gnu
 CACHE := build/.ziran
 ENTITY_ASSETS := $(CACHE)/desktop-entity-assets
+ENTITY_STAGE := $(ENTITY_ASSETS)/habits.zx $(ENTITY_ASSETS)/entity.zx \
+	$(ENTITY_ASSETS)/icons/ui.webp $(ENTITY_ASSETS)/icons/app-icon.png
+DESKTOP_ENTITY := build/Habits-desktop_entity
+WEB_PAGE := build/Habits-web.html
 WEB_ICONS := $(CACHE)/web-assets/icons
+ACCOUNT_STORAGE_TEST := $(CACHE)/account-storage-test/run
 WEB_FAVICONS := build/web-icons
 MAGICK ?= magick
 ICON_MASTER := assets/habits/icon.png
@@ -23,16 +29,11 @@ WEB_FAVICON_TARGETS := $(WEB_FAVICONS)/favicon-16x16.png $(WEB_FAVICONS)/favicon
 	$(WEB_FAVICONS)/icon-512.png $(WEB_FAVICONS)/site.webmanifest
 BEHAVIOR_TESTS := $(patsubst tests/%.zi,$(CACHE)/tests/%.zx,$(wildcard tests/*_behavior.zi))
 
-.PHONY: build-bundle build-embedded build-desktop-entity native run-desktop-entity web test locales locale-check install-desktop validate-desktop clean
-locales:
-	python3 scripts/generate-locales.py
-
-locale-check:
-	python3 scripts/generate-locales.py --check
+.PHONY: build-bundle build-embedded build-desktop-entity native run-desktop-entity web test account-storage-test install-desktop validate-desktop clean
 
 build-bundle: $(BUNDLE)
 
-$(BUNDLE): Makefile ziran.toml ziran.lock $(SOURCES) | locale-check
+$(BUNDLE): Makefile ziran.toml ziran.lock $(SOURCES)
 	mkdir -p $(dir $@) $(CACHE)
 	@set -eu; \
 		kryon=$$($(ZIRAN) pkg path kryon $(PACKAGE_FLAGS)); \
@@ -41,45 +42,54 @@ $(BUNDLE): Makefile ziran.toml ziran.lock $(SOURCES) | locale-check
 		trap 'exit 1' HUP INT TERM; \
 		cp "$$kryon/icons/ui.webp" "$$atlas/ui.webp"; \
 		$(ZIRAN) bundle --project $(PACKAGE_FLAGS) --root src --entry app:main \
-			--asset-dir assets=assets --asset-dir "icons=$$atlas" -o "$@" src/app.tsx
+			--asset-dir assets=assets --asset-dir "icons=$$atlas" -o "$@" src/app.tsx; \
+		touch "$@"
 
 build-embedded: build/habits-embedded.zx
 
-build/habits-embedded.zx: Makefile ziran.toml ziran.lock $(SOURCES) | locale-check
+build/habits-embedded.zx: Makefile ziran.toml ziran.lock $(SOURCES)
 	mkdir -p $(dir $@)
 	$(ZIRAN) bundle --project $(PACKAGE_FLAGS) --define KRYON_HOSTED_UI \
 		--root src --entry embedded:main --asset-dir assets=assets -o "$@" src/embedded.ts
+	touch "$@"
 
 native: build-desktop-entity
 
-build-desktop-entity: locale-check $(WINDOW_ICON)
-	mkdir -p $(ENTITY_ASSETS)
-	@set -eu; \
-		descriptor=$$($(ZIRAN) pkg artifact entity:native-profile --platform $(ENTITY_PLATFORM) $(PACKAGE_FLAGS)); \
-		kryon=$$($(ZIRAN) pkg path kryon $(PACKAGE_FLAGS)); \
-		stage=$$(mktemp -d "$(ENTITY_ASSETS)/.stage.XXXXXXXX"); \
-		trap 'rm -rf -- "$$stage"' EXIT; \
-		trap 'exit 1' HUP INT TERM; \
-		$(ZIRAN) bundle --project --offline $(PACKAGE_FLAGS) --define KRYON_HOSTED_UI \
-			--root src --entry guest:main --asset-dir assets=assets \
-			-o "$$stage/habits.zx" src/standalone_entity/guest.ts; \
-		cp "$$(dirname "$$descriptor")/entity.zx" "$$stage/entity.zx"; \
-		mkdir -p "$(ENTITY_ASSETS)/icons"; \
-		cp "$$kryon/icons/ui.webp" "$(ENTITY_ASSETS)/icons/ui.webp"; \
-		cp "$(WINDOW_ICON)" "$(ENTITY_ASSETS)/icons/app-icon.png"; \
-		mv "$$stage/habits.zx" "$$stage/entity.zx" "$(ENTITY_ASSETS)/"
+build-desktop-entity: $(DESKTOP_ENTITY)
+
+$(DESKTOP_ENTITY): $(ENTITY_STAGE) Makefile ziran.toml ziran.lock $(SOURCES)
 	LDLIBS="$(LDLIBS) -l:libgtk-3.so.0 -l:libgdk-3.so.0 -l:libsqlite3.so.0" \
 		$(ZIRAN) tool kryon build --profile desktop_entity $(PACKAGE_FLAGS)
+	touch "$@"
+
+$(ENTITY_ASSETS)/habits.zx: Makefile ziran.toml ziran.lock $(SOURCES)
+	mkdir -p $(@D)
+	$(ZIRAN) bundle --project --offline $(PACKAGE_FLAGS) --define KRYON_HOSTED_UI \
+		--root src --entry guest:main --asset-dir assets=assets -o "$@" src/standalone_entity/guest.ts
+	touch "$@"
+
+$(ENTITY_ASSETS)/entity.zx: Makefile ziran.lock
+	@set -eu; \
+		descriptor=$$($(ZIRAN) pkg artifact entity:native-profile --platform $(ENTITY_PLATFORM) $(PACKAGE_FLAGS)); \
+		install -Dm644 "$$(dirname "$$descriptor")/entity.zx" "$@"
+
+$(ENTITY_ASSETS)/icons/ui.webp $(WEB_ICONS)/ui.webp: ziran.lock
+	@set -eu; \
+		kryon=$$($(ZIRAN) pkg path kryon $(PACKAGE_FLAGS)); \
+		install -Dm644 "$$kryon/icons/ui.webp" "$@"
+
+$(ENTITY_ASSETS)/icons/app-icon.png: $(WINDOW_ICON)
+	install -Dm644 "$<" "$@"
 
 run-desktop-entity: build-desktop-entity
-	./build/Habits-desktop_entity
+	./$(DESKTOP_ENTITY)
 
-web: locale-check $(WEB_FAVICON_TARGETS)
-	mkdir -p $(WEB_ICONS)
-	kryon=$$($(ZIRAN) pkg path kryon $(PACKAGE_FLAGS)) && cp "$$kryon/icons/ui.webp" "$(WEB_ICONS)/ui.webp"
+web: $(WEB_PAGE) $(WEB_FAVICON_TARGETS)
+
+$(WEB_PAGE): $(WEB_ICONS)/ui.webp Makefile ziran.toml ziran.lock $(SOURCES)
 	$(ZIRAN) tool kryon build --profile web $(PACKAGE_FLAGS)
 	@set -eu; \
-		page="build/Habits-web.html"; \
+		page="$@"; \
 		test -f "$$page"; \
 		if ! grep -aFq 'href="web-icons/site.webmanifest"' "$$page"; then \
 			title="<title>Habits</title>"; \
@@ -102,17 +112,18 @@ web: locale-check $(WEB_FAVICON_TARGETS)
 			mv -f "$$updated" "$$page"; \
 			trap - EXIT; \
 		fi
+	touch "$@"
 
-.PHONY: account-storage-test
-account-storage-test:
-	$(ZIRAN) build --project $(PACKAGE_FLAGS) --target=c --root tests \
-		--entry account_storage_test:main -o $(CACHE)/account-storage-test tests/account_storage_test.zi
-	$(CC) -std=c11 -O0 -I$(CACHE)/account-storage-test $(CACHE)/account-storage-test/*.c \
-		-l:libsqlite3.so.0 -lm -o $(CACHE)/account-storage-test/run
+account-storage-test: $(ACCOUNT_STORAGE_TEST)
 	env -u DISPLAY -u WAYLAND_DISPLAY -u XAUTHORITY -u DBUS_SESSION_BUS_ADDRESS \
-		HARMONY_DESKTOP_RECOVERY=0 $(CACHE)/account-storage-test/run
+		HARMONY_DESKTOP_RECOVERY=0 $(ACCOUNT_STORAGE_TEST)
 
-test: locale-check $(BEHAVIOR_TESTS)
+$(ACCOUNT_STORAGE_TEST): tests/account_storage_test.zi Makefile ziran.toml ziran.lock $(SOURCES)
+	$(ZIRAN) build --project $(PACKAGE_FLAGS) --target=c --root tests \
+		--entry account_storage_test:main -o $(@D) tests/account_storage_test.zi
+	$(CC) -std=c11 -O0 -I$(@D) $(@D)/*.c -l:libsqlite3.so.0 -lm -o $@
+
+test: $(BEHAVIOR_TESTS)
 	@set -eu; for test in $(BEHAVIOR_TESTS); do \
 		result=$$($(ZI2ZX) run "$$test"); \
 		if [ "$$result" != 42 ]; then \
@@ -132,6 +143,7 @@ $(CACHE)/tests/profile_picture_behavior.zx: TEST_BUNDLE_FLAGS := --module-path t
 $(CACHE)/tests/%.zx: tests/%.zi Makefile ziran.toml ziran.lock $(SOURCES)
 	mkdir -p $(dir $@)
 	$(ZIRAN) bundle --project $(PACKAGE_FLAGS) $(TEST_BUNDLE_FLAGS) --root tests --entry "$*:Answer" -o "$@" "$<"
+	touch "$@"
 
 # Desktop and web icons derive from the selected master at build time.
 build/icons/hicolor/%/apps/$(DESKTOP_APP_ID).png: $(ICON_MASTER) Makefile

@@ -1,5 +1,5 @@
 Records :: #import, file "../host/habits_records.zi";
-Catalog :: #import, file "../locale/catalog.zi";
+Catalog :: #import, file "../locale/catalog.ts";
 #if TARGET == .ZX || TARGET == .WASM {
     GuestClock :: #import "std/guest_clock";
 } else {

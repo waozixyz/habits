@@ -19,8 +19,6 @@ jobs:
       - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
         with:
           persist-credentials: false
-      - name: Verify locale files and generated catalog
-        run: python3 scripts/generate-locales.py --check
       - name: Set up the locked Ziran toolchain and package cache
         id: ziran
         uses: https://git.waozi.xyz/ziranlang/ziran/.github/actions/setup@d1be84017b5eee838b53056e2c1e4a874dd3bd44
