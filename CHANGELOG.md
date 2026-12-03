@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Align the profile and chart packages with the public AVIF static bridge.
+
 - Keep the web app running when Escape dismisses its tutorial or navigates back.
 - Check desktop, embedded and web TypeScript with their own native declarations, and keep component results typed in the editor.
 - Align Kryon, Entity and Plot with the compiler fixes for native pointer lifetimes.

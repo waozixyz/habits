@@ -20,16 +20,16 @@ TypeScript. Adopt exporter output without handwritten replacements.
   inactive branches already discarded by the configured checked graph. Do not
   weaken brands, waive checks, introduce facades or combine target snapshots.
 
-The upstream `codex-ziran-authored-conditions` task owns source preservation.
+The upstream `codex-ziran-whats-the-curernt-stat-of-ziran` task owns authored
+source preservation and the checked conversion pipeline.
 Adopt further compiler milestones through normal selective updates after their
 full upstream gates. Never run `ziran lock` or create a local toolchain override.
 Keep generated maps and IR paired with the exact toolchain that wrote them.
 
 ## Open verification and publication
 
-- Coordinate a normal exact Breeze dependency update and fresh embedded GUI
-  verification for the adopted 34 application and nine test conversions. Preserve
-  the separate Breeze work.
+- After the final conversions, coordinate a normal exact Breeze dependency update
+  and fresh embedded GUI verification. Preserve the separate Breeze work.
 - After the remaining conversions, run every existing behavior and account-storage
   test, standalone and embedded bundles, native desktop and web builds, incremental
   verification and private-display standalone and embedding checks.
