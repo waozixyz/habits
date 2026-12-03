@@ -18,11 +18,11 @@ ref = "b650c1444b99a672d78b5c1a54f7026b345c1dfe"
 
 [dependencies.entity]
 git = "https://git.waozi.xyz/waozi/entity.git"
-ref = "1b90ec3e56e23856687ba43023842a81eb43999e"
+ref = "55ab5158e3848a06096bc1bd932cc925562c348a"
 
 [dependencies.kryon]
 git = "https://git.waozi.xyz/kryonlabs/kryon.git"
-ref = "b079748e437290a704efb71f13a89b8e6a983399"
+ref = "918c94d743d18d03d32704c17c17bf2c62d9811e"
 
 [dependencies.mingcute]
 git = "https://github.com/kryonlabs/mingcute.git"
@@ -30,7 +30,7 @@ ref = "9cc6872f75447c3a24c16764f9829d0f58751cb0"
 
 [dependencies.plot]
 git = "https://git.waozi.xyz/kryonlabs/plot.git"
-ref = "79bf518b82d38c3f711bec06f09449f4e780c0bb"
+ref = "c03965e9ac2be5e5db419924918246fcafb2c758"
 
 [exports]
 embedded = "src/embedded.ts"

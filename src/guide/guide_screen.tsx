@@ -28,7 +28,7 @@ export function DrawGuide(): void {
             bounds: layout.panel,
             view_width: s32(frame.viewport.x + frame.viewport.width),
             view_height: s32(frame.viewport.y + frame.viewport.height),
-            dismiss_disabled: true
+            outside_dismiss_disabled: true
         }),
     });
     if (overlay.node < 0n || overlay.panel_node < 0n) {
@@ -104,7 +104,7 @@ export function DrawGuide(): void {
     }), });
     End(frame.session);
     let key = Frames.GuideKey();
-    if (close || key === 1n) {
+    if (close || overlay.closed || key === 1n) {
         Frames.DismissGuide();
     } else if (previous || key === 2n) {
         Frames.PreviousGuide();
