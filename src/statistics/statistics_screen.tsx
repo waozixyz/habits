@@ -28,6 +28,8 @@ import { Text } from "kryon/tsx/text";
 import { BandChart } from "plot/tsx/band_chart";
 import { BandChartPlotBoundsForWidth } from "plot/band_chart";
 import { BandChartProps } from "plot/band_chart_props";
+import * as NativeButton from "kryon/button";
+import * as NativeCheckbox from "kryon/checkbox";
 
 function Card(x: s32, y: s32, width: s32, height: s32): void {
     const stats_state = Model.CurrentStatistics();
@@ -284,9 +286,9 @@ function CompletionTrend(chart_index: s32, x: s32, y: s32, width: s32): void {
             stats_state.color
         );
         if (
-            <Button
-                session={stats_state.session}
-                props={{
+            Button({
+                session: stats_state.session,
+                props: nativeInit<NativeButton.Props>({
                     id: 6100000n + -chart_index * Model.STATS_DAYS + slot,
                     bounds: Shared.Bounds(
                         point_x - Model.Scale(8n),
@@ -297,8 +299,8 @@ function CompletionTrend(chart_index: s32, x: s32, y: s32, width: s32): void {
                     label: point.label,
                     invisible: true,
                     disabled: stats_state.modal_active
-                }}
-            />
+                }),
+            })
         ) {
             Model.SelectChartSlot(chart_index, slot);
         }
@@ -379,9 +381,9 @@ function CompletionTrends(x: s32, y: s32, width: s32): void {
     }
     let selected = Model.trend_selected_habit;
     let pointer = SamplePointer();
-    let choose = <Button
-        session={stats_state.session}
-        props={{
+    let choose = Button({
+        session: stats_state.session,
+        props: nativeInit<NativeButton.Props>({
             id: 6100000n,
             bounds: Shared.Bounds(
                 left - Model.Scale(8n),
@@ -392,8 +394,8 @@ function CompletionTrends(x: s32, y: s32, width: s32): void {
             label: Model.Locale("stats_answers_title"),
             invisible: true,
             disabled: stats_state.modal_active
-        }}
-    />;
+        }),
+    });
     let nearest_distance = float32(Model.Scale(14n) * Model.Scale(14n));
     let nearest_series: s32 = s32(-1n);
     let nearest_point: s32 = s32(-1n);
@@ -426,16 +428,16 @@ function CompletionTrends(x: s32, y: s32, width: s32): void {
                 radius: float32(Model.Scale(8n))
             }}
         />;
-        const visibility = <Checkbox
-            session={stats_state.session}
-            props={{
+        const visibility = Checkbox({
+            session: stats_state.session,
+            props: nativeInit<NativeCheckbox.Props>({
                 id: 6101000n + index,
                 bounds: Shared.Bounds(entry_x + legend_inset, entry_y, entry_width - legend_inset * 2n, entry_height),
                 label: chart.title,
                 checked: chart.shown,
                 disabled: stats_state.modal_active
-            }}
-        />;
+            }),
+        });
         if (visibility.changed) {
             stats_state.action = HABITS_STATS_TOGGLE_TREND + index;
             if (!visibility.checked && Model.trend_selected_habit === index) {
@@ -701,9 +703,9 @@ function HoldRange(x: s32, y: s32, width: s32): void {
         let segment_x = x + index * segment;
         let segment_width = index === 1n ? x + width - segment_x : segment;
         if (
-            <Button
-                session={stats_state.session}
-                props={{
+            Button({
+                session: stats_state.session,
+                props: nativeInit<NativeButton.Props>({
                     id: 24700n + index,
                     bounds: Shared.Bounds(segment_x, y, segment_width, Model.Scale(34n)),
                     label: nativeAt(labels, index),
@@ -714,8 +716,8 @@ function HoldRange(x: s32, y: s32, width: s32): void {
                     emphasis: ButtonEmphasis.ButtonEmphasisSoft,
                     selected: index === selected,
                     disabled: stats_state.modal_active
-                }}
-            /> &&
+                }),
+            }) &&
             selected !== index
         ) {
             stats_state.hold_days = nativeAt(values, index);
@@ -1361,9 +1363,9 @@ export function HabitsStatsView(): void {
     if (viewport_height < 0n) {
         viewport_height = 0n;
     }
-    const scrolled = <Scroll
-        session={stats_state.session}
-        props={{
+    const scrolled = Scroll({
+        session: stats_state.session,
+        props: nativeInit<NativeScroll.Props>({
             key: NativeLayout.KeyHash("habits/statistics/scroll"),
             bounds: Shared.Bounds(
                 0n,
@@ -1373,13 +1375,13 @@ export function HabitsStatsView(): void {
             ),
             content_height: Model.ContentHeight(width),
             scroll_offset: stats_state.scroll
-        }}
-        children={(scrolled: NativeScroll.ScrollResult): void => {
+        }),
+        children: (scrolled: NativeScroll.ScrollResult): void => {
             const stats_state = Model.CurrentStatistics();
             stats_state.scroll = scrolled.scroll_offset;
             Content(x, s32(scrolled.content.y) + Model.Scale(8n), width);
-        }}
-    />;
+        },
+    });
     if (!scrolled.opened) {
         stats_state.scroll = scrolled.scroll_offset;
     }

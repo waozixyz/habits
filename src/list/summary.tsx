@@ -11,6 +11,7 @@ import { SvgIcon } from "kryon/tsx/svg_icon";
 import { Text } from "kryon/tsx/text";
 import * as NativeShopIcon from "mingcute/mingcute_regular_shop";
 import { Fill, CoinAmount } from "./visuals";
+import * as NativeButton from "kryon/button";
 
 export function DrawHabitsSummary(x: s32, y: s32, width: s32): s32 {
     const list_state = Model.CurrentList();
@@ -91,9 +92,9 @@ export function DrawHabitsSummary(x: s32, y: s32, width: s32): s32 {
     />;
     if (standalone && width > profile_size + gap) {
         if (
-            <Button
-                session={list_state.session}
-                props={{
+            Button({
+                session: list_state.session,
+                props: nativeInit<NativeButton.Props>({
                     id: 83200n,
                     key: u64(83200n),
                     bounds: Shared.Bounds(x + width - profile_size, header_y, profile_size, profile_size),
@@ -104,16 +105,16 @@ export function DrawHabitsSummary(x: s32, y: s32, width: s32): s32 {
                     icon_type: s32(IconType.IconProfile),
                     image: Profile.picture,
                     disabled: list_state.modal_active || Profile.open_problem !== ""
-                }}
-            />
+                }),
+            })
         ) {
             Profile.RequestOpen();
         }
     }
     if (
-        <Button
-            session={list_state.session}
-            props={{
+        Button({
+            session: list_state.session,
+            props: nativeInit<NativeButton.Props>({
                 id: 4100n,
                 bounds: Shared.Bounds(actions_right - add_width, header_y, add_width, button_height),
                 label: add_label,
@@ -121,31 +122,31 @@ export function DrawHabitsSummary(x: s32, y: s32, width: s32): s32 {
                 emphasis: ButtonEmphasis.ButtonEmphasisFilled,
                 pill: true,
                 disabled: list_state.modal_active || list_state.records_loading || Model.row_count >= list_state.habit_limit
-            }}
-        />
+            }),
+        })
     ) {
         Model.Ask(HABITS_LIST_ADD, -1n, 0n);
         return 0n;
     }
     if (
-        <Button
-            session={list_state.session}
-            props={{
+        Button({
+            session: list_state.session,
+            props: nativeInit<NativeButton.Props>({
                 id: 4120n,
                 bounds: Shared.Bounds(shop_x, action_y, shop_right - shop_x, action_size),
                 label: Model.Locale("shop_button"),
                 invisible: true,
                 disabled: list_state.modal_active || list_state.records_loading
-            }}
-        />
+            }),
+        })
     ) {
         Model.Ask(HABITS_LIST_SHOP, -1n, 0n);
         return 0n;
     }
     if (
-        <Button
-            session={list_state.session}
-            props={{
+        Button({
+            session: list_state.session,
+            props: nativeInit<NativeButton.Props>({
                 id: 4121n,
                 bounds: Shared.Bounds(statistics_x, action_y, action_size, action_size),
                 label: Model.Locale("statistics_title"),
@@ -154,8 +155,8 @@ export function DrawHabitsSummary(x: s32, y: s32, width: s32): s32 {
                 tone: ButtonTone.ButtonToneNeutral,
                 emphasis: ButtonEmphasis.ButtonEmphasisGhost,
                 disabled: list_state.modal_active || list_state.records_loading
-            }}
-        />
+            }),
+        })
     ) {
         Model.Ask(HABITS_LIST_ALL_STATISTICS, -1n, 0n);
         return 0n;

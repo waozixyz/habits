@@ -12,6 +12,7 @@ import { SvgIcon } from "kryon/tsx/svg_icon";
 import { Text } from "kryon/tsx/text";
 import { WidgetPaletteRestore, WidgetPaletteUse } from "kryon/widget_palette";
 import { Circle } from "./visuals";
+import * as NativePress from "kryon/press";
 
 export function HabitIcon(index: s32, bounds: Rectangle): void {
     const list_state = Model.CurrentList();
@@ -168,16 +169,16 @@ export function DayCell(
     let state = Model.Day(index, day);
     let shown = state.planned || state.complete || state.count > 0n || state.running;
     let id = 5200000n + index * 16n + column;
-    let press = <Press
-        session={list_state.session}
-        props={{
+    let press = Press({
+        session: list_state.session,
+        props: nativeInit<NativePress.Props>({
             key: u64(id),
             id: id,
             bounds: bounds,
             now: list_state.now,
             disabled: list_state.modal_active || !shown
-        }}
-    />;
+        }),
+    });
     if (first_active && column === 0n) {
         list_state.first_day = bounds;
     }

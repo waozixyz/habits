@@ -10,6 +10,7 @@ import { Button } from "kryon/tsx/button";
 import { SvgIcon } from "kryon/tsx/svg_icon";
 import { Text } from "kryon/tsx/text";
 import * as CoinIcon from "mingcute/mingcute_filled_copper_coin";
+import * as NativeButton from "kryon/button";
 
 export function CoinAmount(
     surface: Shared.Surface,
@@ -142,9 +143,9 @@ export function PageHeader(
         Shared.SurfaceScale(surface, 42n)
     );
     if (
-        <Button
-            session={surface.session}
-            props={{
+        Button({
+            session: surface.session,
+            props: nativeInit<NativeButton.Props>({
                 id: id,
                 bounds: back_bounds,
                 label: back,
@@ -152,8 +153,8 @@ export function PageHeader(
                 icon_type: s32(IconType.IconLeft),
                 fit_content: true,
                 disabled: surface.modal_active
-            }}
-        />
+            }),
+        })
     ) {
         return -1n;
     }

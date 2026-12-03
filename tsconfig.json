@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "preserve",
+    "allowImportingTsExtensions": true,
+    "allowArbitraryExtensions": true
+  },
+  "files": [],
+  "references": [
+    { "path": "./build/.ziran/types/tsconfig.ziran.json" }
+  ]
+}

@@ -8,8 +8,9 @@ import { TextAlign } from "kryon/text_align";
 import { Button } from "kryon/tsx/button";
 import { SvgIcon } from "kryon/tsx/svg_icon";
 import { Text } from "kryon/tsx/text";
-import { Fill, Outline, PressButton } from "./visuals";
+import { Fill, Outline, PressButton, PressButtonProps } from "./visuals";
 import { HabitIcon } from "./marks";
+import * as NativeButton from "kryon/button";
 
 function Grip(bounds: Rectangle): void {
     const list_state = Model.CurrentList();
@@ -62,18 +63,18 @@ export function DeactivatedRow(index: s32, bounds: Rectangle): void {
     const list_state = Model.CurrentList();
     let touch = Model.RowTouch(bounds);
     let lifted = list_state.dragging && list_state.drag_habit === index && list_state.drag_lifted;
-    let press = <PressButton
-        face={{
+    let press = PressButton(nativeInit<PressButtonProps>({
+        face: {
             bounds: touch,
             tone: ButtonTone.ButtonToneNeutral,
             emphasis: ButtonEmphasis.ButtonEmphasisGhost
-        }}
-        press={{
+        },
+        press: {
             id: 4900n + index,
             hold_seconds: Model.LIST_CARD_HOLD_SECONDS,
             capture: !list_state.touch || lifted
-        }}
-    />;
+        },
+    }));
     Model.RowDrag(index, touch, press);
     DragFace(index, bounds);
 }
@@ -82,9 +83,9 @@ export function InactiveHeader(bounds: Rectangle, count: s32, pad: s32): void {
     const list_state = Model.CurrentList();
     let open = list_state.show_deactivated;
     if (
-        <Button
-            session={list_state.session}
-            props={{
+        Button({
+            session: list_state.session,
+            props: nativeInit<NativeButton.Props>({
                 id: 4110n,
                 bounds: Model.RowTouch(bounds),
                 label: Model.Filled(Model.Locale("inactive_section"), count, 0n),
@@ -92,8 +93,8 @@ export function InactiveHeader(bounds: Rectangle, count: s32, pad: s32): void {
                 tone: ButtonTone.ButtonToneNeutral,
                 emphasis: ButtonEmphasis.ButtonEmphasisGhost,
                 disabled: list_state.modal_active
-            }}
-        />
+            }),
+        })
     ) {
         list_state.show_deactivated = !open;
         list_state.save = true;

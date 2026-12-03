@@ -10,7 +10,7 @@ tool = "kryon"
 
 [toolchain]
 git = "https://git.waozi.xyz/ziranlang/ziran.git"
-ref = "ad5d36a38e4a2b70a09e0aa8fdefef278e1e9162"
+ref = "858bf1028c367ef46f60c868285b6248a5a434de"
 
 [dependencies.crypto]
 git = "https://git.waozi.xyz/ziranlang/crypto.git"
@@ -78,3 +78,32 @@ preload = "build/.ziran/web-assets/icons@icons"
 
 [run]
 command = "make run-desktop-entity"
+
+[typescript.contexts.desktop]
+sources = ["src/app.tsx", "src/desktop_entity_host.ts"]
+target = "c"
+target_os = "linux"
+target_cpu = "x64"
+
+[typescript.contexts.embedded]
+sources = [
+    "src/embedded.ts", "src/standalone_entity/guest.ts",
+    "src/host/habits_records.ts", "src/host/habits_endpoints.ts",
+    "src/host/habits_sql_records.ts", "src/host/habit_sync_apply.ts",
+    "src/host/habit_sync_sql.ts", "src/habit/habit_answer_stats.ts",
+    "src/habit/habit_calendar.ts", "src/habit/habit_changes.ts",
+    "src/habit/habit_coins.ts", "src/habit/habit_date.ts",
+    "src/habit/habit_days.ts", "src/habit/habit_icons.ts",
+    "src/habit/habit_model_types.ts", "src/habit/habit_questions.ts",
+    "src/habit/habit_schedule.ts", "src/habit/reward_icons.ts",
+]
+target = "zx"
+target_os = "none"
+target_cpu = "none"
+defines = ["KRYON_HOSTED_UI"]
+
+[typescript.contexts.web]
+sources = ["src/web.ts"]
+target = "c"
+target_os = "web"
+target_cpu = "wasm32"

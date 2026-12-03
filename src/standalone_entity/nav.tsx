@@ -3,17 +3,18 @@ import { Rectangle } from "kryon/geometry";
 import { ButtonEmphasis } from "kryon/control_props";
 import { IconType } from "kryon/icon";
 import { Button } from "kryon/tsx/button";
+import * as NativeButton from "kryon/button";
 
 export function BackToHabits(session: Session, area: Rectangle, label: string): boolean {
-    return <Button
-        session={session}
-        props={{
+    return Button({
+        session: session,
+        props: nativeInit<NativeButton.Props>({
             id: 83300n,
             key: u64(83300n),
             bounds: { x: area.x + 8.0, y: area.y + 6.0, width: 128.0, height: 40.0 },
             label: label,
             icon_type: s32(IconType.IconLeft),
             emphasis: ButtonEmphasis.ButtonEmphasisGhost
-        }}
-    />;
+        }),
+    });
 }

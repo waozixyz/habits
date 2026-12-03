@@ -17,7 +17,7 @@ import { TextAlign } from "kryon/text_align";
 import { Button } from "kryon/tsx/button";
 import { Scroll } from "kryon/tsx/scroll";
 import { Text } from "kryon/tsx/text";
-import { PressButton } from "./visuals";
+import { PressButton, PressButtonProps } from "./visuals";
 import { DayDot } from "./marks";
 
 function DayButton(
@@ -48,17 +48,17 @@ function DayButton(
         tone = ButtonTone.ButtonToneAccent;
         emphasis = ButtonEmphasis.ButtonEmphasisSoft;
     }
-    let press = <PressButton
-        face={{
+    let press = PressButton(nativeInit<PressButtonProps>({
+        face: {
             bounds: bounds,
             label: dot || faded_label ? "" : label,
             tone: tone,
             emphasis: emphasis,
             selected: filled,
             disabled: disabled
-        }}
-        press={{ id: id }}
-    />;
+        },
+        press: { id: id },
+    }));
     if (faded_label && !dot) {
         <Text
             session={list_state.session}
@@ -126,15 +126,15 @@ export function Weekly(index: s32, x: s32, width: s32, top: s32, bottom: s32): v
     list_state.weekly_days = count;
     let content_height = count * (row_height + gap) + Model.Scale(52n);
     let viewport = Shared.Bounds(x, top, width, bottom - top);
-    const scrolled = <Scroll
-        session={list_state.session}
-        props={{
+    const scrolled = Scroll({
+        session: list_state.session,
+        props: nativeInit<NativeScroll.Props>({
             key: NativeLayout.KeyHash("habits/week"),
             bounds: viewport,
             content_height: content_height,
             scroll_offset: list_state.scroll
-        }}
-        children={(scrolled: NativeScroll.ScrollResult): void => {
+        }),
+        children: (scrolled: NativeScroll.ScrollResult): void => {
             const list_state = Model.CurrentList();
             list_state.scroll = scrolled.scroll_offset;
             let first_row = (scrolled.scroll_offset - row_height) / (row_height + gap);
@@ -166,17 +166,17 @@ export function Weekly(index: s32, x: s32, width: s32, top: s32, bottom: s32): v
             if (count < HABIT_WEEKLY_MAX_DAYS) {
                 let button_y = s32(scrolled.content.y) + count * (row_height + gap);
                 if (
-                    <Button
-                        session={list_state.session}
-                        props={{
+                    Button({
+                        session: list_state.session,
+                        props: nativeInit<NativeButton.Props>({
                             id: 4500n,
                             bounds: Shared.Bounds(x, button_y, width, Model.Scale(42n)),
                             label: Model.Locale("load_more_button"),
                             tone: ButtonTone.ButtonToneNeutral,
                             emphasis: ButtonEmphasis.ButtonEmphasisSoft,
                             disabled: list_state.modal_active
-                        }}
-                    />
+                        }),
+                    })
                 ) {
                     list_state.weekly_days = list_state.weekly_days + HABIT_WEEKLY_LOAD_DAYS;
                     if (list_state.weekly_days > HABIT_WEEKLY_MAX_DAYS) {
@@ -185,8 +185,8 @@ export function Weekly(index: s32, x: s32, width: s32, top: s32, bottom: s32): v
                 }
             }
             list_state.anchor_day = Shared.Bounds(x, top, width, row_height);
-        }}
-    />;
+        },
+    });
     if (!scrolled.opened) {
         list_state.scroll = scrolled.scroll_offset;
     }
@@ -211,32 +211,32 @@ export function Calendar(index: s32, x: s32, width: s32, top: s32): void {
     let gap = Model.Scale(6n);
     let arrow_width = Model.Scale(48n);
     if (
-        <Button
-            session={list_state.session}
-            props={{
+        Button({
+            session: list_state.session,
+            props: nativeInit<NativeButton.Props>({
                 id: 4600n,
                 bounds: Shared.Bounds(x, top, arrow_width, header_height),
                 label: "<",
                 tone: ButtonTone.ButtonToneNeutral,
                 emphasis: ButtonEmphasis.ButtonEmphasisSoft,
                 disabled: list_state.modal_active
-            }}
-        />
+            }),
+        })
     ) {
         list_state.month_offset = list_state.month_offset - 1n;
     }
     if (
-        <Button
-            session={list_state.session}
-            props={{
+        Button({
+            session: list_state.session,
+            props: nativeInit<NativeButton.Props>({
                 id: 4601n,
                 bounds: Shared.Bounds(x + width - arrow_width, top, arrow_width, header_height),
                 label: ">",
                 tone: ButtonTone.ButtonToneNeutral,
                 emphasis: ButtonEmphasis.ButtonEmphasisSoft,
                 disabled: list_state.modal_active || list_state.month_offset >= 0n
-            }}
-        />
+            }),
+        })
     ) {
         list_state.month_offset = list_state.month_offset + 1n;
     }

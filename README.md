@@ -33,6 +33,32 @@ together over HTTP or HTTPS to use the browser's document storage and open
 the Entity account screen from the profile button.
 Intermediate files stay in `build/.ziran/`, and `make clean` removes `build/`.
 
+## TypeScript editing
+
+`ziran.toml` declares separate desktop, embedded and web check contexts. Generate
+their native declarations with the pinned compiler:
+
+```sh
+ziran api --typescript --out build/.ziran/types --project src/app.tsx
+```
+
+The root `tsconfig.json` references the generated solution. The Ziran editor
+extension selects bindings from the TypeScript project's configuration, keeping
+each target's native declarations separate. Its **Refresh TS Bindings** command
+runs the same generation step.
+
+Use JSX for composition. When logic uses a component's result, call the component
+as an ordinary typed function. Native records that need their default fields can
+be initialized with `nativeInit<RecordType>({...})`, including a component's
+nested `props` record:
+
+```tsx
+const clicked = Button({
+    session,
+    props: nativeInit<NativeButton.Props>({ id: 42n, label }),
+});
+```
+
 ## Translations and achievements
 
 Interface text lives in `src/locale/catalog.ts`: each key lists its text in

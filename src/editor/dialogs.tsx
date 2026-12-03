@@ -3,6 +3,7 @@ import { Session } from "kryon/session";
 import { ButtonTone, ButtonEmphasis } from "kryon/control_props";
 import { ActionModalAction, ActionModalResult } from "kryon/modal";
 import { ActionModal } from "kryon/tsx/action_modal";
+import * as NativeModal from "kryon/modal";
 
 export interface HabitEditorDialogProps {
     session: Session;
@@ -34,11 +35,11 @@ export function HabitEditorDialog(props: HabitEditorDialogProps): ActionModalRes
                 disabled: false
             }
         ];
-        return <ActionModal
-            session={props.session}
-            actions={nativeSlice(actions)}
-            props={{ title: props.title, message: props.message }}
-        />;
+        return ActionModal({
+            session: props.session,
+            actions: nativeSlice(actions),
+            props: nativeInit<NativeModal.ActionModalProps>({ title: props.title, message: props.message }),
+        });
     }
 
     const actions: [ActionModalAction, ActionModalAction, ActionModalAction] = [
@@ -64,9 +65,9 @@ export function HabitEditorDialog(props: HabitEditorDialogProps): ActionModalRes
             disabled: false
         }
     ];
-    return <ActionModal
-        session={props.session}
-        actions={nativeSlice(actions)}
-        props={{ title: props.title, message: props.message }}
-    />;
+    return ActionModal({
+        session: props.session,
+        actions: nativeSlice(actions),
+        props: nativeInit<NativeModal.ActionModalProps>({ title: props.title, message: props.message }),
+    });
 }

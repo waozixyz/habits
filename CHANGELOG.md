@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Check desktop, embedded and web TypeScript with their own native declarations, and keep component results typed in the editor.
 - Align Kryon, Entity and Plot with the compiler fixes for native pointer lifetimes.
 - Build with Ziran 0.10.7, and run the behaviour tests with the pinned toolchain.
 - Write the embedded and Entity entry points, link rules, habit types, coins, dates, icons, questions and reward icons in TypeScript.
