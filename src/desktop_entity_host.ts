@@ -42,6 +42,7 @@ import { TextUntilNul } from "std/text_buffer";
 import { Input } from "kryon/text_field";
 
 export declare const SetProcessEnvironmentValue: Foreign<(name: NativePtr<u8>, value: NativePtr<u8>, overwrite: s32) => s32, "libc", "setenv">;
+declare const ReadExecutableLink: Foreign<(path: NativePtr<u8>, output: NativePtr<u8>, capacity: u64) => s64, "libc", "readlink">;
 const DesktopAppId = "xyz.waozi.habits";
 let profile_visible: boolean = false;
 let account_sync: AccountSync.HabitsAccountSync = nativeZero<AccountSync.HabitsAccountSync>();
@@ -116,6 +117,18 @@ function HabitsDataRoot(output: NativeSlice<u8>): string {
         return "";
     }
     return EntityFiles.NativeJoin(output, home, ".local/share/kryon/apps");
+}
+function PackagedAsset(path: string, output: NativeSlice<u8>): string {
+    let link: NativeArray<u8, 16n> = nativeZero<NativeArray<u8, 16n>>();
+    let executable: NativeArray<u8, 4096n> = nativeZero<NativeArray<u8, 4096n>>();
+    if (!CopyCString("/proc/self/exe", nativeSlice(link))) {
+        return "";
+    }
+    let count: s64 = ReadExecutableLink(nativePtrCast<u8>(nativeRef(nativeAt(link, 0n))), nativePtrCast<u8>(nativeRef(nativeAt(executable, 0n))), 4096n);
+    if (count <= 0n || count >= 4096n || !CopyCString(".assets", nativeSlice(executable, count, 4096n))) {
+        return "";
+    }
+    return Assets.AppAssetInRoot(TextUntilNul(nativeSlice(executable)), path, output);
 }
 function GuestCall(context: NativePtr<void>, module: NativeRef<u8>, function_: NativeRef<u8>, arguments_: NativeRef<HostValue>, count: s32, result: NativeRef<HostValue>): s32 {
     return Guest.Call(nativeRef(nativePtrDeref(nativePtrCast<Guest.State>(context)!)), TextFromCString(module), TextFromCString(function_), arguments_, count, result);
@@ -333,7 +346,7 @@ export function main(): s32 {
     let locale: string = language.count >= 2n ? nativeSlice(language, 0n, 2n) : "en";
     let language_index: s32 = Catalog.Language(locale);
     let entity_asset: NativeArray<u8, 4096n> = nativeZero<NativeArray<u8, 4096n>>();
-    let entity_bytes: string = ReadBundle(Assets.ResolveAppAsset("entity.zx", nativeSlice(entity_asset)));
+    let entity_bytes: string = ReadBundle(PackagedAsset("entity.zx", nativeSlice(entity_asset)));
     if (entity_bytes.count === 0n) {
         nativePrint("% (entity.zx)\n", Catalog.Text(language_index, "entity_unavailable"));
         let cleanup_return_0: s32 = 1n;
@@ -353,7 +366,7 @@ export function main(): s32 {
         return cleanup_return_1;
     }
     let habits_asset: NativeArray<u8, 4096n> = nativeZero<NativeArray<u8, 4096n>>();
-    let path: string = Assets.ResolveAppAsset("habits.zx", nativeSlice(habits_asset));
+    let path: string = PackagedAsset("habits.zx", nativeSlice(habits_asset));
     let path_storage: NativeArray<u8, 4096n> = nativeZero<NativeArray<u8, 4096n>>();
     if (!CopyCString(path, nativeSlice(path_storage))) {
         let cleanup_return_2: s32 = 1n;
@@ -452,7 +465,7 @@ export function main(): s32 {
         return cleanup_return_6;
     }
     let icon_asset: NativeArray<u8, 4096n> = nativeZero<NativeArray<u8, 4096n>>();
-    let icon_bytes: string = ReadBundle(Assets.ResolveAppAsset("icons/app-icon.png", nativeSlice(icon_asset)));
+    let icon_bytes: string = ReadBundle(PackagedAsset("icons/app-icon.png", nativeSlice(icon_asset)));
     if (icon_bytes.count === 0n || !WindowIcon.SetWindowIcon(icon_bytes, ".png")) {
         nativePrint("% (icons/app-icon.png)\n", Catalog.Text(language_index, "start_failed"));
         let cleanup_return_7: s32 = 1n;

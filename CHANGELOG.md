@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Load standalone bundles and the window icon from the executable's packaged assets when launched from any directory.
+- Use the runtime fix that prevents repeated account replies from exhausting native host storage.
+
 - Align the profile and chart packages with the public AVIF static bridge.
 
 - Keep the web app running when Escape dismisses its tutorial or navigates back.
