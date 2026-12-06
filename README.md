@@ -1,99 +1,57 @@
 # Habits
 
-<img src="assets/habits/icon.png" alt="" width="80" height="80">
+Habits is being ported to the new Ziran TypeScript frontend, portable ZX modules
+and native hosts. This folder is an independent Git repository with the original
+Habits history. It is not a Ziran submodule. The original app remains the reference
+for features, behavior, translations and persisted data.
 
-Habits is a Kryon app for tracking recurring goals, reviewing your history,
-and earning rewards. The standalone app stores your habits on your device
-through Kryon document storage.
-
-## Build and run
-
-Use the Ziran toolchain pinned in `ziran.lock`. The native Entity profile
-build targets Linux x86-64 and needs a C toolchain, SDL2, GTK 3, Cairo, Pango,
-Fontconfig, FreeType, and libcurl. Native and web builds use ImageMagick to
-size the app icon. The web build uses Emscripten.
+Run from the Ziran checkout:
 
 ```sh
-ziran fetch --locked
-make test
-make build-bundle
-make run-desktop-entity
-make web
+npm run check:habits
+./run-habits.sh
+sh apps/habits/android/build.sh build
 ```
 
-`make build-bundle` produces `build/habits.zx` for the Kryon desktop runtime.
-`make run-desktop-entity` opens the Linux application with the Entity account
-screen accessible from the profile button in the upper right. Profile access
-requires an Entity service from the runtime.
-`make install-desktop` installs the native app and launcher using
-`desktop-file-validate` from `desktop-file-utils`. Set `PREFIX` to choose the
-install directory, which defaults to `~/.local`.
-`make web` produces `build/Habits-web.html` and `build/web-icons/`. Serve them
-together over HTTP or HTTPS to use the browser's document storage and open
-the Entity account screen from the profile button.
-Intermediate files stay in `build/.ziran/`, and `make clean` removes `build/`.
+For Android installation, resolve the device through the device registry first,
+then set `ANDROID_SERIAL` and run the same script with `run`.
 
-## TypeScript editing
+`habits.tsx` is the entry point. `app.tsx` composes the shell and screens. Screens
+live in `screens/`; habit, reward and statistics logic lives in the corresponding
+feature directories. Translation catalogs live in `i18n/`. Shared modules such as
+`i18n` and `records` belong to Ziran's `modules/` and can be imported by any app.
 
-`ziran.toml` declares separate desktop, embedded and web check contexts. Generate
-their native declarations with the pinned compiler:
+## Parity required before benchmarking
 
-```sh
-ziran api --typescript --out build/.ziran/types --project src/app.tsx
-```
+The current port is incomplete. A working overview is not full app parity.
+The baseline is [original Habits commit `546abd2`](https://git.waozi.xyz/waozi/habits/commit/546abd2e4f7fa6889cceedcc75d09bed83285d04), including its retained behavior
+and account-storage tests. Preserve the original data keys, record formats, action
+semantics, ten languages, public host endpoints and account isolation.
 
-The root `tsconfig.json` references the generated solution. The Ziran editor
-extension selects bindings from the TypeScript project's configuration, keeping
-each target's native declarations separate. Its **Refresh TS Bindings** command
-runs the same generation step.
+| Area | Required behavior | Port status |
+| --- | --- | --- |
+| Navigation | Overview, history, global and per-habit statistics, shop, guide, profile | Overview, details, shop, guide and language screens exist; other screens pending |
+| Habit list | Calendar/weekly views, history paging, reorder, resize columns, deactivate/reactivate, planned/completed/running marks | Basic list and completion only |
+| Habit editor | Description, colors/icons, difficulty/custom coins, counter targets, reminders, deactivation and deletion | Name and basic counter controls only |
+| Schedules | Daily/weekly/monthly/yearly/formula/none, every-N, month days, last day, nth weekday, schedule history | Pure recurrence helpers partly ported; editor/history/formula pending |
+| Questions and entries | Text/number/time/yes-no answers, goals, multiple entries, timed spans, editing/deletion, linked sessions and rounds | Pending |
+| Statistics | Streaks, planned completion, trends, answer metrics, hourly activity, global summaries | Pure helpers partly ported; screens pending |
+| Rewards | Full reward management/icons, borrow limit, half-coin accounting, daily claim, purchase history/statistics | Basic rewards and daily claim only |
+| Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Pending reusable account/sync modules |
+| UI platform | Full text editing, input attributes and types, clipboard/IME, scrolling, dialogs, icons, accessibility | Partial; host work in progress |
+| Locales | All original strings in English, German, Spanish, Czech, French, Portuguese, Russian, Japanese, Korean and Chinese | All 285 original catalog keys restored verbatim in ten languages, alongside current screen strings; original achievement catalogs retained |
+| Embedding | Existing host endpoint contracts, standalone and embedded operation with identical records | Pending |
 
-Use JSX for composition. When logic uses a component's result, call the component
-as an ordinary typed function. Native records that need their default fields can
-be initialized with `nativeInit<RecordType>({...})`, including a component's
-nested `props` record:
+Benchmarks start after the same behavior and data workloads pass on both apps.
+Use the same physical host/device, build mode, dataset, fonts and interaction
+sequence. Measure clean/incremental build time, executable/ZX/APK sizes, startup
+to a usable screen, idle/peak memory, frame/input latency and account sync costs.
+Run host benchmarks directly on Alpha’s physical host; compare Android builds on
+the same Moto device. Keep raw samples and toolchain revisions. Compare native and portable execution
+separately. Do not compare a reduced port to the complete legacy application.
 
-```tsx
-const clicked = Button({
-    session,
-    props: nativeInit<NativeButton.Props>({ id: 42n, label }),
-});
-```
-
-## Translations and achievements
-
-Interface text lives in `src/locale/catalog.ts`: each key lists its text in
-every language, in the order of `languages`.
-
-Achievement definitions live in `data/achievements.json`, and their display
-text lives in the `achievements` section of `locales/<language>.json`. Habits
-does not read either file; an embedding app uses them to package the
-achievements.
-
-## Publish a release
-
-Advance `version` and `sequence` in `release.json`, add a dated changelog section
-for that version, and push the matching `v<version>` tag to Gitea. The workflow
-tests the locked build, attaches `habits.zx` to the release, and signs and sends
-the verified download to `api.waozi.xyz` as `xyz.waozi.habits`.
-
-Other modules can call `.gitea/workflows/publish-zx.yml` at a pinned Habits
-revision. They provide a reverse-domain app ID, the host and module API versions,
-and the public publisher-pin revision. Their `make test build-bundle` target
-must accept the `BUNDLE`, `ZIRAN`, and `PACKAGE_FLAGS` overrides.
-
-Configure the Gitea Actions variable `INBE_PACKAGE_KEY_ID` and secrets
-`INBE_PACKAGE_SIGNING_KEY`, `INBE_NODE_SSH_KEY`, `INBE_NODE_KNOWN_HOSTS`,
-`INBE_NODE_SSH_TARGET`, and `INBE_NODE_PACKAGE_STORE`. The app ID must appear
-in `node_app_ids` for that key on the app server and in the public publisher
-pins referenced by the workflow. The app server registration must be active
-and include the same signing key.
-
-## Embed Habits
-
-Use `make build-embedded` to build the Habits guest for a Kryon nested app
-host. The guest draws its own screens. The host provides the endpoints in
-`src/host/` for habit records, rewards, account state, Entity events, link
-history and sync. These endpoints connect Habits to the host's existing
-data and account.
-
-Licensed under the BSD 3-Clause License.
+The current scalar `h.name`/`h.meta` prototype store is not the original
+`habits-v1.json` document or account database format. Port the original records,
+commit receipts, revision checks, tombstones and unknown-field preservation
+before migrating user data or claiming storage parity. Keep the original app's
+data untouched while this work is incomplete.

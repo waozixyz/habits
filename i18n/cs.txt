@@ -1,0 +1,318 @@
+guide_title|Průvodce
+guide_step|Krok 
+guide_step_of| ze 7
+guide_s1|Tady počítám tvé dnešní návyky a kolik z nich už máš splněných. Sleduj, jak se lišta plní!
+guide_s2|Každý splněný návyk ti vydělá mince a těžší návyky vydělají víc. Ťukni na obchod a utrať je za odměny, které si sám vybereš!
+guide_s3|Klepnutím na kruh zaznamenej den; klepnutím na návyk otevři podrobnosti.
+guide_s4|Historie zobrazuje týdny a kalendář.
+guide_s5|Statistiky ti ukážou, jak rosteš: tvé série, posledních 30 dní a co říkají tvé odpovědi, úseky a cvičení.
+guide_s6|Uprav název, cíl a rozvrh.
+guide_s7|Otevři zaznamenaný den a prohlédni si jeho záznamy.
+guide_complete|Průvodce dokončen
+guide_restart|Spustit průvodce znovu
+back_button|Zpět
+next_button|Další
+done_button|Hotovo
+overview_title|Návyky
+today_label|Dnes
+shop_title|Obchod
+add_habit|Nový návyk
+name_label|Název
+diff_easy|Snadný
+diff_medium|Střední
+diff_hard|Těžký
+diff_very_hard|Velmi těžký
+kind_count|Počet
+kind_yes_no|Ano, nebo ne
+goal_label|Dobré, když
+streak_label|Aktuální série
+last_30_days|Posledních 30 dní
+deactivate_button|Deaktivovat
+activate_button|Aktivovat
+rewards_title|Tvoje odměny
+price_label|Cena
+buy_button|Koupit
+claim_button|Vyzvednout
+claimed_label|Vyzvednuto
+kind_label|Druh
+add_button|Přidat
+language_label|Jazyk
+cancel_button|Zrušit
+clear_button|Vymazat
+close_button|Zavřít
+delete_button|Smazat
+discard_button|Zahodit
+exercise_astral_projection|Astrální projekce
+exercise_meditation|Meditace
+exercise_patterns|Dechové vzorce
+exercise_sun_salutation|Pozdrav slunci
+exercise_tai_chi|Tchaj-ťi
+exercise_wim_hof|Wim Hofovo dýchání
+exercise_workout|Sedmiminutový trénink
+answer_as|Odpověď jako
+answer_no|Ne
+answer_number|Číslo
+answer_text|Text
+answer_time|Čas
+answer_yes|Ano
+answer_yes_no|Ano, nebo ne
+change_coins|Mince: %s » %s
+change_color|Barva změněna
+change_created|Vytvořeno
+change_deleted|Smazáno
+change_description|Popis změněn
+change_difficulty|Obtížnost: %s » %s
+change_icon|Ikona změněna
+change_name|Přejmenováno: %s » %s
+change_paused|Pozastaveno
+change_practices|Propojená cvičení změněna
+change_question_added|Přidána otázka: %s
+change_question_answer|%s: odpověď jako %s » %s
+change_question_goal|%s: dobré, když %s » %s
+change_question_removed|Odebrána otázka: %s
+change_question_words|Otázka přeformulována: %s » %s
+change_reminder|Připomínka: %s » %s
+change_resumed|Obnoveno
+change_schedule|Plán změněn
+change_span_goal|Úseky dobré, když %s » %s
+change_tracking|Sledování: %s » %s
+changes_title|Změny
+coins_per_occurrence|Mince za výskyt
+coins_signed_hint|Záporné hodnoty odečítají mince; 0 nedává žádné.
+color_label|Barva
+counter_mode|Režim počítadla
+counter_target|Denní cíl
+create_button|Vytvořit návyk
+custom_coins|Vlastní mince
+day_entries|Záznamy
+day_fri|Pá
+day_mon|Po
+day_sat|So
+day_sun|Ne
+day_thu|Čt
+day_total_count_suffix| / celkem %d
+day_tue|Út
+day_wed|St
+default_exercise_description|Dokončete sedmiminutový trénink.
+default_exercise_name|Cvičení
+default_meditation_description|Dýchací a meditační sezení.
+default_meditation_name|Meditace
+default_name_format|Návyk %d
+default_yoga_description|Jógová cvičení.
+default_yoga_name|Jóga
+delete_habit_button|Smazat návyk
+delete_message|Smazat tento návyk? Tuto akci nelze vrátit zpět.
+delete_title|Smazat návyk?
+description_label|Popis (volitelný)
+details_title|Podrobnosti
+difficulty_earns_easy|Za každý den, kdy ho splníš, získáš ½ mince.
+difficulty_earns_hard|Za každý den, kdy ho splníš, získáš 2 mince.
+difficulty_earns_medium|Za každý den, kdy ho splníš, získáš 1 minci.
+difficulty_earns_very_hard|Za každý den, kdy ho splníš, získáš 3 mince.
+difficulty_easy|Snadný
+difficulty_hard|Těžký
+difficulty_label|Obtížnost
+difficulty_medium|Střední
+difficulty_very_hard|Velmi těžký
+edit_title|Upravit návyk
+empty_title|Nejsou vytvořeny žádné návyky
+entry_add|Přidat záznam
+every_day|Každý den
+every_month|Každý měsíc
+every_n_days|Každých %d dní
+every_n_months|Každých %d měs.
+every_n_weeks|Každých %d týd.
+every_n_years|Každých %d let
+every_week|Každý týden
+every_year|Každý rok
+focus_calendar|Kalendář
+focus_week|Týden
+formula_hint|Návyk je naplánován na dny, kdy je vzorec pravdivý. Použijte days, weeks, months, years (od nastavení plánu), weekday (po 1 až ne 7), day, month, year, yearday, daysleft (zbývá v měsíci) a nth (kolikátý takový den v týdnu v měsíci) s + - * / %, = != < > <= >=, and, or, not. Příklad: days % 3 = 0
+formula_invalid|Tento vzorec nelze přečíst.
+goal_above_average|Nad mým průměrem
+goal_after|Po
+goal_and|a
+goal_any|Cokoli
+goal_at_least|Alespoň
+goal_at_most|Nejvýše
+goal_before|Před
+goal_below_average|Pod mým průměrem
+goal_between|Mezi
+goal_earlier_than_average|Dříve než můj průměr
+goal_later_than_average|Později než můj průměr
+icon_label|Ikona
+keep_editing|Pokračovat v úpravách
+habit_link_diary|Zápis do deníku
+link_practices|Propojit s
+link_practices_hint|Vyberte, co tento návyk splní: dokončené cvičení nebo den, kdy píšete do deníku.
+linked_practices_title|Propojená cvičení
+load_more_button|Načíst další
+mixed_practice_label|Smíšené cvičení
+month_1|Leden %d
+month_10|Říjen %d
+month_11|Listopad %d
+month_12|Prosinec %d
+month_2|Únor %d
+month_3|Březen %d
+month_4|Duben %d
+month_5|Květen %d
+month_6|Červen %d
+month_7|Červenec %d
+month_8|Srpen %d
+month_9|Září %d
+month_by_day|Podle dnů
+month_by_weekday|Podle dne v týdnu
+month_last_day|Poslední den v měsíci
+month_name_1|Leden
+month_name_10|Říjen
+month_name_11|Listopad
+month_name_12|Prosinec
+month_name_2|Únor
+month_name_3|Březen
+month_name_4|Duben
+month_name_5|Květen
+month_name_6|Červen
+month_name_7|Červenec
+month_name_8|Srpen
+month_name_9|Září
+name_duplicate|Tento název se již používá.
+name_required|Zadejte název návyku.
+new_button|+ Nový návyk
+new_title|Nový návyk
+question_add|Přidat otázku
+question_placeholder|Otázka, např. Kdy jsem začal jíst?
+questions_label|Zeptat se po splnění
+reminder_label|Připomenout v
+reminder_off|Vypnuto
+reminder_title|Čas na návyk
+repeat_formula|Vzorec
+repeat_none|Bez pevných dnů
+routine_title|Rozvrh a připomenutí
+schedule_custom|Vlastní
+session_total_count|Celkem %d
+shop_add_button|Přidat
+shop_add_title|Přidat odměnu
+shop_balance_label|k utracení
+shop_borrow_label|Půjčit si až
+shop_buy_button|Koupit
+shop_buy_left|Zbylé mince: %s
+shop_buy_title|Koupit tuto odměnu?
+shop_daily_claim|Vyzvednout +%s
+shop_daily_claimed|Dnes vyzvednuto. Vraťte se zítra.
+shop_daily_title|Denní odměna
+shop_edit_title|Změnit odměnu
+shop_empty|Zatím žádné odměny. Přidej něco, co tě těší, a urči tomu cenu.
+shop_name_placeholder|Něco, co tě těší
+shop_price_label|Cena
+shop_rewards_title|Tvoje odměny
+shop_stats_empty|Historii nákupů začnete koupí odměny.
+shop_stats_last|Poslední nákup: %s
+shop_stats_month|Posledních 30 dní
+shop_stats_purchases|Nákupy
+shop_stats_spent|Utracené mince
+shop_stats_title|Statistiky nákupů
+shop_stats_week|Posledních 7 dní
+shop_subtitle|Odměň se mincemi, které ti vydělají návyky
+span_end|Konec
+span_end_now|Ukončit teď
+span_goal_any|Jakákoli délka
+span_goal_longer|Delší než můj průměr
+span_goal_shorter|Kratší než můj průměr
+span_mode|Měřit od začátku do konce
+span_running|běží
+span_start|Začátek
+statistics_title|Statistiky
+stats_all_habits|Všechny návyky
+stats_answered|Zodpovězeno
+stats_answers_title|Odpovědi za posledních 30 dní
+stats_average|Průměr
+stats_best_hold|Nejlepší zádrž
+stats_best_streak|Nejlepší série
+stats_current_streak|Aktuální série
+stats_daily_completions|Denní splnění
+stats_day_plural|%d dní
+stats_day_singular|%d den
+stats_ended|Konec průměrně
+stats_last_30_days|Posledních 30 dní
+stats_longest|Nejdelší
+stats_metric_trends|Naměřené hodnoty za posledních 30 dní
+stats_mood_average|Průměrná nálada
+stats_mood_checkins|Záznamy
+stats_mood_title|Nálada po cvičení
+stats_no_rounds_month|Za poslední měsíc nejsou žádná kola
+stats_no_rounds_week|Za poslední týden nejsou žádná kola
+stats_on_target|V cíli
+stats_point_off_target|mimo cíl: %s
+stats_point_on_target|v cíli: %s
+stats_practice_time|Čas cvičení
+stats_spans_title|Úseky za posledních 30 dní
+stats_started|Začátek průměrně
+stats_time_range|Nejdříve - nejpozději
+stats_total|Celkem
+stats_total_hold|Celková zádrž
+stats_weekday_pattern|Vzorec podle dnů v týdnu
+stats_wim_hof_hold_rounds|Kola zádrže dechu Wim Hof
+tracking_check|Označit den
+tracking_count|Počítat do %d
+tracking_hint|Propojená cvičení a počítání
+tracking_span|Od začátku do konce
+tracking_title|Možnosti sledování
+unit_hours|h
+unit_minutes|min
+unsaved_message|Chcete před odchodem uložit změny tohoto návyku?
+unsaved_title|Neuložené změny
+week_fifth|Pátý
+week_first|První
+week_fourth|Čtvrtý
+week_last|Poslední
+week_of_month_label|Týden v měsíci
+week_second|Druhý
+week_third|Třetí
+deactivated_hint|Přetáhněte sem návyk, aby byl neaktivní, nebo nahoru mezi své návyky, aby byl znovu aktivní.
+done_count_label|%d / %d návyků hotovo
+guide_coins|Každý splněný návyk ti vydělá mince a těžší návyky vydělají víc. Ťukni na obchod a utrať je za odměny, které si sám vybereš!
+guide_meditation_edit|V úpravách změníš název, ikonu, barvu i rozvrh, propojíš cvičení a vybereš, co sledovat: počítadlo, úsek od začátku do konce nebo otázky.
+guide_meditation_session_data|Když dokončíš propojené cvičení, jeho den se vyplní sám. Klepni kdykoli na vyplněný den a uvidíš jeho sezení a odpovědi.
+guide_meditation_statistics|Statistiky ti ukážou, jak rosteš: tvé série, posledních 30 dní a co říkají tvé odpovědi, úseky a cvičení.
+guide_meditation_views|Tady se otevře historie návyku, po týdnech nebo jako kalendář, ať se můžeš ohlédnout zpět a doplnit kterýkoli den.
+guide_overview_grid|Každý kroužek je jeden den. Klepnutím den odškrtneš, započítáš, odpovíš na otázky nebo spustíš a ukončíš úsek. Klepni na návyk pro víc, nebo ho přetáhni a změň pořadí či ho přesuň do neaktivních.
+guide_overview_progress|Tady počítám tvé dnešní návyky a kolik z nich už máš splněných. Sleduj, jak se lišta plní!
+inactive_section|Neaktivní návyky (%d)
+shop_button|Obchod
+today|Dnes
+no_sessions|Žádná sezení
+practice_home_repetitions|%d opakování
+profile_progress_title|Aktivita
+results_metric_seconds|%ds
+results_rounds|%d kol
+review_count|Počet
+reward_icon_bubble_tea|Čaj s perlami
+reward_icon_candle|Lázeňská svíčka
+reward_icon_chocolate|Tabulka čokolády
+stats_hourly_title|Aktivita podle hodin
+stats_hourly_empty|Za posledních 30 dní nebyly zaznamenány žádné místní časy.
+reward_icon_coffee|Káva / kofein
+reward_icon_energy_drink|Energetický nápoj
+reward_icon_soda|Limonáda
+round_number_label|Kolo %d
+save_button|Uložit
+session_count_plural|%d sezení
+session_count_singular|%d sezení
+session_resize_button|Změnit velikost
+skip_button|Přeskočit
+statistics_day_offset_label|%d d
+statistics_now_label|Teď
+sun_salutation_seconds_per_breath|%d s / dech
+tab_habits|Návyky
+toggle_off|VYP
+toggle_on|ZAP
+results_write_failed|Změny se nepodařilo uložit. Zkuste to znovu.
+links_unavailable|Propojené aktivity nejsou dostupné
+records_unavailable|Záznamy návyků nejsou dostupné
+practice_start_button|Spustit cvičení
+tutorial_step_progress|Krok %d ze %d
+entity_profile|Profil Entity
+entity_unavailable|Entity není k dispozici.
+entity_open_failed|Profil Entity se nepodařilo otevřít.
+sync_unavailable|Synchronizace návyků není dostupná
+start_failed|Návyky se nepodařilo spustit.

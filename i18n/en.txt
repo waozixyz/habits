@@ -1,0 +1,318 @@
+guide_title|Guide
+guide_step|Step 
+guide_step_of| of 7
+guide_s1|The overview tracks today's habits.
+guide_s2|Completed habits earn coins. Spend them in the shop.
+guide_s3|Tap a circle to log the day; tap a habit for details.
+guide_s4|History shows weeks and a calendar.
+guide_s5|Statistics: streaks and 30-day totals.
+guide_s6|Edit name, goal and schedule.
+guide_s7|Open a recorded day to see its entries.
+guide_complete|Guide complete
+guide_restart|Restart guide
+back_button|Back
+next_button|Next
+done_button|Done
+overview_title|Overview
+today_label|Today
+shop_title|Shop
+add_habit|Add habit
+name_label|Name
+diff_easy|Easy
+diff_medium|Medium
+diff_hard|Hard
+diff_very_hard|Very hard
+kind_count|Count
+kind_yes_no|Yes or no
+goal_label|Good when
+streak_label|Streak
+last_30_days|Last 30 days
+deactivate_button|Deactivate
+activate_button|Activate
+rewards_title|Rewards
+price_label|Price
+buy_button|Buy
+claim_button|Claim
+claimed_label|Claimed
+kind_label|Kind
+add_button|Add
+language_label|Language
+cancel_button|Cancel
+clear_button|Clear
+close_button|Close
+delete_button|Delete
+discard_button|Discard
+exercise_astral_projection|Astral Projection
+exercise_meditation|Meditation
+exercise_patterns|Breathing Patterns
+exercise_sun_salutation|Sun Salutation
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof Breathing
+exercise_workout|7-Minute Workout
+answer_as|Answer as
+answer_no|No
+answer_number|Number
+answer_text|Text
+answer_time|Time
+answer_yes|Yes
+answer_yes_no|Yes or no
+change_coins|Coins: %s » %s
+change_color|Color changed
+change_created|Created
+change_deleted|Deleted
+change_description|Description changed
+change_difficulty|Difficulty: %s » %s
+change_icon|Icon changed
+change_name|Renamed: %s » %s
+change_paused|Paused
+change_practices|Linked practices changed
+change_question_added|Question added: %s
+change_question_answer|%s: answer as %s » %s
+change_question_goal|%s: good when %s » %s
+change_question_removed|Question removed: %s
+change_question_words|Question reworded: %s » %s
+change_reminder|Reminder: %s » %s
+change_resumed|Resumed
+change_schedule|Schedule changed
+change_span_goal|Spans good when %s » %s
+change_tracking|Tracking: %s » %s
+changes_title|Changes
+coins_per_occurrence|Coins per occurrence
+coins_signed_hint|Negative values deduct coins; 0 gives none.
+color_label|Color
+counter_mode|Counter mode
+counter_target|Daily target
+create_button|Create habit
+custom_coins|Custom coins
+day_entries|Entries
+day_fri|Fri
+day_mon|Mon
+day_sat|Sat
+day_sun|Sun
+day_thu|Thu
+day_total_count_suffix| / total %d
+day_tue|Tue
+day_wed|Wed
+default_exercise_description|Complete the 7 Minute Workout.
+default_exercise_name|Exercise
+default_meditation_description|Breathing and meditation sessions.
+default_meditation_name|Meditation
+default_name_format|Habit %d
+default_yoga_description|Yoga practice sessions.
+default_yoga_name|Yoga
+delete_habit_button|Delete Habit
+delete_message|Delete this habit? This cannot be undone.
+delete_title|Delete habit?
+description_label|Description (optional)
+details_title|Details
+difficulty_earns_easy|Earns ½ coin each day you do it.
+difficulty_earns_hard|Earns 2 coins each day you do it.
+difficulty_earns_medium|Earns 1 coin each day you do it.
+difficulty_earns_very_hard|Earns 3 coins each day you do it.
+difficulty_easy|Easy
+difficulty_hard|Hard
+difficulty_label|Difficulty
+difficulty_medium|Medium
+difficulty_very_hard|Very hard
+edit_title|Edit Habit
+empty_title|No habits created
+entry_add|Add entry
+every_day|Every day
+every_month|Every month
+every_n_days|Every %d days
+every_n_months|Every %d months
+every_n_weeks|Every %d weeks
+every_n_years|Every %d years
+every_week|Every week
+every_year|Every year
+focus_calendar|Calendar
+focus_week|Week
+formula_hint|The habit is planned on days where the formula is true. Use days, weeks, months, years (since the schedule was set), weekday (Mon 1 to Sun 7), day, month, year, yearday, daysleft (left in the month) and nth (which such weekday in the month), with + - * / %, = != < > <= >=, and, or, not. Example: days % 3 = 0
+formula_invalid|This formula can't be read.
+goal_above_average|Above my average
+goal_after|After
+goal_and|and
+goal_any|Any
+goal_at_least|At least
+goal_at_most|At most
+goal_before|Before
+goal_below_average|Below my average
+goal_between|Between
+goal_earlier_than_average|Earlier than my average
+goal_later_than_average|Later than my average
+icon_label|Icon
+keep_editing|Keep editing
+habit_link_diary|Diary entry
+link_practices|Link to
+link_practices_hint|Choose what checks off this habit: a finished practice, or a day you write in Diary.
+linked_practices_title|Linked practices
+load_more_button|Load more
+mixed_practice_label|Mixed practice
+month_1|January %d
+month_10|October %d
+month_11|November %d
+month_12|December %d
+month_2|February %d
+month_3|March %d
+month_4|April %d
+month_5|May %d
+month_6|June %d
+month_7|July %d
+month_8|August %d
+month_9|September %d
+month_by_day|On days
+month_by_weekday|On a weekday
+month_last_day|Last day of the month
+month_name_1|January
+month_name_10|October
+month_name_11|November
+month_name_12|December
+month_name_2|February
+month_name_3|March
+month_name_4|April
+month_name_5|May
+month_name_6|June
+month_name_7|July
+month_name_8|August
+month_name_9|September
+name_duplicate|This name is already in use.
+name_required|Enter a habit name.
+new_button|+ New Habit
+new_title|New Habit
+question_add|Add question
+question_placeholder|A question, e.g. When did I start eating?
+questions_label|Ask when done
+reminder_label|Remind me at
+reminder_off|Off
+reminder_title|Time for a habit
+repeat_formula|Formula
+repeat_none|No set days
+routine_title|Schedule & reminder
+schedule_custom|Custom
+session_total_count|Total count %d
+shop_add_button|Add
+shop_add_title|Add a reward
+shop_balance_label|coins to spend
+shop_borrow_label|Borrow up to
+shop_buy_button|Buy
+shop_buy_left|Coins left afterwards: %s
+shop_buy_title|Buy this reward?
+shop_daily_claim|Claim +%s
+shop_daily_claimed|Claimed today. Come back tomorrow.
+shop_daily_title|Daily reward
+shop_edit_title|Change reward
+shop_empty|No rewards yet. Add something you enjoy and give it a price.
+shop_name_placeholder|Something you enjoy
+shop_price_label|Price
+shop_rewards_title|Your rewards
+shop_stats_empty|Buy a reward to start your purchase history.
+shop_stats_last|Last bought: %s
+shop_stats_month|Last 30 days
+shop_stats_purchases|Purchases
+shop_stats_spent|Coins spent
+shop_stats_title|Purchase statistics
+shop_stats_week|Last 7 days
+shop_subtitle|Treat yourself with the coins your habits earn
+span_end|End
+span_end_now|End now
+span_goal_any|Any length
+span_goal_longer|Longer than my average
+span_goal_shorter|Shorter than my average
+span_mode|Measure start to end
+span_running|running
+span_start|Start
+statistics_title|Statistics
+stats_all_habits|All habits
+stats_answered|Answered
+stats_answers_title|Answers, last 30 days
+stats_average|Average
+stats_best_hold|Best hold
+stats_best_streak|Best streak
+stats_current_streak|Current streak
+stats_daily_completions|Daily completions
+stats_day_plural|%d days
+stats_day_singular|%d day
+stats_ended|Ended
+stats_last_30_days|Last 30 days
+stats_longest|Longest
+stats_metric_trends|Measurements, last 30 days
+stats_mood_average|Average mood
+stats_mood_checkins|Check-ins
+stats_mood_title|Mood after practice
+stats_no_rounds_month|No rounds in the last month
+stats_no_rounds_week|No rounds in the last week
+stats_on_target|On target
+stats_point_off_target|off target: %s
+stats_point_on_target|on target: %s
+stats_practice_time|Practice time
+stats_spans_title|Spans, last 30 days
+stats_started|Started
+stats_time_range|Earliest - latest
+stats_total|Total
+stats_total_hold|Total hold
+stats_weekday_pattern|Weekday pattern
+stats_wim_hof_hold_rounds|Wim Hof hold rounds
+tracking_check|Mark the day
+tracking_count|Count to %d
+tracking_hint|Linked practices and counts
+tracking_span|Start to end
+tracking_title|Tracking options
+unit_hours|h
+unit_minutes|m
+unsaved_message|Save your changes to this habit before leaving?
+unsaved_title|Unsaved changes
+week_fifth|Fifth
+week_first|First
+week_fourth|Fourth
+week_last|Last
+week_of_month_label|Week of the month
+week_second|Second
+week_third|Third
+deactivated_hint|Drag a habit here to make it inactive, or up into your habits to make it active again.
+done_count_label|%d / %d habits done
+guide_coins|Every habit you complete earns you coins, and harder ones earn more. Tap the shop to spend them on rewards you pick yourself!
+guide_meditation_edit|In Edit, you can change the name, icon, color and schedule, link practices, and choose what to track: a count, a span from start to end, or questions.
+guide_meditation_session_data|When you finish a linked practice, its day fills in by itself. Tap a filled day anytime to see its sessions and answers.
+guide_meditation_statistics|Statistics shows how you're growing: your streaks, your last 30 days, and what your answers, spans and practices add up to.
+guide_meditation_views|This opens the habit's history, week by week or as a calendar, so you can look back and fill in any day.
+guide_overview_grid|Each circle is a day. Tap it to check the day off, or to count, answer questions, or start and end a span. Tap a habit for more, or drag it to reorder it or move it to Inactive.
+guide_overview_progress|Here I keep count of today's habits and how many you've done. Watch the bar fill up as you go!
+inactive_section|Inactive habits (%d)
+shop_button|Shop
+today|Today
+no_sessions|No sessions
+practice_home_repetitions|%d reps
+profile_progress_title|Activity
+results_metric_seconds|%ds
+results_rounds|%d rounds
+review_count|Count
+reward_icon_bubble_tea|Bubble tea
+reward_icon_candle|Spa candle
+reward_icon_chocolate|Chocolate bar
+stats_hourly_title|Activity by hour
+stats_hourly_empty|No local times recorded in the last 30 days.
+reward_icon_coffee|Coffee / caffeine
+reward_icon_energy_drink|Energy drink
+reward_icon_soda|Soda
+round_number_label|Round %d
+save_button|Save
+session_count_plural|%d sessions
+session_count_singular|%d session
+session_resize_button|Resize
+skip_button|Skip
+statistics_day_offset_label|%dd
+statistics_now_label|Now
+sun_salutation_seconds_per_breath|%d s / breath
+tab_habits|Habits
+toggle_off|OFF
+toggle_on|ON
+results_write_failed|Could not save changes. Please try again.
+links_unavailable|Linked activities are unavailable
+records_unavailable|Habit records are unavailable
+practice_start_button|Start Practice
+tutorial_step_progress|Step %d of %d
+entity_profile|Entity profile
+entity_unavailable|Entity is unavailable.
+entity_open_failed|Could not open the Entity profile.
+sync_unavailable|Habit sync unavailable
+start_failed|Could not start Habits.

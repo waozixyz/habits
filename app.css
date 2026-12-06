@@ -1,0 +1,145 @@
+:root {
+  --bg: #14171c;
+  --card: #1d232b;
+  --dim: #2a323d;
+  --ok: #22c55e;
+  --fg: #e6e9ee;
+  --muted: #9aa4b2;
+}
+
+body, main {
+  font-family: "Noto Sans CJK SC", "Noto Sans", system-ui, sans-serif;
+}
+
+.title {
+  font-size: 20px;
+  color: var(--fg);
+  margin: 14px 14px 2px 14px;
+}
+
+.sub {
+  font-size: 10px;
+  color: var(--muted);
+  margin: 0 14px 8px 14px;
+}
+
+.dowrow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  margin: 0 26px 4px 26px;
+}
+
+.sp {
+  flex-grow: 1;
+}
+
+.dow {
+  width: 26px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.dow.on {
+  color: var(--fg);
+}
+
+.coins {
+  font-size: 12px;
+  color: var(--fg);
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  background: var(--card);
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin: 6px 14px;
+}
+
+.name {
+  flex-grow: 1;
+  font-size: 10px;
+  color: var(--fg);
+}
+
+.cell {
+  width: 26px;
+  height: 26px;
+  font-size: 12px;
+  border-radius: 7px;
+  border: 0px solid #000000;
+}
+
+.cell.on {
+  background: var(--ok);
+  color: #0c1210;
+}
+
+.cell.off {
+  background: var(--dim);
+  color: var(--muted);
+}
+
+.nav {
+  font-size: 10px;
+  color: var(--fg);
+  background: var(--dim);
+  border-radius: 7px;
+  padding: 4px 10px;
+}
+
+.field {
+  flex-grow: 1;
+  font-size: 10px;
+  color: var(--fg);
+  background: var(--dim);
+  border-radius: 7px;
+  padding: 4px 8px;
+  border: 0px solid #000000;
+}
+
+.guide-card {
+  background: var(--card);
+  color: var(--fg);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 8px 14px;
+}
+
+.guide-card p {
+  color: var(--fg);
+  font-size: 14px;
+}
+
+.guide-card .guide-progress {
+  color: var(--muted);
+}
+
+.guide-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.guide-button {
+  color: var(--fg);
+  background: var(--dim);
+  border-radius: 7px;
+  padding: 6px 12px;
+}
+
+.language-row {
+  margin: 4px 14px;
+}
+
+.dowrow .title { margin: 0; }
+.coins { margin: 0; }
+.form-label { font-size: 10px; color: var(--muted); margin: 0; }
+.guide-card .row { margin: 6px 0; }
+.action { font-size: 10px; color: var(--fg); background: var(--dim); border-radius: 7px; padding: 6px 10px; }
+.action.primary { background: var(--ok); color: #0c1210; }

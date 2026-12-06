@@ -1,0 +1,318 @@
+guide_title|指南
+guide_step|步骤 
+guide_step_of| / 7
+guide_s1|我在这里帮你数今天的习惯，以及已经完成了几个。看着进度条一点点填满吧！
+guide_s2|每完成一个习惯都能获得金币，越难的习惯获得越多。点一下商店，把金币花在你自己挑的奖励上吧！
+guide_s3|点击圆圈记录当天的情况，点击习惯查看详情。
+guide_s4|历史记录按周或日历显示。
+guide_s5|统计会告诉你成长了多少：你的连续记录、过去30天，以及回答、时段和练习的累积成果。
+guide_s6|编辑名称、目标和日程。
+guide_s7|打开已记录的日期，查看当天的条目。
+guide_complete|指南已完成
+guide_restart|重新开始指南
+back_button|返回
+next_button|下一步
+done_button|完成
+overview_title|习惯
+today_label|今天
+shop_title|商店
+add_habit|新习惯
+name_label|名称
+diff_easy|简单
+diff_medium|中等
+diff_hard|困难
+diff_very_hard|非常困难
+kind_count|次数
+kind_yes_no|是或否
+goal_label|达标条件
+streak_label|当前连续记录
+last_30_days|过去30天
+deactivate_button|停用
+activate_button|启用
+rewards_title|你的奖励
+price_label|价格
+buy_button|购买
+claim_button|领取
+claimed_label|已领取
+kind_label|类型
+add_button|添加
+language_label|语言
+cancel_button|取消
+clear_button|清除
+close_button|关闭
+delete_button|删除
+discard_button|丢弃
+exercise_astral_projection|星体投射
+exercise_meditation|冥想
+exercise_patterns|呼吸模式
+exercise_sun_salutation|拜日式
+exercise_tai_chi|太极拳
+exercise_wim_hof|Wim Hof 呼吸
+exercise_workout|7分钟训练
+answer_as|回答方式
+answer_no|否
+answer_number|数字
+answer_text|文本
+answer_time|时间
+answer_yes|是
+answer_yes_no|是或否
+change_coins|金币：%s » %s
+change_color|颜色已更改
+change_created|已创建
+change_deleted|已删除
+change_description|描述已更改
+change_difficulty|难度：%s » %s
+change_icon|图标已更改
+change_name|已重命名：%s » %s
+change_paused|已暂停
+change_practices|关联练习已更改
+change_question_added|已添加问题：%s
+change_question_answer|%s：回答方式 %s » %s
+change_question_goal|%s：达标条件 %s » %s
+change_question_removed|已删除问题：%s
+change_question_words|问题措辞已更改：%s » %s
+change_reminder|提醒：%s » %s
+change_resumed|已恢复
+change_schedule|日程已更改
+change_span_goal|时段达标条件 %s » %s
+change_tracking|记录方式：%s » %s
+changes_title|更改记录
+coins_per_occurrence|每次发生的金币
+coins_signed_hint|负数扣除金币；0 不增减金币。
+color_label|颜色
+counter_mode|计数模式
+counter_target|每日目标
+create_button|创建习惯
+custom_coins|自定义金币
+day_entries|记录
+day_fri|周五
+day_mon|周一
+day_sat|周六
+day_sun|周日
+day_thu|周四
+day_total_count_suffix| / 总计 %d
+day_tue|周二
+day_wed|周三
+default_exercise_description|完成7分钟锻炼。
+default_exercise_name|锻炼
+default_meditation_description|呼吸和冥想课程。
+default_meditation_name|冥想
+default_name_format|习惯 %d
+default_yoga_description|瑜伽练习课程。
+default_yoga_name|瑜伽
+delete_habit_button|删除习惯
+delete_message|删除此习惯？此操作无法撤销。
+delete_title|删除习惯？
+description_label|描述（选填）
+details_title|详情
+difficulty_earns_easy|每完成一天可获得 ½ 枚金币。
+difficulty_earns_hard|每完成一天可获得 2 枚金币。
+difficulty_earns_medium|每完成一天可获得 1 枚金币。
+difficulty_earns_very_hard|每完成一天可获得 3 枚金币。
+difficulty_easy|简单
+difficulty_hard|困难
+difficulty_label|难度
+difficulty_medium|中等
+difficulty_very_hard|非常困难
+edit_title|编辑习惯
+empty_title|尚未创建习惯
+entry_add|添加记录
+every_day|每天
+every_month|每月
+every_n_days|每 %d 天
+every_n_months|每 %d 个月
+every_n_weeks|每 %d 周
+every_n_years|每 %d 年
+every_week|每周
+every_year|每年
+focus_calendar|日历
+focus_week|本周
+formula_hint|公式为真的日子会安排该习惯。可使用 days、weeks、months、years（自设定日程起）、weekday（周一 1 至周日 7）、day、month、year、yearday、daysleft（本月剩余天数）和 nth（该星期几是本月第几个），以及 + - * / %、= != < > <= >=、and、or、not。示例：days % 3 = 0
+formula_invalid|无法读取此公式。
+goal_above_average|高于我的平均
+goal_after|之后
+goal_and|到
+goal_any|不限
+goal_at_least|至少
+goal_at_most|至多
+goal_before|之前
+goal_below_average|低于我的平均
+goal_between|介于
+goal_earlier_than_average|早于我的平均
+goal_later_than_average|晚于我的平均
+icon_label|图标
+keep_editing|继续编辑
+habit_link_diary|日记记录
+link_practices|关联到
+link_practices_hint|选择完成此习惯的方式：完成一次练习，或在日记中写下当天的内容。
+linked_practices_title|关联的练习
+load_more_button|加载更多
+mixed_practice_label|混合练习
+month_1|%d年1月
+month_10|%d年10月
+month_11|%d年11月
+month_12|%d年12月
+month_2|%d年2月
+month_3|%d年3月
+month_4|%d年4月
+month_5|%d年5月
+month_6|%d年6月
+month_7|%d年7月
+month_8|%d年8月
+month_9|%d年9月
+month_by_day|按日期
+month_by_weekday|按星期
+month_last_day|每月最后一天
+month_name_1|1月
+month_name_10|10月
+month_name_11|11月
+month_name_12|12月
+month_name_2|2月
+month_name_3|3月
+month_name_4|4月
+month_name_5|5月
+month_name_6|6月
+month_name_7|7月
+month_name_8|8月
+month_name_9|9月
+name_duplicate|此名称已被使用。
+name_required|请输入习惯名称。
+new_button|+ 新习惯
+new_title|新习惯
+question_add|添加问题
+question_placeholder|问题，例如：我几点开始吃饭？
+questions_label|完成时提问
+reminder_label|提醒时间
+reminder_off|关闭
+reminder_title|习惯时间到了
+repeat_formula|公式
+repeat_none|不固定日期
+routine_title|计划与提醒
+schedule_custom|自定义
+session_total_count|总计 %d
+shop_add_button|添加
+shop_add_title|添加奖励
+shop_balance_label|可用金币
+shop_borrow_label|最多借用
+shop_buy_button|购买
+shop_buy_left|购买后剩余金币：%s
+shop_buy_title|购买这个奖励？
+shop_daily_claim|领取 +%s
+shop_daily_claimed|今天已领取，明天再来。
+shop_daily_title|每日奖励
+shop_edit_title|修改奖励
+shop_empty|还没有奖励。添加你喜欢的东西，并给它定个价。
+shop_name_placeholder|你喜欢的东西
+shop_price_label|价格
+shop_rewards_title|你的奖励
+shop_stats_empty|购买奖励后即可查看购买记录。
+shop_stats_last|上次购买：%s
+shop_stats_month|最近30天
+shop_stats_purchases|购买次数
+shop_stats_spent|花费金币
+shop_stats_title|购买统计
+shop_stats_week|最近7天
+shop_subtitle|用习惯赚来的金币犒劳自己
+span_end|结束
+span_end_now|立即结束
+span_goal_any|时长不限
+span_goal_longer|长于我的平均
+span_goal_shorter|短于我的平均
+span_mode|从开始到结束计时
+span_running|进行中
+span_start|开始
+statistics_title|统计
+stats_all_habits|所有习惯
+stats_answered|已回答
+stats_answers_title|回答（最近30天）
+stats_average|平均
+stats_best_hold|最佳屏息
+stats_best_streak|最佳连续记录
+stats_current_streak|当前连续记录
+stats_daily_completions|每日完成次数
+stats_day_plural|%d天
+stats_day_singular|%d天
+stats_ended|平均结束
+stats_last_30_days|过去30天
+stats_longest|最长
+stats_metric_trends|最近30天的测量值
+stats_mood_average|平均心情
+stats_mood_checkins|打卡
+stats_mood_title|练习后的心情
+stats_no_rounds_month|过去一个月没有轮次
+stats_no_rounds_week|过去一周没有轮次
+stats_on_target|达标
+stats_point_off_target|未达标：%s
+stats_point_on_target|达标：%s
+stats_practice_time|练习时间
+stats_spans_title|时段（最近30天）
+stats_started|平均开始
+stats_time_range|最早 - 最晚
+stats_total|总计
+stats_total_hold|屏息总时长
+stats_weekday_pattern|星期模式
+stats_wim_hof_hold_rounds|Wim Hof 屏息轮次
+tracking_check|标记当天
+tracking_count|计数到 %d
+tracking_hint|关联练习与次数
+tracking_span|从开始到结束
+tracking_title|记录选项
+unit_hours|小时
+unit_minutes|分钟
+unsaved_message|离开前要保存对此习惯的更改吗？
+unsaved_title|未保存的更改
+week_fifth|第五
+week_first|第一
+week_fourth|第四
+week_last|最后
+week_of_month_label|每月第几周
+week_second|第二
+week_third|第三
+deactivated_hint|将习惯拖到这里即可停用，向上拖入习惯列表即可重新启用。
+done_count_label|%d / %d 个习惯已完成
+guide_coins|每完成一个习惯都能获得金币，越难的习惯获得越多。点一下商店，把金币花在你自己挑的奖励上吧！
+guide_meditation_edit|在编辑里，你可以修改名称、图标、颜色和计划，关联练习，并选择要记录的内容：计数、从开始到结束的时段，或问题。
+guide_meditation_session_data|完成关联的练习后，那一天会自动记上。随时点按已记录的日子，就能查看当天的练习记录和回答。
+guide_meditation_statistics|统计会告诉你成长了多少：你的连续记录、过去30天，以及回答、时段和练习的累积成果。
+guide_meditation_views|这里会打开习惯的历史记录，可以按周查看，也可以用日历查看，方便你回顾并补记任何一天。
+guide_overview_grid|每个圆圈代表一天。点按它可以完成当天、计数、回答问题，或开始和结束一个时段。点按习惯可以查看更多，拖动它可以调整顺序，或移到已停用的习惯。
+guide_overview_progress|我在这里帮你数今天的习惯，以及已经完成了几个。看着进度条一点点填满吧！
+inactive_section|已停用的习惯 (%d)
+shop_button|商店
+today|今天
+no_sessions|没有会话
+practice_home_repetitions|%d 次
+profile_progress_title|活动
+results_metric_seconds|%d秒
+results_rounds|%d 轮
+review_count|次数
+reward_icon_bubble_tea|珍珠奶茶
+reward_icon_candle|水疗蜡烛
+reward_icon_chocolate|巧克力棒
+stats_hourly_title|按小时统计的活动
+stats_hourly_empty|过去 30 天没有记录当地时间。
+reward_icon_coffee|咖啡 / 咖啡因
+reward_icon_energy_drink|能量饮料
+reward_icon_soda|汽水
+round_number_label|第%d轮
+save_button|保存
+session_count_plural|%d次会话
+session_count_singular|%d次会话
+session_resize_button|调整大小
+skip_button|跳过
+statistics_day_offset_label|%d天
+statistics_now_label|现在
+sun_salutation_seconds_per_breath|每次呼吸%d秒
+tab_habits|习惯
+toggle_off|关
+toggle_on|开
+results_write_failed|无法保存更改，请立即同步。
+links_unavailable|关联活动不可用
+records_unavailable|习惯记录不可用
+practice_start_button|开始练习
+tutorial_step_progress|步骤 %d / %d
+entity_profile|Entity 个人资料
+entity_unavailable|Entity 当前不可用。
+entity_open_failed|无法打开 Entity 个人资料。
+sync_unavailable|无法同步习惯
+start_failed|无法启动习惯。

@@ -1,0 +1,318 @@
+guide_title|ガイド
+guide_step|ステップ 
+guide_step_of| / 7
+guide_s1|ここでは、今日の習慣と、いくつ終わったかを数えています。バーがだんだん満ちていくのを見てくださいね！
+guide_s2|習慣を達成するとコインがもらえて、難しい習慣ほどたくさんもらえます。ショップをタップして、自分で選んだご褒美に使ってくださいね！
+guide_s3|丸をタップしてその日を記録し、習慣をタップして詳細を表示します。
+guide_s4|履歴は週ごと、またはカレンダーで表示できます。
+guide_s5|「統計」では、連続記録や過去30日、そして回答や期間、練習の積み重ねから、あなたの成長が分かります。
+guide_s6|名前、目標、スケジュールを編集します。
+guide_s7|記録のある日を開くと、その日の内容を確認できます。
+guide_complete|ガイド完了
+guide_restart|ガイドを最初から見る
+back_button|戻る
+next_button|次へ
+done_button|完了
+overview_title|習慣
+today_label|今日
+shop_title|ショップ
+add_habit|新しい習慣
+name_label|名前
+diff_easy|簡単
+diff_medium|普通
+diff_hard|難しい
+diff_very_hard|とても難しい
+kind_count|回数
+kind_yes_no|はい/いいえ
+goal_label|良い条件
+streak_label|現在の連続記録
+last_30_days|過去30日
+deactivate_button|無効にする
+activate_button|有効にする
+rewards_title|あなたのご褒美
+price_label|値段
+buy_button|買う
+claim_button|受け取る
+claimed_label|受け取り済み
+kind_label|種類
+add_button|追加
+language_label|言語
+cancel_button|キャンセル
+clear_button|クリア
+close_button|閉じる
+delete_button|削除
+discard_button|破棄
+exercise_astral_projection|アストラル投射
+exercise_meditation|瞑想
+exercise_patterns|呼吸パターン
+exercise_sun_salutation|太陽礼拝
+exercise_tai_chi|太極拳
+exercise_wim_hof|ヴィム・ホフ呼吸法
+exercise_workout|7分間ワークアウト
+answer_as|回答の形式
+answer_no|いいえ
+answer_number|数値
+answer_text|テキスト
+answer_time|時刻
+answer_yes|はい
+answer_yes_no|はい/いいえ
+change_coins|コイン：%s » %s
+change_color|色を変更
+change_created|作成
+change_deleted|削除
+change_description|説明を変更
+change_difficulty|難易度: %s » %s
+change_icon|アイコンを変更
+change_name|名前を変更: %s » %s
+change_paused|一時停止
+change_practices|連携する練習を変更
+change_question_added|質問を追加: %s
+change_question_answer|%s: 回答の形式 %s » %s
+change_question_goal|%s: 良い条件 %s » %s
+change_question_removed|質問を削除: %s
+change_question_words|質問の言い回しを変更: %s » %s
+change_reminder|リマインダー: %s » %s
+change_resumed|再開
+change_schedule|スケジュールを変更
+change_span_goal|期間の良い条件 %s » %s
+change_tracking|記録方法: %s » %s
+changes_title|変更履歴
+coins_per_occurrence|1回あたりのコイン
+coins_signed_hint|負の値はコインを減らし、0では増減しません。
+color_label|色
+counter_mode|カウンターモード
+counter_target|1日の回数
+create_button|習慣を作成
+custom_coins|コイン数を指定
+day_entries|記録
+day_fri|金
+day_mon|月
+day_sat|土
+day_sun|日
+day_thu|木
+day_total_count_suffix| / 合計 %d
+day_tue|火
+day_wed|水
+default_exercise_description|7分間ワークアウトを完了しましょう。
+default_exercise_name|運動
+default_meditation_description|呼吸と瞑想のセッション。
+default_meditation_name|瞑想
+default_name_format|習慣 %d
+default_yoga_description|ヨガの練習セッション。
+default_yoga_name|ヨガ
+delete_habit_button|習慣を削除
+delete_message|この習慣を削除しますか？この操作は元に戻せません。
+delete_title|習慣を削除しますか？
+description_label|説明（任意）
+details_title|詳細
+difficulty_earns_easy|達成した日ごとに½コインもらえます。
+difficulty_earns_hard|達成した日ごとに2コインもらえます。
+difficulty_earns_medium|達成した日ごとに1コインもらえます。
+difficulty_earns_very_hard|達成した日ごとに3コインもらえます。
+difficulty_easy|簡単
+difficulty_hard|難しい
+difficulty_label|難易度
+difficulty_medium|普通
+difficulty_very_hard|とても難しい
+edit_title|習慣を編集
+empty_title|習慣がありません
+entry_add|記録を追加
+every_day|毎日
+every_month|毎月
+every_n_days|%d日ごと
+every_n_months|%dか月ごと
+every_n_weeks|%d週ごと
+every_n_years|%d年ごと
+every_week|毎週
+every_year|毎年
+focus_calendar|カレンダー
+focus_week|週間
+formula_hint|数式が真になる日に習慣が予定されます。days、weeks、months、years（予定を設定した日から）、weekday（月1〜日7）、day、month、year、yearday、daysleft（月の残り日数）、nth（その曜日が月の何回目か）と、+ - * / %、= != < > <= >=、and、or、not が使えます。例: days % 3 = 0
+formula_invalid|この数式は読み取れません。
+goal_above_average|自分の平均より上
+goal_after|以降
+goal_and|から
+goal_any|指定なし
+goal_at_least|以上
+goal_at_most|以下
+goal_before|以前
+goal_below_average|自分の平均より下
+goal_between|範囲
+goal_earlier_than_average|自分の平均より早い
+goal_later_than_average|自分の平均より遅い
+icon_label|アイコン
+keep_editing|編集を続ける
+habit_link_diary|日記の記入
+link_practices|連携先
+link_practices_hint|この習慣にチェックを付けるものを選びます：完了した練習、または日記を書いた日。
+linked_practices_title|連携した練習
+load_more_button|さらに読み込む
+mixed_practice_label|混合練習
+month_1|%d年1月
+month_10|%d年10月
+month_11|%d年11月
+month_12|%d年12月
+month_2|%d年2月
+month_3|%d年3月
+month_4|%d年4月
+month_5|%d年5月
+month_6|%d年6月
+month_7|%d年7月
+month_8|%d年8月
+month_9|%d年9月
+month_by_day|日付で
+month_by_weekday|曜日で
+month_last_day|月末
+month_name_1|1月
+month_name_10|10月
+month_name_11|11月
+month_name_12|12月
+month_name_2|2月
+month_name_3|3月
+month_name_4|4月
+month_name_5|5月
+month_name_6|6月
+month_name_7|7月
+month_name_8|8月
+month_name_9|9月
+name_duplicate|この名前はすでに使われています。
+name_required|習慣の名前を入力してください。
+new_button|+ 新しい習慣
+new_title|新しい習慣
+question_add|質問を追加
+question_placeholder|質問 (例: 何時に食べ始めた?)
+questions_label|完了時に質問
+reminder_label|リマインド時刻
+reminder_off|オフ
+reminder_title|習慣の時間です
+repeat_formula|数式
+repeat_none|決まった日なし
+routine_title|スケジュールとリマインダー
+schedule_custom|カスタム
+session_total_count|合計 %d
+shop_add_button|追加
+shop_add_title|ご褒美を追加
+shop_balance_label|使えるコイン
+shop_borrow_label|借りる上限
+shop_buy_button|買う
+shop_buy_left|購入後の残りコイン: %s
+shop_buy_title|このご褒美を買いますか？
+shop_daily_claim|+%s を受け取る
+shop_daily_claimed|今日は受け取り済みです。また明日。
+shop_daily_title|デイリー報酬
+shop_edit_title|ご褒美を変更
+shop_empty|ご褒美はまだありません。楽しめるものを追加して、値段をつけましょう。
+shop_name_placeholder|楽しめるもの
+shop_price_label|値段
+shop_rewards_title|あなたのご褒美
+shop_stats_empty|ごほうびを購入すると、購入履歴が表示されます。
+shop_stats_last|最終購入日：%s
+shop_stats_month|過去30日間
+shop_stats_purchases|購入回数
+shop_stats_spent|使用したコイン
+shop_stats_title|購入統計
+shop_stats_week|過去7日間
+shop_subtitle|習慣で貯めたコインで自分にご褒美を
+span_end|終了
+span_end_now|今すぐ終了
+span_goal_any|長さは問わない
+span_goal_longer|自分の平均より長い
+span_goal_shorter|自分の平均より短い
+span_mode|開始から終了まで計測
+span_running|計測中
+span_start|開始
+statistics_title|統計
+stats_all_habits|すべての習慣
+stats_answered|回答日数
+stats_answers_title|回答 (過去30日)
+stats_average|平均
+stats_best_hold|最長息止め
+stats_best_streak|最長連続記録
+stats_current_streak|現在の連続記録
+stats_daily_completions|毎日の達成数
+stats_day_plural|%d日
+stats_day_singular|%d日
+stats_ended|終了 (平均)
+stats_last_30_days|過去30日
+stats_longest|最長
+stats_metric_trends|過去30日間の測定値
+stats_mood_average|平均気分
+stats_mood_checkins|チェックイン
+stats_mood_title|練習後の気分
+stats_no_rounds_month|過去1か月にラウンドはありません
+stats_no_rounds_week|過去1週間にラウンドはありません
+stats_on_target|目標達成
+stats_point_off_target|目標未達: %s
+stats_point_on_target|目標達成: %s
+stats_practice_time|練習時間
+stats_spans_title|期間 (過去30日)
+stats_started|開始 (平均)
+stats_time_range|最早 - 最遅
+stats_total|合計
+stats_total_hold|合計息止め
+stats_weekday_pattern|曜日の傾向
+stats_wim_hof_hold_rounds|ヴィム・ホフ息止めラウンド
+tracking_check|日にちをチェック
+tracking_count|%d まで数える
+tracking_hint|連携する練習と回数
+tracking_span|開始から終了まで
+tracking_title|記録の設定
+unit_hours|時間
+unit_minutes|分
+unsaved_message|この習慣の変更を保存してから移動しますか？
+unsaved_title|未保存の変更
+week_fifth|第5
+week_first|第1
+week_fourth|第4
+week_last|最終
+week_of_month_label|月の第何週
+week_second|第2
+week_third|第3
+deactivated_hint|習慣をここへドラッグすると無効になり、上の習慣リストへドラッグすると再び有効になります。
+done_count_label|%d / %d 件の習慣が完了
+guide_coins|習慣を達成するとコインがもらえて、難しい習慣ほどたくさんもらえます。ショップをタップして、自分で選んだご褒美に使ってくださいね！
+guide_meditation_edit|編集では、名前、アイコン、色、スケジュールを変えたり、練習を連携したり、記録する内容を選んだりできます。回数、開始から終了までの期間、質問から選べます。
+guide_meditation_session_data|連携した練習を終えると、その日が自動で記録されます。記録された日をタップすれば、いつでもセッションと回答を確認できます。
+guide_meditation_statistics|「統計」では、連続記録や過去30日、そして回答や期間、練習の積み重ねから、あなたの成長が分かります。
+guide_meditation_views|ここでは習慣の履歴を、週ごとやカレンダーで見られます。過去を振り返って、どの日でも記録できますよ。
+guide_overview_grid|丸はそれぞれ一日を表します。タップすると、その日を完了にしたり、回数を数えたり、質問に答えたり、期間を開始・終了したりできます。習慣をタップすると詳細が開き、ドラッグで並べ替えたり「無効な習慣」に移したりできます。
+guide_overview_progress|ここでは、今日の習慣と、いくつ終わったかを数えています。バーがだんだん満ちていくのを見てくださいね！
+inactive_section|無効な習慣 (%d)
+shop_button|ショップ
+today|今日
+no_sessions|セッションなし
+practice_home_repetitions|%d回
+profile_progress_title|活動
+results_metric_seconds|%d秒
+results_rounds|%d ラウンド
+review_count|回数
+reward_icon_bubble_tea|タピオカティー
+reward_icon_candle|スパキャンドル
+reward_icon_chocolate|板チョコ
+stats_hourly_title|時間帯別のアクティビティ
+stats_hourly_empty|過去30日間に記録された現地時刻はありません。
+reward_icon_coffee|コーヒー / カフェイン
+reward_icon_energy_drink|エナジードリンク
+reward_icon_soda|炭酸飲料
+round_number_label|ラウンド %d
+save_button|保存
+session_count_plural|%dセッション
+session_count_singular|%dセッション
+session_resize_button|サイズ変更
+skip_button|スキップ
+statistics_day_offset_label|%d日
+statistics_now_label|今
+sun_salutation_seconds_per_breath|1呼吸 %d秒
+tab_habits|習慣
+toggle_off|オフ
+toggle_on|オン
+results_write_failed|変更を保存できませんでした。もう一度お試しください。
+links_unavailable|リンクされたアクティビティは利用できません
+records_unavailable|習慣の記録は利用できません
+practice_start_button|プラクティスを開始
+tutorial_step_progress|ステップ %d / %d
+entity_profile|Entity プロフィール
+entity_unavailable|Entity は利用できません。
+entity_open_failed|Entity プロフィールを開けませんでした。
+sync_unavailable|習慣の同期を利用できません
+start_failed|習慣を起動できませんでした。

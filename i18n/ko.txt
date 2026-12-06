@@ -1,0 +1,318 @@
+guide_title|가이드
+guide_step|단계 
+guide_step_of| / 7
+guide_s1|여기서 오늘의 습관과 몇 개를 마쳤는지 세고 있어요. 막대가 차오르는 걸 지켜보세요!
+guide_s2|습관을 해낼 때마다 코인을 받고, 어려운 습관일수록 더 많이 받아요. 상점을 눌러 직접 고른 보상에 써 보세요!
+guide_s3|원을 눌러 하루를 기록하고 습관을 눌러 세부 정보를 확인하세요.
+guide_s4|기록은 주별 보기와 달력으로 표시됩니다.
+guide_s5|통계에서는 연속 기록과 최근 30일, 그리고 답변과 기간, 연습이 쌓인 결과로 얼마나 성장했는지 보여 줘요.
+guide_s6|이름, 목표, 일정을 수정하세요.
+guide_s7|기록된 날짜를 열어 해당 날짜의 내용을 확인하세요.
+guide_complete|가이드 완료
+guide_restart|가이드 다시 시작
+back_button|뒤로
+next_button|다음
+done_button|완료
+overview_title|습관
+today_label|오늘
+shop_title|상점
+add_habit|새 습관
+name_label|이름
+diff_easy|쉬움
+diff_medium|보통
+diff_hard|어려움
+diff_very_hard|매우 어려움
+kind_count|횟수
+kind_yes_no|예/아니요
+goal_label|좋은 기준
+streak_label|현재 연속 기록
+last_30_days|지난 30일
+deactivate_button|비활성화
+activate_button|활성화
+rewards_title|나의 보상
+price_label|가격
+buy_button|사기
+claim_button|받기
+claimed_label|받음
+kind_label|유형
+add_button|추가
+language_label|언어
+cancel_button|취소
+clear_button|지우기
+close_button|닫기
+delete_button|삭제
+discard_button|삭제
+exercise_astral_projection|유체이탈 명상
+exercise_meditation|명상
+exercise_patterns|호흡 패턴
+exercise_sun_salutation|태양 경배
+exercise_tai_chi|태극권
+exercise_wim_hof|윔 호프 호흡법
+exercise_workout|7분 운동
+answer_as|답변 형식
+answer_no|아니요
+answer_number|숫자
+answer_text|텍스트
+answer_time|시간
+answer_yes|예
+answer_yes_no|예/아니요
+change_coins|코인: %s » %s
+change_color|색상 변경
+change_created|만듦
+change_deleted|삭제
+change_description|설명 변경
+change_difficulty|난이도: %s » %s
+change_icon|아이콘 변경
+change_name|이름 변경: %s » %s
+change_paused|일시 중지
+change_practices|연결된 연습 변경
+change_question_added|질문 추가: %s
+change_question_answer|%s: 답변 형식 %s » %s
+change_question_goal|%s: 좋은 기준 %s » %s
+change_question_removed|질문 삭제: %s
+change_question_words|질문 문구 변경: %s » %s
+change_reminder|알림: %s » %s
+change_resumed|다시 시작
+change_schedule|일정 변경
+change_span_goal|기간 좋은 기준 %s » %s
+change_tracking|기록 방식: %s » %s
+changes_title|변경 기록
+coins_per_occurrence|발생 1회당 코인
+coins_signed_hint|음수는 코인을 차감하며, 0은 코인을 주지 않습니다.
+color_label|색상
+counter_mode|카운터 모드
+counter_target|일일 목표
+create_button|습관 만들기
+custom_coins|코인 직접 설정
+day_entries|기록
+day_fri|금
+day_mon|월
+day_sat|토
+day_sun|일
+day_thu|목
+day_total_count_suffix| / 총 %d
+day_tue|화
+day_wed|수
+default_exercise_description|7분 운동을 완료하세요.
+default_exercise_name|운동
+default_meditation_description|호흡과 명상 세션.
+default_meditation_name|명상
+default_name_format|습관 %d
+default_yoga_description|요가 연습 세션.
+default_yoga_name|요가
+delete_habit_button|습관 삭제
+delete_message|이 습관을 삭제할까요? 이 작업은 되돌릴 수 없습니다.
+delete_title|습관을 삭제할까요?
+description_label|설명 (선택 사항)
+details_title|세부 정보
+difficulty_earns_easy|해낸 날마다 코인 ½개를 받아요.
+difficulty_earns_hard|해낸 날마다 코인 2개를 받아요.
+difficulty_earns_medium|해낸 날마다 코인 1개를 받아요.
+difficulty_earns_very_hard|해낸 날마다 코인 3개를 받아요.
+difficulty_easy|쉬움
+difficulty_hard|어려움
+difficulty_label|난이도
+difficulty_medium|보통
+difficulty_very_hard|매우 어려움
+edit_title|습관 편집
+empty_title|생성된 습관 없음
+entry_add|기록 추가
+every_day|매일
+every_month|매월
+every_n_days|%d일마다
+every_n_months|%d개월마다
+every_n_weeks|%d주마다
+every_n_years|%d년마다
+every_week|매주
+every_year|매년
+focus_calendar|달력
+focus_week|주간
+formula_hint|수식이 참인 날에 습관이 계획됩니다. days, weeks, months, years(일정을 설정한 날부터), weekday(월 1~일 7), day, month, year, yearday, daysleft(이번 달 남은 날), nth(그 요일이 이번 달 몇 번째인지)와 + - * / %, = != < > <= >=, and, or, not을 사용하세요. 예: days % 3 = 0
+formula_invalid|이 수식을 읽을 수 없습니다.
+goal_above_average|내 평균보다 높음
+goal_after|이후
+goal_and|~
+goal_any|상관없음
+goal_at_least|이상
+goal_at_most|이하
+goal_before|이전
+goal_below_average|내 평균보다 낮음
+goal_between|사이
+goal_earlier_than_average|내 평균보다 이름
+goal_later_than_average|내 평균보다 늦음
+icon_label|아이콘
+keep_editing|계속 편집
+habit_link_diary|일기 작성
+link_practices|연결 대상
+link_practices_hint|이 습관을 체크할 항목을 고르세요: 완료한 연습 또는 일기를 쓴 날.
+linked_practices_title|연결된 연습
+load_more_button|더 불러오기
+mixed_practice_label|혼합 연습
+month_1|%d년 1월
+month_10|%d년 10월
+month_11|%d년 11월
+month_12|%d년 12월
+month_2|%d년 2월
+month_3|%d년 3월
+month_4|%d년 4월
+month_5|%d년 5월
+month_6|%d년 6월
+month_7|%d년 7월
+month_8|%d년 8월
+month_9|%d년 9월
+month_by_day|날짜로
+month_by_weekday|요일로
+month_last_day|매월 마지막 날
+month_name_1|1월
+month_name_10|10월
+month_name_11|11월
+month_name_12|12월
+month_name_2|2월
+month_name_3|3월
+month_name_4|4월
+month_name_5|5월
+month_name_6|6월
+month_name_7|7월
+month_name_8|8월
+month_name_9|9월
+name_duplicate|이미 사용 중인 이름입니다.
+name_required|습관 이름을 입력하세요.
+new_button|+ 새 습관
+new_title|새 습관
+question_add|질문 추가
+question_placeholder|질문 (예: 언제 먹기 시작했나요?)
+questions_label|완료할 때 질문
+reminder_label|알림 시간
+reminder_off|끄기
+reminder_title|습관을 실천할 시간이에요
+repeat_formula|수식
+repeat_none|정해진 날 없음
+routine_title|일정 및 알림
+schedule_custom|맞춤
+session_total_count|총 %d
+shop_add_button|추가
+shop_add_title|보상 추가
+shop_balance_label|쓸 수 있는 코인
+shop_borrow_label|최대 빌리기
+shop_buy_button|사기
+shop_buy_left|구매 후 남는 코인: %s
+shop_buy_title|이 보상을 살까요?
+shop_daily_claim|+%s 받기
+shop_daily_claimed|오늘 받았어요. 내일 또 오세요.
+shop_daily_title|일일 보상
+shop_edit_title|보상 변경
+shop_empty|아직 보상이 없어요. 즐기는 것을 추가하고 가격을 정해 보세요.
+shop_name_placeholder|즐기는 것
+shop_price_label|가격
+shop_rewards_title|나의 보상
+shop_stats_empty|보상을 구매하면 구매 기록이 표시됩니다.
+shop_stats_last|마지막 구매: %s
+shop_stats_month|최근 30일
+shop_stats_purchases|구매 횟수
+shop_stats_spent|사용한 코인
+shop_stats_title|구매 통계
+shop_stats_week|최근 7일
+shop_subtitle|습관으로 모은 코인으로 나에게 보상을
+span_end|끝
+span_end_now|지금 끝내기
+span_goal_any|길이 상관없음
+span_goal_longer|내 평균보다 김
+span_goal_shorter|내 평균보다 짧음
+span_mode|시작부터 끝까지 측정
+span_running|진행 중
+span_start|시작
+statistics_title|통계
+stats_all_habits|모든 습관
+stats_answered|답변한 날
+stats_answers_title|답변 (최근 30일)
+stats_average|평균
+stats_best_hold|최고 숨 참기
+stats_best_streak|최고 연속 기록
+stats_current_streak|현재 연속 기록
+stats_daily_completions|일별 완료 수
+stats_day_plural|%d일
+stats_day_singular|%d일
+stats_ended|평균 종료
+stats_last_30_days|지난 30일
+stats_longest|최장
+stats_metric_trends|최근 30일 측정값
+stats_mood_average|평균 기분
+stats_mood_checkins|체크인
+stats_mood_title|연습 후 기분
+stats_no_rounds_month|지난달 라운드 없음
+stats_no_rounds_week|지난주 라운드 없음
+stats_on_target|목표 달성
+stats_point_off_target|목표 미달: %s
+stats_point_on_target|목표 달성: %s
+stats_practice_time|연습 시간
+stats_spans_title|기간 (최근 30일)
+stats_started|평균 시작
+stats_time_range|가장 이른 - 가장 늦은
+stats_total|합계
+stats_total_hold|총 숨 참기
+stats_weekday_pattern|요일 패턴
+stats_wim_hof_hold_rounds|윔 호프 숨 참기 라운드
+tracking_check|날짜 체크
+tracking_count|%d까지 세기
+tracking_hint|연결된 연습 및 횟수
+tracking_span|시작부터 끝까지
+tracking_title|기록 설정
+unit_hours|시간
+unit_minutes|분
+unsaved_message|나가기 전에 이 습관의 변경 사항을 저장할까요?
+unsaved_title|저장하지 않은 변경 사항
+week_fifth|다섯째
+week_first|첫째
+week_fourth|넷째
+week_last|마지막
+week_of_month_label|몇째 주
+week_second|둘째
+week_third|셋째
+deactivated_hint|습관을 여기로 드래그하면 비활성화되고, 위쪽 습관 목록으로 드래그하면 다시 활성화됩니다.
+done_count_label|%d / %d개 습관 완료
+guide_coins|습관을 해낼 때마다 코인을 받고, 어려운 습관일수록 더 많이 받아요. 상점을 눌러 직접 고른 보상에 써 보세요!
+guide_meditation_edit|편집에서는 이름, 아이콘, 색상, 일정을 바꾸고, 연습을 연결하고, 무엇을 기록할지 고를 수 있어요. 횟수, 시작부터 끝까지의 기간, 질문 중에서 골라 보세요.
+guide_meditation_session_data|연결된 연습을 마치면 그날이 저절로 채워져요. 채워진 날을 언제든 탭하면 세션과 답변을 볼 수 있어요.
+guide_meditation_statistics|통계에서는 연속 기록과 최근 30일, 그리고 답변과 기간, 연습이 쌓인 결과로 얼마나 성장했는지 보여 줘요.
+guide_meditation_views|여기서 습관의 기록을 주별이나 달력으로 볼 수 있어요. 지난날을 돌아보고 어느 날이든 채울 수 있어요.
+guide_overview_grid|동그라미 하나가 하루예요. 탭해서 그날을 완료로 표시하거나, 횟수를 세거나, 질문에 답하거나, 기간을 시작하고 끝낼 수 있어요. 습관을 탭하면 더 많은 내용이 보이고, 끌어서 순서를 바꾸거나 비활성 습관으로 옮길 수 있어요.
+guide_overview_progress|여기서 오늘의 습관과 몇 개를 마쳤는지 세고 있어요. 막대가 차오르는 걸 지켜보세요!
+inactive_section|비활성 습관 (%d)
+shop_button|상점
+today|오늘
+no_sessions|세션 없음
+practice_home_repetitions|%d회
+profile_progress_title|활동
+results_metric_seconds|%d초
+results_rounds|%d 라운드
+review_count|횟수
+reward_icon_bubble_tea|버블티
+reward_icon_candle|스파 캔들
+reward_icon_chocolate|초콜릿 바
+stats_hourly_title|시간대별 활동
+stats_hourly_empty|최근 30일 동안 기록된 현지 시각이 없습니다.
+reward_icon_coffee|커피 / 카페인
+reward_icon_energy_drink|에너지 음료
+reward_icon_soda|탄산음료
+round_number_label|%d 라운드
+save_button|저장
+session_count_plural|%d개 세션
+session_count_singular|%d개 세션
+session_resize_button|크기 조절
+skip_button|건너뛰기
+statistics_day_offset_label|%d일
+statistics_now_label|지금
+sun_salutation_seconds_per_breath|호흡당 %d초
+tab_habits|습관
+toggle_off|꺼짐
+toggle_on|켜짐
+results_write_failed|변경 사항을 저장하지 못했습니다. 다시 시도해 주세요.
+links_unavailable|연결된 활동을 사용할 수 없습니다
+records_unavailable|습관 기록을 사용할 수 없습니다
+practice_start_button|연습 시작
+tutorial_step_progress|%d / %d단계
+entity_profile|Entity 프로필
+entity_unavailable|Entity를 사용할 수 없습니다.
+entity_open_failed|Entity 프로필을 열 수 없습니다.
+sync_unavailable|습관 동기화를 사용할 수 없습니다
+start_failed|습관을 시작할 수 없습니다.

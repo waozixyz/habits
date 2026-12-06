@@ -1,0 +1,318 @@
+guide_title|Руководство
+guide_step|Шаг 
+guide_step_of| из 7
+guide_s1|Здесь я считаю твои привычки на сегодня и сколько из них уже выполнено. Смотри, как заполняется полоска!
+guide_s2|Каждая выполненная привычка приносит тебе монеты, а более трудные приносят больше. Нажми на магазин и потрать их на награды, которые выберешь сам!
+guide_s3|Нажмите на круг, чтобы отметить день; нажмите на привычку, чтобы открыть подробности.
+guide_s4|История показывает недели и календарь.
+guide_s5|«Статистика» показывает, как ты растёшь: твои серии, последние 30 дней и что складывается из твоих ответов, отрезков и практик.
+guide_s6|Измените название, цель и расписание.
+guide_s7|Откройте отмеченный день, чтобы увидеть его записи.
+guide_complete|Руководство завершено
+guide_restart|Начать руководство заново
+back_button|Назад
+next_button|Далее
+done_button|Готово
+overview_title|Привычки
+today_label|Сегодня
+shop_title|Магазин
+add_habit|Новая привычка
+name_label|Название
+diff_easy|Лёгкая
+diff_medium|Средняя
+diff_hard|Трудная
+diff_very_hard|Очень трудная
+kind_count|Количество
+kind_yes_no|Да или нет
+goal_label|Хорошо, когда
+streak_label|Текущая серия
+last_30_days|Последние 30 дней
+deactivate_button|Деактивировать
+activate_button|Активировать
+rewards_title|Твои награды
+price_label|Цена
+buy_button|Купить
+claim_button|Получить
+claimed_label|Получено
+kind_label|Тип
+add_button|Добавить
+language_label|Язык
+cancel_button|Отмена
+clear_button|Очистить
+close_button|Закрыть
+delete_button|Удалить
+discard_button|Сбросить
+exercise_astral_projection|Астральная проекция
+exercise_meditation|Медитация
+exercise_patterns|Дыхательные паттерны
+exercise_sun_salutation|Приветствие солнцу
+exercise_tai_chi|Тайцзи
+exercise_wim_hof|Дыхание Вима Хофа
+exercise_workout|7-минутная тренировка
+answer_as|Ответ в виде
+answer_no|Нет
+answer_number|Число
+answer_text|Текст
+answer_time|Время
+answer_yes|Да
+answer_yes_no|Да или нет
+change_coins|Монеты: %s » %s
+change_color|Цвет изменён
+change_created|Создана
+change_deleted|Удалена
+change_description|Описание изменено
+change_difficulty|Сложность: %s » %s
+change_icon|Значок изменён
+change_name|Переименована: %s » %s
+change_paused|Приостановлена
+change_practices|Связанные практики изменены
+change_question_added|Добавлен вопрос: %s
+change_question_answer|%s: ответ в виде %s » %s
+change_question_goal|%s: хорошо, когда %s » %s
+change_question_removed|Удалён вопрос: %s
+change_question_words|Вопрос переформулирован: %s » %s
+change_reminder|Напоминание: %s » %s
+change_resumed|Возобновлена
+change_schedule|Расписание изменено
+change_span_goal|Отрезки хороши, когда %s » %s
+change_tracking|Отслеживание: %s » %s
+changes_title|Изменения
+coins_per_occurrence|Монеты за каждый раз
+coins_signed_hint|Отрицательные значения вычитают монеты; 0 не даёт монет.
+color_label|Цвет
+counter_mode|Режим счётчика
+counter_target|Цель на день
+create_button|Создать привычку
+custom_coins|Свои монеты
+day_entries|Записи
+day_fri|Пт
+day_mon|Пн
+day_sat|Сб
+day_sun|Вс
+day_thu|Чт
+day_total_count_suffix| / всего %d
+day_tue|Вт
+day_wed|Ср
+default_exercise_description|Выполните семиминутную тренировку.
+default_exercise_name|Физическая активность
+default_meditation_description|Сеансы дыхания и медитации.
+default_meditation_name|Медитация
+default_name_format|Привычка %d
+default_yoga_description|Сеансы практики йоги.
+default_yoga_name|Йога
+delete_habit_button|Удалить привычку
+delete_message|Удалить эту привычку? Это действие нельзя отменить.
+delete_title|Удалить привычку?
+description_label|Описание (необязательно)
+details_title|Подробности
+difficulty_earns_easy|Приносит ½ монеты за каждый день, когда ты её выполняешь.
+difficulty_earns_hard|Приносит 2 монеты за каждый день, когда ты её выполняешь.
+difficulty_earns_medium|Приносит 1 монету за каждый день, когда ты её выполняешь.
+difficulty_earns_very_hard|Приносит 3 монеты за каждый день, когда ты её выполняешь.
+difficulty_easy|Лёгкая
+difficulty_hard|Трудная
+difficulty_label|Сложность
+difficulty_medium|Средняя
+difficulty_very_hard|Очень трудная
+edit_title|Изменить привычку
+empty_title|Привычки не созданы
+entry_add|Добавить запись
+every_day|Каждый день
+every_month|Каждый месяц
+every_n_days|Каждые %d дн.
+every_n_months|Каждые %d мес.
+every_n_weeks|Каждые %d нед.
+every_n_years|Каждые %d г.
+every_week|Каждую неделю
+every_year|Каждый год
+focus_calendar|Календарь
+focus_week|Неделя
+formula_hint|Привычка запланирована на дни, когда формула истинна. Используйте days, weeks, months, years (с момента настройки расписания), weekday (пн 1 — вс 7), day, month, year, yearday, daysleft (осталось в месяце) и nth (какой по счёту этот день недели в месяце), с + - * / %, = != < > <= >=, and, or, not. Пример: days % 3 = 0
+formula_invalid|Эту формулу не удаётся прочитать.
+goal_above_average|Выше моего среднего
+goal_after|После
+goal_and|и
+goal_any|Любое
+goal_at_least|Не меньше
+goal_at_most|Не больше
+goal_before|До
+goal_below_average|Ниже моего среднего
+goal_between|Между
+goal_earlier_than_average|Раньше моего среднего
+goal_later_than_average|Позже моего среднего
+icon_label|Значок
+keep_editing|Продолжить редактирование
+habit_link_diary|Запись в Дневнике
+link_practices|Связать с
+link_practices_hint|Выберите, что отмечает эту привычку: завершённая практика или день, когда вы пишете в Дневник.
+linked_practices_title|Связанные практики
+load_more_button|Загрузить еще
+mixed_practice_label|Смешанная практика
+month_1|Январь %d
+month_10|Октябрь %d
+month_11|Ноябрь %d
+month_12|Декабрь %d
+month_2|Февраль %d
+month_3|Март %d
+month_4|Апрель %d
+month_5|Май %d
+month_6|Июнь %d
+month_7|Июль %d
+month_8|Август %d
+month_9|Сентябрь %d
+month_by_day|По числам
+month_by_weekday|По дню недели
+month_last_day|Последний день месяца
+month_name_1|Январь
+month_name_10|Октябрь
+month_name_11|Ноябрь
+month_name_12|Декабрь
+month_name_2|Февраль
+month_name_3|Март
+month_name_4|Апрель
+month_name_5|Май
+month_name_6|Июнь
+month_name_7|Июль
+month_name_8|Август
+month_name_9|Сентябрь
+name_duplicate|Это название уже используется.
+name_required|Введите название привычки.
+new_button|+ Новая привычка
+new_title|Новая привычка
+question_add|Добавить вопрос
+question_placeholder|Вопрос, например: Когда я начал есть?
+questions_label|Спрашивать при выполнении
+reminder_label|Напомнить в
+reminder_off|Выкл.
+reminder_title|Время для привычки
+repeat_formula|Формула
+repeat_none|Без фиксированных дней
+routine_title|Расписание и напоминание
+schedule_custom|Особый
+session_total_count|Всего %d
+shop_add_button|Добавить
+shop_add_title|Добавить награду
+shop_balance_label|можно потратить
+shop_borrow_label|Занимать до
+shop_buy_button|Купить
+shop_buy_left|Останется монет: %s
+shop_buy_title|Купить эту награду?
+shop_daily_claim|Забрать +%s
+shop_daily_claimed|Сегодня уже забрано. Возвращайтесь завтра.
+shop_daily_title|Ежедневная награда
+shop_edit_title|Изменить награду
+shop_empty|Наград пока нет. Добавь то, что тебе нравится, и назначь цену.
+shop_name_placeholder|То, что тебе нравится
+shop_price_label|Цена
+shop_rewards_title|Твои награды
+shop_stats_empty|Купите награду, чтобы начать историю покупок.
+shop_stats_last|Последняя покупка: %s
+shop_stats_month|Последние 30 дней
+shop_stats_purchases|Покупки
+shop_stats_spent|Потрачено монет
+shop_stats_title|Статистика покупок
+shop_stats_week|Последние 7 дней
+shop_subtitle|Порадуй себя монетами, которые приносят твои привычки
+span_end|Конец
+span_end_now|Закончить сейчас
+span_goal_any|Любая длительность
+span_goal_longer|Дольше моего среднего
+span_goal_shorter|Короче моего среднего
+span_mode|Измерять от начала до конца
+span_running|идёт
+span_start|Начало
+statistics_title|Статистика
+stats_all_habits|Все привычки
+stats_answered|Отвечено
+stats_answers_title|Ответы за 30 дней
+stats_average|Среднее
+stats_best_hold|Лучшая задержка
+stats_best_streak|Лучшая серия
+stats_current_streak|Текущая серия
+stats_daily_completions|Выполнения по дням
+stats_day_plural|%d дней
+stats_day_singular|%d день
+stats_ended|Конец в среднем
+stats_last_30_days|Последние 30 дней
+stats_longest|Самый долгий
+stats_metric_trends|Измерения за последние 30 дней
+stats_mood_average|Среднее настроение
+stats_mood_checkins|Отметки
+stats_mood_title|Настроение после практики
+stats_no_rounds_month|За последний месяц раундов нет
+stats_no_rounds_week|За последнюю неделю раундов нет
+stats_on_target|В цели
+stats_point_off_target|вне цели: %s
+stats_point_on_target|в цели: %s
+stats_practice_time|Время практики
+stats_spans_title|Отрезки за 30 дней
+stats_started|Начало в среднем
+stats_time_range|Самое раннее - позднее
+stats_total|Всего
+stats_total_hold|Общая задержка
+stats_weekday_pattern|Шаблон по дням недели
+stats_wim_hof_hold_rounds|Раунды задержки дыхания Вима Хофа
+tracking_check|Отметить день
+tracking_count|Считать до %d
+tracking_hint|Связанные практики и счётчики
+tracking_span|От начала до конца
+tracking_title|Учёт
+unit_hours|ч
+unit_minutes|мин
+unsaved_message|Сохранить изменения этой привычки перед выходом?
+unsaved_title|Несохранённые изменения
+week_fifth|Пятая
+week_first|Первая
+week_fourth|Четвёртая
+week_last|Последняя
+week_of_month_label|Неделя месяца
+week_second|Вторая
+week_third|Третья
+deactivated_hint|Перетащите привычку сюда, чтобы отключить её, или вверх в список привычек, чтобы снова включить её.
+done_count_label|%d / %d привычек выполнено
+guide_coins|Каждая выполненная привычка приносит тебе монеты, а более трудные приносят больше. Нажми на магазин и потрать их на награды, которые выберешь сам!
+guide_meditation_edit|При изменении привычки можно поменять название, значок, цвет и расписание, связать практики и выбрать, что учитывать: счётчик, отрезок от начала до конца или вопросы.
+guide_meditation_session_data|Когда ты завершаешь связанную практику, её день заполняется сам. Нажми на заполненный день в любой момент, чтобы увидеть сессии и ответы.
+guide_meditation_statistics|«Статистика» показывает, как ты растёшь: твои серии, последние 30 дней и что складывается из твоих ответов, отрезков и практик.
+guide_meditation_views|Здесь открывается история привычки — по неделям или в календаре, чтобы оглянуться назад и заполнить любой день.
+guide_overview_grid|Каждый кружок — это день. Нажми на него, чтобы отметить день, посчитать, ответить на вопросы или начать и закончить отрезок. Нажми на привычку, чтобы узнать больше, или перетащи её, чтобы изменить порядок или убрать в неактивные.
+guide_overview_progress|Здесь я считаю твои привычки на сегодня и сколько из них уже выполнено. Смотри, как заполняется полоска!
+inactive_section|Неактивные привычки (%d)
+shop_button|Магазин
+today|Сегодня
+no_sessions|Нет сессий
+practice_home_repetitions|%d повторов
+profile_progress_title|Активность
+results_metric_seconds|%dс
+results_rounds|%d раундов
+review_count|Количество
+reward_icon_bubble_tea|Чай с шариками
+reward_icon_candle|Свеча для спа
+reward_icon_chocolate|Плитка шоколада
+stats_hourly_title|Активность по часам
+stats_hourly_empty|За последние 30 дней местное время не записывалось.
+reward_icon_coffee|Кофе / кофеин
+reward_icon_energy_drink|Энергетический напиток
+reward_icon_soda|Газировка
+round_number_label|Раунд %d
+save_button|Сохранить
+session_count_plural|%d сессий
+session_count_singular|%d сессия
+session_resize_button|Изменить размер
+skip_button|Пропустить
+statistics_day_offset_label|%d д
+statistics_now_label|Сейчас
+sun_salutation_seconds_per_breath|%d с / вдох или выдох
+tab_habits|Привычки
+toggle_off|ВЫКЛ
+toggle_on|ВКЛ
+results_write_failed|Не удалось сохранить изменения. Повторите попытку.
+links_unavailable|Связанные занятия недоступны
+records_unavailable|Данные привычек недоступны
+practice_start_button|Начать практику
+tutorial_step_progress|Шаг %d из %d
+entity_profile|Профиль Entity
+entity_unavailable|Entity недоступен.
+entity_open_failed|Не удалось открыть профиль Entity.
+sync_unavailable|Синхронизация привычек недоступна
+start_failed|Не удалось запустить «Привычки».

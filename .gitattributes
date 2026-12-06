@@ -1,0 +1,2 @@
+# Translation prefixes retain meaningful trailing spaces from the original app.
+i18n/*.txt whitespace=-blank-at-eol

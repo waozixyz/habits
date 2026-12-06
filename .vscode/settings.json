@@ -1,9 +1,0 @@
-{
-    "ziran.previewTargets": [
-        "c",
-        "go",
-        "wasm",
-        "native",
-        "typescript"
-    ]
-}
