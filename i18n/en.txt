@@ -318,3 +318,8 @@ entity_open_failed|Could not open the Entity profile.
 sync_unavailable|Habit sync unavailable
 start_failed|Could not start Habits.
 stats_trend_keyboard|Use ←/→ for points and ↑/↓ for measurements.
+default_reading_name|Read
+default_walking_name|Walk
+default_water_name|Drink water
+default_stretching_name|Stretch
+resize_habit_column|Resize habit column

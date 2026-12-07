@@ -318,3 +318,8 @@ entity_open_failed|Profil Entity se nepodařilo otevřít.
 sync_unavailable|Synchronizace návyků není dostupná
 start_failed|Návyky se nepodařilo spustit.
 stats_trend_keyboard|Pomocí ←/→ vybírejte body a pomocí ↑/↓ měření.
+default_reading_name|Číst
+default_walking_name|Procházet se
+default_water_name|Pít vodu
+default_stretching_name|Protahovat se
+resize_habit_column|Změnit šířku sloupce návyků

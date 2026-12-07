@@ -26,7 +26,7 @@ export function HabitRow(props:{habit:()=>HabitRecord}) {
   const offsets=[0,1,2,3,4,5,6];
   return <div>
     <div className="habit-table-row">
-      <button className="habit-name" width={layout().nameWidth} aria-label={props.habit().name} aria-expanded={state.expandedId.value===props.habit().id}
+      <button id={`habit-name-${props.habit().id}`} className="habit-name" width={layout().nameWidth} aria-label={props.habit().name} aria-expanded={state.expandedId.value===props.habit().id}
         onClick={()=>{state.expandedId.value=state.expandedId.value===props.habit().id ? "" : props.habit().id;}}>
         <HabitBadge habit={props.habit} size={34}/>
         <p when={layout().names}>{props.habit().name}</p>
@@ -49,7 +49,7 @@ export function HabitRow(props:{habit:()=>HabitRecord}) {
       <h2>{props.habit().name}</h2>
       <p when={props.habit().description!==""}>{props.habit().description}</p>
       <div className="detail-actions">
-        <button className="action" onClick={()=>openHabit(props.habit().id)}>{t(state.locale.value,"focus_calendar")}</button>
+        <button id={`habit-history-${props.habit().id}`} className="action" onClick={()=>openHabit(props.habit().id)}>{t(state.locale.value,"focus_calendar")}</button>
         <button className="action" onClick={()=>editHabit(props.habit().id)}>{t(state.locale.value,"edit_title")}</button>
         <IconButton id={`habit-statistics-${props.habit().id}`} icon={106} label={()=>t(state.locale.value,"statistics_title")} onClick={()=>openStatistics(props.habit().id)}/>
       </div>

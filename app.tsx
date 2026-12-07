@@ -18,7 +18,7 @@ import {Profile} from "./screens/profile";
 
 export function App() {
   initialize();
-  return <main id={`screen-${state.screen.value}${state.screen.value==="habit" ? "-"+state.openId.value+"-"+state.habitTab.value : ""}`} style="padding:0 16px 16px" lang={languageCodes[state.locale.value]}>
+  return <main className="material" id={`screen-${state.screen.value}${state.screen.value==="habit" ? "-"+state.openId.value+"-"+state.habitTab.value : ""}`} style="padding:0 16px 16px" lang={languageCodes[state.locale.value]}>
     <div className="dowrow" when={state.screen.value!=="overview" && state.screen.value!=="statistics"}>
       <h1 className="title">{t(state.locale.value,"overview_title")}</h1>
       <div className="sp"/>
@@ -26,7 +26,7 @@ export function App() {
       <p className="coins">◎ {balance()/2}</p>
     </div>
     <nav className="dowrow" when={state.screen.value!=="editor" && state.screen.value!=="overview" && state.screen.value!=="statistics"}>
-      <button className="nav" when={state.screen.value!=="overview"} onClick={()=>{state.screen.value="overview";}}>{t(state.locale.value,"overview_title")}</button>
+      <button id="back-overview" className="nav" when={state.screen.value!=="overview"} onClick={()=>{state.screen.value="overview";}}>{t(state.locale.value,"overview_title")}</button>
       <button id="open-shop" className="nav" when={state.screen.value!=="shop"} onClick={openShop}>{t(state.locale.value,"shop_title")}</button>
       <button className="nav" when={state.screen.value!=="guide"} onClick={()=>{state.screen.value="guide";}}>{t(state.locale.value,"guide_title")}</button>
       <button className="nav" when={state.screen.value!=="shop" && !claimed(today())} onClick={claim}>{t(state.locale.value,"claim_button")} +{dailyCoins()}</button>

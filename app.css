@@ -1,10 +1,10 @@
 :root {
-  --bg: #ffffff;
-  --card: #ffffff;
-  --dim: #f1f1f1;
-  --ok: #00864b;
-  --fg: #0b0b0b;
-  --muted: #606060;
+  --bg: var(--md-surface);
+  --card: var(--md-surface);
+  --dim: var(--md-surface-container);
+  --ok: var(--md-primary);
+  --fg: var(--md-on-surface);
+  --muted: var(--md-muted);
 }
 
 body, main {
@@ -217,3 +217,7 @@ main { font-size: 13px; color: var(--fg); }
 .editor-dialog { padding: 16px; border: 1px solid #e2e2e2; border-radius: 12px; }
 
 .editor-select { width: 160px; }
+
+.column-resize {display:flex;align-items:center;justify-content:center;width:16px;height:40px;padding:0;border:0px solid #000000;border-radius:8px;background:var(--card);cursor:col-resize;flex-shrink:0;touch-action:none;}
+.column-resize-line {width:2px;height:24px;background:var(--md-outline);border-radius:1px;}
+.habit-name,.day-column,.table-day,.icon-button {flex-shrink:0;}

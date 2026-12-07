@@ -15,7 +15,7 @@ export function Summary() {
     <div className="summary-heading" style={viewport().width<480 ? "gap:8px" : ""}>
       <h1 style={viewport().width<480 ? "font-size:20px" : ""}>{t(state.locale.value,"tab_habits")}</h1>
       <div className="sp"/>
-      <button id="add-habit" className="new-habit" style={viewport().width<480 ? "width:44px;padding:0" : ""}
+      <button id="add-habit" className="new-habit material-filled" style={viewport().width<480 ? "width:44px;padding:0" : ""}
         aria-label={t(state.locale.value,"new_button")} title={t(state.locale.value,"new_button")}
         disabled={habits().length>=32} onClick={()=>editHabit("")}>{viewport().width<480 ? "+" : t(state.locale.value,"new_button")}</button>
       <IconButton id="choose-language" icon={13} label={()=>t(state.locale.value,"language_label")} onClick={()=>{state.screen.value="language";}}/>

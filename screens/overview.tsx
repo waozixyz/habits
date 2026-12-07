@@ -1,3 +1,4 @@
+import {ColumnResize} from "../list/resize";
 import { state } from "../state";
 import { t } from "../locale";
 import { habits } from "../habit/selectors";
@@ -13,7 +14,7 @@ export function Overview() {
     <Summary/>
     <div className="habit-table">
       <div className="table-header">
-        <div width={layout().nameWidth}/>
+        <div width={Math.max(0,layout().nameWidth-16)}/><ColumnResize/>
         {offsets.map(offset=><div className="table-day" width={layout().dayWidth} key={`heading-${offset}`} when={offset<layout().days}>
           <p>{dayLabel(offset)}</p>
         </div>)}
@@ -21,11 +22,11 @@ export function Overview() {
       {habits().map(habit=><div key={habit.id} when={!habit.deactivated}><HabitRow habit={()=>habit}/></div>)}
       <p className="empty-habits" when={habits().length===inactiveCount()}>{t(state.locale.value,"empty_title")}</p>
     </div>
-    <button className="inactive-heading" when={habits().length>0} aria-expanded={state.showInactive.value}
+    <button id="inactive-heading" className="inactive-heading" when={inactiveCount()>0} aria-expanded={state.showInactive.value}
       onClick={()=>{state.showInactive.value=!state.showInactive.value;}}>{state.showInactive.value ? "⌄" : "›"} {filled(t(state.locale.value,"inactive_section"),inactiveCount())}</button>
-    <section className="inactive-habits" when={state.showInactive.value}>
+    <section className="inactive-habits" when={state.showInactive.value && inactiveCount()>0}>
       <p className="inactive-hint">{t(state.locale.value,"deactivated_hint")}</p>
-      {habits().map(habit=><button className="inactive-row" key={`paused-${habit.id}`} when={habit.deactivated} onClick={()=>openHabit(habit.id)}>
+      {habits().map(habit=><button id={`inactive-${habit.id}`} className="inactive-row" key={`paused-${habit.id}`} when={habit.deactivated} onClick={()=>openHabit(habit.id)}>
         <HabitBadge habit={()=>habit} size={28}/><p>{habit.name}</p>
       </button>)}
     </section>

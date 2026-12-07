@@ -318,3 +318,8 @@ entity_open_failed|Entity 프로필을 열 수 없습니다.
 sync_unavailable|습관 동기화를 사용할 수 없습니다
 start_failed|습관을 시작할 수 없습니다.
 stats_trend_keyboard|←/→로 데이터 점을, ↑/↓로 측정 항목을 선택하세요.
+default_reading_name|독서
+default_walking_name|산책
+default_water_name|물 마시기
+default_stretching_name|스트레칭
+resize_habit_column|습관 열 너비 조절

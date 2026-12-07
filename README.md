@@ -31,7 +31,7 @@ semantics, ten languages, public host endpoints and account isolation.
 | Area | Required behavior | Port status |
 | --- | --- | --- |
 | Navigation | Overview, history, global and per-habit statistics, shop, guide, profile | Overview, details, global/per-habit statistics, shop, guide and language screens exist; local profile uses the separate Entity app; full account flows pending |
-| Habit list | Calendar/weekly views, history paging, reorder, resize columns, deactivate/reactivate, planned/completed/running marks | Responsive four-to-seven-day overview, badges, expansion and inactive section; monthly history calendar, daily history loading in original 31-day increments up to 36,500 days, dated schedules, recorded/running marks and pause/resume; drag gestures and column resize pending |
+| Habit list | Calendar/weekly views, history paging, reorder, resize columns, deactivate/reactivate, planned/completed/running marks | Responsive four-to-seven-day overview, badges, expansion and conditional inactive section; saved pointer/keyboard name-column resize; monthly history calendar, daily history loading in original 31-day increments up to 36,500 days, dated schedules, recorded/running marks and pause/resume; reorder gestures pending |
 | Habit editor | Description, colors/icons, difficulty/custom coins, counter targets, reminders, deactivation and deletion | Modular editor, original 12-color/84-icon pickers with responsive expansion, four difficulty choices, custom rates, mutually exclusive counter/span tracking, target stepping, reminder setting and confirmed deletion; native/browser dropdowns for recurrence, month mode, answer type, goal and reminder; notifications and fixed footer pending |
 | Schedules | Daily/weekly/monthly/yearly/formula/none, every-N, month days, last day, nth weekday, schedule history | Recurrence/formula module, normalization and dated history; all six modes have editor controls |
 | Questions and entries | Text/number/time/yes-no answers, goals, multiple entries, timed spans, editing/deletion, linked sessions and rounds | Original type-specific goal choices/defaults, clock/duration bounds and span start/end question roles; local entries/spans with editing/deletion; original pickers and linked sessions/rounds pending |
@@ -42,7 +42,7 @@ semantics, ten languages, public host endpoints and account isolation.
 | Locales | All original strings in English, German, Spanish, Czech, French, Portuguese, Russian, Japanese, Korean and Chinese | All 285 original catalog keys restored verbatim in ten languages, alongside current screen strings; original achievement catalogs retained |
 | Embedding | Existing host endpoint contracts, standalone and embedded operation with identical records | Pending |
 
-Benchmarks start after the same behavior and data workloads pass on both apps.
+Equivalent legacy comparisons start after the same behavior and data workloads pass on both apps.
 Use the same physical host/device, build mode, dataset, fonts and interaction
 sequence. Measure clean/incremental build time, executable/ZX/APK sizes, startup
 to a usable screen, idle/peak memory, frame/input latency and account sync costs.
@@ -104,6 +104,13 @@ keys, chronological points, per-series scales and initial selection by active da
 data projection live in separate feature modules; the legend uses the shared
 virtual list. Pointer-hover labels, linked-session metrics and exact visual parity
 remain open.
+
+The column resize handle previews its width without writing records on each
+move, then saves once on release. Pointer cancellation restores the saved
+width. Left/Right adjust by eight pixels (Shift: one); Home/End select the
+72/320-pixel limits. The optional Material stylesheet supplies shared control
+states. Core resize measurements and their limitations live in Ziran's
+`bench/habits/README.md`, separately from full legacy parity benchmarks.
 
 `data/document.ts` owns the document envelope; `data/merge.ts` owns row identities
 and unknown-field-preserving merges. `data/store.ts` handles revision checks and
@@ -171,5 +178,12 @@ only supplies Habits navigation and language to the separate Entity app. It does
 not own Entity's screen, picture catalog or profile persistence.
 The overview opens Entity through the current profile picture at the top right;
 the picture updates after a saved selection, with a 44-pixel tap target.
+The app imports Ziran's optional `modules/material/theme.css` for shared theme
+tokens and control hover, pressed, disabled and focus styles. The name column
+starts at 150 pixels and has a captured drag handle; Left/Right, Shift+Left/Right
+and Home/End adjust it from the keyboard. Its saved preference is constrained by
+the viewport. An empty inactive section is hidden. Fresh profiles start with
+meditation, reading, walking, drinking water and stretching in the selected
+language; existing profiles retain their habits without adding starters.
 The existing document callback provides atomic replacement, not a cross-process
 compare-and-swap transaction; concurrent writers to one document remain open work.

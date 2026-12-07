@@ -318,3 +318,8 @@ entity_open_failed|无法打开 Entity 个人资料。
 sync_unavailable|无法同步习惯
 start_failed|无法启动习惯。
 stats_trend_keyboard|使用 ←/→ 选择数据点，↑/↓ 选择测量项目。
+default_reading_name|阅读
+default_walking_name|散步
+default_water_name|喝水
+default_stretching_name|拉伸
+resize_habit_column|调整习惯列宽

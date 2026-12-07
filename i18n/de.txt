@@ -318,3 +318,8 @@ entity_open_failed|Das Entity-Profil konnte nicht geöffnet werden.
 sync_unavailable|Gewohnheiten können nicht synchronisiert werden
 start_failed|Gewohnheiten konnte nicht gestartet werden.
 stats_trend_keyboard|Mit ←/→ Punkte und mit ↑/↓ Messreihen auswählen.
+default_reading_name|Lesen
+default_walking_name|Spazieren gehen
+default_water_name|Wasser trinken
+default_stretching_name|Dehnen
+resize_habit_column|Gewohnheitsspalte anpassen

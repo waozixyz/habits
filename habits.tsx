@@ -1,3 +1,4 @@
+import "../../modules/material/theme.css";
 import "./app.css";
 import "./history/history.css";
 import "./shop/shop.css";

@@ -1,0 +1,36 @@
+import {signal} from "ziran/ui";
+import type {ClickEvent,KeyEvent} from "ziran/ui";
+import {setSetting} from "../data/client";
+import {layout,previewNameWidth} from "./layout";
+import {state} from "../state";
+import {t} from "../locale";
+const dragging=signal(false);
+let startX=0,startWidth=0;
+function width(value:number):number {return Math.max(72,Math.min(320,Math.floor(value+.5)));}
+function begin(event:ClickEvent) {startX=event.clientX;startWidth=layout().nameWidth;previewNameWidth.value=startWidth;dragging.value=true;}
+function move(event:ClickEvent) {if(dragging.value) previewNameWidth.value=width(startWidth+event.clientX-startX);}
+function save() {
+  if(!dragging.value) return;
+  const value=previewNameWidth.value;
+  dragging.value=false;
+  setSetting("habits_name_width",String(value));previewNameWidth.value=0;
+}
+function cancel() {dragging.value=false;previewNameWidth.value=0;}
+function key(event:KeyEvent):boolean {
+  let value=layout().nameWidth;
+  if(event.key==="ArrowLeft") value-=event.shiftKey?1:8;
+  else if(event.key==="ArrowRight") value+=event.shiftKey?1:8;
+  else if(event.key==="Home") value=72;
+  else if(event.key==="End") value=320;
+  else if(event.key==="Escape") {cancel();return true;}
+  else return false;
+  setSetting("habits_name_width",String(width(value)));return true;
+}
+export function ColumnResize() {
+  return <button id="resize-habit-column" className="column-resize" role="separator" aria-orientation="vertical"
+    aria-label={t(state.locale.value,"resize_habit_column")} title={t(state.locale.value,"resize_habit_column")}
+    aria-valuemin={72} aria-valuemax={320} aria-valuenow={layout().nameWidth}
+    onPointerDown={begin} onPointerMove={move} onPointerUp={save} onPointerCancel={cancel} onKeyDown={key}>
+    <div className="column-resize-line"/>
+  </button>;
+}
