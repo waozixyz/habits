@@ -1,35 +1,20 @@
-import { readData, writeData, signal, type Signal } from "ziran";
+import { signal, type Signal } from "ziran";
+import { setting, setSetting } from "./data/client";
+import { languageCodes } from "./locale";
+import { today } from "../../modules/time/time";
 
-function readNumber(key: string): number {
-  return readData("habits", key, 0);
+function localeIndex(): number {
+  const code = setting("habit_language");
+  for (let i = 0; i < languageCodes.length; i++) if (languageCodes[i] === code) return i;
+  return 0;
 }
-function readStrings(prefix: string, count: number): string[] {
-  const values: string[] = [];
-  for (let i = 0; i < count; i++) values.push(readData("habits", `${prefix}.${i}`, ""));
-  return values;
-}
-
 export const state = {
-  locale: signal(readNumber("locale")),
-  names: readStrings("h.name", 32),
-  metas: readStrings("h.meta", 32),
-  records: readStrings("h.rec", 32),
-  rewardNames: readStrings("r.name", 24),
-  rewardPrices: readStrings("r.price", 24),
-  count: signal(readNumber("h.count")),
-  rewardCount: signal(readNumber("r.count")),
-  coins: signal(readNumber("coins")),
-  claimed: signal(readNumber("claim.day")),
-  guideSeen: signal(readNumber("guide.seen")),
-  screen: signal("overview"),
-  openIndex: signal(0),
+  locale:signal(localeIndex()),guideSeen:signal(setting("habits_guide_seen") === "1" ? 1 : 0),
+  screen:signal("overview"),openId:signal(""),activeDate:signal(today()),
+  habitTab:signal("weekly"),weekOffset:signal(0),monthOffset:signal(0),
+  dialog:signal(""),rewardId:signal(""),entryId:signal(""),
 };
-
-export function storeNumber(target: Signal<number>, key: string, value: number) {
-  writeData("habits", key, value);
-  target.value = value;
-}
-export function storeString(target: string[], prefix: string, index: number, value: string) {
-  writeData("habits", `${prefix}.${index}`, value);
-  target[index] = value;
+export function storeNumber(target:Signal<number>,key:string,value:number) {
+  const stored = key === "locale" ? languageCodes[value] : String(value);
+  if (setSetting(key === "locale" ? "habit_language" : "habits_guide_seen",stored)) target.value = value;
 }

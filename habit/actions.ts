@@ -1,40 +1,78 @@
-import { today } from "ziran";
-import { state, storeNumber, storeString } from "../state";
-import { metaGet, metaSet, recordGet, recordSet } from "../../../modules/records/records";
+import { state } from "../state";
+import { commit, patch,model,newId } from "../data/client";
+import { copyObject } from "../../../modules/json/json";
+import { now, today, localMinute } from "../../../modules/time/time";
+import { day, count, complete, findHabit, habits } from "./selectors";
+import type { DayRecord, HabitRecord } from "../data/records";
+import { changesBetween } from "./changes";
+import { earned } from "../shop/wallet";
+import { entries,entry,openEntry,commitEntry } from "../day/entries";
 
-export function openHabit(index: number) {
-  state.openIndex.value = index;
-  state.screen.value = "habit";
+export function openHabit(id:string) { state.openId.value=id;state.screen.value="habit";state.weekOffset.value=0;state.monthOffset.value=0;state.habitTab.value="weekly"; }
+export function commitDay(row:DayRecord): boolean {
+  const habit=findHabit(row.habit_id);
+  if (!habit) return false;
+  if (row.local_date===today() && !complete(row.habit_id,row.local_date) && row.completed) row.completion_minute=localMinute(now());
+  if (!row.completed && row.count===0) row.completion_minute=0;
+  const change=patch();change.days.push(row);return commit(change);
 }
-export function toggleDay(index: number, day: number) {
-  const current = recordGet(state.records[index], day);
-  const goal = Math.max(1, metaGet(state.metas[index], 2));
-  const kind = metaGet(state.metas[index], 1);
-  const next = current === 0 ? 1 : kind === 1 && current < goal ? current + 1 : 0;
-  const gain = (metaGet(state.metas[index], 0) + 1) * 2;
-  storeString(state.records, "h.rec", index, recordSet(state.records[index], day, next));
-  if (day === today()) {
-    if (current < goal && next >= goal) storeNumber(state.coins, "coins", state.coins.value + gain);
-    if (current >= goal && next < goal) storeNumber(state.coins, "coins", Math.max(0, state.coins.value - gain));
+export function stepCount(id:string,date:number,step:number): boolean {
+  const habit=findHabit(id);if (!habit) return false;
+  const row=copyObject(day(id,date)) as DayRecord, next=count(id,date)+step;
+  if (next<row.session_count || next>2147483646) return false;
+  row.count=next;row.completed=next>0 || habit.counter_target===0;row.updated_at=now();
+  return commitDay(row);
+}
+export function toggleDay(id:string,date:number) {
+  const habit=findHabit(id);if (!habit) return;
+  state.openId.value=id;state.activeDate.value=date;
+  if (habit.counter_enabled) { state.screen.value="day";return; }
+  if (day(id,date).session_count>0) { state.screen.value="day";return; }
+  if (habit.span) {
+    for (let i=0;i<model.value.entries.length;i++) {
+      const running=model.value.entries[i];
+      if (running.habit_id===id && running.deleted_at===0 && running.ended_at===0 && (running.local_date===date || date===today())) {
+        state.activeDate.value=running.local_date;state.screen.value="day";openEntry(running.id);return;
+      }
+    }
+    if (entries().length) {state.screen.value="day";return;}
+    state.screen.value="day";openEntry("");
+    if (date===today()) {entry.value.started_at=now();entry.value.start_minute=localMinute(now());if (commitEntry(entry.value,0)) state.dialog.value="";}
+    return;
   }
+  if (habit.questions.length>0) {state.screen.value="day";if (!complete(id,date)) openEntry("");return;}
+  const row=copyObject(day(id,date)) as DayRecord;
+  row.completed=!complete(id,date);row.count=row.completed ? 1 : 0;row.updated_at=now();commitDay(row);
 }
-export function changeMeta(field: number, value: number) {
-  const index = state.openIndex.value;
-  storeString(state.metas, "h.meta", index, metaSet(state.metas[index], field, value));
+export function saveHabit(value:HabitRecord): boolean {
+  const row=copyObject(value) as HabitRecord;row.updated_at=now();
+  const change=patch();change.habits.push(row);return commit(change);
 }
-export function claim() {
-  if (state.claimed.value !== today()) {
-    storeNumber(state.coins, "coins", state.coins.value + 6);
-    storeNumber(state.claimed, "claim.day", today());
+export function changeField(field:string,value:string|number|boolean) {
+  const habit=findHabit(state.openId.value);if (!habit) return;
+  const row=copyObject(habit) as HabitRecord;row[field]=value;row.updated_at=now();
+  const rows=patch();rows.habits.push(row);rows.changes=changesBetween(habit,row,now(),()=>newId("change"));commit(rows);
+}
+export function moveHabit(id:string,direction:number) {
+  const rows=patch();
+  const all=habits();
+  let at=-1;
+  for (let i=0;i<all.length;i++) if (all[i].id===id) at=i;
+  const target=at+direction;if (at<0 || target<0 || target>=all.length) return;
+  const moved=all[at];all[at]=all[target];all[target]=moved;
+  for (let i=0;i<all.length;i++) {
+    if (all[i].sort_order!==i) {const row=copyObject(all[i]) as HabitRecord;row.sort_order=i;row.updated_at=now();rows.habits.push(row);}
   }
+  if (rows.habits.length) commit(rows);
 }
-export function streak(index: number): number {
-  let result = 0;
-  while (recordGet(state.records[index], today() - result) > 0) result++;
-  return result;
-}
-export function total30(index: number): number {
-  let total = 0;
-  for (let i = 0; i < 30; i++) total += recordGet(state.records[index], today() - i);
-  return total;
+export function deleteHabit(): boolean {
+  const habit=findHabit(state.openId.value);if (!habit) return false;
+  const rows=patch(),at=now(),row=copyObject(habit) as HabitRecord;let keep=0;
+  for (let i=0;i<model.value.days.length;i++) if (model.value.days[i].habit_id===habit.id) keep+=earned(habit,model.value.days[i],model.value.changes);
+  row.deleted_at=at;row.updated_at=at;rows.habits.push(row);
+  const whole=keep<0 ? -Math.floor(-keep/2) : Math.floor(keep/2);
+  if (whole) rows.wallet.push({id:newId("kept"),kind:2,reward_id:"",name:row.name,coins:whole,at,local_date:today(),updated_at:at,deleted_at:0});
+  rows.changes.push({id:newId("change"),habit_id:row.id,changed_at:at,kind:17,question:0,question_text:"",old_value:row.name,new_value:"",updated_at:at,deleted_at:0});
+  if (!commit(rows)) return false;
+  state.openId.value="";state.dialog.value="";state.screen.value="overview";return true;
 }

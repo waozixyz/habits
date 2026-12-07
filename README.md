@@ -31,12 +31,12 @@ semantics, ten languages, public host endpoints and account isolation.
 | Area | Required behavior | Port status |
 | --- | --- | --- |
 | Navigation | Overview, history, global and per-habit statistics, shop, guide, profile | Overview, details, shop, guide and language screens exist; other screens pending |
-| Habit list | Calendar/weekly views, history paging, reorder, resize columns, deactivate/reactivate, planned/completed/running marks | Basic list and completion only |
-| Habit editor | Description, colors/icons, difficulty/custom coins, counter targets, reminders, deactivation and deletion | Name and basic counter controls only |
-| Schedules | Daily/weekly/monthly/yearly/formula/none, every-N, month days, last day, nth weekday, schedule history | Pure recurrence helpers partly ported; editor/history/formula pending |
-| Questions and entries | Text/number/time/yes-no answers, goals, multiple entries, timed spans, editing/deletion, linked sessions and rounds | Pending |
+| Habit list | Calendar/weekly views, history paging, reorder, resize columns, deactivate/reactivate, planned/completed/running marks | Weekly history paging, reorder and pause/resume; calendar and resize pending |
+| Habit editor | Description, colors/icons, difficulty/custom coins, counter targets, reminders, deactivation and deletion | Modular editor, description, rates, counters, reminder setting and exact change records; pickers, notifications and deletion UI pending |
+| Schedules | Daily/weekly/monthly/yearly/formula/none, every-N, month days, last day, nth weekday, schedule history | Recurrence/formula module, normalization and dated history; all six modes have editor controls |
+| Questions and entries | Text/number/time/yes-no answers, goals, multiple entries, timed spans, editing/deletion, linked sessions and rounds | Questions/goals and local entries/spans with editing/deletion; linked sessions/rounds pending |
 | Statistics | Streaks, planned completion, trends, answer metrics, hourly activity, global summaries | Pure helpers partly ported; screens pending |
-| Rewards | Full reward management/icons, borrow limit, half-coin accounting, daily claim, purchase history/statistics | Basic rewards and daily claim only |
+| Rewards | Full reward management/icons, borrow limit, half-coin accounting, daily claim, purchase history/statistics | Persistent rewards, editing/deletion, borrow limit, historical half-coin rates, original daily claim and purchase history; icons/statistics pending |
 | Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Pending reusable account/sync modules |
 | UI platform | Full text editing, input attributes and types, clipboard/IME, scrolling, dialogs, icons, accessibility | Partial; host work in progress |
 | Locales | All original strings in English, German, Spanish, Czech, French, Portuguese, Russian, Japanese, Korean and Chinese | All 285 original catalog keys restored verbatim in ten languages, alongside current screen strings; original achievement catalogs retained |
@@ -50,8 +50,18 @@ Run host benchmarks directly on Alpha’s physical host; compare Android builds 
 the same Moto device. Keep raw samples and toolchain revisions. Compare native and portable execution
 separately. Do not compare a reduced port to the complete legacy application.
 
-The current scalar `h.name`/`h.meta` prototype store is not the original
-`habits-v1.json` document or account database format. Port the original records,
-commit receipts, revision checks, tombstones and unknown-field preservation
-before migrating user data or claiming storage parity. Keep the original app's
-data untouched while this work is incomplete.
+`data/` now implements the original v1 record field ordering, commit SHA-256
+receipts, idempotent retries, revision conflicts, tombstones and unknown-field
+preservation. Native storage is an atomic `habits-v1.json` under Ziran's Habits
+data directory; browsers use local storage. The early `h.name`/`h.meta` prototype
+is imported once, without deleting it. Its historical balance correction uses
+the extra setting `habit_prototype_coin_offset`; the original app does not read
+that prototype-only setting. No original account database has been migrated or
+overwritten. Integers outside JavaScript's exact integer range are rejected.
+
+Calendar arithmetic, clock conversion, document IO, JSON, hashing, text helpers
+and bounded formulas live in Ziran's shared modules. `habit/changes.ts` and
+`shop/wallet.ts` keep application-specific history and coin semantics separate
+from screens. Original calendar fixtures and temporary cross-runtime checks
+cover schedule history, formulas, wire receipts and historical rates; these do
+not establish complete app parity.

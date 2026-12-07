@@ -143,3 +143,8 @@ body, main {
 .guide-card .row { margin: 6px 0; }
 .action { font-size: 10px; color: var(--fg); background: var(--dim); border-radius: 7px; padding: 6px 10px; }
 .action.primary { background: var(--ok); color: #0c1210; }
+
+.field-group { margin: 8px 14px; }
+.field-group label { display: block; margin: 0 0 4px; }
+.field-group .field { width: 100%; box-sizing: border-box; }
+textarea.field { height: 72px; }

@@ -1,0 +1,58 @@
+import { model,commit,patch,setting,newId } from "../data/client";
+import { now,today,localDate } from "../../../modules/time/time";
+import { state } from "../state";
+import { ago } from "../habit/selectors";
+import { dailyRewardCoins,dailyRewardDay } from "../habit/coins";
+import { balanceOf,signedInteger } from "./wallet";
+import { copyObject } from "../../../modules/json/json";
+import type { RewardRecord } from "../data/records";
+
+export function balance(): number { return balanceOf(model.value); }
+export function claimed(date:number): boolean {
+  for (let i=0;i<model.value.wallet.length;i++) {
+    const row=model.value.wallet[i];
+    if (row.kind===3 && row.deleted_at===0 && (row.local_date===date || (row.local_date===0 && localDate(row.at)===date))) return true;
+  }
+  return false;
+}
+export function rewardDay(): number {
+  let count=1;
+  while (count<=model.value.wallet.length && claimed(ago(count))) count++;
+  return dailyRewardDay(count);
+}
+export function dailyCoins(): number { return dailyRewardCoins(rewardDay()); }
+export function claim() {
+  if (claimed(today())) return;
+  const rows=patch(),at=now();
+  rows.wallet.push({id:`daily:${today()}`,kind:3,reward_id:"",name:"",coins:dailyCoins(),at,local_date:today(),updated_at:at,deleted_at:0});
+  commit(rows);
+}
+export function rewards(): RewardRecord[] {
+  const rows:RewardRecord[]=[];
+  for (let i=0;i<model.value.rewards.length;i++) if (model.value.rewards[i].deleted_at===0) rows.push(model.value.rewards[i]);
+  return rows;
+}
+export function borrowLimit(): number { return Math.min(9999,Math.max(0,signedInteger(setting("habit_shop_borrow_limit")))); }
+export function buy(id:string): boolean {
+  const all=rewards();
+  for (let i=0;i<all.length;i++) if (all[i].id===id) {
+    const reward=all[i];if (reward.price*2>balance()+borrowLimit()*2) return false;
+    const rows=patch(),at=now();
+    rows.wallet.push({id:newId("purchase"),kind:1,reward_id:id,name:reward.name,coins:reward.price,at,local_date:today(),updated_at:at,deleted_at:0});
+    if (!commit(rows)) return false;
+    state.dialog.value="";return true;
+  }
+  return false;
+}
+export function saveReward(id:string,name:string,price:number,icon:number): boolean {
+  if (!name.length || price<1 || price>9999 || Math.floor(price)!==price || (!id && rewards().length>=64)) return false;
+  const rows=patch();rows.rewards.push({id:id || newId("reward"),name,price,icon,updated_at:now(),deleted_at:0});return commit(rows);
+}
+export function deleteReward(id:string): boolean {
+  const all=rewards();
+  for (let i=0;i<all.length;i++) if (all[i].id===id) {
+    const row=copyObject(all[i]) as RewardRecord;row.updated_at=now();row.deleted_at=row.updated_at;
+    const rows=patch();rows.rewards.push(row);return commit(rows);
+  }
+  return false;
+}
