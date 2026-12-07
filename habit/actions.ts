@@ -8,8 +8,9 @@ import { changesBetween } from "./changes";
 import { earned } from "../shop/wallet";
 import { dayComplete,completionMinute } from "./completion";
 import { entries,entry,openEntry,commitEntry } from "../day/entries";
+import { historyDays } from "../history/state";
 
-export function openHabit(id:string) { state.openId.value=id;state.screen.value="habit";state.weekOffset.value=0;state.monthOffset.value=0;state.habitTab.value="weekly"; }
+export function openHabit(id:string) { state.openId.value=id;state.screen.value="habit";state.monthOffset.value=0;state.habitTab.value="calendar";historyDays.value=31; }
 export function commitDay(row:DayRecord): boolean {
   const habit=findHabit(row.habit_id);
   if (!habit) return false;
@@ -26,6 +27,7 @@ export function stepCount(id:string,date:number,step:number): boolean {
 }
 export function toggleDay(id:string,date:number) {
   const habit=findHabit(id);if (!habit) return;
+  if (state.screen.value!=="day") state.dayReturn.value=state.screen.value;
   state.openId.value=id;state.activeDate.value=date;
   if (habit.counter_enabled) { state.screen.value="day";return; }
   if (day(id,date).session_count>0) { state.screen.value="day";return; }

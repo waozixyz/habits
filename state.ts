@@ -11,7 +11,7 @@ function localeIndex(): number {
 export const state = {
   locale:signal(localeIndex()),guideSeen:signal(setting("habits_guide_seen") === "1" ? 1 : 0),
   screen:signal("overview"),openId:signal(""),activeDate:signal(today()),
-  habitTab:signal("weekly"),weekOffset:signal(0),monthOffset:signal(0),
+  habitTab:signal("calendar"),monthOffset:signal(0),dayReturn:signal("overview"),
   dialog:signal(""),rewardId:signal(""),entryId:signal(""),
   expandedId:signal(""),showInactive:signal(false),
 };

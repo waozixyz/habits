@@ -7,6 +7,7 @@ import { clockText,localMinute,dateText } from "../../../modules/time/time";
 
 export function Day() {
   return <section when={state.screen.value==="day" && state.openId.value!==""}>
+    <button id="day-back" className="nav" onClick={()=>{state.dialog.value="";state.screen.value=state.dayReturn.value;}}>{t(state.locale.value,"back_button")}</button>
     <h1 className="title">{selected().name}</h1>
     <p>{dateText(state.activeDate.value)}</p>
     <div className="row" when={selected().counter_enabled}>

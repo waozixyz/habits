@@ -40,6 +40,9 @@ export function matches(rule:Schedule,date:number): boolean {
 }
 export function planned(habit:HabitRecord,date:number): boolean {
   if (habit.deactivated) return false;
+  return scheduled(habit,date);
+}
+export function scheduled(habit:HabitRecord,date:number): boolean {
   let rule=habit.schedules.length ? habit.schedules[0] : fromWeekdays(habit.weekdays);
   for (let i=1;i<habit.schedules.length;i++) if (habit.schedules[i].from<=date) rule=habit.schedules[i];
   return matches(rule,date);

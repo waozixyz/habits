@@ -31,7 +31,7 @@ semantics, ten languages, public host endpoints and account isolation.
 | Area | Required behavior | Port status |
 | --- | --- | --- |
 | Navigation | Overview, history, global and per-habit statistics, shop, guide, profile | Overview, details, shop, guide and language screens exist; other screens pending |
-| Habit list | Calendar/weekly views, history paging, reorder, resize columns, deactivate/reactivate, planned/completed/running marks | Original responsive four-to-seven-day overview, colored icon badges, day marks, expansion and inactive section; history paging and pause/resume; calendar, drag gestures and column resize pending |
+| Habit list | Calendar/weekly views, history paging, reorder, resize columns, deactivate/reactivate, planned/completed/running marks | Responsive four-to-seven-day overview, badges, expansion and inactive section; monthly history calendar, daily history loading in original 31-day increments up to 36,500 days, dated schedules, recorded/running marks and pause/resume; drag gestures and column resize pending |
 | Habit editor | Description, colors/icons, difficulty/custom coins, counter targets, reminders, deactivation and deletion | Modular editor, original 12-color/84-icon pickers with responsive expansion, four difficulty choices, custom rates, mutually exclusive counter/span tracking, target stepping, reminder setting and confirmed deletion; native/browser dropdowns for recurrence, month mode, answer type, goal and reminder; notifications and fixed footer pending |
 | Schedules | Daily/weekly/monthly/yearly/formula/none, every-N, month days, last day, nth weekday, schedule history | Recurrence/formula module, normalization and dated history; all six modes have editor controls |
 | Questions and entries | Text/number/time/yes-no answers, goals, multiple entries, timed spans, editing/deletion, linked sessions and rounds | Original type-specific goal choices/defaults, clock/duration bounds and span start/end question roles; local entries/spans with editing/deletion; original pickers and linked sessions/rounds pending |
@@ -65,3 +65,10 @@ and bounded formulas live in Ziran's shared modules. `habit/changes.ts` and
 from screens. Original calendar fixtures and temporary cross-runtime checks
 cover schedule history, formulas, wire receipts and historical rates; these do
 not establish complete app parity.
+
+`history/` contains the calendar, daily list and their shared day presentation.
+Month arithmetic and fixed-height list virtualization live in Ziran's `time`
+and `ui` modules. Loading a long history retains the full document height while
+creating only visible day controls. The calendar uses Monday-first weeks,
+localized original month names and no future-day controls. Returning from a day
+editor retains the chosen history mode and month.
