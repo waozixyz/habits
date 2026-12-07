@@ -1,6 +1,6 @@
 import {state} from "../state";
 import {t} from "../locale";
-import {clockText} from "../../../modules/time/time";
+import {spanText,valueText,averageText} from "./values";
 import type {AnswerStatistics} from "./answers";
 
 export function format(template:string,values:string[]): string {
@@ -12,13 +12,6 @@ export function format(template:string,values:string[]): string {
   return text;
 }
 export function dayCount(days:number): string {return format(t(state.locale.value,days===1 ? "stats_day_singular" : "stats_day_plural"),[String(days)]);}
-export function spanText(minutes:number): string {return minutes>=60 ? String(Math.floor(minutes/60))+"h "+(minutes%60<10 ? "0" : "")+String(minutes%60)+"m" : String(minutes)+"m";}
-export function valueText(type:number,value:number): string {return type===3 ? clockText(value%1440) : type===5 ? spanText(value) : String(value);}
-export function averageText(type:number,average:number): string {
-  if (average<0) return "-";
-  if (type!==2) return valueText(type,Math.floor((average+50)/100));
-  const tenths=Math.floor((average+5)/10);return String(Math.floor(tenths/10))+(tenths%10 ? "."+String(tenths%10) : "");
-}
 export function answerFigures(chart:AnswerStatistics): {firstLabel:string;first:string;secondLabel:string;second:string} {
   let firstLabel="stats_average",first="-",secondLabel=chart.type===5 ? "stats_longest" : "stats_total",second="-";
   if (chart.type===4) {firstLabel="answer_yes";first=String(chart.yes);secondLabel="answer_no";second=String(chart.no);}

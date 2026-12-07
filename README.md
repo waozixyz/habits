@@ -35,7 +35,7 @@ semantics, ten languages, public host endpoints and account isolation.
 | Habit editor | Description, colors/icons, difficulty/custom coins, counter targets, reminders, deactivation and deletion | Modular editor, original 12-color/84-icon pickers with responsive expansion, four difficulty choices, custom rates, mutually exclusive counter/span tracking, target stepping, reminder setting and confirmed deletion; native/browser dropdowns for recurrence, month mode, answer type, goal and reminder; notifications and fixed footer pending |
 | Schedules | Daily/weekly/monthly/yearly/formula/none, every-N, month days, last day, nth weekday, schedule history | Recurrence/formula module, normalization and dated history; all six modes have editor controls |
 | Questions and entries | Text/number/time/yes-no answers, goals, multiple entries, timed spans, editing/deletion, linked sessions and rounds | Original type-specific goal choices/defaults, clock/duration bounds and span start/end question roles; local entries/spans with editing/deletion; original pickers and linked sessions/rounds pending |
-| Statistics | Streaks, planned completion, trends, answer metrics, hourly activity, global summaries | Separate global/per-habit screens with current/best streaks, last-30-day totals, hourly and weekday distributions, span/answer figures, recent text answers and change history; completion/answer line charts, measurement selection and linked-session metrics pending |
+| Statistics | Streaks, planned completion, trends, answer metrics, hourly activity, global summaries | Separate global/per-habit screens with current/best streaks, last-30-day totals, hourly and weekday distributions, span/answer figures, recent text answers and change history; daily completion lines, grouped numeric/duration bars, clock scatter plots and historical target bands; global measurement selection, hover labels and linked-session metrics pending |
 | Rewards | Full reward management/icons, borrow limit, half-coin accounting, daily claim, purchase history/statistics | Modular reward editor with all 89 original icons, original name/price/count limits, step controls, historical half-coin accounting, daily claim, ten latest earned/spent activities, separate global/per-reward purchase statistics and a shared native/browser purchase dialog; remaining visual parity pending |
 | Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Pending reusable account/sync modules |
 | UI platform | Full text editing, input attributes and types, clipboard/IME, scrolling, dialogs, icons, accessibility | Partial; host work in progress |
@@ -83,7 +83,7 @@ UTF-8 bytes, preserving the original 63-byte capacity in every locale.
 
 The five original reward WebPs are used directly. `energy-drink.svg` preserves
 the original stroked path; its 64-pixel PNG is a source asset for the existing
-image host. No Cairo runtime dependency is introduced. Purchase confirmation
+image host. Desktop vector charts use the optional Ziran Cairo painter; Android uses Canvas. Purchase confirmation
 uses Ziran's shared controlled dialog: it centers over the viewport, isolates
 background input and accessibility, supports Cancel/Escape/Android Back, and
 restores shop focus and scroll position. Its implementation lives separately
@@ -95,5 +95,9 @@ formatting and screen sections. Question roles live in `habit/questions.ts` and
 are shared by the editor, entries and statistics. Bounded sample averages and
 circular clock cuts live in optional Ziran `statistics` modules; the hourly and
 weekday charts use the optional `charts` module. Viewing statistics does not
-write records. Completion and answer line charts, selectable global measurement
-trends and linked-session metrics are still required for full statistics parity.
+write records. Daily completion lines, grouped answer/duration bars, clock scatter plots and
+historical goal bands use shared chart geometry and optional SVG rendering.
+Charts retain all 128 answer points while creating offscreen controls only when
+the plot enters the viewport. Point selection works by pointer, keyboard and
+accessibility activation. Selectable global measurement trends, pointer-hover
+labels, linked-session metrics and exact visual parity remain open.

@@ -3,7 +3,8 @@ import {integer} from "../../../modules/text/ascii";
 import {clockText} from "../../../modules/time/time";
 import {goalLabel} from "../habit/questions";
 import {parseGoal} from "./goals";
-import {format,valueText} from "./presentation";
+import {format} from "./presentation";
+import {valueText} from "./values";
 
 type Lookup=(key:string)=>string;
 function typeLabel(name:string,t:Lookup): string {return t(name==="number" ? "answer_number" : name==="time" ? "answer_time" : name==="yes_no" ? "answer_yes_no" : "answer_text");}
