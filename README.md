@@ -37,7 +37,7 @@ semantics, ten languages, public host endpoints and account isolation.
 | Questions and entries | Text/number/time/yes-no answers, goals, multiple entries, timed spans, editing/deletion, linked sessions and rounds | Original type-specific goal choices/defaults, clock/duration bounds and span start/end question roles; local entries/spans with editing/deletion; original pickers and linked sessions/rounds pending |
 | Statistics | Streaks, planned completion, trends, answer metrics, hourly activity, global summaries | Separate global/per-habit screens with current/best streaks, last-30-day totals, hourly and weekday distributions, span/answer figures, recent text answers and change history; daily completion lines, grouped numeric/duration bars, clock scatter plots and historical target bands; selectable global counter, duration and numeric/time trends with saved series visibility; hover labels and linked-session metrics pending |
 | Rewards | Full reward management/icons, borrow limit, half-coin accounting, daily claim, purchase history/statistics | Modular reward editor with all 89 original icons, original name/price/count limits, step controls, historical half-coin accounting, daily claim, ten latest earned/spent activities, separate global/per-reward purchase statistics and a shared native/browser purchase dialog; remaining visual parity pending |
-| Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Pending reusable account/sync modules |
+| Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Optional owner/server-scoped record store and atomic durable outbox implemented; profile/login, transport/encryption, inbox/conflict reconciliation and links pending |
 | UI platform | Full text editing, input attributes and types, clipboard/IME, scrolling, dialogs, icons, accessibility | Partial; host work in progress |
 | Locales | All original strings in English, German, Spanish, Czech, French, Portuguese, Russian, Japanese, Korean and Chinese | All 285 original catalog keys restored verbatim in ten languages, alongside current screen strings; original achievement catalogs retained |
 | Embedding | Existing host endpoint contracts, standalone and embedded operation with identical records | Pending |
@@ -104,3 +104,18 @@ keys, chronological points, per-series scales and initial selection by active da
 data projection live in separate feature modules; the legend uses the shared
 virtual list. Pointer-hover labels, linked-session metrics and exact visual parity
 remain open.
+
+`data/document.ts` owns the document envelope; `data/merge.ts` owns row identities
+and unknown-field-preserving merges. `data/store.ts` handles revision checks and
+idempotent commit receipts. The guest imports neither account scoping nor the
+sync queue. `data/account.ts` composes an optional store for an exact owner/server
+pair, with monotonic edit timestamps and a bounded FIFO upload API. Record edits,
+receipts and queued snapshots are persisted in one atomic document write.
+
+Account stores use the original six private collection identities. Habits settings
+remain local, and guest data is never copied into an account. Queue payloads are
+local v1 row snapshots; they are not the original encrypted exchange payloads and
+must not be sent directly to the server. No account database has been imported,
+no login screen is connected, and no network synchronization is enabled yet.
+The existing document callback provides atomic replacement, not a cross-process
+compare-and-swap transaction; concurrent writers to one document remain open work.
