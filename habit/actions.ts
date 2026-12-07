@@ -6,14 +6,15 @@ import { day, count, complete, findHabit, habits } from "./selectors";
 import type { DayRecord, HabitRecord } from "../data/records";
 import { changesBetween } from "./changes";
 import { earned } from "../shop/wallet";
+import { dayComplete,completionMinute } from "./completion";
 import { entries,entry,openEntry,commitEntry } from "../day/entries";
 
 export function openHabit(id:string) { state.openId.value=id;state.screen.value="habit";state.weekOffset.value=0;state.monthOffset.value=0;state.habitTab.value="weekly"; }
 export function commitDay(row:DayRecord): boolean {
   const habit=findHabit(row.habit_id);
   if (!habit) return false;
-  if (row.local_date===today() && !complete(row.habit_id,row.local_date) && row.completed) row.completion_minute=localMinute(now());
-  if (!row.completed && row.count===0) row.completion_minute=0;
+  const done=dayComplete(row.count,row.session_count,row.completed ? 1 : 0,habit.counter_enabled ? habit.counter_target : -1);
+  row.completion_minute=completionMinute(done,complete(row.habit_id,row.local_date),row.local_date,today(),localMinute(now()),row.completion_minute,false);
   const change=patch();change.days.push(row);return commit(change);
 }
 export function stepCount(id:string,date:number,step:number): boolean {

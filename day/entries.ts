@@ -6,6 +6,7 @@ import { now,localMinute,today,clockText,clockMinute,fromLocalMinute } from "../
 import { calendarDate,dayOrdinal } from "../../../modules/time/calendar";
 import { copyObject } from "../../../modules/json/json";
 import type { EntryRecord,Answer,DayRecord } from "../data/records";
+import { dayComplete } from "../habit/completion";
 
 function emptyEntry(): EntryRecord {
   return {id:"",habit_id:"",local_date:today(),started_at:0,ended_at:0,start_minute:0,answers:[],updated_at:0,deleted_at:0};
@@ -75,7 +76,7 @@ export function commitEntry(value:EntryRecord,step:number): boolean {
     }
     row.count=done ? 1 : 0;row.completed=done;
   }
-  if (!row.completed && row.count===0) row.completion_minute=0;
+  if (!dayComplete(row.count,row.session_count,row.completed ? 1 : 0,habit.counter_enabled ? habit.counter_target : -1)) row.completion_minute=0;
   rows.entries.push(value);rows.days.push(row);return commit(rows);
 }
 export function saveEntry(end:boolean): boolean {

@@ -1,0 +1,13 @@
+import {habitIcons,image} from "./catalog";
+
+export function HabitIcon(props:{id:()=>number;name:()=>string;size?:number;color?:()=>string}) {
+  return <div>
+    <p when={props.id()===-1} width={props.size ?? 28} height={props.size ?? 28}
+      font-size={props.size ?? 28} color={props.color ? props.color() : "#e6e9ee"}>
+      {props.name().slice(0,props.name().charCodeAt(0)>=55296 && props.name().charCodeAt(0)<=56319 ? 2 : 1)}
+    </p>
+    <img when={props.id()>0} src={image} srcX={habitIcons[props.id()-1].x} srcY={habitIcons[props.id()-1].y}
+      srcWidth={64} srcHeight={64} width={props.size ?? 28} height={props.size ?? 28}
+      imageColor={props.color ? props.color() : "#e6e9ee"} alt={props.name()}/>
+  </div>;
+}

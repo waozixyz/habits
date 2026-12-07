@@ -5,3 +5,9 @@ export function dayComplete(count: number, sessionCount: number, recorded: numbe
   if (count === 0 && recorded) return target === 1;
   return count >= target;
 }
+
+export function completionMinute(done:boolean,wasDone:boolean,date:number,today:number,minute:number,previous:number,hasEntries:boolean): number {
+  if (!done) return 0;
+  if (!hasEntries && date===today && !wasDone) return minute;
+  return previous;
+}
