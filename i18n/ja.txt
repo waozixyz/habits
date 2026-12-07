@@ -25,6 +25,7 @@ diff_very_hard|とても難しい
 kind_count|回数
 kind_yes_no|はい/いいえ
 goal_label|良い条件
+goal_invalid|有効な目標を入力してください。時刻と所要時間は「時:分」で入力します。
 streak_label|現在の連続記録
 last_30_days|過去30日
 deactivate_button|無効にする

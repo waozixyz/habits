@@ -25,6 +25,7 @@ diff_very_hard|Sehr schwer
 kind_count|Zählung
 kind_yes_no|Ja oder nein
 goal_label|Gut, wenn
+goal_invalid|Gib ein gültiges Ziel ein. Verwende Stunden:Minuten für Zeiten und Dauern.
 streak_label|Serie
 last_30_days|Letzte 30 Tage
 deactivate_button|Deaktivieren

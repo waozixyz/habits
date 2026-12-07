@@ -25,6 +25,7 @@ diff_very_hard|Muito difícil
 kind_count|Quantidade
 kind_yes_no|Sim ou não
 goal_label|Bom quando
+goal_invalid|Introduza um objetivo válido. Use horas:minutos para horas e durações.
 streak_label|Sequência atual
 last_30_days|Últimos 30 dias
 deactivate_button|Desativar

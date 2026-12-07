@@ -25,6 +25,7 @@ diff_very_hard|非常困难
 kind_count|次数
 kind_yes_no|是或否
 goal_label|达标条件
+goal_invalid|请输入有效目标。时刻和时长请使用小时:分钟格式。
 streak_label|当前连续记录
 last_30_days|过去30天
 deactivate_button|停用

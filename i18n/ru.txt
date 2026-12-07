@@ -25,6 +25,7 @@ diff_very_hard|Очень трудная
 kind_count|Количество
 kind_yes_no|Да или нет
 goal_label|Хорошо, когда
+goal_invalid|Введите корректную цель. Время и длительность задаются в формате часы:минуты.
 streak_label|Текущая серия
 last_30_days|Последние 30 дней
 deactivate_button|Деактивировать

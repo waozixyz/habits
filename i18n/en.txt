@@ -25,6 +25,7 @@ diff_very_hard|Very hard
 kind_count|Count
 kind_yes_no|Yes or no
 goal_label|Good when
+goal_invalid|Enter a valid goal. Use hours:minutes for times and lengths.
 streak_label|Streak
 last_30_days|Last 30 days
 deactivate_button|Deactivate

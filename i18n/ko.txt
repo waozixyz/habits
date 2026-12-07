@@ -25,6 +25,7 @@ diff_very_hard|매우 어려움
 kind_count|횟수
 kind_yes_no|예/아니요
 goal_label|좋은 기준
+goal_invalid|올바른 목표를 입력하세요. 시각과 기간은 시:분 형식으로 입력하세요.
 streak_label|현재 연속 기록
 last_30_days|지난 30일
 deactivate_button|비활성화

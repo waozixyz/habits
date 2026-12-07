@@ -4,41 +4,87 @@ import { newHabit } from "../data/defaults";
 import { model,commit,patch,newId } from "../data/client";
 import { habits,findHabit } from "../habit/selectors";
 import { now,today } from "../../../modules/time/time";
-import { signedInteger } from "../shop/wallet";
-import type { HabitRecord,Question,Schedule } from "../data/records";
+import type { HabitRecord,Question,Schedule,Goal } from "../data/records";
 import { currentSchedule,fromWeekdays,setSchedule as updateSchedule } from "../habit/schedules";
 import { changesBetween } from "../habit/changes";
 import { trim,equalIgnoringCase,integer } from "../../../modules/text/ascii";
+import { defaultGoal,goalFields,goalKinds,goalNumber,spanRole,validGoal } from "./goals";
+import type { GoalFields } from "./goals";
+
+interface GoalDrafts {[id:string]:GoalFields;}
 
 export const editor = {
   draft:signal(newHabit("","",0)),before:signal(""),error:signal(""),
   target:signal("1"),coins:signal("1"),reminder:signal(""),
   rule:signal(fromWeekdays(0)),baseline:signal(""),
   moreColors:signal(false),moreIcons:signal(false),
+  goalFields:signal<GoalDrafts>({span:goalFields("span",5,defaultGoal(5))}),
 };
-function draftText(): string {return JSON.stringify({habit:editor.draft.value,rule:editor.rule.value,target:editor.target.value,coins:editor.coins.value,reminder:editor.reminder.value});}
+function draftText(): string {return JSON.stringify({habit:editor.draft.value,rule:editor.rule.value,target:editor.target.value,coins:editor.coins.value,reminder:editor.reminder.value,goals:editor.goalFields.value});}
 export function editHabit(id:string) {
   const existing=findHabit(id);
   const draft=existing ? JSON.parse(JSON.stringify(existing)) as HabitRecord : newHabit(newId("habit"),"",habits().length);
   editor.draft.value=draft;editor.before.value=existing ? JSON.stringify(existing) : "";
+  if (existing) state.openId.value=existing.id;
   editor.target.value=String(draft.counter_target);editor.coins.value=String(draft.coin_halves/2);
   editor.reminder.value=draft.reminder_hour<0 ? "" : String(draft.reminder_hour);
   editor.rule.value=JSON.parse(JSON.stringify(currentSchedule(draft))) as Schedule;
+  editor.goalFields.value={span:goalFields("span",5,draft.span_goal)};
+  for (let i=0;i<draft.questions.length;i++) {
+    const question=draft.questions[i];
+    const id="question-"+String(question.id);
+    editor.goalFields.value[id]=goalFields(id,question.answer_type,question.goal);
+  }
   editor.baseline.value=draftText();
   editor.moreColors.value=false;editor.moreIcons.value=false;
-  editor.error.value="";state.screen.value="editor";
+  editor.error.value="";state.dialog.value="";state.screen.value="editor";
 }
 export function setField(field:string,value:string|number|boolean) { editor.draft.value[field]=value; }
 export function addQuestion() {
   if (editor.draft.value.questions.length>=8) return;
   let id=now()*100;
   for (let i=0;i<editor.draft.value.questions.length;i++) if (editor.draft.value.questions[i].id>=id) id=editor.draft.value.questions[i].id+1;
-  editor.draft.value.questions.push({id,answer_type:1,text:"",goal:{kind:0,low:0,high:0}});
+  const question={id,answer_type:1,text:"",goal:defaultGoal(1)};
+  editor.draft.value.questions.push(question);
+  const fieldId="question-"+String(id);
+  editor.goalFields.value[fieldId]=goalFields(fieldId,1,question.goal);
 }
 export function removeQuestion(index:number) {
   const rows:Question[]=[];
   for (let i=0;i<editor.draft.value.questions.length;i++) if (i!==index) rows.push(editor.draft.value.questions[i]);
   editor.draft.value.questions=rows;
+  const keep:GoalDrafts={span:fieldsFor("span")};
+  for (let i=0;i<rows.length;i++) {
+    const id="question-"+String(rows[i].id);
+    keep[id]=fieldsFor(id);
+  }
+  editor.goalFields.value=keep;
+}
+export function fieldsFor(id:string): GoalFields {
+  return editor.goalFields.value[id];
+}
+export function resetGoalFields(id:string,answerType:number,goal:Goal) {
+  const fields=fieldsFor(id),next=goalFields(id,answerType,goal);
+  fields.low=next.low;fields.high=next.high;
+}
+export function setAnswerType(question:Question) {
+  question.answer_type=question.answer_type%4+1;
+  const goal=defaultGoal(question.answer_type);
+  question.goal.kind=goal.kind;question.goal.low=goal.low;question.goal.high=goal.high;
+  resetGoalFields("question-"+String(question.id),question.answer_type,question.goal);
+}
+export function nextGoal(id:string,answerType:number,goal:Goal) {
+  const kinds=goalKinds(answerType);let at=-1;
+  for (let i=0;i<kinds.length;i++) if (kinds[i]===goal.kind) at=i;
+  if (kinds.length) goal.kind=kinds[(at+1)%kinds.length];
+  if (answerType===5 && goal.low<=0 && goal.high<=0) {goal.low=480;goal.high=480;}
+  resetGoalFields(id,answerType,goal);
+}
+export function setGoalValue(id:string,answerType:number,goal:Goal,high:boolean,text:string) {
+  const fields=fieldsFor(id);
+  if (high) fields.high=text;else fields.low=text;
+  const value=goalNumber(answerType,text);
+  if (value===value) {if (high) goal.high=value;else goal.low=value;}
 }
 export function schedule(): Schedule {
   return editor.rule.value;
@@ -57,7 +103,7 @@ function halfCoins(text:string): number {
   return value>19998 ? NaN : negative ? -value : value;
 }
 export function save(): boolean {
-  const value=editor.draft.value;
+  const value=JSON.parse(JSON.stringify(editor.draft.value)) as HabitRecord;
   value.name=trim(value.name);
   if (!value.name.length) {editor.error.value="name_required";return false;}
   const all=habits();
@@ -65,11 +111,20 @@ export function save(): boolean {
   const questions:Question[]=[];
   for (let i=0;i<value.questions.length;i++) {const question=value.questions[i];question.text=trim(question.text);if (question.text) questions.push(question);}
   value.questions=questions;
-  value.counter_target=integer(editor.target.value);
-  if (value.counter_target!==value.counter_target || value.counter_target<0 || value.counter_target>9999) {editor.error.value="counter_target";return false;}
+  const target=integer(editor.target.value),validTarget=target===target && target>=0 && target<=9999;
+  if (value.counter_enabled && !validTarget) {editor.error.value="counter_target";return false;}
+  if (validTarget) value.counter_target=target;
   const coins=halfCoins(editor.coins.value);
-  if (coins!==coins) {editor.error.value="coins_signed_hint";return false;}
-  value.coin_halves=coins;
+  if (value.custom_coins && coins!==coins) {editor.error.value="coins_signed_hint";return false;}
+  if (coins===coins) value.coin_halves=coins;
+  for (let i=0;i<questions.length;i++) {
+    const question=questions[i];
+    if (spanRole(questions,value.span,i)===0 && question.answer_type!==1 &&
+        !validGoal(question.answer_type,question.goal,fieldsFor("question-"+String(question.id)))) {
+      editor.error.value="goal_invalid";return false;
+    }
+  }
+  if (value.span && !validGoal(5,value.span_goal,fieldsFor("span"))) {editor.error.value="goal_invalid";return false;}
   value.reminder_hour=editor.reminder.value==="" ? -1 : integer(editor.reminder.value);
   if (value.reminder_hour!==value.reminder_hour || value.reminder_hour < -1 || value.reminder_hour>23) {editor.error.value="reminder_label";return false;}
   if (!updateSchedule(value,editor.rule.value,today(),model.value.days,!editor.before.value)) {editor.error.value="formula_invalid";return false;}

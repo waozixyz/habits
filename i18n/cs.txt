@@ -25,6 +25,7 @@ diff_very_hard|Velmi těžký
 kind_count|Počet
 kind_yes_no|Ano, nebo ne
 goal_label|Dobré, když
+goal_invalid|Zadej platný cíl. Časy a délky zadávej jako hodiny:minuty.
 streak_label|Aktuální série
 last_30_days|Posledních 30 dní
 deactivate_button|Deaktivovat

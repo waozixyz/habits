@@ -1,4 +1,4 @@
-import { schedule,setSchedule } from "./state";
+import { schedule,setSchedule,editor } from "./state";
 import { state } from "../state";
 import { t } from "../locale";
 import { signedInteger } from "../shop/wallet";
@@ -26,5 +26,9 @@ export function ScheduleEditor() {
     </div>
     <input className="field" value={schedule().formula} aria-label={t(state.locale.value,"formula_hint")} when={schedule().repeat===5} onInput={value=>setSchedule("formula",value)}/>
     <p className="sub" when={schedule().repeat===5}>{t(state.locale.value,"formula_hint")}</p>
+    <div when={schedule().repeat!==6}>
+      <Field id="edit-reminder" type="number" min={0} max={23} label={()=>t(state.locale.value,"reminder_label")} value={()=>editor.reminder.value} change={value=>{editor.reminder.value=value;}}/>
+      <p className="editor-hint" when={editor.reminder.value===""}>{t(state.locale.value,"reminder_off")}</p>
+    </div>
   </section>;
 }
