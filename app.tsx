@@ -9,6 +9,8 @@ import { HabitDetails } from "./screens/habit-details";
 import { Editor } from "./screens/editor";
 import { Day } from "./screens/day";
 import { Shop } from "./screens/shop";
+import { PurchaseStatistics } from "./screens/purchase-statistics";
+import { openShop } from "./shop/state";
 import { Guide } from "./screens/guide";
 import { Language } from "./screens/language";
 
@@ -23,12 +25,12 @@ export function App() {
     </div>
     <nav className="dowrow" when={state.screen.value!=="editor" && state.screen.value!=="overview"}>
       <button className="nav" when={state.screen.value!=="overview"} onClick={()=>{state.screen.value="overview";}}>{t(state.locale.value,"overview_title")}</button>
-      <button className="nav" when={state.screen.value!=="shop"} onClick={()=>{state.screen.value="shop";}}>{t(state.locale.value,"shop_title")}</button>
+      <button id="open-shop" className="nav" when={state.screen.value!=="shop"} onClick={openShop}>{t(state.locale.value,"shop_title")}</button>
       <button className="nav" when={state.screen.value!=="guide"} onClick={()=>{state.screen.value="guide";}}>{t(state.locale.value,"guide_title")}</button>
-      <button className="nav" when={!claimed(today())} onClick={claim}>{t(state.locale.value,"claim_button")} +{dailyCoins()}</button>
+      <button className="nav" when={state.screen.value!=="shop" && !claimed(today())} onClick={claim}>{t(state.locale.value,"claim_button")} +{dailyCoins()}</button>
     </nav>
     <p role="alert" when={readStatus.value!=="ok"}>{t(state.locale.value,"start_failed")}</p>
     <p role="alert" when={writeStatus.value!=="ok"}>{t(state.locale.value,"results_write_failed")}</p>
-    <Overview/><HabitDetails/><Editor/><Day/><Shop/><Guide/><Language/>
+    <Overview/><HabitDetails/><Editor/><Day/><Shop/><PurchaseStatistics/><Guide/><Language/>
   </main>;
 }

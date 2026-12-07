@@ -1,6 +1,7 @@
 import { state } from "../state";
 import { t } from "../locale";
 import { balance } from "../shop/actions";
+import { openShop } from "../shop/state";
 import { habits } from "../habit/selectors";
 import { editHabit } from "../editor/state";
 import { IconButton } from "../components/icon-button";
@@ -17,7 +18,7 @@ export function Summary() {
     <div className="summary-actions">
       <p className="summary-count">{filled(t(state.locale.value,"done_count_label"),progress().done,progress().due)}</p>
       <div className="sp"/>
-      <button className="shop-balance" aria-label={t(state.locale.value,"shop_button")} onClick={()=>{state.screen.value="shop";}}>◎ {balance()/2}   {t(state.locale.value,"shop_button")}</button>
+      <button id="open-shop" className="shop-balance" aria-label={t(state.locale.value,"shop_button")} onClick={openShop}>◎ {balance()/2}   {t(state.locale.value,"shop_button")}</button>
       <IconButton icon={25} label={()=>t(state.locale.value,"guide_title")} onClick={()=>{state.screen.value="guide";}}/>
     </div>
     <div className="progress-track"><div className="progress-fill" style={`width:${progress().due===0 ? 100 : Math.floor(progress().done*100/progress().due)}%`}/></div>

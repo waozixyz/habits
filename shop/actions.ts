@@ -6,6 +6,8 @@ import { dailyRewardCoins,dailyRewardDay } from "../habit/coins";
 import { balanceOf,signedInteger } from "./wallet";
 import { copyObject } from "../../../modules/json/json";
 import type { RewardRecord } from "../data/records";
+import { trim } from "../../../modules/text/ascii";
+import { rewardIcon,validRewardName } from "./validation";
 
 export function balance(): number { return balanceOf(model.value); }
 export function claimed(date:number): boolean {
@@ -32,6 +34,10 @@ export function rewards(): RewardRecord[] {
   for (let i=0;i<model.value.rewards.length;i++) if (model.value.rewards[i].deleted_at===0) rows.push(model.value.rewards[i]);
   return rows;
 }
+export function findReward(id:string): RewardRecord | undefined {
+  for (let i=0;i<model.value.rewards.length;i++) if (model.value.rewards[i].id===id) return model.value.rewards[i];
+  return undefined;
+}
 export function borrowLimit(): number { return Math.min(9999,Math.max(0,signedInteger(setting("habit_shop_borrow_limit")))); }
 export function buy(id:string): boolean {
   const all=rewards();
@@ -45,8 +51,12 @@ export function buy(id:string): boolean {
   return false;
 }
 export function saveReward(id:string,name:string,price:number,icon:number): boolean {
-  if (!name.length || price<1 || price>9999 || Math.floor(price)!==price || (!id && rewards().length>=64)) return false;
-  const rows=patch();rows.rewards.push({id:id || newId("reward"),name,price,icon,updated_at:now(),deleted_at:0});return commit(rows);
+  if (!validRewardName(name) || price!==Math.floor(price) || price!==price || Math.abs(price)>9007199254740991) return false;
+  const stored=findReward(id);
+  if (id ? !stored || stored.deleted_at!==0 : rewards().length>=64) return false;
+  const row=stored ? copyObject(stored) as RewardRecord : {id:newId("reward"),name:"",price:5,icon:38,updated_at:0,deleted_at:0};
+  row.name=trim(name);row.price=Math.max(1,Math.min(9999,price));row.icon=rewardIcon(icon);row.updated_at=now();
+  const rows=patch();rows.rewards.push(row);return commit(rows);
 }
 export function deleteReward(id:string): boolean {
   const all=rewards();

@@ -36,7 +36,7 @@ semantics, ten languages, public host endpoints and account isolation.
 | Schedules | Daily/weekly/monthly/yearly/formula/none, every-N, month days, last day, nth weekday, schedule history | Recurrence/formula module, normalization and dated history; all six modes have editor controls |
 | Questions and entries | Text/number/time/yes-no answers, goals, multiple entries, timed spans, editing/deletion, linked sessions and rounds | Original type-specific goal choices/defaults, clock/duration bounds and span start/end question roles; local entries/spans with editing/deletion; original pickers and linked sessions/rounds pending |
 | Statistics | Streaks, planned completion, trends, answer metrics, hourly activity, global summaries | Pure helpers partly ported; screens pending |
-| Rewards | Full reward management/icons, borrow limit, half-coin accounting, daily claim, purchase history/statistics | Persistent rewards, editing/deletion, borrow limit, historical half-coin rates, original daily claim and purchase history; icons/statistics pending |
+| Rewards | Full reward management/icons, borrow limit, half-coin accounting, daily claim, purchase history/statistics | Modular reward editor with all 89 original icons, original name/price/count limits, step controls, historical half-coin accounting, daily claim, ten latest earned/spent activities, and separate global/per-reward purchase statistics; original modal presentation and remaining visual parity pending |
 | Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Pending reusable account/sync modules |
 | UI platform | Full text editing, input attributes and types, clipboard/IME, scrolling, dialogs, icons, accessibility | Partial; host work in progress |
 | Locales | All original strings in English, German, Spanish, Czech, French, Portuguese, Russian, Japanese, Korean and Chinese | All 285 original catalog keys restored verbatim in ten languages, alongside current screen strings; original achievement catalogs retained |
@@ -72,3 +72,17 @@ and `ui` modules. Loading a long history retains the full document height while
 creating only visible day controls. The calendar uses Monday-first weeks,
 localized original month names and no future-day controls. Returning from a day
 editor retains the chosen history mode and month.
+
+`shop/` separates persistence actions, validation, form state, icons, activity,
+purchase totals and their UI components. Purchase totals use saved prices and
+exclude future transactions and tombstones, including purchases of rewards
+that have since been deleted. The statistics page retains an in-progress reward
+form when returning to the shop. Reward lists and per-reward statistics use the
+shared virtual list; both pickers use the shared numbered grid. Name limits use
+UTF-8 bytes, preserving the original 63-byte capacity in every locale.
+
+The five original reward WebPs are used directly. `energy-drink.svg` preserves
+the original stroked path; its 64-pixel PNG is a source asset for the existing
+image host. No Cairo runtime dependency is introduced. Purchase confirmation
+currently remains an inline card: a native/browser modal overlay and focus
+handling are still required before claiming original shop presentation parity.

@@ -1,0 +1,37 @@
+import { state } from "../state";
+import { t } from "../locale";
+import { model } from "../data/client";
+import { rewards } from "../shop/actions";
+import { purchaseStatistics } from "../shop/statistics";
+import { substitute } from "../shop/presentation";
+import { shopWidth } from "../shop/state";
+import { today,now,dateText } from "../../../modules/time/time";
+import { gridRows } from "../../../modules/ui/grid";
+import { VirtualList } from "../../../modules/ui/virtual-list";
+
+function stats(id:string) {return purchaseStatistics(model.value,id,today(),now());}
+function value(index:number): number {const row=stats("");return index===0 ? row.purchase_count : index===1 ? row.spent_coins : index===2 ? row.week_count : row.month_count;}
+function label(index:number): string {return t(state.locale.value,["shop_stats_purchases","shop_stats_spent","shop_stats_week","shop_stats_month"][index]);}
+export function PurchaseStatistics() {
+  return <section className="shop-screen" when={state.screen.value==="purchase-statistics"}>
+    <div width={shopWidth()}>
+      <button id="purchase-statistics-back" className="shop-action" onClick={()=>{state.screen.value="shop";}}>{t(state.locale.value,"back_button")}</button>
+      <h1>{t(state.locale.value,"shop_stats_title")}</h1>
+      <p className="shop-muted" when={stats("").purchase_count===0}>{t(state.locale.value,"shop_stats_empty")}</p>
+      <div when={stats("").purchase_count>0}>
+        {gridRows([0,1,2,3],shopWidth()>=280 ? 2 : 1).map((row,index)=><div className="shop-controls" key={`stats-${index}`}>
+          {row.map(item=><div className="shop-card purchase-figure" width={shopWidth()>=280 ? (shopWidth()-8)/2 : shopWidth()} key={`figure-${item}`}>
+            <p className="shop-balance-number">{value(item)}</p><p className="shop-muted">{label(item)}</p>
+          </div>)}
+        </div>)}
+        <p className="shop-muted">{substitute(t(state.locale.value,"shop_stats_last"),dateText(stats("").last_date))}</p>
+      </div>
+      <VirtualList id="reward-statistics-rows" count={()=>rewards().length} rowHeight={156} render={index=>
+        <div className="shop-card purchase-reward">
+          <h2>{rewards()[index].name}</h2>
+          <p>{t(state.locale.value,"shop_stats_purchases")}: {stats(rewards()[index].id).purchase_count} · {t(state.locale.value,"shop_stats_month")}: {stats(rewards()[index].id).month_count}</p>
+          <p className="shop-muted" when={stats(rewards()[index].id).purchase_count>0}>{substitute(t(state.locale.value,"shop_stats_last"),dateText(stats(rewards()[index].id).last_date))}</p>
+        </div>}/>
+    </div>
+  </section>;
+}

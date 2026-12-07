@@ -1,3 +1,5 @@
+import { gridRows } from "../../../modules/ui/grid";
+
 // The original editor's swatches and 48-pixel picker cells.
 export const palette = [
   {r:99,g:196,b:165},{r:94,g:166,b:232},{r:180,g:132,b:220},
@@ -8,13 +10,7 @@ export const palette = [
 
 export function pickerColumns(width:number): number {return Math.max(1,Math.floor(width/48));}
 export function pickerRows(items:number[],width:number): number[][] {
-  const result:number[][]=[],columns=pickerColumns(width);
-  for (let i=0;i<items.length;i+=columns) {
-    const row:number[]=[];
-    for (let j=i;j<items.length && j<i+columns;j++) row.push(items[j]);
-    result.push(row);
-  }
-  return result;
+  return gridRows(items,pickerColumns(width));
 }
 export function colorSlots(expanded:boolean): number[] {
   return expanded ? [0,1,2,3,4,5,6,7,8,9,10,11] : [0,1,2,3,4,5,-2];
