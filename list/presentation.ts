@@ -1,3 +1,4 @@
+import {rgb} from "../../../modules/color/rgb";
 import type {HabitRecord} from "../data/records";
 import {habits,complete,ago} from "../habit/selectors";
 import {planned} from "../habit/schedules";
@@ -5,12 +6,8 @@ import {dayOrdinal,weekday} from "../../../modules/time/calendar";
 import {state} from "../state";
 import {t} from "../locale";
 
-function hexByte(value:number): string {
-  const digits="0123456789abcdef",byte=Math.max(0,Math.min(255,Math.floor(value)));
-  return digits[Math.floor(byte/16)]+digits[byte%16];
-}
 export function habitColor(habit:{color_r:number;color_g:number;color_b:number}): string {
-  return "#"+hexByte(habit.color_r)+hexByte(habit.color_g)+hexByte(habit.color_b);
+  return rgb(habit.color_r,habit.color_g,habit.color_b);
 }
 export function ink(habit:HabitRecord): string {
   return habit.color_r*299+habit.color_g*587+habit.color_b*114>150000 ? "#121212" : "#ffffff";

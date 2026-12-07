@@ -20,3 +20,8 @@
 
 .statistics-rule { height: 1px; background: #e2e2e2; }
 .statistics-change .statistics-rule { margin: 10px 0 0; }
+
+.measurement-legend-row { display: flex; gap: 8px; padding: 8px 0 0; }
+.measurement-toggle { padding: 6px 8px; background: #ffffff; border-radius: 8px; }
+.measurement-toggle-content { display: flex; gap: 8px; align-items: center; }
+.measurement-toggle-content p { margin: 0; font-size: 12px; }

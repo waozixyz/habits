@@ -317,3 +317,4 @@ entity_unavailable|Entity は利用できません。
 entity_open_failed|Entity プロフィールを開けませんでした。
 sync_unavailable|習慣の同期を利用できません
 start_failed|習慣を起動できませんでした。
+stats_trend_keyboard|←/→でデータ点、↑/↓で測定項目を選択します。

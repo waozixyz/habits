@@ -317,3 +317,4 @@ entity_unavailable|O Entity está indisponível.
 entity_open_failed|Não foi possível abrir o perfil do Entity.
 sync_unavailable|Sincronização de hábitos indisponível
 start_failed|Não foi possível iniciar Hábitos.
+stats_trend_keyboard|Use ←/→ para os pontos e ↑/↓ para as medições.

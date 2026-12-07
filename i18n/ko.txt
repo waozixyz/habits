@@ -317,3 +317,4 @@ entity_unavailable|Entity를 사용할 수 없습니다.
 entity_open_failed|Entity 프로필을 열 수 없습니다.
 sync_unavailable|습관 동기화를 사용할 수 없습니다
 start_failed|습관을 시작할 수 없습니다.
+stats_trend_keyboard|←/→로 데이터 점을, ↑/↓로 측정 항목을 선택하세요.

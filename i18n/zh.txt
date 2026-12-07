@@ -317,3 +317,4 @@ entity_unavailable|Entity 当前不可用。
 entity_open_failed|无法打开 Entity 个人资料。
 sync_unavailable|无法同步习惯
 start_failed|无法启动习惯。
+stats_trend_keyboard|使用 ←/→ 选择数据点，↑/↓ 选择测量项目。

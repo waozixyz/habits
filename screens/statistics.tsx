@@ -1,3 +1,4 @@
+import {MeasurementTrends} from "../statistics/measurement-trends";
 import {CompletionTrend} from "../statistics/charts";
 import {state} from "../state";
 import {t} from "../locale";
@@ -18,7 +19,7 @@ export function Statistics() {
         first={()=>statistics().habit ? dayCount(statistics().completion.current) : String(statistics().habitCount)}
         secondLabel={()=>t(state.locale.value,"stats_last_30_days")}
         second={()=>statistics().habit ? String(statistics().completion.done)+"/"+String(statistics().completion.due) : String(statistics().completion.done)}/>
-      <CompletionTrend/><HourlyActivity/><SpanSummary/><WeekdayPattern/>
+      {statistics().habit===undefined && statistics().trends.length>0 ? <MeasurementTrends/> : <CompletionTrend/>}<HourlyActivity/><SpanSummary/><WeekdayPattern/>
       <section className="statistics-section" when={statistics().habit!==undefined}>
         <Figure label={()=>t(state.locale.value,"stats_best_streak")} value={()=>dayCount(statistics().completion.best)}/>
       </section>

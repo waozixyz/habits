@@ -317,3 +317,4 @@ entity_unavailable|Entity ist nicht verfügbar.
 entity_open_failed|Das Entity-Profil konnte nicht geöffnet werden.
 sync_unavailable|Gewohnheiten können nicht synchronisiert werden
 start_failed|Gewohnheiten konnte nicht gestartet werden.
+stats_trend_keyboard|Mit ←/→ Punkte und mit ↑/↓ Messreihen auswählen.
