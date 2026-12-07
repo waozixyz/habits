@@ -37,7 +37,7 @@ semantics, ten languages, public host endpoints and account isolation.
 | Questions and entries | Text/number/time/yes-no answers, goals, multiple entries, timed spans, editing/deletion, linked sessions and rounds | Original type-specific goal choices/defaults, clock/duration bounds and span start/end question roles; local entries/spans with editing/deletion; original pickers and linked sessions/rounds pending |
 | Statistics | Streaks, planned completion, trends, answer metrics, hourly activity, global summaries | Separate global/per-habit screens with current/best streaks, last-30-day totals, hourly and weekday distributions, span/answer figures, recent text answers and change history; daily completion lines, grouped numeric/duration bars, clock scatter plots and historical target bands; selectable global counter, duration and numeric/time trends with saved series visibility; hover labels and linked-session metrics pending |
 | Rewards | Full reward management/icons, borrow limit, half-coin accounting, daily claim, purchase history/statistics | Modular reward editor with all 89 original icons, original name/price/count limits, step controls, historical half-coin accounting, daily claim, ten latest earned/spent activities, separate global/per-reward purchase statistics and a shared native/browser purchase dialog; remaining visual parity pending |
-| Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Optional owner/server-scoped record store and atomic durable outbox implemented; profile/login, transport/encryption, inbox/conflict reconciliation and links pending |
+| Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Optional owner/server-scoped record store, atomic durable outbox and original six-collection upload encoding implemented; profile/login, transport/encryption, inbox/conflict reconciliation and links pending |
 | UI platform | Full text editing, input attributes and types, clipboard/IME, scrolling, dialogs, icons, accessibility | Partial; host work in progress |
 | Locales | All original strings in English, German, Spanish, Czech, French, Portuguese, Russian, Japanese, Korean and Chinese | All 285 original catalog keys restored verbatim in ten languages, alongside current screen strings; original achievement catalogs retained |
 | Embedding | Existing host endpoint contracts, standalone and embedded operation with identical records | Pending |
@@ -114,8 +114,20 @@ receipts and queued snapshots are persisted in one atomic document write.
 
 Account stores use the original six private collection identities. Habits settings
 remain local, and guest data is never copied into an account. Queue payloads are
-local v1 row snapshots; they are not the original encrypted exchange payloads and
-must not be sent directly to the server. No account database has been imported,
-no login screen is connected, and no network synchronization is enabled yet.
+internal local v1 row snapshots. `data/sync/` separates collection identities,
+schedule strings, choice dictionaries, row encoding and upload validation.
+`uploads(limit)` converts those snapshots to the original decrypted exchange
+records, with Unix milliseconds in `updated_at`, content-free deletions, UTF-8
+note sizes and retained peer fields. Wire questions and answers are JSON strings;
+history uses `before`/`after`. Local-only descriptions, session counts and wallet
+dates do not overwrite peer fields. Invalid snapshots or peer copies fail the
+whole requested batch without acknowledging or writing records.
+
+The shared UTC codec and RFC 7396 merge patch stay in Ziran's optional modules.
+Temporary differential fixtures compare all six collection encoders with the
+unmodified original SQL, including exact document bytes; these do not establish
+complete sync parity. Encryption and authenticated transport are still required
+before sending uploads. No account database has been imported, no login screen
+is connected, and no network synchronization is enabled yet.
 The existing document callback provides atomic replacement, not a cross-process
 compare-and-swap transaction; concurrent writers to one document remain open work.
