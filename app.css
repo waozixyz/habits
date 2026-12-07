@@ -1,10 +1,10 @@
 :root {
-  --bg: #14171c;
-  --card: #1d232b;
-  --dim: #2a323d;
-  --ok: #22c55e;
-  --fg: #e6e9ee;
-  --muted: #9aa4b2;
+  --bg: #ffffff;
+  --card: #ffffff;
+  --dim: #f1f1f1;
+  --ok: #00864b;
+  --fg: #0b0b0b;
+  --muted: #606060;
 }
 
 body, main {
@@ -18,7 +18,7 @@ body, main {
 }
 
 .sub {
-  font-size: 10px;
+  font-size: 13px;
   color: var(--muted);
   margin: 0 14px 8px 14px;
 }
@@ -37,7 +37,7 @@ body, main {
 
 .dow {
   width: 26px;
-  font-size: 10px;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -63,7 +63,7 @@ body, main {
 
 .name {
   flex-grow: 1;
-  font-size: 10px;
+  font-size: 13px;
   color: var(--fg);
 }
 
@@ -86,7 +86,7 @@ body, main {
 }
 
 .nav {
-  font-size: 10px;
+  font-size: 13px;
   color: var(--fg);
   background: var(--dim);
   border-radius: 7px;
@@ -95,7 +95,7 @@ body, main {
 
 .field {
   flex-grow: 1;
-  font-size: 10px;
+  font-size: 13px;
   color: var(--fg);
   background: var(--dim);
   border-radius: 7px;
@@ -139,12 +139,47 @@ body, main {
 
 .dowrow .title { margin: 0; }
 .coins { margin: 0; }
-.form-label { font-size: 10px; color: var(--muted); margin: 0; }
+.form-label { font-size: 13px; color: var(--muted); margin: 0; }
 .guide-card .row { margin: 6px 0; }
-.action { font-size: 10px; color: var(--fg); background: var(--dim); border-radius: 7px; padding: 6px 10px; }
+.action { font-size: 13px; color: var(--fg); background: var(--dim); border-radius: 7px; padding: 6px 10px; }
 .action.primary { background: var(--ok); color: #0c1210; }
 
 .field-group { margin: 8px 14px; }
 .field-group label { display: block; margin: 0 0 4px; }
 .field-group .field { width: 100%; box-sizing: border-box; }
 textarea.field { height: 72px; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); }
+main { font-size: 13px; color: var(--fg); }
+.summary { padding: 16px 0 0; }
+.summary-heading { display: flex; align-items: center; gap: 12px; height: 44px; }
+.summary-heading h1 { margin: 0; font-size: 24px; font-weight: 700; }
+.new-habit { height: 42px; padding: 0 20px; border-radius: 99px; border: 0px solid #000000; background: var(--ok); color: #ffffff; font-size: 13px; }
+.icon-button { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0px solid #000000; border-radius: 22px; background: var(--bg); color: var(--fg); }
+.summary-actions { display: flex; align-items: center; gap: 8px; height: 44px; margin: 6px 0 0; }
+.summary-count { margin: 0; font-size: 13px; }
+.shop-balance { height: 44px; padding: 0 8px; font-size: 13px; background: var(--bg); color: var(--fg); border: 0px solid #000000; }
+.progress-track { width: 44%; height: 6px; background: #e2e2e2; border-radius: 3px; }
+.progress-fill { height: 6px; background: var(--ok); border-radius: 3px; }
+.habit-table { padding: 0 12px; background: var(--card); border: 1px solid #e2e2e2; border-radius: 14px; }
+.table-header { display: flex; align-items: center; height: 40px; }
+.table-day { display: flex; align-items: center; justify-content: center; height: 40px; }
+.table-day p { margin: 0; font-size: 12px; }
+.habit-table-row { display: flex; align-items: center; height: 60px; }
+.habit-name { display: flex; align-items: center; gap: 10px; height: 60px; padding: 0; background: var(--card); color: var(--fg); border: 0px solid #000000; }
+.habit-name p { margin: 0; font-size: 13px; }
+.habit-badge { border-radius: 99px; }
+.habit-badge p { margin: 0; }
+.day-column { display: flex; align-items: center; justify-content: center; height: 60px; }
+.day-dot { display: flex; align-items: center; justify-content: center; border-radius: 99px; padding: 0; font-size: 16px; }
+.day-dot p { margin: 0; font-size: 16px; }
+.habit-expanded { margin: 4px 0 12px; padding: 12px; border-radius: 12px; background: #f5f5f5; }
+.habit-expanded h2 { margin: 0 0 8px; font-size: 13px; }
+.habit-expanded p { margin: 0 0 12px; font-size: 12px; }
+.detail-actions { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+.inactive-heading { width: 100%; height: 52px; padding: 0 12px; background: var(--bg); color: var(--fg); font-size: 13px; border: 0px solid #000000; }
+.inactive-hint { margin: 0 12px 12px; color: var(--muted); font-size: 12px; }
+.inactive-row { display: flex; align-items: center; gap: 10px; height: 52px; width: 100%; padding: 0 12px; background: var(--bg); color: var(--fg); border: 0px solid #000000; }
+.inactive-row p { margin: 0; font-size: 13px; }
+.empty-habits { margin: 20px 12px; font-size: 13px; }

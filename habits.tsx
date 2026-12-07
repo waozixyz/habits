@@ -1,4 +1,4 @@
 import "./app.css";
 import { App } from "./app";
 
-export default <window title="Habits" w={360} h={560} bg="#14171c"><App /></window>;
+export default <window title="Habits" w={1000} h={760} bg="#ffffff"><App /></window>;

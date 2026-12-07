@@ -14,14 +14,14 @@ import { Language } from "./screens/language";
 
 export function App() {
   initialize();
-  return <main id={`screen-${state.screen.value}`} padding={10} lang={languageCodes[state.locale.value]}>
-    <div className="dowrow">
+  return <main id={`screen-${state.screen.value}`} style="padding:0 16px 16px" lang={languageCodes[state.locale.value]}>
+    <div className="dowrow" when={state.screen.value!=="overview"}>
       <h1 className="title">{t(state.locale.value,"overview_title")}</h1>
       <div className="sp"/>
       <button id="choose-language" className="nav" aria-label={t(state.locale.value,"language_label")} onClick={()=>{state.screen.value="language";}}>{languageNames[state.locale.value]}</button>
       <p className="coins">◎ {balance()/2}</p>
     </div>
-    <nav className="dowrow" when={state.screen.value!=="editor"}>
+    <nav className="dowrow" when={state.screen.value!=="editor" && state.screen.value!=="overview"}>
       <button className="nav" when={state.screen.value!=="overview"} onClick={()=>{state.screen.value="overview";}}>{t(state.locale.value,"overview_title")}</button>
       <button className="nav" when={state.screen.value!=="shop"} onClick={()=>{state.screen.value="shop";}}>{t(state.locale.value,"shop_title")}</button>
       <button className="nav" when={state.screen.value!=="guide"} onClick={()=>{state.screen.value="guide";}}>{t(state.locale.value,"guide_title")}</button>

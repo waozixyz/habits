@@ -13,6 +13,7 @@ export const state = {
   screen:signal("overview"),openId:signal(""),activeDate:signal(today()),
   habitTab:signal("weekly"),weekOffset:signal(0),monthOffset:signal(0),
   dialog:signal(""),rewardId:signal(""),entryId:signal(""),
+  expandedId:signal(""),showInactive:signal(false),
 };
 export function storeNumber(target:Signal<number>,key:string,value:number) {
   const stored = key === "locale" ? languageCodes[value] : String(value);
