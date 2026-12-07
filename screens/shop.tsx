@@ -2,7 +2,8 @@ import { state } from "../state";
 import { t } from "../locale";
 import { shopWidth } from "../shop/state";
 import { ShopSummary } from "../shop/summary";
-import { RewardList,BuyConfirmation } from "../shop/reward-list";
+import { RewardList } from "../shop/reward-list";
+import { BuyConfirmation } from "../shop/confirmation";
 import { RewardForm } from "../shop/form";
 import { ActivityList } from "../shop/activity-list";
 

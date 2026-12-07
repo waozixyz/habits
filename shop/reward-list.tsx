@@ -1,12 +1,9 @@
 import { state } from "../state";
 import { t } from "../locale";
 import { VirtualList } from "../../../modules/ui/virtual-list";
-import { rewards,findReward,balance,borrowLimit,buy } from "./actions";
+import { rewards,balance,borrowLimit } from "./actions";
 import { editReward,shopWidth } from "./state";
 import { RewardIcon } from "./icons";
-import { substitute } from "./presentation";
-
-function selected() {return findReward(state.rewardId.value);}
 export function RewardList() {
   return <section>
     <h2>{t(state.locale.value,"shop_rewards_title")}</h2>
@@ -21,18 +18,5 @@ export function RewardList() {
             onClick={()=>{state.rewardId.value=rewards()[index].id;state.dialog.value="buy";}}>{t(state.locale.value,"shop_buy_button")}</button>
         </div>
       </div>}/>}
-  </section>;
-}
-export function BuyConfirmation() {
-  return <section id="buy-confirmation" role="dialog" className="shop-card" aria-label={t(state.locale.value,"shop_buy_title")}
-    when={state.dialog.value==="buy" && selected()!==undefined}>
-    <h2>{t(state.locale.value,"shop_buy_title")}</h2>
-    <div className="shop-controls"><RewardIcon id={()=>selected()!.icon}/><p>{selected()!.name}</p><p>◎ {selected()!.price}</p></div>
-    <p>{substitute(t(state.locale.value,"shop_buy_left"),String(balance()/2-selected()!.price))}</p>
-    <div className="shop-controls">
-      <button id="cancel-purchase" className="shop-action" onClick={()=>{state.dialog.value="";}}>{t(state.locale.value,"cancel_button")}</button>
-      <button id="confirm-purchase" className="shop-primary" disabled={selected()!.price*2>balance()+borrowLimit()*2}
-        onClick={()=>{buy(state.rewardId.value);}}>{t(state.locale.value,"shop_buy_button")}</button>
-    </div>
   </section>;
 }

@@ -27,3 +27,5 @@
 .shop-activity { display: flex; align-items: center; gap: 12px; }
 .purchase-figure { height: 122px; margin: 0; }
 .purchase-reward { height: 146px; margin: 0 0 10px; }
+.purchase-actions { margin: 18px 0 0; }
+.purchase-actions button { flex-grow: 1; }
