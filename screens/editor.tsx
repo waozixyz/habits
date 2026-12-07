@@ -4,12 +4,16 @@ import { t } from "../locale";
 import { Field } from "../components/field";
 import { Questions } from "../editor/questions";
 import { ScheduleEditor } from "../editor/schedule";
+import { Appearance } from "../editor/appearance";
+import { editorWidth } from "../editor/layout";
 
 export function Editor() {
-  return <section when={state.screen.value==="editor"}>
+  return <section className="editor-screen" when={state.screen.value==="editor"}>
+    <div className="editor-content" width={editorWidth()}>
     <h1 className="title">{t(state.locale.value,editor.before.value ? "edit_title" : "new_title")}</h1>
     <Field id="edit-name" label={()=>t(state.locale.value,"name_label")} value={()=>editor.draft.value.name} change={value=>setField("name",value)}/>
     <Field id="edit-description" multiline label={()=>t(state.locale.value,"description_label")} value={()=>editor.draft.value.description} change={value=>setField("description",value)}/>
+    <Appearance/>
     <div className="row">
       <p>{t(state.locale.value,"difficulty_label")}</p>
       <button className="nav" onClick={()=>setField("difficulty",(editor.draft.value.difficulty+1)%4)}>{t(state.locale.value,editor.draft.value.difficulty===3 ? "difficulty_easy" : editor.draft.value.difficulty===0 ? "difficulty_medium" : editor.draft.value.difficulty===1 ? "difficulty_hard" : "difficulty_very_hard")}</button>
@@ -33,6 +37,7 @@ export function Editor() {
       <p>{t(state.locale.value,"unsaved_message")}</p>
       <button className="nav" onClick={discard}>{t(state.locale.value,"discard_button")}</button>
       <button className="nav" onClick={()=>{state.dialog.value="";}}>{t(state.locale.value,"keep_editing")}</button>
+    </div>
     </div>
   </section>;
 }

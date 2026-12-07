@@ -14,6 +14,7 @@ export const editor = {
   draft:signal(newHabit("","",0)),before:signal(""),error:signal(""),
   target:signal("1"),coins:signal("1"),reminder:signal(""),
   rule:signal(fromWeekdays(0)),baseline:signal(""),
+  moreColors:signal(false),moreIcons:signal(false),
 };
 function draftText(): string {return JSON.stringify({habit:editor.draft.value,rule:editor.rule.value,target:editor.target.value,coins:editor.coins.value,reminder:editor.reminder.value});}
 export function editHabit(id:string) {
@@ -24,6 +25,7 @@ export function editHabit(id:string) {
   editor.reminder.value=draft.reminder_hour<0 ? "" : String(draft.reminder_hour);
   editor.rule.value=JSON.parse(JSON.stringify(currentSchedule(draft))) as Schedule;
   editor.baseline.value=draftText();
+  editor.moreColors.value=false;editor.moreIcons.value=false;
   editor.error.value="";state.screen.value="editor";
 }
 export function setField(field:string,value:string|number|boolean) { editor.draft.value[field]=value; }

@@ -183,3 +183,15 @@ main { font-size: 13px; color: var(--fg); }
 .inactive-row { display: flex; align-items: center; gap: 10px; height: 52px; width: 100%; padding: 0 12px; background: var(--bg); color: var(--fg); border: 0px solid #000000; }
 .inactive-row p { margin: 0; font-size: 13px; }
 .empty-habits { margin: 20px 12px; font-size: 13px; }
+.habit-icon { display: flex; align-items: center; justify-content: center; }
+.habit-icon p { margin: 0; }
+.editor-screen { display: flex; flex-direction: column; align-items: center; }
+.editor-content .title { margin: 16px 0; font-size: 24px; }
+.editor-content .field-group { margin: 10px 0; }
+.editor-content .form-label { height: 24px; margin: 0 0 4px; color: var(--fg); }
+.editor-content .field { height: 44px; padding: 8px 12px; font-size: 14px; }
+.editor-content textarea.field { height: 80px; }
+.editor-label { margin: 10px 0 4px; height: 24px; font-size: 13px; font-weight: 400; }
+.picker-row { display: flex; height: 44px; }
+.picker-button { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin: 2px 4px; padding: 0; border-radius: 20px; border: 0px solid #ffffff; font-size: 20px; color: var(--fg); }
+.picker-button p { margin: 0; }
