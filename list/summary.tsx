@@ -7,6 +7,7 @@ import { editHabit } from "../editor/state";
 import { IconButton } from "../components/icon-button";
 import { filled,progress } from "./presentation";
 import {openStatistics} from "../statistics/state";
+import { LanguageSelect } from "../components/language-select";
 import {ProfileButton} from "../components/profile-button";
 import {viewport} from "ziran/ui";
 
@@ -18,7 +19,7 @@ export function Summary() {
       <button id="add-habit" className="new-habit mui-filled" style={viewport().width<480 ? "width:44px;padding:0" : ""}
         aria-label={t(state.locale.value,"new_button")} title={t(state.locale.value,"new_button")}
         disabled={habits().length>=32} onClick={()=>editHabit("")}>{viewport().width<480 ? "+" : t(state.locale.value,"new_button")}</button>
-      <IconButton id="choose-language" icon={13} label={()=>t(state.locale.value,"language_label")} onClick={()=>{state.screen.value="language";}}/>
+      <LanguageSelect/>
       <ProfileButton/>
     </div>
     <div className="summary-actions">

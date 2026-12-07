@@ -139,10 +139,6 @@ body, main {
   padding: 6px 12px;
 }
 
-.language-row {
-  margin: 4px 14px;
-}
-
 .dowrow .title { margin: 0; }
 .coins { margin: 0; }
 .form-label { font-size: 13px; color: var(--muted); margin: 0; }
@@ -227,3 +223,4 @@ main { font-size: 13px; color: var(--fg); }
 .column-resize {display:flex;align-items:center;justify-content:center;width:16px;height:40px;padding:0;border:0px solid #000000;border-radius:8px;background:var(--card);cursor:col-resize;flex-shrink:0;touch-action:none;}
 .column-resize-line {width:2px;height:24px;background:var(--mui-divider);border-radius:1px;}
 .habit-name,.day-column,.table-day,.icon-button {flex-shrink:0;}
+.language-select { height: 26px; padding: 0 4px; border: 0px solid #000000; }

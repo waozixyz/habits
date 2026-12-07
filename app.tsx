@@ -1,5 +1,10 @@
+import "../../modules/mui";
+import "./app.css";
+import "./history/history.css";
+import "./shop/shop.css";
+import "./statistics/statistics.css";
 import { state } from "./state";
-import { languageCodes,languageNames,t } from "./locale";
+import { languageCodes,t } from "./locale";
 import { balance,claimed,claim,dailyCoins } from "./shop/actions";
 import { today } from "../../modules/time/time";
 import { readStatus,writeStatus } from "./data/client";
@@ -12,7 +17,7 @@ import { Shop } from "./screens/shop";
 import { PurchaseStatistics } from "./screens/purchase-statistics";
 import { openShop } from "./shop/state";
 import { Guide } from "./screens/guide";
-import { Language } from "./screens/language";
+import { LanguageSelect } from "./components/language-select";
 import { Statistics } from "./screens/statistics";
 import {Profile} from "./screens/profile";
 
@@ -22,7 +27,7 @@ export function App() {
     <div className="dowrow" when={state.screen.value!=="overview" && state.screen.value!=="statistics"}>
       <h1 className="title">{t(state.locale.value,"overview_title")}</h1>
       <div className="sp"/>
-      <button id="choose-language" className="nav" aria-label={t(state.locale.value,"language_label")} onClick={()=>{state.screen.value="language";}}>{languageNames[state.locale.value]}</button>
+      <LanguageSelect/>
       <p className="coins">◎ {balance()/2}</p>
     </div>
     <nav className="dowrow" when={state.screen.value!=="editor" && state.screen.value!=="overview" && state.screen.value!=="statistics"}>
@@ -33,6 +38,8 @@ export function App() {
     </nav>
     <p role="alert" when={readStatus.value!=="ok"}>{t(state.locale.value,"start_failed")}</p>
     <p role="alert" when={writeStatus.value!=="ok"}>{t(state.locale.value,"results_write_failed")}</p>
-    <Overview/><HabitDetails/><Editor/><Day/><Shop/><PurchaseStatistics/><Statistics/><Guide/><Language/><Profile/>
+    <Overview/><HabitDetails/><Editor/><Day/><Shop/><PurchaseStatistics/><Statistics/><Guide/><Profile/>
   </main>;
 }
+
+export default <window title="Habits" w={1000} h={760} bg="#ffffff"><App /></window>;

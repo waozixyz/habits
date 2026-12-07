@@ -16,7 +16,7 @@ sh apps/habits/android/build.sh build
 For Android installation, resolve the device through the device registry first,
 then set `ANDROID_SERIAL` and run the same script with `run`.
 
-`habits.tsx` is the entry point. `app.tsx` composes the shell and screens. Screens
+`app.tsx` is the entry point and composes the shell and screens. Screens
 live in `screens/`; habit, reward and statistics logic lives in the corresponding
 feature directories. Translation catalogs live in `i18n/`. Shared modules such as
 `i18n` and `records` belong to Ziran's `modules/` and can be imported by any app.
@@ -30,7 +30,7 @@ semantics, ten languages, public host endpoints and account isolation.
 
 | Area | Required behavior | Port status |
 | --- | --- | --- |
-| Navigation | Overview, history, global and per-habit statistics, shop, guide, profile | Overview, details, global/per-habit statistics, shop, guide and language screens exist; local profile uses the separate Entity app; full account flows pending |
+| Navigation | Overview, history, global and per-habit statistics, shop, guide, profile | Overview, details, global/per-habit statistics, shop, guide screens and a language dropdown exist; local profile uses the separate Entity app; full account flows pending |
 | Habit list | Calendar/weekly views, history paging, reorder, resize columns, deactivate/reactivate, planned/completed/running marks | Responsive four-to-seven-day overview, badges, expansion and conditional inactive section; saved pointer/keyboard name-column resize; monthly history calendar, daily history loading in original 31-day increments up to 36,500 days, dated schedules, recorded/running marks and pause/resume; reorder gestures pending |
 | Habit editor | Description, colors/icons, difficulty/custom coins, counter targets, reminders, deactivation and deletion | Modular editor, original 12-color/84-icon pickers with responsive expansion, four difficulty choices, custom rates, mutually exclusive counter/span tracking, target stepping, reminder setting and confirmed deletion; native/browser dropdowns for recurrence, month mode, answer type, goal and reminder; notifications and fixed footer pending |
 | Schedules | Daily/weekly/monthly/yearly/formula/none, every-N, month days, last day, nth weekday, schedule history | Recurrence/formula module, normalization and dated history; all six modes have editor controls |
