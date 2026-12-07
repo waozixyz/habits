@@ -10,6 +10,7 @@ import {editHabit} from "../editor/state";
 import {layout} from "./layout";
 import {habitColor,ink,dayLabel} from "./presentation";
 import {openStatistics} from "../statistics/state";
+import {drag,beginReorder,reorderKey} from "./reorder";
 import {IconButton} from "../components/icon-button";
 
 export function HabitBadge(props:{habit:()=>HabitRecord;size?:number}) {
@@ -27,7 +28,10 @@ export function HabitRow(props:{habit:()=>HabitRecord}) {
   return <div>
     <div className="habit-table-row">
       <button id={`habit-name-${props.habit().id}`} className="habit-name" width={layout().nameWidth} aria-label={props.habit().name} aria-expanded={state.expandedId.value===props.habit().id}
-        onClick={()=>{state.expandedId.value=state.expandedId.value===props.habit().id ? "" : props.habit().id;}}>
+        aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
+        onPointerDown={event=>beginReorder(props.habit().id,event)} onPointerMove={drag.move}
+        onPointerUp={drag.release} onPointerCancel={drag.cancel} onKeyDown={event=>reorderKey(props.habit().id,event)}
+        onClick={event=>drag.click(props.habit().id,event)}>
         <HabitBadge habit={props.habit} size={34}/>
         <p when={layout().names}>{props.habit().name}</p>
       </button>

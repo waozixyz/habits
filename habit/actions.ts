@@ -8,6 +8,7 @@ import { changesBetween } from "./changes";
 import { earned } from "../shop/wallet";
 import { dayComplete,completionMinute } from "./completion";
 import { entries,entry,openEntry,commitEntry } from "../day/entries";
+import {reorderedHabits,type ReorderAction} from "./order";
 import { historyDays } from "../history/state";
 
 export function openHabit(id:string) { state.openId.value=id;state.screen.value="habit";state.monthOffset.value=0;state.habitTab.value="calendar";historyDays.value=31; }
@@ -55,6 +56,21 @@ export function changeField(field:string,value:string|number|boolean) {
   const habit=findHabit(state.openId.value);if (!habit) return;
   const row=copyObject(habit) as HabitRecord;row[field]=value;row.updated_at=now();
   const rows=patch();rows.habits.push(row);rows.changes=changesBetween(habit,row,now(),()=>newId("change"));commit(rows);
+}
+export function reorderHabit(id:string,position:number,action:ReorderAction):boolean {
+  const all=habits(),ordered=reorderedHabits(all,id,position,action);
+  if(ordered===all) return false;
+  const rows=patch(),at=now();
+  for(let i=0;i<ordered.length;i++) {
+    const row=copyObject(ordered[i]) as HabitRecord;
+    row.sort_order=i;row.updated_at=at;
+    if(row.id===id) {
+      const paused=row.deactivated;row.deactivated=action==="deactivate";
+      if(paused!==row.deactivated) rows.changes.push({id:newId("change"),habit_id:id,changed_at:at,kind:row.deactivated?10:11,question:0,question_text:"",old_value:"",new_value:"",updated_at:at,deleted_at:0});
+    }
+    rows.habits.push(row);
+  }
+  return commit(rows);
 }
 export function moveHabit(id:string,direction:number) {
   const rows=patch();

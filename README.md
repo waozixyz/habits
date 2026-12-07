@@ -31,7 +31,7 @@ semantics, ten languages, public host endpoints and account isolation.
 | Area | Required behavior | Port status |
 | --- | --- | --- |
 | Navigation | Overview, history, global and per-habit statistics, shop, guide, profile | Overview, details, global/per-habit statistics, shop, guide screens and a language dropdown exist; local profile uses the separate Entity app; full account flows pending |
-| Habit list | Calendar/weekly views, history paging, reorder, resize columns, deactivate/reactivate, planned/completed/running marks | Responsive four-to-seven-day overview, badges, expansion and conditional inactive section; saved pointer/keyboard name-column resize; monthly history calendar, daily history loading in original 31-day increments up to 36,500 days, dated schedules, recorded/running marks and pause/resume; reorder gestures pending |
+| Habit list | Calendar/weekly views, history paging, reorder, resize columns, deactivate/reactivate, planned/completed/running marks | Responsive four-to-seven-day overview, badges, expansion and conditional inactive section; saved pointer/keyboard name-column resize; monthly history calendar, daily history loading in original 31-day increments up to 36,500 days, dated schedules, recorded/running marks and pause/resume; captured mouse/pen reorder, touch hold-to-reorder and early-motion scrolling, edge autoscroll, inactive-area deactivation/reactivation and Alt+Arrow reordering |
 | Habit editor | Description, colors/icons, difficulty/custom coins, counter targets, reminders, deactivation and deletion | Modular editor, original 12-color/84-icon pickers with responsive expansion, four difficulty choices, custom rates, mutually exclusive counter/span tracking, target stepping, reminder setting and confirmed deletion; native/browser dropdowns for recurrence, month mode, answer type, goal and reminder; notifications and fixed footer pending |
 | Schedules | Daily/weekly/monthly/yearly/formula/none, every-N, month days, last day, nth weekday, schedule history | Recurrence/formula module, normalization and dated history; all six modes have editor controls |
 | Questions and entries | Text/number/time/yes-no answers, goals, multiple entries, timed spans, editing/deletion, linked sessions and rounds | Original type-specific goal choices/defaults, clock/duration bounds and span start/end question roles; local entries/spans with editing/deletion; original pickers and linked sessions/rounds pending |
@@ -182,7 +182,10 @@ The app imports Ziran's optional `modules/mui` for shared theme
 tokens and control hover, pressed, disabled and focus styles. The name column
 starts at 150 pixels and has a captured drag handle; Left/Right, Shift+Left/Right
 and Home/End adjust it from the keyboard. Its saved preference is constrained by
-the viewport. An empty inactive section is hidden. Fresh profiles start with
+the viewport. An empty inactive section is hidden except while dragging, when
+it becomes a drop target. Habit order changes commit once on release, preserving the original
+active-index insertion rules and pause/resume history; cancelled and outside
+drops do not write records. Fresh profiles start with
 meditation, reading, walking, drinking water and stretching in the selected
 language; existing profiles retain their habits without adding starters.
 The existing document callback provides atomic replacement, not a cross-process

@@ -9,6 +9,7 @@ import { balance,claimed,claim,dailyCoins } from "./shop/actions";
 import { today } from "../../modules/time/time";
 import { readStatus,writeStatus } from "./data/client";
 import { initialize } from "./setup";
+import {ReorderPreview} from "./list/reorder-view";
 import { Overview } from "./screens/overview";
 import { HabitDetails } from "./screens/habit-details";
 import { Editor } from "./screens/editor";
@@ -38,7 +39,7 @@ export function App() {
     </nav>
     <p role="alert" when={readStatus.value!=="ok"}>{t(state.locale.value,"start_failed")}</p>
     <p role="alert" when={writeStatus.value!=="ok"}>{t(state.locale.value,"results_write_failed")}</p>
-    <Overview/><HabitDetails/><Editor/><Day/><Shop/><PurchaseStatistics/><Statistics/><Guide/><Profile/>
+    <Overview/><HabitDetails/><Editor/><Day/><Shop/><PurchaseStatistics/><Statistics/><Guide/><Profile/><ReorderPreview/>
   </main>;
 }
 

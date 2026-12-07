@@ -224,3 +224,9 @@ main { font-size: 13px; color: var(--fg); }
 .column-resize-line {width:2px;height:24px;background:var(--mui-divider);border-radius:1px;}
 .habit-name,.day-column,.table-day,.icon-button {flex-shrink:0;}
 .language-select { height: 26px; padding: 0 4px; border: 0px solid #000000; }
+
+.habit-name,.inactive-row {touch-action:none;user-select:none;}
+.habit-drop-target {outline:2px solid var(--mui-primary-main);outline-offset:-2px;border-radius:10px;}
+.habit-drag-preview {border:1px solid var(--mui-primary-main);border-radius:12px;background:var(--card);box-shadow:var(--mui-elevation-8);pointer-events:none;}
+.habit-drag-face {display:flex;align-items:center;gap:10px;height:60px;padding:0 8px;}
+.habit-drag-face p {margin:0;font-size:13px;}
