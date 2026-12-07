@@ -109,8 +109,8 @@ The column resize handle previews its width without writing records on each
 move, then saves once on release. Pointer cancellation restores the saved
 width. Left/Right adjust by eight pixels (Shift: one); Home/End select the
 72/320-pixel limits. The optional Material stylesheet supplies shared control
-states. Core resize measurements and their limitations live in Ziran's
-`bench/habits/README.md`, separately from full legacy parity benchmarks.
+states. Version-to-version benchmarks and their measurements stay outside Git
+as private local comparisons.
 
 `data/document.ts` owns the document envelope; `data/merge.ts` owns row identities
 and unknown-field-preserving merges. `data/store.ts` handles revision checks and
