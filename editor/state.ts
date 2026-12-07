@@ -1,3 +1,4 @@
+import {defaultGoal,goalKinds,spanRole} from "../habit/questions";
 import { signal } from "ziran";
 import { state } from "../state";
 import { newHabit } from "../data/defaults";
@@ -8,7 +9,7 @@ import type { HabitRecord,Question,Schedule,Goal } from "../data/records";
 import { currentSchedule,fromWeekdays,setSchedule as updateSchedule } from "../habit/schedules";
 import { changesBetween } from "../habit/changes";
 import { trim,equalIgnoringCase,integer } from "../../../modules/text/ascii";
-import { defaultGoal,goalFields,goalKinds,goalNumber,spanRole,validGoal } from "./goals";
+import { goalFields,goalNumber,validGoal } from "./goals";
 import type { GoalFields } from "./goals";
 
 interface GoalDrafts {[id:string]:GoalFields;}

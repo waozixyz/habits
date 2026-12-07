@@ -1,0 +1,22 @@
+.statistics-screen { display: flex; flex-direction: column; align-items: center; margin: 20px 0; }
+.statistics-screen h1 { margin: 16px 0 4px; font-size: 24px; }
+.statistics-subtitle { color: var(--muted); margin: 0 0 24px; font-size: 13px; }
+.statistics-pair { display: flex; gap: 10px; }
+.statistics-figure { height: 96px; padding: 14px; background: var(--card); border: 1px solid #e2e2e2; border-radius: 12px; }
+.statistics-value { margin: 0 0 6px; font-size: 20px; }
+.statistics-caption { margin: 0; color: var(--muted); font-size: 12px; }
+.statistics-section { margin: 28px 0 0; }
+.statistics-section h2 { margin: 0 0 10px; font-size: 16px; }
+.statistics-answer { margin: 0 0 28px; }
+.statistics-answer h3 { margin: 16px 0 10px; font-size: 15px; }
+.statistics-spans-times { margin: 10px 0 0; }
+.statistics-recent { display: flex; gap: 12px; padding: 10px 14px; }
+.statistics-recent p { margin: 0; font-size: 12px; }
+.statistics-empty { padding: 20px 16px; margin: 0; color: var(--muted); border: 1px solid #e2e2e2; border-radius: 12px; }
+.statistics-changes { border: 1px solid #e2e2e2; border-radius: 12px; padding: 8px 16px; }
+.statistics-change { padding: 10px 0 0; }
+.statistics-change p { margin: 0; font-size: 13px; }
+.statistics-change .statistics-change-date { color: var(--muted); font-size: 12px; margin: 0 0 6px; }
+
+.statistics-rule { height: 1px; background: #e2e2e2; }
+.statistics-change .statistics-rule { margin: 10px 0 0; }

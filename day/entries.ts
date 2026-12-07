@@ -1,3 +1,4 @@
+import {spanRole as questionSpanRole} from "../habit/questions";
 import { signal } from "ziran";
 import { model,commit,patch,newId } from "../data/client";
 import { state } from "../state";
@@ -53,9 +54,7 @@ export function openEntry(id:string) {
   openedMinute=clockMinute(entryStart.value);
 }
 function spanRole(index:number): number {
-  if (!selected().span) return 0;let role=0;
-  for (let i=0;i<=index;i++) if (entry.value.answers[i].answer_type===3) role++;
-  return entry.value.answers[index].answer_type===3 && role<=2 ? role : 0;
+  return questionSpanRole(entry.value.answers,selected().span,index);
 }
 export function answerValue(index:number): string {return spanRole(index)===1 ? entryStart.value : spanRole(index)===2 ? entryEnd.value : entry.value.answers[index].value;}
 export function setAnswer(index:number,value:string) {

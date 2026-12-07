@@ -30,12 +30,12 @@ semantics, ten languages, public host endpoints and account isolation.
 
 | Area | Required behavior | Port status |
 | --- | --- | --- |
-| Navigation | Overview, history, global and per-habit statistics, shop, guide, profile | Overview, details, shop, guide and language screens exist; other screens pending |
+| Navigation | Overview, history, global and per-habit statistics, shop, guide, profile | Overview, details, global/per-habit statistics, shop, guide and language screens exist; profile pending |
 | Habit list | Calendar/weekly views, history paging, reorder, resize columns, deactivate/reactivate, planned/completed/running marks | Responsive four-to-seven-day overview, badges, expansion and inactive section; monthly history calendar, daily history loading in original 31-day increments up to 36,500 days, dated schedules, recorded/running marks and pause/resume; drag gestures and column resize pending |
 | Habit editor | Description, colors/icons, difficulty/custom coins, counter targets, reminders, deactivation and deletion | Modular editor, original 12-color/84-icon pickers with responsive expansion, four difficulty choices, custom rates, mutually exclusive counter/span tracking, target stepping, reminder setting and confirmed deletion; native/browser dropdowns for recurrence, month mode, answer type, goal and reminder; notifications and fixed footer pending |
 | Schedules | Daily/weekly/monthly/yearly/formula/none, every-N, month days, last day, nth weekday, schedule history | Recurrence/formula module, normalization and dated history; all six modes have editor controls |
 | Questions and entries | Text/number/time/yes-no answers, goals, multiple entries, timed spans, editing/deletion, linked sessions and rounds | Original type-specific goal choices/defaults, clock/duration bounds and span start/end question roles; local entries/spans with editing/deletion; original pickers and linked sessions/rounds pending |
-| Statistics | Streaks, planned completion, trends, answer metrics, hourly activity, global summaries | Pure helpers partly ported; screens pending |
+| Statistics | Streaks, planned completion, trends, answer metrics, hourly activity, global summaries | Separate global/per-habit screens with current/best streaks, last-30-day totals, hourly and weekday distributions, span/answer figures, recent text answers and change history; completion/answer line charts, measurement selection and linked-session metrics pending |
 | Rewards | Full reward management/icons, borrow limit, half-coin accounting, daily claim, purchase history/statistics | Modular reward editor with all 89 original icons, original name/price/count limits, step controls, historical half-coin accounting, daily claim, ten latest earned/spent activities, separate global/per-reward purchase statistics and a shared native/browser purchase dialog; remaining visual parity pending |
 | Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Pending reusable account/sync modules |
 | UI platform | Full text editing, input attributes and types, clipboard/IME, scrolling, dialogs, icons, accessibility | Partial; host work in progress |
@@ -89,3 +89,11 @@ background input and accessibility, supports Cancel/Escape/Android Back, and
 restores shop focus and scroll position. Its implementation lives separately
 in `shop/confirmation.tsx`; reward rows keep no dialog layout logic. Whole-app
 visual parity remains incomplete.
+
+`statistics/` separates completion windows, historical goals, answer calculations,
+formatting and screen sections. Question roles live in `habit/questions.ts` and
+are shared by the editor, entries and statistics. Bounded sample averages and
+circular clock cuts live in optional Ziran `statistics` modules; the hourly and
+weekday charts use the optional `charts` module. Viewing statistics does not
+write records. Completion and answer line charts, selectable global measurement
+trends and linked-session metrics are still required for full statistics parity.

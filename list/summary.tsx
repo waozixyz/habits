@@ -6,6 +6,7 @@ import { habits } from "../habit/selectors";
 import { editHabit } from "../editor/state";
 import { IconButton } from "../components/icon-button";
 import { filled,progress } from "./presentation";
+import {openStatistics} from "../statistics/state";
 
 export function Summary() {
   return <header className="summary">
@@ -20,6 +21,7 @@ export function Summary() {
       <div className="sp"/>
       <button id="open-shop" className="shop-balance" aria-label={t(state.locale.value,"shop_button")} onClick={openShop}>◎ {balance()/2}   {t(state.locale.value,"shop_button")}</button>
       <IconButton icon={25} label={()=>t(state.locale.value,"guide_title")} onClick={()=>{state.screen.value="guide";}}/>
+      <IconButton id="all-statistics" icon={106} label={()=>t(state.locale.value,"statistics_title")} onClick={()=>openStatistics("")}/>
     </div>
     <div className="progress-track"><div className="progress-fill" style={`width:${progress().due===0 ? 100 : Math.floor(progress().done*100/progress().due)}%`}/></div>
   </header>;

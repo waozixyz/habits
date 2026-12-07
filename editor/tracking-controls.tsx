@@ -5,7 +5,7 @@ import { difficultyHalfCoins } from "../habit/coins";
 import { difficultyOptions,difficultyLabel,selectDifficulty,toggleCustomCoins,toggleCounter,toggleSpan,stepTarget } from "./tracking";
 import { GoalFields } from "./goal-fields";
 import { Field } from "../components/field";
-import { hasSpanStart } from "./goals";
+import { hasSpanStart } from "../habit/questions";
 
 export function TrackingControls() {
   return <section className="tracking-controls">

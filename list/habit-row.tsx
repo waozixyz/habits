@@ -9,6 +9,8 @@ import {planned} from "../habit/schedules";
 import {editHabit} from "../editor/state";
 import {layout} from "./layout";
 import {habitColor,ink,dayLabel} from "./presentation";
+import {openStatistics} from "../statistics/state";
+import {IconButton} from "../components/icon-button";
 
 export function HabitBadge(props:{habit:()=>HabitRecord;size?:number}) {
   return <div className="habit-badge" width={props.size ?? 34} height={props.size ?? 34}
@@ -49,6 +51,7 @@ export function HabitRow(props:{habit:()=>HabitRecord}) {
       <div className="detail-actions">
         <button className="action" onClick={()=>openHabit(props.habit().id)}>{t(state.locale.value,"focus_calendar")}</button>
         <button className="action" onClick={()=>editHabit(props.habit().id)}>{t(state.locale.value,"edit_title")}</button>
+        <IconButton id={`habit-statistics-${props.habit().id}`} icon={106} label={()=>t(state.locale.value,"statistics_title")} onClick={()=>openStatistics(props.habit().id)}/>
       </div>
       <p>{t(state.locale.value,"last_30_days")}: {total30(props.habit().id)}</p>
     </div>

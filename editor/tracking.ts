@@ -1,6 +1,6 @@
 import { editor } from "./state";
 import { difficultyHalfCoins } from "../habit/coins";
-import { defaultGoal } from "./goals";
+import { defaultGoal } from "../habit/questions";
 import { resetGoalFields } from "./state";
 import { integer } from "../../../modules/text/ascii";
 

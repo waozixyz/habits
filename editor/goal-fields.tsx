@@ -1,9 +1,10 @@
+import {goalKinds,goalLabel} from "../habit/questions";
 import type { Goal } from "../data/records";
 import { state } from "../state";
 import { t } from "../locale";
 import { fieldsFor,setGoalKind,setGoalValue } from "./state";
 import { integer } from "../../../modules/text/ascii";
-import { goalKinds,goalLabel,validGoal } from "./goals";
+import { validGoal } from "./goals";
 
 export function GoalFields(props:{id:string;answerType:number;goal:()=>Goal}) {
   return <div className="goal-fields" when={props.answerType!==1}>

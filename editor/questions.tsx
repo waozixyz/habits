@@ -3,7 +3,7 @@ import { state } from "../state";
 import { t } from "../locale";
 import { GoalFields } from "./goal-fields";
 import { integer } from "../../../modules/text/ascii";
-import { spanRole } from "./goals";
+import { spanRole } from "../habit/questions";
 
 export function Questions() {
   return <section className="questions">

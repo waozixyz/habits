@@ -6,10 +6,14 @@ import { editHabit } from "../editor/state";
 import { HistoryCalendar } from "../history/calendar";
 import { WeeklyHistory } from "../history/weekly";
 import { historyView } from "../history/state";
+import {openStatistics} from "../statistics/state";
+import {IconButton} from "../components/icon-button";
 
 export function HabitDetails() {
   return <section when={state.screen.value==="habit" && state.openId.value!==""}>
-    <h1 className="title">{selected().name}</h1>
+    <div className="dowrow"><h1 className="title">{selected().name}</h1><div className="sp"/>
+      <IconButton id="habit-details-statistics" icon={106} label={()=>t(state.locale.value,"statistics_title")} onClick={()=>openStatistics(state.openId.value)}/>
+    </div>
     <p>{selected().description}</p>
     <p className="sub">{t(state.locale.value,"last_30_days")}: {total30(state.openId.value)}</p>
     <div className="row">
