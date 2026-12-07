@@ -30,14 +30,14 @@ semantics, ten languages, public host endpoints and account isolation.
 
 | Area | Required behavior | Port status |
 | --- | --- | --- |
-| Navigation | Overview, history, global and per-habit statistics, shop, guide, profile | Overview, details, global/per-habit statistics, shop, guide and language screens exist; profile pending |
+| Navigation | Overview, history, global and per-habit statistics, shop, guide, profile | Overview, details, global/per-habit statistics, shop, guide and language screens exist; local profile uses the separate Entity app; full account flows pending |
 | Habit list | Calendar/weekly views, history paging, reorder, resize columns, deactivate/reactivate, planned/completed/running marks | Responsive four-to-seven-day overview, badges, expansion and inactive section; monthly history calendar, daily history loading in original 31-day increments up to 36,500 days, dated schedules, recorded/running marks and pause/resume; drag gestures and column resize pending |
 | Habit editor | Description, colors/icons, difficulty/custom coins, counter targets, reminders, deactivation and deletion | Modular editor, original 12-color/84-icon pickers with responsive expansion, four difficulty choices, custom rates, mutually exclusive counter/span tracking, target stepping, reminder setting and confirmed deletion; native/browser dropdowns for recurrence, month mode, answer type, goal and reminder; notifications and fixed footer pending |
 | Schedules | Daily/weekly/monthly/yearly/formula/none, every-N, month days, last day, nth weekday, schedule history | Recurrence/formula module, normalization and dated history; all six modes have editor controls |
 | Questions and entries | Text/number/time/yes-no answers, goals, multiple entries, timed spans, editing/deletion, linked sessions and rounds | Original type-specific goal choices/defaults, clock/duration bounds and span start/end question roles; local entries/spans with editing/deletion; original pickers and linked sessions/rounds pending |
 | Statistics | Streaks, planned completion, trends, answer metrics, hourly activity, global summaries | Separate global/per-habit screens with current/best streaks, last-30-day totals, hourly and weekday distributions, span/answer figures, recent text answers and change history; daily completion lines, grouped numeric/duration bars, clock scatter plots and historical target bands; selectable global counter, duration and numeric/time trends with saved series visibility; hover labels and linked-session metrics pending |
 | Rewards | Full reward management/icons, borrow limit, half-coin accounting, daily claim, purchase history/statistics | Modular reward editor with all 89 original icons, original name/price/count limits, step controls, historical half-coin accounting, daily claim, ten latest earned/spent activities, separate global/per-reward purchase statistics and a shared native/browser purchase dialog; remaining visual parity pending |
-| Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Optional owner/server-scoped store, durable outbox, original six-collection encoding and encryption, complete-download staging and atomic incoming reconciliation implemented; profile/login, authenticated transport, database migration and links pending |
+| Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Local profile, identity and picture editing use `../entity`; optional owner/server-scoped store, durable outbox, original six-collection encoding and encryption, complete-download staging and atomic incoming reconciliation implemented; login, authenticated transport, database migration and links pending |
 | UI platform | Full text editing, input attributes and types, clipboard/IME, scrolling, dialogs, icons, accessibility | Partial; host work in progress |
 | Locales | All original strings in English, German, Spanish, Czech, French, Portuguese, Russian, Japanese, Korean and Chinese | All 285 original catalog keys restored verbatim in ten languages, alongside current screen strings; original achievement catalogs retained |
 | Embedding | Existing host endpoint contracts, standalone and embedded operation with identical records | Pending |
@@ -166,6 +166,10 @@ reference, and authenticated encryption with Node's ChaCha20-Poly1305. Encrypted
 envelopes and request bodies match the original wire constants and field order,
 including Unicode notes and deletions. Authenticated transport is still required
 before sending uploads. No account database has been imported, no login screen
-is connected, and no network synchronization is enabled yet.
+is connected, and no network synchronization is enabled yet. `screens/profile.tsx`
+only supplies Habits navigation and language to the separate Entity app. It does
+not own Entity's screen, picture catalog or profile persistence.
+The overview opens Entity through the current profile picture at the top right;
+the picture updates after a saved selection, with a 44-pixel tap target.
 The existing document callback provides atomic replacement, not a cross-process
 compare-and-swap transaction; concurrent writers to one document remain open work.

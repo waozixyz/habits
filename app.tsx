@@ -14,6 +14,7 @@ import { openShop } from "./shop/state";
 import { Guide } from "./screens/guide";
 import { Language } from "./screens/language";
 import { Statistics } from "./screens/statistics";
+import {Profile} from "./screens/profile";
 
 export function App() {
   initialize();
@@ -32,6 +33,6 @@ export function App() {
     </nav>
     <p role="alert" when={readStatus.value!=="ok"}>{t(state.locale.value,"start_failed")}</p>
     <p role="alert" when={writeStatus.value!=="ok"}>{t(state.locale.value,"results_write_failed")}</p>
-    <Overview/><HabitDetails/><Editor/><Day/><Shop/><PurchaseStatistics/><Statistics/><Guide/><Language/>
+    <Overview/><HabitDetails/><Editor/><Day/><Shop/><PurchaseStatistics/><Statistics/><Guide/><Language/><Profile/>
   </main>;
 }
