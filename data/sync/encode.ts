@@ -24,7 +24,8 @@ export function encodeRow(row:Record<string,unknown>, index:number): Record<stri
     if (schedule === undefined || questions === undefined) return undefined;
     result.counter_enabled = habit.counter_enabled ? 1 : 0;
     result.deactivated = habit.deactivated ? 1 : 0;
-    result.schedule = schedule;result.questions = questions;
+    result.schedule = typeof habit.schedule_text === "string" ? habit.schedule_text : schedule;
+    result.questions = typeof habit.questions_text === "string" ? habit.questions_text : questions;
     result.span = habit.span ? 1 : 0;result.span_goal = habit.span_goal.kind;
     result.span_low = habit.span_goal.low;result.span_high = habit.span_goal.high;
     result.difficulty = habit.difficulty;result.coins_from = habit.coins_from;
@@ -32,7 +33,7 @@ export function encodeRow(row:Record<string,unknown>, index:number): Record<stri
   } else if (index === 2) {
     const answers = encodeAnswers((row as EntryRecord).answers);
     if (answers === undefined) return undefined;
-    result.answers = answers;
+    result.answers = typeof row.answers_text === "string" ? row.answers_text : answers;
   }
   return result;
 }

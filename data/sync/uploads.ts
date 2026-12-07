@@ -2,11 +2,12 @@ import { parseJson } from "ziran";
 import { isObject } from "../../../../modules/json/json";
 import { mergePatch } from "../../../../modules/json/patch";
 import { byteLength } from "../../../../modules/text/utf8";
-import type { PendingWrite } from "../../../../modules/sync/outbox";
+import type { PendingWrite, Outbox } from "../../../../modules/sync/outbox";
 import { rowId } from "../merge";
 import { validate } from "../wire";
-import { collectionIndex, groups, schemas, validId } from "./collections";
+import { collectionIndex, copyKey, groups, schemas, validId } from "./collections";
 import { encodeRow } from "./encode";
+import { text } from "./values";
 
 export interface Upload {
   sequence:number;
@@ -19,14 +20,18 @@ export interface Upload {
 }
 function noteBytes(document:Record<string,unknown>): number | undefined {
   if (typeof document.answers !== "string") return undefined;
+  if (document.answers === "") return 0;
   const parsed = parseJson(document.answers);
-  if (!parsed.ok || !Array.isArray(parsed.value)) return undefined;
+  if (!parsed.ok) return undefined;
+  if (parsed.value === null) return 0;
+  if (!Array.isArray(parsed.value) && !isObject(parsed.value)) return undefined;
+  const keys = Array.isArray(parsed.value) ? [] : Object.keys(parsed.value);
   let bytes = 0;
-  for (let i=0;i<parsed.value.length;i++) {
-    const answer:unknown = parsed.value[i];
+  const count = Array.isArray(parsed.value) ? parsed.value.length : keys.length;
+  for (let i=0;i<count;i++) {
+    const answer:unknown = Array.isArray(parsed.value) ? parsed.value[i] : parsed.value[keys[i]];
     if (isObject(answer) && answer.type === "text") {
-      if (typeof answer.value !== "string") return undefined;
-      bytes += byteLength(answer.value);
+      bytes += byteLength(text(answer.value,""));
     }
   }
   return bytes;
@@ -62,4 +67,14 @@ export function encodeUpload(write:PendingWrite, peerCopy:string): Upload | unde
   upload.document = JSON.stringify(document);
   if (byteLength(upload.document) > 131056) return undefined;
   return upload;
+}
+export function selectUploads(pending:Outbox, copies:Record<string,string>, limit:number): Upload[] | undefined {
+  const writes:Upload[] = [];
+  for (let i=0;i<pending.writes.length && i<limit;i++) {
+    const write = pending.writes[i], copy = copies[copyKey(write.collection,write.id)];
+    const encoded = encodeUpload(write,copy === undefined ? "" : copy);
+    if (encoded === undefined) return undefined;
+    writes.push(encoded);
+  }
+  return writes;
 }
