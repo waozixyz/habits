@@ -37,7 +37,7 @@ semantics, ten languages, public host endpoints and account isolation.
 | Questions and entries | Text/number/time/yes-no answers, goals, multiple entries, timed spans, editing/deletion, linked sessions and rounds | Original type-specific goal choices/defaults, clock/duration bounds and span start/end question roles; local entries/spans with editing/deletion; original pickers and linked sessions/rounds pending |
 | Statistics | Streaks, planned completion, trends, answer metrics, hourly activity, global summaries | Separate global/per-habit screens with current/best streaks, last-30-day totals, hourly and weekday distributions, span/answer figures, recent text answers and change history; daily completion lines, grouped numeric/duration bars, clock scatter plots and historical target bands; selectable global counter, duration and numeric/time trends with saved series visibility; hover labels and linked-session metrics pending |
 | Rewards | Full reward management/icons, borrow limit, half-coin accounting, daily claim, purchase history/statistics | Modular reward editor with all 89 original icons, original name/price/count limits, step controls, historical half-coin accounting, daily claim, ten latest earned/spent activities, separate global/per-reward purchase statistics and a shared native/browser purchase dialog; remaining visual parity pending |
-| Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Optional owner/server-scoped store, durable outbox, original six-collection encoding, complete-download staging and atomic incoming reconciliation implemented; profile/login, transport/encryption, database migration and links pending |
+| Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Optional owner/server-scoped store, durable outbox, original six-collection encoding and encryption, complete-download staging and atomic incoming reconciliation implemented; profile/login, authenticated transport, database migration and links pending |
 | UI platform | Full text editing, input attributes and types, clipboard/IME, scrolling, dialogs, icons, accessibility | Partial; host work in progress |
 | Locales | All original strings in English, German, Spanish, Czech, French, Portuguese, Russian, Japanese, Korean and Chinese | All 285 original catalog keys restored verbatim in ten languages, alongside current screen strings; original achievement catalogs retained |
 | Embedding | Existing host endpoint contracts, standalone and embedded operation with identical records | Pending |
@@ -117,6 +117,16 @@ remain local, and guest data is never copied into an account. Queue payloads are
 internal local v1 row snapshots. `data/sync/` separates collection identities,
 schedule strings, choice dictionaries, row encoding, upload validation, page
 staging, conflict rules and duplicate reconciliation.
+`encryption.ts` owns the original record-key context, key ID, authenticated
+collection/ID bytes, envelope fields and entry free-byte accounting. It derives
+the record key with HMAC-SHA-256 from the original 2,560-byte account secret and
+uses the optional shared ChaCha20-Poly1305 module. The caller supplies each fresh
+nonce. Tombstones remain content-free. Opening authenticates live ciphertext and
+requires a valid UTF-8 JSON object before exposing a decrypted record.
+`protocol.ts` seals an exchange request into the original v6 body and opens node
+replies into decrypted pages. One invalid known record rejects the entire reply;
+unknown collections are ignored within the original 16-record page limit.
+Device/account signatures and login are transport responsibilities.
 `uploads(limit)` converts those snapshots to the original decrypted exchange
 records, with Unix milliseconds in `updated_at`, content-free deletions, UTF-8
 note sizes and retained peer fields. Wire questions and answers are JSON strings;
@@ -150,8 +160,12 @@ unmodified original SQL, including exact document bytes. Incoming fixtures also
 compare timestamp conflicts, deletions, field repair, ID reconciliation and
 duplicate history merging with the original SQL. Temporary cross-runtime checks
 exercise pagination, write failures, concurrent edits and stale exchanges; these
-do not establish complete sync parity. Encryption and authenticated transport are
-still required before sending uploads. No account database has been imported, no login screen
+do not establish complete sync parity. Temporary independent crypto fixtures
+compare byte hashes and HMACs with Node's crypto library, Poly1305 with an integer
+reference, and authenticated encryption with Node's ChaCha20-Poly1305. Encrypted
+envelopes and request bodies match the original wire constants and field order,
+including Unicode notes and deletions. Authenticated transport is still required
+before sending uploads. No account database has been imported, no login screen
 is connected, and no network synchronization is enabled yet.
 The existing document callback provides atomic replacement, not a cross-process
 compare-and-swap transaction; concurrent writers to one document remain open work.
