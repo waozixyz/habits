@@ -1,6 +1,7 @@
 import { schedule,setSchedule,editor } from "./state";
 import { state } from "../state";
 import { t } from "../locale";
+import { clockText } from "../../../modules/time/time";
 import { signedInteger } from "../shop/wallet";
 import { Field } from "../components/field";
 
@@ -9,12 +10,17 @@ export function ScheduleEditor() {
   return <section className="guide-card">
     <p>{t(state.locale.value,"routine_title")}</p>
     <div className="row">
-      <button className="nav" onClick={()=>setSchedule("repeat",schedule().repeat%6+1)}>{t(state.locale.value,schedule().repeat===1 ? "every_day" : schedule().repeat===2 ? "every_week" : schedule().repeat===3 ? "every_month" : schedule().repeat===4 ? "every_year" : schedule().repeat===5 ? "repeat_formula" : "repeat_none")}</button>
+      <select id="schedule-repeat" className="nav editor-select" aria-label={t(state.locale.value,"routine_title")} value={schedule().repeat} onInput={value=>setSchedule("repeat",signedInteger(value))}>
+        {[1,2,3,4,5,6].map(repeat=><option value={repeat}>{t(state.locale.value,repeat===1 ? "every_day" : repeat===2 ? "every_week" : repeat===3 ? "every_month" : repeat===4 ? "every_year" : repeat===5 ? "repeat_formula" : "repeat_none")}</option>)}
+      </select>
       <input className="field" type="number" min={1} max={999} value={schedule().every} aria-label={t(state.locale.value,"schedule_custom")} onInput={value=>setSchedule("every",Math.max(1,Math.min(999,signedInteger(value))))}/>
     </div>
     <Field id="schedule-start" label={()=>t(state.locale.value,"span_start")} value={()=>schedule().start || ""} change={value=>setSchedule("start",signedInteger(value))} type="number"/>
     <div className="row" when={schedule().repeat===3}>
-      <button className="nav" onClick={()=>setSchedule("week_of_month",schedule().week_of_month===0 ? 1 : 0)}>{t(state.locale.value,schedule().week_of_month===0 ? "month_by_day" : "month_by_weekday")}</button>
+      <select id="schedule-month-mode" className="nav editor-select" aria-label={t(state.locale.value,"every_month")} value={schedule().week_of_month===0 ? 0 : 1} onInput={value=>setSchedule("week_of_month",signedInteger(value))}>
+        <option value={0}>{t(state.locale.value,"month_by_day")}</option>
+        <option value={1}>{t(state.locale.value,"month_by_weekday")}</option>
+      </select>
       <input className="field" type="number" min={-1} max={5} value={schedule().week_of_month} aria-label={t(state.locale.value,"month_by_weekday")} when={schedule().week_of_month!==0} onInput={value=>setSchedule("week_of_month",Math.max(-1,Math.min(5,signedInteger(value))))}/>
     </div>
     <div className="dowrow" when={schedule().repeat===2 || schedule().repeat===3 && schedule().week_of_month!==0}>
@@ -27,8 +33,13 @@ export function ScheduleEditor() {
     <input className="field" value={schedule().formula} aria-label={t(state.locale.value,"formula_hint")} when={schedule().repeat===5} onInput={value=>setSchedule("formula",value)}/>
     <p className="sub" when={schedule().repeat===5}>{t(state.locale.value,"formula_hint")}</p>
     <div when={schedule().repeat!==6}>
-      <Field id="edit-reminder" type="number" min={0} max={23} label={()=>t(state.locale.value,"reminder_label")} value={()=>editor.reminder.value} change={value=>{editor.reminder.value=value;}}/>
-      <p className="editor-hint" when={editor.reminder.value===""}>{t(state.locale.value,"reminder_off")}</p>
+      <div className="editor-control">
+        <label htmlFor="edit-reminder">{t(state.locale.value,"reminder_label")}</label>
+        <select id="edit-reminder" className="nav editor-select" value={editor.reminder.value} onInput={value=>{editor.reminder.value=value;}}>
+          <option value="">{t(state.locale.value,"reminder_off")}</option>
+          {[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23].map(hour=><option value={hour}>{clockText(hour*60)}</option>)}
+        </select>
+      </div>
     </div>
   </section>;
 }

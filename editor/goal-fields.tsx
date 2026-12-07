@@ -1,14 +1,17 @@
 import type { Goal } from "../data/records";
 import { state } from "../state";
 import { t } from "../locale";
-import { fieldsFor,nextGoal,setGoalValue } from "./state";
-import { goalLabel,validGoal } from "./goals";
+import { fieldsFor,setGoalKind,setGoalValue } from "./state";
+import { integer } from "../../../modules/text/ascii";
+import { goalKinds,goalLabel,validGoal } from "./goals";
 
 export function GoalFields(props:{id:string;answerType:number;goal:()=>Goal}) {
   return <div className="goal-fields" when={props.answerType!==1}>
     <div className="editor-control">
-      <p>{t(state.locale.value,"goal_label")}</p>
-      <button id={`${props.id}-kind`} className="nav" onClick={()=>nextGoal(props.id,props.answerType,props.goal())}>{t(state.locale.value,goalLabel(props.answerType,props.goal().kind))}</button>
+      <label htmlFor={`${props.id}-kind`}>{t(state.locale.value,"goal_label")}</label>
+      <select id={`${props.id}-kind`} className="nav editor-select" value={props.goal().kind} onInput={value=>setGoalKind(props.id,props.answerType,props.goal(),integer(value))}>
+        {goalKinds(props.answerType).map(kind=><option value={kind}>{t(state.locale.value,goalLabel(props.answerType,kind))}</option>)}
+      </select>
     </div>
     <div className="goal-bound" when={props.goal().kind===1 || props.goal().kind===3}>
       <label htmlFor={`${props.id}-low`}>{t(state.locale.value,goalLabel(props.answerType,1))}</label>

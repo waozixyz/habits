@@ -67,16 +67,18 @@ export function resetGoalFields(id:string,answerType:number,goal:Goal) {
   const fields=fieldsFor(id),next=goalFields(id,answerType,goal);
   fields.low=next.low;fields.high=next.high;
 }
-export function setAnswerType(question:Question) {
-  question.answer_type=question.answer_type%4+1;
+export function setAnswerType(question:Question,answerType:number) {
+  if (answerType<1 || answerType>4 || answerType===question.answer_type) return;
+  question.answer_type=answerType;
   const goal=defaultGoal(question.answer_type);
   question.goal.kind=goal.kind;question.goal.low=goal.low;question.goal.high=goal.high;
   resetGoalFields("question-"+String(question.id),question.answer_type,question.goal);
 }
-export function nextGoal(id:string,answerType:number,goal:Goal) {
-  const kinds=goalKinds(answerType);let at=-1;
-  for (let i=0;i<kinds.length;i++) if (kinds[i]===goal.kind) at=i;
-  if (kinds.length) goal.kind=kinds[(at+1)%kinds.length];
+export function setGoalKind(id:string,answerType:number,goal:Goal,kind:number) {
+  const kinds=goalKinds(answerType);let valid=false;
+  for (let i=0;i<kinds.length;i++) if (kinds[i]===kind) valid=true;
+  if (!valid || goal.kind===kind) return;
+  goal.kind=kind;
   if (answerType===5 && goal.low<=0 && goal.high<=0) {goal.low=480;goal.high=480;}
   resetGoalFields(id,answerType,goal);
 }

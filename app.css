@@ -215,3 +215,5 @@ main { font-size: 13px; color: var(--fg); }
 .editor-footer .primary { flex-grow: 1; }
 .danger { background: #fbe7e7; color: #b3261e; }
 .editor-dialog { padding: 16px; border: 1px solid #e2e2e2; border-radius: 12px; }
+
+.editor-select { width: 160px; }
