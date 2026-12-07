@@ -15,7 +15,7 @@ export function Day() {
       <p>{count(state.openId.value,state.activeDate.value)} / {selected().counter_target}</p>
       <button className="nav" onClick={()=>{if (selected().questions.length) openEntry("");else stepCount(state.openId.value,state.activeDate.value,1);}}>+</button>
     </div>
-    <h2>{t(state.locale.value,"day_entries")}</h2>
+    <h2 className="mui-h6">{t(state.locale.value,"day_entries")}</h2>
     {entries().map(value=><div className="guide-card" key={value.id}>
       <p>{clockText((value.start_minute || localMinute(value.started_at))-1)} {selected().span ? value.ended_at===0 ? t(state.locale.value,"span_running") : clockText(localMinute(value.ended_at)-1) : ""}</p>
       {value.answers.map(answer=><p>{answer.question}: {answer.value}</p>)}

@@ -1,10 +1,16 @@
-:root {
-  --bg: var(--md-surface);
-  --card: var(--md-surface);
-  --dim: var(--md-surface-container);
-  --ok: var(--md-primary);
-  --fg: var(--md-on-surface);
-  --muted: var(--md-muted);
+.habits {
+  --mui-primary-main: #006c4c;
+  --mui-primary-contrast: #ffffff;
+  --mui-primary-hover: #005239;
+  --mui-primary-pressed: #003e2b;
+  --mui-primary-container: #d9f2e3;
+  --mui-primary-on-container: #113d25;
+  --bg: var(--mui-surface);
+  --card: var(--mui-surface);
+  --dim: var(--mui-surface-container);
+  --ok: var(--mui-primary-main);
+  --fg: var(--mui-text);
+  --muted: var(--mui-text-secondary);
 }
 
 body, main {
@@ -219,5 +225,5 @@ main { font-size: 13px; color: var(--fg); }
 .editor-select { width: 160px; }
 
 .column-resize {display:flex;align-items:center;justify-content:center;width:16px;height:40px;padding:0;border:0px solid #000000;border-radius:8px;background:var(--card);cursor:col-resize;flex-shrink:0;touch-action:none;}
-.column-resize-line {width:2px;height:24px;background:var(--md-outline);border-radius:1px;}
+.column-resize-line {width:2px;height:24px;background:var(--mui-divider);border-radius:1px;}
 .habit-name,.day-column,.table-day,.icon-button {flex-shrink:0;}

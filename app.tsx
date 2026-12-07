@@ -18,7 +18,7 @@ import {Profile} from "./screens/profile";
 
 export function App() {
   initialize();
-  return <main className="material" id={`screen-${state.screen.value}${state.screen.value==="habit" ? "-"+state.openId.value+"-"+state.habitTab.value : ""}`} style="padding:0 16px 16px" lang={languageCodes[state.locale.value]}>
+  return <main className="mui habits" id={`screen-${state.screen.value}${state.screen.value==="habit" ? "-"+state.openId.value+"-"+state.habitTab.value : ""}`} style="padding:0 16px 16px" lang={languageCodes[state.locale.value]}>
     <div className="dowrow" when={state.screen.value!=="overview" && state.screen.value!=="statistics"}>
       <h1 className="title">{t(state.locale.value,"overview_title")}</h1>
       <div className="sp"/>

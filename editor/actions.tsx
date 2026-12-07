@@ -16,7 +16,7 @@ export function EditorActions() {
       <button id="keep-editor" className="nav" onClick={()=>{state.dialog.value="";}}>{t(state.locale.value,"keep_editing")}</button>
     </div>
     <div role="alertdialog" aria-label={t(state.locale.value,"delete_title")} className="editor-dialog" when={state.dialog.value==="delete-habit"}>
-      <h2>{t(state.locale.value,"delete_title")}</h2>
+      <h2 className="mui-h6">{t(state.locale.value,"delete_title")}</h2>
       <p>{t(state.locale.value,"delete_message")}</p>
       <button id="confirm-delete-habit" className="action danger" onClick={()=>{if (!deleteHabit()) editor.error.value="results_write_failed";}}>{t(state.locale.value,"delete_button")}</button>
       <button id="cancel-delete-habit" className="nav" onClick={()=>{state.dialog.value="";}}>{t(state.locale.value,"cancel_button")}</button>

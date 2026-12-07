@@ -178,7 +178,7 @@ only supplies Habits navigation and language to the separate Entity app. It does
 not own Entity's screen, picture catalog or profile persistence.
 The overview opens Entity through the current profile picture at the top right;
 the picture updates after a saved selection, with a 44-pixel tap target.
-The app imports Ziran's optional `modules/material/theme.css` for shared theme
+The app imports Ziran's optional `modules/mui` for shared theme
 tokens and control hover, pressed, disabled and focus styles. The name column
 starts at 150 pixels and has a captured drag handle; Left/Right, Shift+Left/Right
 and Home/End adjust it from the keyboard. Its saved preference is constrained by
