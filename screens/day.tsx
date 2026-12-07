@@ -29,7 +29,7 @@ export function Day() {
       <label className="field-group" when={selected().span}>{t(state.locale.value,"span_end")}<input id="entry-end" className="field" type="time" value={entryEnd.value} onInput={value=>{entryEnd.value=value;}}/></label>
       {entry.value.answers.map((answer,index)=><div className="field-group" key={String(answer.id)}>
         <p>{answer.question}</p>
-        <input className="field" type={answer.answer_type===2 ? "number" : answer.answer_type===3 ? "time" : "text"} aria-label={answer.question} value={answerValue(index)} when={answer.answer_type!==4} onInput={value=>setAnswer(index,value)}/>
+        <input className="field" type={answer.answer_type===2 ? "number" : answer.answer_type===3 ? "time" : "text"} aria-label={answer.question} value={answerValue(index)} when={answer.answer_type!==4} onInput={(value:string)=>setAnswer(index,value)}/>
         <button className="nav" when={answer.answer_type===4} onClick={()=>{answer.value=answer.value==="yes" ? "no" : "yes";}}>{t(state.locale.value,answer.value==="yes" ? "answer_yes" : "answer_no")}</button>
       </div>)}
       <p role="alert" when={entryError.value}>{t(state.locale.value,"results_write_failed")}</p>
