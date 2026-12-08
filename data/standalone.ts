@@ -12,6 +12,7 @@ import { createAccountStore } from "./account";
 import { accountSync } from "./sync/network";
 import type { AccountSync } from "./sync/network";
 import { prototypeRecords } from "./migrate";
+import { migrateAccount } from "./migrate-account";
 import {
   setRecordStore,
   clearRecordStore,
@@ -59,7 +60,7 @@ export function startStandalone() {
     stopSync();
     selected = scope;
     if (owner !== "") {
-      const store = createAccountStore(storage, { owner, node });
+      const scope = { owner, node };
       const session = accountSession();
       const saved = session === undefined ? undefined : session.store.read();
       if (
@@ -67,12 +68,14 @@ export function startStandalone() {
         saved === undefined ||
         !saved.ok ||
         saved.keys === undefined ||
-        saved.keys.accountId !== owner
+        saved.keys.accountId !== owner ||
+        !migrateAccount(storage, scope)
       ) {
         clearRecordStore("failed");
         restoreView();
         return;
       }
+      const store = createAccountStore(storage, scope);
       current = session.current;
       const service = accountSync(
         node,

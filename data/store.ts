@@ -1,3 +1,4 @@
+import { isObject } from "../../../../modules/json/json";
 import { sha256 } from "../../../../modules/crypto/sha256";
 import type { DocumentStorage } from "../../../../modules/storage/documents";
 import { documentName, load, prepareDocument } from "./document";
@@ -37,6 +38,15 @@ export function createStore(
       return previous === revision
         ? { status: "ok", revision }
         : { status: "conflict", revision: "" };
+    }
+    const legacy = before.document.legacyReceipts;
+    if (isObject(legacy)) {
+      const receipt = legacy["$" + change.id];
+      if (isObject(receipt) && typeof receipt.revision === "string") {
+        return receipt.request === revision
+          ? { status: "ok", revision: receipt.revision }
+          : { status: "conflict", revision: "" };
+      }
     }
     if (before.records.revision !== change.base) {
       return { status: "conflict", revision: "" };

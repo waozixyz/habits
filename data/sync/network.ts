@@ -1,7 +1,16 @@
 import { randomId } from "ziran";
 import { decodeHex, isHex } from "../../../../../modules/bytes/hex";
-import { generate as generateDevice, publicKey as devicePublicKey, sign as signDevice } from "../../../../../modules/ed25519/keys";
-import { generate, publicKey, sign as signAccount, verify } from "../../../../../modules/mldsa44/keys";
+import {
+  generate as generateDevice,
+  publicKey as devicePublicKey,
+  sign as signDevice
+} from "../../../../../modules/ed25519/keys";
+import {
+  generate,
+  publicKey,
+  sign as signAccount,
+  verify
+} from "../../../../../modules/mldsa44/keys";
 import { accountSigner } from "../../../../../modules/mesh/keys";
 import type { AccountKeys } from "../../../../../modules/mesh/keys";
 import { createDevice, readDeviceSeed } from "../../../../../modules/mesh/device";
@@ -22,7 +31,11 @@ import { openPage, sealRequest } from "./protocol";
 import { now } from "../../../../../modules/time/time";
 
 const application = "inbe";
-const deviceKeys = { generate: generateDevice, publicKey: devicePublicKey, sign: signDevice };
+const deviceKeys = {
+  generate: generateDevice,
+  publicKey: devicePublicKey,
+  sign: signDevice
+};
 const accountKeys = { generate, publicKey, sign: signAccount, verify };
 
 interface LoginOperation {

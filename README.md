@@ -40,7 +40,7 @@ semantics, the original ten languages, public host endpoints and account isolati
 | Questions and entries | Text/number/time/yes-no answers, goals, multiple entries, timed spans, editing/deletion, linked sessions and rounds | Original type-specific goal choices/defaults, clock/duration bounds and span start/end question roles; separate entry/count dialogs, bounded text/number fields, clearable yes/no answers, shared clock pickers with clipped pixel scrolling, wheel glide and drag momentum, Save/Skip/Cancel, timestamp-preserving editing, deletion and automatic running spans; linked-practice selection, grouped sessions, bounded round editing, round/session deletion and counter floors; entry headings/actions remain visible while answers scroll |
 | Statistics | Streaks, planned completion, trends, answer metrics, hourly activity, global summaries | Separate global/per-habit screens with current/best streaks, last-30-day totals, hourly and weekday distributions, span/answer figures, recent text answers and change history; daily completion lines, grouped numeric/duration bars, clock scatter plots and historical target bands; selectable global counter, duration and numeric/time trends with saved series visibility; linked completion counts, practice durations, mood distribution, weekly/monthly hold rounds with daily averages and global practice trends; shared hover labels, tap-pinned point labels and keyboard selection |
 | Rewards | Full reward management/icons, borrow limit, half-coin accounting, daily claim, purchase history/statistics | Modular reward editor with all 89 original icons, original name/price/count limits, step controls, historical half-coin accounting, daily claim, ten latest earned/spent activities, separate global/per-reward purchase statistics and a shared native/browser purchase dialog; remaining visual parity pending |
-| Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Profile editing, local account creation and sign-out use `../entity`; standalone records follow the selected owner/server, with separate guest records; durable outbox, original six-collection encoding and encryption, complete-download staging and atomic incoming reconciliation implemented; optional records/account/events/links/sync host adapters with owner-scoped drafts; Entity account identity uses signed Mesh login and device-bound encrypted sync; original SQLite account database migration and linked provider integration pending |
+| Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Profile editing, local account creation and sign-out use `../entity`; standalone records follow the selected owner/server, with separate guest records; durable outbox, original six-collection encoding and encryption, complete-download staging and atomic incoming reconciliation implemented; optional records/account/events/links/sync host adapters with owner-scoped drafts; Entity account identity uses signed Mesh login and device-bound encrypted sync; original SQLite account snapshots can be imported on Linux before first use; linked provider integration pending |
 | UI platform | Full text editing, input attributes and types, clipboard/IME, scrolling, dialogs, icons, accessibility | Partial; host work in progress |
 | Locales | All original strings in English, German, Spanish, Czech, French, Portuguese, Russian, Japanese, Korean and Chinese | All 285 original catalog keys restored verbatim in ten languages, alongside current screen strings; additional complete machine-translated catalogs use the same shared language registry as Entity; original achievement catalogs retained |
 | Embedding | Existing host endpoint contracts, standalone and embedded operation with identical records | Explicit standalone/embedded entries, typed records/account/events/links/sync providers, original endpoint adapters and lifecycle request/reply handling implemented; integration with authenticated embedding hosts pending |
@@ -59,8 +59,8 @@ preservation. Native storage is an atomic `habits-v1.json` under Ziran's Habits
 data directory; browsers use local storage. The early `h.name`/`h.meta` prototype
 is imported once, without deleting it. Its historical balance correction uses
 the extra setting `habit_prototype_coin_offset`; the original app does not read
-that prototype-only setting. No original account database has been migrated or
-overwritten. Integers outside JavaScript's exact integer range are rejected.
+that prototype-only setting. Integers outside JavaScript's exact integer range
+are rejected.
 
 Standalone account selection comes from Entity's account controller. Habits
 captures the selected owner and preferred node when opening its record store;
@@ -69,6 +69,30 @@ Guest records are not copied into an account. Failed account/profile reads stop
 record access rather than selecting guest data. Account creation stores local keys in Entity. With an account selected, Habits
 authenticates to the selected Mesh node, downloads the first complete account
 snapshot, and then synchronizes pending local changes.
+
+### Import an original Linux account
+
+Run the exporter with the original account ID and the node URL as stored by the
+original app, before opening that account in Tao Habits.
+
+```sh
+python3 apps/waozi/habits/tools/export-account.py ACCOUNT_ID NODE_URL
+```
+
+The exporter reads a consistent SQLite snapshot under the original
+`$KRYON_APP_DATA/habits-accounts` directory. With `KRYON_APP_DATA` unset, it uses
+`${XDG_DATA_HOME:-$HOME/.local/share}/kryon/apps/habits-accounts`. It stages the
+snapshot in an account-scoped file whose permissions allow access only to the
+current user. Opening the matching Entity account in Tao Habits imports its
+records, local settings, pending writes, authorized deletions, last server
+version, peer record copies, and commit receipts with one document replacement.
+The exporter refuses an existing Tao account, and the importer leaves an existing
+Tao document in place. The original database and staged snapshot stay available
+for recovery.
+
+Choosing a reminder time on Android requests notification and exact-alarm
+permissions when needed. Habits queues up to 16 upcoming occurrences per habit
+within the next ten years and refills the queue when you reopen the app.
 
 Calendar arithmetic, clock conversion, document IO, JSON, hashing, text helpers
 and bounded formulas live in Ziran's shared modules. `habit/changes.ts` and
@@ -202,7 +226,8 @@ including Unicode notes and deletions. Standalone Habits connects the exchange
 to the Mesh login and signed records endpoints. A test against the original
 Mesh server uploaded an encrypted edit from one device identity, acknowledged
 its local outbox and downloaded the same edit under a second device identity.
-Original SQLite account data still requires migration. `screens/profile.tsx`
+The Linux account importer can preserve local edits queued by the original SQLite
+app. `screens/profile.tsx`
 only supplies Habits navigation and language to the separate Entity app. It does
 not own Entity's screen, picture catalog or profile persistence.
 The overview opens Entity through the current profile picture at the top right;
