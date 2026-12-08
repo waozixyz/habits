@@ -13,6 +13,7 @@ import {openStatistics} from "../statistics/state";
 import {drag,beginReorder,reorderKey} from "./reorder";
 import {IconButton} from "../components/icon-button";
 import {shownIcon} from "../links/rules";
+import {guideExpanded} from "../guide/state";
 
 export function HabitBadge(props:{habit:()=>HabitRecord;size?:number}) {
   return <div className="habit-badge" width={props.size ?? 34} height={props.size ?? 34}
@@ -27,8 +28,8 @@ function shown(habit:HabitRecord,offset:number): boolean {
 export function HabitRow(props:{habit:()=>HabitRecord}) {
   const offsets=[0,1,2,3,4,5,6];
   return <div>
-    <div className="habit-table-row">
-      <button id={`habit-name-${props.habit().id}`} className="habit-name" width={layout().nameWidth} aria-label={props.habit().name} aria-expanded={state.expandedId.value===props.habit().id}
+    <div id={`habit-table-row-${props.habit().id}`} className="habit-table-row">
+      <button id={`habit-name-${props.habit().id}`} className="habit-name" width={layout().nameWidth} aria-label={props.habit().name} aria-expanded={guideExpanded(props.habit().id)}
         aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
         onPointerDown={event=>beginReorder(props.habit().id,event)} onPointerMove={drag.move}
         onPointerUp={drag.release} onPointerCancel={drag.cancel} onKeyDown={event=>reorderKey(props.habit().id,event)}
@@ -50,12 +51,12 @@ export function HabitRow(props:{habit:()=>HabitRecord}) {
         </button>
       </div>)}
     </div>
-    <div className="habit-expanded" when={state.expandedId.value===props.habit().id}>
+    <div className="habit-expanded" when={guideExpanded(props.habit().id)}>
       <h2>{props.habit().name}</h2>
       <p when={props.habit().description!==""}>{props.habit().description}</p>
       <div className="detail-actions">
         <button id={`habit-history-${props.habit().id}`} className="action" onClick={()=>openHabit(props.habit().id)}>{t(state.locale.value,"focus_calendar")}</button>
-        <button className="action" onClick={()=>editHabit(props.habit().id)}>{t(state.locale.value,"edit_title")}</button>
+        <button id={`habit-edit-${props.habit().id}`} className="action" onClick={()=>editHabit(props.habit().id)}>{t(state.locale.value,"edit_title")}</button>
         <IconButton id={`habit-statistics-${props.habit().id}`} icon={106} label={()=>t(state.locale.value,"statistics_title")} onClick={()=>openStatistics(props.habit().id)}/>
       </div>
       <p>{t(state.locale.value,"last_30_days")}: {total30(props.habit().id)}</p>

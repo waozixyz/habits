@@ -1,15 +1,4 @@
 guide_title|指南
-guide_step|步骤 
-guide_step_of| / 7
-guide_s1|我在这里帮你数今天的习惯，以及已经完成了几个。看着进度条一点点填满吧！
-guide_s2|每完成一个习惯都能获得金币，越难的习惯获得越多。点一下商店，把金币花在你自己挑的奖励上吧！
-guide_s3|点击圆圈记录当天的情况，点击习惯查看详情。
-guide_s4|历史记录按周或日历显示。
-guide_s5|统计会告诉你成长了多少：你的连续记录、过去30天，以及回答、时段和练习的累积成果。
-guide_s6|编辑名称、目标和日程。
-guide_s7|打开已记录的日期，查看当天的条目。
-guide_complete|指南已完成
-guide_restart|重新开始指南
 back_button|返回
 next_button|下一步
 done_button|完成

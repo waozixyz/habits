@@ -1,15 +1,4 @@
 guide_title|Anleitung
-guide_step|Schritt 
-guide_step_of| von 7
-guide_s1|Die Übersicht zählt heutige Habits.
-guide_s2|Erledigte Habits bringen Münzen. Im Shop ausgeben.
-guide_s3|Kreis antippen zum Eintragen, Habit für Details.
-guide_s4|Der Verlauf zeigt Wochen und Kalender.
-guide_s5|Statistiken: Serien und 30-Tage-Summen.
-guide_s6|Name, Ziel und Zeitplan ändern.
-guide_s7|Öffne einen Tag, um seine Einträge zu sehen.
-guide_complete|Anleitung abgeschlossen
-guide_restart|Anleitung neu starten
 back_button|Zurück
 next_button|Weiter
 done_button|Fertig

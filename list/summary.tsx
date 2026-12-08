@@ -11,6 +11,7 @@ import {openStatistics} from "../statistics/state";
 import { LanguageSelect } from "../components/language-select";
 import {ProfileButton} from "../components/profile-button";
 import {viewport} from "ziran/ui";
+import {restartGuide} from "../guide/state";
 
 export function Summary() {
   return <header className="summary">
@@ -25,10 +26,10 @@ export function Summary() {
       <ProfileButton/>
     </div>
     <div className="summary-actions">
-      <p className="summary-count">{filled(t(state.locale.value,"done_count_label"),progress().done,progress().due)}</p>
+      <p id="habit-progress" className="summary-count">{filled(t(state.locale.value,"done_count_label"),progress().done,progress().due)}</p>
       <div className="sp"/>
       <button id="open-shop" className="shop-balance" aria-label={t(state.locale.value,"shop_button")} onClick={openShop}>◎ {balance()/2}<span when={viewport().width>=360}> {t(state.locale.value,"shop_button")}</span></button>
-      <IconButton icon={25} label={()=>t(state.locale.value,"guide_title")} onClick={()=>{state.screen.value="guide";}}/>
+      <IconButton id="restart-guide" icon={25} label={()=>t(state.locale.value,"guide_title")} onClick={restartGuide}/>
       <IconButton id="all-statistics" icon={106} label={()=>t(state.locale.value,"statistics_title")} onClick={()=>openStatistics("")}/>
     </div>
     <div className="progress-track"><div className="progress-fill" style={`width:${progress().due===0 ? 100 : Math.floor(progress().done*100/progress().due)}%`}/></div>

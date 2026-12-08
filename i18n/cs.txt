@@ -1,15 +1,4 @@
 guide_title|Průvodce
-guide_step|Krok 
-guide_step_of| ze 7
-guide_s1|Tady počítám tvé dnešní návyky a kolik z nich už máš splněných. Sleduj, jak se lišta plní!
-guide_s2|Každý splněný návyk ti vydělá mince a těžší návyky vydělají víc. Ťukni na obchod a utrať je za odměny, které si sám vybereš!
-guide_s3|Klepnutím na kruh zaznamenej den; klepnutím na návyk otevři podrobnosti.
-guide_s4|Historie zobrazuje týdny a kalendář.
-guide_s5|Statistiky ti ukážou, jak rosteš: tvé série, posledních 30 dní a co říkají tvé odpovědi, úseky a cvičení.
-guide_s6|Uprav název, cíl a rozvrh.
-guide_s7|Otevři zaznamenaný den a prohlédni si jeho záznamy.
-guide_complete|Průvodce dokončen
-guide_restart|Spustit průvodce znovu
 back_button|Zpět
 next_button|Další
 done_button|Hotovo

@@ -1,4 +1,5 @@
-import {state,setGuideSeen} from "../state";
+import {state} from "../state";
+import {guideVisible,dismissGuide} from "../guide/state";
 import {writeStatus} from "../data/client";
 import {linkNotice} from "../links/client";
 import {roundActive,cancelRound} from "../links/round-state";
@@ -8,7 +9,7 @@ import {overview} from "./overview";
 
 export function save():boolean {return !hasUnsaved() || saveEditor();}
 export function back():boolean {
-  if(state.screen.value==="guide") {if(setGuideSeen()) overview();}
+  if(guideVisible()) dismissGuide();
   else if(linkNotice.value) linkNotice.value=false;
   else if(writeStatus.value!=="ok") writeStatus.value="ok";
   else if(state.dialog.value!=="") {

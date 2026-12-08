@@ -1,15 +1,4 @@
 guide_title|Guide
-guide_step|Step 
-guide_step_of| of 7
-guide_s1|The overview tracks today's habits.
-guide_s2|Completed habits earn coins. Spend them in the shop.
-guide_s3|Tap a circle to log the day; tap a habit for details.
-guide_s4|History shows weeks and a calendar.
-guide_s5|Statistics: streaks and 30-day totals.
-guide_s6|Edit name, goal and schedule.
-guide_s7|Open a recorded day to see its entries.
-guide_complete|Guide complete
-guide_restart|Restart guide
 back_button|Back
 next_button|Next
 done_button|Done

@@ -109,40 +109,9 @@ body, main {
   border: 0px solid #000000;
 }
 
-.guide-card {
-  background: var(--card);
-  color: var(--fg);
-  border-radius: 10px;
-  padding: 14px;
-  margin: 8px 14px;
-}
-
-.guide-card p {
-  color: var(--fg);
-  font-size: 14px;
-}
-
-.guide-card .guide-progress {
-  color: var(--muted);
-}
-
-.guide-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.guide-button {
-  color: var(--fg);
-  background: var(--dim);
-  border-radius: 7px;
-  padding: 6px 12px;
-}
-
 .dowrow .title { margin: 0; }
 .coins { margin: 0; }
 .form-label { font-size: 13px; color: var(--muted); margin: 0; }
-.guide-card .row { margin: 6px 0; }
 .action { font-size: 13px; color: var(--fg); background: var(--dim); border-radius: 7px; padding: 6px 10px; }
 .action.primary { background: var(--ok); color: #0c1210; }
 

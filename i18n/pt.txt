@@ -1,15 +1,4 @@
 guide_title|Guia
-guide_step|Etapa 
-guide_step_of| de 7
-guide_s1|Aqui eu conto os hábitos de hoje e quantos você já fez. Veja a barra se encher ao longo do dia!
-guide_s2|Cada hábito que você cumpre rende moedas, e os mais difíceis rendem mais. Toque na loja para gastá-las em recompensas que você mesmo escolhe!
-guide_s3|Toque em um círculo para registrar o dia; toque em um hábito para ver os detalhes.
-guide_s4|O histórico mostra as semanas e um calendário.
-guide_s5|Estatísticas mostra como você está evoluindo: suas sequências, seus últimos 30 dias e o que suas respostas, períodos e práticas revelam.
-guide_s6|Edite o nome, a meta e a programação.
-guide_s7|Abra um dia registrado para ver suas entradas.
-guide_complete|Guia concluído
-guide_restart|Reiniciar o guia
 back_button|Voltar
 next_button|Mais
 done_button|Concluído

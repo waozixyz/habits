@@ -1,15 +1,4 @@
 guide_title|Guide
-guide_step|Étape 
-guide_step_of| sur 7
-guide_s1|Ici, je compte tes habitudes du jour et combien tu en as déjà faites. Regarde la barre se remplir au fil de la journée !
-guide_s2|Chaque habitude accomplie te rapporte des pièces, et les plus difficiles en rapportent davantage. Touche la boutique pour les dépenser en récompenses que tu choisis toi-même !
-guide_s3|Touchez un cercle pour enregistrer la journée ; touchez une habitude pour voir ses détails.
-guide_s4|L’historique affiche les semaines et un calendrier.
-guide_s5|Statistiques te montre comment tu progresses : tes séries, tes 30 derniers jours et ce que donnent tes réponses, tes durées et tes pratiques.
-guide_s6|Modifiez le nom, l’objectif et le programme.
-guide_s7|Ouvrez un jour enregistré pour voir ses entrées.
-guide_complete|Guide terminé
-guide_restart|Recommencer le guide
 back_button|Retour
 next_button|Suivant
 done_button|Terminé
