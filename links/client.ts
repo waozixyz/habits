@@ -66,5 +66,8 @@ export function openLink(value: LinkOpen): Status {
   }
   const status: Status = store.open(value);
   linkWriteStatus.value = status;
+  if (status !== "ok") {
+    linkNotice.value = true;
+  }
   return status;
 }

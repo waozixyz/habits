@@ -25,15 +25,20 @@ import {
 import { restoreView } from "../host/view";
 import { syncStatus } from "../host/client";
 import { restorePreferences } from "../state";
-import { refreshLinks, setLinkStore } from "../links/client";
+import { setLinkStore } from "../links/client";
 import { acceptsPractice, practiceAccount } from "../links/practice-account";
+import { acceptsDiary, diaryAccount } from "../links/diary-account";
+import { activeLinks } from "../links/standalone";
+import { closeDiaryDay } from "../../diary/view";
 
 export function startStandalone() {
   const storage = documents("habits"),
     identity = documents("entity"),
-    practiceStorage = documents("practice");
+    practiceStorage = documents("practice"),
+    diaryStorage = documents("diary");
   let selected = "";
   let active: AccountSync | undefined;
+  let releaseDiary: (() => void) | undefined;
   let current: (() => boolean) | undefined;
   startStandaloneAccounts();
   function stopSync() {
@@ -41,6 +46,11 @@ export function startStandalone() {
       active.stop();
     }
     active = undefined;
+    closeDiaryDay();
+    if (releaseDiary !== undefined) {
+      releaseDiary();
+      releaseDiary = undefined;
+    }
     current = undefined;
     setLinkStore({});
     syncStatus.value = "unavailable";
@@ -81,8 +91,13 @@ export function startStandalone() {
       }
       const store = createAccountStore(storage, scope);
       const practice = practiceAccount(practiceStorage, scope);
-      let practiceFailed = false;
+      const journal = diaryAccount(diaryStorage, scope, saved.keys.privateKey);
+      releaseDiary = journal.release;
       current = session.current;
+      let requestSync = () => {};
+      const linked = activeLinks(practice, journal, session.current, () =>
+        requestSync()
+      );
       const service = accountSync(
         node,
         saved.keys,
@@ -103,31 +118,19 @@ export function startStandalone() {
         {
           store: practice.store,
           accepts: acceptsPractice,
-          change: (failed, refreshed) => {
-            practiceFailed = failed;
-            if (failed || refreshed) {
-              refreshLinks();
-            }
-          }
+          change: linked.practiceChanged
+        },
+        {
+          store: journal.store,
+          accepts: acceptsDiary,
+          open: journal.openRecord,
+          change: linked.diaryChanged
         }
       );
       active = service;
+      requestSync = service.request;
       setRecordStore({ read: store.syncedRead, commit: store.commit }, service.request);
-      setLinkStore({
-        read: () => {
-          const result = practice.read();
-          return practiceFailed && result.status === "unavailable"
-            ? { status: "failed" }
-            : result;
-        },
-        edit: (change) => {
-          const result = practice.edit(change);
-          if (result.status === "ok") {
-            service.request();
-          }
-          return result;
-        }
-      });
+      setLinkStore(linked.store);
       restoreView();
       return;
     }

@@ -27,7 +27,7 @@ import type { DocumentStorage } from "../../../../../modules/storage/documents";
 import type { AccountSyncStore } from "../account";
 import type { Exchange } from "./exchange";
 import { recordKey } from "./encryption";
-import type { RecordScope } from "./encryption";
+import type { RecordOpener, RecordScope } from "./encryption";
 import { openPage, sealRequest } from "./protocol";
 import { now } from "../../../../../modules/time/time";
 
@@ -53,6 +53,7 @@ export interface AccountSync {
 interface SyncSource {
   store: AccountSyncStore;
   accepts?: RecordScope;
+  open?: RecordOpener;
   change: (failed: boolean, refreshed: boolean) => void;
 }
 
@@ -123,7 +124,8 @@ export function accountSync(
   store: AccountSyncStore,
   current: () => boolean,
   change: (failed: boolean, refreshed: boolean) => void,
-  linked?: SyncSource
+  linked?: SyncSource,
+  diary?: SyncSource
 ): AccountSync {
   let client: string | undefined, device: DeviceIdentity | undefined;
   let key = encryptionKey(keys),
@@ -141,15 +143,20 @@ export function accountSync(
     requested: false
   };
   const sources = [primary];
-  if (linked !== undefined) {
-    sources.push({
-      store: linked.store,
-      accepts: linked.accepts,
-      change: linked.change,
-      nextRun: 0,
-      uploading: false,
-      requested: false
-    });
+  const optional = [linked, diary];
+  for (let i = 0; i < optional.length; i++) {
+    const extra = optional[i];
+    if (extra !== undefined) {
+      sources.push({
+        store: extra.store,
+        accepts: extra.accepts,
+        open: extra.open,
+        change: extra.change,
+        nextRun: 0,
+        uploading: false,
+        requested: false
+      });
+    }
   }
   let cursor = "",
     stopped = false,
@@ -268,7 +275,7 @@ export function accountSync(
       return;
     }
     registered = reply.registration ?? undefined;
-    const page = openPage(reply.body, key, source.accepts);
+    const page = openPage(reply.body, key, source.accepts, source.open);
     if (page === undefined || exchange.stage(cursor, page) !== "ok") {
       retry(at);
       return;

@@ -32,7 +32,7 @@ import { Profile } from "./screens/profile";
 import { LinkNotice } from "./links/notice";
 import { back } from "./navigation/actions";
 
-export function App(props: { frame?: () => void }) {
+export function App(props: { frame?: () => void; children?: unknown }) {
   initialize();
   return (
     <main
@@ -124,6 +124,7 @@ export function App(props: { frame?: () => void }) {
       <EntryDialog />
       <CountDialog />
       <LinkNotice />
+      {props.children}
     </main>
   );
 }

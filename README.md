@@ -40,7 +40,7 @@ semantics, the original ten languages, public host endpoints and account isolati
 | Questions and entries | Text/number/time/yes-no answers, goals, multiple entries, timed spans, editing/deletion, linked sessions and rounds | Original type-specific goal choices/defaults, clock/duration bounds and span start/end question roles; separate entry/count dialogs, bounded text/number fields, clearable yes/no answers, shared clock pickers with clipped pixel scrolling, wheel glide and drag momentum, Save/Skip/Cancel, timestamp-preserving editing, deletion and automatic running spans; linked-practice selection, grouped sessions, bounded round editing, round/session deletion and counter floors; entry headings/actions remain visible while answers scroll |
 | Statistics | Streaks, planned completion, trends, answer metrics, hourly activity, global summaries | Separate global/per-habit screens with current/best streaks, last-30-day totals, hourly and weekday distributions, span/answer figures, recent text answers and change history; daily completion lines, grouped numeric/duration bars, clock scatter plots and historical target bands; selectable global counter, duration and numeric/time trends with saved series visibility; linked completion counts, practice durations, mood distribution, weekly/monthly hold rounds with daily averages and global practice trends; shared hover labels, tap-pinned point labels and keyboard selection |
 | Rewards | Full reward management/icons, borrow limit, half-coin accounting, daily claim, purchase history/statistics | Modular reward editor with all 89 original icons, original name/price/count limits, step controls, historical half-coin accounting, daily claim, ten latest earned/spent activities, separate global/per-reward purchase statistics and a shared native/browser purchase dialog; remaining visual parity pending |
-| Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Profile editing, local account creation and sign-out use `../entity`; standalone records follow the selected owner/server, with separate guest records; durable outbox, original six-collection encoding and encryption, complete-download staging and atomic incoming reconciliation implemented; optional records/account/events/links/sync host adapters with owner-scoped drafts; Entity account identity uses signed Mesh login and device-bound encrypted sync; original SQLite account snapshots can be imported on Linux before first use; standalone Practice sessions sync through the selected account, and standalone Diary integration is pending |
+| Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Profile editing, local account creation and sign-out use `../entity`; standalone records follow the selected owner/server, with separate guest records; durable outbox, original six-collection encoding and encryption, complete-download staging and atomic incoming reconciliation implemented; optional records/account/events/links/sync host adapters with owner-scoped drafts; Entity account identity uses signed Mesh login and device-bound encrypted sync; original SQLite account snapshots can be imported on Linux before first use; standalone Practice sessions and Diary day records use the selected account |
 | UI platform | Full text editing, input attributes and types, clipboard/IME, scrolling, dialogs, icons, accessibility | Partial; host work in progress |
 | Locales | All original strings in English, German, Spanish, Czech, French, Portuguese, Russian, Japanese, Korean and Chinese | All 285 original catalog keys restored verbatim in ten languages, alongside current screen strings; additional complete machine-translated catalogs use the same shared language registry as Entity; original achievement catalogs retained |
 | Embedding | Existing host endpoint contracts, standalone and embedded operation with identical records | Explicit standalone/embedded entries, typed records/account/events/links/sync providers, original endpoint adapters and lifecycle request/reply handling implemented; integration with authenticated embedding hosts pending |
@@ -152,14 +152,21 @@ snapshot and invalidates open round
 drafts; an external revision change keeps a stale draft from silently overwriting
 newer rounds. Failed edits keep the draft available for retry.
 
+Standalone Habits also binds the selected account's Diary day records through
+the same device-bound Mesh connection. Diary stages the original content-addressed
+chunks and completed pages before exposing an entry. Its editor opens the
+selected day, saves the original Markdown field, and preserves the rest of the
+entry. Diary edits have a separate owner/node outbox. The Habit completion rule
+uses authored text and matching photo records. Displaying the account's photo
+files inside the editor remains open.
+
 Session counts are indexed by date and shared by habits with the same practice
 mask. Overview cells, counter limits, entries and completion statistics use the
 same day projection. Practice statistics preserve the original sample limits,
 source selection, durations, mood colors and daily hold averages. Temporary
 cross-runtime and browser/native interaction fixtures exercise these paths. A
 local Mesh round trip verified that independent clients receive the original
-Practice session, round edits and deletion. Standalone Diary and complete app
-parity remain open.
+Practice session, round edits and deletion. Complete app parity remains open.
 
 The column resize handle previews its width without writing records on each
 move, then saves once on release. Pointer cancellation restores the saved

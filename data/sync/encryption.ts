@@ -12,8 +12,12 @@ import type { RemoteWrite } from "../../../../../modules/sync/inbox";
 import { collectionIndex, validId } from "./collections";
 import type { Upload } from "./uploads";
 import { sessionCollection } from "../../../practice/sessions";
+import { diaryCellId, diaryCollection } from "../../../diary/changes";
 
 export type RecordScope = (collection: string, id: unknown) => boolean;
+export type RecordOpener = (
+  value: Record<string, unknown>
+) => { ok: boolean; record: RemoteWrite | undefined } | undefined;
 
 export const recordKeyId = "breathing-main-1";
 const keyContext = "breathing-private-record-key-v1";
@@ -56,8 +60,9 @@ export function sealRecord(
   nonce: number[]
 ): EncryptedRecord | undefined {
   const index = collectionIndex(record.collection);
+  const diary = record.collection === diaryCollection && diaryCellId(record.id);
   if (
-    (index < 0 && record.collection !== sessionCollection) ||
+    (index < 0 && record.collection !== sessionCollection && !diary) ||
     !validId(record.id) ||
     !integer(record.updated_at) ||
     record.updated_at <= 0 ||
@@ -128,7 +133,8 @@ export function sealRecord(
 export function openRecord(
   key: number[],
   value: unknown,
-  accepts?: RecordScope
+  accepts?: RecordScope,
+  opener?: RecordOpener
 ): { ok: boolean; record: RemoteWrite | undefined } {
   if (!isObject(value) || typeof value.collection !== "string") {
     return { ok: false, record: undefined };
@@ -139,6 +145,12 @@ export function openRecord(
       : !accepts(value.collection, value.id)
   ) {
     return { ok: true, record: undefined };
+  }
+  if (opener !== undefined) {
+    const opened = opener(value);
+    if (opened !== undefined) {
+      return opened;
+    }
   }
   if (
     typeof value.id !== "string" ||

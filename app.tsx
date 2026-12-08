@@ -2,6 +2,9 @@ import { App as HabitsView, appearance } from "./app-view";
 import { startStandalone } from "./data/standalone";
 import { restoreView } from "./host/view";
 import { reminderFrame } from "./reminder/reminders";
+import { DiaryDayDialog } from "../diary/view";
+import { state } from "./state";
+import { t } from "./locale";
 
 const syncFrame = startStandalone();
 restoreView();
@@ -13,7 +16,14 @@ export function App() {
         syncFrame();
         reminderFrame();
       }}
-    />
+    >
+      <DiaryDayDialog
+        label={() => t(state.locale.value, "habit_link_diary")}
+        save={() => t(state.locale.value, "save_button")}
+        cancel={() => t(state.locale.value, "cancel_button")}
+        error={() => t(state.locale.value, "results_write_failed")}
+      />
+    </HabitsView>
   );
 }
 

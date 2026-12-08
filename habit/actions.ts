@@ -92,6 +92,10 @@ export function toggleDay(id: string, date: number) {
       return;
     }
   }
+  if ((habit.sync_activity & diary) !== 0) {
+    linkNotice.value = true;
+    return;
+  }
   if (habit.counter_enabled) {
     state.dialog.value = "count";
     return;
