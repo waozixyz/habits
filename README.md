@@ -284,13 +284,16 @@ Production commands `help:page`, `web:open`, `web:can-suspend` and first-day
 coordinates retain their original semantics. Test-only screenshot seed commands
 are not application features and are not included in the port.
 
-`guide/` owns the original seven-step onboarding state and anchors. It appears
-for an unseen guest with active habits and healthy records, and can be restarted
-from the guide button. The first habit expands for history, statistics and edit
-steps. Closing or finishing persists `habits_guide_seen`; a failed write leaves
-the step and dismissal flags unchanged, with Back clearing the write error for
-retry. Owner changes reset the guide. The shared optional `ui/spotlight` module
-owns scrim, placement, focus, keyboard controls and anchor reveal. Temporary
-browser and native fixtures exercise translations, suppression and write errors.
-Exact original text fitting, rounded focus outline and panel-tap advancement
-remain open; very short viewports still require bounded paragraph overflow.
+`guide/` supplies the original seven-step onboarding content and anchors to the
+shared [Lumi app](../lumi/README.md). It appears for an unseen guest with active
+habits and healthy records, and can be restarted from the guide button. The
+first habit expands for history, statistics and edit steps. Closing or finishing
+persists `habits_guide_seen`; a failed write leaves the step and dismissal flags
+unchanged, with Back clearing the write error for retry. Owner changes reset the
+guide. Lumi owns progression, replay, rounded scrim and outline, panel placement,
+fitted text, panel-tap advancement, focus, keyboard controls and anchor reveal.
+Material UI supplies the surfaces, rounded filled/tonal controls and focus style.
+Temporary local browser and controller checks exercise all seven steps, scrim
+transparency, translations, suppression, completion errors and owner changes.
+Full original parity remains in progress; very short viewports still require
+bounded paragraph overflow.
