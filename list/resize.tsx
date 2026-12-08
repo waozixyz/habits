@@ -1,15 +1,16 @@
 import {signal} from "ziran/ui";
 import type {ClickEvent,KeyEvent} from "ziran/ui";
-import {setSetting} from "../data/client";
+import {setSetting,recordOwner} from "../data/client";
 import {layout,previewNameWidth} from "./layout";
 import {state} from "../state";
 import {t} from "../locale";
 const dragging=signal(false);
-let startX=0,startWidth=0;
+let startX=0,startWidth=0,owner=-1;
 function width(value:number):number {return Math.max(72,Math.min(320,Math.floor(value+.5)));}
-function begin(event:ClickEvent) {startX=event.clientX;startWidth=layout().nameWidth;previewNameWidth.value=startWidth;dragging.value=true;}
-function move(event:ClickEvent) {if(dragging.value) previewNameWidth.value=width(startWidth+event.clientX-startX);}
+function begin(event:ClickEvent) {owner=recordOwner.value;startX=event.clientX;startWidth=layout().nameWidth;previewNameWidth.value=startWidth;dragging.value=true;}
+function move(event:ClickEvent) {if(owner!==recordOwner.value) {cancel();return;}if(dragging.value) previewNameWidth.value=width(startWidth+event.clientX-startX);}
 function save() {
+  if(owner!==recordOwner.value) {cancel();return;}
   if(!dragging.value) return;
   const value=previewNameWidth.value;
   dragging.value=false;

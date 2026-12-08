@@ -2,29 +2,30 @@ import { signal } from "ziran";
 import { state } from "../state";
 import { bounds,viewport } from "ziran/ui";
 import { integer } from "../../../modules/text/ascii";
-import { setSetting } from "../data/client";
+import { setSetting,recordOwner } from "../data/client";
 import { saveReward,deleteReward,borrowLimit,findReward } from "./actions";
 import { rewardIcon,validRewardName } from "./validation";
 
+let draftOwner=-1;
 export const form={editing:signal(""),name:signal(""),price:signal("5"),icon:signal(38),iconsOpen:signal(false)};
 export function shopWidth(): number {return Math.min(520,viewport().width-32);}
 export function iconColumns(): number {
   const box=bounds("reward-icons");return Math.max(1,Math.floor((box ? box.width : shopWidth()-32)/48));
 }
-export function resetForm() {form.editing.value="";form.name.value="";form.price.value="5";form.icon.value=38;form.iconsOpen.value=false;}
+export function resetForm() {draftOwner=recordOwner.value;form.editing.value="";form.name.value="";form.price.value="5";form.icon.value=38;form.iconsOpen.value=false;}
 export function openShop() {resetForm();state.dialog.value="";state.screen.value="shop";}
 export function editReward(id:string) {
   const row=findReward(id);if (!row || row.deleted_at!==0) return;
-  form.editing.value=id;form.name.value=row.name;form.price.value=String(row.price);form.icon.value=rewardIcon(row.icon);form.iconsOpen.value=false;
+  draftOwner=recordOwner.value;form.editing.value=id;form.name.value=row.name;form.price.value=String(row.price);form.icon.value=rewardIcon(row.icon);form.iconsOpen.value=false;
 }
 export function canSave(): boolean {
   const price=integer(form.price.value);
   return validRewardName(form.name.value) && price>=1 && price<=9999;
 }
 export function submitReward() {
-  if (canSave() && saveReward(form.editing.value,form.name.value,integer(form.price.value),form.icon.value)) resetForm();
+  if (draftOwner===recordOwner.value && state.screen.value==="shop" && canSave() && saveReward(form.editing.value,form.name.value,integer(form.price.value),form.icon.value)) resetForm();
 }
-export function removeReward() {if (deleteReward(form.editing.value)) resetForm();}
+export function removeReward() {if (draftOwner===recordOwner.value && state.screen.value==="shop" && deleteReward(form.editing.value)) resetForm();}
 export function stepPrice(step:number) {
   const price=integer(form.price.value);form.price.value=String(Math.max(1,Math.min(9999,(price===price ? price : 5)+step)));
 }

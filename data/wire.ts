@@ -5,6 +5,9 @@ import type { Records, Commit } from "./records";
 // Field order is the original v1 encoder order, used by commit receipts.
 // s = string, b = boolean, i = int32, n = integer, m = optional local minute.
 const schemas: Record<string,string> = {
+  account: "id:s,name:s",
+  event: "id:s,kind:i,habit_id:s,reward_id:s,halves:n,local_date:i,at:n",
+  sync: "pending:b,revision:s",
   goal: "kind:i,low:i,high:i",
   schedule: "from:i,repeat:i,every:i,start:i,weekdays:i,month_days:i,last_day:i,week_of_month:i,formula:s",
   question: "id:n,answer_type:i,text:s,goal:goal",
@@ -50,7 +53,8 @@ export function validate(value: unknown, schema: string): boolean {
   if ((schema === "habit" || schema === "entry" || schema === "change" || schema === "reward" || schema === "wallet") && value.id === "") return false;
   if ((schema === "entry" || schema === "day" || schema === "change") && value.habit_id === "") return false;
   if ((schema === "entry" || schema === "day") && (value.local_date as number) <= 0) return false;
-  if (schema === "records" && value.revision === "") return false;
+  if ((schema === "account" || schema === "event") && value.id === "") return false;
+  if ((schema === "records" || schema === "sync") && value.revision === "") return false;
   if (schema === "setting" && value.key === "") return false;
   return true;
 }

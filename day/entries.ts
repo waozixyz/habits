@@ -1,6 +1,6 @@
 import {entry,entryStart,entryEnd,entryError,emptyEntry,resetTimeFields} from "./state";
 import {spanRole} from "./answers";
-import { model,commit,patch,newId } from "../data/client";
+import { model,commit,patch,newId,recordOwner } from "../data/client";
 import { state } from "../state";
 import { selected,day,count,countFloor } from "../habit/selectors";
 import { now,localMinute,today,clockText,clockMinute,fromLocalMinute } from "../../../modules/time/time";
@@ -9,6 +9,7 @@ import { copyObject } from "../../../modules/json/json";
 import type { EntryRecord,Answer,DayRecord } from "../data/records";
 import { dayComplete } from "../habit/completion";
 
+let draftOwner=-1;
 let openedMinute=0,originalMinute=0,openedToday=false;
 export function entries(): EntryRecord[] {
   const result:EntryRecord[]=[];
@@ -23,6 +24,7 @@ export function entries(): EntryRecord[] {
   return result;
 }
 export function openEntry(id:string) {
+  draftOwner=recordOwner.value;
   resetTimeFields();
   let draft=emptyEntry();
   for (let i=0;i<model.value.entries.length;i++) if (model.value.entries[i].id===id) draft=JSON.parse(JSON.stringify(model.value.entries[i])) as EntryRecord;
@@ -50,7 +52,8 @@ export function openEntry(id:string) {
   openedMinute=clockMinute(entryStart.value);
   originalMinute=(draft.start_minute || localMinute(draft.started_at))-1;openedToday=draft.local_date===today();
 }
-export function commitEntry(value:EntryRecord,step:number): boolean {
+export function commitEntry(value:EntryRecord,step:number,owner=recordOwner.value): boolean {
+  if(owner!==recordOwner.value) return false;
   const rows=patch(),habit=selected(),row=copyObject(day(value.habit_id,value.local_date)) as DayRecord;
   value.updated_at=now();row.updated_at=value.updated_at;
   if (habit.counter_enabled) {
@@ -65,13 +68,14 @@ export function commitEntry(value:EntryRecord,step:number): boolean {
     row.count=done ? 1 : 0;row.completed=done;
   }
   if (!dayComplete(row.count,row.session_count,row.completed ? 1 : 0,habit.counter_enabled ? habit.counter_target : -1)) row.completion_minute=0;
-  rows.entries.push(value);rows.days.push(row);return commit(rows);
+  rows.entries.push(value);rows.days.push(row);return commit(rows,owner);
 }
 export function startSpan():boolean {
   const row=emptyEntry();row.id=newId("entry");row.habit_id=state.openId.value;row.local_date=state.activeDate.value;
   row.started_at=now();row.start_minute=localMinute(row.started_at);return commitEntry(row,0);
 }
 function writeEntry(keepAnswers:boolean):boolean {
+  if(draftOwner!==recordOwner.value || state.dialog.value!=="entry") return false;
   const row=copyObject(entry.value) as EntryRecord,habit=selected();
   const minute=clockMinute(entryStart.value),ended=clockMinute(entryEnd.value);
   if(minute<0 || habit.span && entryEnd.value!=="" && ended<0) {entryError.value=true;return false;}
@@ -91,13 +95,13 @@ function writeEntry(keepAnswers:boolean):boolean {
     const role=spanRole(i);
     row.answers[i].value=role===1?entryStart.value:role===2?row.ended_at>0?entryEnd.value:"":clockText(clockMinute(row.answers[i].value));
   }
-  if(!commitEntry(row,!state.entryId.value && habit.counter_enabled?1:0)) {entryError.value=true;return false;}
+  if(!commitEntry(row,!state.entryId.value && habit.counter_enabled?1:0,draftOwner)) {entryError.value=true;return false;}
   state.dialog.value="";return true;
 }
 export function saveEntry():boolean {return writeEntry(true);}
 export function skipEntry():boolean {return !state.entryId.value && writeEntry(false);}
 export function removeEntry():boolean {
-  if(!state.entryId.value) return false;
+  if(!state.entryId.value || draftOwner!==recordOwner.value || state.dialog.value!=="entry") return false;
   if(!deleteEntry(state.entryId.value)) {entryError.value=true;return false;}
   state.dialog.value="";return true;
 }

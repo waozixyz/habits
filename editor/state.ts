@@ -2,7 +2,7 @@ import {defaultGoal,goalKinds,spanRole} from "../habit/questions";
 import { signal } from "ziran";
 import { state } from "../state";
 import { newHabit } from "../data/defaults";
-import { model,commit,patch,newId } from "../data/client";
+import { model,commit,patch,newId,recordOwner } from "../data/client";
 import { habits,findHabit } from "../habit/selectors";
 import { now,today } from "../../../modules/time/time";
 import type { HabitRecord,Question,Schedule,Goal } from "../data/records";
@@ -11,6 +11,8 @@ import { changesBetween } from "../habit/changes";
 import { trim,equalIgnoringCase,integer } from "../../../modules/text/ascii";
 import { goalFields,goalNumber,validGoal } from "./goals";
 import type { GoalFields } from "./goals";
+
+let draftOwner=-1;
 
 interface GoalDrafts {[id:string]:GoalFields;}
 
@@ -23,6 +25,7 @@ export const editor = {
 };
 function draftText(): string {return JSON.stringify({habit:editor.draft.value,rule:editor.rule.value,target:editor.target.value,coins:editor.coins.value,reminder:editor.reminder.value,goals:editor.goalFields.value});}
 export function editHabit(id:string) {
+  draftOwner=recordOwner.value;
   const existing=findHabit(id);
   const draft=existing ? JSON.parse(JSON.stringify(existing)) as HabitRecord : newHabit(newId("habit"),"",habits().length);
   editor.draft.value=draft;editor.before.value=existing ? JSON.stringify(existing) : "";
@@ -106,6 +109,7 @@ function halfCoins(text:string): number {
   return value>19998 ? NaN : negative ? -value : value;
 }
 export function save(): boolean {
+  if(draftOwner!==recordOwner.value || state.screen.value!=="editor") return false;
   const value=JSON.parse(JSON.stringify(editor.draft.value)) as HabitRecord;
   value.name=trim(value.name);
   if (!value.name.length) {editor.error.value="name_required";return false;}
@@ -136,7 +140,7 @@ export function save(): boolean {
   const before=editor.before.value ? JSON.parse(editor.before.value) as HabitRecord : undefined;
   rows.changes=changesBetween(before,value,at,()=>newId("change"));
   rows.habits.push(value);
-  if (!commit(rows)) {editor.error.value="results_write_failed";return false;}
+  if (!commit(rows,draftOwner)) {editor.error.value="results_write_failed";return false;}
   state.openId.value=value.id;state.screen.value="habit";return true;
 }
 export function cancel() {

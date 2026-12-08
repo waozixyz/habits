@@ -19,3 +19,7 @@ export function storeNumber(target:Signal<number>,key:string,value:number) {
   const stored = key === "locale" ? languageCodes[value] : String(value);
   if (setSetting(key === "locale" ? "habit_language" : "habits_guide_seen",stored)) target.value = value;
 }
+
+export function restorePreferences() {
+  state.locale.value=localeIndex();state.guideSeen.value=setting("habits_guide_seen")==="1" ? 1 : 0;
+}

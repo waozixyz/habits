@@ -1,4 +1,4 @@
-import {parseJson} from "ziran";
+import {reply,replyStatus as statusOf,revisionReply} from "../../../modules/rpc/reply";
 import {isObject} from "../../../modules/json/json";
 import type {Links,LinkEdit,LinkOpen} from "../data/records";
 import type {Status} from "../data/endpoints";
@@ -28,29 +28,12 @@ export function validLinks(value:unknown):value is Links {
   }
   return true;
 }
-export function replyStatus(value:unknown):Status {
-  if(!isObject(value)) return "failed";
-  const status=value.status;
-  if(status==="ok") return "ok";
-  if(status==="missing") return "missing";
-  if(status==="unavailable") return "unavailable";
-  if(status==="conflict") return "conflict";
-  if(status==="invalid") return "invalid";
-  return "failed";
-}
+export function replyStatus(value:unknown):Status {return statusOf(value);}
 export function decodeLinkRead(text:string|undefined):LinkRead {
-  if(text===undefined) return {status:"unavailable"};
-  const parsed=parseJson(text),value=parsed.ok?parsed.value:undefined;
-  const status:Status=replyStatus(value);
-  if(status!=="ok") return {status};
-  return isObject(value) && validLinks(value.data)?{status,data:value.data}:{status:"failed"};
+  const result=reply(text);
+  if(result.status!=="ok") return {status:result.status};
+  return validLinks(result.data)?{status:"ok",data:result.data}:{status:"failed"};
 }
-export function decodeLinkReceipt(text:string|undefined):LinkReceipt {
-  if(text===undefined) return {status:"unavailable",revision:""};
-  const parsed=parseJson(text),value=parsed.ok?parsed.value:undefined;
-  const status:Status=replyStatus(value);
-  if(status!=="ok") return {status,revision:""};
-  return isObject(value) && isObject(value.data) && typeof value.data.revision==="string" && value.data.revision!==""?{status,revision:value.data.revision}:{status:"failed",revision:""};
-}
+export function decodeLinkReceipt(text:string|undefined):LinkReceipt {return revisionReply(text);}
 export function encodeLinkEdit(value:LinkEdit):string {return JSON.stringify({base:value.base,id:value.id,session_id:value.session_id,deleted:value.deleted,rounds:value.rounds});}
 export function encodeLinkOpen(value:LinkOpen):string {return JSON.stringify({source:value.source,id:value.id,local_date:value.local_date});}

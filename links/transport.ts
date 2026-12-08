@@ -1,6 +1,6 @@
-import {parseJson} from "ziran";
+import {reply} from "../../../modules/rpc/reply";
 import {endpoints} from "../data/endpoints";
-import {decodeLinkRead,decodeLinkReceipt,encodeLinkEdit,encodeLinkOpen,replyStatus} from "./wire";
+import {decodeLinkRead,decodeLinkReceipt,encodeLinkEdit,encodeLinkOpen} from "./wire";
 import type {LinkStore} from "./contracts";
 
 // The embedding app supplies its endpoint caller; the original endpoint names
@@ -9,6 +9,6 @@ export function linkStore(call:(endpoint:string,request:string)=>string|undefine
   return {
     read:()=>decodeLinkRead(call(endpoints.links,"{}")),
     edit:change=>decodeLinkReceipt(call(endpoints.editLink,encodeLinkEdit(change))),
-    open:link=>{const text=call(endpoints.openLink,encodeLinkOpen(link));if(text===undefined) return "unavailable";const parsed=parseJson(text);return replyStatus(parsed.ok?parsed.value:undefined);},
+    open:link=>reply(call(endpoints.openLink,encodeLinkOpen(link))).status,
   };
 }

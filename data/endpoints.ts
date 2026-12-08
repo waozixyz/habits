@@ -4,4 +4,5 @@ export const endpoints = {
   links: "habits.v1.links.read", editLink: "habits.v1.links.edit",
   openLink: "habits.v1.links.open", sync: "habits.v1.sync",
 };
-export type Status = "failed" | "ok" | "missing" | "unavailable" | "conflict" | "invalid";
+import type {Status as ReplyStatus} from "../../../modules/rpc/reply";
+export type Status=ReplyStatus;

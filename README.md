@@ -16,8 +16,9 @@ sh apps/habits/android/build.sh build
 For Android installation, resolve the device through the device registry first,
 then set `ANDROID_SERIAL` and run the same script with `run`.
 
-`app.tsx` is the entry point and composes the shell and screens. Screens
-live in `screens/`; habit, reward and statistics logic lives in the corresponding
+`app.tsx` initializes standalone storage; `app-view.tsx` composes the shell
+and screens. `embedded.tsx` connects a host without opening standalone storage.
+Screens live in `screens/`; habit, reward and statistics logic lives in the corresponding
 feature directories. Translation catalogs live in `i18n/`. Shared modules such as
 `i18n` and `records` belong to Ziran's `modules/` and can be imported by any app.
 
@@ -37,10 +38,10 @@ semantics, ten languages, public host endpoints and account isolation.
 | Questions and entries | Text/number/time/yes-no answers, goals, multiple entries, timed spans, editing/deletion, linked sessions and rounds | Original type-specific goal choices/defaults, clock/duration bounds and span start/end question roles; separate entry/count dialogs, bounded text/number fields, clearable yes/no answers, shared clock pickers, Save/Skip/Cancel, timestamp-preserving editing, deletion and automatic running spans; linked-practice selection, grouped sessions, bounded round editing, round/session deletion and counter floors; smooth picker motion and fixed dialog footer pending |
 | Statistics | Streaks, planned completion, trends, answer metrics, hourly activity, global summaries | Separate global/per-habit screens with current/best streaks, last-30-day totals, hourly and weekday distributions, span/answer figures, recent text answers and change history; daily completion lines, grouped numeric/duration bars, clock scatter plots and historical target bands; selectable global counter, duration and numeric/time trends with saved series visibility; linked completion counts, practice durations, mood distribution, weekly/monthly hold rounds with daily averages and global practice trends; hover labels pending |
 | Rewards | Full reward management/icons, borrow limit, half-coin accounting, daily claim, purchase history/statistics | Modular reward editor with all 89 original icons, original name/price/count limits, step controls, historical half-coin accounting, daily claim, ten latest earned/spent activities, separate global/per-reward purchase statistics and a shared native/browser purchase dialog; remaining visual parity pending |
-| Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Local profile, identity and picture editing use `../entity`; optional owner/server-scoped store, durable outbox, original six-collection encoding and encryption, complete-download staging and atomic incoming reconciliation implemented; optional linked-session host adapter; login, authenticated transport and database migration pending |
+| Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Local profile, identity and picture editing use `../entity`; optional owner/server-scoped store, durable outbox, original six-collection encoding and encryption, complete-download staging and atomic incoming reconciliation implemented; optional records/account/events/links/sync host adapters with owner-scoped drafts; login, authenticated transport and database migration pending |
 | UI platform | Full text editing, input attributes and types, clipboard/IME, scrolling, dialogs, icons, accessibility | Partial; host work in progress |
 | Locales | All original strings in English, German, Spanish, Czech, French, Portuguese, Russian, Japanese, Korean and Chinese | All 285 original catalog keys restored verbatim in ten languages, alongside current screen strings; original achievement catalogs retained |
-| Embedding | Existing host endpoint contracts, standalone and embedded operation with identical records | Optional linked-session endpoint caller implemented; full records/account/events endpoint integration pending |
+| Embedding | Existing host endpoint contracts, standalone and embedded operation with identical records | Explicit standalone/embedded entries, typed records/account/events/links/sync providers and original endpoint adapters implemented; original frame/save/back/leave host protocol pending |
 
 Equivalent legacy comparisons start after the same behavior and data workloads pass on both apps.
 Use the same physical host/device, build mode, dataset, fonts and interaction
@@ -218,3 +219,37 @@ day changes persist in one commit. Text answers retain the original 255-byte
 UTF-8 limit; number answers accept up to nine ASCII digits. Clock interaction
 state is retained by field ID across dynamic row refreshes and reset for each
 opened entry. UI imports stay outside headless draft and persistence modules.
+
+`app.tsx` explicitly starts the standalone guest store. Import `embedded.tsx` to
+use Habits inside another application without opening that guest document:
+
+```tsx
+import {App,connectHost,connectServices,refreshHost} from "./embedded";
+connectHost(connectServices(call));
+export default <window title="Habits"><App/></window>;
+// Call refreshHost() after the embedding application's account or sync changes.
+```
+
+The caller supplies `call(endpoint, request): string | undefined`, using the
+original eight `habits.v1.*` endpoint names. `connectHost` also accepts typed
+records, links, account, Entity event and sync providers directly. The records
+provider is required. Other providers remain optional; their absence reports
+unavailability. No guest store or transport substitutes for a failed host.
+
+`host/` separates provider contracts, wire codecs, endpoint calls, coin events,
+account/sync state and view reset. Changing owners replaces the records and link
+snapshots, reloads that owner's locale and cancels drafts, drags and dialogs.
+Editor, entry, reward and column-resize writes retain their starting owner.
+Reentrant provider calls cannot restore a previous owner. A failed read of a
+previously known account clears its stores and blocks edits until the host
+confirms an account or an explicit guest identity. An unchanged records
+revision retains its snapshot, avoiding needless view-cache invalidation.
+
+Successful record receipts publish the original stable daily half-coin facts,
+undo facts and reward/daily-wallet events, then request host sync. Failed writes
+publish neither. Entity delivery has its own status: it does not turn a durable
+record save into a failed save. A failed refresh clears the displayed snapshot
+and blocks further writes until a successful read, while preserving the success
+of an already durable receipt. Events and sync requests currently rely on the
+embedding host; this does not implement login or the complete original embedding
+protocol.
