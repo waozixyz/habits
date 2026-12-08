@@ -9,8 +9,8 @@
 .entry-controls input { flex-shrink:1; }
 .entry-actions { flex-wrap:wrap; margin-top:16px; }
 .entry-muted { color:var(--muted); }
-#count-dialog .day-count { font-size:48px; font-weight:700; text-align:center; margin:12px 0; }
+#count-dialog .day-count { font-size: var(--mui-font-48); font-weight:700; text-align:center; margin:12px 0; }
 .count-actions { margin:12px 0; }
-.count-actions button { height:56px; font-size:24px; }
+.count-actions button { height:56px; font-size: var(--mui-font-24); }
 #count-entries,#count-sessions,#count-done { width:100%; margin-top:12px; }
 .entry-value { font-weight:700; }

@@ -1,5 +1,5 @@
 .linked-group { margin:12px 0; padding:16px; border:1px solid var(--mui-divider); border-radius:14px; background:var(--card); }
-.linked-group h2 { margin:0 0 8px; font-size:18px; }
+.linked-group h2 { margin:0 0 8px; font-size: var(--mui-font-18); }
 .linked-session + .linked-session { border-top:1px solid var(--mui-divider); margin-top:12px; padding-top:12px; }
 .session-heading,.session-round,.round-actions,.round-editor { display:flex; align-items:center; gap:8px; }
 .session-heading p,.session-round p { margin:0; }
