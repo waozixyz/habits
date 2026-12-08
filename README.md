@@ -31,7 +31,7 @@ semantics, ten languages, public host endpoints and account isolation.
 
 | Area | Required behavior | Port status |
 | --- | --- | --- |
-| Navigation | Overview, history, global and per-habit statistics, shop, guide, profile | Overview, details, global/per-habit statistics, shop, guide screens and a language dropdown exist; local profile uses the separate Entity app; full account flows pending |
+| Navigation | Overview, history, global and per-habit statistics, shop, guide, profile | Overview, details, global/per-habit statistics, shop, a manual guide and a language dropdown exist; local profile uses the separate Entity app; automatic guide coachmarks and full account flows pending |
 | Habit list | Calendar/weekly views, history paging, reorder, resize columns, deactivate/reactivate, planned/completed/running marks | Responsive four-to-seven-day overview, badges, expansion and conditional inactive section; saved pointer/keyboard name-column resize; monthly history calendar, daily history loading in original 31-day increments up to 36,500 days, dated schedules, recorded/running marks and pause/resume; captured mouse/pen reorder, touch hold-to-reorder and early-motion scrolling, edge autoscroll, inactive-area deactivation/reactivation and Alt+Arrow reordering |
 | Habit editor | Description, colors/icons, difficulty/custom coins, counter targets, reminders, deactivation and deletion | Modular editor, original 12-color/84-icon pickers with responsive expansion, four difficulty choices, custom rates, mutually exclusive counter/span tracking, target stepping, reminder setting and confirmed deletion; native/browser dropdowns for recurrence, month mode, answer type, goal and reminder; notifications and fixed footer pending |
 | Schedules | Daily/weekly/monthly/yearly/formula/none, every-N, month days, last day, nth weekday, schedule history | Recurrence/formula module, normalization and dated history; all six modes have editor controls |
@@ -41,7 +41,7 @@ semantics, ten languages, public host endpoints and account isolation.
 | Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Local profile, identity and picture editing use `../entity`; optional owner/server-scoped store, durable outbox, original six-collection encoding and encryption, complete-download staging and atomic incoming reconciliation implemented; optional records/account/events/links/sync host adapters with owner-scoped drafts; login, authenticated transport and database migration pending |
 | UI platform | Full text editing, input attributes and types, clipboard/IME, scrolling, dialogs, icons, accessibility | Partial; host work in progress |
 | Locales | All original strings in English, German, Spanish, Czech, French, Portuguese, Russian, Japanese, Korean and Chinese | All 285 original catalog keys restored verbatim in ten languages, alongside current screen strings; original achievement catalogs retained |
-| Embedding | Existing host endpoint contracts, standalone and embedded operation with identical records | Explicit standalone/embedded entries, typed records/account/events/links/sync providers and original endpoint adapters implemented; original frame/save/back/leave host protocol pending |
+| Embedding | Existing host endpoint contracts, standalone and embedded operation with identical records | Explicit standalone/embedded entries, typed records/account/events/links/sync providers, original endpoint adapters and lifecycle request/reply handling implemented; integration with authenticated embedding hosts pending |
 
 Equivalent legacy comparisons start after the same behavior and data workloads pass on both apps.
 Use the same physical host/device, build mode, dataset, fonts and interaction
@@ -237,7 +237,7 @@ provider is required. Other providers remain optional; their absence reports
 unavailability. No guest store or transport substitutes for a failed host.
 
 `host/` separates provider contracts, wire codecs, endpoint calls, coin events,
-account/sync state and view reset. Changing owners replaces the records and link
+account/sync state, lifecycle requests and view reset. Changing owners replaces the records and link
 snapshots, reloads that owner's locale and cancels drafts, drags and dialogs.
 Editor, entry, reward and column-resize writes retain their starting owner.
 Reentrant provider calls cannot restore a previous owner. A failed read of a
@@ -251,5 +251,26 @@ publish neither. Entity delivery has its own status: it does not turn a durable
 record save into a failed save. A failed refresh clears the displayed snapshot
 and blocks further writes until a successful read, while preserving the success
 of an already durable receipt. Events and sync requests currently rely on the
-embedding host; this does not implement login or the complete original embedding
-protocol.
+embedding host; this does not implement login or authenticated transport.
+
+Embedding hosts call `handleRequest({mode, language?, command?})` from
+`embedded.tsx` and render `<App/>` inside their own window. The optional shared
+`modules/app/protocol.ts` supplies `modes`: identify 1, frame 2, command 3, Save 4
+and Back 5. Identification returns `inbe.habits`, its original name/icon metadata,
+minimum API 1 and protocol `0x41505031`, without contacting services. Frame refreshes
+the selected host, then applies its requested locale and consumes a pending
+`leave`/`stay` reply once. Save returns `saved`/`failed`; Back returns
+`handled`/`unhandled`. Host refreshes are explicit, with no background timer.
+
+The `leave` command returns `leave` immediately for a clean editor or `pending`
+while the controlled confirmation offers Save, Discard and Keep editing. Failed
+validation or writes retain the draft and produce `stay`; a successful save or
+discard produces `leave` on the next frame. Switching owners invalidates the old
+confirmation and reply. Save and discard return to the overview, matching the
+original app. `navigation/` owns leave decisions and the Back order for guides,
+notices, dialogs, linked-round editing, habit editing and screens. Escape and
+Android Back use that same navigation after top-layer dismissal.
+
+Production commands `help:page`, `web:open`, `web:can-suspend` and first-day
+coordinates retain their original semantics. Test-only screenshot seed commands
+are not application features and are not included in the port.

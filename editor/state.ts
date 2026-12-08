@@ -11,6 +11,7 @@ import { changesBetween } from "../habit/changes";
 import { trim,equalIgnoringCase,integer } from "../../../modules/text/ascii";
 import { goalFields,goalNumber,validGoal } from "./goals";
 import type { GoalFields } from "./goals";
+import {overview} from "../navigation/overview";
 
 let draftOwner=-1;
 
@@ -24,6 +25,7 @@ export const editor = {
   goalFields:signal<GoalDrafts>({span:goalFields("span",5,defaultGoal(5))}),
 };
 function draftText(): string {return JSON.stringify({habit:editor.draft.value,rule:editor.rule.value,target:editor.target.value,coins:editor.coins.value,reminder:editor.reminder.value,goals:editor.goalFields.value});}
+export function hasUnsaved():boolean {return draftOwner===recordOwner.value && state.screen.value==="editor" && draftText()!==editor.baseline.value;}
 export function editHabit(id:string) {
   draftOwner=recordOwner.value;
   const existing=findHabit(id);
@@ -141,10 +143,10 @@ export function save(): boolean {
   rows.changes=changesBetween(before,value,at,()=>newId("change"));
   rows.habits.push(value);
   if (!commit(rows,draftOwner)) {editor.error.value="results_write_failed";return false;}
-  state.openId.value=value.id;state.screen.value="habit";return true;
+  overview();return true;
 }
 export function cancel() {
-  if (draftText()!==editor.baseline.value) state.dialog.value="unsaved";
+  if (hasUnsaved()) state.dialog.value="unsaved";
   else discard();
 }
-export function discard() {state.dialog.value="";state.screen.value=editor.before.value ? "habit" : "overview";}
+export function discard() {overview();}

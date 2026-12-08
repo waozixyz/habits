@@ -9,6 +9,7 @@ import {historyDays} from "../history/state";
 import {measurementSelection} from "../statistics/measurement-state";
 import {newHabit} from "../data/defaults";
 import {today} from "../../../modules/time/time";
+import {resetGuide} from "../guide/state";
 
 export function restoreView() {
   state.screen.value="overview";state.openId.value="";state.expandedId.value="";state.showInactive.value=false;
@@ -18,5 +19,5 @@ export function restoreView() {
   resetForm();entry.value=emptyEntry();entryStart.value="";entryEnd.value="";entryError.value=false;resetTimeFields();
   cancelRound();previewNameWidth.value=0;historyDays.value=31;measurementSelection.value={id:"",index:-1};
   editor.draft.value=newHabit("","",0);editor.before.value="";editor.baseline.value="";editor.error.value="";
-  restorePreferences();
+  resetGuide();restorePreferences();
 }

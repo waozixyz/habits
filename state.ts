@@ -23,3 +23,12 @@ export function storeNumber(target:Signal<number>,key:string,value:number) {
 export function restorePreferences() {
   state.locale.value=localeIndex();state.guideSeen.value=setting("habits_guide_seen")==="1" ? 1 : 0;
 }
+export function setLocale(code:string) {
+  let index=0;
+  for(let i=0;i<languageCodes.length;i++) if(languageCodes[i]===code) index=i;
+  state.locale.value=index;
+}
+export function setGuideSeen():boolean {
+  if(!setSetting("habits_guide_seen","1")) return false;
+  state.guideSeen.value=1;return true;
+}

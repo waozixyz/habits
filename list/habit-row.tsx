@@ -36,7 +36,7 @@ export function HabitRow(props:{habit:()=>HabitRecord}) {
         <HabitBadge habit={props.habit} size={34}/>
         <p when={layout().names}>{props.habit().name}</p>
       </button>
-      {offsets.map(offset=><div className="day-column" width={layout().dayWidth} key={`day-${offset}`} when={offset<layout().days}>
+      {offsets.map(offset=><div id={`habit-cell-${props.habit().id}-${offset}`} className="day-column" width={layout().dayWidth} key={`day-${offset}`} when={offset<layout().days}>
         <button className="day-dot" when={shown(props.habit(),offset)}
           width={Math.min(28,Math.max(18,Math.floor(layout().dayWidth*.6)))} height={Math.min(28,Math.max(18,Math.floor(layout().dayWidth*.6)))}
           bg={complete(props.habit().id,ago(offset)) ? habitColor(props.habit()) : "#ffffff"}
