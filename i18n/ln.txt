@@ -1,0 +1,314 @@
+guide_title|Mokambi ya motambwisi
+back_button|Kozonga sima
+next_button|Na sima
+done_button|Esalemi
+overview_title|Botali ya mozindo
+today_label|Lelo oyo
+shop_title|Magazini ya magazini
+add_habit|Bakisa momeseno
+name_label|Nkombo
+diff_easy|Ezali pete
+diff_medium|Moyen ya monene
+diff_hard|Ezali mpasi
+diff_very_hard|Ezali mpasi mingi
+kind_count|Motángo ya bato
+kind_yes_no|Ee to te
+goal_label|Malamu ntango
+goal_invalid|Kotisa mokano moko ya malamu. Salelá bangonga:miniti mpo na bantango mpe bolai.
+streak_label|Koleka na nzela
+last_30_days|Mikolo 30 oyo eleki
+deactivate_button|Kosilisa mosala
+activate_button|Kosala mosala
+rewards_title|Ba mbano
+price_label|Ntalo ya motuya
+buy_button|Kosomba
+claim_button|Bosengi ya likambo
+claimed_label|Esengami
+kind_label|Boboto
+add_button|Bakisa
+language_label|Monoko ya koloba
+cancel_button|Kolongolama
+clear_button|Ezali polele
+close_button|Kokanga
+delete_button|Kolongola
+discard_button|Kobwaka
+exercise_astral_projection|Bokeli ya astral
+exercise_meditation|Komanyola
+exercise_patterns|Ndenge ya kopema
+exercise_sun_salutation|Kopesa mbote na moi
+exercise_tai_chi|Tai Chi ya bato
+exercise_wim_hof|Kopema ya Wim Hof
+exercise_workout|Kosala ngalasisi ya miniti 7
+answer_as|Eyano lokola
+answer_no|No
+answer_number|Motango
+answer_text|Mokanda ya kokoma
+answer_time|Ntango ya ntango
+answer_yes|Ee
+answer_yes_no|Ee to te
+change_coins|Biloko ya bibende: %s » %s
+change_color|Langi ebongwanaki
+change_created|Ekelami
+change_deleted|Elongolami
+change_description|Bolimbisi ebongwanaki
+change_difficulty|Mokakatano: %s » %s
+change_icon|Icon ebongwanaki
+change_name|Ebongwani nkombo: %s » %s
+change_paused|Kopema mwa moke
+change_practices|Mimeseno ya boyokani ebongwanaki
+change_question_added|Motuna mobakisami: %s
+change_question_answer|%s: eyano lokola %s » %s
+change_question_goal|%s: malamu tango %s » %s
+change_question_removed|Motuna elongolami: %s
+change_question_words|Motuna oyo ezongisami na maloba: %s » %s
+change_reminder|Bokundoli: %s » %s
+change_resumed|Ebandi lisusu
+change_schedule|Manaka ya manaka ebongwanaki
+change_span_goal|Epanzani malamu ntango %s » %s
+change_tracking|Bolandi: %s » %s
+changes_title|Mbongwana
+coins_per_occurrence|Ba mbongo ya bibende na likambo moko
+coins_signed_hint|Ba valeurs négatives elongolaka mbongo ya bibende; 0 epesi moko te.
+color_label|Langi ya langi
+counter_mode|Mode ya compteur
+counter_target|Mokano ya mokolo na mokolo
+create_button|Kokela momeseno
+custom_coins|Ba mbongo ya bibende oyo esalemi na kolanda bamposa ya moto
+day_entries|Makambo oyo ekoti
+day_fri|Mokolo ya mitano
+day_mon|Mokolo ya mibale
+day_sat|Mokolo ya Samedi
+day_sun|Moi ya moi
+day_thu|Mokolo ya minei
+day_total_count_suffix| / motango mobimba %d
+day_tue|Mokolo ya mibale
+day_wed|Mokolo ya misato
+default_exercise_description|Silisa Entraînement ya 7 Minutes.
+default_exercise_name|Kosala ngalasisi
+default_meditation_description|Biteni ya kopema mpe komanyola.
+default_meditation_name|Komanyola
+default_name_format|Momeseno %d .
+default_yoga_description|Biteni ya komeka yoga.
+default_yoga_name|Yoga ya kosala
+delete_habit_button|Kolongola Momeseno
+delete_message|Kolongola momeseno oyo? Yango ekoki kozongisama nsima te.
+delete_title|Kolongola momeseno?
+description_label|Bolimbisi (ekoki kozala na bolingi) .
+details_title|Makambo ya mikemike
+difficulty_earns_easy|Azuaka 1⁄2 ya mbongo ya ebende mokolo na mokolo osali yango.
+difficulty_earns_hard|Azuaka 2 mbongo ya bibende mokolo na mokolo osali yango.
+difficulty_earns_medium|Azuaka 1 coin mokolo na mokolo osali yango.
+difficulty_earns_very_hard|Azuaka 3 mbongo ya bibende mokolo na mokolo osali yango.
+difficulty_easy|Ezali pete
+difficulty_hard|Ezali mpasi
+difficulty_label|Mokakatano
+difficulty_medium|Moyen ya monene
+difficulty_very_hard|Ezali mpasi mingi
+edit_title|Momeseno ya kobongisa
+empty_title|Mimeseno moko te esalemi
+entry_add|Bakisa bokoti
+every_day|Mikolo nyonso
+every_month|Sanza na sanza
+every_n_days|Mikolo nyonso %d
+every_n_months|Sanza nyonso %d
+every_n_weeks|Baposo nyonso %d
+every_n_years|Mbula nyonso %d
+every_week|Pɔsɔ nyonso
+every_year|Mbula na mbula
+focus_calendar|Manáka ya mokolo
+focus_week|Poso ya poso
+formula_hint|Momeseno yango ekanamaki na mikolo oyo formule ezali solo. Ba variables : days, weeks, months, years (lokola manaka etiamaki), weekday (lundi 1 kino dimanche 7), day, month, year, yearday, daysleft (etikali na sanza) mpe nth (oyo mokolo ya poso ya boye na sanza). Ba opérateurs: + - * / %, = != < > <= >=, and, or, not. Ndakisa: days % 3 = 0.
+formula_invalid|Formule oyo ekoki kotangama te.
+goal_above_average|Likolo ya mwayene na ngai
+goal_after|Nsima ya
+goal_and|mpe
+goal_any|Nyonso
+goal_at_least|Ata moke te
+goal_at_most|Na mingi
+goal_before|Liboso ya likambo
+goal_below_average|Na se ya moyenne na ngai
+goal_between|Kati na
+goal_earlier_than_average|Liboso koleka mwayene na ngai
+goal_later_than_average|Nsima koleka mwayene na ngai
+icon_label|Elembo ya likambo
+keep_editing|Koba kobongola makambo
+habit_link_diary|Bokotisi na mokanda ya mokolo na mokolo
+link_practices|Lien na
+link_practices_hint|Pona nini ekitisaka momesano oyo: momesano oyo esilaki, to mokolo oyo okomi na Journal.
+linked_practices_title|Mimeseno oyo ezali na boyokani
+load_more_button|Botia biloko mosusu
+mixed_practice_label|Momesano ya kosangisa
+month_1|Yanuali %d
+month_10|Ɔkɔtɔbɛ %d
+month_11|sanza ya zomi na moko %d
+month_12|Desɛmbɛ %d
+month_2|Febwali %d
+month_3|Mársi %d
+month_4|sanza ya minei %d
+month_5|Mai %d
+month_6|Yuni %d
+month_7|sanza ya nsambo %d
+month_8|sanza ya mwambe %d
+month_9|Sɛtɛ́mbɛ %d
+month_by_day|Na mikolo
+month_by_weekday|Na mokolo ya poso
+month_last_day|Mokolo ya suka ya sanza
+month_name_1|Yanuali
+month_name_10|Ɔkɔtɔbɛ
+month_name_11|sanza ya zomi na moko
+month_name_12|Desɛmbɛ ya zomi na mibale
+month_name_2|Febwali ya sanza ya mibale
+month_name_3|Mársi ya misato
+month_name_4|sanza ya minei
+month_name_5|Mai
+month_name_6|Yuni ya motoba
+month_name_7|Yuli
+month_name_8|sanza ya mwambe
+month_name_9|Sɛtɛ́mbɛ
+name_duplicate|Nkombo oyo esi esalemi.
+name_required|Tyá nkombo ya momeseno.
+new_button|+ Momeseno ya sika
+new_title|Momeseno ya sika
+question_add|Bakisa motuna
+question_placeholder|Motuna, ndakisa. Ntango nini nabandaki kolya?
+questions_label|Tuna tango nini esalemi
+reminder_label|Kundolisa ngai na
+reminder_off|Kolongolama
+reminder_title|Tango ya momesano
+repeat_formula|Formule ya mibeko
+repeat_none|Mikolo oyo etiamaki te
+routine_title|Manaka & bokundoli
+schedule_custom|Mimeseno ya momeseno
+session_total_count|Motango mobimba %d
+shop_add_button|Bakisa
+shop_add_title|Bakisa mbano
+shop_balance_label|mbongo ya bibende oyo esengeli kobimisa
+shop_borrow_label|Kodefa kino
+shop_buy_button|Kosomba
+shop_buy_left|Ba mbongo ya bibende oyo etikali sima: %s
+shop_buy_title|Somba mbano oyo?
+shop_daily_claim|Bosengi +%s
+shop_daily_claimed|Esengami lelo. Bozonga lobi.
+shop_daily_title|Libonza ya mokolo na mokolo
+shop_edit_title|Bobongola mbano
+shop_empty|Mbano moko te naino. Bakisa eloko oyo osepelaka na yango mpe pesá yango motuya.
+shop_name_placeholder|Eloko oyo osepelaka na yango
+shop_price_label|Ntalo ya motuya
+shop_rewards_title|Mbano na yo
+shop_stats_empty|Somba mbano mpo na kobanda lisolo na yo ya kosomba.
+shop_stats_last|Esombami mpo na mbala ya nsuka: %s
+shop_stats_month|Mikolo 30 oyo eleki
+shop_stats_purchases|Kosomba biloko
+shop_stats_spent|Ba mbongo ya bibende oyo esalemi
+shop_stats_title|Mituya ya bosombi
+shop_stats_week|Mikolo 7 oyo eleki
+shop_subtitle|Misala na mbongo ya bibende oyo mimeseno na yo ezwa
+span_end|Nsuka
+span_end_now|Suka sikoyo
+span_goal_any|Bolai nyonso
+span_goal_longer|Molai koleka mwayene na ngai
+span_goal_shorter|Mokuse koleka mwayene na ngai
+span_mode|Meka kobanda tii na suka
+span_running|kopota mbangu
+span_start|Kobanda
+statistics_title|Mituya ya bato
+stats_all_habits|Mimeseno nyonso
+stats_answered|Epesamaki eyano
+stats_answers_title|Biyano, mikolo 30 oyo eleki
+stats_average|Moyenne ya moyenne
+stats_best_hold|Kosimba malamu koleka
+stats_best_streak|Molongo ya malamu koleka
+stats_current_streak|Molongo ya lelo
+stats_daily_completions|Bosilisi ya mokolo na mokolo
+stats_day_plural|%d mikolo
+stats_day_singular|%d mokolo
+stats_ended|Esili
+stats_last_30_days|Mikolo 30 oyo eleki
+stats_longest|Molai koleka
+stats_metric_trends|Ba mesures, ewumela mikolo 30
+stats_mood_average|Mwayene ya ezalela ya makanisi
+stats_mood_checkins|Kokɔta na ndako
+stats_mood_title|Ezalela ya makanisi nsima ya komeka
+stats_no_rounds_month|Ba tours te na sanza ya suka
+stats_no_rounds_week|Ba tours te na poso oyo eleki
+stats_on_target|Na cible
+stats_point_off_target|libanda ya cible: %s
+stats_point_on_target|na cible: %s
+stats_practice_time|Ntango ya komeka
+stats_spans_title|Ba spans, eumelaka mikolo 30
+stats_started|Ebandaki
+stats_time_range|Ya liboso - ya sika
+stats_total|Motango mobimba
+stats_total_hold|Bokangami mobimba
+stats_weekday_pattern|Motindo ya mokolo ya poso
+stats_wim_hof_hold_rounds|Wim Hof kosimba ba tour
+tracking_check|Tyá elembo na mokolo
+tracking_count|Kotanga na %d .
+tracking_hint|Mimeseno mpe motango oyo ekangami
+tracking_span|Kobanda tii na suka
+tracking_title|Ba options ya kolandela
+unit_hours|h
+unit_minutes|m
+unsaved_message|Bomba mbongwana na yo na momesano oyo yambo ya kokende?
+unsaved_title|Mbongwana oyo ebombami te
+week_fifth|Ya mitano
+week_first|Ya liboso
+week_fourth|Ya minei
+week_last|Ya nsuka
+week_of_month_label|Poso ya sanza
+week_second|Ya mibale
+week_third|Ya misato
+deactivated_hint|Benda momesano moko awa mpo na kosala ete ezala na mosala te, to likolo na mimeseno na yo mpo na kosala ete ezala lisusu na mosala.
+done_count_label|%d / %d mimeseno esalemi
+guide_coins|Momeseno nyonso oyo osilisaka epesaka yo mbongo ya bibende, mpe oyo ya makasi mingi ezwaka mbongo mingi. Tap na magasin po o dépenser bango na ba recompenses oyo oponi yo moko!
+guide_meditation_edit|Na Bobongisi, okoki kobongola nkombo, elembo, langi mpe manaka, mimeseno ya boyokani, mpe kopona nini okolanda: motango, span uta ebandeli kino nsuka, to mituna.
+guide_meditation_session_data|Tango osilisi momesano oyo ekangami, mokolo na yango etondisaka yango moko. Finá mokolo oyo etondi na ntango nyonso mpo na komona biteni na yango mpe biyano na yango.
+guide_meditation_statistics|Statistiques elakisaka ndenge ozali kokola: ba streaks na yo, mikolo na yo 30 ya suka, mpe nini biyano na yo, ba spans mpe ba pratiques ebakisi.
+guide_meditation_views|Yango efungolaka lisolo ya momesano, poso na poso to lokola manaka, mpo ete okoka kotala sima mpe kotondisa mokolo nyonso.
+guide_overview_grid|Cercle moko na moko ezali mokolo moko. Finá yango mpo na kotala mokolo ya konje, to mpo na kotánga, koyanola na mituna, to kobanda mpe kosukisa span moko. Finá momeseno moko mpo na koyeba makambo mosusu, to bendá yango mpo na kozongisa yango molɔngɔ to kokende na yango na Inactive.
+guide_overview_progress|Awa nazali kobatela motango ya mimeseno ya lelo mpe boni bosali. Talá ndenge bar etondi ntango ozali kokende!
+inactive_section|Mimeseno ya kosala te (%d) .
+shop_button|Magazini ya magazini
+today|Lelo oyo
+no_sessions|Ba sessions te
+practice_home_repetitions|%d ba reps
+profile_progress_title|Mosala ya kosala
+results_metric_seconds|%ds
+results_rounds|%d ba tour
+review_count|Motángo ya bato
+reward_icon_bubble_tea|Ti ya bulle
+reward_icon_candle|Bougie ya spa
+reward_icon_chocolate|Barre ya chocolat
+stats_hourly_title|Mosala na ngonga
+stats_hourly_empty|Ba ngonga ya mboka moko te ekomami na mikolo 30 oyo eleki.
+reward_icon_coffee|Kafe / caféine
+reward_icon_energy_drink|Masanga ya makasi
+reward_icon_soda|Soda oyo ezali na kati
+round_number_label|Bozindo %d .
+save_button|Bomba
+session_count_plural|%d ba sessions
+session_count_singular|%d likita
+session_resize_button|Kobongola bonene
+skip_button|Koleka
+statistics_day_offset_label|%dd
+statistics_now_label|Sikawa
+sun_salutation_seconds_per_breath|%d s / mpema
+tab_habits|Mimeseno
+toggle_off|KOBONGISA
+toggle_on|LILOBA YA LIBOSO
+results_write_failed|Ekoki kobomba mbongwana te. Svp meka lisusu.
+links_unavailable|Misala oyo ezali na boyokani ezali te
+records_unavailable|Ba dossiers ya mimeseno ezali te
+practice_start_button|Kobanda Momeseno
+tutorial_step_progress|Etape %d ya %d .
+entity_profile|Profil ya entité
+entity_unavailable|Entité ezali te.
+entity_open_failed|Ekokaki te kofungola profil ya Entité.
+sync_unavailable|Sync ya momesano ezali te
+start_failed|Ekokaki te kobanda Mimeseno.
+stats_trend_keyboard|Salelá ←/→ mpo na ba points mpe ↑/↓ mpo na ba mesures.
+default_reading_name|Tanga
+default_walking_name|Kotambola na makolo
+default_water_name|Komela mai
+default_stretching_name|Kotandama na nzoto
+resize_habit_column|Kobongola bonene ya colonne ya momesano

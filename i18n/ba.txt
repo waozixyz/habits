@@ -1,0 +1,314 @@
+guide_title|Ҡулланма
+back_button|Артҡа
+next_button|Артабан
+done_button|Эшләнде
+overview_title|Обзор
+today_label|Бөгөн
+shop_title|Магазин
+add_habit|Ғәҙәт өҫтәү
+name_label|Исем
+diff_easy|Еңел
+diff_medium|Урта
+diff_hard|Ҡаты
+diff_very_hard|Бик ауыр
+kind_count|Һан
+kind_yes_no|Эйе йәки юҡ
+goal_label|Яҡшы ҡасан
+goal_invalid|Дөрөҫ маҡсат индереү. Сәғәт ҡулланыу:ваҡыт һәм оҙонлоҡ өсөн минут.
+streak_label|Һыҙыҡ
+last_30_days|Һуңғы 30 көн
+deactivate_button|Һүндерергә
+activate_button|Әүҙемләштереү
+rewards_title|Бүләктәр
+price_label|Хаҡы
+buy_button|Һатып алыу
+claim_button|Дәғүә
+claimed_label|Дәғүә ителә
+kind_label|Яҡшы
+add_button|Өҫтәү
+language_label|Тел
+cancel_button|Отмена
+clear_button|Асыҡ
+close_button|Ябыу
+delete_button|Юйырға
+discard_button|Ташларға
+exercise_astral_projection|Астраль проекция
+exercise_meditation|Медитация
+exercise_patterns|Тын алыу ҡағиҙәләре
+exercise_sun_salutation|Ҡояшҡа сәләм биреү
+exercise_tai_chi|Тайцзи
+exercise_wim_hof|Вим Хоф Тын алыу
+exercise_workout|7 минутлыҡ күнекмә
+answer_as|Яуап бирегеҙ.
+answer_no|Юҡ
+answer_number|1-се һан.
+answer_text|Текст
+answer_time|Ваҡыт
+answer_yes|Эйе
+answer_yes_no|Эйе йәки юҡ
+change_coins|Тәңкәләр: %s » %s
+change_color|Төҫө үҙгәрҙе
+change_created|Яһалдырылған
+change_deleted|Юйылған
+change_description|Тасуирлама үҙгәртелде
+change_difficulty|Ҡатмарлылыҡ: %s » %s
+change_icon|Иконка үҙгәртелде
+change_name|Исеме үҙгәртелде: %s » %s
+change_paused|Пауза
+change_practices|Бәйләнешле практика үҙгәрҙе
+change_question_added|Һорау өҫтәлде: %s
+change_question_answer|%s: ответ как %s » %s
+change_question_goal|%s: яҡшы, ҡасан %s » %s
+change_question_removed|Һорау юйылды: %s
+change_question_words|Һорау яңынан яҙылған: %s » %s
+change_reminder|Иҫкәртеү: %s » %s
+change_resumed|Яңынан башланды
+change_schedule|График үҙгәртелде
+change_span_goal|Спанс яҡшы ҡасан %s » %s
+change_tracking|Күҙәтеү: %s » %s
+changes_title|Үҙгәрештәр
+coins_per_occurrence|Тәңкәләр бер осраҡ
+coins_signed_hint|Тиҫкәре ҡиммәттәр тәңкәләрҙе өҫтәп ала; 0 бер ниндәй ҙә бирмәй.
+color_label|Төҫ
+counter_mode|Иҫәпләү режимы
+counter_target|Көндәлек маҡсат
+create_button|Ғәҙәт булдырыу
+custom_coins|Ҡулланыусылар өсөн тәңкәләр
+day_entries|Яҙмалар
+day_fri|йома
+day_mon|дүшәмбе
+day_sat|шәмбе
+day_sun|Ҡояш
+day_thu|Чт
+day_total_count_suffix| / дөйөм %d
+day_tue|вт
+day_wed|Ср
+default_exercise_description|минутлыҡ тренировканы тамамлағыҙ.
+default_exercise_name|Күнегеү
+default_meditation_description|Тын алыу һәм медитация сеанстары.
+default_meditation_name|Медитация
+default_name_format|Ғәҙәт %d
+default_yoga_description|Йога менән шөғөлләнергә.
+default_yoga_name|Йога
+delete_habit_button|Ғәҙәтте юйыу
+delete_message|Был ғәҙәтте юйырға? Быны кире ҡайтарып булмай.
+delete_title|Юйырға ғәҙәт?
+description_label|Тасуирлама (теләк буйынса)
+details_title|Ентекле мәғлүмәт
+difficulty_earns_easy|Һеҙ уны эшләгән көн һайын 1⁄2 тәңкә эшләй.
+difficulty_earns_hard|Һеҙ уны эшләгән көн һайын 2 тәңкә эшләй.
+difficulty_earns_medium|Һеҙ уны эшләгән көн һайын 1 тәңкә эшләй.
+difficulty_earns_very_hard|Һеҙ уны эшләгән көн һайын 3 тәңкә эшләй.
+difficulty_easy|Еңел
+difficulty_hard|Ҡаты
+difficulty_label|Ҡатмарлылыҡ
+difficulty_medium|Урта
+difficulty_very_hard|Бик ауыр
+edit_title|Ғәҙәтте мөхәррирләү
+empty_title|Ғәҙәттәр булдырылмаған
+entry_add|Яҙма өҫтәү
+every_day|Һәр көн .
+every_month|Ай һайын .
+every_n_days|Һәр %d көн
+every_n_months|Һәр %d ай
+every_n_weeks|Һәр %d аҙна
+every_n_years|Һәр %d йыл
+every_week|Һәр аҙна
+every_year|Йыл һайын .
+focus_calendar|Календарь
+focus_week|Аҙна
+formula_hint|Ғәҙәт формула дөрөҫ булған көндәрҙә планлаштырыла. Үҙгәртеүселәр: days, weeks, months, years (график ҡуйылғандан бирле), weekday (1-се дүшәмбенән 7-се йәкшәмбегә тиклем), day, month, year, yearday, daysleft (айҙа ҡалды) һәм nth (айҙа шундай эш көнө). Операторы: + - * / %, = != < > <= >=, and, or, not. Миҫал: days % 3 = 0.
+formula_invalid|Был формуланы уҡып булмай.
+goal_above_average|Минең уртаса күрһәткестән юғарыраҡ
+goal_after|Һуң.
+goal_and|һәм
+goal_any|Теләһә ниндәй
+goal_at_least|Кәмендә
+goal_at_most|Иң күбе
+goal_before|1990 йылға тиклем.
+goal_below_average|Минең уртаса күрһәткестән түбәнерәк
+goal_between|Араһында
+goal_earlier_than_average|Минең уртаса һандан алдараҡ
+goal_later_than_average|Минең уртаса һандан һуңыраҡ
+icon_label|Иконка
+keep_editing|Мөхәррирләүҙе дауам итегеҙ
+habit_link_diary|Көндәлеккә яҙыу
+link_practices|Һылтанма
+link_practices_hint|Һайлау нимә тикшерә был ғәҙәт: әҙер практика, йәки көн һеҙ яҙаһығыҙ Көндәлек.
+linked_practices_title|Бәйләнешле практика
+load_more_button|Күберәк йөкләү
+mixed_practice_label|Ҡатнаш практика
+month_1|Ғинуар %d
+month_10|Октябрь %d
+month_11|Ноябрь %d
+month_12|Декабрь %d
+month_2|февраль %d
+month_3|Март %d
+month_4|Апрель %d
+month_5|Май %d
+month_6|Июнь %d
+month_7|Июль %d
+month_8|Август %d
+month_9|Сентябрь %d
+month_by_day|Көндәрҙә .
+month_by_weekday|Эш көнөндә
+month_last_day|Айҙың һуңғы көнө .
+month_name_1|2014 йылдың ғинуары.
+month_name_10|Октябрь
+month_name_11|Ноябрь
+month_name_12|Декабрь
+month_name_2|Февраль
+month_name_3|Март
+month_name_4|Апрель
+month_name_5|Май
+month_name_6|Июнь
+month_name_7|Июль
+month_name_8|Август
+month_name_9|Сентябрь
+name_duplicate|Был исем инде ҡулланыла.
+name_required|Ғәҙәт исемен индерегеҙ.
+new_button|+ Яңы ғәҙәт
+new_title|Яңы ғәҙәт
+question_add|Һорау өҫтәү
+question_placeholder|Һорау, мәҫ. Мин ҡасан ашай башланым?
+questions_label|Ҡасан эшләнгәнен һорағыҙ
+reminder_label|Иҫегеҙгә төшөрөгөҙ.
+reminder_off|Һүндерелгән
+reminder_title|Ғәҙәт өсөн ваҡыт
+repeat_formula|Формула
+repeat_none|Билдәләнгән көндәр юҡ
+routine_title|График һәм иҫкәртмә
+schedule_custom|Ҡулланыусы
+session_total_count|Дөйөм һаны %d
+shop_add_button|Өҫтәү
+shop_add_title|Сауап өҫтәү
+shop_balance_label|тәңкәләр сарыф итергә
+shop_borrow_label|тиклем бурысҡа алырға.
+shop_buy_button|Һатып алыу
+shop_buy_left|Һуңынан ҡалған тәңкәләр: %s
+shop_buy_title|Был сауапты һатып алырға?
+shop_daily_claim|Дәғүә +%s
+shop_daily_claimed|Бөгөн дәғүә ителә. Иртәгә ҡайт.
+shop_daily_title|Көндәлек сауап
+shop_edit_title|Үҙгәртергә бүләк
+shop_empty|Әлегә бүләктәр юҡ. Үҙегеҙгә оҡшаған нәмәне өҫтәп, хаҡ ҡуйығыҙ.
+shop_name_placeholder|Һеҙгә оҡшаған нәмә
+shop_price_label|Хаҡы
+shop_rewards_title|Һеҙҙең сауаптар
+shop_stats_empty|Һатып алыу өсөн бүләк башлай һеҙҙең һатып алыу тарихы.
+shop_stats_last|Һуңғы тапҡыр һатып алынған: %s
+shop_stats_month|Һуңғы 30 көн
+shop_stats_purchases|Һатып алыуҙар
+shop_stats_spent|Тәңкәләр тотонолған
+shop_stats_title|Һатып алыу статистикаһы
+shop_stats_week|Һуңғы 7 көн
+shop_subtitle|Үҙегеҙҙе ғәҙәттәрегеҙ эшләгән тәңкәләр менән дауалағыҙ
+span_end|Аҙағы
+span_end_now|Хәҙер үк тамамлана
+span_goal_any|Теләһә ниндәй оҙонлоҡ
+span_goal_longer|Минең уртаса һандан оҙонораҡ
+span_goal_shorter|Минең уртасанан ҡыҫҡараҡ
+span_mode|Сара башынан аҙағына тиклем
+span_running|йүгерә
+span_start|Башланғыс
+statistics_title|Статистика
+stats_all_habits|Бөтә ғәҙәттәр
+stats_answered|Яуап бирелде
+stats_answers_title|Яуаптар, һуңғы 30 көн
+stats_average|Уртаса
+stats_best_hold|Иң яҡшы тотоу
+stats_best_streak|Иң яҡшы һыҙат
+stats_current_streak|Ағымдағы һыҙыҡ
+stats_daily_completions|Көндәлек тамамлауҙар
+stats_day_plural|%d көн
+stats_day_singular|%d көн
+stats_ended|Тамамланды
+stats_last_30_days|Һуңғы 30 көн
+stats_longest|Иң оҙоно
+stats_metric_trends|Үлсәүҙәр, һуңғы 30 көн
+stats_mood_average|Уртаса кәйеф
+stats_mood_checkins|Ҡабул итеүҙәр
+stats_mood_title|Практиканан һуң кәйеф
+stats_no_rounds_month|Һуңғы айҙа турҙар юҡ
+stats_no_rounds_week|Һуңғы аҙнала турҙар юҡ
+stats_on_target|Маҡсат буйынса
+stats_point_off_target|маҡсаттан ситтә: %s
+stats_point_on_target|маҡсат буйынса: %s
+stats_practice_time|Практика ваҡыты
+stats_spans_title|Һуңғы 30 көн
+stats_started|Башланды
+stats_time_range|Иң иртә - һуңғы
+stats_total|Дөйөм
+stats_total_hold|Дөйөм тотоу
+stats_weekday_pattern|Аҙна көнө ҡалыбы
+stats_wim_hof_hold_rounds|Вим Хоф раундтар үткәрә
+tracking_check|Көндө билдәләү .
+tracking_count|%d тиклем һанау
+tracking_hint|Бәйләнгән практика һәм иҫәптәр
+tracking_span|Баштан аҙағына тиклем
+tracking_title|Күҙәтеү варианттары
+unit_hours|һ
+unit_minutes|м
+unsaved_message|Һаҡлау һеҙҙең үҙгәрештәр был ғәҙәт ҡалдырыр алдынан?
+unsaved_title|Һаҡланмаған үҙгәрештәр
+week_fifth|Бишенсе
+week_first|Беренсе
+week_fourth|Дүртенсе
+week_last|Һуңғы
+week_of_month_label|Ай аҙнаһы .
+week_second|Икенсе
+week_third|Өсөнсө
+deactivated_hint|Ғәҙәтте бында һөйрәп, уны әүҙем булмаған итеү өсөн, йәки һеҙҙең ғәҙәттәргә тиклем, уны яңынан әүҙем итеү өсөн.
+done_count_label|%d / %d ғәҙәттәре эшләнгән
+guide_coins|Һеҙ тамамлаған һәр ғәҙәт һеҙгә тәңкәләр эшләй, ә ауырыраҡтары күберәк эшләй. Магазинға ҡағыла, уларҙы сарыф итеү өсөн бүләктәр һеҙ үҙегеҙ һайлай!
+guide_meditation_edit|Мөхәррирләү, һеҙ үҙгәртә аласыз исем, иконка, төҫ һәм график, һылтанма практика, һәм һайлау, нимә күҙәтеп: иҫәп, span башынан аҙағына тиклем, йәки һорауҙар.
+guide_meditation_session_data|Һеҙ бәйле практика тамамлағанда, уның көнө үҙенән-үҙе тултырыла. Ҡағыла тултырылған көн теләһә ниндәй ваҡытта уның сеанстарын һәм яуаптарын күрергә.
+guide_meditation_statistics|Статистика күрһәтә, нисек һеҙ үҫә: һеҙҙең һыҙаттар, һеҙҙең һуңғы 30 көн, һәм һеҙҙең яуаптар, spans һәм практика өҫтәй.
+guide_meditation_views|Был ғәҙәт тарихын аса, аҙнанан-аҙнаға йәки календарь булараҡ, шуға күрә һеҙ артҡа ҡарап, теләһә ниндәй көндө тултырырға мөмкин.
+guide_overview_grid|Һәр түңәрәк – бер көн. Ял көнөн тикшерергә йәки иҫәпләргә, һорауҙарға яуап бирергә йәки span башлау һәм тамамлау өсөн уны ҡағығыҙ. Ғәҙәткә ҡағыла, күберәк өсөн, йәки уны һөйрәп, уны үҙгәртеп тәртипкә килтерергә йәки уны күсерергә Неактивный.
+guide_overview_progress|Бында мин бөгөнгө ғәҙәттәрегеҙҙе һәм һеҙ күпме эшләгәнегеҙҙе иҫәпкә алам. Һеҙ барғанда бар тулыуын күҙәтегеҙ!
+inactive_section|Әүҙем булмаған ғәҙәттәр (%d)
+shop_button|Магазин
+today|Бөгөн
+no_sessions|Сессиялар юҡ
+practice_home_repetitions|%d ҡабатлау
+profile_progress_title|Эш.
+results_metric_seconds|%dс
+results_rounds|%d тур
+review_count|Һан
+reward_icon_bubble_tea|Күбекле сәй
+reward_icon_candle|Спа шәм
+reward_icon_chocolate|Шоколад ҡабығы
+stats_hourly_title|Сәғәт буйынса эшмәкәрлек
+stats_hourly_empty|Һуңғы 30 көндә урындағы ваҡыт теркәлмәгән.
+reward_icon_coffee|Кофе / кофеин
+reward_icon_energy_drink|Энергетик эсемлек
+reward_icon_soda|Сода
+round_number_label|Түңәрәк %d
+save_button|Һаҡлау
+session_count_plural|%d сеанстары
+session_count_singular|%d сессияһы
+session_resize_button|Ҙурлыҡты үҙгәртеү
+skip_button|Һикерергә
+statistics_day_offset_label|%dд
+statistics_now_label|Хәҙер
+sun_salutation_seconds_per_breath|%d с / тын
+tab_habits|Ғәҙәттәр
+toggle_off|ҺӨНДӨРӨҮ
+toggle_on|ӨҪТӨНДӘ
+results_write_failed|Үҙгәрештәрҙе һаҡлай алманы. Зинһар, тағы ла тырышығыҙ.
+links_unavailable|Бәйләнешле эшмәкәрлек мөмкин түгел
+records_unavailable|Ғәҙәт яҙмалары юҡ
+practice_start_button|Практиканы башлау
+tutorial_step_progress|%d-дың %d аҙымы
+entity_profile|Субъект профиле
+entity_unavailable|Субъект доступен түгел.
+entity_open_failed|Субъект профилен аса алманы.
+sync_unavailable|Ғәҙәт синхронизацияһы мөмкин түгел
+start_failed|Ғәҙәттәрҙе башлай алманы.
+stats_trend_keyboard|Нөктәләр өсөн ←/→, үлсәүҙәр өсөн ↑/↓ ҡулланығыҙ.
+default_reading_name|Уҡыу
+default_walking_name|Йөрөү
+default_water_name|Һыу эсергә
+default_stretching_name|Һуҙыу
+resize_habit_column|Ғәҙәт бағанаһының ҙурлығын үҙгәртеү

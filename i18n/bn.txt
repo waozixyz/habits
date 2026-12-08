@@ -1,0 +1,314 @@
+guide_title|গাইড
+back_button|পিছনে
+next_button|পরবর্তী
+done_button|সম্পন্ন
+overview_title|ওভারভিউ
+today_label|আজ
+shop_title|দোকান
+add_habit|অভ্যাস যোগ করুন
+name_label|নাম
+diff_easy|সহজ
+diff_medium|মাঝারি
+diff_hard|কঠিন
+diff_very_hard|খুব কঠিন
+kind_count|গণনা
+kind_yes_no|হ্যাঁ বা না
+goal_label|ভাল যখন
+goal_invalid|একটি বৈধ লক্ষ্য লিখুন। সময় এবং দৈর্ঘ্যের জন্য ঘন্টা: মিনিট ব্যবহার করুন।
+streak_label|স্ট্রিক
+last_30_days|গত 30 দিন
+deactivate_button|নিষ্ক্রিয় করুন
+activate_button|সক্রিয় করুন
+rewards_title|পুরস্কার
+price_label|মূল্য
+buy_button|কিনুন
+claim_button|দাবি
+claimed_label|দাবি করা হয়েছে
+kind_label|ধরনের
+add_button|যোগ করুন
+language_label|ভাষা
+cancel_button|বাতিল করুন
+clear_button|পরিষ্কার
+close_button|বন্ধ
+delete_button|মুছুন
+discard_button|বাতিল করুন
+exercise_astral_projection|অ্যাস্ট্রাল প্রজেকশন
+exercise_meditation|ধ্যান
+exercise_patterns|শ্বাস প্রশ্বাসের ধরণ
+exercise_sun_salutation|সূর্য নমস্কার
+exercise_tai_chi|তাই চি
+exercise_wim_hof|উইম হফ শ্বাস
+exercise_workout|7-মিনিট ওয়ার্কআউট
+answer_as|হিসাবে উত্তর দিন
+answer_no|নং
+answer_number|সংখ্যা
+answer_text|পাঠ্য
+answer_time|সময়
+answer_yes|হ্যাঁ
+answer_yes_no|হ্যাঁ বা না
+change_coins|কয়েন: %s » %s
+change_color|রঙ পরিবর্তিত হয়েছে
+change_created|তৈরি করা হয়েছে
+change_deleted|মোছা হয়েছে
+change_description|বর্ণনা পরিবর্তিত হয়েছে৷
+change_difficulty|অসুবিধা: %s » %s
+change_icon|আইকন পরিবর্তিত হয়েছে
+change_name|পুনঃনামকরণ করা হয়েছে: %s » %s
+change_paused|বিরাম দেওয়া হয়েছে
+change_practices|লিঙ্কড অনুশীলন পরিবর্তিত হয়েছে
+change_question_added|প্রশ্ন যোগ করা হয়েছে: %s
+change_question_answer|%s: উত্তর হিসাবে %s » %s
+change_question_goal|%s: ভাল যখন %s » %s
+change_question_removed|প্রশ্ন সরানো হয়েছে: %s
+change_question_words|প্রশ্ন পুনরায় লিখিত: %s » %s
+change_reminder|অনুস্মারক: %s » %s
+change_resumed|পুনরায় শুরু হয়েছে
+change_schedule|সময়সূচী পরিবর্তিত হয়েছে
+change_span_goal|ভাল ছড়িয়ে পড়ে যখন %s » %s
+change_tracking|ট্র্যাকিং: %s » %s
+changes_title|পরিবর্তন
+coins_per_occurrence|ঘটনা প্রতি কয়েন
+coins_signed_hint|নেতিবাচক মান কয়েন কাটা; 0 কোনটি দেয় না।
+color_label|রঙ
+counter_mode|কাউন্টার মোড
+counter_target|দৈনিক লক্ষ্য
+create_button|অভ্যাস তৈরি করুন
+custom_coins|কাস্টম কয়েন
+day_entries|এন্ট্রি
+day_fri|শুক্র
+day_mon|সোম
+day_sat|শনি
+day_sun|সূর্য
+day_thu|বৃহ
+day_total_count_suffix| / মোট %d
+day_tue|মঙ্গলবার
+day_wed|বুধ
+default_exercise_description|7 মিনিটের ওয়ার্কআউট সম্পূর্ণ করুন।
+default_exercise_name|ব্যায়াম
+default_meditation_description|শ্বাস এবং ধ্যান সেশন।
+default_meditation_name|ধ্যান
+default_name_format|অভ্যাস %d
+default_yoga_description|যোগ অনুশীলন সেশন।
+default_yoga_name|যোগ
+delete_habit_button|অভ্যাস মুছুন
+delete_message|এই অভ্যাস মুছে ফেলুন? এটি পূর্বাবস্থায় ফেরানো যাবে না।
+delete_title|মুছে ফেলার অভ্যাস?
+description_label|বর্ণনা (ঐচ্ছিক)
+details_title|বিস্তারিত
+difficulty_earns_easy|আপনি এটি করতে প্রতিদিন ½ কয়েন উপার্জন করে।
+difficulty_earns_hard|আপনি এটি করতে প্রতিদিন 2টি কয়েন উপার্জন করে।
+difficulty_earns_medium|আপনি প্রতিদিন 1টি কয়েন উপার্জন করেন।
+difficulty_earns_very_hard|আপনি প্রতিদিন 3টি কয়েন উপার্জন করেন।
+difficulty_easy|সহজ
+difficulty_hard|কঠিন
+difficulty_label|অসুবিধা
+difficulty_medium|মাঝারি
+difficulty_very_hard|খুব কঠিন
+edit_title|সম্পাদনা অভ্যাস
+empty_title|কোনো অভ্যাস তৈরি হয়নি
+entry_add|এন্ট্রি যোগ করুন
+every_day|প্রতিদিন
+every_month|প্রতি মাসে
+every_n_days|প্রতি %d দিনে
+every_n_months|প্রতি %d মাসে
+every_n_weeks|প্রতি %d সপ্তাহে
+every_n_years|প্রতি %d বছরে
+every_week|প্রতি সপ্তাহে
+every_year|প্রতি বছর
+focus_calendar|ক্যালেন্ডার
+focus_week|সপ্তাহ
+formula_hint|অভ্যাসটি সেই দিনগুলিতে পরিকল্পনা করা হয় যেখানে সূত্রটি সত্য। ভেরিয়েবল: days, weeks, months, years (যেহেতু সময়সূচী সেট করা হয়েছিল), weekday (সোমবার 1 থেকে রবিবার 7), day, month, year, yearday, daysleft (মাসে বাকি) এবং nth (যেটি মাসে সপ্তাহের দিন)। অপারেটর: + - * / %, = != < > <= >=, and, or, not। উদাহরণ: days % 3 = 0।
+formula_invalid|এই সূত্রটি পড়া যাবে না।
+goal_above_average|আমার গড়ের উপরে
+goal_after|পরে
+goal_and|এবং
+goal_any|যেকোনো
+goal_at_least|অন্তত
+goal_at_most|সর্বাধিক
+goal_before|আগে
+goal_below_average|আমার গড়ের নিচে
+goal_between|এর মধ্যে
+goal_earlier_than_average|আমার গড় তুলনায় আগে
+goal_later_than_average|আমার গড় থেকে পরে
+icon_label|আইকন
+keep_editing|সম্পাদনা চালিয়ে যান
+habit_link_diary|ডায়েরি এন্ট্রি
+link_practices|লিঙ্ক
+link_practices_hint|বেছে নিন কী এই অভ্যাসটি বন্ধ করে: একটি সমাপ্ত অনুশীলন, বা আপনি ডায়েরিতে লিখতে পারেন এমন একটি দিন।
+linked_practices_title|সংযুক্ত অনুশীলন
+load_more_button|আরও লোড করুন
+mixed_practice_label|মিশ্র অনুশীলন
+month_1|জানুয়ারি %d
+month_10|অক্টোবর %d
+month_11|নভেম্বর %d
+month_12|ডিসেম্বর %d
+month_2|ফেব্রুয়ারি %d
+month_3|মার্চ %d
+month_4|এপ্রিল %d
+month_5|মে %d
+month_6|জুন %d
+month_7|জুলাই %d
+month_8|আগস্ট %d
+month_9|সেপ্টেম্বর %d
+month_by_day|দিনে
+month_by_weekday|একটি সপ্তাহের দিনে
+month_last_day|মাসের শেষ দিন
+month_name_1|জানুয়ারী
+month_name_10|অক্টোবর
+month_name_11|নভেম্বর
+month_name_12|ডিসেম্বর
+month_name_2|ফেব্রুয়ারি
+month_name_3|মার্চ
+month_name_4|এপ্রিল
+month_name_5|মে
+month_name_6|জুন
+month_name_7|জুলাই
+month_name_8|আগস্ট
+month_name_9|সেপ্টেম্বর
+name_duplicate|এই নামটি ইতিমধ্যেই ব্যবহার করা হচ্ছে৷
+name_required|একটি অভ্যাসের নাম লিখুন।
+new_button|+ নতুন অভ্যাস
+new_title|নতুন অভ্যাস
+question_add|প্রশ্ন যোগ করুন
+question_placeholder|একটি প্রশ্ন, যেমন আমি কখন খাওয়া শুরু করেছি?
+questions_label|শেষ হলে জিজ্ঞাসা করুন
+reminder_label|আমাকে মনে করিয়ে দিন
+reminder_off|বন্ধ
+reminder_title|একটি অভ্যাসের জন্য সময়
+repeat_formula|সূত্র
+repeat_none|কোনো নির্দিষ্ট দিন নেই
+routine_title|সময়সূচী এবং অনুস্মারক
+schedule_custom|কাস্টম
+session_total_count|মোট সংখ্যা %d
+shop_add_button|যোগ করুন
+shop_add_title|একটি পুরস্কার যোগ করুন
+shop_balance_label|কয়েন খরচ করতে হবে
+shop_borrow_label|পর্যন্ত ধার
+shop_buy_button|কিনুন
+shop_buy_left|কয়েন পরে বাকি আছে: %s
+shop_buy_title|এই পুরস্কার কিনবেন?
+shop_daily_claim|দাবি +%s
+shop_daily_claimed|আজ দাবি করা হয়েছে। আগামীকাল ফিরে এসো।
+shop_daily_title|দৈনিক পুরস্কার
+shop_edit_title|পুরস্কার পরিবর্তন করুন
+shop_empty|এখনো কোনো পুরস্কার নেই। আপনি উপভোগ করেন এমন কিছু যোগ করুন এবং এটির মূল্য দিন।
+shop_name_placeholder|এমন কিছু যা আপনি উপভোগ করেন
+shop_price_label|মূল্য
+shop_rewards_title|আপনার পুরস্কার
+shop_stats_empty|আপনার ক্রয়ের ইতিহাস শুরু করার জন্য একটি পুরস্কার কিনুন।
+shop_stats_last|সর্বশেষ কেনা: %s
+shop_stats_month|গত 30 দিন
+shop_stats_purchases|ক্রয়
+shop_stats_spent|কয়েন খরচ হয়েছে
+shop_stats_title|ক্রয় পরিসংখ্যান
+shop_stats_week|শেষ 7 দিন
+shop_subtitle|আপনার অভ্যাস উপার্জন করা কয়েন দিয়ে নিজেকে আচরণ করুন
+span_end|শেষ
+span_end_now|এখন শেষ করুন
+span_goal_any|যেকোনো দৈর্ঘ্য
+span_goal_longer|আমার গড় থেকে দীর্ঘ
+span_goal_shorter|আমার গড় থেকে ছোট
+span_mode|পরিমাপ শুরু থেকে শেষ
+span_running|চলমান
+span_start|শুরু করুন
+statistics_title|পরিসংখ্যান
+stats_all_habits|সমস্ত অভ্যাস
+stats_answered|উত্তর দেওয়া হয়েছে
+stats_answers_title|উত্তর, শেষ 30 দিন
+stats_average|গড়
+stats_best_hold|সেরা হোল্ড
+stats_best_streak|সেরা স্ট্রীক
+stats_current_streak|বর্তমান ধারা
+stats_daily_completions|দৈনিক সমাপ্তি
+stats_day_plural|%d দিন
+stats_day_singular|%d দিন
+stats_ended|শেষ হয়েছে
+stats_last_30_days|গত 30 দিন
+stats_longest|দীর্ঘতম
+stats_metric_trends|পরিমাপ, শেষ 30 দিন
+stats_mood_average|গড় মেজাজ
+stats_mood_checkins|চেক-ইন
+stats_mood_title|অনুশীলনের পরে মেজাজ
+stats_no_rounds_month|গত মাসে কোন রাউন্ড নেই
+stats_no_rounds_week|গত সপ্তাহে কোনো রাউন্ড নেই
+stats_on_target|লক্ষ্যে লক্ষ্য
+stats_point_off_target|ছাড়: %s লক্ষ্যে
+stats_point_on_target|: %s
+stats_practice_time|অনুশীলনের সময়
+stats_spans_title|স্প্যান, শেষ 30 দিন
+stats_started|শুরু হয়েছে
+stats_time_range|প্রথম দিকে - সর্বশেষ
+stats_total|মোট
+stats_total_hold|মোট হোল্ড
+stats_weekday_pattern|সপ্তাহের দিনের প্যাটার্ন
+stats_wim_hof_hold_rounds|উইম হফ রাউন্ড ধরে
+tracking_check|দিনটি চিহ্নিত করুন
+tracking_count|%d পর্যন্ত গণনা করুন
+tracking_hint|লিঙ্কযুক্ত অনুশীলন এবং গণনা
+tracking_span|শুরু থেকে শেষ
+tracking_title|ট্র্যাকিং বিকল্প
+unit_hours|জ
+unit_minutes|মি
+unsaved_message|এই অভ্যাস ছেড়ে যাওয়ার আগে আপনার পরিবর্তনগুলি সংরক্ষণ করুন?
+unsaved_title|অসংরক্ষিত পরিবর্তন
+week_fifth|পঞ্চম
+week_first|প্রথম
+week_fourth|চতুর্থ
+week_last|শেষ
+week_of_month_label|মাসের সপ্তাহ
+week_second|সেকেন্ড
+week_third|তৃতীয়
+deactivated_hint|একটি অভ্যাসকে নিষ্ক্রিয় করতে এখানে টেনে আনুন, অথবা এটিকে আবার সক্রিয় করতে আপনার অভ্যাসের দিকে নিয়ে যান।
+done_count_label|%d / %d অভ্যাস সম্পন্ন
+guide_coins|আপনার করা প্রতিটি অভ্যাস আপনাকে কয়েন উপার্জন করে, এবং কঠিন ব্যক্তিরা আরও বেশি উপার্জন করে। আপনি নিজে বেছে নেওয়া পুরষ্কারগুলিতে সেগুলি খরচ করতে দোকানে ট্যাপ করুন!
+guide_meditation_edit|সম্পাদনায়, আপনি নাম, আইকন, রঙ এবং সময়সূচী, লিঙ্ক অনুশীলনগুলি পরিবর্তন করতে পারেন এবং কী ট্র্যাক করবেন তা চয়ন করতে পারেন: একটি গণনা, শুরু থেকে শেষ পর্যন্ত একটি স্প্যান বা প্রশ্ন৷
+guide_meditation_session_data|আপনি যখন একটি সংযুক্ত অনুশীলন শেষ করেন, তার দিনটি নিজেই পূর্ণ হয়। একটি ভরা দিনের সেশন এবং উত্তর দেখতে যেকোনো সময় ট্যাপ করুন।
+guide_meditation_statistics|পরিসংখ্যান দেখায় আপনি কীভাবে বাড়ছে: আপনার স্ট্রীক, আপনার শেষ 30 দিন এবং আপনার উত্তর, স্প্যান এবং অনুশীলনগুলি কী যোগ করে।
+guide_meditation_views|এটি অভ্যাসের ইতিহাস, সপ্তাহে সপ্তাহে বা একটি ক্যালেন্ডার হিসাবে খোলে, যাতে আপনি ফিরে তাকাতে এবং যেকোনো দিন পূরণ করতে পারেন।
+guide_overview_grid|প্রতিটি বৃত্ত একটি দিন। ছুটির দিন দেখতে, বা গণনা করতে, প্রশ্নের উত্তর দিতে বা একটি স্প্যান শুরু করতে এবং শেষ করতে এটিতে আলতো চাপুন৷ আরও কিছুর জন্য একটি অভ্যাস আলতো চাপুন, বা এটিকে পুনরায় সাজাতে বা নিষ্ক্রিয় করতে এটিকে টেনে আনুন৷
+guide_overview_progress|এখানে আমি আজকের অভ্যাস এবং আপনি কতগুলি করেছেন তার হিসাব রাখি। আপনি যেতে বার পূরণ দেখুন!
+inactive_section|নিষ্ক্রিয় অভ্যাস (%d)
+shop_button|দোকান
+today|আজ
+no_sessions|কোনো সেশন নেই
+practice_home_repetitions|%d পুনরাবৃত্তি
+profile_progress_title|কার্যকলাপ
+results_metric_seconds|%dসে
+results_rounds|%d রাউন্ড
+review_count|গণনা
+reward_icon_bubble_tea|বাবল চা
+reward_icon_candle|স্পা মোমবাতি
+reward_icon_chocolate|চকলেট বার
+stats_hourly_title|ঘন্টা দ্বারা কার্যকলাপ
+stats_hourly_empty|গত 30 দিনে কোনো স্থানীয় সময় রেকর্ড করা হয়নি।
+reward_icon_coffee|কফি / ক্যাফিন
+reward_icon_energy_drink|শক্তি পানীয়
+reward_icon_soda|সোডা
+round_number_label|রাউন্ড %d
+save_button|সংরক্ষণ করুন
+session_count_plural|%d সেশন
+session_count_singular|%d অধিবেশন
+session_resize_button|আকার পরিবর্তন করুন
+skip_button|এড়িয়ে যান
+statistics_day_offset_label|%dd
+statistics_now_label|এখন
+sun_salutation_seconds_per_breath|%d সে / শ্বাস
+tab_habits|অভ্যাস
+toggle_off|বন্ধ
+toggle_on|চালু
+results_write_failed|পরিবর্তনগুলি সংরক্ষণ করা যায়নি৷ আবার চেষ্টা করুন.
+links_unavailable|লিঙ্কযুক্ত কার্যক্রম অনুপলব্ধ
+records_unavailable|অভ্যাস রেকর্ড অনুপলব্ধ
+practice_start_button|অনুশীলন শুরু করুন
+tutorial_step_progress|ধাপ %d এর মধ্যে %d
+entity_profile|সত্তা প্রোফাইল
+entity_unavailable|সত্তা অনুপলব্ধ৷
+entity_open_failed|এন্টিটি প্রোফাইল খুলতে পারেনি।
+sync_unavailable|অভ্যাস সিঙ্ক অনুপলব্ধ৷
+start_failed|অভ্যাস শুরু করা যায়নি।
+stats_trend_keyboard|পয়েন্টের জন্য ←/→ এবং পরিমাপের জন্য ↑/↓ ব্যবহার করুন।
+default_reading_name|পড়া
+default_walking_name|হাঁটা
+default_water_name|জল পান করুন
+default_stretching_name|প্রসারিত
+resize_habit_column|অভ্যাস কলামের আকার পরিবর্তন করুন

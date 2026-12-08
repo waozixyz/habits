@@ -1,0 +1,314 @@
+guide_title|Gid
+back_button|Retounen
+next_button|Apre sa
+done_button|Fè
+overview_title|Apèsi sou lekòl la
+today_label|Jodi a
+shop_title|Shop
+add_habit|Ajoute abitid
+name_label|Non
+diff_easy|Fasil
+diff_medium|Mwayen
+diff_hard|Difisil
+diff_very_hard|Trè difisil
+kind_count|Konte
+kind_yes_no|Wi oswa non
+goal_label|Bon lè
+goal_invalid|Antre yon objektif valab. Sèvi ak èdtan: minit pou tan ak longè.
+streak_label|Streak
+last_30_days|30 dènye jou
+deactivate_button|Dezaktive
+activate_button|Aktive
+rewards_title|Rekonpans
+price_label|Pri
+buy_button|Achte
+claim_button|Reklamasyon
+claimed_label|Reklamasyon
+kind_label|Kalite
+add_button|Ajoute
+language_label|Lang
+cancel_button|Anile
+clear_button|Klè
+close_button|Fèmen
+delete_button|Efase
+discard_button|Jete
+exercise_astral_projection|Pwojeksyon Astral
+exercise_meditation|Meditasyon
+exercise_patterns|Modèl Respirasyon
+exercise_sun_salutation|Salitasyon Solèy
+exercise_tai_chi|Tayi Chi
+exercise_wim_hof|Wim Hof Respirasyon
+exercise_workout|Antrennman 7 minit
+answer_as|Reponn kòm
+answer_no|Non
+answer_number|Nimewo
+answer_text|Tèks
+answer_time|Tan
+answer_yes|Wi
+answer_yes_no|Wi oswa non
+change_coins|Pyès monnen: %s » %s
+change_color|Koulè chanje
+change_created|Kreye
+change_deleted|Efase
+change_description|Deskripsyon chanje
+change_difficulty|Difikilte: %s » %s
+change_icon|Ikòn chanje
+change_name|Chanje non: %s » %s
+change_paused|Pòz
+change_practices|Pratik ki konekte yo chanje
+change_question_added|Kesyon te ajoute: %s
+change_question_answer|%s: reponn kòm %s » %s
+change_question_goal|%s: bon lè %s » %s
+change_question_removed|Kesyon retire: %s
+change_question_words|Kesyon reformula: %s » %s
+change_reminder|Rapèl: %s » %s
+change_resumed|Rekòmanse
+change_schedule|Orè chanje
+change_span_goal|Se byen lè %s » %s
+change_tracking|Suivi: %s » %s
+changes_title|Chanjman
+coins_per_occurrence|Pyès monnen pa ensidan
+coins_signed_hint|Valè negatif dedwi pyès monnen; 0 pa bay okenn.
+color_label|Koulè
+counter_mode|Counter mòd
+counter_target|Sib chak jou
+create_button|Kreye abitid
+custom_coins|Pyès monnen koutim
+day_entries|Antre yo
+day_fri|Vendredi
+day_mon|Mon
+day_sat|Sam
+day_sun|Solèy
+day_thu|Jeu
+day_total_count_suffix| / total %d
+day_tue|Mar
+day_wed|Mer
+default_exercise_description|Fè antrennman 7 minit la.
+default_exercise_name|Egzèsis
+default_meditation_description|Sesyon pou respire ak meditasyon.
+default_meditation_name|Meditasyon
+default_name_format|Abitid %d
+default_yoga_description|Sesyon pratik yoga.
+default_yoga_name|Yoga
+delete_habit_button|Efase Abitid
+delete_message|Efase abitid sa a? Sa a pa ka defèt.
+delete_title|Efase abitid?
+description_label|Deskripsyon (opsyonèl)
+details_title|Detay
+difficulty_earns_easy|Touche ½ pyès chak jou ou fè li.
+difficulty_earns_hard|Gen 2 pyès monnen chak jou ou fè li.
+difficulty_earns_medium|Ou touche 1 pyès chak jou ou fè l.
+difficulty_earns_very_hard|Gen 3 pyès monnen chak jou ou fè li.
+difficulty_easy|Fasil
+difficulty_hard|Difisil
+difficulty_label|Difikilte
+difficulty_medium|Mwayen
+difficulty_very_hard|Trè difisil
+edit_title|Edit Abitid
+empty_title|Pa gen abitid kreye
+entry_add|Ajoute antre
+every_day|Chak jou
+every_month|Chak mwa
+every_n_days|Chak %d jou
+every_n_months|Chak %d mwa
+every_n_weeks|Chak %d semèn
+every_n_years|Chak %d ane
+every_week|Chak semèn
+every_year|Chak ane
+focus_calendar|Kalandriye
+focus_week|Semèn
+formula_hint|Abitid la planifye nan jou kote fòmil la vre. Varyab: days, weeks, months, years (depi orè a te fikse), weekday (Lendi 1 a Dimanch 7), day, month, year, yearday, daysleft (kite nan mwa a) ak nth (ki jou lasemèn nan mwa a). Operatè: + - * / %, = != < > <= >=, and, or, not. Egzanp: days % 3 = 0.
+formula_invalid|Fòmil sa a pa ka li.
+goal_above_average|Pi wo pase mwayèn mwen
+goal_after|Apre
+goal_and|ak
+goal_any|Nenpòt
+goal_at_least|Omwen
+goal_at_most|O plis
+goal_before|Anvan
+goal_below_average|Anba mwayèn mwen an
+goal_between|Ant
+goal_earlier_than_average|Pi bonè pase mwayèn mwen an
+goal_later_than_average|Pita pase mwayèn mwen an
+icon_label|Ikon
+keep_editing|Kontinye koreksyon
+habit_link_diary|Antre nan jounal pèsonèl
+link_practices|Link nan
+link_practices_hint|Chwazi sa ki tcheke abitid sa a: yon pratik fini, oswa yon jou ou ekri nan Jounal.
+linked_practices_title|Pratik ki konekte
+load_more_button|Chaje plis
+mixed_practice_label|Pratik melanje
+month_1|janvye %d
+month_10|Oktòb %d
+month_11|Novanm %d
+month_12|Desanm %d
+month_2|fevriye %d
+month_3|Mas %d
+month_4|avril %d
+month_5|Me %d
+month_6|jen %d
+month_7|Jiyè %d
+month_8|Out %d
+month_9|Septanm %d
+month_by_day|Nan jou
+month_by_weekday|Nan yon jou lasemèn
+month_last_day|Dènye jou mwa a
+month_name_1|Janvye
+month_name_10|Oktòb
+month_name_11|Novanm
+month_name_12|Desanm
+month_name_2|Fevriye
+month_name_3|Mas
+month_name_4|Avril
+month_name_5|Me
+month_name_6|jen
+month_name_7|Jiyè
+month_name_8|Out
+month_name_9|Septanm
+name_duplicate|Non sa a deja itilize.
+name_required|Antre yon non abitid.
+new_button|+ Nouvo Abitid
+new_title|Nouvo Abitid
+question_add|Ajoute kesyon
+question_placeholder|Yon kesyon, pa egzanp. Kilè mwen te kòmanse manje?
+questions_label|Mande lè fini
+reminder_label|Fè m sonje nan
+reminder_off|Off
+reminder_title|Tan pou yon abitid
+repeat_formula|Fòmil
+repeat_none|Pa gen jou fikse
+routine_title|Orè ak rapèl
+schedule_custom|Custom
+session_total_count|Total konte %d
+shop_add_button|Ajoute
+shop_add_title|Ajoute yon rekonpans
+shop_balance_label|pyès monnen pou depanse
+shop_borrow_label|Prete jiska
+shop_buy_button|Achte
+shop_buy_left|Pyès ki rete apre sa: %s
+shop_buy_title|Achte rekonpans sa a?
+shop_daily_claim|Reklamasyon +%s
+shop_daily_claimed|Reklamasyon jodi a. Tounen demen.
+shop_daily_title|Rekonpans chak jou
+shop_edit_title|Chanje rekonpans
+shop_empty|Pa gen rekonpans ankò. Ajoute yon bagay ou renmen epi ba li yon pri.
+shop_name_placeholder|Yon bagay ou renmen
+shop_price_label|Pri
+shop_rewards_title|Rekonpans ou yo
+shop_stats_empty|Achte yon rekonpans pou kòmanse istwa acha ou.
+shop_stats_last|Dènye achte: %s
+shop_stats_month|30 dènye jou
+shop_stats_purchases|Acha
+shop_stats_spent|Pyès monnen depanse
+shop_stats_title|Statistik Acha
+shop_stats_week|7 dènye jou
+shop_subtitle|Trete tèt ou ak pyès monnen abitid ou genyen yo
+span_end|Fen
+span_end_now|Fini kounye a
+span_goal_any|Nenpòt longè
+span_goal_longer|Pi long pase mwayèn mwen an
+span_goal_shorter|Pi kout pase mwayèn mwen
+span_mode|Mezi kòmanse rive nan fen
+span_running|kouri
+span_start|Kòmanse
+statistics_title|Estatistik
+stats_all_habits|Tout abitid
+stats_answered|Reponn
+stats_answers_title|Repons, dènye 30 jou
+stats_average|Mwayèn
+stats_best_hold|Pi bon kenbe
+stats_best_streak|Pi bon tras
+stats_current_streak|Kouran tras
+stats_daily_completions|Fini chak jou
+stats_day_plural|%d jou
+stats_day_singular|%d jou
+stats_ended|Te fini
+stats_last_30_days|30 dènye jou
+stats_longest|Pi long
+stats_metric_trends|Mezi, dènye 30 jou
+stats_mood_average|Mwayèn atitid
+stats_mood_checkins|Enskripsyon yo
+stats_mood_title|Atitid apre pratik
+stats_no_rounds_month|Pa gen jij nan dènye mwa a
+stats_no_rounds_week|Pa gen okenn jij nan dènye semèn nan
+stats_on_target|Sou sib
+stats_point_off_target|sou sib: %s
+stats_point_on_target|sou sib: %s
+stats_practice_time|Pratike tan
+stats_spans_title|Distansyon, dènye 30 jou
+stats_started|Kòmanse
+stats_time_range|Pi bonè - dènye
+stats_total|Total
+stats_total_hold|Total kenbe
+stats_weekday_pattern|Modèl jou lasemèn
+stats_wim_hof_hold_rounds|Wim Hof kenbe jij
+tracking_check|Make jou a
+tracking_count|Konte jiska %d
+tracking_hint|Pratik ak konte ki lye
+tracking_span|Kòmanse rive nan fen
+tracking_title|Opsyon pou swiv
+unit_hours|h
+unit_minutes|m
+unsaved_message|Sove chanjman ou yo nan abitid sa a anvan ou ale?
+unsaved_title|Chanjman ki pa sove yo
+week_fifth|Senkyèm
+week_first|Premyèman
+week_fourth|Katriyèm
+week_last|Denye
+week_of_month_label|Semèn nan mwa a
+week_second|Dezyèm
+week_third|Twazyèm
+deactivated_hint|Trennen yon abitid isit la pou fè li inaktif, oswa moute nan abitid ou pou fè li aktif ankò.
+done_count_label|%d / %d abitid fè
+guide_coins|Chak abitid ou ranpli fè ou jwenn pyès monnen, e moun ki pi difisil yo touche plis. Tape boutik la pou depanse yo nan rekonpans ou chwazi tèt ou!
+guide_meditation_edit|Nan Edit, ou ka chanje non, ikòn, koulè ak orè, lyen pratik, epi chwazi sa pou w swiv: yon konte, yon span depi kòmansman rive nan fen, oswa kesyon.
+guide_meditation_session_data|Lè ou fini yon pratik lye, jou li ranpli pou kont li. Tape yon jou ranpli nenpòt lè pou wè sesyon li yo ak repons yo.
+guide_meditation_statistics|Estatistik yo montre kijan w ap grandi: seri ou yo, dènye 30 jou ou yo, ak sa repons ou yo, span ak pratik yo ajoute.
+guide_meditation_views|Sa a ouvri istwa abitid la, semèn pa semèn oswa kòm yon kalandriye, pou ou ka gade dèyè epi ranpli nenpòt jou.
+guide_overview_grid|Chak sèk se yon jou. Tape li pou tcheke jou konje a, oswa pou konte, reponn kesyon, oswa kòmanse epi fini yon span. Tape yon abitid pou plis, oswa trennen li pou rekòmande li oswa deplase li nan Inaktif.
+guide_overview_progress|Isit la mwen kenbe konte abitid jodi a ak konbyen ou te fè. Gade ba a ranpli pandan w ap ale!
+inactive_section|Abitid inaktif (%d)
+shop_button|Shop
+today|Jodi a
+no_sessions|Pa gen sesyon
+practice_home_repetitions|%d reps
+profile_progress_title|Aktivite
+results_metric_seconds|%ds
+results_rounds|%d wonn
+review_count|Konte
+reward_icon_bubble_tea|Bubble te
+reward_icon_candle|balèn Spa
+reward_icon_chocolate|Ba chokola
+stats_hourly_title|Aktivite pa èdtan
+stats_hourly_empty|Pa gen lè lokal ki anrejistre nan 30 dènye jou yo.
+reward_icon_coffee|Kafe / kafeyin
+reward_icon_energy_drink|Bwason enèji
+reward_icon_soda|Soda
+round_number_label|Round %d
+save_button|Sove
+session_count_plural|%d sesyon yo
+session_count_singular|%d sesyon
+session_resize_button|Redimensionner
+skip_button|Sote
+statistics_day_offset_label|%dd
+statistics_now_label|Kounye a
+sun_salutation_seconds_per_breath|%d s / souf
+tab_habits|Abitid
+toggle_off|OFF
+toggle_on|ON
+results_write_failed|Pa t 'kapab sove chanjman yo. Tanpri eseye ankò.
+links_unavailable|Aktivite ki konekte yo pa disponib
+records_unavailable|Dosye abitid yo pa disponib
+practice_start_button|Kòmanse Pratike
+tutorial_step_progress|Etap %d nan %d
+entity_profile|Pwofil antite
+entity_unavailable|Entity pa disponib.
+entity_open_failed|Pa t 'kapab louvri pwofil la antite.
+sync_unavailable|Abitid senkronizasyon pa disponib
+start_failed|Pa t 'kapab kòmanse Abitid.
+stats_trend_keyboard|Sèvi ak ←/→ pou pwen ak ↑/↓ pou mezi.
+default_reading_name|Li
+default_walking_name|Mache
+default_water_name|Bwè dlo
+default_stretching_name|Detire
+resize_habit_column|Redimensionner kolòn abitid

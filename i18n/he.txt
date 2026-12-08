@@ -1,0 +1,314 @@
+guide_title|מדריך
+back_button|חזרה
+next_button|הבא
+done_button|בוצע
+overview_title|סקירה כללית
+today_label|היום
+shop_title|חנות
+add_habit|הוסף הרגל
+name_label|שם
+diff_easy|קל
+diff_medium|בינוני
+diff_hard|קשה
+diff_very_hard|קשה מאוד
+kind_count|ספירה
+kind_yes_no|כן או לא
+goal_label|טוב מתי
+goal_invalid|הזן יעד חוקי. השתמש בשעות: דקות עבור זמנים ואורכים.
+streak_label|פס
+last_30_days|30 הימים האחרונים
+deactivate_button|השבתה
+activate_button|הפעל
+rewards_title|תגמולים
+price_label|מחיר
+buy_button|קנה
+claim_button|תביעה
+claimed_label|נתבע
+kind_label|סוג
+add_button|הוסף
+language_label|שפה
+cancel_button|בטל
+clear_button|נקה
+close_button|סגור
+delete_button|מחק
+discard_button|בטל
+exercise_astral_projection|הקרנה אסטרלית
+exercise_meditation|מדיטציה
+exercise_patterns|דפוסי נשימה
+exercise_sun_salutation|ברכת שמש
+exercise_tai_chi|טאי צ'י
+exercise_wim_hof|וים הוף נשימה
+exercise_workout|אימון של 7 דקות
+answer_as|ענה כ
+answer_no|מס
+answer_number|מספר
+answer_text|טקסט
+answer_time|זמן
+answer_yes|כן
+answer_yes_no|כן או לא
+change_coins|מטבעות: %s » %s
+change_color|צבע השתנה
+change_created|נוצר
+change_deleted|נמחק
+change_description|התיאור השתנה
+change_difficulty|קושי: %s » %s
+change_icon|הסמל השתנה
+change_name|שונה שם: %s » %s
+change_paused|מושהה
+change_practices|שיטות עבודה מקושרות השתנו
+change_question_added|נוספה שאלה: %s
+change_question_answer|%s: ענה בתור %s » %s
+change_question_goal|%s: טוב כאשר %s » %s
+change_question_removed|שאלה הוסרה: %s
+change_question_words|שאלה מנוסחת מחדש: %s » %s
+change_reminder|תזכורת: %s » %s
+change_resumed|חודש
+change_schedule|לוח הזמנים השתנה
+change_span_goal|משתרע טוב כאשר %s » %s
+change_tracking|מעקב: %s » %s
+changes_title|שינויים
+coins_per_occurrence|מטבעות לכל אירוע
+coins_signed_hint|ערכים שליליים מנכים מטבעות; 0 לא נותן אף אחד.
+color_label|צבע
+counter_mode|מצב מונה
+counter_target|יעד יומי
+create_button|ליצור הרגל
+custom_coins|מטבעות מותאמים אישית
+day_entries|ערכים
+day_fri|שישי
+day_mon|שני
+day_sat|שבת
+day_sun|ראשון
+day_thu|ה'
+day_total_count_suffix| / סך הכל %d
+day_tue|ג'
+day_wed|רביעי
+default_exercise_description|השלם את האימון בן 7 הדקות.
+default_exercise_name|תרגיל
+default_meditation_description|מפגשי נשימה ומדיטציה.
+default_meditation_name|מדיטציה
+default_name_format|הרגל %d
+default_yoga_description|תרגול יוגה.
+default_yoga_name|יוגה
+delete_habit_button|מחק הרגל
+delete_message|למחוק הרגל זה? לא ניתן לבטל זאת.
+delete_title|למחוק הרגל?
+description_label|תיאור (אופציונלי)
+details_title|פרטים
+difficulty_earns_easy|מרוויח ½ מטבע בכל יום שאתה עושה את זה.
+difficulty_earns_hard|מרוויח 2 מטבעות בכל יום שאתה עושה את זה.
+difficulty_earns_medium|מרוויח מטבע אחד בכל יום שאתה עושה את זה.
+difficulty_earns_very_hard|מרוויח 3 מטבעות בכל יום שאתה עושה את זה.
+difficulty_easy|קל
+difficulty_hard|קשה
+difficulty_label|קושי
+difficulty_medium|בינוני
+difficulty_very_hard|קשה מאוד
+edit_title|ערוך הרגל
+empty_title|לא נוצרו הרגלים
+entry_add|הוסף ערך
+every_day|כל יום
+every_month|כל חודש
+every_n_days|כל %d ימים
+every_n_months|כל %d חודשים
+every_n_weeks|כל %d שבועות
+every_n_years|כל %d שנים
+every_week|כל שבוע
+every_year|כל שנה
+focus_calendar|לוח שנה
+focus_week|שבוע
+formula_hint|ההרגל מתוכנן בימים שבהם הנוסחה נכונה. משתנים: days, weeks, months, years (מאז שנקבע לוח הזמנים), weekday (שני 1 עד יום ראשון 7), day, month, year, yearday, daysleft (נשאר בחודש) ו-nth (איזה יום חול כזה בחודש). מפעילים: + - * / %, = != < > <= >=, and, or, not. דוגמה: days % 3 = 0.
+formula_invalid|לא ניתן לקרוא את הנוסחה הזו.
+goal_above_average|מעל הממוצע שלי
+goal_after|לאחר
+goal_and|ו
+goal_any|כל
+goal_at_least|לפחות
+goal_at_most|לכל היותר
+goal_before|לפני
+goal_below_average|מתחת לממוצע שלי
+goal_between|בין
+goal_earlier_than_average|מוקדם מהממוצע שלי
+goal_later_than_average|מאוחר מהממוצע שלי
+icon_label|סמל
+keep_editing|המשך לערוך
+habit_link_diary|רישום ביומן
+link_practices|קישור ל
+link_practices_hint|בחר מה מסדיר את ההרגל הזה: תרגול סיים, או יום שאתה כותב ביומן.
+linked_practices_title|פרקטיקות מקושרות
+load_more_button|טען עוד
+mixed_practice_label|תרגול מעורב
+month_1|ינואר %d
+month_10|אוקטובר %d
+month_11|נובמבר %d
+month_12|דצמבר %d
+month_2|פברואר %d
+month_3|מרץ %d
+month_4|אפריל %d
+month_5|מאי %d
+month_6|יוני %d
+month_7|יולי %d
+month_8|אוגוסט %d
+month_9|ספטמבר %d
+month_by_day|בימים
+month_by_weekday|ביום חול
+month_last_day|היום האחרון של החודש
+month_name_1|ינואר
+month_name_10|אוקטובר
+month_name_11|נובמבר
+month_name_12|דצמבר
+month_name_2|פברואר
+month_name_3|מרץ
+month_name_4|אפריל
+month_name_5|מאי
+month_name_6|יוני
+month_name_7|יולי
+month_name_8|אוגוסט
+month_name_9|ספטמבר
+name_duplicate|שם זה כבר בשימוש.
+name_required|הזן שם הרגל.
+new_button|+ הרגל חדש
+new_title|הרגל חדש
+question_add|הוסף שאלה
+question_placeholder|שאלה, למשל. מתי התחלתי לאכול?
+questions_label|שאל מתי נעשה
+reminder_label|הזכר לי ב
+reminder_off|כבוי
+reminder_title|זמן להרגל
+repeat_formula|נוסחה
+repeat_none|אין ימים מוגדרים
+routine_title|לוח זמנים ותזכורת
+schedule_custom|מותאם אישית
+session_total_count|ספירה כוללת %d
+shop_add_button|הוסף
+shop_add_title|הוסף פרס
+shop_balance_label|מטבעות לבזבז
+shop_borrow_label|לשאול עד
+shop_buy_button|קנה
+shop_buy_left|מטבעות שנותרו לאחר מכן: %s
+shop_buy_title|לקנות את הפרס הזה?
+shop_daily_claim|תביעה +%s
+shop_daily_claimed|נתבע היום. תחזור מחר.
+shop_daily_title|תגמול יומי
+shop_edit_title|שנה תגמול
+shop_empty|אין עדיין תגמולים. הוסף משהו שאתה נהנה ותן לו מחיר.
+shop_name_placeholder|משהו שאתה נהנה ממנו
+shop_price_label|מחיר
+shop_rewards_title|התגמולים שלך
+shop_stats_empty|קנה פרס כדי להתחיל בהיסטוריית הרכישות שלך.
+shop_stats_last|קניה אחרונה: %s
+shop_stats_month|30 הימים האחרונים
+shop_stats_purchases|רכישות
+shop_stats_spent|מטבעות שהוצאו
+shop_stats_title|סטטיסטיקת רכישה
+shop_stats_week|7 הימים האחרונים
+shop_subtitle|פנקו את עצמכם במטבעות שההרגלים שלכם מרוויחים
+span_end|סיום
+span_end_now|סיום עכשיו
+span_goal_any|כל אורך
+span_goal_longer|ארוך מהממוצע שלי
+span_goal_shorter|קצר מהממוצע שלי
+span_mode|מדידה מתחילה עד סופה
+span_running|פועל
+span_start|התחל
+statistics_title|סטטיסטיקה
+stats_all_habits|כל ההרגלים
+stats_answered|נענה
+stats_answers_title|תשובות, 30 הימים האחרונים
+stats_average|ממוצע
+stats_best_hold|החזקה הטובה ביותר
+stats_best_streak|הרצף הטוב ביותר
+stats_current_streak|רצף נוכחי
+stats_daily_completions|השלמות יומיות
+stats_day_plural|%d ימים
+stats_day_singular|%d יום
+stats_ended|הסתיים
+stats_last_30_days|30 הימים האחרונים
+stats_longest|הארוך ביותר
+stats_metric_trends|מדידות, 30 ימים אחרונים
+stats_mood_average|מצב רוח ממוצע
+stats_mood_checkins|צ'ק-אין
+stats_mood_title|מצב רוח לאחר תרגול
+stats_no_rounds_month|אין סיבובים בחודש האחרון
+stats_no_rounds_week|אין סיבובים בשבוע האחרון
+stats_on_target|על המטרה
+stats_point_off_target|מחוץ ליעד: %s
+stats_point_on_target|על היעד: %s
+stats_practice_time|זמן תרגול
+stats_spans_title|טווחים, 30 הימים האחרונים
+stats_started|התחיל
+stats_time_range|המוקדם ביותר - האחרון
+stats_total|סך הכל
+stats_total_hold|החזקה כוללת
+stats_weekday_pattern|דפוס יום חול
+stats_wim_hof_hold_rounds|Wim Hof מקיים סיבובים
+tracking_check|סמן את היום
+tracking_count|סופר עד %d
+tracking_hint|פרקטיקות וספירות מקושרות
+tracking_span|מתחיל עד סוף
+tracking_title|אפשרויות מעקב
+unit_hours|ח
+unit_minutes|מ
+unsaved_message|לשמור את השינויים שלך בהרגל הזה לפני היציאה?
+unsaved_title|שינויים שלא נשמרו
+week_fifth|חמישי
+week_first|ראשית
+week_fourth|רביעית
+week_last|אחרון
+week_of_month_label|שבוע החודש
+week_second|שנית
+week_third|שלישי
+deactivated_hint|גרור הרגל לכאן כדי להפוך אותו ללא פעיל, או למעלה אל ההרגלים שלך כדי להפוך אותו לפעיל שוב.
+done_count_label|%d / %d הרגלים בוצעו
+guide_coins|כל הרגל שאתה משלים מזכה אותך במטבעות, וקשים יותר מרוויחים יותר. הקש על החנות כדי להוציא אותם על פרסים שאתה בוחר בעצמך!
+guide_meditation_edit|בעריכה, אתה יכול לשנות את השם, הסמל, הצבע והלוח הזמנים, שיטות קישור ולבחור אחרי מה לעקוב: ספירה, טווח מההתחלה ועד הסוף, או שאלות.
+guide_meditation_session_data|כאשר אתה מסיים תרגול מקושר, יומו מתמלא מעצמו. הקש על יום מלא בכל עת כדי לראות את ההפעלות והתשובות שלו.
+guide_meditation_statistics|סטטיסטיקה מראה כיצד אתה גדל: הפסים שלך, 30 הימים האחרונים שלך, ומה מסתכמים התשובות, הטווחים והתרגולים שלך.
+guide_meditation_views|זה פותח את ההיסטוריה של ההרגל, שבוע אחר שבוע או כלוח שנה, כך שתוכל להסתכל אחורה ולמלא בכל יום.
+guide_overview_grid|כל מעגל הוא יום. הקש עליו כדי לבדוק את יום החופש, או כדי לספור, לענות על שאלות או להתחיל ולסיים פרק. הקש על הרגל לעוד, או גרור אותו כדי לסדר אותו מחדש או להעביר אותו למצב לא פעיל.
+guide_overview_progress|כאן אני סופר את ההרגלים של היום וכמה עשית. צפו בבר מתמלא תוך כדי!
+inactive_section|הרגלים לא פעילים (%d)
+shop_button|חנות
+today|היום
+no_sessions|אין הפעלות
+practice_home_repetitions|%d חזרות
+profile_progress_title|פעילות
+results_metric_seconds|%dס
+results_rounds|%d סיבובים
+review_count|ספירה
+reward_icon_bubble_tea|תה בועות
+reward_icon_candle|נר ספא
+reward_icon_chocolate|חפיסת שוקולד
+stats_hourly_title|פעילות לפי שעה
+stats_hourly_empty|לא נרשמו זמנים מקומיים ב-30 הימים האחרונים.
+reward_icon_coffee|קפה / קפאין
+reward_icon_energy_drink|משקה אנרגיה
+reward_icon_soda|סודה
+round_number_label|סיבוב %d
+save_button|שמור
+session_count_plural|%d הפעלות
+session_count_singular|הפגישה %d
+session_resize_button|שנה גודל
+skip_button|דלג
+statistics_day_offset_label|%dד
+statistics_now_label|עכשיו
+sun_salutation_seconds_per_breath|%d שניות / נשימה
+tab_habits|הרגלים
+toggle_off|כבוי
+toggle_on|מופעל
+results_write_failed|לא ניתן לשמור שינויים. אנא נסה שוב.
+links_unavailable|פעילויות מקושרות אינן זמינות
+records_unavailable|רשומות הרגלים אינן זמינות
+practice_start_button|התחל תרגול
+tutorial_step_progress|שלב %d מתוך %d
+entity_profile|פרופיל ישות
+entity_unavailable|הישות אינה זמינה.
+entity_open_failed|לא ניתן לפתוח את פרופיל הישות.
+sync_unavailable|סנכרון הרגלים אינו זמין
+start_failed|לא ניתן היה להפעיל הרגלים.
+stats_trend_keyboard|השתמש ב-←/→ עבור נקודות ו-↑/↓ עבור מדידות.
+default_reading_name|קרא
+default_walking_name|הליכה
+default_water_name|שתו מים
+default_stretching_name|מתיחה
+resize_habit_column|שנה גודל עמודת הרגל

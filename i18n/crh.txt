@@ -1,0 +1,314 @@
+guide_title|Ёл косьтериджи .
+back_button|Аркъа .
+next_button|Невбеттеки .
+done_button|Битильди .
+overview_title|Умумий малюмат .
+today_label|Бугунь .
+shop_title|Тюкян .
+add_habit|Алышкъанлыкъ къошмакъ .
+name_label|Исим .
+diff_easy|Къолай .
+diff_medium|Орта .
+diff_hard|Къатты .
+diff_very_hard|Пек къатты .
+kind_count|Саймакъ .
+kind_yes_no|Эбет я да ёкъ .
+goal_label|Яхшы олгъанда .
+goal_invalid|Догъру макъсадны къой. Вакъыт ве узунлыкъ ичюн саат:дакъкъа къулланынъыз.
+streak_label|Сызыкъ .
+last_30_days|Сонъки 30 кунь .
+deactivate_button|Сёндюрмек .
+activate_button|Арекетке кетирмек .
+rewards_title|Мукяфатлар .
+price_label|Фияты .
+buy_button|Сатын алынъыз .
+claim_button|Иддиа .
+claimed_label|Иддиа этильген .
+kind_label|Мераметли .
+add_button|1 къош.
+language_label|Тиль .
+cancel_button|Лягъу этмек .
+clear_button|Ачыкъ .
+close_button|Къапатмакъ .
+delete_button|Сильмек .
+discard_button|Атмакъ .
+exercise_astral_projection|Астраль проекциясы .
+exercise_meditation|Медитация .
+exercise_patterns|Нефес алув шекиллери .
+exercise_sun_salutation|Кунешке селям берюв .
+exercise_tai_chi|Тай-чи .
+exercise_wim_hof|Вим Хоф Нефес алув .
+exercise_workout|7 дакъкъалыкъ мешгъулиет
+answer_as|1 киби джевап беринъиз.
+answer_no|Ёкъ.
+answer_number|1-нджи сайы.
+answer_text|Метин .
+answer_time|Вакъыт .
+answer_yes|Эбет .
+answer_yes_no|Эбет я да ёкъ .
+change_coins|Тенъгелер: %s » %s .
+change_color|Ренъки денъишти .
+change_created|Яратылды .
+change_deleted|Силинди .
+change_description|Тариф денъиштирильди .
+change_difficulty|Къыйынлыгъы: %s » %s .
+change_icon|Икона денъиштирильди .
+change_name|Ады денъиштирильди: %s » %s
+change_paused|Токътады .
+change_practices|Багълы амелиятлар денъиштирильди .
+change_question_added|Суаль къошулды: %s
+change_question_answer|%s: %s » %s киби джевап беринъиз.
+change_question_goal|%s: яхшы олгъанда %s » %s
+change_question_removed|Суаль чыкъарылды: %s
+change_question_words|Суаль янъыдан ифаделенди: %s » %s
+change_reminder|Хатырлатма: %s » %s
+change_resumed|Янъыдан башланды .
+change_schedule|Джедвель денъиштирильди .
+change_span_goal|%s » %s олгъанда яхшы ола.
+change_tracking|Излемек: %s » %s
+changes_title|Денъишмелер .
+coins_per_occurrence|Бир расткельгенде акъчалар .
+coins_signed_hint|Менфий къыйметлер акъчаларны чыкъара; 0 ич бирини бермей.
+color_label|Ренък .
+counter_mode|Сайыджы режими .
+counter_target|Куньделик макъсат .
+create_button|Алышкъанлыкъ яратынъыз .
+custom_coins|Озь акъчалары .
+day_entries|Язылар .
+day_fri|Джума
+day_mon|Пн.
+day_sat|Шм.
+day_sun|Кунеш .
+day_thu|Чт.
+day_total_count_suffix| / джеми %d
+day_tue|Ср.
+day_wed|Чр.
+default_exercise_description|7 дакъкъалыкъ мешгъулиетни беджеринъиз.
+default_exercise_name|22-мешгъулиет.
+default_meditation_description|Нефес алув ве медитация сеанслары.
+default_meditation_name|Медитация .
+default_name_format|Алышкъанлыкъ %d .
+default_yoga_description|Йога мешгъулиетлери.
+default_yoga_name|Йога акъкъында .
+delete_habit_button|Алышкъанлыкъны ёкъ этмек .
+delete_message|Бу алышкъанлыкъны ёкъ этмек керекми? Буны кери къайтармакъ мумкюн дегиль.
+delete_title|Алышкъанлыкъны ёкъ этмек?
+description_label|Тариф (истегенде) .
+details_title|Тафсилятлар акъкъында .
+difficulty_earns_easy|Эр бир япкъан куньде 1⁄2 акъча къазана.
+difficulty_earns_hard|Эр бир япкъан куньде 2 акъча къазана.
+difficulty_earns_medium|Эр бир япкъан куньде 1 акъча къазана.
+difficulty_earns_very_hard|Эр бир япкъан куньде 3 акъча къазана.
+difficulty_easy|Къолай .
+difficulty_hard|Къатты .
+difficulty_label|Къыйынлыкъ .
+difficulty_medium|Орта .
+difficulty_very_hard|Пек къатты .
+edit_title|Алышкъанлыкъны денъиштирмек .
+empty_title|Яратылмагъан алышкъанлыкълар .
+entry_add|Язы къошмакъ .
+every_day|Эр кунь .
+every_month|Эр ай .
+every_n_days|Эр %d куньде .
+every_n_months|Эр %d ай .
+every_n_weeks|Эр %d афта .
+every_n_years|Эр %d йыл .
+every_week|Эр афта .
+every_year|Эр йыл .
+focus_calendar|Такъвим акъкъында .
+focus_week|Афта.
+formula_hint|Алышкъанлыкъ формула догъру олгъан куньлерде планлаштырыла. Денъишкенлер: days, weeks, months, years (джедвель къоюлгъанындан берли), weekday (1-нджи базарэртесинден 7-нджи базар кунюне къадар), day, month, year, yearday, daysleft (айда къалды) ве nth (айда бойле иш куню къайсы). Операторлар: + - * / %, = != < > <= >=, and, or, not. Мисаллер: days % 3 = 0.
+formula_invalid|Бу формуланы окъумакъ мумкюн дегиль.
+goal_above_average|Меним орта ольчюмден юксек .
+goal_after|1920 сенесинден сонъ.
+goal_and|ве .
+goal_any|Эр анги .
+goal_at_least|Энъ азындан .
+goal_at_most|Энъ чокъ .
+goal_before|1920 сенесинден эвель.
+goal_below_average|Меним орта ольчюмден ашагъы .
+goal_between|1990 сенеси арасында.
+goal_earlier_than_average|Меним орта ольчюмден эрте .
+goal_later_than_average|Меним орталамадан кеч .
+icon_label|Икона .
+keep_editing|Редакцияны девам этинъиз .
+habit_link_diary|Куньделикке язув .
+link_practices|1-ге багъланты.
+link_practices_hint|Бу алышкъанлыкъны не тешкергенини сечип алынъыз: битирильген мешгъулиет, я да «Куньделик»ке язгъан кунь.
+linked_practices_title|Багълы амелиятлар .
+load_more_button|Даа чокъ юкленъиз .
+mixed_practice_label|Къарышыкъ амелият .
+month_1|Январь %d
+month_10|Октябрьнинъ %d
+month_11|Ноябрь айында %d
+month_12|Декабрь %d
+month_2|Февраль %d
+month_3|Март айында %d
+month_4|Апрельнинъ %d
+month_5|Майыс %d
+month_6|Июнь %d
+month_7|Июльнинъ %d
+month_8|Август %d
+month_9|Сентябрь %d
+month_by_day|Куньлерде .
+month_by_weekday|Иш куню .
+month_last_day|Айнынъ сонъки куню .
+month_name_1|Январь 2019 сенеси.
+month_name_10|Октябрь 2019 сенеси.
+month_name_11|20 ноябрь.
+month_name_12|Декабрь 2019 сенеси.
+month_name_2|1920 сенеси февраль 1.
+month_name_3|20 март.
+month_name_4|1 апрельнинъ 1-и.
+month_name_5|Майыс 1.
+month_name_6|1 июнь.
+month_name_7|2014 сенеси июль.
+month_name_8|Август 20.
+month_name_9|20 сентябрь.
+name_duplicate|Бу ад энди къулланыла.
+name_required|Алышкъанлыкъ адыны язынъыз.
+new_button|+ Янъы алышкъанлыкъ .
+new_title|Янъы алышкъанлыкъ .
+question_add|Суаль къош .
+question_placeholder|Суаль, м.с. Мен не вакъыт ашап башладым?
+questions_label|Не вакъыт япылгъаныны сора .
+reminder_label|10.00-де хатырлатынъыз.
+reminder_off|Сёндюрильген .
+reminder_title|Алышкъанлыкъ ичюн вакъыт .
+repeat_formula|Формула 1.1.
+repeat_none|Белли куньлер ёкъ .
+routine_title|Джедвель ве хатырлатма .
+schedule_custom|Адет .
+session_total_count|Джемий сайы %d .
+shop_add_button|1 къош.
+shop_add_title|Мукяфат къош .
+shop_balance_label|сарф этмек ичюн акъчалар .
+shop_borrow_label|100-ге къадар борджкъа алынъыз.
+shop_buy_button|Сатын алынъыз .
+shop_buy_left|Сонъра къалгъан акъчалар: %s
+shop_buy_title|Бу мукяфатны сатын алмакъ керекми?
+shop_daily_claim|Иддиа +%s .
+shop_daily_claimed|Бугунь идда этильди. Ярын къайтып кель.
+shop_daily_title|Куньделик мукяфат .
+shop_edit_title|Денъиштирмек мукяфаты .
+shop_empty|Аля даа мукяфат ёкъ. Озюнъе бегенген шейни къошып, онъа фият къой.
+shop_name_placeholder|Сен зевкъ алгъан шей .
+shop_price_label|Фияты .
+shop_rewards_title|Сизинъ мукяфатларынъыз .
+shop_stats_empty|Сатып алув тарихынъызны башламакъ ичюн мукяфат сатын алынъыз.
+shop_stats_last|Сонъки сатын алынгъан: %s
+shop_stats_month|Сонъки 30 кунь .
+shop_stats_purchases|Сатып алувлар .
+shop_stats_spent|Сарф этильген акъчалар .
+shop_stats_title|Сатып алув статистикасы .
+shop_stats_week|Сонъки 7 кунь .
+shop_subtitle|Алышкъанлыкъларынъ къазангъан акъчаларнен озюнъни сыйла .
+span_end|Сонъу .
+span_end_now|Энди битиринъиз .
+span_goal_any|Эр анги узунлыкъта .
+span_goal_longer|Меним орта ольчюмден узунджа .
+span_goal_shorter|Меним орта ольчюмден къыскъа .
+span_mode|Башындан сонъунадже ольчю .
+span_running|чапмакъ .
+span_start|Башлангъыч .
+statistics_title|Статистика акъкъында .
+stats_all_habits|Бутюн алышкъанлыкълар .
+stats_answered|Джевап берильди .
+stats_answers_title|Джеваплар, сонъки 30 кунь
+stats_average|Орта эсапнен .
+stats_best_hold|Энъ яхшы тутмакъ .
+stats_best_streak|Энъ яхшы сызгъыч .
+stats_current_streak|Акъынты сызыгъы .
+stats_daily_completions|Куньделик битирювлер .
+stats_day_plural|%d куньлер .
+stats_day_singular|%d кунь .
+stats_ended|Битти .
+stats_last_30_days|Сонъки 30 кунь .
+stats_longest|Энъ узун .
+stats_metric_trends|Ольчюлер, сонъки 30 кунь
+stats_mood_average|Орта кейф .
+stats_mood_checkins|Регистрациялар .
+stats_mood_title|Амелий иштен сонъ кейф .
+stats_no_rounds_month|Сонъки айда турлар ёкъ .
+stats_no_rounds_week|Сонъки афта ичинде турлар ёкъ .
+stats_on_target|Нишан устюнде .
+stats_point_off_target|макъсадтан тыш: %s
+stats_point_on_target|макъсад акъкъында: %s
+stats_practice_time|Амелий иш вакъты .
+stats_spans_title|Спанс, сонъки 30 кунь
+stats_started|Башланды .
+stats_time_range|Энъ эрте - сонъки .
+stats_total|Джемий .
+stats_total_hold|Джемий тутув .
+stats_weekday_pattern|Афта куню къалыбы .
+stats_wim_hof_hold_rounds|Вим Хоф раундлар тутты .
+tracking_check|Куньни къайд этинъиз .
+tracking_count|%d къадар сайынъыз.
+tracking_hint|Багълы амелиятлар ве сайылар .
+tracking_span|Башындан сонъунадже .
+tracking_title|Излемек вариантлары .
+unit_hours|ч .
+unit_minutes|м .
+unsaved_message|Бу алышкъанлыкъкъа япкъан денъишмелеринъизни кетмезден эвель сакъламакъ керекми?
+unsaved_title|Сакъланмагъан денъишмелер .
+week_fifth|Бешинджи .
+week_first|Биринджи .
+week_fourth|Дёртюнджи .
+week_last|Сонъки .
+week_of_month_label|Айнынъ афтасына .
+week_second|Экинджи .
+week_third|Учюнджи .
+deactivated_hint|Бир алышкъанлыкъны мында сюйреклеп, оны фаальсиз япынъыз, я да оны кене фааль япмакъ ичюн, озь алышкъанлыкъларынъызгъа юкъарыгъа чекинъиз.
+done_count_label|%d / %d япылгъан алышкъанлыкълар .
+guide_coins|Эр бир битирген алышкъанлыкъ санъа акъча къазандыра, агъыр олгъанлары исе даа чокъ къазандыра. Оларны озюнъиз сечип алгъан мукяфатларгъа сарф этмек ичюн тюкянгъа басынъыз!
+guide_meditation_edit|«Денъиштир»де адны, левханы, ренкни ве джедвелни денъиштирмек, амелиятларны багъламакъ ве нени излемек кереклигини сечип алмакъ мумкюн: сайы, башындан сонъунадже олгъан аралыкъны я да суаллерни.
+guide_meditation_session_data|Багълы мешгъулиетни битирген сонъ, онынъ куню озю-озюнден толдурыла. Онынъ сеансларыны ве джевапларыны корьмек ичюн эр вакъыт толдурылгъан куньге басынъыз.
+guide_meditation_statistics|Статистика сизинъ насыл оськенинъизни косьтере: ёлакъларынъыз, сонъки 30 куньлеринъиз ве джевапларынъыз, узунлыкъларынъыз ве амелиятларынъыз неге къошулгъаныны.
+guide_meditation_views|Бу алышкъанлыкънынъ тарихыны, афтадан-афтагъа я да такъвим шеклинде ача, бойлеликнен, сен кери бакъып, эр бир куньни толдурмакъ мумкюнсинъ.
+guide_overview_grid|Эр бир даире — бир кунь. Раатлыкъ кунюни тешкермек я да саймакъ, суаллерге джевап бермек я да бир де бир девирни башламакъ ве битирмек ичюн онъа басынъыз. Даа чокъ шейлер ичюн алышкъанлыкъкъа басынъыз я да оны янъыдан тертипке кетирмек ичюн сюйрекленъиз я да «Фааль олмагъан» ерине авуштырынъыз.
+guide_overview_progress|Бу ерде мен бугуньки алышкъанлыкъларны ве не къадар япкъанынъызны эсаплайым. Кеткен сайын барнынъ толгъаныны сейир этинъиз!
+inactive_section|Фааль олмагъан алышкъанлыкълар (%d) .
+shop_button|Тюкян .
+today|Бугунь .
+no_sessions|Сеанслар ёкъ .
+practice_home_repetitions|%d текрарлавлар
+profile_progress_title|1-нджи иш.
+results_metric_seconds|%dс .
+results_rounds|%d тёгереклер .
+review_count|Саймакъ .
+reward_icon_bubble_tea|Къопкъалы чай .
+reward_icon_candle|Спа шамы .
+reward_icon_chocolate|Шоколадлы махсулат .
+stats_hourly_title|Саат боюнджа фаалиет .
+stats_hourly_empty|Сонъки 30 куньде ерли вакъытлар язылмады.
+reward_icon_coffee|Къаве / кофеин .
+reward_icon_energy_drink|Энергия ичимлиги .
+reward_icon_soda|Сода .
+round_number_label|Тёгерек %d .
+save_button|Сакъламакъ .
+session_count_plural|%d сеанслары .
+session_count_singular|%d сеансы
+session_resize_button|Ольчюни денъиштирмек .
+skip_button|Атламакъ .
+statistics_day_offset_label|%dд .
+statistics_now_label|Шимди .
+sun_salutation_seconds_per_breath|%d с / нефес .
+tab_habits|Алышкъанлыкълар .
+toggle_off|ОФФ
+toggle_on|ОКЪУНДА .
+results_write_failed|Денъишмелерни сакълап оламады. Риджа этем, бир даа тырышынъыз.
+links_unavailable|Багълы фаалиетлер оламай .
+records_unavailable|Алышкъанлыкъ язмалары ёкъ .
+practice_start_button|Амелий ишни башламакъ .
+tutorial_step_progress|%d нинъ %d адымы
+entity_profile|Объектнинъ профили .
+entity_unavailable|Объект тапылмай.
+entity_open_failed|Объект профилини ачып оламады.
+sync_unavailable|Алышкъанлыкъ синхронизациясы ёкъ .
+start_failed|Башлап оламады Алышкъанлыкълар.
+stats_trend_keyboard|Нокъталар ичюн ←/→, ольчюлер ичюн исе ↑/↓ къулланынъыз.
+default_reading_name|Окъу .
+default_walking_name|Юрмек .
+default_water_name|Сув ичмек .
+default_stretching_name|Узанмакъ .
+resize_habit_column|Алышкъанлыкъ сутунынынъ колемини денъиштирмек .

@@ -1,0 +1,314 @@
+guide_title|alakai
+back_button|Ka hope
+next_button|A laila
+done_button|Hanaia
+overview_title|Manao
+today_label|I keia la
+shop_title|Halekuai
+add_habit|Hoʻohui i ka maʻamau
+name_label|Inoa
+diff_easy|Maalahi
+diff_medium|Kūwaena
+diff_hard|Paʻakikī
+diff_very_hard|Paakiki loa
+kind_count|Helu
+kind_yes_no|Ae, aole paha
+goal_label|Maikaʻi ka wā
+goal_invalid|E hookomo i ka pahu hopu kupono. E hoʻohana i nā hola: mau minuke no nā manawa a me nā lōʻihi.
+streak_label|Kaha
+last_30_days|He 30 la i hala
+deactivate_button|Hoʻopau
+activate_button|Hoʻoikaika
+rewards_title|Ka uku
+price_label|Kumukuai
+buy_button|Kūʻai
+claim_button|Koi
+claimed_label|Koi
+kind_label|ʻAno
+add_button|Hookui
+language_label|Olelo
+cancel_button|Hoopau
+clear_button|Akaka
+close_button|Pili
+delete_button|Holoi
+discard_button|Hoolei
+exercise_astral_projection|Kuhikuhi Astral
+exercise_meditation|Ka noonoo ana
+exercise_patterns|Na Lahui Hanu
+exercise_sun_salutation|Aloha la
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Hanu o Wim Hof
+exercise_workout|7-Minute Hoʻomaʻamaʻa
+answer_as|E pane mai
+answer_no|No
+answer_number|Helu
+answer_text|Palapala
+answer_time|Manawa
+answer_yes|Ae
+answer_yes_no|Ae, aole paha
+change_coins|Kālā: %s » %s
+change_color|Ua hoololiia ke kala
+change_created|Hanaia
+change_deleted|Holoi
+change_description|Ua hoololiia ka wehewehe
+change_difficulty|Paʻakikī: %s » %s
+change_icon|Ua hoʻololi ʻia ke kiʻi
+change_name|Kapa hou ʻia: %s » %s
+change_paused|Hoomaha
+change_practices|Ua hoʻololi ʻia nā hana pili
+change_question_added|Ua hoʻohui ʻia ka nīnau: %s
+change_question_answer|%s: pane e like me %s » %s
+change_question_goal|%s: maikaʻi ke %s » %s
+change_question_removed|Wehe ʻia ka nīnau: %s
+change_question_words|Ua ʻōlelo hou ʻia ka nīnau: %s » %s
+change_reminder|Hoʻomanaʻo: %s » %s
+change_resumed|Hoomauia
+change_schedule|Ua hoololiia ka papa kuhikuhi
+change_span_goal|Maikaʻi ka wā %s » %s
+change_tracking|Nānā: %s » %s
+changes_title|Hoololi
+coins_per_occurrence|ʻO nā kālā i kēlā me kēia hanana
+coins_signed_hint|Hoʻemi ʻia nā kumu waiwai ʻino; 0 haawi ole.
+color_label|Kala
+counter_mode|Ke ano helu
+counter_target|Pahu i kela la i keia la
+create_button|E hana maa mau
+custom_coins|Na dala maa
+day_entries|Komo
+day_fri|Poalima
+day_mon|Mon
+day_sat|Poaono
+day_sun|Lā
+day_thu|Poaha
+day_total_count_suffix| / huina %d
+day_tue|Poalua
+day_wed|Poakolu
+default_exercise_description|Hoʻopau i ka 7 Minute Workout.
+default_exercise_name|Hooikaika kino
+default_meditation_description|Ka hanu a me ka noonoo ana.
+default_meditation_name|Ka noonoo ana
+default_name_format|Maʻamau %d
+default_yoga_description|Nā kau hoʻomaʻamaʻa yoga.
+default_yoga_name|Yoga
+delete_habit_button|Holoi i ka maa mau
+delete_message|Holoi i keia hana? ʻAʻole hiki ke hoʻopau ʻia kēia.
+delete_title|Holoi i ka maʻamau?
+description_label|Hōʻike (ke koho)
+details_title|Nā kikoʻī
+difficulty_earns_easy|Loaʻa i ka ½ keneta i kēlā me kēia lā āu e hana ai.
+difficulty_earns_hard|Loaʻa iā ʻoe 2 mau kālā i kēlā me kēia lā āu e hana ai.
+difficulty_earns_medium|Loaʻa 1 kālā i kēlā me kēia lā āu e hana ai.
+difficulty_earns_very_hard|Loaʻa iā ʻoe 3 mau kālā i kēlā me kēia lā āu e hana ai.
+difficulty_easy|Maalahi
+difficulty_hard|Paʻakikī
+difficulty_label|Pilikia
+difficulty_medium|Kūwaena
+difficulty_very_hard|Paakiki loa
+edit_title|Hoʻoponopono maʻamau
+empty_title|ʻAʻohe hana maʻamau
+entry_add|Hoʻohui i ke komo ʻana
+every_day|I kēlā me kēia lā
+every_month|ʻO kēlā me kēia mahina
+every_n_days|I kēlā me kēia %d lā
+every_n_months|I kēlā me kēia %d mahina
+every_n_weeks|I kēlā me kēia %d pule
+every_n_years|I kēlā me kēia %d makahiki
+every_week|I kēlā me kēia pule
+every_year|i kēlā me kēia makahiki
+focus_calendar|Kalena
+focus_week|Hebedoma
+formula_hint|Hoʻolālā ʻia ka hana maʻamau i nā lā i pololei ke ʻano. Nā ʻano like ʻole: days, weeks, months, years (mai ka manawa i hoʻonohonoho ʻia ai ka papahana), weekday (Poakahi 1 a hiki i ka Lāpule 7), day, month, year, yearday, daysleft (waiho i ka mahina) a me nth (ʻo ia ka lā pule o ka mahina). Mea hana: + - * / %, = != < > <= >=, and, or, not. Laʻana: days % 3 = 0.
+formula_invalid|ʻAʻole hiki ke heluhelu ʻia kēia ʻōlelo.
+goal_above_average|Ma luna o koʻu awelika
+goal_after|Mahope iho
+goal_and|a
+goal_any|Kekahi
+goal_at_least|Ma ka liʻiliʻi loa
+goal_at_most|I ka nui loa
+goal_before|Mamua
+goal_below_average|Malalo o ko'u awelika
+goal_between|Mawaena
+goal_earlier_than_average|Mamua o ko'u awelika
+goal_later_than_average|Ma hope o koʻu awelika
+icon_label|Ikona
+keep_editing|E hoʻomau i ka hoʻoponopono
+habit_link_diary|Ke kakau moolelo
+link_practices|Pili i
+link_practices_hint|E koho i ka mea e nānā ai i kēia maʻamau: he hana i pau, a i ʻole he lā āu e kākau ai ma ka Diary.
+linked_practices_title|Nā hana pili
+load_more_button|Hoouka hou aku
+mixed_practice_label|Hana huikau
+month_1|Ianuali %d
+month_10|ʻOkakopa %d
+month_11|Nowemapa %d
+month_12|Kekemapa %d
+month_2|Pepeluali %d
+month_3|Malaki %d
+month_4|ʻApelila %d
+month_5|Mei %d
+month_6|Iune %d
+month_7|Iulai %d
+month_8|ʻAukake %d
+month_9|Sepatemaba %d
+month_by_day|Ma na la
+month_by_weekday|I ka la pule
+month_last_day|Ka la hope o ka malama
+month_name_1|Ianuari
+month_name_10|Okatoba
+month_name_11|Nowemapa
+month_name_12|Kekemapa
+month_name_2|Feberuari
+month_name_3|Malaki
+month_name_4|Aperila
+month_name_5|Mei
+month_name_6|lune
+month_name_7|Iulai
+month_name_8|Augate
+month_name_9|Sepatemaba
+name_duplicate|Ua hoohana mua ia keia inoa.
+name_required|E hookomo i ka inoa maa.
+new_button|+ Maamau Hou
+new_title|Maamau Hou
+question_add|Hoʻohui i ka nīnau
+question_placeholder|He ninau, e. I ka manawa hea wau i hoʻomaka ai e ʻai?
+questions_label|E ninau i ka hana ana
+reminder_label|E hoomanao mai ia'u ma
+reminder_off|Paʻa
+reminder_title|Manawa no ka hana maa
+repeat_formula|Kumu
+repeat_none|ʻAʻohe lā i kau ʻia
+routine_title|Hoʻonohonoho a me ka hoʻomanaʻo
+schedule_custom|Kuʻuna
+session_total_count|Huina helu %d
+shop_add_button|Hookui
+shop_add_title|Hoʻohui i ka uku
+shop_balance_label|dala e lilo
+shop_borrow_label|E hoaie aku i
+shop_buy_button|Kūʻai
+shop_buy_left|Ua waiho ʻia nā kālā ma hope: %s
+shop_buy_title|E kūʻai i kēia uku?
+shop_daily_claim|Koi +%s
+shop_daily_claimed|Koi i keia la. E hoʻi mai i ka lā ʻapōpō.
+shop_daily_title|uku i kela la i keia la
+shop_edit_title|Hoololi uku
+shop_empty|ʻAʻohe uku i kēia manawa. E hoʻohui i kahi mea āu e leʻaleʻa ai a hāʻawi i ke kumukūʻai.
+shop_name_placeholder|He mea āu e hauʻoli ai
+shop_price_label|Kumukuai
+shop_rewards_title|Kou uku
+shop_stats_empty|E kūʻai i uku e hoʻomaka ai i kāu moʻolelo kūʻai.
+shop_stats_last|Kūʻai hope: %s
+shop_stats_month|He 30 la i hala
+shop_stats_purchases|Na kuai ana
+shop_stats_spent|Na dala i lilo
+shop_stats_title|Nā helu kūʻai
+shop_stats_week|7 lā i hala
+shop_subtitle|E mālama iā ʻoe iho me nā kālā i loaʻa i kāu mau maʻamau
+span_end|Hoopau
+span_end_now|Hoopau i keia manawa
+span_goal_any|Kekahi loa
+span_goal_longer|ʻOi aku ka lōʻihi ma mua o koʻu awelika
+span_goal_shorter|ʻOi aku ka pōkole ma mua o koʻu awelika
+span_mode|E ana i ka hoomaka ana a i ka pau ana
+span_running|holo
+span_start|Hoomaka
+statistics_title|Heluhelu
+stats_all_habits|Na maa a pau
+stats_answered|Paneia
+stats_answers_title|Nā pane, he 30 lā i hala
+stats_average|Awelika
+stats_best_hold|Paa maikai loa
+stats_best_streak|ʻOi aku ka maikaʻi
+stats_current_streak|ʻO kēia manawa
+stats_daily_completions|Hoʻopau i kēlā me kēia lā
+stats_day_plural|%d lā
+stats_day_singular|%d lā
+stats_ended|Ua pau
+stats_last_30_days|He 30 la i hala
+stats_longest|Loihi loa
+stats_metric_trends|Ana, he 30 la i hala
+stats_mood_average|ʻO ke ʻano maʻamau
+stats_mood_checkins|Hoopaa komo
+stats_mood_title|Manao ma hope o ka hana
+stats_no_rounds_month|ʻAʻohe pōʻai i ka mahina i hala
+stats_no_rounds_week|ʻAʻohe pōʻai i ka pule i hala
+stats_on_target|Ma ka pahu hopu
+stats_point_off_target|i ka pahu hopu: %s
+stats_point_on_target|ma ka pahu hopu: %s
+stats_practice_time|Ka manawa hoʻomaʻamaʻa
+stats_spans_title|He 30 lā i hala
+stats_started|Hoomaka
+stats_time_range|Mua loa - hope loa
+stats_total|Huina
+stats_total_hold|Huina paa
+stats_weekday_pattern|Mahele o ka la pule
+stats_wim_hof_hold_rounds|Hoʻopaʻa ʻo Wim Hof i nā pōʻai
+tracking_check|E hoailona i ka la
+tracking_count|E helu i %d
+tracking_hint|Hoʻopili i nā hana a me nā helu
+tracking_span|Hoomaka a pau
+tracking_title|Nā koho ʻimi
+unit_hours|h
+unit_minutes|m
+unsaved_message|E mālama i kāu mau hoʻololi i kēia maʻamau ma mua o kou haʻalele ʻana?
+unsaved_title|Nā hoʻololi i mālama ʻole ʻia
+week_fifth|Elima
+week_first|Mua
+week_fourth|Ha
+week_last|Ka hope
+week_of_month_label|He pule o ka malama
+week_second|Ka lua
+week_third|Kolu
+deactivated_hint|E kauo i ka hana maʻa ma ʻaneʻi i mea e hana ʻole ai, a i ʻole i luna i kāu mau hana e hoʻoikaika hou ai.
+done_count_label|%d / %d hana maʻamau
+guide_coins|Loaʻa nā ʻāpana kālā a pau āu e hoʻopau ai, a ʻoi aku ka nui o nā mea paʻakikī. E kaomi i ka hale kūʻai e hoʻolilo iā lākou i nā makana āu e koho ai iā ʻoe iho!
+guide_meditation_edit|Ma ka Hoʻoponopono, hiki iā ʻoe ke hoʻololi i ka inoa, ka ikona, ka waihoʻoluʻu a me ka papa manawa, nā hoʻomaʻamaʻa loulou, a koho i ka mea e hahai ai: kahi helu, kahi lōʻihi mai ka hoʻomaka a i ka hopena, a i ʻole nā ​​nīnau.
+guide_meditation_session_data|Ke hoʻopau ʻoe i kahi hoʻomaʻamaʻa pili, hoʻopiha ka lā iā ia iho. Paʻi i ka lā piha i kēlā me kēia manawa e ʻike i kāna mau kau a me nā pane.
+guide_meditation_statistics|Hōʻike nā ʻikepili i kou ulu ʻana: kou mau kaha, kāu mau lā he 30 hope loa, a me kāu mau pane, nā kikoʻī a me nā hana i hoʻohui ʻia.
+guide_meditation_views|Wehe kēia i ka moʻolelo maʻamau, kēlā me kēia pule i kēlā me kēia pule a i ʻole he kalena, no laila hiki iā ʻoe ke nānā i hope a hoʻopiha i kēlā me kēia lā.
+guide_overview_grid|He la keia poai. Kaomi iā ia e nānā i ka lā hoʻomaha, a i ʻole e helu, pane i nā nīnau, a i ʻole e hoʻomaka a hoʻopau i kahi manawa. Paʻi i kahi maʻamau no nā mea hou aku, a i ʻole e kauo iā ia e hoʻonohonoho hou iā ia a i ʻole e neʻe iā ia i Inactive.
+guide_overview_progress|Eia au ke helu nei i na hana o keia la a me ka nui o kau hana. E nānā i ka piha ʻana o ka pā i kou hele ʻana!
+inactive_section|Nā hana hana ʻole (%d)
+shop_button|Halekuai
+today|I keia la
+no_sessions|ʻAʻohe kau
+practice_home_repetitions|%d helu
+profile_progress_title|Hana
+results_metric_seconds|%ds
+results_rounds|%d puni
+review_count|Helu
+reward_icon_bubble_tea|Kii ohu
+reward_icon_candle|Ke kukui Spa
+reward_icon_chocolate|Paʻa kokoleka
+stats_hourly_title|Hana ma ka hora
+stats_hourly_empty|ʻAʻohe manawa kūloko i hoʻopaʻa ʻia i nā lā 30 i hala.
+reward_icon_coffee|Kope / caffeine
+reward_icon_energy_drink|Mea inu ikehu
+reward_icon_soda|Soda
+round_number_label|Poe %d
+save_button|Hoola
+session_count_plural|%d kau
+session_count_singular|%d kau
+session_resize_button|Hoʻololi i ka nui
+skip_button|Holoi
+statistics_day_offset_label|%dd
+statistics_now_label|Ano
+sun_salutation_seconds_per_breath|%d s / hanu
+tab_habits|Na maa
+toggle_off|OKE
+toggle_on|MA
+results_write_failed|ʻAʻole hiki ke mālama i nā loli. E ʻoluʻolu e hoʻāʻo hou.
+links_unavailable|ʻAʻole loaʻa nā hana pili
+records_unavailable|ʻAʻole loaʻa nā moʻolelo maʻamau
+practice_start_button|Hoʻomaka i ka hoʻomaʻamaʻa
+tutorial_step_progress|Kaʻanuʻu %d o %d
+entity_profile|Hōʻike hui
+entity_unavailable|ʻAʻole i loaʻa ka hui.
+entity_open_failed|ʻAʻole hiki ke wehe i ka moʻolelo Entity.
+sync_unavailable|ʻAʻole loaʻa ka hoʻonohonoho maʻamau
+start_failed|ʻAʻole hiki ke hoʻomaka i ka Habits.
+stats_trend_keyboard|E hoʻohana i ka ←/→ no nā kiko a me ↑/↓ no nā ana.
+default_reading_name|Heluhelu
+default_walking_name|Hele wāwae
+default_water_name|E inu wai
+default_stretching_name|Kaulana
+resize_habit_column|E hoʻololi i ke kolamu maʻamau

@@ -1,0 +1,314 @@
+guide_title|Jagora
+back_button|Baya
+next_button|Na gaba
+done_button|Anyi
+overview_title|Bayani
+today_label|Yau
+shop_title|Kasuwanci
+add_habit|Ƙara al'ada
+name_label|Suna
+diff_easy|Sauƙi
+diff_medium|Matsakaici
+diff_hard|Mai wuya
+diff_very_hard|Da wuya sosai
+kind_count|ƙidaya
+kind_yes_no|Ee ko a'a
+goal_label|Kyakkyawan lokacin
+goal_invalid|Shigar da ingantacciyar manufa. Yi amfani da sa'o'i: mintuna don lokuta da tsayi.
+streak_label|Tsare-tsare
+last_30_days|Kwanaki 30 na ƙarshe
+deactivate_button|Kashe
+activate_button|Kunna
+rewards_title|Kyauta
+price_label|Farashin
+buy_button|Saya
+claim_button|Da'awar
+claimed_label|An yi iƙirarin
+kind_label|Irin
+add_button|Ƙara
+language_label|Harshe
+cancel_button|Soke
+clear_button|Share
+close_button|Kusa
+delete_button|Share
+discard_button|Yi watsi da shi
+exercise_astral_projection|Hasashen Astral
+exercise_meditation|Tunani
+exercise_patterns|Hanyoyin Numfashi
+exercise_sun_salutation|Salatin Rana
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof Numfashi
+exercise_workout|Aikin motsa jiki na Minti 7
+answer_as|Amsa kamar
+answer_no|No
+answer_number|Lamba
+answer_text|Rubutu
+answer_time|Lokaci
+answer_yes|Iya
+answer_yes_no|Ee ko a'a
+change_coins|Tsabar kudi: %s » %s
+change_color|Launi ya canza
+change_created|An halitta
+change_deleted|An Share
+change_description|An canza bayanin
+change_difficulty|Wahala: %s » %s
+change_icon|Icon ya canza
+change_name|Sake suna: %s » %s
+change_paused|An Dakata
+change_practices|An canza ayyukan haɗin gwiwa An ƙara tambaya
+change_question_added|: %s
+change_question_answer|%s: amsa kamar yadda %s » %s
+change_question_goal|%s: yayi kyau lokacin %s » %s
+change_question_removed|An cire tambaya: %s
+change_question_words|An sake yin magana: %s » %s
+change_reminder|Tunatarwa: %s » %s
+change_resumed|Ci gaba
+change_schedule|An canza jadawalin
+change_span_goal|Yayi kyau lokacin da %s » %s
+change_tracking|Bibiya: %s » %s
+changes_title|Canje-canje
+coins_per_occurrence|Tsabar kudi a kowane abin da ya faru
+coins_signed_hint|Korau dabi'u suna cire tsabar kudi; 0 yana ba da komai.
+color_label|Launi
+counter_mode|Yanayin ƙira
+counter_target|Manufar yau da kullum
+create_button|Ƙirƙirar al'ada
+custom_coins|tsabar kudi na al'ada
+day_entries|Shiga
+day_fri|Jumu'a
+day_mon|Litinin
+day_sat|Asabar
+day_sun|Rana
+day_thu|Ta
+day_total_count_suffix| / jimlar %d
+day_tue|Talata
+day_wed|Laraba
+default_exercise_description|Kammala Aikin motsa jiki na Minti 7.
+default_exercise_name|Motsa jiki
+default_meditation_description|Zaman numfashi da zuzzurfan tunani.
+default_meditation_name|Tunani
+default_name_format|Hali %d
+default_yoga_description|Zaman aikin Yoga.
+default_yoga_name|Yoga
+delete_habit_button|Share Habit
+delete_message|Share wannan al'ada? Ba za a iya soke wannan ba.
+delete_title|Share al'ada?
+description_label|Bayanin (na zaɓi)
+details_title|Cikakkun bayanai
+difficulty_earns_easy|Yana samun ½ tsabar kudi kowace rana da kuka yi.
+difficulty_earns_hard|Yana samun tsabar kudi 2 kowace rana da kuka yi.
+difficulty_earns_medium|Yana samun tsabar kuɗi 1 kowace rana da kuka yi.
+difficulty_earns_very_hard|Yana samun tsabar kudi 3 kowace rana da kuka yi.
+difficulty_easy|Sauƙi
+difficulty_hard|Mai wuya
+difficulty_label|Wahala
+difficulty_medium|Matsakaici
+difficulty_very_hard|Da wuya sosai
+edit_title|Gyara Hali
+empty_title|Ba a halicci halaye ba
+entry_add|Ƙara shigarwa
+every_day|Kullum
+every_month|Kowane wata
+every_n_days|Kowane kwanaki %d
+every_n_months|Kowane watanni %d
+every_n_weeks|Kowane mako %d
+every_n_years|Kowace shekara %d
+every_week|Kowane mako
+every_year|kowace shekara
+focus_calendar|Kalanda
+focus_week|Mako
+formula_hint|An tsara al'ada a ranakun da tsarin ya kasance gaskiya. Daban-daban: days, weeks, months, years (tun lokacin da aka saita jadawalin), weekday (Litinin 1 zuwa Lahadi 7), day, month, year, yearday, daysleft (hagu a wata) da nth (wanda irin wannan ranar mako a wata). Masu aiki: + - * / %, = != < > <= >=, and, or, not. Misali: days % 3 = 0.
+formula_invalid|Ba za a iya karanta wannan dabarar ba.
+goal_above_average|Sama da matsakaicina
+goal_after|Bayan
+goal_and|da
+goal_any|Kowa
+goal_at_least|Akalla
+goal_at_most|A mafi yawa
+goal_before|Kafin
+goal_below_average|A ƙasa matsakaita na
+goal_between|Tsakanin
+goal_earlier_than_average|Tun da farko fiye da matsakaici na
+goal_later_than_average|Daga baya fiye da matsakaici na
+icon_label|Ikon
+keep_editing|Ci gaba da gyara
+habit_link_diary|Shigar diary
+link_practices|Haɗin kai zuwa
+link_practices_hint|Zaɓi abin da ke bincika wannan al'ada: gama aikin, ko ranar da kuka rubuta a cikin Diary.
+linked_practices_title|Ayyuka masu alaƙa
+load_more_button|Ƙara ƙarin
+mixed_practice_label|Mixed yi
+month_1|Janairu %d
+month_10|Oktoba %d
+month_11|Nuwamba %d
+month_12|Disamba %d
+month_2|Fabrairu %d
+month_3|Maris %d
+month_4|Afrilu %d
+month_5|Mayu %d
+month_6|Yuni %d
+month_7|Yuli %d
+month_8|Agusta %d
+month_9|Satumba %d
+month_by_day|A cikin kwanaki
+month_by_weekday|A ranar mako
+month_last_day|Ranar ƙarshe ga wata
+month_name_1|Janairu
+month_name_10|Oktoba
+month_name_11|Nuwamba
+month_name_12|Disamba
+month_name_2|Fabrairu
+month_name_3|Maris
+month_name_4|Afrilu
+month_name_5|Mayu
+month_name_6|Yuni
+month_name_7|Yuli
+month_name_8|Agusta
+month_name_9|Satumba
+name_duplicate|An riga an fara amfani da wannan sunan.
+name_required|Shigar da sunan al'ada.
+new_button|+ Sabuwar Hali
+new_title|Sabon Al'ada
+question_add|Ƙara tambaya
+question_placeholder|Tambaya, misali. Yaushe na fara ci?
+questions_label|Tambayi lokacin da aka gama
+reminder_label|Tunatar da ni a
+reminder_off|Kashe
+reminder_title|Lokaci don al'ada
+repeat_formula|Formula
+repeat_none|Babu saita kwanaki
+routine_title|Jadawalin & tunatarwa
+schedule_custom|Custom
+session_total_count|Jimlar ƙidaya %d
+shop_add_button|Ƙara
+shop_add_title|Ƙara lada
+shop_balance_label|tsabar kudi don ciyarwa
+shop_borrow_label|Aro har zuwa
+shop_buy_button|Saya
+shop_buy_left|Tsabar kudi da aka bari daga baya: %s
+shop_buy_title|Sayi wannan ladan?
+shop_daily_claim|Da'awar +%s
+shop_daily_claimed|Da'awar yau. Ka dawo gobe.
+shop_daily_title|Ladan yau da kullun
+shop_edit_title|Canza lada
+shop_empty|Babu lada tukuna. Ƙara wani abu da kuke jin daɗi kuma ku ba shi farashi.
+shop_name_placeholder|Wani abu da kuke jin daɗi
+shop_price_label|Farashin
+shop_rewards_title|Ladan ku
+shop_stats_empty|Sayi lada don fara tarihin siyan ku.
+shop_stats_last|Siya ta ƙarshe: %s
+shop_stats_month|Kwanaki 30 na ƙarshe
+shop_stats_purchases|Sayayya
+shop_stats_spent|Tsabar kudi da aka kashe
+shop_stats_title|Kididdigar siyayya
+shop_stats_week|Kwanaki 7 na ƙarshe
+shop_subtitle|Kula da kanku da tsabar kuɗin da al'adun ku ke samu
+span_end|Ƙarshe
+span_end_now|Ƙare yanzu
+span_goal_any|Kowane tsayi
+span_goal_longer|Ya fi tsayi fiye da matsakaici na
+span_goal_shorter|Gajere fiye da matsakaita na
+span_mode|Auna farawa zuwa ƙare
+span_running|yana gudana
+span_start|Fara
+statistics_title|Kididdiga
+stats_all_habits|Duk halaye
+stats_answered|An Amsa
+stats_answers_title|Amsoshi, kwanaki 30 na ƙarshe
+stats_average|Matsakaici
+stats_best_hold|Mafi kyawun riko
+stats_best_streak|Mafi kyawun tsiri
+stats_current_streak|Digiri na yanzu
+stats_daily_completions|Kammala kullun
+stats_day_plural|%d kwanaki
+stats_day_singular|%d rana
+stats_ended|Ya ƙare
+stats_last_30_days|Kwanaki 30 na ƙarshe
+stats_longest|Mafi tsayi
+stats_metric_trends|Ma'auni, kwanaki 30 na ƙarshe
+stats_mood_average|Matsakaicin yanayi
+stats_mood_checkins|Shiga
+stats_mood_title|Hali bayan aiki
+stats_no_rounds_month|Babu zagaye a cikin watan da ya gabata
+stats_no_rounds_week|Babu zagaye a cikin makon da ya gabata
+stats_on_target|A kan manufa
+stats_point_off_target|kashe manufa: %s
+stats_point_on_target|akan manufa: %s
+stats_practice_time|Lokacin aiki
+stats_spans_title|Tsawon lokaci, kwanaki 30 na ƙarshe
+stats_started|An Fara
+stats_time_range|Farko - na ƙarshe
+stats_total|Jima'i
+stats_total_hold|Jimlar riƙewa
+stats_weekday_pattern|Tsarin ranar mako
+stats_wim_hof_hold_rounds|Wim Hof rike zagaye
+tracking_check|Alama ranar
+tracking_count|Ƙidaya zuwa %d
+tracking_hint|Ayyuka masu alaƙa da ƙidaya
+tracking_span|Fara zuwa ƙarshe
+tracking_title|Zaɓuɓɓukan Bibiya
+unit_hours|h
+unit_minutes|m
+unsaved_message|Ajiye canje-canjenku zuwa wannan al'ada kafin barin?
+unsaved_title|Canje-canjen da ba a ajiye ba
+week_fifth|Na Biyar
+week_first|Farko
+week_fourth|Na hudu
+week_last|Karshe
+week_of_month_label|Makon wata
+week_second|Na biyu
+week_third|Na uku
+deactivated_hint|Ja al'ada a nan don sa ta zama mara aiki, ko kuma shiga cikin halayen ku don sake sa ta aiki.
+done_count_label|%d / %d halaye anyi
+guide_coins|Duk wata dabi'a da kuka kammala tana samun ku tsabar kudi, kuma masu wahala suna samun kari. Matsa kantin don kashe su akan ladan da kuka zaba da kanku!
+guide_meditation_edit|A cikin Shirya, zaku iya canza suna, gunki, launi da jadawalin, ayyukan haɗin gwiwa, kuma zaɓi abin da zaku waƙa: ƙirga, tazara daga farko zuwa ƙarshe, ko tambayoyi.
+guide_meditation_session_data|Lokacin da kuka gama aikin haɗin gwiwa, ranarsa ta cika da kanta. Matsa cikar rana kowane lokaci don ganin zamanta da amsoshinta.
+guide_meditation_statistics|Ƙididdiga ya nuna yadda kuke girma: ɗigon ku, kwanakinku 30 na ƙarshe, da abin da amsoshinku, dalla-dalla da ayyukanku suka haɗa.
+guide_meditation_views|Wannan yana buɗe tarihin al'ada, mako zuwa mako ko azaman kalanda, don haka zaku iya duba baya ku cika kowace rana.
+guide_overview_grid|Kowane da'irar rana ce. Matsa shi don duba ranar hutu, ko ƙidaya, amsa tambayoyi, ko farawa da ƙare tazara. Matsa al'ada don ƙarin, ko ja ta don sake tsara ta ko matsar da ita zuwa Mara aiki.
+guide_overview_progress|Anan na ƙidaya ɗabi'un yau da nawa kuka yi. Duba mashaya ya cika yayin da kuke tafiya!
+inactive_section|halaye marasa aiki (%d)
+shop_button|Kasuwanci
+today|Yau
+no_sessions|Babu zaman
+practice_home_repetitions|%d maimaitawa
+profile_progress_title|Ayyuka
+results_metric_seconds|%d s
+results_rounds|%d zagaye
+review_count|ƙidaya
+reward_icon_bubble_tea|Bubble shayi
+reward_icon_candle|Spa kyandir
+reward_icon_chocolate|Bar Chocolate
+stats_hourly_title|Ayyuka ta sa'a
+stats_hourly_empty|Babu lokutan gida da aka yi rikodin a cikin kwanaki 30 na ƙarshe.
+reward_icon_coffee|Kofi / maganin kafeyin
+reward_icon_energy_drink|Abin sha mai ƙarfi
+reward_icon_soda|Soda
+round_number_label|Zagaye %d
+save_button|Ajiye
+session_count_plural|%d zama
+session_count_singular|%d zama
+session_resize_button|Girmama
+skip_button|Tsallake
+statistics_day_offset_label|%dd
+statistics_now_label|Yanzu
+sun_salutation_seconds_per_breath|%d s / numfashi
+tab_habits|halaye
+toggle_off|KASHE
+toggle_on|ON
+results_write_failed|An kasa ajiye canje-canje. Da fatan za a sake gwadawa.
+links_unavailable|Babu ayyukan da aka haɗa
+records_unavailable|Ba a samun bayanan al'ada
+practice_start_button|Fara Ayyuka
+tutorial_step_progress|Mataki %d na %d
+entity_profile|Bayanan martaba
+entity_unavailable|Babu mahaluki.
+entity_open_failed|An kasa buɗe bayanin martabar mahallin.
+sync_unavailable|Ba a samun daidaitawar al'ada
+start_failed|Ba a iya fara Halaye ba.
+stats_trend_keyboard|Yi amfani da ←/→ don maki da ↑/↓ don ma'auni.
+default_reading_name|Karanta
+default_walking_name|Tafiya
+default_water_name|Sha ruwa
+default_stretching_name|Mikewa
+resize_habit_column|Gyara ginshiƙin al'ada

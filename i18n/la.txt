@@ -1,0 +1,314 @@
+guide_title|Guide
+back_button|Back
+next_button|Deinde
+done_button|Done
+overview_title|Overview
+today_label|Hodie
+shop_title|Shop
+add_habit|Adde habitum
+name_label|Nomen
+diff_easy|Securus
+diff_medium|Medium
+diff_hard|Hard
+diff_very_hard|Valde durum est
+kind_count|Comes
+kind_yes_no|Etiam vel non
+goal_label|bonum cum
+goal_invalid|Intra propositum validum. Utere horis: minutis pro temporibus et longitudine.
+streak_label|Series
+last_30_days|Last 30 days
+deactivate_button|deactivate
+activate_button|Activate
+rewards_title|Praemia
+price_label|Price
+buy_button|Buy
+claim_button|Claim
+claimed_label|Petitum
+kind_label|Benignus
+add_button|Add
+language_label|Language
+cancel_button|Cancel
+clear_button|Serena
+close_button|Close
+delete_button|Delere
+discard_button|Relinquere
+exercise_astral_projection|Proiectionem astralem
+exercise_meditation|Meditatio
+exercise_patterns|Anhelitum Patterns
+exercise_sun_salutation|Sol salutationis
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof Breathing
+exercise_workout|7-Minutum Workout
+answer_as|respondendum est
+answer_no|No
+answer_number|Numerus
+answer_text|Text
+answer_time|Tempus
+answer_yes|Ita
+answer_yes_no|Etiam vel non
+change_coins|Nummi: %s » %s
+change_color|Color mutatus est
+change_created|Creatum est
+change_deleted|Deletum
+change_description|Descriptio mutata est
+change_difficulty|Difficultas: %s » %s
+change_icon|Icon mutata est
+change_name|Renominata est: %s » %s
+change_paused|Paused
+change_practices|Coniunctiones mutatae sunt
+change_question_added|Quaestio additur: %s
+change_question_answer|%s: responde ut %s » %s
+change_question_goal|%s: bene cum %s » %s
+change_question_removed|Quaestio remota: %s
+change_question_words|Quaestio proposuit: %s » %s
+change_reminder|Admonitio: %s » %s
+change_resumed|Resumpto
+change_schedule|Schedule mutatae sunt
+change_span_goal|Sponsae bonae cum %s » %s
+change_tracking|Semita: %s » %s
+changes_title|Mutationes
+coins_per_occurrence|Coins per occursus
+coins_signed_hint|valores negativi deducuntur denarios; 0 nulli dat.
+color_label|Color
+counter_mode||
+counter_target|Cotidiana target
+create_button|Facere habitum
+custom_coins|Consuetudinem nummorum
+day_entries|Viscus
+day_fri|Fri
+day_mon|Mon
+day_sat|Sat
+day_sun|Sun
+day_thu|Thu
+day_total_count_suffix| / summa %d
+day_tue|Tue
+day_wed|Wed
+default_exercise_description|Perfice 7 Minutum Workout.
+default_exercise_name|Exercitium
+default_meditation_description|Sessiones respirationis et meditationes.
+default_meditation_name|Meditatio
+default_name_format|Consuetudo %d
+default_yoga_description|Yoga sessiones practicae.
+default_yoga_name|Yoga
+delete_habit_button|Delete Habit
+delete_message|Delete hunc habitum? Hoc fieri infectum non potest.
+delete_title|Delete habitum?
+description_label|Descriptio (libitum)
+details_title|Singula
+difficulty_earns_easy|Earn ½ nummum per singulos dies feceris.
+difficulty_earns_hard|Earns 2 denarios per singulos dies feceris.
+difficulty_earns_medium|Earns 1 nummum per singulos dies feceris.
+difficulty_earns_very_hard|Earns 3 denarios per singulos dies feceris.
+difficulty_easy|Securus
+difficulty_hard|Hard
+difficulty_label|difficultas
+difficulty_medium|Medium
+difficulty_very_hard|Valde durum est
+edit_title|Edit Habit
+empty_title|Nullus habitus creatus est
+entry_add|Add entry
+every_day|Quotidie
+every_month|Singulis mensibus
+every_n_days|Omnis %d dies
+every_n_months|Singulis %d mensibus
+every_n_weeks|Singulae %d septimanae
+every_n_years|Omnis %d annorum
+every_week|Singulis hebdomadibus
+every_year|Singulis annis
+focus_calendar|Calendarium
+focus_week|Hebdomada
+formula_hint|Diebus diebus ubi vera est formula instituitur. Variabiles: days, weeks, months, years (ab schedula apposita), weekday (Lunae 1 ad diem Dominicam 7), day, month, year, yearday, daysleft (mense relictum) et nth (quae feria sunt in mense). Operatores: + - * / %, = != < > <= >=, and, or, not. Exemplum: days % 3 = 0.
+formula_invalid|Haec formula legi nequit.
+goal_above_average|Supra meum mediocris
+goal_after|Postea
+goal_and|and
+goal_any|Any
+goal_at_least|Saltem
+goal_at_most|Ad summum
+goal_before|Ante
+goal_below_average|Infra me mediocris
+goal_between|Inter
+goal_earlier_than_average|Prius quam mea mediocris
+goal_later_than_average|Postea quam mea mediocris
+icon_label|Icon
+keep_editing|Emendo custodite
+habit_link_diary|Diarium ingressum
+link_practices|Link to
+link_practices_hint|Elige quid hunc habitum impediat: praxim perfectam vel diem quod scribis in Diario.
+linked_practices_title|Coniunctae exercitationes
+load_more_button|Onus magis
+mixed_practice_label|Mixta praxi
+month_1|Ianuarius %d
+month_10|Octobri %d
+month_11|Nov. %d
+month_12|Decembris %d
+month_2|Februarii %d
+month_3|Martius %d
+month_4|Aprilis %d
+month_5|Utinam %d
+month_6|Iunius %d
+month_7|Iulij %d
+month_8|%d Aug.
+month_9|Septembris %d
+month_by_day|Diebus diebus
+month_by_weekday|Die sabbati
+month_last_day|Postrema die mensis
+month_name_1|Jan
+month_name_10|Oct
+month_name_11|Nov
+month_name_12|Decembris
+month_name_2|Februarii
+month_name_3|Martii
+month_name_4|April
+month_name_5|May
+month_name_6|Iunii
+month_name_7|Iulius
+month_name_8|Aug
+month_name_9|Septembris
+name_duplicate|Hoc nomen iam in usu est.
+name_required|Ingrediatur nomen habitus.
+new_button|+ Novum Habit
+new_title|Novus habitus
+question_add|Add quaestio
+question_placeholder|Interrogatio, exempli causa. Quando incipit comedere?
+questions_label|Petite cum fieri
+reminder_label|admone me at
+reminder_off|Off
+reminder_title|Tempus pro habitu
+repeat_formula|Formula
+repeat_none|Nullus posuit dies
+routine_title|Schedule & admonitio
+schedule_custom|Custom
+session_total_count|Numera summa %d
+shop_add_button|Add
+shop_add_title|Adde praemium
+shop_balance_label|nummos habe
+shop_borrow_label|mutuari
+shop_buy_button|Buy
+shop_buy_left|Nummi postea relinquuntur: %s
+shop_buy_title|Hoc praemium?
+shop_daily_claim|Dictum +%s
+shop_daily_claimed|petita hodie. Cras redi.
+shop_daily_title|Cotidiana merces
+shop_edit_title|Mutatio mercedis
+shop_empty|Nulla tamen praemia. Adde quod gaudes et da pretium.
+shop_name_placeholder|Aliquid gaudes
+shop_price_label|Price
+shop_rewards_title|Praemia tua
+shop_stats_empty|Mercedem eme ut historiam emptionis tuae incipias.
+shop_stats_last|Novissime emit: %s
+shop_stats_month|Last 30 days
+shop_stats_purchases|emptionem
+shop_stats_spent|Nummi exacti
+shop_stats_title|Purchase statistics
+shop_stats_week|Last 7 days
+shop_subtitle|Cum tuis nummis te fac mereri
+span_end|End
+span_end_now|Fine nunc
+span_goal_any|Omnino
+span_goal_longer|Longior quam mea mediocris
+span_goal_shorter|Brevius quam mea mediocris
+span_mode|Metire incipiunt ad finem
+span_running|cursus
+span_start|Committitur
+statistics_title|Statistics
+stats_all_habits|Omnes habitus
+stats_answered|Respondit
+stats_answers_title|Responsa, proximis 30 diebus
+stats_average|Mediocris
+stats_best_hold|optimus custodia
+stats_best_streak|optimus series
+stats_current_streak|Current series
+stats_daily_completions|Cotidiana perfectiones
+stats_day_plural|%d diebus
+stats_day_singular|%d dies
+stats_ended|Ended
+stats_last_30_days|Last 30 days
+stats_longest|Longissimum
+stats_metric_trends|mensurae, 30 proximis diebus
+stats_mood_average|Mediocris modus
+stats_mood_checkins|Perscriptio-ins
+stats_mood_title|Modus post praxim
+stats_no_rounds_month|Nemo circumeunt per mensem
+stats_no_rounds_week|Nullus in proximis hebdomadibus circumeunt
+stats_on_target|In scopum
+stats_point_off_target|scopo: %s
+stats_point_on_target|in scopum: %s
+stats_practice_time|Praxis tempore
+stats_spans_title|Spanis XXX diebus proximis
+stats_started|Coepi
+stats_time_range|Prima - latest
+stats_total|Total
+stats_total_hold|Summa custodia
+stats_weekday_pattern|Preces exemplar
+stats_wim_hof_hold_rounds|Wim Hof custodias circumeunt
+tracking_check|Videte diem
+tracking_count|Numera ad %d
+tracking_hint|Exercitia et comites connexae
+tracking_span|Satus finire
+tracking_title|mauris optiones
+unit_hours|h
+unit_minutes|m
+unsaved_message|Serva tuas ad hunc habitum mutationes antequam discedas?
+unsaved_title|mutationes non servatae
+week_fifth|Quintum
+week_first|Primum
+week_fourth|Quartum
+week_last|Last
+week_of_month_label|Hebdomada mensis
+week_second|Secundo
+week_third|Tertia
+deactivated_hint|Morem huc trahe ad inertiam faciendam vel in habitum tuum ut iterum illum activum reddas.
+done_count_label|%d / %d habitus peracta
+guide_coins|Omnis habitus quem comples denarios, et duriores plus mereris. Tap tabernam expendere praemiis te carpere!
+guide_meditation_edit|In Edit, nomen, iconem, colorem et schedulam mutare potes, exercitia ligare et eligere quae indagare: comitem, spatium ab initio ad finem, vel quaestiones.
+guide_meditation_session_data|Cum praxim conpleveris, dies eius per se implet. Tap in diem impletum quolibet ad sessiones et responsiones eius.
+guide_meditation_statistics|Statistics ostendit quomodo crescas: striae, ultimos XXX dies, et quid responsa tua, spatia et consuetudines adiciant.
+guide_meditation_views|Hoc habitum historiae aperit vel hebdomadam vel quasi calendarium, ut quovis die respicias et impleas.
+guide_overview_grid|Quisque circulus dies est. Tap eam inhibere diem, vel numerare, interrogata respondere, vel spatium inire et finire. Morem sonare more, vel retrahere vel reordinare vel ad Inactive movere.
+guide_overview_progress|Hic ego hodierni mores teneo et quot fecisti. Videte vectem perge introeuntibus!
+inactive_section|Habitus otiosus (%d)
+shop_button|Shop
+today|Hodie
+no_sessions|Nullae sessiones
+practice_home_repetitions|%d reps
+profile_progress_title|Actio
+results_metric_seconds|%ds
+results_rounds|%d circuitus
+review_count|Comes
+reward_icon_bubble_tea|Bulla tea
+reward_icon_candle|Spa candela
+reward_icon_chocolate|Scelerisque bar
+stats_hourly_title|Actio per horam
+stats_hourly_empty|Nullae tempora localia in ultimis XXX diebus exposita sunt.
+reward_icon_coffee|Coffee/caffeine
+reward_icon_energy_drink|Energy potus
+reward_icon_soda|Soda
+round_number_label|Circum %d
+save_button|Servare
+session_count_plural|%d sessiones
+session_count_singular|%d session
+session_resize_button|Resize
+skip_button|Skip
+statistics_day_offset_label|%dd
+statistics_now_label|Nunc
+sun_salutation_seconds_per_breath|%d s / halitus
+tab_habits|Habitus
+toggle_off|OFF*
+toggle_on|ON
+results_write_failed|Mutationes servare non possunt; Quaeso, iterum conare.
+links_unavailable|Coniunctae actiones sunt rem perpendat
+records_unavailable|Consuetudo records are unavailable
+practice_start_button|Satus Practice
+tutorial_step_progress|Gradus %d ex %d
+entity_profile|Entity profile
+entity_unavailable|Entitas perpendat.
+entity_open_failed|Entity profile aperire non potuit.
+sync_unavailable|Consuetudo sync unavailable .
+start_failed|Habitus incipere non potuit.
+stats_trend_keyboard|Usus / → pro punctis et pro mensuris.
+default_reading_name|Read
+default_walking_name|Ambula
+default_water_name|Aquam bibe
+default_stretching_name|Extendam
+resize_habit_column|Resize columnae habitus

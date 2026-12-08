@@ -1,0 +1,314 @@
+guide_title|Nduzi
+back_button|Azụ
+next_button|Ọzọ
+done_button|Emeela
+overview_title|Nlebanya
+today_label|Taa
+shop_title|ụlọ ahịa
+add_habit|Tinye àgwà
+name_label|Aha
+diff_easy|Mfe
+diff_medium|Ọkara
+diff_hard|siri ike
+diff_very_hard|O siri ike
+kind_count|Ọnụ
+kind_yes_no|Ee ma ọ bụ mba
+goal_label|Ọ dị mma mgbe
+goal_invalid|Tinye ezigbo ebumnuche. Jiri awa: nkeji maka oge na ogologo.
+streak_label|Ogologo
+last_30_days|Ụbọchị 30 ikpeazụ
+deactivate_button|Gbanyụọ
+activate_button|Mee ka ọ rụọ ọrụ
+rewards_title|Ụgwọ ọrụ
+price_label|Ọnụahịa
+buy_button|Zụrụ
+claim_button|Mkpesa
+claimed_label|Ekwuru
+kind_label|Ụdị
+add_button|Tinye
+language_label|Asụsụ
+cancel_button|Kagbuo
+clear_button|Kpochapụ
+close_button|Mechie
+delete_button|Hichapụ
+discard_button|Tufuo
+exercise_astral_projection|Astral amụma
+exercise_meditation|Ntụgharị uche
+exercise_patterns|Ụdị iku ume
+exercise_sun_salutation|Ekele Anyanwụ
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof iku ume
+exercise_workout|mgbatị ahụ nkeji 7
+answer_as|Zaa ka
+answer_no|Mba
+answer_number|Nọmba
+answer_text|Ederede
+answer_time|Oge
+answer_yes|Ee
+answer_yes_no|Ee ma ọ bụ mba
+change_coins|Mkpụrụ ego: %s » %s
+change_color|Agba gbanwere
+change_created|Ekere
+change_deleted|ehichapụ
+change_description|gbanwere nkọwa
+change_difficulty|Ihe isi ike: %s » %s
+change_icon|Akara gbanwere
+change_name|kpọgharịrị aha: %s » %s
+change_paused|kwụsịtụrụ
+change_practices|Agbanwere omume ejikọrọ
+change_question_added|agbakwunyere ajụjụ: %s
+change_question_answer|%s: zaa ka %s » %s
+change_question_goal|%s: ọ dị mma mgbe %s » %s
+change_question_removed|wepụrụ ajụjụ: %s
+change_question_words|Akwugharịrị ajụjụ: %s » %s
+change_reminder|Ncheta: %s » %s
+change_resumed|maliteghachiri
+change_schedule|gbanwere usoro ihe omume
+change_span_goal|Na-adị mma mgbe %s » %s
+change_tracking|nsochi: %s » %s
+changes_title|Mgbanwe
+coins_per_occurrence|Mkpụrụ ego kwa omume
+coins_signed_hint|Ụkpụrụ na-adịghị mma na-ewepụ mkpụrụ ego; 0 enyeghị nke ọ bụla.
+color_label|Agba
+counter_mode|Counter mode
+counter_target|ebumnuche kwa ụbọchị
+create_button|Mepụta àgwà
+custom_coins|mkpụrụ ego omenala
+day_entries|ndenye
+day_fri|Fraịde
+day_mon|Mọnde
+day_sat|Sat
+day_sun|Anyanwụ
+day_thu|Taa
+day_total_count_suffix| / mkpokọta %d
+day_tue|Tuz
+day_wed|Wed
+default_exercise_description|Mezue mgbatị ahụ nkeji 7.
+default_exercise_name|Mmega ahụ
+default_meditation_description|Oge iku ume na ntụgharị uche.
+default_meditation_name|Ntụgharị uche
+default_name_format|Omume %d
+default_yoga_description|Oge omume Yoga.
+default_yoga_name|Yoga
+delete_habit_button|Hichapụ Omume
+delete_message|Hichapụ àgwà a? Enweghị ike imegharị nke a.
+delete_title|Hichapụ àgwà?
+description_label|Nkọwa (nhọrọ)
+details_title|nkọwa
+difficulty_earns_easy|Na-enweta ½ mkpụrụ ego kwa ụbọchị ị na-eme ya.
+difficulty_earns_hard|Na-enweta mkpụrụ ego 2 kwa ụbọchị ị na-eme ya.
+difficulty_earns_medium|Na-enweta mkpụrụ ego 1 kwa ụbọchị ị na-eme ya.
+difficulty_earns_very_hard|Na-enweta mkpụrụ ego 3 kwa ụbọchị ime ya.
+difficulty_easy|Mfe
+difficulty_hard|siri ike
+difficulty_label|Ihe isi ike
+difficulty_medium|Ọkara
+difficulty_very_hard|O siri ike
+edit_title|Dezie àgwà
+empty_title|Ọ dịghị àgwà e kere
+entry_add|Tinye ntinye
+every_day|Kwa ụbọchị
+every_month|Kwa ọnwa
+every_n_days|Kwa ụbọchị %d
+every_n_months|Kwa ọnwa %d
+every_n_weeks|Kwa izu %d
+every_n_years|Kwa afọ %d
+every_week|Kwa izu
+every_year|Kwa afọ
+focus_calendar|kalenda
+focus_week|Izu
+formula_hint|A na-eme atụmatụ omume ahụ n'ụbọchị ebe usoro a bụ eziokwu. Ọdịiche: days, weeks, months, years (ebe ka edobere nhazi oge), weekday (Monday 1 ruo Sọnde 7), day, month, year, yearday, daysleft (aka ekpe n'ọnwa) na nth (nke ụbọchị izu ụka n'ọnwa). Ndị na-arụ ọrụ: + - * / %, = != < > <= >=, and, or, not. Ọmụmaatụ: days % 3 = 0.
+formula_invalid|Enweghị ike ịgụ usoro a.
+goal_above_average|Karịrị nkezi m
+goal_after|Mgbe
+goal_and|na
+goal_any|Ọ bụla
+goal_at_least|Opekempe
+goal_at_most|Kachasị
+goal_before|Tupu
+goal_below_average|N'okpuru nkezi m
+goal_between|N'etiti
+goal_earlier_than_average|N'oge gara aga karịa nkezi m
+goal_later_than_average|Mgbe e mesịrị karịa nkezi m
+icon_label|Akara ngosi
+keep_editing|Nọgide na-edezi
+habit_link_diary|Ntinye akwụkwọ akụkọ
+link_practices|Njikọ na
+link_practices_hint|Họrọ ihe na-enyocha àgwà a: omume emechaala, ma ọ bụ ụbọchị ị na-ede n'akwụkwọ akụkọ.
+linked_practices_title|Omume ejikọrọ
+load_more_button|Ibu ibu ọzọ
+mixed_practice_label|Omume agwakọta
+month_1|Jenụarị %d
+month_10|Ọktoba %d
+month_11|Nọvemba %d
+month_12|Disemba %d
+month_2|Febụwarị %d
+month_3|Maachị %d
+month_4|Eprel %d
+month_5|Mee %d
+month_6|Jun %d
+month_7|Julaị %d
+month_8|Ọgọst %d
+month_9|Septemba %d
+month_by_day|Na ụbọchị
+month_by_weekday|N'ụbọchị izu ụka
+month_last_day|Ụbọchị ikpeazụ nke ọnwa
+month_name_1|Jenụwarị
+month_name_10|Ọktoba
+month_name_11|Nọvemba
+month_name_12|Disemba
+month_name_2|Febụwarị
+month_name_3|Maachị
+month_name_4|Eprel
+month_name_5|Mee
+month_name_6|June
+month_name_7|Julaị
+month_name_8|Ọgọst
+month_name_9|Septemba
+name_duplicate|A na-eji aha a.
+name_required|Tinye aha omume.
+new_button|+ Ọhụrụ
+new_title|Omume Ọhụrụ
+question_add|Tinye ajụjụ
+question_placeholder|Ajụjụ, dịka ọmụmaatụ. Kedu mgbe m malitere iri nri?
+questions_label|Jụọ mgbe emechara
+reminder_label|Chetara m na
+reminder_off|Gbanyụọ
+reminder_title|Oge maka omume
+repeat_formula|Usoro
+repeat_none|Enweghị ụbọchị edobere
+routine_title|Usoro nhazi & ncheta
+schedule_custom|Omenala
+session_total_count|Ngụkọta ọnụ %d
+shop_add_button|Tinye
+shop_add_title|Tinye ụgwọ ọrụ
+shop_balance_label|mkpụrụ ego iji mefuo
+shop_borrow_label|Biri ruo
+shop_buy_button|Zụrụ
+shop_buy_left|Mkpụrụ ego hapụrụ ma emechaa: %s
+shop_buy_title|Zụrụ ụgwọ ọrụ a?
+shop_daily_claim|Mkpesa +%s
+shop_daily_claimed|Ekwuru taa. Laghachi echi.
+shop_daily_title|Ụgwọ ọrụ kwa ụbọchị
+shop_edit_title|Gbanwee ụgwọ ọrụ
+shop_empty|Enweghị ụgwọ ọrụ. Tinye ihe na-amasị gị ma nye ya ọnụ ahịa.
+shop_name_placeholder|Ihe na-atọ gị ụtọ
+shop_price_label|Ọnụahịa
+shop_rewards_title|Ụgwọ ọrụ gị
+shop_stats_empty|Zụrụ ụgwọ ọrụ ka ịmalite akụkọ ịzụrụ ihe gị.
+shop_stats_last|azụrụ ikpeazụ: %s
+shop_stats_month|Ụbọchị 30 ikpeazụ
+shop_stats_purchases|Ịzụta
+shop_stats_spent|Ego ejirila
+shop_stats_title|Ọnụ ọgụgụ ịzụrụ
+shop_stats_week|Ụbọchị 7 ikpeazụ
+shop_subtitle|Jiri mkpụrụ ego nke omume gị na-enweta na-emeso onwe gị
+span_end|Ọgwụgwụ
+span_end_now|kwụsị ugbu a
+span_goal_any|Ogologo ọ bụla
+span_goal_longer|Ogologo karịa nkezi m
+span_goal_shorter|Mkpirisi karịa nkezi m
+span_mode|Tule mmalite na njedebe
+span_running|na-agba ọsọ
+span_start|Malite
+statistics_title|Statistics
+stats_all_habits|Omume niile
+stats_answered|zara
+stats_answers_title|Azịza, ụbọchị 30 gara aga
+stats_average|Nkezi
+stats_best_hold|njide kacha mma
+stats_best_streak|Ogologo kacha mma
+stats_current_streak|Ogologo ugbu a
+stats_daily_completions|Emecha kwa ụbọchị
+stats_day_plural|%d ụbọchị
+stats_day_singular|%d ụbọchị
+stats_ended|kwụsịrị
+stats_last_30_days|Ụbọchị 30 ikpeazụ
+stats_longest|Ogologo
+stats_metric_trends|Nlele, ụbọchị 30 gara aga
+stats_mood_average|Nkezi ọnọdụ
+stats_mood_checkins|Nbanye
+stats_mood_title|Mmetụta mgbe emechara
+stats_no_rounds_month|Enweghị mgbagharị n'ime ọnwa gara aga
+stats_no_rounds_week|Enweghị mgbagharị n'ime izu gara aga
+stats_on_target|Na ebumnuche
+stats_point_off_target|kwụsịrị iche: %s
+stats_point_on_target|na ebumnuche: %s
+stats_practice_time|Oge omume
+stats_spans_title|Ogologo oge, ụbọchị 30 gara aga
+stats_started|Malitere
+stats_time_range|Nke mbụ - kacha ọhụrụ
+stats_total|Mkpokọta
+stats_total_hold|ngụkọta njide
+stats_weekday_pattern|ụkpụrụ ụbọchị izu
+stats_wim_hof_hold_rounds|Wim Hof jide gburugburu
+tracking_check|Kaa ụbọchị
+tracking_count|Gọọ na %d
+tracking_hint|Omume na ọnụ ọgụgụ jikọtara
+tracking_span|Malite na njedebe
+tracking_title|Nhọrọ nsochi
+unit_hours|h
+unit_minutes|m
+unsaved_message|Chekwaa mgbanwe gị na omume a tupu ịpụọ?
+unsaved_title|Mgbanwe echekwabara
+week_fifth|Nke ise
+week_first|Mbụ
+week_fourth|Nke anọ
+week_last|Ikpeazụ
+week_of_month_label|Izu nke ọnwa
+week_second|Nke abụọ
+week_third|Nke atọ
+deactivated_hint|Dọrọ omume ebe a ka ọ ghara ịrụ ọrụ, ma ọ bụ banye n'omume gị iji mee ka ọ na-arụ ọrụ ọzọ.
+done_count_label|%d / %d emere ya
+guide_coins|Omume ọ bụla ị mezuru na-enweta gị mkpụrụ ego, ndị siri ike na-enwetakwa karịa. Kpatụ ụlọ ahịa ahụ iji mefuo ha na ụgwọ ọrụ ị họọrọ onwe gị!
+guide_meditation_edit|Na Dezie, ị nwere ike ịgbanwe aha, akara ngosi, agba na nhazi oge, njikọ omume, wee họrọ ihe ị ga-eso: ọnụ ọgụgụ, ogologo oge site na mmalite ruo ọgwụgwụ, ma ọ bụ ajụjụ.
+guide_meditation_session_data|Mgbe ịmechara omume ejikọtara, ụbọchị ya ga-ejupụta n'onwe ya. Kpatụ ụbọchị juputara n'oge ọ bụla ka ịhụ nnọkọ na azịza ya.
+guide_meditation_statistics|Ndekọ ọnụ ọgụgụ na-egosi otu ị si eto: streaks gị, ụbọchị 30 ikpeazụ gị, yana ihe azịza gị, ogologo oge na omume gị gbakwunyere.
+guide_meditation_views|Nke a na-emepe akụkọ ihe mere eme nke omume, izu izu ma ọ bụ dị ka kalenda, ka ị nwee ike ileghachi anya azụ wee dejupụta ụbọchị ọ bụla.
+guide_overview_grid|okirikiri ọ bụla bụ otu ụbọchị. Kpatụ ya ka ịlele ụbọchị ezumike, ma ọ bụ ịgụta, zaa ajụjụ, ma ọ bụ bido na kwụsị oge. Kpatụ àgwà maka ihe ọzọ, ma ọ bụ dọrọ ya ka ọ hazie ya ma ọ bụ bugharịa ya na adịghị arụ ọrụ.
+guide_overview_progress|N'ebe a, m na-agụta omume nke taa na ole ị megoro. Lelee mmanya na-ejupụta ka ị na-aga!
+inactive_section|Omume adịghị arụ ọrụ (%d)
+shop_button|ụlọ ahịa
+today|Taa
+no_sessions|Enweghị nnọkọ
+practice_home_repetitions|%d reps
+profile_progress_title|Ọrụ
+results_metric_seconds|%d s
+results_rounds|%d okirikiri
+review_count|Ọnụ
+reward_icon_bubble_tea|Afụ tii
+reward_icon_candle|Spa kandụl
+reward_icon_chocolate|mmanya chocolate
+stats_hourly_title|Ọrụ site na elekere
+stats_hourly_empty|Ọ nweghị oge mpaghara edekọtara n'ime ụbọchị 30 gara aga.
+reward_icon_coffee|Kọfị / caffeine
+reward_icon_energy_drink|ihe ọṅụṅụ ike
+reward_icon_soda|soda
+round_number_label|Gburugburu %d
+save_button|Chekwa
+session_count_plural|%d nnọkọ
+session_count_singular|%d nnọkọ
+session_resize_button|Mgbanwe nha
+skip_button|Mafee
+statistics_day_offset_label|%dd
+statistics_now_label|Ugbu a
+sun_salutation_seconds_per_breath|%d s / ume
+tab_habits|Omume
+toggle_off|Gbanyụọ
+toggle_on|NA
+results_write_failed|Enweghị ike ịchekwa mgbanwe. Biko nwaa ọzọ.
+links_unavailable|Ihe omume ejikọrọ adịghị
+records_unavailable|Ndekọ omume adịghị
+practice_start_button|Malite Omume
+tutorial_step_progress|Nzọụkwụ %d nke %d
+entity_profile|profaịlụ ụlọ ọrụ Ngwa
+entity_unavailable|adịghị.
+entity_open_failed|Enweghị ike imepe profaịlụ ụlọ ọrụ.
+sync_unavailable|Mmekọrịta omume adịghị
+start_failed|Enweghị ike ịmalite omume.
+stats_trend_keyboard|Jiri ←/→ maka isi ihe yana ↑/↓ maka nha.
+default_reading_name|Gụọ
+default_walking_name|Ije ije
+default_water_name|Na-aṅụ mmiri
+default_stretching_name|Mgbatị
+resize_habit_column|Hagharịa kọlụm omume

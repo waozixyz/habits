@@ -1,0 +1,314 @@
+guide_title|Guía
+back_button|Atrás
+next_button|Seguinte
+done_button|Feito
+overview_title|Visión xeral
+today_label|Hoxe
+shop_title|Tenda
+add_habit|Engadir hábito
+name_label|Nome
+diff_easy|Doado
+diff_medium|Medio
+diff_hard|Difícil
+diff_very_hard|Moi duro
+kind_count|Conde
+kind_yes_no|Si ou non
+goal_label|Bo cando
+goal_invalid|Introduza un obxectivo válido. Use horas: minutos para tempos e duracións.
+streak_label|Raia
+last_30_days|Últimos 30 días
+deactivate_button|Desactivar
+activate_button|Activar
+rewards_title|Recompensas
+price_label|Prezo
+buy_button|Comprar
+claim_button|Reclamación
+claimed_label|Reclamado
+kind_label|Tipo
+add_button|Engadir
+language_label|Lingua
+cancel_button|Cancelar
+clear_button|Limpar
+close_button|Pechar
+delete_button|Eliminar
+discard_button|Descartar
+exercise_astral_projection|Proxección astral
+exercise_meditation|Meditación
+exercise_patterns|Patróns de respiración
+exercise_sun_salutation|Saúdo ao Sol
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof Respiración
+exercise_workout|Adestramento de 7 minutos
+answer_as|Responde como
+answer_no|Non
+answer_number|Número
+answer_text|Texto
+answer_time|Tempo
+answer_yes|Si
+answer_yes_no|Si ou non
+change_coins|Moedas: %s » %s
+change_color|A cor cambiou
+change_created|Creado
+change_deleted|Eliminado
+change_description|Cambiouse a descrición
+change_difficulty|Dificultade: %s » %s
+change_icon|Cambiouse a icona
+change_name|Renomeado: %s » %s
+change_paused|En pausa
+change_practices|As prácticas vinculadas cambiaron
+change_question_added|Pregunta engadida: %s
+change_question_answer|%s: responde como %s » %s
+change_question_goal|%s: bo cando %s » %s
+change_question_removed|Pregunta eliminada: %s
+change_question_words|Pregunta reformulada: %s » %s
+change_reminder|Recordatorio: %s » %s
+change_resumed|Reanudado
+change_schedule|O horario cambiou
+change_span_goal|Abarca ben cando %s » %s
+change_tracking|Seguimento: %s » %s
+changes_title|Cambios
+coins_per_occurrence|Moedas por ocorrencia
+coins_signed_hint|Os valores negativos deducen moedas; 0 non dá ningunha.
+color_label|Cor
+counter_mode|Modo contador
+counter_target|Obxectivo diario
+create_button|Crear hábito
+custom_coins|Moedas personalizadas
+day_entries|Entradas
+day_fri|Ven
+day_mon|Lun
+day_sat|Sáb
+day_sun|Dom
+day_thu|Xov
+day_total_count_suffix| / total %d
+day_tue|mar
+day_wed|Mér
+default_exercise_description|Completa o adestramento de 7 minutos.
+default_exercise_name|Exercicio
+default_meditation_description|Sesións de respiración e meditación.
+default_meditation_name|Meditación
+default_name_format|Hábito %d
+default_yoga_description|Sesións de práctica de ioga.
+default_yoga_name|Ioga
+delete_habit_button|Eliminar Hábito
+delete_message|Eliminar este hábito? Isto non se pode desfacer.
+delete_title|Eliminar hábito?
+description_label|Descrición (opcional)
+details_title|Detalles
+difficulty_earns_easy|Gaña ½ moeda cada día que o fas.
+difficulty_earns_hard|Gaña 2 moedas cada día que o fagas.
+difficulty_earns_medium|Gaña 1 moeda cada día que o fagas.
+difficulty_earns_very_hard|Gaña 3 moedas cada día que o fagas.
+difficulty_easy|Doado
+difficulty_hard|Difícil
+difficulty_label|Dificultade
+difficulty_medium|Medio
+difficulty_very_hard|Moi duro
+edit_title|Editar Hábito
+empty_title|Non se crean hábitos
+entry_add|Engadir entrada
+every_day|Todos os días
+every_month|Cada mes
+every_n_days|Cada %d días
+every_n_months|Cada %d meses
+every_n_weeks|Cada %d semanas
+every_n_years|Cada %d anos
+every_week|Cada semana
+every_year|Todos os anos
+focus_calendar|Calendario
+focus_week|Semana
+formula_hint|O hábito planifícase nos días nos que a fórmula é certa. Variables: days, weeks, months, years (desde que se estableceu o horario), weekday (de luns 1 ao domingo 7), day, month, year, yearday, daysleft (queda no mes) e nth (que tal día da semana do mes). Operadores: + - * / %, = != < > <= >=, and, or, not. Exemplo: days % 3 = 0.
+formula_invalid|Esta fórmula non se pode ler.
+goal_above_average|Por riba da miña media
+goal_after|Despois
+goal_and|e
+goal_any|Calquera
+goal_at_least|Polo menos
+goal_at_most|Como máximo
+goal_before|Antes
+goal_below_average|Por debaixo da miña media
+goal_between|Entre
+goal_earlier_than_average|Antes da miña media
+goal_later_than_average|Máis tarde que a miña media
+icon_label|Icona
+keep_editing|Continuar editando
+habit_link_diary|Entrada do diario
+link_practices|Ligazón a
+link_practices_hint|Escolle o que marca este hábito: unha práctica rematada ou un día que escribes no Diario.
+linked_practices_title|Prácticas vinculadas
+load_more_button|Cargar máis
+mixed_practice_label|Práctica mixta
+month_1|xaneiro %d
+month_10|outubro %d
+month_11|novembro %d
+month_12|decembro %d
+month_2|febreiro %d
+month_3|marzo %d
+month_4|abril %d
+month_5|Maio %d
+month_6|xuño %d
+month_7|xullo %d
+month_8|agosto %d
+month_9|setembro %d
+month_by_day|Os días
+month_by_weekday|En día laborable
+month_last_day|Último día do mes
+month_name_1|xaneiro
+month_name_10|outubro
+month_name_11|novembro
+month_name_12|decembro
+month_name_2|febreiro
+month_name_3|marzo
+month_name_4|Abril
+month_name_5|Maio
+month_name_6|Xuño
+month_name_7|xullo
+month_name_8|agosto
+month_name_9|Setembro
+name_duplicate|Este nome xa está en uso.
+name_required|Introduza un nome de hábito.
+new_button|+ Novo Hábito
+new_title|Novo Hábito
+question_add|Engadir pregunta
+question_placeholder|Unha pregunta, p.ex. Cando empecei a comer?
+questions_label|Preguntar cando remate
+reminder_label|Lémbrame en
+reminder_off|Desactivado
+reminder_title|Tempo para un hábito
+repeat_formula|Fórmula
+repeat_none|Sen días establecidos
+routine_title|Horario e recordatorio
+schedule_custom|Personalizado
+session_total_count|Reconto total %d
+shop_add_button|Engadir
+shop_add_title|Engadir unha recompensa
+shop_balance_label|moedas para gastar
+shop_borrow_label|Pedir prestado ata
+shop_buy_button|Comprar
+shop_buy_left|Moedas que quedan despois: %s
+shop_buy_title|Comprar esta recompensa?
+shop_daily_claim|Reclamación +%s
+shop_daily_claimed|Reclamado hoxe. Volve mañá.
+shop_daily_title|Recompensa diaria
+shop_edit_title|Cambiar recompensa
+shop_empty|Aínda non hai recompensas. Engade algo que che guste e dálle un prezo.
+shop_name_placeholder|Algo que che guste
+shop_price_label|Prezo
+shop_rewards_title|As túas recompensas
+shop_stats_empty|Compra unha recompensa para comezar o teu historial de compras.
+shop_stats_last|Última compra: %s
+shop_stats_month|Últimos 30 días
+shop_stats_purchases|Compras
+shop_stats_spent|Moedas gastadas
+shop_stats_title|Estatísticas de compras
+shop_stats_week|Últimos 7 días
+shop_subtitle|Tratate coas moedas que gañan os teus hábitos
+span_end|Fin
+span_end_now|Remata agora
+span_goal_any|Calquera lonxitude
+span_goal_longer|Máis longo que a miña media
+span_goal_shorter|Menor que a miña media
+span_mode|Medir de principio a fin
+span_running|en execución
+span_start|Inicio
+statistics_title|Estatística
+stats_all_habits|Todos os hábitos
+stats_answered|Respondido
+stats_answers_title|Respostas, últimos 30 días
+stats_average|Media
+stats_best_hold|Mellor retención
+stats_best_streak|Mellor racha
+stats_current_streak|Racha actual
+stats_daily_completions|Terminacións diarias
+stats_day_plural|%d días
+stats_day_singular|%d día
+stats_ended|Rematou
+stats_last_30_days|Últimos 30 días
+stats_longest|Máis longo
+stats_metric_trends|Medicións, últimos 30 días
+stats_mood_average|Estado de ánimo medio
+stats_mood_checkins|Check-in
+stats_mood_title|Estado de ánimo despois da práctica
+stats_no_rounds_month|Non hai roldas no último mes
+stats_no_rounds_week|Non hai roldas na última semana
+stats_on_target|No obxectivo
+stats_point_off_target|fóra do obxectivo: %s
+stats_point_on_target|no obxectivo: %s
+stats_practice_time|Tempo de práctica
+stats_spans_title|Prazos, últimos 30 días
+stats_started|Iniciado
+stats_time_range|Primeiro - máis recente
+stats_total|Total
+stats_total_hold|Retención total
+stats_weekday_pattern|Patrón de días laborables
+stats_wim_hof_hold_rounds|Wim Hof mantén as roldas
+tracking_check|Marca o día
+tracking_count|Contar ata %d
+tracking_hint|Prácticas e recontos vinculados
+tracking_span|De principio a fin
+tracking_title|Opcións de seguimento
+unit_hours|h
+unit_minutes|m
+unsaved_message|Gardar os cambios neste hábito antes de saír?
+unsaved_title|Cambios non gardados
+week_fifth|Quinto
+week_first|Primeiro
+week_fourth|Cuarto
+week_last|Último
+week_of_month_label|Semana do mes
+week_second|Segundo
+week_third|Terceiro
+deactivated_hint|Arrastra un hábito aquí para facelo inactivo, ou sube aos teus hábitos para activalo de novo.
+done_count_label|%d / %d hábitos feitos
+guide_coins|Cada hábito que completas gaña moedas, e os máis difíciles gañan máis. Toca a tenda para gastalos en recompensas que escollas ti mesmo!
+guide_meditation_edit|En Editar, pode cambiar o nome, a icona, a cor e a programación, enlazar prácticas e escoller o que quere facer un seguimento: un reconto, un intervalo de principio a fin ou preguntas.
+guide_meditation_session_data|Cando remates unha práctica vinculada, o seu día échese por si só. Toca un día cheo en calquera momento para ver as súas sesións e respostas.
+guide_meditation_statistics|As estatísticas mostran como estás crecendo: as túas rachas, os teus últimos 30 días e o que suman as túas respostas, intervalos e prácticas.
+guide_meditation_views|Abre a historia do hábito, semana a semana ou como calendario, para que poidas mirar atrás e cubrir calquera día.
+guide_overview_grid|Cada círculo é un día. Tocao para comprobar o día libre ou para contar, responder preguntas ou comezar e finalizar un período. Toca un hábito para obter máis información ou arrástrao para reordenalo ou movelo a Inactivo.
+guide_overview_progress|Aquí levo a conta dos hábitos de hoxe e cantos fixeches. Mira como o bar se enche a medida que vaias!
+inactive_section|Hábitos inactivos (%d)
+shop_button|Tenda
+today|Hoxe
+no_sessions|Sen sesións
+practice_home_repetitions|%d repeticións
+profile_progress_title|Actividade
+results_metric_seconds|%ds
+results_rounds|%d roldas
+review_count|Conde
+reward_icon_bubble_tea|Té de burbullas
+reward_icon_candle|Vela de spa
+reward_icon_chocolate|Barra de chocolate
+stats_hourly_title|Actividade por hora
+stats_hourly_empty|Non se rexistraron horarios locais nos últimos 30 días.
+reward_icon_coffee|Café / cafeína
+reward_icon_energy_drink|Bebida enerxética
+reward_icon_soda|Sosa
+round_number_label|Rolda %d
+save_button|Gardar
+session_count_plural|%d sesións
+session_count_singular|%d sesión
+session_resize_button|Redimensionar
+skip_button|Saltar
+statistics_day_offset_label|%dd
+statistics_now_label|Agora
+sun_salutation_seconds_per_breath|%d s / alento
+tab_habits|Hábitos
+toggle_off|DESACTIVADO
+toggle_on|ON
+results_write_failed|Non se puideron gardar os cambios. Téntao de novo.
+links_unavailable|As actividades vinculadas non están dispoñibles
+records_unavailable|Os rexistros de hábitos non están dispoñibles
+practice_start_button|Iniciar a práctica
+tutorial_step_progress|Paso %d de %d
+entity_profile|Perfil da entidade
+entity_unavailable|A entidade non está dispoñible.
+entity_open_failed|Non se puido abrir o perfil da entidade.
+sync_unavailable|A sincronización de hábitos non está dispoñible
+start_failed|Non se puido iniciar Habits.
+stats_trend_keyboard|Use ←/→ para os puntos e ↑/↓ para as medidas.
+default_reading_name|Ler
+default_walking_name|Andar
+default_water_name|Beba auga
+default_stretching_name|Estiramento
+resize_habit_column|Cambiar o tamaño da columna de hábito

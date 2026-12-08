@@ -1,0 +1,314 @@
+guide_title|Peudoman
+back_button|Kembali
+next_button|Selanjutnya
+done_button|Ka lheueh
+overview_title|Gambaran .
+today_label|Uroe nyoe .
+shop_title|Toko
+add_habit|Tambah keubiasaan .
+name_label|Nan
+diff_easy|Mudah
+diff_medium|Teungoh
+diff_hard|Kreuh
+diff_very_hard|That brat .
+kind_count|Hitong
+kind_yes_no|Jeuet atawa hana .
+goal_label|Get watee .
+goal_invalid|Peutamong tujuan nyang sah. Pakèk jam:minit keu watèe ngon panyang.
+streak_label|Gareh
+last_30_days|30 uroe nyang ka u likôt .
+deactivate_button|Peu-aktif
+activate_button|Peu aktif .
+rewards_title|Pahala .
+price_label|Harga
+buy_button|Meubloe
+claim_button|Klaim
+claimed_label|Geuklaim
+kind_label|Jeunèh
+add_button|Tambah
+language_label|Basa .
+cancel_button|Peubatal
+clear_button|Jeulaih
+close_button|Peutôp
+delete_button|Peusampôh
+discard_button|Buang
+exercise_astral_projection|Proyeksi Bintang .
+exercise_meditation|Meu-ulang-ulang .
+exercise_patterns|Pola Napas .
+exercise_sun_salutation|Saleuem Mata Uroe .
+exercise_tai_chi|Meu'èn tai chi
+exercise_wim_hof|Napas Wim Hof .
+exercise_workout|Latihan 7 Minet
+answer_as|Jaweueb lagee .
+answer_no|Hana
+answer_number|Angka 1 .
+answer_text|Teks
+answer_time|Watèë .
+answer_yes|Jeuet
+answer_yes_no|Jeuet atawa hana .
+change_coins|Koin: %s » %s .
+change_color|Warna ka meu ubah .
+change_created|Geupeugot .
+change_deleted|Geusampôh
+change_description|Keujelasan ka geu ubah .
+change_difficulty|Keususahan: %s » %s .
+change_icon|Ikon ka geu ubah .
+change_name|Geubôh nan: %s » %s .
+change_paused|Geu-jeudah
+change_practices|Praktek nyang meuhubông ka meuubah .
+change_question_added|Soalan nyang ka geutamah: %s .
+change_question_answer|%s: jaweueb seubagoe %s » %s .
+change_question_goal|%s: jroh meunyo %s » %s .
+change_question_removed|Soalan nyang ka geubôh: %s .
+change_question_words|Soalan geukheun lom: %s » %s .
+change_reminder|Peuingat: %s » %s .
+change_resumed|Geulanjutkan
+change_schedule|Jadwal ka geu ubah .
+change_span_goal|Rentang jroh watee %s » %s .
+change_tracking|Peulacak: %s » %s .
+changes_title|Peu-ubah .
+coins_per_occurrence|Koin per kejadian .
+coins_signed_hint|Nilai negatif geupotong koin; 0 hana geubri sapeue.
+color_label|Warna
+counter_mode|Modus meuhitong .
+counter_target|Target siuroe-uroe .
+create_button|Peugot keubiasaan .
+custom_coins|Koin adat .
+day_entries|Peutamong
+day_fri|Jeumeu'at
+day_mon|Senin
+day_sat|Sabtu
+day_sun|Mata Uroe
+day_thu|Hameh
+day_total_count_suffix| / mandum %d
+day_tue|Seulasa
+day_wed|Rabu
+default_exercise_description|Seuleusoe Latihan 7 Menit.
+default_exercise_name|Latihan 1.1.
+default_meditation_description|Sesi napas ngon meditasi.
+default_meditation_name|Meu-ulang-ulang .
+default_name_format|Keubiasaan %d .
+default_yoga_description|Sesi latihan yoga.
+default_yoga_name|Yoga
+delete_habit_button|Peusampoh Keubiasaan .
+delete_message|Peusampôh keubiasaan nyoe? Nyoe hana jeuet ta balek.
+delete_title|Peusampoh tabiat?
+description_label|Keujelasan (hana peureulee)
+details_title|Rincian
+difficulty_earns_easy|Meurumpok 1⁄2 koin tiep uroe gata tapeubuet.
+difficulty_earns_hard|Meurumpok 2 boh koin tiep uroe gata tapeubuet.
+difficulty_earns_medium|Meurumpok 1 koin tiep uroe gata tapeubuet.
+difficulty_earns_very_hard|Meurumpok 3 boh koin tiep uroe gata tapeubuet.
+difficulty_easy|Mudah
+difficulty_hard|Kreuh
+difficulty_label|Keususahan .
+difficulty_medium|Teungoh
+difficulty_very_hard|That brat .
+edit_title|Peugot Keubiasaan .
+empty_title|Hana keubiasaan nyang geucipta .
+entry_add|Tambah entri .
+every_day|Tiep uroe .
+every_month|Tiëp-tiëp buleuen .
+every_n_days|Tiëp %d uroë .
+every_n_months|Tiëp %d buleuën .
+every_n_weeks|Tiëp %d minggu .
+every_n_years|Tiëp %d thôn .
+every_week|Tiëp minggu .
+every_year|Tiëp thôn .
+focus_calendar|Almanak .
+focus_week|Minggu
+formula_hint|Keubiasaan nyan geurencana bak uroe-uroe nyang rumus jih beutoi. Variabel: days, weeks, months, years (seujak jadwal ka geuatoe), weekday (Senin 1 sampoe Minggu 7), day, month, year, yearday, daysleft (tinggai lam buleuen) ngon nth (nyang lagee uroe minggu lam buleuen). Peugot: + - * / %, = != < > <= >=, and, or, not. Contoh: days % 3 = 0.
+formula_invalid|Rumus nyoe hana jeuet tabaca.
+goal_above_average|Di ateuh rata-rata lon .
+goal_after|Lheueh .
+goal_and|ngon
+goal_any|Peue mantong
+goal_at_least|Paleng kureueng .
+goal_at_most|Paleng le .
+goal_before|Sigohlom .
+goal_below_average|Di miyup rata-rata lôn .
+goal_between|Antara .
+goal_earlier_than_average|Leubeh awai nibak rata-rata lôn .
+goal_later_than_average|Leubeh dudoe nibak rata-rata lon .
+icon_label|Ikon
+keep_editing|Teutap tapeugot .
+habit_link_diary|Tuléh lam buku harian .
+link_practices|Tautan keu .
+link_practices_hint|Piléh peuë njang peu-ék keubiasaan njoë: saboh praktek njang ka habéh, atawa saboh uroë njang ka gata tuléh dalam Diary.
+linked_practices_title|Amalan nyang meuhubông .
+load_more_button|Muat leubeh .
+mixed_practice_label|Amalan nyang meujampu .
+month_1|buleuen Januari %d .
+month_10|buleuen Oktober %d .
+month_11|Buleuen Sa %d .
+month_12|Buleuen Desember %d .
+month_2|Buleuen Peuet %d .
+month_3|buleuen Maret %d .
+month_4|Buleuen Peuet %d .
+month_5|Buleuen Mei %d .
+month_6|buleuen Juni %d .
+month_7|buleuen Juli %d .
+month_8|Buleuen Agustus %d .
+month_9|buleuen Siplôh %d .
+month_by_day|Bak uroe .
+month_by_weekday|Bak uroe minggu .
+month_last_day|Uroe akhe buleuen .
+month_name_1|buleuen Januari 2019
+month_name_10|buleuen Oktober 2019
+month_name_11|11 buleuen Sa.
+month_name_12|Buleuen Desember 2019.
+month_name_2|Buleuen Peuet 2019.
+month_name_3|buleuen Maret 2019
+month_name_4|1 buleuen April.
+month_name_5|buleuen Mei 2019
+month_name_6|2019 buleuen Juni.
+month_name_7|2019 buleuen Juli.
+month_name_8|buleuen Agustus 2019
+month_name_9|Buleuen Sikureueng 2019.
+name_duplicate|Nan nyoe ka geungui.
+name_required|Tapeutamong nan tabiat.
+new_button|+ Keubiasaan Barô .
+new_title|Keubiasaan Barô .
+question_add|Tambah soalan .
+question_placeholder|Saboh peukara, miseuëjih. Pajan lon mulai pajoh bu?
+questions_label|Tanyoeng watee ka lheuh .
+reminder_label|Peuingat bak .
+reminder_off|Hana
+reminder_title|Watèë keu saboh keubiasaan .
+repeat_formula|Rumus .
+repeat_none|Hana uroe nyang ka teupeuteutap .
+routine_title|Jadwal & peuingat .
+schedule_custom|Adat
+session_total_count|Jumlah jumlah %d .
+shop_add_button|Tambah
+shop_add_title|Tambah pahala .
+shop_balance_label|koin keu peubloe .
+shop_borrow_label|Pinjam sampoe 100.000.
+shop_buy_button|Meubloe
+shop_buy_left|Koin nyang tinggai lheueh nyan: %s .
+shop_buy_title|Peubloe pahala nyoe?
+shop_daily_claim|Klaim +%s .
+shop_daily_claimed|Geuklaim uroe nyoe. Neuwoe lom singoh.
+shop_daily_title|Pahala siuroe-uroe .
+shop_edit_title|Gantoe pahala .
+shop_empty|Hana pahala lom. Tambah sapeue-sapeue nyang gata galak dan neubri yum.
+shop_name_placeholder|Sesuatu nyang gata galak .
+shop_price_label|Harga
+shop_rewards_title|Pahala gata .
+shop_stats_empty|Bloe hadiah keu mulai seujarah bloe droeneuh.
+shop_stats_last|Nyang akhé geubloe: %s .
+shop_stats_month|30 uroe nyang ka u likôt .
+shop_stats_purchases|Peubloe .
+shop_stats_spent|Koin nyang ka geuhabiskan .
+shop_stats_title|Statistik pembelian .
+shop_stats_week|7 uroe nyang ka u likot .
+shop_subtitle|Peulaku droe ngon koin nyang tabiat gata mita .
+span_end|Akhe
+span_end_now|Akhé jinoe .
+span_goal_any|Panyang peu mantong .
+span_goal_longer|Leubeh panyang nibak rata-rata lon .
+span_goal_shorter|Leubeh paneuk nibak rata-rata lôn .
+span_mode|Uko mulai sampoe akhe .
+span_running|meujak
+span_start|Mulai
+statistics_title|Angkasa .
+stats_all_habits|Banmandum tabiat .
+stats_answered|Geujaweueb .
+stats_answers_title|Jawaban, 30 uroe nyang ka u likot .
+stats_average|Rata-rata
+stats_best_hold|Peumeugang nyang paleng jroh .
+stats_best_streak|Garis nyang paleng jroh
+stats_current_streak|Gareh jinoe .
+stats_daily_completions|Peuseuleusoe siuroe-uroe .
+stats_day_plural|%d uroe .
+stats_day_singular|%d uroe .
+stats_ended|Ka seuleusoe
+stats_last_30_days|30 uroe nyang ka u likôt .
+stats_longest|Paleng panyang .
+stats_metric_trends|Peu-ukoran, akhé 30 uroë .
+stats_mood_average|Rata-rata suasana hate .
+stats_mood_checkins|Peusapat
+stats_mood_title|Suasana lheuh latihan .
+stats_no_rounds_month|Hana putaran lam buleuen nyang ka u likôt .
+stats_no_rounds_week|Hana putaran lam minggu nyang ka u likôt .
+stats_on_target|Bak sasaran .
+stats_point_off_target|di luwa sasaran: %s
+stats_point_on_target|bak sasaran: %s
+stats_practice_time|Watèë praktek .
+stats_spans_title|Rentang, 30 uroe nyang akhé
+stats_started|Ka geumulai
+stats_time_range|Paleng awai - paleng akhe .
+stats_total|Jumlah
+stats_total_hold|Jumlah peumeugang .
+stats_weekday_pattern|Pola uroe minggu .
+stats_wim_hof_hold_rounds|Wim Hof geupeugot putaran .
+tracking_check|Tanda uroe .
+tracking_count|Hitong keu %d .
+tracking_hint|Praktek ngon hitongan nyang meuhubông .
+tracking_span|Mulai sampoe akhe
+tracking_title|Opsi pelacakan
+unit_hours|h
+unit_minutes|m
+unsaved_message|Simpan perubahan gata keu tabiat nyoe sigohlom tajak?
+unsaved_title|Peuubah nyang hana teusimpan .
+week_fifth|Keulimong .
+week_first|Nyang phon
+week_fourth|Keu peuet .
+week_last|Nyang akhé
+week_of_month_label|Minggu buleuen .
+week_second|Keudua
+week_third|Keulhee .
+deactivated_hint|Seret saboh tabiat keunoe mangat hana aktif, atawa u ateuh lam tabiat droeneuh mangat aktif lom.
+done_count_label|%d / %d keubiasaan nyang ka geupeubuet .
+guide_coins|Tiëp-tiëp keubiasaan nyang gata peuseuleusoe meuhasé keu gata, dan nyang leubeh brat meuhasé leubèh le. Tap toko untuk neubi awak nyan bak hadiah yang droneuh pileh keudroe!
+guide_meditation_edit|Lam Edit, droeneuh jeuet neu ubah nan, ikon, warna ngon jadwal, praktek link, ngon neu pileh peu nyang akan neu lacak: saboh hitongan, saboh rentang dari awai sampoe akhe, atawa soalan.
+guide_meditation_session_data|Meunyo ka lheuh saboh praktek nyang meuhubong, uroe jih peunoh keudroe. Tap uroe nyang peunoh pajan mantong keu neukalön sesi ngon jaweuëb jih.
+guide_meditation_statistics|Statistik geupeuleumah pakriban droeneuh meutamah: streak droeneuh, 30 uroe nyang ka u likot, dan peue jawaban, rentang dan praktek droeneuh nyang meutamah.
+guide_meditation_views|Nyoe keuh nyang buka seujarah keubiasaan, minggu keu minggu atawa seubagoe kalender, mangat jeuet neu kalon lom dan neu peunoh uroe peu mantong.
+guide_overview_grid|Tiëp-tiëp lingkaran nakeuh siuroë. Tap keu neupareksa uroe cuti, atawa keu neuhitong, neujaweueb pertanyaan, atawa neumulai ngon neuakhé saboh rentang. Ketuk saboh kebiasaan keu leubeh le, atawa seret keu neupeusan lom atawa neupinah u Hana aktif.
+guide_overview_progress|Disinoë ulôn teutap meuhitong keubiasaan uroë njoë dan padum-padum boh njang ka neupeubuët. Neu kalon bar peunoh bak droeneuh jak!
+inactive_section|Keubiasaan nyang hana aktif (%d) .
+shop_button|Toko
+today|Uroe nyoe .
+no_sessions|Hana sidang .
+practice_home_repetitions|%d ulangan
+profile_progress_title|Kegiatan .
+results_metric_seconds|%ds
+results_rounds|%d boh putaran .
+review_count|Hitong
+reward_icon_bubble_tea|Teh gelembung .
+reward_icon_candle|Lilen spa .
+reward_icon_chocolate|Coklat boh .
+stats_hourly_title|Kegiatan meunurot jeum .
+stats_hourly_empty|Hana watèë lokal njang ka teucatat dalam 30 uroë njang ka u likôt.
+reward_icon_coffee|Kupi / kafein .
+reward_icon_energy_drink|Minuman tenaga .
+reward_icon_soda|Soda
+round_number_label|Bulat %d .
+save_button|Simpan
+session_count_plural|%d sidang
+session_count_singular|%d sidang
+session_resize_button|Peu ubah ukuran
+skip_button|Leupah
+statistics_day_offset_label|%dd
+statistics_now_label|Jinoe
+sun_salutation_seconds_per_breath|%d s / nafáh .
+tab_habits|Keubiasaan .
+toggle_off|MATI
+toggle_on|ATEUH
+results_write_failed|Hana jeuet tapeutheun perubahan. Neu cuba lom.
+links_unavailable|Kegiatan nyang meuhubông hana teuseudia .
+records_unavailable|Catatan kebiasaan hana .
+practice_start_button|Mulai Praktek .
+tutorial_step_progress|Langkah %d nibak %d .
+entity_profile|Profil badan .
+entity_unavailable|Entitas hana teuseudia.
+entity_open_failed|Hana jeuet geubuka profil Entitas.
+sync_unavailable|Sinkronisasi kebiasaan hana tersedia .
+start_failed|Hana jeuet geumulai Kebiasaan.
+stats_trend_keyboard|Pakèk ←/→ keu titék-titék dan ↑/↓ keu ukuran.
+default_reading_name|Baca .
+default_walking_name|Jak
+default_water_name|Jep ie .
+default_stretching_name|Peureuntang
+resize_habit_column|Peu-ubah ukuran kolom keubiasaan .

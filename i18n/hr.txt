@@ -1,0 +1,314 @@
+guide_title|Vodič
+back_button|Natrag
+next_button|Dalje
+done_button|Gotovo
+overview_title|Pregled
+today_label|Danas
+shop_title|Trgovina
+add_habit|Dodajte naviku
+name_label|Ime
+diff_easy|Lako
+diff_medium|Srednje
+diff_hard|Teško
+diff_very_hard|Vrlo teško
+kind_count|Točka
+kind_yes_no|Da ili ne
+goal_label|Dobro kada
+goal_invalid|Unesite važeći cilj. Koristite sati: minute za vremena i duljine.
+streak_label|Streak
+last_30_days|Zadnjih 30 dana
+deactivate_button|Deaktivirati
+activate_button|Aktivirati
+rewards_title|Nagrade
+price_label|Cijena
+buy_button|Kupite
+claim_button|Zahtjev
+claimed_label|Zahtjev
+kind_label|Vrsta
+add_button|Dodati
+language_label|Jezik
+cancel_button|Poništiti
+clear_button|Jasno
+close_button|Zatvori
+delete_button|Brisanje
+discard_button|Odbaciti
+exercise_astral_projection|Astralna projekcija
+exercise_meditation|Meditacija
+exercise_patterns|Obrasci disanja
+exercise_sun_salutation|Pozdrav suncu
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof disanje
+exercise_workout|7-minutni trening
+answer_as|Odgovorite kao
+answer_no|br
+answer_number|Broj
+answer_text|Tekst
+answer_time|Vrijeme
+answer_yes|Da
+answer_yes_no|Da ili ne
+change_coins|Kovanice: %s » %s
+change_color|Boja promijenjena
+change_created|Stvoreno
+change_deleted|Briše se
+change_description|Opis promijenjen
+change_difficulty|Težina: %s » %s
+change_icon|Ikona promijenjena
+change_name|Preimenovano: %s » %s
+change_paused|Pauzirano
+change_practices|Promijenjena povezana praksa
+change_question_added|Dodano pitanje: %s
+change_question_answer|%s: odgovori kao %s » %s
+change_question_goal|%s: dobro kada %s » %s
+change_question_removed|Pitanje uklonjeno: %s
+change_question_words|Pitanje preformulirano: %s » %s
+change_reminder|Podsjetnik: %s » %s
+change_resumed|Nastavljeno
+change_schedule|Raspored izmijenjen
+change_span_goal|Rasponi su dobri kada %s » %s
+change_tracking|Praćenje: %s » %s
+changes_title|Promjene
+coins_per_occurrence|Kovanice po pojavi
+coins_signed_hint|Negativne vrijednosti oduzimaju kovanice; 0 ne daje ništa.
+color_label|Boja
+counter_mode|Način rada brojača
+counter_target|Dnevni cilj
+create_button|Stvorite naviku
+custom_coins|Kovanice po narudžbi
+day_entries|Upisi
+day_fri|pet
+day_mon|pon
+day_sat|Sub
+day_sun|ned
+day_thu|čet
+day_total_count_suffix| / ukupno %d
+day_tue|uto
+day_wed|sri
+default_exercise_description|Završite 7-minutni trening.
+default_exercise_name|Vježba
+default_meditation_description|Sesije disanja i meditacije.
+default_meditation_name|Meditacija
+default_name_format|Navika %d
+default_yoga_description|Vježbe joge.
+default_yoga_name|Joga
+delete_habit_button|Brisanje navike
+delete_message|Izbrisati ovu naviku? Ovo se ne može poništiti.
+delete_title|Izbrisati naviku?
+description_label|Opis (nije obavezno)
+details_title|Detalji
+difficulty_earns_easy|Zaradite ½ novčića svaki dan kada to učinite.
+difficulty_earns_hard|Zaradite 2 novčića svaki dan kada to učinite.
+difficulty_earns_medium|Zaradite 1 novčić svaki dan kada to učinite.
+difficulty_earns_very_hard|Zaradite 3 novčića svaki dan kada to učinite.
+difficulty_easy|Lako
+difficulty_hard|Teško
+difficulty_label|Poteškoće
+difficulty_medium|Srednje
+difficulty_very_hard|Vrlo teško
+edit_title|Uredi naviku
+empty_title|Nema stvorenih navika
+entry_add|Dodati unos
+every_day|Svaki dan
+every_month|Svaki mjesec
+every_n_days|Svakih %d dana
+every_n_months|Svakih %d mjeseci
+every_n_weeks|Svakih %d tjedana
+every_n_years|Svakih %d godina
+every_week|Svaki tjedan
+every_year|Svake godine
+focus_calendar|Kalendar
+focus_week|Tjedan
+formula_hint|Navika se planira na dane kada je formula istinita. Varijable: days, weeks, months, years (budući da je raspored postavljen), weekday (od ponedjeljka 1. do nedjelje 7.), day, month, year, yearday, daysleft (ostalo u mjesecu) i nth (koji je radni dan u mjesecu). Operatori: + - * / %, = != < > <= >=, and, or, not. Primjer: days % 3 = 0.
+formula_invalid|Ova se formula ne može pročitati.
+goal_above_average|Iznad mog prosjeka
+goal_after|Nakon
+goal_and|i
+goal_any|Bilo koji
+goal_at_least|Najmanje
+goal_at_most|Najviše
+goal_before|Prije
+goal_below_average|Ispod mog prosjeka
+goal_between|Između
+goal_earlier_than_average|Ranije od mog prosjeka
+goal_later_than_average|Kasnije od mog prosjeka
+icon_label|Ikona
+keep_editing|Nastavite s uređivanjem
+habit_link_diary|Dnevnički zapis
+link_practices|Veza na
+link_practices_hint|Odaberite što označava ovu naviku: završeni trening ili dan koji upisujete u Dnevnik.
+linked_practices_title|Povezane prakse
+load_more_button|Učitaj više
+mixed_practice_label|Mješovita praksa
+month_1|siječanj %d
+month_10|listopad %d
+month_11|studeni %d
+month_12|prosinac %d
+month_2|veljača %d
+month_3|ožujak %d
+month_4|travanj %d
+month_5|svibanj %d
+month_6|lipanj %d
+month_7|srpanj %d
+month_8|kolovoz %d
+month_9|rujan %d
+month_by_day|Na dane
+month_by_weekday|Radnim danom
+month_last_day|Zadnji dan u mjesecu
+month_name_1|siječnja
+month_name_10|Listopad
+month_name_11|studeni
+month_name_12|prosinac
+month_name_2|veljače
+month_name_3|ožujak
+month_name_4|travanj
+month_name_5|svibanj
+month_name_6|lipnja
+month_name_7|srpnja
+month_name_8|kolovoz
+month_name_9|rujna
+name_duplicate|Ovo ime je već u upotrebi.
+name_required|Unesite naziv navike.
+new_button|+ Nova navika
+new_title|Nova navika
+question_add|Dodajte pitanje
+question_placeholder|Pitanje, npr. Kada sam počela jesti?
+questions_label|Pitaj kada završiš
+reminder_label|Podsjeti me na
+reminder_off|Odsp
+reminder_title|Vrijeme za naviku
+repeat_formula|Formula
+repeat_none|Nema određenih dana
+routine_title|Raspored i podsjetnik
+schedule_custom|Običaj
+session_total_count|Ukupan broj %d
+shop_add_button|Dodati
+shop_add_title|Dodajte nagradu
+shop_balance_label|novčići za trošenje
+shop_borrow_label|Posudite do
+shop_buy_button|Kupite
+shop_buy_left|Novčići preostali nakon toga: %s
+shop_buy_title|Kupiti ovu nagradu?
+shop_daily_claim|Zahtjev +%s
+shop_daily_claimed|Zahtijevan danas. Vrati se sutra.
+shop_daily_title|Dnevna nagrada
+shop_edit_title|Promjena nagrade
+shop_empty|Još nema nagrada. Dodajte nešto u čemu uživate i odredite cijenu.
+shop_name_placeholder|Nešto u čemu uživate
+shop_price_label|Cijena
+shop_rewards_title|Vaše nagrade
+shop_stats_empty|Kupite nagradu da započnete svoju povijest kupovine.
+shop_stats_last|Zadnja kupnja: %s
+shop_stats_month|Zadnjih 30 dana
+shop_stats_purchases|Kupnje
+shop_stats_spent|Potrošeni novčići
+shop_stats_title|Statistika kupnje
+shop_stats_week|Posljednjih 7 dana
+shop_subtitle|Počastite se novčićima koje zaradite svojim navikama
+span_end|Kraj
+span_end_now|Završi sada
+span_goal_any|Bilo koja duljina
+span_goal_longer|Dulje od mog prosjeka
+span_goal_shorter|Kraće od mog prosjeka
+span_mode|Mjerite početak do kraja
+span_running|trčanje
+span_start|Početak
+statistics_title|Statistika
+stats_all_habits|Sve navike
+stats_answered|Odgovoreno
+stats_answers_title|Odgovori, zadnjih 30 dana
+stats_average|Prosjek
+stats_best_hold|Najbolje držanje
+stats_best_streak|Najbolji niz
+stats_current_streak|Trenutni niz
+stats_daily_completions|Dnevna dovršetka
+stats_day_plural|%d dana
+stats_day_singular|%d dan
+stats_ended|Završeno
+stats_last_30_days|Zadnjih 30 dana
+stats_longest|Najduži
+stats_metric_trends|Mjerenja, zadnjih 30 dana
+stats_mood_average|Prosječno raspoloženje
+stats_mood_checkins|Prijave
+stats_mood_title|Raspoloženje nakon vježbe
+stats_no_rounds_month|Nema rundi u prošlom mjesecu
+stats_no_rounds_week|Nema rundi u prošlom tjednu
+stats_on_target|Na meti
+stats_point_off_target|izvan cilja: %s
+stats_point_on_target|na meti: %s
+stats_practice_time|Vrijeme za vježbanje
+stats_spans_title|Rasponi, zadnjih 30 dana
+stats_started|Započeto
+stats_time_range|Najraniji - najkasnije
+stats_total|Ukupno
+stats_total_hold|Ukupno zadržavanje
+stats_weekday_pattern|Uzorak dana u tjednu
+stats_wim_hof_hold_rounds|Wim Hof drži runde
+tracking_check|Označite dan
+tracking_count|Broji do %d
+tracking_hint|Povezane prakse i točke
+tracking_span|Od početka do kraja
+tracking_title|Mogućnosti praćenja
+unit_hours|h
+unit_minutes|m
+unsaved_message|Spremiti promjene ove navike prije odlaska?
+unsaved_title|Nespremljene promjene
+week_fifth|peti
+week_first|Prvo
+week_fourth|Četvrto
+week_last|Posljednji
+week_of_month_label|Tjedan u mjesecu
+week_second|Drugo
+week_third|Treće
+deactivated_hint|Povucite naviku ovdje da je učinite neaktivnom ili gore u svoje navike da je ponovno aktivirate.
+done_count_label|%d / %d navike završene
+guide_coins|Svaka navika koju završite donosi novčiće, a one teže zarađuju više. Dodirnite trgovinu da ih potrošite na nagrade koje sami odaberete!
+guide_meditation_edit|U Uredi možete promijeniti naziv, ikonu, boju i raspored, prakse povezivanja i odabrati što ćete pratiti: broj, raspon od početka do kraja ili pitanja.
+guide_meditation_session_data|Kada završite povezani trening, dan se popunjava sam od sebe. Dodirnite ispunjeni dan u bilo kojem trenutku da biste vidjeli njegove sesije i odgovore.
+guide_meditation_statistics|Statistika pokazuje kako rastete: vaše nizove, vaših zadnjih 30 dana i što vaši odgovori, rasponi i prakse zbrajaju.
+guide_meditation_views|Ovo otvara povijest navika, tjedan po tjedan ili kao kalendar, tako da možete pogledati unatrag i ispuniti bilo koji dan.
+guide_overview_grid|Svaki krug je dan. Dodirnite ga da provjerite slobodan dan ili da brojite, odgovorite na pitanja ili započnete i završite razdoblje. Dodirnite naviku za više ili je povucite da biste joj promijenili redoslijed ili je premjestili u Neaktivno.
+guide_overview_progress|Ovdje vodim računanje današnjih navika i koliko ste ih učinili. Gledajte kako se bar puni dok idete!
+inactive_section|Neaktivne navike (%d)
+shop_button|Trgovina
+today|Danas
+no_sessions|Nema sjednica
+practice_home_repetitions|%d ponavljanja
+profile_progress_title|Djelatnost
+results_metric_seconds|%ds
+results_rounds|%d krugova
+review_count|Točka
+reward_icon_bubble_tea|Čaj s mjehurićima
+reward_icon_candle|Spa svijeća
+reward_icon_chocolate|Čokoladna pločica
+stats_hourly_title|Aktivnost po satu
+stats_hourly_empty|Nema zabilježenih lokalnih vremena u zadnjih 30 dana.
+reward_icon_coffee|Kava / kofein
+reward_icon_energy_drink|Energetsko piće
+reward_icon_soda|Soda
+round_number_label|Okrugli %d
+save_button|Spremiti
+session_count_plural|%d sesije
+session_count_singular|%d sesija
+session_resize_button|Promjena veličine
+skip_button|Preskoči
+statistics_day_offset_label|%dd
+statistics_now_label|Sada
+sun_salutation_seconds_per_breath|%d s / dah
+tab_habits|Navike
+toggle_off|ISKLJUČENO
+toggle_on|ON
+results_write_failed|Nije moguće spremiti promjene. Molimo pokušajte ponovo.
+links_unavailable|Povezane aktivnosti nisu dostupne
+records_unavailable|Zapisi o navikama nisu dostupni
+practice_start_button|Početak vježbanja
+tutorial_step_progress|Korak %d od %d
+entity_profile|Profil subjekta
+entity_unavailable|Entitet nije dostupan.
+entity_open_failed|Nije moguće otvoriti profil entiteta.
+sync_unavailable|Sinkronizacija navika nije dostupna
+start_failed|Nije moguće pokrenuti Navike.
+stats_trend_keyboard|Koristite ←/→ za točke i ↑/↓ za mjerenja.
+default_reading_name|Pročitajte
+default_walking_name|Šetnja
+default_water_name|Pijte vodu
+default_stretching_name|Istezanje
+resize_habit_column|Promjena veličine stupca navika

@@ -1,0 +1,314 @@
+guide_title|Leiðbeiningar
+back_button|Til baka
+next_button|Næst
+done_button|Búið
+overview_title|Yfirlit
+today_label|Í dag
+shop_title|Verslun
+add_habit|Bættu við vana
+name_label|Nafn
+diff_easy|Auðvelt
+diff_medium|Miðlungs
+diff_hard|Harður
+diff_very_hard|Mjög hart
+kind_count|Talning
+kind_yes_no|Já eða nei
+goal_label|Gott þegar
+goal_invalid|Sláðu inn gilt markmið. Notaðu klukkustundir: mínútur fyrir tíma og lengd.
+streak_label|Strák
+last_30_days|Síðustu 30 dagar
+deactivate_button|Slökkva
+activate_button|Virkja
+rewards_title|Verðlaun
+price_label|Verð
+buy_button|Kaupa
+claim_button|Krafa
+claimed_label|Krafist
+kind_label|Kind
+add_button|Bæta við
+language_label|Tungumál
+cancel_button|Hætta við
+clear_button|Hreinsa
+close_button|Loka
+delete_button|Eyða
+discard_button|Farga
+exercise_astral_projection|Astral Projection
+exercise_meditation|Hugleiðsla
+exercise_patterns|Öndunarmynstur
+exercise_sun_salutation|Sólarkveðja
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof Andardráttur
+exercise_workout|7 mínútna æfing
+answer_as|Svaraðu sem
+answer_no|nr
+answer_number|Númer
+answer_text|Texti
+answer_time|Tími
+answer_yes|Já
+answer_yes_no|Já eða nei
+change_coins|Mynt: %s » %s
+change_color|Litur breyttur
+change_created|Búið til
+change_deleted|Eytt
+change_description|Lýsingu breytt
+change_difficulty|Erfiðleikar: %s » %s
+change_icon|Tákn breytt
+change_name|Endurnefnt: %s » %s
+change_paused|Hlé
+change_practices|Tengdar venjur breyttar
+change_question_added|Spurning bætt við: %s
+change_question_answer|%s: svara sem %s » %s
+change_question_goal|%s: gott þegar %s » %s
+change_question_removed|Spurning fjarlægð: %s
+change_question_words|Spurning umorðuð: %s » %s
+change_reminder|Áminning: %s » %s
+change_resumed|Haldið áfram
+change_schedule|Dagskrá breytt
+change_span_goal|Nær vel þegar %s » %s
+change_tracking|Rakning: %s » %s
+changes_title|Breytingar
+coins_per_occurrence|Mynt fyrir hvert atvik
+coins_signed_hint|Neikvæð gildi draga frá mynt; 0 gefur ekkert.
+color_label|Litur
+counter_mode|Teljarastilling
+counter_target|Daglegt markmið
+create_button|Búðu til vana
+custom_coins|Sérsniðnar mynt
+day_entries|Færslur
+day_fri|fös
+day_mon|mán
+day_sat|lau
+day_sun|Sun
+day_thu|Fim
+day_total_count_suffix| / samtals %d
+day_tue|Þri
+day_wed|Mið
+default_exercise_description|Ljúktu við 7 mínútna æfingu.
+default_exercise_name|Æfing
+default_meditation_description|Öndunar- og hugleiðslutímar.
+default_meditation_name|Hugleiðsla
+default_name_format|Venja %d
+default_yoga_description|Jógaæfingar.
+default_yoga_name|Jóga
+delete_habit_button|Eyða vana
+delete_message|Eyða þessum vana? Þetta er ekki hægt að afturkalla.
+delete_title|Eyða vana?
+description_label|Lýsing (valfrjálst)
+details_title|Upplýsingar
+difficulty_earns_easy|Fær ½ mynt á hverjum degi sem þú gerir það.
+difficulty_earns_hard|Fær 2 mynt á hverjum degi sem þú gerir það.
+difficulty_earns_medium|Fær 1 mynt á hverjum degi sem þú gerir það.
+difficulty_earns_very_hard|Fær 3 mynt á hverjum degi sem þú gerir það.
+difficulty_easy|Auðvelt
+difficulty_hard|Harður
+difficulty_label|Erfiðleikar
+difficulty_medium|Miðlungs
+difficulty_very_hard|Mjög hart
+edit_title|Breyta vana
+empty_title|Engar venjur skapaðar
+entry_add|Bæta við færslu
+every_day|Á hverjum degi
+every_month|Í hverjum mánuði
+every_n_days|Á %d daga fresti
+every_n_months|Á %d mánaða fresti
+every_n_weeks|Á %d vikna fresti
+every_n_years|Á %d ára fresti
+every_week|Í hverri viku
+every_year|Á hverju ári
+focus_calendar|Dagatal
+focus_week|Vika
+formula_hint|Venjan er skipulögð á dögum þar sem formúlan er sönn. Breytur: days, weeks, months, years (frá því að áætlunin var sett), weekday (mánudagur 1 til sunnudags 7), day, month, year, yearday, daysleft (eftir í mánuðinum) og nth (sem slíkur dagur í mánuðinum). Rekstraraðilar: + - * / %, = != < > <= >=, and, or, not. Dæmi: days % 3 = 0.
+formula_invalid|Ekki er hægt að lesa þessa formúlu.
+goal_above_average|Yfir meðallagi mínu
+goal_after|Eftir
+goal_and|og
+goal_any|Allir
+goal_at_least|Að minnsta kosti
+goal_at_most|Í mesta lagi
+goal_before|Áður
+goal_below_average|Undir meðaltali mínu
+goal_between|Milli
+goal_earlier_than_average|Fyrr en meðaltalið mitt
+goal_later_than_average|Seinna en meðaltalið mitt
+icon_label|Táknmynd
+keep_editing|Haltu áfram að breyta
+habit_link_diary|Dagbókarfærsla
+link_practices|Tengill á
+link_practices_hint|Veldu það sem hakar við þessa vana: lokið æfingu eða dag sem þú skrifar í Dagbók.
+linked_practices_title|Tengdar venjur
+load_more_button|Hlaða meira
+mixed_practice_label|Blönduð æfing
+month_1|janúar %d
+month_10|október %d
+month_11|nóvember %d
+month_12|desember %d
+month_2|febrúar %d
+month_3|mars %d
+month_4|apríl %d
+month_5|maí %d
+month_6|júní %d
+month_7|júlí %d
+month_8|ágúst %d
+month_9|september %d
+month_by_day|Á dögum
+month_by_weekday|Á virkum degi
+month_last_day|Síðasti dagur mánaðarins
+month_name_1|janúar
+month_name_10|október
+month_name_11|nóvember
+month_name_12|desember
+month_name_2|febrúar
+month_name_3|mars
+month_name_4|apríl
+month_name_5|maí
+month_name_6|júní
+month_name_7|júlí
+month_name_8|ágúst
+month_name_9|september
+name_duplicate|Þetta nafn er þegar í notkun.
+name_required|Sláðu inn vanaheiti.
+new_button|+ Ný venja
+new_title|Ný venja
+question_add|Bæta við spurningu
+question_placeholder|Spurning, t.d. Hvenær byrjaði ég að borða?
+questions_label|Spyrja þegar búið er
+reminder_label|Minntu mig á
+reminder_off|Slökkt
+reminder_title|Tími fyrir vana
+repeat_formula|Formúla
+repeat_none|Engir ákveðnir dagar
+routine_title|Dagskrá og áminning
+schedule_custom|Venjulegur
+session_total_count|Heildarfjöldi %d
+shop_add_button|Bæta við
+shop_add_title|Bættu við verðlaunum
+shop_balance_label|mynt til að eyða
+shop_borrow_label|Láni allt að
+shop_buy_button|Kaupa
+shop_buy_left|Mynt eftir á eftir: %s
+shop_buy_title|Kaupa þessi verðlaun?
+shop_daily_claim|Krafa +%s
+shop_daily_claimed|Krafist í dag. Komdu aftur á morgun.
+shop_daily_title|Dagleg verðlaun
+shop_edit_title|Breyta umbun
+shop_empty|Engin verðlaun ennþá. Bættu við einhverju sem þú hefur gaman af og gefðu því verð.
+shop_name_placeholder|Eitthvað sem þú hefur gaman af
+shop_price_label|Verð
+shop_rewards_title|Verðlaunin þín
+shop_stats_empty|Kauptu verðlaun til að hefja kaupferil þinn.
+shop_stats_last|Síðast keypt: %s
+shop_stats_month|Síðustu 30 dagar
+shop_stats_purchases|Kaup
+shop_stats_spent|Mynt eytt
+shop_stats_title|Innkaupatölfræði
+shop_stats_week|Síðustu 7 dagar
+shop_subtitle|Dekraðu við þig með myntunum sem þú aflar þér
+span_end|Lok
+span_end_now|Ljúktu núna
+span_goal_any|Hvaða lengd sem er
+span_goal_longer|Lengri en meðaltalið mitt
+span_goal_shorter|Styttri en meðaltalið mitt
+span_mode|Mæling frá upphafi til enda
+span_running|í gangi
+span_start|Byrja
+statistics_title|Tölfræði
+stats_all_habits|Allar venjur
+stats_answered|Svarað
+stats_answers_title|Svör, síðustu 30 dagar
+stats_average|Meðaltal
+stats_best_hold|Besta hald
+stats_best_streak|Besta rás
+stats_current_streak|Núverandi röð
+stats_daily_completions|Dagleg frágangur
+stats_day_plural|%d dagar
+stats_day_singular|%d dag
+stats_ended|Lokið
+stats_last_30_days|Síðustu 30 dagar
+stats_longest|Lengst
+stats_metric_trends|Mælingar, síðustu 30 dagar
+stats_mood_average|Meðalstemning
+stats_mood_checkins|Innritun
+stats_mood_title|Stemning eftir æfingu
+stats_no_rounds_month|Engar umferðir síðasta mánuðinn
+stats_no_rounds_week|Engar umferðir í síðustu viku
+stats_on_target|Á skotmarki
+stats_point_off_target|utan markmiðs: %s
+stats_point_on_target|á markmiði: %s
+stats_practice_time|Æfingatími
+stats_spans_title|Spönn, síðustu 30 dagar
+stats_started|Byrjað
+stats_time_range|Elsta - nýjasta
+stats_total|Samtals
+stats_total_hold|Samtals bið
+stats_weekday_pattern|Vikudagsmynstur
+stats_wim_hof_hold_rounds|Wim Hof halda umferðir
+tracking_check|Merktu daginn
+tracking_count|Telja til %d
+tracking_hint|Tengdar venjur og talningar
+tracking_span|Byrjun til enda
+tracking_title|Rakningarvalkostir
+unit_hours|h
+unit_minutes|m
+unsaved_message|Vista breytingar þínar á þessum vana áður en þú ferð?
+unsaved_title|Óvistaðar breytingar
+week_fifth|Fimmta
+week_first|Fyrst
+week_fourth|Fjórða
+week_last|Síðast
+week_of_month_label|Vika mánaðarins
+week_second|Í öðru lagi
+week_third|Þriðja
+deactivated_hint|Dragðu vana hingað til að gera hana óvirka, eða upp í vana þína til að gera hana virka aftur.
+done_count_label|%d / %d venja lokið
+guide_coins|Sérhver ávani sem þú klárar gefur þér mynt og erfiðari afla meira. Bankaðu á búðina til að eyða þeim í verðlaun sem þú velur sjálfur!
+guide_meditation_edit|Í Breyta geturðu breytt nafni, tákni, lit og tímaáætlun, tenglaaðferðum og valið hvað á að fylgjast með: talningu, bili frá upphafi til enda eða spurningar.
+guide_meditation_session_data|Þegar þú lýkur tengdri æfingu fyllist dagurinn af sjálfu sér. Pikkaðu á fylltan dag hvenær sem er til að sjá fundi hans og svör.
+guide_meditation_statistics|Tölfræði sýnir hvernig þú ert að vaxa: rákir þínar, síðustu 30 dagar þínir og hvað svör þín, spann og venjur bætast við.
+guide_meditation_views|Þetta opnar sögu vanans, viku eftir viku eða sem dagatal, svo þú getur litið til baka og fyllt út hvaða dag sem er.
+guide_overview_grid|Hver hringur er dagur. Pikkaðu á það til að athuga frídaginn, eða til að telja, svara spurningum eða hefja og enda tímabil. Pikkaðu á vana til að fá meira, eða dragðu hana til að endurskipuleggja hana eða færa hana í Óvirka.
+guide_overview_progress|Hér held ég upp á vana dagsins í dag og hversu margar þú hefur gert. Horfðu á barinn fyllast á meðan þú ferð!
+inactive_section|Óvirkar venjur (%d)
+shop_button|Verslun
+today|Í dag
+no_sessions|Engir fundir
+practice_home_repetitions|%d reps
+profile_progress_title|Virkni
+results_metric_seconds|%ds
+results_rounds|%d umferðir
+review_count|Talning
+reward_icon_bubble_tea|Bubble te
+reward_icon_candle|Spa kerti
+reward_icon_chocolate|Súkkulaðistykki
+stats_hourly_title|Virkni eftir klukkustund
+stats_hourly_empty|Engir staðbundnir tímar skráðir síðustu 30 daga.
+reward_icon_coffee|Kaffi / koffín
+reward_icon_energy_drink|Orkudrykkur
+reward_icon_soda|Gos
+round_number_label|Umferð %d
+save_button|Vista
+session_count_plural|%d lotur
+session_count_singular|%d fundur
+session_resize_button|Breyta stærð
+skip_button|Skip
+statistics_day_offset_label|%dd
+statistics_now_label|Núna
+sun_salutation_seconds_per_breath|%d s / andardráttur
+tab_habits|Venjur
+toggle_off|SLÖKKT
+toggle_on|ON
+results_write_failed|Gat ekki vistað breytingar. Vinsamlegast reyndu aftur.
+links_unavailable|Tengdar aðgerðir eru ekki tiltækar
+records_unavailable|Vanaskrár eru ekki tiltækar
+practice_start_button|Byrjaðu æfingu
+tutorial_step_progress|Skref %d af %d
+entity_profile|Einingasnið
+entity_unavailable|Eining er ekki tiltæk.
+entity_open_failed|Gat ekki opnað Entity prófílinn.
+sync_unavailable|Vanasamstilling ekki tiltæk
+start_failed|Gat ekki ræst Venjur.
+stats_trend_keyboard|Notaðu ←/→ fyrir punkta og ↑/↓ fyrir mælingar.
+default_reading_name|Lesið
+default_walking_name|Ganga
+default_water_name|Drekktu vatn
+default_stretching_name|Teygja
+resize_habit_column|Breyta stærð vana dálks

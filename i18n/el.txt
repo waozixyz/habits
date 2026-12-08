@@ -1,0 +1,314 @@
+guide_title|Οδηγός
+back_button|Πίσω
+next_button|Επόμενο
+done_button|Έγινε
+overview_title|Επισκόπηση
+today_label|Σήμερα
+shop_title|Κατάστημα
+add_habit|Προσθήκη συνήθειας
+name_label|Όνομα
+diff_easy|Εύκολο
+diff_medium|Μεσαίο
+diff_hard|Σκληρό
+diff_very_hard|Πολύ σκληρό
+kind_count|Καταμέτρηση
+kind_yes_no|Ναι ή όχι
+goal_label|Καλό όταν
+goal_invalid|Εισαγάγετε έναν έγκυρο στόχο. Χρήση ωρών:λεπτών για χρόνους και διαστήματα.
+streak_label|Σερί
+last_30_days|Τελευταίες 30 ημέρες
+deactivate_button|Απενεργοποίηση
+activate_button|Ενεργοποίηση
+rewards_title|Ανταμοιβές
+price_label|Τιμή
+buy_button|Αγορά
+claim_button|Αξίωση
+claimed_label|Διεκδικήθηκε
+kind_label|Είδος
+add_button|Προσθήκη
+language_label|Γλώσσα
+cancel_button|Ακύρωση
+clear_button|Καθαρισμός
+close_button|Κλείσιμο
+delete_button|Διαγραφή
+discard_button|Απορρίψτε
+exercise_astral_projection|Αστρική προβολή
+exercise_meditation|Διαλογισμός
+exercise_patterns|Μοτίβα αναπνοής
+exercise_sun_salutation|Χαιρετισμός Ήλιου
+exercise_tai_chi|Τάι Τσι
+exercise_wim_hof|Βιμ Χοφ Αναπνοή
+exercise_workout|Προπόνηση 7 λεπτών
+answer_as|Απάντηση ως
+answer_no|Αρ
+answer_number|Αριθμός
+answer_text|Κείμενο
+answer_time|Χρόνος
+answer_yes|Ναι
+answer_yes_no|Ναι ή όχι
+change_coins|Νομίσματα: %s » %s
+change_color|Άλλαξε το χρώμα
+change_created|Δημιουργήθηκε
+change_deleted|Διαγράφηκε
+change_description|Η περιγραφή άλλαξε
+change_difficulty|Δυσκολία: %s » %s
+change_icon|Το εικονίδιο άλλαξε
+change_name|Μετονομάστηκε: %s » %s
+change_paused|Παύση
+change_practices|Άλλαξαν οι συνδεδεμένες πρακτικές
+change_question_added|Προστέθηκε ερώτηση: %s
+change_question_answer|%s: απάντηση ως %s » %s
+change_question_goal|%s: καλό όταν %s » %s
+change_question_removed|Η ερώτηση καταργήθηκε: %s
+change_question_words|Η ερώτηση αναδιατυπώθηκε: %s » %s
+change_reminder|Υπενθύμιση: %s » %s
+change_resumed|Συνέχισε
+change_schedule|Το πρόγραμμα άλλαξε
+change_span_goal|Καλύπτεται όταν %s » %s
+change_tracking|Παρακολούθηση: %s » %s
+changes_title|Αλλαγές
+coins_per_occurrence|Νομίσματα ανά εμφάνιση
+coins_signed_hint|Οι αρνητικές αξίες αφαιρούν τα νομίσματα. Το 0 δεν δίνει κανένα.
+color_label|Χρώμα
+counter_mode|Λειτουργία μετρητή
+counter_target|Ημερήσιος στόχος
+create_button|Δημιουργήστε συνήθεια
+custom_coins|Προσαρμοσμένα νομίσματα
+day_entries|Καταχωρήσεις
+day_fri|Παρ
+day_mon|Δευτ
+day_sat|Σάββ
+day_sun|Κυρ
+day_thu|Πέμ
+day_total_count_suffix| / σύνολο %d
+day_tue|Τρ
+day_wed|Τετ
+default_exercise_description|Ολοκληρώστε την 7λεπτη προπόνηση.
+default_exercise_name|Άσκηση
+default_meditation_description|Συνεδρίες αναπνοής και διαλογισμού.
+default_meditation_name|Διαλογισμός
+default_name_format|Συνήθεια %d
+default_yoga_description|Συνεδρίες πρακτικής γιόγκα.
+default_yoga_name|Γιόγκα
+delete_habit_button|Διαγραφή συνήθειας
+delete_message|Διαγραφή αυτής της συνήθειας; Αυτό δεν μπορεί να αναιρεθεί.
+delete_title|Διαγραφή συνήθειας;
+description_label|Περιγραφή (προαιρετικό)
+details_title|Λεπτομέρειες
+difficulty_earns_easy|Κερδίζετε ½ νόμισμα κάθε μέρα που το κάνετε.
+difficulty_earns_hard|Κερδίζετε 2 νομίσματα κάθε μέρα που το κάνετε.
+difficulty_earns_medium|Κερδίζετε 1 νόμισμα κάθε μέρα που το κάνετε.
+difficulty_earns_very_hard|Κερδίζετε 3 νομίσματα κάθε μέρα που το κάνετε.
+difficulty_easy|Εύκολο
+difficulty_hard|Σκληρό
+difficulty_label|Δυσκολία
+difficulty_medium|Μεσαίο
+difficulty_very_hard|Πολύ σκληρό
+edit_title|Επεξεργασία συνήθειας
+empty_title|Δεν δημιουργήθηκαν συνήθειες
+entry_add|Προσθήκη καταχώρισης
+every_day|Κάθε μέρα
+every_month|Κάθε μήνα
+every_n_days|Κάθε %d ημέρες
+every_n_months|Κάθε %d μήνες
+every_n_weeks|Κάθε %d εβδομάδες
+every_n_years|Κάθε %d χρόνια
+every_week|Κάθε εβδομάδα
+every_year|Κάθε χρόνο
+focus_calendar|Ημερολόγιο
+focus_week|Εβδομάδα
+formula_hint|Η συνήθεια προγραμματίζεται τις ημέρες που ο τύπος είναι αληθινός. Μεταβλητές: days, weeks, months, years (αφού ορίστηκε το χρονοδιάγραμμα), weekday (Δευτέρα 1 έως Κυριακή 7), day, month, year, yearday, daysleft (αποχώρησαν στον μήνα) και nth (όποια ημέρα της εβδομάδας του μήνα). Χειριστές: + - * / %, = != < > <= >=, and, or, not. Παράδειγμα: days % 3 = 0.
+formula_invalid|Αυτός ο τύπος δεν μπορεί να διαβαστεί.
+goal_above_average|Πάνω από το μέσο όρο μου
+goal_after|Μετά
+goal_and|και
+goal_any|Οποιοδήποτε
+goal_at_least|Τουλάχιστον
+goal_at_most|Το πολύ
+goal_before|Πριν
+goal_below_average|Κάτω από τον μέσο όρο μου
+goal_between|Μεταξύ
+goal_earlier_than_average|Νωρίτερα από τον μέσο όρο μου
+goal_later_than_average|Αργότερα από τον μέσο όρο μου
+icon_label|Εικονίδιο
+keep_editing|Συνεχίστε την επεξεργασία
+habit_link_diary|Καταχώρηση ημερολογίου
+link_practices|Σύνδεσμος προς
+link_practices_hint|Διαλέξτε τι αναιρεί αυτή τη συνήθεια: μια τελειωμένη πρακτική ή μια μέρα που γράφετε στο Ημερολόγιο.
+linked_practices_title|Συνδεδεμένες πρακτικές
+load_more_button|Φόρτωση περισσότερων
+mixed_practice_label|Μικτή πρακτική
+month_1|Ιανουάριος %d
+month_10|Οκτώβριος %d
+month_11|Νοέμβριος %d
+month_12|Δεκέμβριος %d
+month_2|Φεβρουάριος %d
+month_3|Μάρτιος %d
+month_4|Απρίλιος %d
+month_5|Μάιος %d
+month_6|Ιούνιος %d
+month_7|Ιούλιος %d
+month_8|Αύγουστος %d
+month_9|Σεπτέμβριος %d
+month_by_day|Στις μέρες
+month_by_weekday|Καθημερινά
+month_last_day|Τελευταία ημέρα του μήνα
+month_name_1|Ιανουάριος
+month_name_10|Οκτώβριος
+month_name_11|Νοέμβριος
+month_name_12|Δεκέμβριος
+month_name_2|Φεβρουάριος
+month_name_3|Μάρτιος
+month_name_4|Απρίλιος
+month_name_5|Μάιος
+month_name_6|Ιούνιος
+month_name_7|Ιούλιος
+month_name_8|Αύγουστος
+month_name_9|Σεπτέμβριος
+name_duplicate|Αυτό το όνομα χρησιμοποιείται ήδη.
+name_required|Εισαγάγετε ένα όνομα συνήθειας.
+new_button|+ Νέα Συνήθεια
+new_title|Νέα Συνήθεια
+question_add|Προσθήκη ερώτησης
+question_placeholder|Μια ερώτηση, π.χ. Πότε άρχισα να τρώω;
+questions_label|Ρωτήστε όταν τελειώσετε
+reminder_label|Θύμισέ μου στο
+reminder_off|Ανενεργό
+reminder_title|Ώρα για μια συνήθεια
+repeat_formula|Φόρμουλα
+repeat_none|Χωρίς καθορισμένες ημέρες
+routine_title|Πρόγραμμα & υπενθύμιση
+schedule_custom|Συνήθεια
+session_total_count|Συνολικός αριθμός %d
+shop_add_button|Προσθήκη
+shop_add_title|Προσθέστε μια ανταμοιβή
+shop_balance_label|νομίσματα για ξόδεμα
+shop_borrow_label|Δανεισμός μέχρι
+shop_buy_button|Αγορά
+shop_buy_left|Κέρματα που απομένουν μετά: %s
+shop_buy_title|Αγορά αυτής της ανταμοιβής;
+shop_daily_claim|Αξίωση +%s
+shop_daily_claimed|Διεκδικήθηκε σήμερα. Ελάτε πίσω αύριο.
+shop_daily_title|Καθημερινή ανταμοιβή
+shop_edit_title|Αλλαγή ανταμοιβής
+shop_empty|Δεν υπάρχουν ακόμη ανταμοιβές. Προσθέστε κάτι που σας αρέσει και δώστε του μια τιμή.
+shop_name_placeholder|Κάτι που απολαμβάνεις
+shop_price_label|Τιμή
+shop_rewards_title|Οι ανταμοιβές σας
+shop_stats_empty|Αγοράστε μια ανταμοιβή για να ξεκινήσετε το ιστορικό αγορών σας.
+shop_stats_last|Τελευταία αγορά: %s
+shop_stats_month|Τελευταίες 30 ημέρες
+shop_stats_purchases|Αγορές
+shop_stats_spent|Κέρματα που ξοδεύτηκαν
+shop_stats_title|Στατιστικά στοιχεία αγορών
+shop_stats_week|Τελευταίες 7 ημέρες
+shop_subtitle|Περιποιηθείτε τον εαυτό σας με τα νομίσματα που κερδίζουν οι συνήθειές σας
+span_end|Τέλος
+span_end_now|Τέλος τώρα
+span_goal_any|Οποιοδήποτε μήκος
+span_goal_longer|Περισσότερο από το μέσο όρο μου
+span_goal_shorter|Πιο κοντός από τον μέσο όρο μου
+span_mode|Μέτρηση από την αρχή έως το τέλος
+span_running|τρέχει
+span_start|Έναρξη
+statistics_title|Στατιστική
+stats_all_habits|Όλες οι συνήθειες
+stats_answered|Απαντήθηκε
+stats_answers_title|Απαντήσεις, τελευταία 30 ημέρες
+stats_average|Μέσος όρος
+stats_best_hold|Καλύτερο κράτημα
+stats_best_streak|Καλύτερο σερί
+stats_current_streak|Τρέχον σερί
+stats_daily_completions|Καθημερινές συμπληρώσεις
+stats_day_plural|%d ημέρες
+stats_day_singular|%d ημέρα
+stats_ended|Τελείωσε
+stats_last_30_days|Τελευταίες 30 ημέρες
+stats_longest|Μακρύτερη
+stats_metric_trends|Μετρήσεις, διάρκειας 30 ημερών
+stats_mood_average|Μέση διάθεση
+stats_mood_checkins|Check-in
+stats_mood_title|Διάθεση μετά την προπόνηση
+stats_no_rounds_month|Δεν υπάρχουν γύροι τον τελευταίο μήνα
+stats_no_rounds_week|Δεν υπάρχουν γύροι την τελευταία εβδομάδα
+stats_on_target|Στο στόχο
+stats_point_off_target|εκτός στόχου: %s
+stats_point_on_target|στο στόχο: %s
+stats_practice_time|Χρόνος εξάσκησης
+stats_spans_title|Περιέχει, διαρκεί 30 ημέρες
+stats_started|Ξεκίνησε
+stats_time_range|Πρώτο - νεότερο
+stats_total|Σύνολο
+stats_total_hold|Ολική αναμονή
+stats_weekday_pattern|Σχέδιο της εβδομάδας
+stats_wim_hof_hold_rounds|Wim Hof κρατήστε γύρους
+tracking_check|Σημειώστε την ημέρα
+tracking_count|Μετρήστε σε %d
+tracking_hint|Συνδεόμενες πρακτικές και μετρήσεις
+tracking_span|Έναρξη έως τέλος
+tracking_title|Επιλογές παρακολούθησης
+unit_hours|η
+unit_minutes|m
+unsaved_message|Αποθηκεύστε τις αλλαγές σας σε αυτήν τη συνήθεια πριν φύγετε;
+unsaved_title|Μη αποθηκευμένες αλλαγές
+week_fifth|Πέμπτη
+week_first|Πρώτα
+week_fourth|Τέταρτον
+week_last|Τελευταίο
+week_of_month_label|Εβδομάδα του μήνα
+week_second|Δεύτερο
+week_third|Τρίτο
+deactivated_hint|Σύρετε μια συνήθεια εδώ για να την κάνετε ανενεργή ή ανεβάστε στις συνήθειές σας για να την κάνετε ξανά ενεργή.
+done_count_label|%d / %d οι συνήθειες έχουν ολοκληρωθεί
+guide_coins|Κάθε συνήθεια που ολοκληρώνετε κερδίζει κέρματα και οι πιο δύσκολες κερδίζουν περισσότερα. Πατήστε το κατάστημα για να τα ξοδέψετε σε ανταμοιβές που επιλέγετε μόνοι σας!
+guide_meditation_edit|Στην Επεξεργασία, μπορείτε να αλλάξετε το όνομα, το εικονίδιο, το χρώμα και το χρονοδιάγραμμα, τις πρακτικές σύνδεσης και να επιλέξετε τι θα παρακολουθείτε: μια μέτρηση, ένα διάστημα από την αρχή μέχρι το τέλος ή ερωτήσεις.
+guide_meditation_session_data|Όταν ολοκληρώσετε μια συνδεδεμένη πρακτική, η μέρα της γεμίζει από μόνη της. Πατήστε μια γεμάτη ημέρα ανά πάσα στιγμή για να δείτε τις συνεδρίες και τις απαντήσεις της.
+guide_meditation_statistics|Τα στατιστικά δείχνουν πώς μεγαλώνετε: τα σερί σας, τις τελευταίες 30 ημέρες και τι αθροίζουν οι απαντήσεις, τα διαστήματα και οι πρακτικές σας.
+guide_meditation_views|Αυτό ανοίγει το ιστορικό της συνήθειας, εβδομάδα με την εβδομάδα ή ως ημερολόγιο, ώστε να μπορείτε να κοιτάξετε πίσω και να συμπληρώσετε οποιαδήποτε μέρα.
+guide_overview_grid|Κάθε κύκλος είναι μια μέρα. Πατήστε το για να ελέγξετε την ημέρα της άδειας ή για να μετρήσετε, να απαντήσετε σε ερωτήσεις ή να ξεκινήσετε και να ολοκληρώσετε ένα διάστημα. Πατήστε μια συνήθεια για περισσότερα ή σύρετέ την για να την αναδιατάξετε ή μετακινήστε την στην Ανενεργή.
+guide_overview_progress|Εδώ καταμετρώ τις σημερινές συνήθειες και πόσες έχετε κάνει. Δείτε τη μπάρα να γεμίζει καθώς προχωράτε!
+inactive_section|Ανενεργές συνήθειες (%d)
+shop_button|Κατάστημα
+today|Σήμερα
+no_sessions|Χωρίς συνεδρίες
+practice_home_repetitions|%d επαναλήψεις
+profile_progress_title|Δραστηριότητα
+results_metric_seconds|%ds
+results_rounds|%d γύροι
+review_count|Καταμέτρηση
+reward_icon_bubble_tea|Τσάι φούσκα
+reward_icon_candle|Κερί σπα
+reward_icon_chocolate|Σοκολάτα
+stats_hourly_title|Δραστηριότητα ανά ώρα
+stats_hourly_empty|Δεν καταγράφηκαν τοπικές ώρες τις τελευταίες 30 ημέρες.
+reward_icon_coffee|Καφές / καφεΐνη
+reward_icon_energy_drink|Ενεργειακό ποτό
+reward_icon_soda|Σόδα
+round_number_label|Γύρος %d
+save_button|Αποθήκευση
+session_count_plural|%d συνεδρίες
+session_count_singular|%d συνεδρία
+session_resize_button|Αλλαγή μεγέθους
+skip_button|Παράλειψη
+statistics_day_offset_label|%dδ
+statistics_now_label|Τώρα
+sun_salutation_seconds_per_breath|%d s / αναπνοή
+tab_habits|Συνήθειες
+toggle_off|OFF
+toggle_on|ΟΝ
+results_write_failed|Δεν ήταν δυνατή η αποθήκευση των αλλαγών. Δοκιμάστε ξανά.
+links_unavailable|Οι συνδεδεμένες δραστηριότητες δεν είναι διαθέσιμες
+records_unavailable|Τα αρχεία συνήθειας δεν είναι διαθέσιμα
+practice_start_button|Έναρξη εξάσκησης
+tutorial_step_progress|Βήμα %d από %d
+entity_profile|Προφίλ οντότητας
+entity_unavailable|Η οντότητα δεν είναι διαθέσιμη.
+entity_open_failed|Δεν ήταν δυνατό το άνοιγμα του προφίλ οντότητας.
+sync_unavailable|Ο συγχρονισμός συνήθειας δεν είναι διαθέσιμος
+start_failed|Δεν ήταν δυνατή η εκκίνηση του Habits.
+stats_trend_keyboard|Χρησιμοποιήστε ←/→ για σημεία και ↑/↓ για μετρήσεις.
+default_reading_name|Διαβάστε
+default_walking_name|Περπάτημα
+default_water_name|Πίνετε νερό
+default_stretching_name|Τέντωμα
+resize_habit_column|Αλλαγή μεγέθους στήλης συνήθειας

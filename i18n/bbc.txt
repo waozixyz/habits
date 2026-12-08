@@ -1,0 +1,314 @@
+guide_title|Panduan .
+back_button|Mulak .
+next_button|Na mangihut .
+done_button|Nunga sae .
+overview_title|Hatorangan .
+today_label|Sadarion .
+shop_title|Toko .
+add_habit|Tamba hasomalan .
+name_label|Goar .
+diff_easy|Mura .
+diff_medium|Na menengah .
+diff_hard|Karas .
+diff_very_hard|Mansai borat .
+kind_count|Bilangan .
+kind_yes_no|Olo manang ndang .
+goal_label|Denggan molo .
+goal_invalid|Masuk ma tujuan na sah. Pangke ma jam:menit tu tingki dohot ganjangna.
+streak_label|Garis
+last_30_days|30 ari na parpudi .
+deactivate_button|Manonahon .
+activate_button|Mangaktifhon .
+rewards_title|Upa .
+price_label|Arga .
+buy_button|Manuhor .
+claim_button|Tuntutan .
+claimed_label|Diklaim .
+kind_label|Burju .
+add_button|Tambahon .
+language_label|Bahasa .
+cancel_button|Batalhon .
+clear_button|Tangkas .
+close_button|Tutup .
+delete_button|Hapus .
+discard_button|Bolonghon .
+exercise_astral_projection|Proyeksi Bintang .
+exercise_meditation|Parrohaon .
+exercise_patterns|Pola Marhosa .
+exercise_sun_salutation|Salam Mataniari
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof ​​Marhosa .
+exercise_workout|Latihan 7 Menit .
+answer_as|Alusi ma songon .
+answer_no|Ndang .
+answer_number|Angka 1.1.
+answer_text|Teks .
+answer_time|Tingki .
+answer_yes|Olo .
+answer_yes_no|Olo manang ndang .
+change_coins|Koin: %s » %s
+change_color|Warna na marganti .
+change_created|Ditompa .
+change_deleted|Dihapus .
+change_description|Hatorangan na diganti .
+change_difficulty|Hamaolon: %s » %s
+change_icon|Ikon na diganti .
+change_name|Digoari muse: %s » %s
+change_paused|Dipasohot .
+change_practices|Praktek na mardomu diuba .
+change_question_added|Sungkunsungkun na ditambai: %s
+change_question_answer|%s: alusi songon %s » %s
+change_question_goal|%s: denggan molo %s » %s
+change_question_removed|Sungkunsungkun na dihapus: %s
+change_question_words|Sungkunsungkun na dihatahon muse: %s » %s
+change_reminder|Sipaingot: %s » %s
+change_resumed|Diulahi
+change_schedule|Jadwal na diganti .
+change_span_goal|Rentang na denggan molo %s » %s
+change_tracking|Palacakan: %s » %s
+changes_title|Parubahan .
+coins_per_occurrence|Koin per kejadian .
+coins_signed_hint|Nilai negatif mangorui hepeng logam; 0 mangalehon ndang adong.
+color_label|Warna .
+counter_mode|Mode parlawanan .
+counter_target|Sasaran arian .
+create_button|Mambahen hasomalan .
+custom_coins|Koin adat .
+day_entries|Masuk .
+day_fri|Jum.
+day_mon|Sen
+day_sat|Sabtu
+day_sun|Mataniari .
+day_thu|Kamis .
+day_total_count_suffix| / godangna %d
+day_tue|Selasa
+day_wed|Rabu 1.1.
+default_exercise_description|Sidung ma Latihan 7 Menit.
+default_exercise_name|Latihan 1.1.
+default_meditation_description|Sesi marhosa dohot marmeditasi.
+default_meditation_name|Parrohaon .
+default_name_format|Hasomalan %d
+default_yoga_description|Sesi latihan yoga.
+default_yoga_name|Yoga
+delete_habit_button|Hapus Hasomalan .
+delete_message|Hapus do hasomalan on? Ndang boi be on diulahon.
+delete_title|Hapus hasomalan?
+description_label|Hatorangan (ndang pola dipangido) .
+details_title|Rincian .
+difficulty_earns_easy|Dapot 1⁄2 koin ganup ari diulahon hamu i.
+difficulty_earns_hard|Dapot 2 hepeng logam ganup ari diulahon hamu i.
+difficulty_earns_medium|Dapot 1 koin ganup ari diulahon hamu i.
+difficulty_earns_very_hard|Dapot 3 koin ganup ari diulahon hamu i.
+difficulty_easy|Mura .
+difficulty_hard|Karas .
+difficulty_label|Hamaolon .
+difficulty_medium|Na menengah .
+difficulty_very_hard|Mansai borat .
+edit_title|Sunting Hasomalan .
+empty_title|Ndang adong hasomalan na tinompa .
+entry_add|Tambahon ma .
+every_day|Ganup ari .
+every_month|Ganup bulan .
+every_n_days|Ganup %d ari .
+every_n_months|Ganup %d bulan .
+every_n_weeks|Ganup %d minggu .
+every_n_years|Ganup %d taon .
+every_week|Ganup minggu .
+every_year|Ganup taon .
+focus_calendar|Almanak .
+focus_week|Minggu 1 .
+formula_hint|Hasomalan i direncanahon di ari na sintong rumusna. Variabel: days, weeks, months, years (ala nunga diatur jadwal), weekday (Senin 1 sahat tu Minggu 7), day, month, year, yearday, daysleft (tinggal di bulan) dohot nth (na songon i ari minggu di bulan). Pangusaha: + - * / %, = != < > <= >=, and, or, not. Contoh: days % 3 = 0.
+formula_invalid|Ndang boi jahaon rumus on.
+goal_above_average|Di ginjang ni rata-ratangku .
+goal_after|Dung .
+goal_and|dohot .
+goal_any|Manang aha pe .
+goal_at_least|Saotikna .
+goal_at_most|Paling godang .
+goal_before|Andorang so .
+goal_below_average|Di toru ni rata-rataku .
+goal_between|Antara .
+goal_earlier_than_average|Jumolo sian rata-rataku .
+goal_later_than_average|Dungkon ni rata-rataku .
+icon_label|Ikon .
+keep_editing|Torus ma sunting .
+habit_link_diary|Buku harian .
+link_practices|Tautan tu .
+link_practices_hint|Pillit ma aha na mansohot hasomalan on: sada praktek naung sae, manang sada ari na disurathon ho di Buku Harian.
+linked_practices_title|Angka ulaon na mardomu .
+load_more_button|Muatan na asing .
+mixed_practice_label|Praktek na marlaok .
+month_1|Januari %d
+month_10|bulan Oktober %d
+month_11|Nopember %d
+month_12|Desember %d
+month_2|Bulan Pebruari %d
+month_3|Bulan Maret %d
+month_4|April %d
+month_5|Mei %d
+month_6|Juni %d
+month_7|Juli %d
+month_8|Agustus %d
+month_9|Buku bulan September %d
+month_by_day|Di ari .
+month_by_weekday|Di ari minggu .
+month_last_day|Ari parpudi di bulan .
+month_name_1|Januari
+month_name_10|2019 bulan Oktober.
+month_name_11|1 Nopember 2019.
+month_name_12|21 Desember 2019 .
+month_name_2|1 Pebruari 2019 .
+month_name_3|Marudur
+month_name_4|April
+month_name_5|Mei 2019 .
+month_name_6|2019 Juni.
+month_name_7|Juli
+month_name_8|Agustus
+month_name_9|September
+name_duplicate|Goar on nunga dipangke.
+name_required|Masuk ma goar ni hasomalan.
+new_button|+ Hasomalan na Imbaru .
+new_title|Hasomalan na Imbaru .
+question_add|Tambahon sungkun-sungkun .
+question_placeholder|Sada sungkunsungkun, isarana. Andigan do mulai mangan?
+questions_label|Sungkun molo dung sae .
+reminder_label|Paingot au di .
+reminder_off|Mati
+reminder_title|Tingki tu hasomalan .
+repeat_formula|Rumus
+repeat_none|Ndang adong ari na ditontuhon .
+routine_title|Jadwal & parningotan .
+schedule_custom|Adat .
+session_total_count|Godang ni bilanganna %d
+shop_add_button|Tambahon .
+shop_add_title|Tambahon upa .
+shop_balance_label|hepeng logam laho balanjo .
+shop_borrow_label|Pinjam sahat tu 100.000.
+shop_buy_button|Manuhor .
+shop_buy_left|Koin na tinggal dungkon i: %s
+shop_buy_title|Manuhor upa on?
+shop_daily_claim|Tuntutan +%s
+shop_daily_claimed|Diklaim sadarion. Mulak ma ho marsogot.
+shop_daily_title|Upa siganup ari .
+shop_edit_title|Paubahon upa .
+shop_empty|Ndang adong dope upa. Tambahon ma na dihalomohon rohamuna jala lehon ma arga ni i.
+shop_name_placeholder|Sesuatu na dihalomohon roham .
+shop_price_label|Arga .
+shop_rewards_title|Upamuna .
+shop_stats_empty|Tuhor ma upa laho mamungka sejarah panuhoranmu.
+shop_stats_last|Parpudi dituhor: %s
+shop_stats_month|30 ari na parpudi .
+shop_stats_purchases|Angka panuhoran .
+shop_stats_spent|Koin na habis .
+shop_stats_title|Angka panuhoran .
+shop_stats_week|7 ari na parpudi .
+shop_subtitle|Ubati ma dirim marhite hepeng logam na dapot ni hasomalanmu .
+span_end|Ujung .
+span_end_now|Ujung ma nuaeng .
+span_goal_any|Ganjang ni manang aha pe .
+span_goal_longer|Leleng sian rata-rataku .
+span_goal_shorter|Jempek sian rata-rataku .
+span_mode|Suhat mamungka sahat tu ujungna .
+span_running|marlojong .
+span_start|Mulai .
+statistics_title|Angka Angka .
+stats_all_habits|Sude hasomalan .
+stats_answered|Dialusi .
+stats_answers_title|Alusna, parpudi 30 ari .
+stats_average|Rata-rata .
+stats_best_hold|Pegangan na dumenggan .
+stats_best_streak|Garis terbaik .
+stats_current_streak|Garis arus .
+stats_daily_completions|Angka sidung arian .
+stats_day_plural|%d ari
+stats_day_singular|%d ari
+stats_ended|Naung marujung .
+stats_last_30_days|30 ari na parpudi .
+stats_longest|Na ganjang .
+stats_metric_trends|Ukuran, lelengna 30 ari .
+stats_mood_average|Rata-rata suasana hati .
+stats_mood_checkins|Parmasuk .
+stats_mood_title|Suasana dung latihan .
+stats_no_rounds_month|Ndang adong putaran di bulan na parpudi .
+stats_no_rounds_week|Ndang adong putaran di minggu na parpudi .
+stats_on_target|On sasaran
+stats_point_off_target|ndang sasaran: %s
+stats_point_on_target|di sasaran: %s
+stats_practice_time|Tingki latihan .
+stats_spans_title|Rentang, parpudi 30 ari .
+stats_started|Dipungka .
+stats_time_range|Na parjolo - na parpudi .
+stats_total|Godangna .
+stats_total_hold|Total na dipegang .
+stats_weekday_pattern|Pola do ari minggu .
+stats_wim_hof_hold_rounds|Wim Hof maniop putaran .
+tracking_check|Tandai ma ari .
+tracking_count|Bilang tu %d .
+tracking_hint|Pangalaho na mardomu dohot bilangan .
+tracking_span|Mulai sahat tu ujungna .
+tracking_title|Opsi pelacakan
+unit_hours|h
+unit_minutes|m
+unsaved_message|Simpan hamu ma hamubaonmuna tu hasomalan on andorang so borhat hamu?
+unsaved_title|Parubahan na so disimpan .
+week_fifth|Palimahon .
+week_first|Unang .
+week_fourth|Paopathon .
+week_last|Parpudi .
+week_of_month_label|Minggu bulan .
+week_second|Paduahon .
+week_third|Patoluhon .
+deactivated_hint|Seret ma sada hasomalan dison asa unang aktif, manang tu ginjang tu hasomalanmu asa aktif muse.
+done_count_label|%d / %d hasomalan na diulahon .
+guide_coins|Ganup hasomalan na diulahon ho, dapotmu do hepeng receh, jala na maol dapotmu do gumodang. Ketuk ma toko i laho mangabiskon nasida tu upa na dipillit hamu sandiri!
+guide_meditation_edit|Di Sunting, boi do hamu manguba goar, ikon, warna dohot jadwal, praktek-hubungan, jala mamillit aha na laho dipantau: bilangan, rentang sian mulana sahat tu ujungna, manang sungkunsungkun.
+guide_meditation_session_data|Molo dung sidung sada praktek na mardomu, arina i manggohi sandiri. Ketuk ma ari na gok manang sadihari pe laho mangida sesi dohot alusna.
+guide_meditation_statistics|Statistik patuduhon songon dia hamu lam magodang: garis-garismuna, 30 ari parpudi, jala aha do alusmuna, rentang dohot praktekmuna ditambai.
+guide_meditation_views|On ma na mambuka sejarah ni hasomalan i, minggu tu minggu manang songon kalender, asa boi dibereng tu pudi jala diisi ari dia pe.
+guide_overview_grid|Ganup lingkaran i ma sada ari. Ketuk ma i laho mamereng ari libur, manang laho mangetong, mangalusi sungkunsungkun, manang mamungka dohot paujunghon sada rentang. Ketuk ma sada hasomalan asa diboto hamu gumodang, manang seret ma i laho mangurus muse manang pindahon tu Ndang Aktif.
+guide_overview_progress|Dison hubilangi do angka hasomalan sadarion dohot sadia godang na binahenmuna. Tonton ma bar i gok tingki laho hamu!
+inactive_section|Hasomalan na so aktif (%d)
+shop_button|Toko .
+today|Sadarion .
+no_sessions|Ndang adong sesi .
+practice_home_repetitions|%d ulangan
+profile_progress_title|Ulahonon
+results_metric_seconds|%d
+results_rounds|%d putaran
+review_count|Bilangan .
+reward_icon_bubble_tea|Teh gelembung .
+reward_icon_candle|Lilin spa .
+reward_icon_chocolate|Coklat batang .
+stats_hourly_title|Ulaon marguru tu jam .
+stats_hourly_empty|Ndang adong tingki lokal na tarsurat di bagasan 30 ari na parpudi.
+reward_icon_coffee|Kopi / kafein .
+reward_icon_energy_drink|Minuman energi
+reward_icon_soda|Soda
+round_number_label|Putar %d
+save_button|Simpan .
+session_count_plural|%d sesi
+session_count_singular|%d sesi
+session_resize_button|Paubahon ukuran .
+skip_button|Lewati .
+statistics_day_offset_label|%dd
+statistics_now_label|Saonari
+sun_salutation_seconds_per_breath|%d s / hosa .
+tab_habits|Hasomalan
+toggle_off|MATI
+toggle_on|TU .
+results_write_failed|Ndang boi disimpan angka parubahan. Tolong ma dicoba hamu muse.
+links_unavailable|Ulaon na mardomu ndang adong .
+records_unavailable|Catatan hasomalan ndang adong .
+practice_start_button|Mulai ma marlatih .
+tutorial_step_progress|Langkah %d sian %d
+entity_profile|Profil ni badan .
+entity_unavailable|Badan na so adong.
+entity_open_failed|Ndang boi dibuka profil ni Badan.
+sync_unavailable|Sinkronisasi hasomalan ndang adong .
+start_failed|Ndang boi mamungka Hasomalan.
+stats_trend_keyboard|Pangke ma ←/→ tu titik jala ↑/↓ tu ukuran.
+default_reading_name|Jaha ma .
+default_walking_name|Mardalan .
+default_water_name|Minum aek .
+default_stretching_name|Rentang .
+resize_habit_column|Paubahon ukuran ni kolom hasomalan .

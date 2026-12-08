@@ -1,0 +1,314 @@
+guide_title|Panuntun
+back_button|Mawali
+next_button|Selanturnyané
+done_button|Puput
+overview_title|Ringkesan
+today_label|Rahina mangkin
+shop_title|Matumbasan
+add_habit|Wewehin kabiasaan
+name_label|Wastan
+diff_easy|Aluh
+diff_medium|Sedeng
+diff_hard|Keras
+diff_very_hard|Keras pisan
+kind_count|Ngitung
+kind_yes_no|Inggih napi ten
+goal_label|Becik rikala
+goal_invalid|Ngeranjingang tatujon sane patut. Anggén jam: menit anggén galah lan lantang.
+streak_label|Garis
+last_30_days|30 rahina sané lintang
+deactivate_button|Nonaktifang
+activate_button|Aktifang
+rewards_title|Pahala
+price_label|Pangargan
+buy_button|Numbas
+claim_button|Klaim
+claimed_label|Kaklaim
+kind_label|Jenis
+add_button|Wewehin
+language_label|Basa
+cancel_button|Ngingsirang
+clear_button|Terang
+close_button|Tutup
+delete_button|Icalang
+discard_button|Buang
+exercise_astral_projection|Proyeksi Astral
+exercise_meditation|Semedi
+exercise_patterns|Pola Angkihan
+exercise_sun_salutation|Salam Surya
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Angkihan Wim Hof
+exercise_workout|Latihan 7 Menit
+answer_as|Saurin pinaka
+answer_no|Nénten
+answer_number|Angka
+answer_text|Teks
+answer_time|Galah
+answer_yes|Inggih
+answer_yes_no|Inggih napi ten
+change_coins|Koin: %s » %s
+change_color|Warna sampun kauwah
+change_created|Kakaryanin
+change_deleted|Kaicalang
+change_description|Deskripsi sampun kauwah
+change_difficulty|Kekirangan: %s » %s
+change_icon|Ikon sampun kauwah
+change_name|Kagentosin wastannyané: %s » %s
+change_paused|Kajeda
+change_practices|Praktik sané mapaiketan sampun kauwah
+change_question_added|Pitakén sané kawewehin: %s
+change_question_answer|%s: pasaur pinaka %s » %s
+change_question_goal|%s: becik ritatkala %s » %s
+change_question_removed|Pitakén kaicalang: %s
+change_question_words|Pitaken sane kasurat malih: %s » %s
+change_reminder|Pangeling: %s » %s
+change_resumed|Kalanturang
+change_schedule|Jadwal sampun kauwah
+change_span_goal|Bentang becik ritatkala %s » %s
+change_tracking|Panglacakan: %s » %s
+changes_title|Pauwahan
+coins_per_occurrence|Koin per kejadian
+coins_signed_hint|Nilai negatif sane ngirangin koin; 0 nénten ngicénin.
+color_label|Warna
+counter_mode|Mode penghitung
+counter_target|Sasaran sarahina
+create_button|Ngaryanin kebiasaan
+custom_coins|Koin adat
+day_entries|Entri
+day_fri|Sukra
+day_mon|Saniscara
+day_sat|Saniscara
+day_sun|Rahina
+day_thu|Kamis
+day_total_count_suffix| / makasami %d
+day_tue|Selasa
+day_wed|Buda
+default_exercise_description|Puputin Latihan sane 7 Menit.
+default_exercise_name|Latihan
+default_meditation_description|Sesi ngambekang miwah semedi.
+default_meditation_name|Semedi
+default_name_format|Kabiasaan %d
+default_yoga_description|Sesi latihan yoga sane kamargiang.
+default_yoga_name|Yoga
+delete_habit_button|Icalang Kebiasaan
+delete_message|Icalang kebiasaan puniki? Indike puniki nenten prasida kawaliang.
+delete_title|Ngicalang kebiasaan?
+description_label|Deskripsi (tan kapilih)
+details_title|Rinciannyané
+difficulty_earns_easy|Ngamolihang 1⁄2 koin nyabran rahina ragane nglaksanayang.
+difficulty_earns_hard|Ngamolihang 2 koin nyabran rahina ragane nglaksanayang.
+difficulty_earns_medium|Ngamolihang 1 koin nyabran rahina semeton nglaksanayang.
+difficulty_earns_very_hard|Ngamolihang 3 koin nyabran rahina semeton nglaksanayang.
+difficulty_easy|Aluh
+difficulty_hard|Keras
+difficulty_label|Kakirangan
+difficulty_medium|Sedeng
+difficulty_very_hard|Keras pisan
+edit_title|Edit Kebiasaan
+empty_title|Tan wenten kebiasaan sane kakaryanin
+entry_add|Wewehin entri
+every_day|Sabilang wai
+every_month|Nyabran sasih .
+every_n_days|Nyabran %d rahina
+every_n_months|Nyabran %d sasih
+every_n_weeks|Nyabran %d wuku
+every_n_years|Sabilang %d warsa
+every_week|Sabilang minggu
+every_year|Sabilang warsa
+focus_calendar|Kalénder
+focus_week|Minggu
+formula_hint|Kebiasaan punika karencanayang ring rahina-rahina sane rumusnyane sujati. Variabel: days, weeks, months, years (sawireh jadwal sampun katetapang), weekday (Saniscara 1 ngantos Minggu 7), day, month, year, yearday, daysleft (kantun ring sasih) lan nth (sane sakadi rahina minggu ring sasih). Panglaksana: + - * / %, = != < > <= >=, and, or, not. Conto: days % 3 = 0.
+formula_invalid|Rumus puniki nenten dados kawacen.
+goal_above_average|Ring baduur rata-rata titiang
+goal_after|Sesampune
+goal_and|miwah
+goal_any|Saluiring
+goal_at_least|Sane pinih kidik
+goal_at_most|Paling akéh
+goal_before|Sadurung
+goal_below_average|Ring sor rata-rata titiang
+goal_between|Pantaraning
+goal_earlier_than_average|Lebih dumunan ring rata-rata tiang
+goal_later_than_average|Salanturnyane ring rata-rata titiang
+icon_label|Ikon
+keep_editing|Tetep edit
+habit_link_diary|Entri ring buku harian
+link_practices|Cantélan ka
+link_practices_hint|Pilih napi sane ngecek kebiasaan puniki: praktek sane sampun puput, utawi rahina sane kasurat ring Buku Harian.
+linked_practices_title|Praktik sané mapaiketan
+load_more_button|Muat malih
+mixed_practice_label|Praktik sane macampuh
+month_1|Januari %d
+month_10|Oktober %d
+month_11|Sasih Nopember %d
+month_12|Desember %d
+month_2|Pebruari %d
+month_3|Maret %d
+month_4|April %d
+month_5|Mei %d
+month_6|Juni %d
+month_7|Juli %d
+month_8|Agustus %d
+month_9|Sasih September %d
+month_by_day|Ring rahina
+month_by_weekday|Ring rahina minggu
+month_last_day|Rahina sane kaping untat ring sasih .
+month_name_1|Januari
+month_name_10|Oktober
+month_name_11|Sasih Nopember
+month_name_12|Desember
+month_name_2|Pebruari
+month_name_3|Maret
+month_name_4|April
+month_name_5|Mei
+month_name_6|Juni
+month_name_7|Juli
+month_name_8|Agustus
+month_name_9|Sasih September
+name_duplicate|Wastan puniki sampun kaanggen.
+name_required|Unggahang wastan kebiasaan.
+new_button|+ Kebiasaan Anyar
+new_title|Kebiasaan Anyar
+question_add|Wewehin pitaken
+question_placeholder|Pitaken, minakadi. Malih pidan tiang ngawitin ngajeng?
+questions_label|Takenang rikala sampun puput
+reminder_label|Elingang titiang ring
+reminder_off|Mati
+reminder_title|Galah antuk kabiasaan
+repeat_formula|Rumus
+repeat_none|Tan wenten rahina sane sampun katetapang
+routine_title|Jadwal & panginget
+schedule_custom|Adat
+session_total_count|Jumlah wilangan %d
+shop_add_button|Wewehin
+shop_add_title|Wewehin hadiah
+shop_balance_label|koin sane jagi kaanggen
+shop_borrow_label|Nyelang ngantos 100.000.
+shop_buy_button|Numbas
+shop_buy_left|Koin sane kantun sesampun punika: %s
+shop_buy_title|Numbas pahala puniki?
+shop_daily_claim|Klaim +%s
+shop_daily_claimed|Kaklaim ring rahinane mangkin. Benjang malih rauh.
+shop_daily_title|Pahala sarahina
+shop_edit_title|Ngalih hadiah
+shop_empty|Durung wenten pahala. Wewehin napi sane senengin ragane tur icen pangargan.
+shop_name_placeholder|Sane senengin ragane
+shop_price_label|Pangargan
+shop_rewards_title|Pahala semetone
+shop_stats_empty|Numbas hadiah anggen ngawitin sejarah pembelian semetone.
+shop_stats_last|Sané kaping untat katumbas: %s
+shop_stats_month|30 rahina sané lintang
+shop_stats_purchases|Sane katumbas
+shop_stats_spent|Koin sane sampun kaanggen
+shop_stats_title|Statistik sane katumbas
+shop_stats_week|7 rahina sané lintang
+shop_subtitle|Rawat ragane antuk jinah koin sane kabiasaan ragane ngamolihang .
+span_end|Puput
+span_end_now|Puput mangkin
+span_goal_any|Lantang napi manten
+span_goal_longer|Lantang saking rata-rata tiang
+span_goal_shorter|Lebih cendet tekening rata-rata tiange
+span_mode|Ukuran ngawit ngantos puput
+span_running|mamargi
+span_start|Ngawit
+statistics_title|Angka
+stats_all_habits|Sakancan kabiasaan
+stats_answered|Kacawis
+stats_answers_title|Pasaur, pamuput 30 rahina
+stats_average|Rata-rata
+stats_best_hold|Sane pinih becik
+stats_best_streak|Garis sané pinih becik
+stats_current_streak|Garis sane mangkin
+stats_daily_completions|Puput sarahina
+stats_day_plural|%d rahina
+stats_day_singular|%d rahina
+stats_ended|Puput
+stats_last_30_days|30 rahina sané lintang
+stats_longest|Sané pinih dawa
+stats_metric_trends|Pangukuran, sane sampun lintang 30 rahina
+stats_mood_average|Suasana hati sane rata-rata
+stats_mood_checkins|Ngranjing
+stats_mood_title|Suasana hati sesampun latihan
+stats_no_rounds_month|Tan wenten babak ring sasih sane lintang .
+stats_no_rounds_week|Tan wenten babak ring minggu sane lintang
+stats_on_target|Ring sasaran
+stats_point_off_target|nénten manut ring sasaran: %s
+stats_point_on_target|ring sasaran: %s
+stats_practice_time|Galah latihan
+stats_spans_title|Rentang, pamuput 30 rahina
+stats_started|Kakawitin
+stats_time_range|Sané pinih ajeng - pinih anyar
+stats_total|Akehnyané
+stats_total_hold|Akeh sane kagemel
+stats_weekday_pattern|Pola rahina minggu
+stats_wim_hof_hold_rounds|Wim Hof ngambel babak
+tracking_check|Cihnayang rahina punika
+tracking_count|Itung ngantos %d
+tracking_hint|Praktik miwah wilangan sané mapaiketan
+tracking_span|Ngawit ngantos puput
+tracking_title|Opsi pelacakan
+unit_hours|j
+unit_minutes|m
+unsaved_message|Simpen pauwahan semetone ring kebiasaan puniki sadurung budal?
+unsaved_title|Pauwahan sané nénten kasimpen
+week_fifth|Kaping lima
+week_first|Kapertama
+week_fourth|Kaping pat
+week_last|Pamuput
+week_of_month_label|Minggu ring sasih
+week_second|Kaping kalih
+week_third|Kaping tiga
+deactivated_hint|Sérét kebiasaan iriki mangda nenten aktif, utawi munggah ring kebiasaan ragane mangda aktif malih.
+done_count_label|%d / %d kebiasaan sane sampun kalaksanayang
+guide_coins|Sabilang kebiasaan sane puputang ragane ngamolihang jinah koin, tur sane keras ngamolihang jinah sane lianan. Ketik toko anggén nelasang jinah punika ring hadiah sané kapilih praragan!
+guide_meditation_edit|Ring Edit, Sameton prasida nguwah wastan, ikon, warna lan jadwal, praktik tautan, lan milih napi sane pacang kalacak: wilangan, rentang saking pangawit ngantos pamuput, utawi pitaken.
+guide_meditation_session_data|Yening sampun puput ngamargiang praktek sane mapaiketan, rahinanyane ngebekin antuk deweknyane. Ketik rahina sané madaging malih pidan anggén nyingakin sesi lan pasaurnyané.
+guide_meditation_statistics|Statistik nyinahang sapunapi ragane tumbuh: garis-garis ragane, 30 rahina pamuput ragane, lan napi pasaur, rentang lan praktik ragane nambahin.
+guide_meditation_views|Puniki mukak sejarah kebiasaan, minggu ka minggu utawi pinaka kalender, dadosne semeton prasida mawali nyingakin lan nagingin rahina napi kemanten.
+guide_overview_grid|Soang-soang lingkaran punika wantah rahina. Ketik anggén nyelehin rahina libur, utawi anggén ngitung, nyawis pitakén, utawi ngawitin lan muputang galah. Ketik kebiasaan anggén ngamolihang sané lianan, utawi sérét anggén mesen malih utawi gingsirang ka Nénten Aktif.
+guide_overview_progress|Iriki titiang tetep ngitungang kebiasaan rahinane mangkin lan makudang-kudang sane sampun kalaksanayang. Tonton bar punika bek rikala Sameton mamargi!
+inactive_section|Kabiasaan sané nénten aktif (%d)
+shop_button|Matumbasan
+today|Rahina mangkin
+no_sessions|Tan wénten sesi
+practice_home_repetitions|%d ulangan
+profile_progress_title|Parikrama
+results_metric_seconds|%d
+results_rounds|%d babak
+review_count|Ngitung
+reward_icon_bubble_tea|Teh gelembung
+reward_icon_candle|Lilin spa
+reward_icon_chocolate|Coklat sane madaging
+stats_hourly_title|Kegiatan manut jam
+stats_hourly_empty|Tan wenten galah lokal sane kacatet ring 30 rahina sane lintang.
+reward_icon_coffee|Kopi / kafein
+reward_icon_energy_drink|Inuman sane ngicenin energi
+reward_icon_soda|Soda
+round_number_label|Bunderan %d
+save_button|Simpen
+session_count_plural|sesi %d
+session_count_singular|sesi %d
+session_resize_button|Uwah ukuran
+skip_button|Lempas
+statistics_day_offset_label|%dd
+statistics_now_label|Mangkin
+sun_salutation_seconds_per_breath|%d s / angkihan
+tab_habits|Kabiasaan
+toggle_off|MATI
+toggle_on|NGIRINGANG
+results_write_failed|Tan prasida nyimpen pauwahan. Indayang malih.
+links_unavailable|Parikrama sané mapaiketan nénten wénten
+records_unavailable|Cakepan kebiasaan nenten wenten
+practice_start_button|Ngawitin Praktik
+tutorial_step_progress|Langkah %d saking %d
+entity_profile|Profil entitas
+entity_unavailable|Entitas sane nenten wenten.
+entity_open_failed|Tan prasida mukak profil Entitas.
+sync_unavailable|Sinkronisasi kebiasaan nénten wénten
+start_failed|Tan prasida ngawitin Kebiasaan.
+stats_trend_keyboard|Anggen ←/→ antuk titik lan ↑/↓ antuk pangukuran.
+default_reading_name|Wacén
+default_walking_name|Mamargi
+default_water_name|Inem toya
+default_stretching_name|Regang
+resize_habit_column|Uwah ukuran kolom kebiasaan

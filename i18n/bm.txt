@@ -1,0 +1,314 @@
+guide_title|Gafe min bɛ wele ko Guide
+back_button|Kɔfɛ
+next_button|O kɔfɛ
+done_button|A kɛra
+overview_title|Kunnafoni kunbabaw
+today_label|Bi
+shop_title|Butigi
+add_habit|Aw bɛ delina fara a kan
+name_label|Tɔgɔ
+diff_easy|A ka nɔgɔn
+diff_medium|Kɔrɔɲɔgɔnmaya
+diff_hard|Gɛlɛya
+diff_very_hard|A ka gɛlɛn kosɛbɛ
+kind_count|Jateden
+kind_yes_no|Ɔwɔ walima ayi
+goal_label|A ka ɲi tuma min na
+goal_invalid|Ka don kuntilenna bɛnnen dɔ kɔnɔ. Aw bɛ baara kɛ ni lɛrɛw:minitiw ye waatiw ni janya kama.
+streak_label|Sɛrɛkili
+last_30_days|Tile 30 labanw
+deactivate_button|A’ ye baara kɛ
+activate_button|Ka baara kɛ
+rewards_title|Sara minnu bɛ sɔrɔ
+price_label|Sɔngɔ
+buy_button|Sanni kɛ
+claim_button|Kɔrɔfɔli
+claimed_label|A ɲininen don
+kind_label|Suguya
+add_button|Fàra o kan
+language_label|Kanko
+cancel_button|A ka kan ka ban
+clear_button|A jɛlen don
+close_button|Da tugu
+delete_button|A bɔli
+discard_button|Aw bɛ a fili
+exercise_astral_projection|Astral ka jateminɛ
+exercise_meditation|Hakilijagabɔ
+exercise_patterns|Ninakilicogo
+exercise_sun_salutation|Tile foli
+exercise_tai_chi|Tai Chi ye
+exercise_wim_hof|Wim Hof ninakili
+exercise_workout|Miniti 7 Degeliw
+answer_as|Jaabi i n’a fɔ
+answer_no|Ayi
+answer_number|Nimɔrɔ
+answer_text|Sɛbɛnni
+answer_time|Waati
+answer_yes|Ɔwɔ
+answer_yes_no|Ɔwɔ walima ayi
+change_coins|Warijɛw: %s » %s
+change_color|Kulɛri caman Changé
+change_created|Dabɔra
+change_deleted|A bɔra
+change_description|Ɲɛfɔli caman Changé
+change_difficulty|Gɛlɛya: %s » %s
+change_icon|Ikoni bεε bε bεn
+change_name|Tɔgɔ caman jiginna: %s » %s
+change_paused|A bɛ jɔ dɔɔnin
+change_practices|Waleya minnu bɛ tali kɛ ɲɔgɔn na, olu Changé
+change_question_added|Ɲininkali farala a kan: %s
+change_question_answer|%s: jaabi i n’a fɔ %s » %s
+change_question_goal|%s: ɲuman ni %s » %s
+change_question_removed|Ɲininkali bɔra: %s
+change_question_words|Ɲininkali min kɛra daɲɛ kura ye: %s » %s
+change_reminder|Hakililajigin: %s » %s
+change_resumed|A daminɛna kokura
+change_schedule|Waati bolodacogo Changé
+change_span_goal|Spans ɲuman ni %s » %s .
+change_tracking|Lakɔli: %s » %s
+changes_title|Yɛlɛma donna
+coins_per_occurrence|Warijɛw kɛli kelen-kelen bɛɛ la
+coins_signed_hint|Nafa juguw bɛ warijɛw bɔ; 0 tɛ foyi di.
+color_label|Kulɛri
+counter_mode|Jatebɔcogo
+counter_target|Don o don laɲini
+create_button|Ka delina da
+custom_coins|Ladamuni warijɛw
+day_entries|Donanw
+day_fri|Jumadon
+day_mon|Lundi
+day_sat|Sibiridon tile 15
+day_sun|Tile
+day_thu|Lafiɲɛbɔ
+day_total_count_suffix| / bɛɛ lajɛlen %d
+day_tue|Tarata 10nan na
+day_wed|Karidon
+default_exercise_description|Aw bɛ miniti 7 farikoloɲɛnajɛ dafa.
+default_exercise_name|Degeliw kɛli
+default_meditation_description|Ninakili ni hakilijakabɔ waatiw.
+default_meditation_name|Hakilijagabɔ
+default_name_format|Degun %d .
+default_yoga_description|Yoga kɛcogo kalanw.
+default_yoga_name|Yoga kɛcogo
+delete_habit_button|Delete (Deli) ka bɔ
+delete_message|Ka nin delina in bɔ yen wa? O tɛ se ka kɔsegin.
+delete_title|Ka delina bɔ?
+description_label|Ɲɛfɔli (a bɛ se ka kɛ) .
+details_title|Kunnafoni minnu bɛ sɔrɔ a kɔnɔ
+difficulty_earns_easy|A bɛ warijɛ 1⁄2 sɔrɔ don o don i b’a kɛ.
+difficulty_earns_hard|A bɛ warijɛ 2 sɔrɔ don o don i b’a kɛ.
+difficulty_earns_medium|A bɛ warijɛ 1 sɔrɔ don o don i b’a kɛ.
+difficulty_earns_very_hard|A bɛ warijɛ 3 sɔrɔ don o don i b’a kɛ.
+difficulty_easy|A ka nɔgɔn
+difficulty_hard|Gɛlɛya
+difficulty_label|Gɛlɛya
+difficulty_medium|Kɔrɔɲɔgɔnmaya
+difficulty_very_hard|A ka gɛlɛn kosɛbɛ
+edit_title|Ladilikan degun
+empty_title|Delina si ma dabɔ
+entry_add|Donni fara a kan
+every_day|Don o don
+every_month|Kalo o kalo
+every_n_days|Tile %d o tile
+every_n_months|Kalo %d o kalo
+every_n_weeks|Dɔgɔkun %d o dɔgɔkun
+every_n_years|San %d o san
+every_week|Dɔgɔkun o dɔgɔkun
+every_year|San o san
+focus_calendar|Kalandriya
+focus_week|Dɔgɔkun
+formula_hint|Delina in bɛ labɛn don minnu na formula ye tiɲɛ ye. Yɛlɛma-yɛlɛmaw : days, weeks, months, years (kabini waatibolodacogo tun sigilen don), weekday (lundi 1 ka se dimansila 7 ma), day, month, year, yearday, daysleft (min tora kalo kɔnɔ) ani nth (o dɔgɔkun don sugu bɛ kalo kɔnɔ). Baarakɛlaw: + - * / %, = != < > <= >=, and, or, not. Misali la: days % 3 = 0.
+formula_invalid|Nin formula in tɛ se ka kalan.
+goal_above_average|Ka tɛmɛ ne ka hakɛ danma kan
+goal_after|O kɔfɛ
+goal_and|ani
+goal_any|Fɛn o fɛn
+goal_at_least|A ka dɔgɔn
+goal_at_most|A ka ca a la
+goal_before|Ka kɔn o ɲɛ
+goal_below_average|Ne ka hakɛ danmadɔ jukɔrɔ
+goal_between|A ni ɲɔgɔn cɛ
+goal_earlier_than_average|Ka kɔn ne ka hakɛ danmadɔ ɲɛ
+goal_later_than_average|Kɔfɛ ka tɛmɛ ne ka hakɛ danma kan
+icon_label|Taamaʃyɛn
+keep_editing|To ka sɛgɛsɛgɛli kɛ
+habit_link_diary|Donkibaru sɛbɛnni
+link_practices|Jɛɲɔgɔnya min bɛ kɛ
+link_practices_hint|Fɛn min bɛ nin delina in bali, o sugandi: wale dafalen dɔ, walima don min bɛ sɛbɛn Diary kɔnɔ.
+linked_practices_title|Waleya minnu bɛ tali kɛ ɲɔgɔn na
+load_more_button|Aw bɛ doni caman wɛrɛw doni
+mixed_practice_label|Waleya ɲagaminen
+month_1|Zanwuyekalo %d
+month_10|Ɔkutɔburukalo %d
+month_11|Nowanburukalo %d
+month_12|Desanburukalo %d
+month_2|Feburuyekalo %d
+month_3|Marisikalo %d
+month_4|Awirilikalo %d
+month_5|Mɛkalo %d
+month_6|Zuwɛnkalo %d
+month_7|Zuluyekalo %d
+month_8|Awirilikalo %d
+month_9|Sɛtanburukalo %d
+month_by_day|Donw na
+month_by_weekday|Dɔgɔkun don dɔ la
+month_last_day|Kalo laban don
+month_name_1|Zanwuyekalo la
+month_name_10|Ɔkutɔburukalo
+month_name_11|Nowanburukalo la
+month_name_12|Desanburukalo
+month_name_2|Feburuyekalo la
+month_name_3|Marisikalo la
+month_name_4|Awirilikalo la
+month_name_5|Mɛkalo la
+month_name_6|Zuwɛnkalo la
+month_name_7|Zuluyekalo la
+month_name_8|Awirilikalo la
+month_name_9|Sɛtanburukalo la
+name_duplicate|Nin tɔgɔ in bɛ baara la kaban.
+name_required|Degun tɔgɔ dɔ sɛbɛn.
+new_button|+ Degun kura
+new_title|Degun kura
+question_add|Ɲininkali fara a kan
+question_placeholder|Ɲininkali dɔ, misali la. Ne ye dumuni daminɛ tuma jumɛn?
+questions_label|Aw ye ɲininkali kɛ ni a kɛra
+reminder_label|Aw ye n hakili jigin nin yɔrɔ la
+reminder_off|Ka bɔ
+reminder_title|Waati min bɛ kɛ delina dɔ la
+repeat_formula|Formula
+repeat_none|Tile latigɛlen si tɛ yen
+routine_title|Waati bolodacogo & hakilijigin
+schedule_custom|Laada
+session_total_count|Jateden bɛɛ lajɛlen %d .
+shop_add_button|Fàra o kan
+shop_add_title|Sara dɔ fara a kan
+shop_balance_label|warijɛ minnu ka kan ka musaka
+shop_borrow_label|Jɔrɔnanko fo ka se
+shop_buy_button|Sanni kɛ
+shop_buy_left|Warijɛ minnu tora o kɔfɛ: %s
+shop_buy_title|Ka nin sara in san wa?
+shop_daily_claim|Kɔrɔfɔli +%s
+shop_daily_claimed|A ɲinina bi. Aw ka segin ka na sini.
+shop_daily_title|Don o don sara
+shop_edit_title|Yɛlɛma sara
+shop_empty|Sara si ma sɔrɔ fɔlɔ. Fɛn dɔ fara a kan min ka di i ye, ka sɔngɔ dɔ di o ma.
+shop_name_placeholder|Fɛn min ka di i ye
+shop_price_label|Sɔngɔ
+shop_rewards_title|Aw ka sara
+shop_stats_empty|Ka sara san walasa k’i ka sanni tariku daminɛ.
+shop_stats_last|Sanni laban: %s
+shop_stats_month|Tile 30 labanw
+shop_stats_purchases|Sannifeerew
+shop_stats_spent|Warijɛ minnu musaka kɛra
+shop_stats_title|Sanni jatebɔw
+shop_stats_week|Tile 7 labanw
+shop_subtitle|Aw ye aw yɛrɛ furakɛ ni warijɛ ye aw delinankow bɛ minnu sɔrɔ
+span_end|A laban
+span_end_now|A laban sisan
+span_goal_any|Janya o janya
+span_goal_longer|A janya ka ca ni ne ka hakɛ danma ye
+span_goal_shorter|A ka surun ka tɛmɛ ne ka hakɛ danma kan
+span_mode|Sumani daminɛ fo ka se a laban ma
+span_running|bolicogo
+span_start|Daminɛ
+statistics_title|Jateminɛw
+stats_all_habits|Delinankow bɛɛ
+stats_answered|Jaabi kɛra
+stats_answers_title|Jaabiw, tile 30 tɛmɛnenw
+stats_average|Kɛrɛnkɛrɛnnenya la
+stats_best_hold|Minɛcogo ɲuman
+stats_best_streak|Streak ɲuman
+stats_current_streak|Sisan sɛgɛsɛgɛli
+stats_daily_completions|Don o don dafalenw
+stats_day_plural|%d tile
+stats_day_singular|%d don
+stats_ended|A labanna
+stats_last_30_days|Tile 30 labanw
+stats_longest|A janya ka bon kosɛbɛ
+stats_metric_trends|Sumanikɛlanw, tile 30 kɔnɔ
+stats_mood_average|Dusukunnata hakɛ danmadɔ
+stats_mood_checkins|Jateminɛ kɛcogo
+stats_mood_title|Dusukunnataw kɛcogo degeliw kɔfɛ
+stats_no_rounds_month|Lamini si ma kɛ kalo laban na
+stats_no_rounds_week|Lamini si ma kɛ dɔgɔkun laban na
+stats_on_target|Laɲini kan
+stats_point_off_target|ka bɔ laɲini na: %s
+stats_point_on_target|laɲini kan: %s
+stats_practice_time|Dege waati
+stats_spans_title|Spans, a bɛ kɛ tile 30 kɔnɔ
+stats_started|A daminɛna
+stats_time_range|Fɔlɔ - laban
+stats_total|Jateden bɛɛ lajɛlen
+stats_total_hold|Total minɛcogo
+stats_weekday_pattern|Dɔgɔkun donw kɛcogo
+stats_wim_hof_hold_rounds|Wim Hof ka ɲɔgɔndanw kɛ
+tracking_check|Don taamasiyɛn
+tracking_count|Jate ka se %d ma.
+tracking_hint|Waleya ni jate minnu bɛ tali kɛ ɲɔgɔn na
+tracking_span|A daminɛ fo ka se a laban ma
+tracking_title|Sugandili minnu bɛ tugu ɲɔgɔn kɔ
+unit_hours|h
+unit_minutes|m
+unsaved_message|Aw ye aw ka fɛn caman sɛmɛntiya nin delina in na sani aw ka taa wa?
+unsaved_title|Yɛlɛma minnu ma mara
+week_fifth|Duurunan
+week_first|Fɔlɔ
+week_fourth|Naaninan
+week_last|Laban
+week_of_month_label|Kalo dɔgɔkun
+week_second|Filanan
+week_third|A sabanan
+deactivated_hint|Aw bɛ delina dɔ sama yan walasa k’a kɛ baarakɛbali ye, walima ka wuli ka don aw ka delinankow la walasa k’a kɛ walekɛbali ye tuguni.
+done_count_label|%d / %d delinaw kɛra
+guide_coins|I bɛ delina o delina dafa, o bɛ wari sɔrɔ i fɛ, ani minnu ka gɛlɛn, olu bɛ wari caman sɔrɔ. Butigi digi walasa k’u musaka kɛ sara minnu na i yɛrɛ bɛ minnu ta!
+guide_meditation_edit|Labɛn kɔnɔ, i bɛ se ka tɔgɔ, taamasiyɛn, kulɛri ani waatibolodacogo Changer, link kɛcogo, ani ka min sugandi i bɛna tugu min kɔ: jate, span ka bɔ daminɛ na ka taa a laban na, walima ɲininkaliw.
+guide_meditation_session_data|Ni i ye wale dɔ ban min bɛ tali kɛ ɲɔgɔn na, a don bɛ fa a yɛrɛ ma. Don min falen don, i bolo digi waati o waati walasa k’a ka lajɛw n’a jaabiw ye.
+guide_meditation_statistics|Jateminɛw b’a jira i bɛ bonya cogo min na: i ka sɛrɛkiliw, i ka tile 30 labanw, ani i ka jaabiw, i ka spanw ani i ka walew bɛ fara ɲɔgɔn kan.
+guide_meditation_views|O bɛ delina in tariku da wuli, dɔgɔkun o dɔgɔkun walima i n’a fɔ kalandriya, walasa i ka se ka kɔfɛla lajɛ ka a fa don o don.
+guide_overview_grid|Sɛrɛkili kelen-kelen bɛɛ ye tile kelen ye. A digi walasa ka lafiɲɛ don lajɛ, walima ka jate kɛ, ka ɲininkaliw jaabi, walima ka span dɔ daminɛ ani k’a ban. Delina dɔ digi walasa ka dɔ fara a kan, walima k’a sama walasa k’a labɛn kokura walima k’a bila Inactive la.
+guide_overview_progress|Yan, ne bɛ jate kɛ bi delinankow la ani i ye hakɛ min kɛ. Aw ye barokɛyɔrɔ lajɛ a bɛ fa tuma min na aw bɛ taa!
+inactive_section|Delinako minnu tɛ baara kɛ (%d) .
+shop_button|Butigi
+today|Bi
+no_sessions|Lajɛw tɛ kɛ
+practice_home_repetitions|%d ka lasigidenw
+profile_progress_title|Baarakɛcogo
+results_metric_seconds|%dw ka baarakɛcogo
+results_rounds|%d laminiw
+review_count|Jateden
+reward_icon_bubble_tea|Te bulonba
+reward_icon_candle|Spa ka buzi
+reward_icon_chocolate|Chocolat bara
+stats_hourly_title|Baara kɛcogo ka kɛɲɛ ni lɛrɛ ye
+stats_hourly_empty|Sigida waati si ma sɛbɛn tile 30 tɛmɛnenw kɔnɔ.
+reward_icon_coffee|Kafe / kafeminkutu
+reward_icon_energy_drink|Fanga minfɛn
+reward_icon_soda|Soda (Soda) ye
+round_number_label|Lamini %d
+save_button|Kisi
+session_count_plural|%d lajɛw
+session_count_singular|%d lajɛ
+session_resize_button|Bonya caman cili
+skip_button|Tɛmɛn
+statistics_day_offset_label|%dd
+statistics_now_label|Sisan
+sun_salutation_seconds_per_breath|%d s / ninakili
+tab_habits|Delinakow
+toggle_off|OFF (KƆLƆSI) OFF
+toggle_on|ON
+results_write_failed|A ma se ka fɛn caman sɛgɛsɛgɛ fɛn caman Changements. Aw ye aw jija ka segin a kan.
+links_unavailable|Baara minnu bɛ tali kɛ ɲɔgɔn na, olu tɛ se ka kɛ
+records_unavailable|Delinako sɛbɛnw tɛ sɔrɔ
+practice_start_button|Degeli daminɛ
+tutorial_step_progress|Taabolo %d ka %d .
+entity_profile|Jɛkulu ka ɲɛfɔli
+entity_unavailable|Entiti tɛ sɔrɔ.
+entity_open_failed|A ma se ka Entité profil da wuli.
+sync_unavailable|Habit sync tɛ sɔrɔ
+start_failed|A ma se ka Degunw daminɛ.
+stats_trend_keyboard|Baara kɛ ni ←/→ ye ka ɲɛsin yɔrɔw ma ani ↑/↓ ka kɛ sumanikɛlanw ye.
+default_reading_name|Kalan
+default_walking_name|Taama
+default_water_name|Aw bɛ ji min
+default_stretching_name|Kɔrɔbɔli
+resize_habit_column|Degunw kulu

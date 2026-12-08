@@ -1,0 +1,314 @@
+guide_title|Vejledning
+back_button|Tilbage
+next_button|Næste
+done_button|Udført
+overview_title|Oversigt
+today_label|I dag
+shop_title|Butik
+add_habit|Tilføj vane
+name_label|Navn
+diff_easy|Nemt
+diff_medium|Mellem
+diff_hard|Svært
+diff_very_hard|Meget hårdt
+kind_count|Optælling
+kind_yes_no|Ja eller nej
+goal_label|Godt når
+goal_invalid|Indtast et gyldigt mål. Brug timer:minutter til tider og længder.
+streak_label|Streak
+last_30_days|Sidste 30 dage
+deactivate_button|Deaktiver
+activate_button|Aktiver
+rewards_title|Belønninger
+price_label|Pris
+buy_button|Køb
+claim_button|Krav
+claimed_label|Påstået
+kind_label|Kind
+add_button|Tilføj
+language_label|Sprog
+cancel_button|Annuller
+clear_button|Ryd
+close_button|Luk
+delete_button|Slet
+discard_button|Kassér
+exercise_astral_projection|Astral projektion
+exercise_meditation|Meditation
+exercise_patterns|Åndedrætsmønstre
+exercise_sun_salutation|Solhilsen
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof Vejrtrækning
+exercise_workout|7-minutters træning
+answer_as|Svar som
+answer_no|Nr
+answer_number|Nummer
+answer_text|Tekst
+answer_time|Tid
+answer_yes|Ja
+answer_yes_no|Ja eller nej
+change_coins|Mønter: %s » %s
+change_color|Farve ændret
+change_created|Oprettet
+change_deleted|Slettet
+change_description|Beskrivelse ændret
+change_difficulty|Sværhedsgrad: %s » %s
+change_icon|Ikon ændret
+change_name|Omdøbt: %s » %s
+change_paused|Pause
+change_practices|Tilknyttede praksis ændret
+change_question_added|Spørgsmål tilføjet: %s
+change_question_answer|%s: svar som %s » %s
+change_question_goal|%s: god når %s » %s
+change_question_removed|Spørgsmål fjernet: %s
+change_question_words|Spørgsmål omformuleret: %s » %s
+change_reminder|Påmindelse: %s » %s
+change_resumed|Genoptaget
+change_schedule|Tidsplan ændret
+change_span_goal|Spænder godt, når %s » %s
+change_tracking|Sporing: %s » %s
+changes_title|Ændringer
+coins_per_occurrence|Mønter pr. forekomst
+coins_signed_hint|Negative værdier fratrækker mønter; 0 giver ingen.
+color_label|Farve
+counter_mode|Tællertilstand
+counter_target|Dagsmål
+create_button|Skab vane
+custom_coins|Brugerdefinerede mønter
+day_entries|Indlæg
+day_fri|fre
+day_mon|man
+day_sat|Lør
+day_sun|søn
+day_thu|Tors
+day_total_count_suffix| / i alt %d
+day_tue|Tir
+day_wed|Ons
+default_exercise_description|Gennemfør 7 minutters træning.
+default_exercise_name|Øvelse
+default_meditation_description|Åndedræts- og meditationssessioner.
+default_meditation_name|Meditation
+default_name_format|Vane %d
+default_yoga_description|Yogaøvelser.
+default_yoga_name|Yoga
+delete_habit_button|Slet Vane
+delete_message|Slet denne vane? Dette kan ikke fortrydes.
+delete_title|Slette vane?
+description_label|Beskrivelse (valgfrit)
+details_title|Detaljer
+difficulty_earns_easy|Tjener ½ mønt hver dag, du gør det.
+difficulty_earns_hard|Tjener 2 mønter hver dag, du gør det.
+difficulty_earns_medium|Tjener 1 mønt hver dag, du gør det.
+difficulty_earns_very_hard|Tjener 3 mønter hver dag, du gør det.
+difficulty_easy|Nemt
+difficulty_hard|Svært
+difficulty_label|Sværhedsgrad
+difficulty_medium|Mellem
+difficulty_very_hard|Meget hårdt
+edit_title|Rediger vane
+empty_title|Ingen vaner skabt
+entry_add|Tilføj post
+every_day|Hver dag
+every_month|Hver måned
+every_n_days|Hver %d dag
+every_n_months|Hver %d måned
+every_n_weeks|Hver %d uge
+every_n_years|Hvert %d år
+every_week|Hver uge
+every_year|Hvert år
+focus_calendar|Kalender
+focus_week|Uge
+formula_hint|Vanen er planlagt på dage, hvor formlen er sand. Variabler: days, weeks, months, years (siden tidsplanen blev fastsat), weekday (mandag 1 til søndag 7), day, month, year, yearday, daysleft (tilbage i måneden) og nth (hvilken sådan ugedag i måneden). Operatører: + - * / %, = != < > <= >=, and, or, not. Eksempel: days % 3 = 0.
+formula_invalid|Denne formel kan ikke læses.
+goal_above_average|Over mit gennemsnit
+goal_after|Efter
+goal_and|og
+goal_any|Evt
+goal_at_least|Mindst
+goal_at_most|Højst
+goal_before|Før
+goal_below_average|Under mit gennemsnit
+goal_between|Mellem
+goal_earlier_than_average|Tidligere end mit gennemsnit
+goal_later_than_average|Senere end mit gennemsnit
+icon_label|Ikon
+keep_editing|Fortsæt med at redigere
+habit_link_diary|Dagbogsoptegnelse
+link_practices|Link til
+link_practices_hint|Vælg, hvad der markerer denne vane: en færdig praksis, eller en dag, du skriver i Dagbog.
+linked_practices_title|Tilknyttede praksisser
+load_more_button|Indlæs mere
+mixed_practice_label|Blandet praksis
+month_1|januar %d
+month_10|oktober %d
+month_11|november %d
+month_12|december %d
+month_2|februar %d
+month_3|marts %d
+month_4|april %d
+month_5|maj %d
+month_6|juni %d
+month_7|juli %d
+month_8|august %d
+month_9|september %d
+month_by_day|På dage
+month_by_weekday|På en hverdag
+month_last_day|Sidste dag i måneden
+month_name_1|januar
+month_name_10|oktober
+month_name_11|november
+month_name_12|december
+month_name_2|februar
+month_name_3|marts
+month_name_4|april
+month_name_5|maj
+month_name_6|juni
+month_name_7|juli
+month_name_8|august
+month_name_9|september
+name_duplicate|Dette navn er allerede i brug.
+name_required|Indtast et vanenavn.
+new_button|+ Ny Vane
+new_title|Ny Vane
+question_add|Tilføj spørgsmål
+question_placeholder|Et spørgsmål, f.eks. Hvornår begyndte jeg at spise?
+questions_label|Spørg når du er færdig
+reminder_label|Mind mig kl
+reminder_off|Fra
+reminder_title|Tid til en vane
+repeat_formula|Formel
+repeat_none|Ingen fastsatte dage
+routine_title|Tidsplan & rykker
+schedule_custom|Skik
+session_total_count|Samlet antal %d
+shop_add_button|Tilføj
+shop_add_title|Tilføj en belønning
+shop_balance_label|mønter at bruge
+shop_borrow_label|Lån op til
+shop_buy_button|Køb
+shop_buy_left|Mønter tilbage efterfølgende: %s
+shop_buy_title|Købe denne belønning?
+shop_daily_claim|Krav +%s
+shop_daily_claimed|Gjorde krav i dag. Kom tilbage i morgen.
+shop_daily_title|Daglig belønning
+shop_edit_title|Skift belønning
+shop_empty|Ingen belønninger endnu. Tilføj noget, du nyder, og giv det en pris.
+shop_name_placeholder|Noget du nyder
+shop_price_label|Pris
+shop_rewards_title|Dine belønninger
+shop_stats_empty|Køb en belønning for at starte din købshistorik.
+shop_stats_last|Sidst købt: %s
+shop_stats_month|Sidste 30 dage
+shop_stats_purchases|Indkøb
+shop_stats_spent|Mønter brugt
+shop_stats_title|Købsstatistik
+shop_stats_week|Sidste 7 dage
+shop_subtitle|Forkæl dig selv med de mønter, dine vaner tjener
+span_end|Slut
+span_end_now|Slut nu
+span_goal_any|Enhver længde
+span_goal_longer|Længere end mit gennemsnit
+span_goal_shorter|Kortere end mit gennemsnit
+span_mode|Foranstaltning start til slut
+span_running|kører
+span_start|Start
+statistics_title|Statistik
+stats_all_habits|Alle vaner
+stats_answered|Besvaret
+stats_answers_title|Svar, sidste 30 dage
+stats_average|Gennemsnit
+stats_best_hold|Bedste hold
+stats_best_streak|Bedste streak
+stats_current_streak|Aktuel streak
+stats_daily_completions|Daglige afslutninger
+stats_day_plural|%d dage
+stats_day_singular|%d dag
+stats_ended|Afsluttet
+stats_last_30_days|Sidste 30 dage
+stats_longest|Længst
+stats_metric_trends|Målinger, sidste 30 dage
+stats_mood_average|Gennemsnitlig humør
+stats_mood_checkins|Indtjekning
+stats_mood_title|Stemning efter træning
+stats_no_rounds_month|Ingen runder den seneste måned
+stats_no_rounds_week|Ingen runder i den sidste uge
+stats_on_target|På mål
+stats_point_off_target|fra mål: %s
+stats_point_on_target|på målet: %s
+stats_practice_time|Øvetid
+stats_spans_title|Spænder, sidste 30 dage
+stats_started|Påbegyndt
+stats_time_range|Tidligst - senest
+stats_total|I alt
+stats_total_hold|Samlet hold
+stats_weekday_pattern|Ugedagsmønster
+stats_wim_hof_hold_rounds|Wim Hof holder runder
+tracking_check|Marker dagen
+tracking_count|Tæl til %d
+tracking_hint|Sammenknyttede praksisser og tæller
+tracking_span|Start til slut
+tracking_title|Sporingsmuligheder
+unit_hours|h
+unit_minutes|m
+unsaved_message|Vil du gemme dine ændringer af denne vane, før du tager afsted?
+unsaved_title|Ændringer, der ikke er gemt
+week_fifth|Femte
+week_first|Først
+week_fourth|Fjerde
+week_last|Sidst
+week_of_month_label|Uge i måneden
+week_second|Andet
+week_third|Tredje
+deactivated_hint|Træk en vane hertil for at gøre den inaktiv, eller op i dine vaner for at gøre den aktiv igen.
+done_count_label|%d / %d vaner udført
+guide_coins|Hver vane, du fuldfører, giver dig mønter, og sværere tjener mere. Tryk på butikken for at bruge dem på belønninger, du selv vælger!
+guide_meditation_edit|I Rediger kan du ændre navn, ikon, farve og tidsplan, linkpraksis og vælge, hvad du vil spore: en optælling, et spænd fra start til slut eller spørgsmål.
+guide_meditation_session_data|Når du afslutter en tilknyttet praksis, fylder dens dag af sig selv. Tryk på en fyldt dag når som helst for at se dens sessioner og svar.
+guide_meditation_statistics|Statistik viser, hvordan du vokser: dine striber, dine sidste 30 dage, og hvad dine svar, spænder og praksis lægger op til.
+guide_meditation_views|Dette åbner vanens historie, uge ​​for uge eller som en kalender, så du kan se tilbage og udfylde en hvilken som helst dag.
+guide_overview_grid|Hver cirkel er en dag. Tryk på den for at tjekke fridagen eller for at tælle, besvare spørgsmål eller starte og afslutte et spænd. Tryk på en vane for at få mere, eller træk den for at omarrangere den eller flytte den til Inaktiv.
+guide_overview_progress|Her holder jeg optælling af dagens vaner og hvor mange du har lavet. Se baren fyldes op, mens du går!
+inactive_section|Inaktive vaner (%d)
+shop_button|Butik
+today|I dag
+no_sessions|Ingen sessioner
+practice_home_repetitions|%d reps
+profile_progress_title|Aktivitet
+results_metric_seconds|%ds
+results_rounds|%d runder
+review_count|Optælling
+reward_icon_bubble_tea|Boble te
+reward_icon_candle|Spa lys
+reward_icon_chocolate|Chokoladebar
+stats_hourly_title|Aktivitet efter time
+stats_hourly_empty|Der er ikke registreret lokale tider inden for de seneste 30 dage.
+reward_icon_coffee|Kaffe / koffein
+reward_icon_energy_drink|Energidrik
+reward_icon_soda|Sodavand
+round_number_label|Runde %d
+save_button|Gem
+session_count_plural|%d sessioner
+session_count_singular|%d session
+session_resize_button|Ændr størrelse
+skip_button|Spring over
+statistics_day_offset_label|%dd
+statistics_now_label|Nu
+sun_salutation_seconds_per_breath|%d s / åndedræt
+tab_habits|Vaner
+toggle_off|FRA
+toggle_on|TIL
+results_write_failed|Kunne ikke gemme ændringer. Prøv venligst igen.
+links_unavailable|Tilknyttede aktiviteter er ikke tilgængelige
+records_unavailable|Vaneregistreringer er ikke tilgængelige
+practice_start_button|Start Praksis
+tutorial_step_progress|Trin %d af %d
+entity_profile|Enhedsprofil
+entity_unavailable|Enheden er ikke tilgængelig.
+entity_open_failed|Kunne ikke åbne Entity-profilen.
+sync_unavailable|Vanesynkronisering er ikke tilgængelig
+start_failed|Kunne ikke starte Vaner.
+stats_trend_keyboard|Brug ←/→ til punkter og ↑/↓ til målinger.
+default_reading_name|Læs
+default_walking_name|Gåtur
+default_water_name|Drik vand
+default_stretching_name|Stræk
+resize_habit_column|Ændr størrelse på vane-kolonnen

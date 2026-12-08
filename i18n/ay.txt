@@ -1,0 +1,314 @@
+guide_title|Uñakipañataki
+back_button|Qhipa tuqiru
+next_button|Ukatxa
+done_button|Luratäxiwa
+overview_title|Uñakipt’añataki
+today_label|Jichhürunakanxa
+shop_title|Tienda ukat juk’ampinaka
+add_habit|Yatiqañ costumbre yapxataña
+name_label|Suti
+diff_easy|Jasakiwa
+diff_medium|Medio ukat juk’ampinaka
+diff_hard|Ch’ama
+diff_very_hard|Wali ch’amawa
+kind_count|Jakhuña
+kind_yes_no|Jisa jan ukax janiw ukhamäkiti
+goal_label|Suma kunapachas
+goal_invalid|Mä chiqap amtar mantañamawa. Horarios:minutos ukaxa pachanakata ukhamaraki jaya pachanakata apnaqaña.
+streak_label|Racha ukax mä juk’a pachanakanwa
+last_30_days|Qhipa 30 urunaka
+deactivate_button|Jan ch’amanchaña
+activate_button|Uñt’ayaña
+rewards_title|Premios ukanaka
+price_label|Ukax mä juk’a pachanakanwa
+buy_button|Alaña
+claim_button|Ukax mä juk’a pachanakanwa
+claimed_label|Ukax mä juk’a pachanakanwa
+kind_label|Suma chuymani
+add_button|Ukhamaraki
+language_label|Arunaka
+cancel_button|Cancelar sañ muni
+clear_button|Qhana
+close_button|Jist’antaña
+delete_button|Chhaqtayaña
+discard_button|Jaqukipaña
+exercise_astral_projection|Proyección Astral ukaxa mä juk’a pachanakwa lurasi
+exercise_meditation|Lup’iña
+exercise_patterns|Samsuñanaka
+exercise_sun_salutation|Inti Aruntt’awi
+exercise_tai_chi|Tai Chi ukat juk’ampinaka
+exercise_wim_hof|Wim Hof Samsuña
+exercise_workout|7 Minutos ukan ejercicio luraña
+answer_as|Jaskhiwi kunjamatixa
+answer_no|Janiwa
+answer_number|Jakhuwi
+answer_text|Qillqatanaka
+answer_time|Pacha pacha
+answer_yes|Jisa
+answer_yes_no|Jisa jan ukax janiw ukhamäkiti
+change_coins|Qullqinaka: %s » %s
+change_color|Saminakapax mayjt’ayatawa
+change_created|Uñstayata
+change_deleted|Chhaqtayata
+change_description|Qhanancht’awix mayjt’ayatawa
+change_difficulty|Jan walt’awi: %s » %s
+change_icon|Icono ukax mayjt’ayatawa
+change_name|Suti mayjt’ayata: %s » %s.
+change_paused|Mä juk’a pachataki
+change_practices|Uñt’at lurawinakax mayjt’ayatawa
+change_question_added|Jiskt’awix akhamawa: %s
+change_question_answer|%s: jaysaña kunjamatixa %s » %s.
+change_question_goal|%s: suma kunawsatix %s » %s
+change_question_removed|Jiskt’awix apsutawa: %s
+change_question_words|Jiskt’awix wasitat uñt’ayatawa: %s » %s
+change_reminder|Amtañataki: %s » %s
+change_resumed|Wasitat qalltaña
+change_schedule|Horario ukax mayjt’ayatawa
+change_span_goal|Spans suma kunawsatix %s » %s.
+change_tracking|Uñakipt’añataki: %s » %s
+changes_title|Mayjt’awinaka
+coins_per_occurrence|Qullqinaka sapa uñstawi
+coins_signed_hint|Negativo valores ukanakax qullqinak apsu; 0 janiw kunas churkiti.
+color_label|Saminakapa
+counter_mode|Contador ukax mä juk’a pachanakanwa
+counter_target|Sapa uru amtawi
+create_button|Yatiqañ uñstayaña
+custom_coins|Sapa mayni qullqinaka
+day_entries|Uñt’ayawi
+day_fri|Viernes uru
+day_mon|Lun
+day_sat|Sáb
+day_sun|Inti jalsu tuqina
+day_thu|Jueves ukat juk’ampinaka
+day_total_count_suffix| / taqpacha %d
+day_tue|Martes ukat juk’ampinaka
+day_wed|Miércoles ukat juk’ampinaka
+default_exercise_description|7 Minutos Uka Entrenamiento tukuyaña.
+default_exercise_name|Ejercicio luraña
+default_meditation_description|Samsuña ukhamaraki lup’iña sesiones.
+default_meditation_name|Lup’iña
+default_name_format|Yatiqañ utan %d
+default_yoga_description|Yoga lurañ yatichäwinaka.
+default_yoga_name|Yoga ukax mä juk’a pachanakanwa
+delete_habit_button|Habito chhaqtayaña
+delete_message|¿Aka costumbre chhaqtayaña? Ukajj janiw mayjtʼayatäkaspati.
+delete_title|¿Chhaqtayaña costumbre?
+description_label|Qhanancht’awi (janiwa munañakiti) .
+details_title|Uñakipt’añataki
+difficulty_earns_easy|Sapa uru lurata 1⁄2 qullqi jikxataña.
+difficulty_earns_hard|Sapa uru lurata 2 qullqi jikxataña.
+difficulty_earns_medium|Sapa uru lurata 1 qullqi jikxataña.
+difficulty_earns_very_hard|Sapa uru lurata 3 qullqi jikxataña.
+difficulty_easy|Jasakiwa
+difficulty_hard|Ch’ama
+difficulty_label|Jan walt’awinaka
+difficulty_medium|Medio ukat juk’ampinaka
+difficulty_very_hard|Wali ch’amawa
+edit_title|Habito de Editar ukax mä juk’a pachanakanwa
+empty_title|Janiw kuna costumbres ukanakas utjkiti
+entry_add|Yatiqañ utan yapxataña
+every_day|Sapa uru
+every_month|Sapa phaxsi
+every_n_days|Sapa %d urunaka
+every_n_months|Sapa %d phaxsi
+every_n_weeks|Sapa %d semananaka
+every_n_years|Sapa %d maranakanxa
+every_week|Sapa semana
+every_year|Sapa marawa
+focus_calendar|Calendario ukat juk’ampinaka
+focus_week|Semana
+formula_hint|Uka costumbre ukaxa amtatawa kuna urutixa fórmula ukaxa chiqapa. Variables: days, weeks, months, years (kunatix horariox utt’ayatäkän ukatpacha), weekday (lunes 1 urut domingo 7 urukama), day, month, year, yearday, daysleft (phaxsin jaytatäxi) ukat nth (ukax phaxsinx ukham semana uru). Operadores: + - * / %, = != < > <= >=, and, or, not ukat juk’ampinaka. Uñacht’awi: days % 3 = 0.
+formula_invalid|Aka fórmula ukaxa janiwa uñakipatakiti.
+goal_above_average|Nayan promediojat sipansa juk’ampi
+goal_after|Ukatxa
+goal_and|ukat
+goal_any|Kuna
+goal_at_least|Ukhamarusa
+goal_at_most|Jilapachaxa
+goal_before|Nayraqata
+goal_below_average|Nayan promediojat sipansa juk’ampi
+goal_between|Uka taypinxa
+goal_earlier_than_average|Nayan promediojat sipan nayra
+goal_later_than_average|Nayan promediojat sipan qhipharux
+icon_label|Uñacht’äwi
+keep_editing|Edición lurañax sarantaskakiwa
+habit_link_diary|Diario ukan qillqt’aña
+link_practices|Uñakipt’añataki
+link_practices_hint|Kunas aka costumbre ukar ch’amanchaski uk ajlliñamawa: mä tukuyat lurawi, jan ukax mä uru Diario ukan qillqt’aña.
+linked_practices_title|Uñt’ayata lurawinaka
+load_more_button|Juk’ampi cargaña
+mixed_practice_label|Mixta lurawi
+month_1|Jallu qallta phaxsin %d
+month_10|Octubre phaxsin %d
+month_11|Noviembre phaxsin %d
+month_12|Diciembre phaxsin %d
+month_2|Febrero phaxsin %d
+month_3|Marzo phaxsin %d
+month_4|Abril phaxsin %d
+month_5|Maya %d
+month_6|Junio phaxsin %d
+month_7|Julio phaxsin %d
+month_8|Agosto phaxsin %d
+month_9|Taqpach sata qallta phaxsin %d
+month_by_day|Uka urunaka
+month_by_weekday|Mä semana urunxa
+month_last_day|Qhipa uru phaxsi
+month_name_1|Jallu qallta phaxsina
+month_name_10|Octubre phaxsinxa
+month_name_11|Noviembre phaxsinwa
+month_name_12|Diciembre phaxsinwa
+month_name_2|Febrero phaxsinwa
+month_name_3|Marzo phaxsina
+month_name_4|Abril phaxsina
+month_name_5|Mayo phaxsinwa
+month_name_6|Junio phaxsina
+month_name_7|Julio phaxsina
+month_name_8|Agosto phaxsina
+month_name_9|Septiembre phaxsina
+name_duplicate|Aka sutix nayratpach apnaqatäxiwa.
+name_required|Mä costumbre suti qillqt’aña.
+new_button|+ Machaq Sarnaqäwi
+new_title|Machaq Sarnaqäwi
+question_add|Jiskt’awi yapxataña
+question_placeholder|Mä jiskt’awi, p.e. ¿Kunapachas manqʼañ qalltawayta?
+questions_label|Kunapachas luratäni uk jiskt’añani
+reminder_label|Amtañani aka
+reminder_off|Ukax mä juk’a pachanakanwa
+reminder_title|Mä costumbre lurañataki pacha
+repeat_formula|Fórmula uka tuqita
+repeat_none|Janiw kuna urunakas utt’ayatäkiti
+routine_title|Horario & amtawi
+schedule_custom|Costumbre ukat juk’ampinaka
+session_total_count|Taqi jakhüwi %d.
+shop_add_button|Ukhamaraki
+shop_add_title|Mä premio yapxataña
+shop_balance_label|qullqinakax gastañatakiw
+shop_borrow_label|Mayt’asiñamawa ukhamaraki
+shop_buy_button|Alaña
+shop_buy_left|Qullqinakax qhipat jaytatawa: %s
+shop_buy_title|¿Aka premio alasismati?
+shop_daily_claim|Reclamación +%s ukat juk’ampinaka.
+shop_daily_claimed|Jichhürunakanx reclamado ukhamawa. Qharürojj kuttʼanjjapjjam.
+shop_daily_title|Sapa uru qullqi churaña
+shop_edit_title|Mayjt’ayaña premio
+shop_empty|Janiw kuna premios ukanakas utjkiti. Kunatï jumar gustktam uk yaptʼañamawa ukat mä precio churañamawa.
+shop_name_placeholder|Kunas jumatakix wali askiwa
+shop_price_label|Ukax mä juk’a pachanakanwa
+shop_rewards_title|Juman premionakapa
+shop_stats_empty|Mä premio alaña historial de compra qalltañataki.
+shop_stats_last|Qhipa alasita: %s
+shop_stats_month|Qhipa 30 urunaka
+shop_stats_purchases|Alañanaka
+shop_stats_spent|Qullqinakax gastatawa
+shop_stats_title|Alañ tuqit yatxatatanaka
+shop_stats_week|Qhipa 7 urunaka
+shop_subtitle|Yatichäwinakamax qullqi jikxatatanakampiw qullasim
+span_end|Tukuyañataki
+span_end_now|Jichhax tukuyañamawa
+span_goal_any|Kuna jaya pachanakas utji
+span_goal_longer|Nayan promediojat sipan juk’amp jaya
+span_goal_shorter|Nayan promediojat sipan juk’amp jisk’a
+span_mode|Tupu qalltawi tukuykama
+span_running|t’ijt’aña
+span_start|Qalltañataki
+statistics_title|Estadísticas ukanaka
+stats_all_habits|Taqi saräwinaka
+stats_answered|Ukax jaysatawa
+stats_answers_title|Jaskhiwinaka, qhipa 30 urunaka
+stats_average|Ukax mä juk’a pachanakanwa
+stats_best_hold|Wali suma katxaruña
+stats_best_streak|Wali suma racha
+stats_current_streak|Jichha pachanxa
+stats_daily_completions|Sapa uru tukuyañanaka
+stats_day_plural|%d urunaka
+stats_day_singular|%d uru
+stats_ended|Tukuyañataki
+stats_last_30_days|Qhipa 30 urunaka
+stats_longest|Jaya pacha
+stats_metric_trends|Medidas, qhipa 30 urunaka
+stats_mood_average|Chawqha chuymanïña
+stats_mood_checkins|Uñakipt’añataki
+stats_mood_title|Yatichañ tukuyatat chuyma ch’allxtawi
+stats_no_rounds_month|Qhipa phaxsinx janiw muyuntat utjkiti
+stats_no_rounds_week|Qhipa semananx janiw muyuntañax utjkiti
+stats_on_target|Ukax mä amtawiwa
+stats_point_off_target|ukax mä amtawiwa: %s
+stats_point_on_target|ukax mä amtawiwa: %s
+stats_practice_time|Yatichañ pacha
+stats_spans_title|Spans, qhipa 30 urunaka
+stats_started|Qalltañataki
+stats_time_range|Nayra - qhipa
+stats_total|Taqi kuna
+stats_total_hold|Taqi kunasa katxaruña
+stats_weekday_pattern|Semana urun uñacht’äwipa
+stats_wim_hof_hold_rounds|Wim Hof ukax muyuntatanaka
+tracking_check|Uka uruxa chimpuntatawa
+tracking_count|Jakhuñaxa %d ukarjamawa.
+tracking_hint|Uñt’ayata lurawinaka ukhamaraki jakhunaka
+tracking_span|Qalltañataki tukuyañataki
+tracking_title|Uñakipt’añataki amtanaka
+unit_hours|h
+unit_minutes|m
+unsaved_message|¿Janïr sarkasax mayjt’awinakam aka costumbre ukar imañama?
+unsaved_title|Jan qhispiyat mayjt’awinaka
+week_fifth|Phisqa
+week_first|Nayraqatxa
+week_fourth|Pusïri
+week_last|Qhipa
+week_of_month_label|Semana ukaxa phaxsi
+week_second|Payïri
+week_third|Kimsïri
+deactivated_hint|Mä costumbre aka chiqar ayxatañamawa inactivo lurañataki, jan ukax costumbrenakamar jilxatañamawa wasitat activo lurañataki.
+done_count_label|%d / %d costumbres lurata
+guide_coins|Sapa costumbre phuqhasax qullqinak jikxatapxtam, ukat juk’amp ch’amanakax juk’amp qullqinak jikxatapxtam. ¡Tienda ukar llamkt’am jupanakar premios ukanakar gastañataki juma pachpa ajlliñamawa!
+guide_meditation_edit|Editar ukanx suti, chimpu, sami ukat horario, enlace ukan lurawinakap mayjt’ayañamawa, ukatx kuns arktañax uk ajlliñamawa: mä jakhüwi, mä span qalltat tukuykama, jan ukax jiskt’awinaka.
+guide_meditation_session_data|Kunawsatix mä enlazado práctica tukuyktan ukhax urupax jupa pachpaw phuqhantäna. Mä phuqhat urux kuna pachas ch’iqt’am, sesiones ukat jaysäwinakap uñjañataki.
+guide_meditation_statistics|Estadísticas ukanakax kunjams jilxattaski uk uñacht’ayi: rachas, qhipa 30 urunak, ukat kunas jaysäwinakamax, spans ukat practicas ukanakax yapxatasi.
+guide_meditation_views|Akax costumbre ukan sarnaqäwip jist’araraki, semana semana jan ukax calendario ukhama, ukhamat qhipäx uñakipt’añataki ukat kuna urus phuqhachañataki.
+guide_overview_grid|Sapa muyuxa mä uruwa. Ukarux ch’iqt’añamawa samarañ uru uñakipañataki, jan ukax jakthapiñataki, jiskt’awinakar jaysañataki jan ukax mä span qalltañataki ukat tukuyañataki. Mä costumbre juk’amp yatxatañatakix ch’iqt’am, jan ukax mayamp ordenañatakix ayxatañamawa jan ukax Inactivo ukar apkatañamawa.
+guide_overview_progress|Aka chiqanx jichhürunakan sarnaqäwinakap jakthapiskta ukat qawqhas lurapxtaxa. ¡Uñjapxam bar phuqt’ata kunjamatix sarkta ukhama!
+inactive_section|Jan irnaqir saräwinaka (%d) .
+shop_button|Tienda ukat juk’ampinaka
+today|Jichhürunakanxa
+no_sessions|Janiw sesiones ukanakax utjkiti
+practice_home_repetitions|%d ukax mä juk’a pachanakanwa
+profile_progress_title|Luräwi
+results_metric_seconds|%ds uka kamachirjama
+results_rounds|%d muyuntata
+review_count|Jakhuña
+reward_icon_bubble_tea|Burbuja ukaxa mä juk’a pachanakwa lurasi
+reward_icon_candle|Spa vela ukax mä vela ukhamawa
+reward_icon_chocolate|Chocolate ukaxa mä juk’a pachanakwa lurasi
+stats_hourly_title|Luräwi sapa hora
+stats_hourly_empty|Janiw kuna pachanakas qhipa 30 urunak qillqt’atäkiti.
+reward_icon_coffee|Café / cafeína ukaxa mä juk’a pachanakwa lurasi
+reward_icon_energy_drink|Ch’ama umaña
+reward_icon_soda|Soda ukat juk’ampinaka
+round_number_label|Muyu %d ukat juk’ampinaka.
+save_button|Qhispiyaña
+session_count_plural|%d tantachawinaka
+session_count_singular|%d tantachawi
+session_resize_button|Tama mayjt’ayaña
+skip_button|Ukax mä juk’a pachanakanwa
+statistics_day_offset_label|%dd
+statistics_now_label|Jichhax
+sun_salutation_seconds_per_breath|%d s / samaña
+tab_habits|Sarnaqäwinaka
+toggle_off|Ukax mä juk’a pachanakanwa
+toggle_on|UKHAMARAKI
+results_write_failed|Janiw mayjt’awinak qhispiyañjamäkiti. Ukhamaraki, mayampi yant’apxañani.
+links_unavailable|Uñt’ata lurawinakaxa janiwa utjkiti
+records_unavailable|Habito qillqatanakax janiw utjkiti
+practice_start_button|Yatiqañ qalltañataki
+tutorial_step_progress|Paso %d ukax %d ukankiwa.
+entity_profile|Perfil de entidad ukaxa
+entity_unavailable|Entidad ukax janiw utjkiti.
+entity_open_failed|Janiwa perfil de Entidad ukaxa jist’aratäkaspati.
+sync_unavailable|Habito sincronización ukax janiw utjkiti
+start_failed|Janiw Habitos qalltañjamäkiti.
+stats_trend_keyboard|Puntos ukatakix ←/→ ukat tupuñatakix ↑/↓ ukampiw apnaqañama.
+default_reading_name|Uñxatt’añataki
+default_walking_name|Sarnaqaña
+default_water_name|Uma umaña
+default_stretching_name|Ukax mä juk’a pachanakanwa
+resize_habit_column|Columna de costumbre ukar mayjt’ayaña

@@ -1,0 +1,314 @@
+guide_title|Giya
+back_button|Agsubli
+next_button|Sumaruno
+done_button|Naaramid
+overview_title|Panangidatag ti pakabuklan
+today_label|Ita nga aldaw
+shop_title|Tiendaan
+add_habit|Inayon ti ugali
+name_label|Nagan
+diff_easy|Nalaka
+diff_medium|Kalalainganna
+diff_hard|Natangken
+diff_very_hard|Narigat unay
+kind_count|Bilang
+kind_yes_no|Wen wenno saan
+goal_label|Nasayaat no
+goal_invalid|Iserrek ti balido a kalat. Usaren ti oras:minuto para kadagiti oras ken kaatiddog.
+streak_label|Garit
+last_30_days|Maudi a 30 nga aldaw
+deactivate_button|I-deactivate ti
+activate_button|Agaktibo
+rewards_title|Dagiti Gunggona
+price_label|Presyo
+buy_button|Gatangen
+claim_button|Panagdawat
+claimed_label|Nadawat
+kind_label|Naasi
+add_button|Inayon ti
+language_label|Pagsasao
+cancel_button|Kanselaen
+clear_button|Nalawag
+close_button|Serraan ti
+delete_button|Ikkaten ti
+discard_button|Ibelleng
+exercise_astral_projection|Astral a Proyeksion
+exercise_meditation|Panagmennamenna
+exercise_patterns|Dagiti Pattern ti Panaganges
+exercise_sun_salutation|Panagsaludo iti Init
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Panaganges ti Wim Hof
+exercise_workout|7-Minuto nga Panag-ehersisio
+answer_as|Sungbatan kas
+answer_no|Saan
+answer_number|Numero
+answer_text|Teksto
+answer_time|Panawen
+answer_yes|Wen
+answer_yes_no|Wen wenno saan
+change_coins|Dagiti sinsilio: %s » %s
+change_color|Nagbaliw ti kolor
+change_created|Naparsua
+change_deleted|Nabura
+change_description|Nabaliwan ti deskripsion
+change_difficulty|Rigat: %s » %s
+change_icon|Nabaliwan ti ikono
+change_name|Nabaliwan ti nagan: %s » %s
+change_paused|Nagsardeng
+change_practices|Nagbaliw dagiti naisilpo nga aramid
+change_question_added|Saludsod a nainayon: %s
+change_question_answer|%s: sungbat a kas %s » %s
+change_question_goal|%s: nasayaat no %s » %s
+change_question_removed|Naikkat ti saludsod: %s
+change_question_words|Saludsod a nabaliwan ti balikas: %s » %s
+change_reminder|Palagip: %s » %s
+change_resumed|Nairugi manen
+change_schedule|Nabaliwan ti eskediul
+change_span_goal|Nasayaat ti panagsaknapna no %s » %s .
+change_tracking|Panangsurot: %s » %s
+changes_title|Dagiti panagbalbaliw
+coins_per_occurrence|Sinsilio iti tunggal pasamak
+coins_signed_hint|Dagiti negatibo a pateg ket mangikissay kadagiti sinsilio; 0 ti mangted iti awan.
+color_label|Kolor
+counter_mode|Modo ti kontra
+counter_target|Inaldaw a puntiria
+create_button|Mangparnuay iti ugali
+custom_coins|Dagiti kostumbre a sinsilio
+day_entries|Dagiti panagserrek
+day_fri|Biernes ti Biernes
+day_mon|Lun
+day_sat|Sabado
+day_sun|Init
+day_thu|Huebes
+day_total_count_suffix| / dagup a %d .
+day_tue|Martes nga Mar
+day_wed|Mier
+default_exercise_description|Kompletuen ti 7 a Minuto nga Ehersisio.
+default_exercise_name|Panag-ehersisio
+default_meditation_description|Sesion ti panaganges ken panagmennamenna.
+default_meditation_name|Panagmennamenna
+default_name_format|Ugali %d .
+default_yoga_description|Dagiti sesion ti panagsanay iti yoga.
+default_yoga_name|Yoga nga
+delete_habit_button|Ikkaten ti Ugali
+delete_message|Ikkaten daytoy nga ugali? Saan a mabalin nga ibabawi daytoy.
+delete_title|Ibura ti ugali?
+description_label|Panangdeskribir (opsional) .
+details_title|Dagiti Detalye
+difficulty_earns_easy|Makagun-od iti 1⁄2 a sinsilio iti tunggal aldaw nga aramidem dayta.
+difficulty_earns_hard|Makagun-od iti 2 a sinsilio iti kada aldaw nga aramidem dayta.
+difficulty_earns_medium|Makagun-od iti 1 a sinsilio iti kada aldaw nga aramidem dayta.
+difficulty_earns_very_hard|Makagun-od iti 3 a sinsilio iti kada aldaw nga aramidem dayta.
+difficulty_easy|Nalaka
+difficulty_hard|Natangken
+difficulty_label|Rigat
+difficulty_medium|Kalalainganna
+difficulty_very_hard|Narigat unay
+edit_title|Ugali ti Panag-edit
+empty_title|Awan dagiti ugali a naparsua
+entry_add|Manginayon ti iseserrek
+every_day|Inaldaw nga aldaw
+every_month|Tunggal bulan
+every_n_days|Tunggal %d nga aldaw
+every_n_months|Tunggal %d a bulan
+every_n_weeks|Tunggal %d a lawas
+every_n_years|Tunggal %d a tawen
+every_week|Tunggal lawas
+every_year|Tunggal tawen
+focus_calendar|Kalendario
+focus_week|Lawas nga
+formula_hint|Ti ugali ket naiplano kadagiti aldaw a pudno ti pormula. Dagiti variable: days, weeks, months, years (manipud idi naikeddeng ti eskediul), weekday (Lunes 1 aginggana iti Domingo 7), day, month, year, yearday, daysleft (nabati iti bulan) ken nth (a kasta nga aldaw ti lawas iti bulan). Dagiti operador: + - * / %, = != < > <= >=, and, or, not. Kas pagarigan: days % 3 = 0.
+formula_invalid|Daytoy a pormula ket saan a mabasa.
+goal_above_average|Nangatngato ti promediok
+goal_after|Kalpasan ti
+goal_and|ken
+goal_any|Aniaman
+goal_at_least|Iti kabassitan
+goal_at_most|Iti kaaduan
+goal_before|Sakbay
+goal_below_average|Iti baba ti promediok
+goal_between|Iti nagbaetan ti
+goal_earlier_than_average|Nasapsapa ngem ti promediok
+goal_later_than_average|Naladladaw ngem ti promediok
+icon_label|Ikono ti
+keep_editing|Itultuloy ti ag-edit
+habit_link_diary|Panagserrek iti diario
+link_practices|Silpo ti
+link_practices_hint|Pilien no ania ti mang-check off iti daytoy nga ugali: maysa a nalpas nga aramid, wenno maysa nga aldaw nga agsuratka iti Diary.
+linked_practices_title|Dagiti naisilpo nga aramid
+load_more_button|Ikarga ti ad-adu pay
+mixed_practice_label|Naglaok nga aramid
+month_1|Enero %d
+month_10|Oktubre %d
+month_11|Nobiembre %d
+month_12|Disiembre %d
+month_2|Pebrero %d
+month_3|Marso %d
+month_4|Abril %d
+month_5|Mayo %d
+month_6|Hunio %d
+month_7|Hulio %d
+month_8|Agosto %d
+month_9|Septiembre %d
+month_by_day|Kadagiti aldaw
+month_by_weekday|Iti aldaw ti lawas
+month_last_day|Maudi nga aldaw ti bulan
+month_name_1|Enero
+month_name_10|Oktubre
+month_name_11|Nobiembre
+month_name_12|Disiembre
+month_name_2|Pebrero
+month_name_3|Marso ti
+month_name_4|Abril
+month_name_5|Mayo nga
+month_name_6|Hunio
+month_name_7|Hulio
+month_name_8|Agosto
+month_name_9|Setiembre
+name_duplicate|Daytoy a nagan ket maus-usaren.
+name_required|Mangisurat ti nagan ti ugali.
+new_button|+ Baro nga Ugali
+new_title|Baro nga Ugali
+question_add|Manginayon ti saludsod
+question_placeholder|Maysa a saludsod, e.g. Kaano a nangrugiak a mangan?
+questions_label|Saludsoden no naaramiden
+reminder_label|Ipalagip kaniak iti
+reminder_off|Iddepen
+reminder_title|Panawen para iti ugali
+repeat_formula|Pormula
+repeat_none|Awan ti naikeddeng nga aldaw
+routine_title|Iskediul & palagip
+schedule_custom|Kostumbre
+session_total_count|Dagup a bilang %d .
+shop_add_button|Inayon ti
+shop_add_title|Manginayon iti gunggona
+shop_balance_label|sinsilio a gastosen
+shop_borrow_label|Umutang agingga iti
+shop_buy_button|Gatangen
+shop_buy_left|Dagiti sinsilio a nabati kalpasanna: %s
+shop_buy_title|Gatangen daytoy a gunggona?
+shop_daily_claim|Panagdawat +%s
+shop_daily_claimed|Nadawat ita nga aldaw. Agsublika inton bigat.
+shop_daily_title|Inaldaw a gunggona
+shop_edit_title|Baliwan ti gunggona
+shop_empty|Awan pay ti gunggona. Inayonmo ti banag a magustuam ket ikkam iti presio.
+shop_name_placeholder|Banag a magustuam
+shop_price_label|Presyo
+shop_rewards_title|Dagiti gunggona
+shop_stats_empty|Gatangen ti gunggona tapno mairugi ti pakasaritaan ti panaggatangmo.
+shop_stats_last|Naudi a nagatang: %s
+shop_stats_month|Maudi a 30 nga aldaw
+shop_stats_purchases|Dagiti Gatang
+shop_stats_spent|Dagiti sinsilio a nagastos
+shop_stats_title|Estadistika ti panaggatang
+shop_stats_week|Maudi a 7 nga aldaw
+shop_subtitle|Tratuem ti bagim kadagiti sinsilio a magun-od dagiti ugali
+span_end|Panungpalan
+span_end_now|Agpatingga itan
+span_goal_any|Aniaman a kaatiddog
+span_goal_longer|Napapaut ngem ti promediok
+span_goal_shorter|Ababa ngem ti promediok
+span_mode|Rukoden ti rugi agingga iti ngudo
+span_running|panagtaray
+span_start|Mangrugi
+statistics_title|Dagiti Estadistika
+stats_all_habits|Amin nga ugali
+stats_answered|Nasungbatan
+stats_answers_title|Dagiti sungbat, maudi a 30 nga aldaw
+stats_average|Promedio nga
+stats_best_hold|Kasayaatan a panangtengngel
+stats_best_streak|Kasayaatan nga streak
+stats_current_streak|Agdama nga streak
+stats_daily_completions|Inaldaw a pannakaileppas
+stats_day_plural|%d nga aldaw
+stats_day_singular|%d nga aldaw
+stats_ended|Nagpatingga
+stats_last_30_days|Maudi a 30 nga aldaw
+stats_longest|Kaatiddogan
+stats_metric_trends|Dagiti rukod, agpaut iti 30 nga aldaw
+stats_mood_average|Promedio a rikna
+stats_mood_checkins|Dagiti panag-check-in
+stats_mood_title|Mood kalpasan ti panagensayo
+stats_no_rounds_month|Awan ti rounds iti naudi a bulan
+stats_no_rounds_week|Awan ti rounds iti naudi a lawas
+stats_on_target|Iti puntiria
+stats_point_off_target|iti ruar ti puntiria: %s
+stats_point_on_target|iti puntiria: %s
+stats_practice_time|Oras ti panagensayo
+stats_spans_title|Spans, agpaut iti 30 nga aldaw
+stats_started|Nangrugi
+stats_time_range|Kasapaan - kaudian
+stats_total|Dagup ti dagup
+stats_total_hold|Dagup a panagtengngel
+stats_weekday_pattern|Pattern ti aldaw ti lawas
+stats_wim_hof_hold_rounds|Wim Hof ti mangtengngel kadagiti round
+tracking_check|Markaam ti aldaw
+tracking_count|Bilang agingga iti %d .
+tracking_hint|Dagiti naisilpo nga aramid ken bilang
+tracking_span|Mangrugi agingga iti ngudo
+tracking_title|Dagiti pagpilian iti panangsurot
+unit_hours|h
+unit_minutes|m
+unsaved_message|Idulinmo dagiti panagbalbaliwmo iti daytoy nga ugali sakbay a pumanaw?
+unsaved_title|Dagiti saan a naisalakan a panagbalbaliw
+week_fifth|Maikalima
+week_first|Umuna
+week_fourth|Maikapat
+week_last|Maudi
+week_of_month_label|Lawas ti bulan
+week_second|Maikadua
+week_third|Maikatlo
+deactivated_hint|I-drag ti maysa nga ugali ditoy tapno agbalin a di aktibo, wenno agpangato kadagiti ugali tapno agbalin manen nga aktibo.
+done_count_label|%d / %d dagiti ugali nga inaramid
+guide_coins|Tunggal ugali a makompletom ket makagun-od kenka kadagiti sinsilio, ken dagiti narigrigat ket makagun-od iti ad-adu. I-tap-mo ti tiendaan tapno busbosem ida kadagiti gunggona a piliem a mismo!
+guide_meditation_edit|Iti Urnosen, mabalinmo a baliwan ti nagan, ikono, kolor ken eskediul, dagiti aramid ti silpo, ken pilien no ania ti suroten: maysa a bilang, maysa a span manipud rugi agingga iti ngudo, wenno dagiti saludsod.
+guide_meditation_session_data|No malpasmo ti naisilpo nga aramid, ti aldawna ket punnuen a bukodna. I-tap-mo ti napno nga aldaw iti aniaman nga oras tapno makitam dagiti sesion ken sungbatna.
+guide_meditation_statistics|Ipakita dagiti estadistika no kasano ti panagdakkelmo: dagiti streak-mo, ti naudi a 30 nga aldawmo, ken no ania ti nayon dagiti sungbatmo, span ken praktismo.
+guide_meditation_views|Daytoy ti manglukat iti pakasaritaan ti ugali, iti linawas wenno kas kalendario, isu a mabalinmo ti agsubli ken punnuan ti aniaman nga aldaw.
+guide_overview_grid|Tunggal sirkulo ket maysa nga aldaw. I-tap-mo dayta tapno kitaem ti aldaw a bakasion, wenno tapno agbilang, masungbatan dagiti saludsod, wenno mangrugi ken agpatingga iti maysa a span. I-tap-mo ti maysa nga ugali para iti ad-adu pay, wenno i-drag-mo tapno maurnos manen wenno iyakar iti Inactive.
+guide_overview_progress|Ditoy nga ibilangko dagiti ugali ita nga aldaw ken no mano ti inaramidmo. Buyaem ti panagpunno ti bar bayat ti panagturongmo!
+inactive_section|Dagiti saan nga aktibo nga ugali (%d) .
+shop_button|Tiendaan
+today|Ita nga aldaw
+no_sessions|Awan dagiti sesion
+practice_home_repetitions|%d nga reps
+profile_progress_title|Aktibidad
+results_metric_seconds|%d dagiti
+results_rounds|%d dagiti panagbibingayan
+review_count|Bilang
+reward_icon_bubble_tea|Ti tsa ti bula
+reward_icon_candle|Kandela ti spa
+reward_icon_chocolate|Bar ti tsokolate
+stats_hourly_title|Aktibidad babaen ti oras
+stats_hourly_empty|Awan dagiti lokal nga oras a nairekord iti napalabas a 30 nga aldaw.
+reward_icon_coffee|Kape / kapeina
+reward_icon_energy_drink|Inumen ti enerhia
+reward_icon_soda|Soda nga
+round_number_label|Nagtimbukel %d .
+save_button|Isalakan
+session_count_plural|%d dagiti sesion
+session_count_singular|%d a sesion
+session_resize_button|Baliwan ti kadakkel
+skip_button|Laktawan
+statistics_day_offset_label|%dd
+statistics_now_label|Ita
+sun_salutation_seconds_per_breath|%d s / anges
+tab_habits|Dagiti ugali
+toggle_off|OFF
+toggle_on|MAIPAAY
+results_write_failed|Saan a maisalakan dagiti panagbalbaliw. Pangngaasiyo ta padasenyo manen.
+links_unavailable|Saan a magun-od dagiti naisilpo nga aktibidad
+records_unavailable|Saan a magun-od dagiti rekord ti ugali
+practice_start_button|Rugian ti Panagsanay
+tutorial_step_progress|Addang %d ti %d .
+entity_profile|Profile ti entidad
+entity_unavailable|Saan a magun-od ti entidad.
+entity_open_failed|Saan a mabalin a luktan ti profile ti Entidad.
+sync_unavailable|Saan a magun-od ti habit sync
+start_failed|Saan a mabalin a rugian dagiti Ugali.
+stats_trend_keyboard|Usaren ti ←/→ para kadagiti puntos ken ↑/↓ para kadagiti rukod.
+default_reading_name|Basaen ti
+default_walking_name|Magna
+default_water_name|Inumen ti danum
+default_stretching_name|Panagyunnat
+resize_habit_column|Baliwan ti kadakkel ti kolum ti ugali

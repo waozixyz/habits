@@ -1,0 +1,314 @@
+guide_title|Vadovas
+back_button|Atgal
+next_button|Kitas
+done_button|Atlikta
+overview_title|Apžvalga
+today_label|Šiandien
+shop_title|Parduotuvė
+add_habit|Pridėkite įprotį
+name_label|Vardas
+diff_easy|Lengva
+diff_medium|Vidutinė
+diff_hard|Sunku
+diff_very_hard|Labai sunku
+kind_count|Skaičiavimas
+kind_yes_no|Taip arba ne
+goal_label|Gerai, kai
+goal_invalid|Įveskite tinkamą tikslą. Laikui ir trukmei naudokite valandas: minutes.
+streak_label|Juosta
+last_30_days|Paskutinės 30 dienų
+deactivate_button|Išjungti
+activate_button|Suaktyvinti
+rewards_title|Apdovanojimai
+price_label|Kaina
+buy_button|Pirkti
+claim_button|Pretenzija
+claimed_label|Reikalaujama
+kind_label|Rūšis
+add_button|Pridėti
+language_label|Kalba
+cancel_button|Atšaukti
+clear_button|Aišku
+close_button|Uždaryti
+delete_button|Ištrinti
+discard_button|Išmesti
+exercise_astral_projection|Astralinė projekcija
+exercise_meditation|Meditacija
+exercise_patterns|Kvėpavimo modeliai
+exercise_sun_salutation|Saulės sveikinimas
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof Kvėpavimas
+exercise_workout|7 minučių treniruotė
+answer_as|Atsakymas kaip
+answer_no|Nr
+answer_number|Numeris
+answer_text|Tekstas
+answer_time|Laikas
+answer_yes|Taip
+answer_yes_no|Taip arba ne
+change_coins|Monetos: %s » %s
+change_color|Spalva pakeista
+change_created|Sukurta
+change_deleted|Išbraukta
+change_description|Aprašymas pakeistas
+change_difficulty|Sunkumas: %s » %s
+change_icon|Piktograma pakeista
+change_name|Pervardyta: %s » %s
+change_paused|Pristabdyta
+change_practices|Susieta praktika pasikeitė
+change_question_added|Pridėtas klausimas: %s
+change_question_answer|%s: atsakyti kaip %s » %s
+change_question_goal|%s: gerai, kai %s » %s
+change_question_removed|Klausimas pašalintas: %s
+change_question_words|Klausimas pakeistas: %s » %s
+change_reminder|Priminimas: %s » %s
+change_resumed|Atnaujinta
+change_schedule|Tvarkaraštis pakeistas
+change_span_goal|Apima gerai, kai %s » %s
+change_tracking|Stebėjimas: %s » %s
+changes_title|Pakeitimai
+coins_per_occurrence|Monetos kiekvienam atvejui
+coins_signed_hint|Neigiamos vertės atima monetas; 0 neduoda nė vieno.
+color_label|Spalva
+counter_mode|Skaitiklio režimas
+counter_target|Dienos tikslas
+create_button|Sukurkite įprotį
+custom_coins|Individualios monetos
+day_entries|Įrašai
+day_fri|penk
+day_mon|Pirm
+day_sat|Šešt
+day_sun|sekm
+day_thu|Ket
+day_total_count_suffix| / iš viso %d
+day_tue|Antradienis
+day_wed|Trečiadienis
+default_exercise_description|Užbaikite 7 minučių treniruotę.
+default_exercise_name|Pratimas
+default_meditation_description|Kvėpavimo ir meditacijos seansai.
+default_meditation_name|Meditacija
+default_name_format|Įprotis %d
+default_yoga_description|Jogos praktikos užsiėmimai.
+default_yoga_name|Joga
+delete_habit_button|Ištrinti įprotį
+delete_message|Ištrinti šį įprotį? To negalima anuliuoti.
+delete_title|Ištrinti įprotį?
+description_label|Aprašas (pasirenkama)
+details_title|Išsami informacija
+difficulty_earns_easy|Uždirbate ½ monetos kiekvieną dieną, kai tai darote.
+difficulty_earns_hard|Kiekvieną dieną tai darydami uždirbate 2 monetas.
+difficulty_earns_medium|Uždirbate 1 monetą kiekvieną dieną, kai tai darote.
+difficulty_earns_very_hard|Kiekvieną dieną tai darydami uždirbate 3 monetas.
+difficulty_easy|Lengva
+difficulty_hard|Sunku
+difficulty_label|Sunkumas
+difficulty_medium|Vidutinė
+difficulty_very_hard|Labai sunku
+edit_title|Redaguoti įprotį
+empty_title|Jokių įpročių nesukurta
+entry_add|Pridėti įrašą
+every_day|Kiekvieną dieną
+every_month|Kiekvieną mėnesį
+every_n_days|Kas %d d
+every_n_months|Kas %d mėn
+every_n_weeks|Kas %d savaites
+every_n_years|Kas %d metus
+every_week|Kiekvieną savaitę
+every_year|Kiekvienais metais
+focus_calendar|Kalendorius
+focus_week|Savaitė
+formula_hint|Įprotis planuojamas tomis dienomis, kai formulė yra teisinga. Kintamieji: days, weeks, months, years (nuo grafiko nustatymo), weekday (nuo 1 pirmadienio iki 7 d. sekmadienio), day, month, year, yearday, daysleft (mėnesyje liko) ir nth (kuri tokia yra mėnesio savaitės diena). Operatoriai: + - * / %, = != < > <= >=, and, or, not. Pavyzdys: days % 3 = 0.
+formula_invalid|Šios formulės negalima perskaityti.
+goal_above_average|Daugiau nei mano vidurkis
+goal_after|Po
+goal_and|ir
+goal_any|Bet koks
+goal_at_least|Bent jau
+goal_at_most|Daugiausia
+goal_before|Prieš
+goal_below_average|Žemiau nei mano vidurkis
+goal_between|Tarp
+goal_earlier_than_average|Anksčiau nei mano vidurkis
+goal_later_than_average|Vėliau nei mano vidurkis
+icon_label|Piktograma
+keep_editing|Tęsti redagavimą
+habit_link_diary|Dienoraščio įrašas
+link_practices|Nuoroda į
+link_practices_hint|Pasirinkite, kas panaikina šį įprotį: baigta praktika ar diena, kurią rašote dienoraštyje.
+linked_practices_title|Susijusios praktikos
+load_more_button|Įkelti daugiau
+mixed_practice_label|Mišri praktika
+month_1|Sausio %d
+month_10|spalis %d
+month_11|lapkritis %d
+month_12|Gruodžio %d
+month_2|vasario %d
+month_3|kovo %d
+month_4|Balandis %d
+month_5|gegužės %d
+month_6|birželis %d
+month_7|liepos %d
+month_8|rugpjūčio %d
+month_9|rugsėjo %d
+month_by_day|Dienomis
+month_by_weekday|Darbo dieną
+month_last_day|Paskutinė mėnesio diena
+month_name_1|sausio mėn
+month_name_10|spalis
+month_name_11|lapkritis
+month_name_12|Gruodžio mėn
+month_name_2|vasario mėn
+month_name_3|kovo mėn
+month_name_4|Balandžio mėn
+month_name_5|Gegužės mėn
+month_name_6|Birželio mėn
+month_name_7|liepos mėn
+month_name_8|rugpjūčio mėn
+month_name_9|rugsėjo mėn
+name_duplicate|Šis pavadinimas jau naudojamas.
+name_required|Įveskite įpročio pavadinimą.
+new_button|+ naujas įprotis
+new_title|Naujas įprotis
+question_add|Pridėti klausimą
+question_placeholder|Klausimas, pvz. Kada pradejau valgyti?
+questions_label|Paklauskite, kai baigsite
+reminder_label|Priminti man adresu
+reminder_off|Išjungta
+reminder_title|Laikas įpročiui
+repeat_formula|Formulė
+repeat_none|Nėra nustatytų dienų
+routine_title|Tvarkaraštis ir priminimas
+schedule_custom|Paprotys
+session_total_count|Bendras skaičius %d
+shop_add_button|Pridėti
+shop_add_title|Pridėkite atlygį
+shop_balance_label|išleistų monetų
+shop_borrow_label|Skolintis iki
+shop_buy_button|Pirkti
+shop_buy_left|Monetos, likusios vėliau: %s
+shop_buy_title|Įsigyti šį atlygį?
+shop_daily_claim|pretenzija +%s
+shop_daily_claimed|Šiandien pareikšta pretenzija. Grįžk rytoj.
+shop_daily_title|Kasdienis atlygis
+shop_edit_title|Keisti atlygį
+shop_empty|Kol kas nėra apdovanojimų. Pridėkite tai, kas jums patinka, ir nurodykite kainą.
+shop_name_placeholder|Kažkas, kas jums patinka
+shop_price_label|Kaina
+shop_rewards_title|Jūsų apdovanojimai
+shop_stats_empty|Įsigykite atlygį, kad pradėtumėte pirkimo istoriją.
+shop_stats_last|Paskutinį kartą pirkta: %s
+shop_stats_month|Paskutinės 30 dienų
+shop_stats_purchases|Pirkimai
+shop_stats_spent|Išleistos monetos
+shop_stats_title|Pirkimų statistika
+shop_stats_week|Paskutinės 7 dienos
+shop_subtitle|Palepinkite save monetomis, kurias uždirba jūsų įpročiai
+span_end|Pabaiga
+span_end_now|Baigti dabar
+span_goal_any|Bet koks ilgis
+span_goal_longer|Ilgesnis nei mano vidurkis
+span_goal_shorter|Trumpesnis nei mano vidurkis
+span_mode|Priemonės pradžia ir pabaiga
+span_running|veikia
+span_start|Pradžia
+statistics_title|Statistika
+stats_all_habits|Visi įpročiai
+stats_answered|Atsakyta
+stats_answers_title|Atsakymai, paskutiniai 30 dienų
+stats_average|Vidurkis
+stats_best_hold|Geriausias laikymas
+stats_best_streak|Geriausia serija
+stats_current_streak|Dabartinė seka
+stats_daily_completions|Kasdieniai pildymai
+stats_day_plural|%d dienų
+stats_day_singular|%d diena
+stats_ended|Baigta
+stats_last_30_days|Paskutinės 30 dienų
+stats_longest|Ilgiausias
+stats_metric_trends|Matavimai, paskutiniai 30 dienų
+stats_mood_average|Vidutinė nuotaika
+stats_mood_checkins|Registracijos
+stats_mood_title|Nuotaika po praktikos
+stats_no_rounds_month|Nebuvo raundų per pastarąjį mėnesį
+stats_no_rounds_week|Paskutinę savaitę nebuvo jokių raundų
+stats_on_target|Tikslas
+stats_point_off_target|nuo tikslo: %s
+stats_point_on_target|pagal tikslą: %s
+stats_practice_time|Praktikos laikas
+stats_spans_title|Apima, paskutinės 30 dienų
+stats_started|Pradėta
+stats_time_range|Anksčiausiai – vėliausiai
+stats_total|Iš viso
+stats_total_hold|Visas sulaikymas
+stats_weekday_pattern|Savaitės dienų modelis
+stats_wim_hof_hold_rounds|Wim Hof sulaiko raundus
+tracking_check|Pažymėkite dieną
+tracking_count|Skaičiuoti iki %d
+tracking_hint|Susijusios praktikos ir skaičiavimai
+tracking_span|Nuo pradžios iki pabaigos
+tracking_title|Sekimo parinktys
+unit_hours|h
+unit_minutes|m
+unsaved_message|Išsaugoti šio įpročio pakeitimus prieš išeidami?
+unsaved_title|Neišsaugoti pakeitimai
+week_fifth|Penkta
+week_first|Pirma
+week_fourth|Ketvirta
+week_last|Paskutinis
+week_of_month_label|Mėnesio savaitė
+week_second|Antra
+week_third|Trečia
+deactivated_hint|Vilkite įprotį čia, kad jis taptų neaktyvus, arba į savo įpročius, kad vėl taptų aktyvus.
+done_count_label|%d / %d įpročiai
+guide_coins|Kiekvienas jūsų įprotis uždirba monetų, o sunkesni uždirba daugiau. Bakstelėkite parduotuvę, kad išleistumėte juos atlygiams, kuriuos išsirenkate patys!
+guide_meditation_edit|Redaguoti galite pakeisti pavadinimą, piktogramą, spalvą ir tvarkaraštį, susiejimo praktiką ir pasirinkti, ką stebėti: skaičių, laikotarpį nuo pradžios iki pabaigos ar klausimus.
+guide_meditation_session_data|Kai baigiate susietą praktiką, jos diena užsipildo savaime. Bakstelėkite užpildytą dieną bet kuriuo metu, kad pamatytumėte jos seansus ir atsakymus.
+guide_meditation_statistics|Statistika rodo, kaip jūs augate: jūsų sekų skaičius, jūsų paskutinės 30 dienų ir jūsų atsakymai, apimtis ir praktika.
+guide_meditation_views|Tai atveria įpročio istoriją savaitė po savaitės arba kaip kalendorius, todėl galite peržiūrėti ir užpildyti bet kurią dieną.
+guide_overview_grid|Kiekvienas ratas yra diena. Bakstelėkite jį, kad patikrintumėte laisvą dieną arba skaičiuotumėte, atsakytumėte į klausimus arba pradėtumėte ir baigtumėte laiko tarpą. Palieskite įprotį, kad pamatytumėte daugiau, arba vilkite jį, kad pertvarkytumėte, arba perkelkite į Neaktyvus.
+guide_overview_progress|Čia aš skaičiuoju šiandienos įpročius ir tai, kiek jų padarėte. Stebėkite, kaip baras prisipildo!
+inactive_section|Neaktyvūs įpročiai (%d)
+shop_button|Parduotuvė
+today|Šiandien
+no_sessions|Sesijų nėra
+practice_home_repetitions|%d pakartojimai
+profile_progress_title|Veikla
+results_metric_seconds|%ds
+results_rounds|%d raundai
+review_count|Skaičiavimas
+reward_icon_bubble_tea|Burbulinė arbata
+reward_icon_candle|SPA žvakė
+reward_icon_chocolate|Šokoladas
+stats_hourly_title|Veikla pagal valandą
+stats_hourly_empty|Per pastarąsias 30 dienų nebuvo įrašytas vietinis laikas.
+reward_icon_coffee|Kava / kofeinas
+reward_icon_energy_drink|Energinis gėrimas
+reward_icon_soda|Soda
+round_number_label|%d turas
+save_button|Išsaugoti
+session_count_plural|%d seansų
+session_count_singular|%d sesija
+session_resize_button|Keisti dydį
+skip_button|Praleisti
+statistics_day_offset_label|%dd
+statistics_now_label|Dabar
+sun_salutation_seconds_per_breath|%d s / kvėpavimas
+tab_habits|Įpročiai
+toggle_off|IŠJUNGTA
+toggle_on|ĮJUNGTA
+results_write_failed|Nepavyko išsaugoti pakeitimų. Bandykite dar kartą.
+links_unavailable|Susietos veiklos nepasiekiamos
+records_unavailable|Įpročių įrašai nepasiekiami
+practice_start_button|Pradėkite praktiką
+tutorial_step_progress|%d veiksmas iš %d
+entity_profile|Subjekto profilis
+entity_unavailable|Subjektas nepasiekiamas.
+entity_open_failed|Nepavyko atidaryti subjekto profilio.
+sync_unavailable|Įpročių sinchronizavimas nepasiekiamas
+start_failed|Nepavyko pradėti įpročių.
+stats_trend_keyboard|Naudokite ←/→ taškams ir ↑/↓ matavimams.
+default_reading_name|Skaityti
+default_walking_name|Pasivaikščiojimas
+default_water_name|Gerkite vandenį
+default_stretching_name|Ištempti
+resize_habit_column|Keisti įpročio stulpelio dydį

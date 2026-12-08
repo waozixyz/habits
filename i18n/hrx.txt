@@ -1,0 +1,314 @@
+guide_title|Richtlinie
+back_button|Rück
+next_button|Neekst
+done_button|Kemacht këp
+overview_title|Iwersicht
+today_label|Hayt .
+shop_title|Kexënk
+add_habit|Kewoonheet hiner lose
+name_label|Naame
+diff_easy|Eenfach
+diff_medium|Mittel
+diff_hard|Hart
+diff_very_hard|Seer xwëyer
+kind_count|Tas tëkst
+kind_yes_no|Yaa orer nee
+goal_label|Kuut wën
+goal_invalid|Tuu een richtich tsiil in xraype. Tuu xtune:minute penutse fer tsayte un lëngte.
+streak_label|xtraus
+last_30_days|Letste 30 taache
+deactivate_button|Deaktiwiire
+activate_button|Aktiwiire
+rewards_title|Peloone
+price_label|Preis
+buy_button|Kauf
+claim_button|Klaawe
+claimed_label|Klaawe
+kind_label|Sort
+add_button|.
+language_label|Xprooch
+cancel_button|Annuleere
+clear_button|Klaar
+close_button|Xlos
+delete_button|Lëse
+discard_button|Ferworf
+exercise_astral_projection|Astraal Proyektsioon
+exercise_meditation|Meditatsioon
+exercise_patterns|Atmungsmuster
+exercise_sun_salutation|Sun pesuuch
+exercise_tai_chi|Tay chi
+exercise_wim_hof|Wim Hof Atmung
+exercise_workout|7 minute training
+answer_as|Antwort wii .
+answer_no|Nee
+answer_number|Numer 1.1.
+answer_text|Te tëkst
+answer_time|Tsayt
+answer_yes|Yaa
+answer_yes_no|Yaa orer nee
+change_coins|Münze: %s » %s
+change_color|Farwe ferënert
+change_created|Kemacht
+change_deleted|Kexlos
+change_description|Ti pexraypung is keënert kep
+change_difficulty|Xwiirichkheet: %s » %s
+change_icon|Ikoon is keënert kep
+change_name|Ënert kenënt: %s » %s
+change_paused|Pause
+change_practices|Ti ferklaychungs praktike sin keënert kep .
+change_question_added|Fraach: %s
+change_question_answer|%s: antwort wii %s » %s
+change_question_goal|%s: kuut wën %s » %s
+change_question_removed|Fraach wech ketuun: %s
+change_question_words|Fraach is noch mool kexrip: %s » %s
+change_reminder|Erinerung: %s » %s
+change_resumed|Witer aan kefang
+change_schedule|Tas prokram is keënert kep
+change_span_goal|Xpant kuut wën %s » %s
+change_tracking|Fersuuchung: %s » %s
+changes_title|Ënerunge
+coins_per_occurrence|Mënze pro kexicht
+coins_signed_hint|Nekatiife wërter tuun ti mënxe ap hoole; 0 këpt khee.
+color_label|Farbe
+counter_mode|Teel modus
+counter_target|Taachlich tsiil
+create_button|Kewoonheet kreere .
+custom_coins|Persoonliche mënxe
+day_entries|Inlaatung
+day_fri|Frii
+day_mon|Moon
+day_sat|Samstach
+day_sun|Sontaach
+day_thu|Too
+day_total_count_suffix| / kans %d
+day_tue|Tis
+day_wed|Mitwoch
+default_exercise_description|Tuu ti 7 minute fom trening fërtich mache.
+default_exercise_name|Übung 1.1.
+default_meditation_description|Atmung un meditatsioon sesioons.
+default_meditation_name|Meditatsioon
+default_name_format|Kewoonheet %d
+default_yoga_description|Yoga praktis sesioons.
+default_yoga_name|Yooga
+delete_habit_button|Kewoonheet aus lëye
+delete_message|Tuu tiise kewoonheet aus lëye? Tas khan nët kemacht wëre.
+delete_title|Kewoonheet lose?
+description_label|Beschreibung (opsional)
+details_title|Details
+difficulty_earns_easy|Fertiint 1⁄2 mënx yeete taach woos tuu tas machst.
+difficulty_earns_hard|Fertiint 2 mënxe yeete taach woos tuu tas machst.
+difficulty_earns_medium|Fertiint 1 mënx yeete taach woos tuu tas machst.
+difficulty_earns_very_hard|Fertiint 3 mënxe yeete taach woos tuu tas machst.
+difficulty_easy|Eenfach
+difficulty_hard|Hart
+difficulty_label|Xwiirichkheet
+difficulty_medium|Mittel
+difficulty_very_hard|Seer xwëyer
+edit_title|Kewoonheet ënere
+empty_title|Keen kewoonheete kemacht
+entry_add|Inlaatung hiner lose
+every_day|Yeete taach .
+every_month|Yeete moonat .
+every_n_days|Yeete %d taach
+every_n_months|Yeete %d moonate
+every_n_weeks|Yeete %d woch
+every_n_years|Yeete %d yoer
+every_week|Yeete woch .
+every_year|Yeete yoer .
+focus_calendar|Tas khalëner
+focus_week|Woch
+formula_hint|Ti kewoonheet is kepleent kep uf taache woo ti formule woer sin. Variaable: days, weeks, months, years (wayl ti xprooch pextimt kep waar), weekday (Moynts 1 pis Sontaach 7), day, month, year, yearday, daysleft (links im moonat) un nth (woo soo en woch im moonat is). Operatoore: + - * / %, = != < > <= >=, and, or, not. Eksemplo: days % 3 = 0.
+formula_invalid|Tiise formul khan nët keleest wëre.
+goal_above_average|Iwer mayn tswixich
+goal_after|Noch noo
+goal_and|un .
+goal_any|Yeete
+goal_at_least|Te minste
+goal_at_most|Am mëyeste
+goal_before|Foer
+goal_below_average|Uner mayn xprooch .
+goal_between|Tswixich
+goal_earlier_than_average|Fërtich wii mayn tswixich
+goal_later_than_average|Xpeeter wii mayn tswixich
+icon_label|Ikoon
+keep_editing|Halt ti redaktsioon wayter
+habit_link_diary|Taache xraypung
+link_practices|Link fer
+link_practices_hint|Raus suuche was tiise kewoonheet wech xaft: en fërtich praksis, ore en taach woos tuu in Taache xraypst.
+linked_practices_title|Ferklaychte praktixe
+load_more_button|Layt mee
+mixed_practice_label|Mixe praksis
+month_1|Yanuar %d
+month_10|Oktooper %d
+month_11|Noofëmper %d
+month_12|Tesëmper %d
+month_2|Fepruar %d
+month_3|Mërts %d
+month_4|april %d
+month_5|Mërts %d
+month_6|Juuni %d
+month_7|Juli %d
+month_8|Augustus %d
+month_9|Septemper %d
+month_by_day|In te taache .
+month_by_weekday|In een wochtaach .
+month_last_day|Letste taach fom moonat .
+month_name_1|2019 fon yanuar.
+month_name_10|Oktooper 2019
+month_name_11|Noofëmper
+month_name_12|Tesëmper
+month_name_2|1. fepruar
+month_name_3|Mërts
+month_name_4|1 april.
+month_name_5|Mërts
+month_name_6|2019.
+month_name_7|1. yuuli
+month_name_8|2019.
+month_name_9|Septëmper
+name_duplicate|Tas naame is xon in penutsung.
+name_required|Tuu een kewoonheet naame in xraype.
+new_button|+ Nay kewoonheet
+new_title|Nay kewoonheet
+question_add|Fraach .
+question_placeholder|Een frooch, z.B. Wan hon ich aan kefang se ëse?
+questions_label|Froo wan tas fërtich is
+reminder_label|Eriner mich an
+reminder_off|Aus
+reminder_title|Tsayt fer een kewoonheet .
+repeat_formula|formule
+repeat_none|Keen fest taache .
+routine_title|Xprooch & erinerung
+schedule_custom|Kewoonheete
+session_total_count|Total numer %d
+shop_add_button|.
+shop_add_title|En loon hiner lose .
+shop_balance_label|këlt fer aus këpe
+shop_borrow_label|Leen pis 100.000.
+shop_buy_button|Kauf
+shop_buy_left|Münze woo noo kelos kep sin: %s
+shop_buy_title|Tuu tiise loon khaafe?
+shop_daily_claim|Klaawe +%s
+shop_daily_claimed|Klaawe hayt tsu taach. Komt morje tsurik.
+shop_daily_title|Taachlich peloonung .
+shop_edit_title|Ënerungs loon .
+shop_empty|Noch khee peloone. Tuu etwas woos tuu kërn host, hiner lose un këp tëm een ​​prays.
+shop_name_placeholder|Etwas woos tuu kërn host .
+shop_price_label|Preis
+shop_rewards_title|Tayn peloone .
+shop_stats_empty|En loon khaafe fer tayn khauf kexicht aan fange.
+shop_stats_last|Letste kekhaaft: %s
+shop_stats_month|Letste 30 taache
+shop_stats_purchases|Kexënk
+shop_stats_spent|Mënz aus këp
+shop_stats_title|Statistike fon te khauf
+shop_stats_week|Letste 7 taache
+shop_subtitle|Tuu tich selepst pehantele mit te mënxe woo tayn kewoonheete fertiint hon .
+span_end|Ënd
+span_end_now|Ënt xon .
+span_goal_any|Yeete lëngte
+span_goal_longer|Langer wii mayn keweenlich
+span_goal_shorter|Kürzer wii mayn tswixich .
+span_mode|Meet aanfang pis ën
+span_running|laafe
+span_start|Aanfang
+statistics_title|Statistike
+stats_all_habits|Al ti kewoonheete .
+stats_answered|Antwort
+stats_answers_title|Antworte, letste 30 taache
+stats_average|Mittel
+stats_best_hold|Tas pëste halt
+stats_best_streak|Tas pëste xtraus
+stats_current_streak|Aktueel xtreek
+stats_daily_completions|Taachliche fertiint
+stats_day_plural|%d taache
+stats_day_singular|%d taach
+stats_ended|Ënt
+stats_last_30_days|Letste 30 taache
+stats_longest|Tas lëngste
+stats_metric_trends|Meetunge, lëtste 30 taache
+stats_mood_average|Durchschnittliche stimmung
+stats_mood_checkins|Inkexpërtne
+stats_mood_title|Stimmung noo praksis
+stats_no_rounds_month|Keen runde in te letste moonate .
+stats_no_rounds_week|Keen runde in te letste woche .
+stats_on_target|Uf em zil
+stats_point_off_target|aus tas tsiil: %s
+stats_point_on_target|uf tas tsiil: %s
+stats_practice_time|Praktis tsayt .
+stats_spans_title|Xpanung, letste 30 taache
+stats_started|Aanfang
+stats_time_range|Frühste - lëtste
+stats_total|In te kans welt
+stats_total_hold|Total halt
+stats_weekday_pattern|Wochtaach muster
+stats_wim_hof_hold_rounds|Wim Hof halt runde .
+tracking_check|Markeere te taach .
+tracking_count|Teel pis %d
+tracking_hint|Ferklaychte praktixe un kexichte .
+tracking_span|Aanfang pis ën
+tracking_title|Optsioone fer noo kuke
+unit_hours|h
+unit_minutes|m
+unsaved_message|Tuu tayn ënerunge in tiise kewoonheet xraype eepst tuu fat keest?
+unsaved_title|Unkexpaartne ënerunge
+week_fifth|Fiifte
+week_first|Ëyerste
+week_fourth|Vierte
+week_last|Letste
+week_of_month_label|Woch fom moonat .
+week_second|Tsweet
+week_third|Trite
+deactivated_hint|Xlept en kewoonheet hier fer se mache tas se inaktiif is, orer uf tayn kewoonheete fer se mache tas es noch mool aktiif is.
+done_count_label|%d / %d kewoonheete kemacht
+guide_coins|Yeete kewoonheet woos tuu komplët machst, fertiint tich pisye, un ti xlimere fertiint mee. Tip te winkel fer se aus këwe uf peloone woos tuu selepst raus suuchst!
+guide_meditation_edit|In Editar, khanst tuu te naame, tas ikoon, ti farp un ti xprooch ënere, ti praktixe links, un raus suuche was tuu noo kuke khanst: een xprooch, een xpan fon aanfang pis ën, orer frooche.
+guide_meditation_session_data|Wënst tuu en linkwistik praksis fërtich machst, tuut sayn taach sich fon sich selepst fële. Tip een fol taach imer fer sayn sesioons un antworte se siin.
+guide_meditation_statistics|Ti xtatistike tsayche wii tuu wakst: tayn xtreeme, tayn letste 30 taache, un was tayn antworte, xpanung un praktike sich samele.
+guide_meditation_views|Tas macht ti kexicht fon te kewoonheet uf, woch noo woch ore als khalëner, tas tuu tich tsurik kuke khanst un yeete taach fële khanst.
+guide_overview_grid|Yeete krupe is en taach. Tip uf tas fer te taach fray se siin, orer fer se tënke, frooche antworte orer een tsayt aan fange un ënere. Tip een kewoonheet fer mee se wise, orer xrayp se fer tas noch mool se xraype orer fer tas Inaktiif se xtele.
+guide_overview_progress|Hier hale ich ti hayt tsu taach kewoonheete un wii fiil tuu kemach host. Kuk ti baar uf fële wii tuu keest!
+inactive_section|Inaktiiwe kewoonheete (%d)
+shop_button|Kexënk
+today|Hayt .
+no_sessions|Keen sesioons .
+practice_home_repetitions|%d noch mool
+profile_progress_title|Aktiwiteet
+results_metric_seconds|%d
+results_rounds|%d runde
+review_count|Tas tëkst
+reward_icon_bubble_tea|Blase tee
+reward_icon_candle|Spa-kerze
+reward_icon_chocolate|Xokolaate xtek
+stats_hourly_title|Aktiwiteet noo xtun
+stats_hourly_empty|Keweenliche tsayte sin in te letste 30 taache kexrip kep.
+reward_icon_coffee|Kafi / kofein
+reward_icon_energy_drink|Enerjii ketrënk
+reward_icon_soda|Soda
+round_number_label|Runde %d
+save_button|Repareere
+session_count_plural|%d sesioons
+session_count_singular|%d sesioon
+session_resize_button|Ënerung
+skip_button|Xprëche
+statistics_day_offset_label|%dd
+statistics_now_label|Yets
+sun_salutation_seconds_per_breath|%d s / atem
+tab_habits|Kewoonheete
+toggle_off|AUS
+toggle_on|AN
+results_write_failed|Konnt nët ënerunge xpaare. Tuu khanst noch mool proope.
+links_unavailable|Ti ferklaychte aktiwiteete sin nët disponibel .
+records_unavailable|Kewoonheete xrifte sin nët disponibel .
+practice_start_button|Aanfangs praksis
+tutorial_step_progress|Xrit %d fon %d
+entity_profile|Entiteet profiil
+entity_unavailable|Entiteet is nët disponibel.
+entity_open_failed|Konnt net te Entiteet profiil uf mache.
+sync_unavailable|Kewoonheet sinkronisatsioon is nët disponibel
+start_failed|Konnt net aanfange Kewoonheete.
+stats_trend_keyboard|Tuu ←/→ fer ti phunkte penutse un ↑/↓ fer ti meechlichkheete.
+default_reading_name|Lees
+default_walking_name|Wanderung
+default_water_name|Trink waser .
+default_stretching_name|Xtreek
+resize_habit_column|Kewoonheet kolone ënere

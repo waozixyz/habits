@@ -1,0 +1,314 @@
+guide_title|ಮಾರ್ಗದರ್ಶಿ
+back_button|ಹಿಂದೆ
+next_button|ಮುಂದೆ
+done_button|ಮುಗಿದಿದೆ
+overview_title|ಅವಲೋಕನ
+today_label|ಇಂದು
+shop_title|ಅಂಗಡಿ
+add_habit|ಅಭ್ಯಾಸವನ್ನು ಸೇರಿಸಿ
+name_label|ಹೆಸರು
+diff_easy|ಸುಲಭ
+diff_medium|ಮಧ್ಯಮ
+diff_hard|ಹಾರ್ಡ್
+diff_very_hard|ತುಂಬಾ ಕಷ್ಟ
+kind_count|ಎಣಿಕೆ
+kind_yes_no|ಹೌದು ಅಥವಾ ಇಲ್ಲ
+goal_label|ಯಾವಾಗ ಒಳ್ಳೆಯದು
+goal_invalid|ಮಾನ್ಯವಾದ ಗುರಿಯನ್ನು ನಮೂದಿಸಿ. ಸಮಯ ಮತ್ತು ಉದ್ದಗಳಿಗಾಗಿ ಗಂಟೆಗಳು: ನಿಮಿಷಗಳನ್ನು ಬಳಸಿ.
+streak_label|ಸ್ಟ್ರೀಕ್
+last_30_days|ಕಳೆದ 30 ದಿನಗಳು
+deactivate_button|ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ
+activate_button|ಸಕ್ರಿಯಗೊಳಿಸಿ
+rewards_title|ಬಹುಮಾನಗಳು
+price_label|ಬೆಲೆ
+buy_button|ಖರೀದಿಸಿ
+claim_button|ಹಕ್ಕು
+claimed_label|ಕ್ಲೈಮ್ ಮಾಡಲಾಗಿದೆ
+kind_label|ರೀತಿಯ
+add_button|ಸೇರಿಸಿ
+language_label|ಭಾಷೆ
+cancel_button|ರದ್ದು
+clear_button|ತೆರವುಗೊಳಿಸಿ
+close_button|ಮುಚ್ಚಿ
+delete_button|ಅಳಿಸಿ
+discard_button|ತ್ಯಜಿಸಿ
+exercise_astral_projection|ಆಸ್ಟ್ರಲ್ ಪ್ರೊಜೆಕ್ಷನ್
+exercise_meditation|ಧ್ಯಾನ
+exercise_patterns|ಉಸಿರಾಟದ ಮಾದರಿಗಳು
+exercise_sun_salutation|ಸೂರ್ಯ ನಮಸ್ಕಾರ
+exercise_tai_chi|ತೈ ಚಿ
+exercise_wim_hof|ವಿಮ್ ಹಾಫ್ ಉಸಿರಾಟ
+exercise_workout|7-ನಿಮಿಷದ ತಾಲೀಮು
+answer_as|ಉತ್ತರ
+answer_no|ಸಂ
+answer_number|ಸಂಖ್ಯೆ
+answer_text|ಪಠ್ಯ
+answer_time|ಸಮಯ
+answer_yes|ಹೌದು
+answer_yes_no|ಹೌದು ಅಥವಾ ಇಲ್ಲ
+change_coins|ನಾಣ್ಯಗಳು: %s » %s
+change_color|ಬಣ್ಣ ಬದಲಾಗಿದೆ
+change_created|ರಚಿಸಲಾಗಿದೆ
+change_deleted|ಅಳಿಸಲಾಗಿದೆ
+change_description|ವಿವರಣೆ ಬದಲಾಗಿದೆ
+change_difficulty|ತೊಂದರೆ: %s » %s
+change_icon|ಐಕಾನ್ ಬದಲಾಗಿದೆ
+change_name|ಮರುಹೆಸರಿಸಲಾಗಿದೆ: %s » %s
+change_paused|ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ
+change_practices|ಲಿಂಕ್ಡ್ ಅಭ್ಯಾಸಗಳು ಬದಲಾಗಿದೆ
+change_question_added|ಪ್ರಶ್ನೆಯನ್ನು ಸೇರಿಸಲಾಗಿದೆ: %s
+change_question_answer|%s: %s » %s ಎಂದು ಉತ್ತರಿಸಿ
+change_question_goal|%s: ಉತ್ತಮವಾದಾಗ %s » %s
+change_question_removed|ಪ್ರಶ್ನೆಯನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ: %s
+change_question_words|ಪ್ರಶ್ನೆಯನ್ನು ಮರುರೂಪಿಸಲಾಗಿದೆ: %s » %s
+change_reminder|ಜ್ಞಾಪನೆ: %s » %s
+change_resumed|ಪುನರಾರಂಭಿಸಲಾಗಿದೆ
+change_schedule|ವೇಳಾಪಟ್ಟಿಯನ್ನು ಬದಲಾಯಿಸಲಾಗಿದೆ
+change_span_goal|%s » %s ಆಗ ಚೆನ್ನಾಗಿ ವ್ಯಾಪಿಸುತ್ತದೆ
+change_tracking|ಟ್ರ್ಯಾಕಿಂಗ್: %s » %s
+changes_title|ಬದಲಾವಣೆಗಳು ಪ್ರತಿ ಘಟನೆಗೆ
+coins_per_occurrence|ನಾಣ್ಯಗಳು
+coins_signed_hint|ಋಣಾತ್ಮಕ ಮೌಲ್ಯಗಳು ನಾಣ್ಯಗಳನ್ನು ಕಡಿತಗೊಳಿಸುತ್ತವೆ; 0 ಯಾವುದನ್ನೂ ನೀಡುವುದಿಲ್ಲ.
+color_label|ಬಣ್ಣ
+counter_mode|ಕೌಂಟರ್ ಮೋಡ್
+counter_target|ದೈನಂದಿನ ಗುರಿ
+create_button|ಅಭ್ಯಾಸವನ್ನು ರಚಿಸಿ
+custom_coins|ಕಸ್ಟಮ್ ನಾಣ್ಯಗಳು
+day_entries|ನಮೂದುಗಳು
+day_fri|ಶುಕ್ರ
+day_mon|ಸೋಮ
+day_sat|ಶನಿ
+day_sun|ಸೂರ್ಯ
+day_thu|ಗುರು
+day_total_count_suffix| / ಒಟ್ಟು %d
+day_tue|ಮಂಗಳ
+day_wed|ಬುಧವಾರ
+default_exercise_description|7 ನಿಮಿಷಗಳ ತಾಲೀಮು ಪೂರ್ಣಗೊಳಿಸಿ.
+default_exercise_name|ವ್ಯಾಯಾಮ
+default_meditation_description|ಉಸಿರಾಟ ಮತ್ತು ಧ್ಯಾನ ಅವಧಿಗಳು.
+default_meditation_name|ಧ್ಯಾನ
+default_name_format|ಅಭ್ಯಾಸ %d
+default_yoga_description|ಯೋಗ ಅಭ್ಯಾಸ ಅವಧಿಗಳು.
+default_yoga_name|ಯೋಗ
+delete_habit_button|ಅಭ್ಯಾಸವನ್ನು ಅಳಿಸಿ
+delete_message|ಈ ಅಭ್ಯಾಸವನ್ನು ಅಳಿಸುವುದೇ? ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗುವುದಿಲ್ಲ.
+delete_title|ಅಭ್ಯಾಸವನ್ನು ಅಳಿಸುವುದೇ?
+description_label|ವಿವರಣೆ (ಐಚ್ಛಿಕ)
+details_title|ವಿವರಗಳು
+difficulty_earns_easy|ನೀವು ಮಾಡುವ ಪ್ರತಿ ದಿನವೂ ½ ನಾಣ್ಯ ಗಳಿಸುತ್ತದೆ.
+difficulty_earns_hard|ನೀವು ಮಾಡುವ ಪ್ರತಿ ದಿನ 2 ನಾಣ್ಯಗಳನ್ನು ಗಳಿಸುತ್ತದೆ.
+difficulty_earns_medium|ನೀವು ಪ್ರತಿ ದಿನ 1 ನಾಣ್ಯವನ್ನು ಗಳಿಸುತ್ತೀರಿ.
+difficulty_earns_very_hard|ನೀವು ಅದನ್ನು ಮಾಡುವ ಪ್ರತಿ ದಿನ 3 ನಾಣ್ಯಗಳನ್ನು ಗಳಿಸುತ್ತದೆ.
+difficulty_easy|ಸುಲಭ
+difficulty_hard|ಹಾರ್ಡ್
+difficulty_label|ತೊಂದರೆ
+difficulty_medium|ಮಧ್ಯಮ
+difficulty_very_hard|ತುಂಬಾ ಕಷ್ಟ
+edit_title|ಎಡಿಟ್ ಅಭ್ಯಾಸ
+empty_title|ಯಾವುದೇ ಅಭ್ಯಾಸಗಳನ್ನು ರಚಿಸಲಾಗಿಲ್ಲ
+entry_add|ನಮೂದನ್ನು ಸೇರಿಸಿ
+every_day|ಪ್ರತಿದಿನ
+every_month|ಪ್ರತಿ ತಿಂಗಳು
+every_n_days|ಪ್ರತಿ %d ದಿನಗಳು
+every_n_months|ಪ್ರತಿ %d ತಿಂಗಳುಗಳು
+every_n_weeks|ಪ್ರತಿ %d ವಾರಗಳು
+every_n_years|ಪ್ರತಿ %d ವರ್ಷಗಳು
+every_week|ಪ್ರತಿ ವಾರ
+every_year|ಪ್ರತಿ ವರ್ಷ
+focus_calendar|ಕ್ಯಾಲೆಂಡರ್
+focus_week|ವಾರ
+formula_hint|ಸೂತ್ರವು ನಿಜವಾಗಿರುವ ದಿನಗಳಲ್ಲಿ ಅಭ್ಯಾಸವನ್ನು ಯೋಜಿಸಲಾಗಿದೆ. ಅಸ್ಥಿರಗಳು: days, weeks, months, years (ವೇಳಾಪಟ್ಟಿಯನ್ನು ಹೊಂದಿಸಿದಾಗಿನಿಂದ), weekday (ಸೋಮವಾರ 1 ರಿಂದ ಭಾನುವಾರ 7), day, month, year, yearday, daysleft (ತಿಂಗಳಲ್ಲಿ ಉಳಿದಿದೆ) ಮತ್ತು nth (ತಿಂಗಳಲ್ಲಿ ಅಂತಹ ವಾರದ ದಿನ). ನಿರ್ವಾಹಕರು: + - * / %, = != < > <= >=, and, or, not. ಉದಾಹರಣೆ: days % 3 = 0.
+formula_invalid|ಈ ಸೂತ್ರವನ್ನು ಓದಲಾಗುವುದಿಲ್ಲ.
+goal_above_average|ನನ್ನ ಸರಾಸರಿಗಿಂತ ಹೆಚ್ಚು
+goal_after|ನಂತರ
+goal_and|ಮತ್ತು
+goal_any|ಯಾವುದಾದರೂ
+goal_at_least|ಕನಿಷ್ಠ
+goal_at_most|ಹೆಚ್ಚೆಂದರೆ
+goal_before|ಮೊದಲು
+goal_below_average|ನನ್ನ ಸರಾಸರಿಗಿಂತ ಕಡಿಮೆ
+goal_between|ನಡುವೆ
+goal_earlier_than_average|ನನ್ನ ಸರಾಸರಿಗಿಂತ ಹಿಂದಿನದು
+goal_later_than_average|ನನ್ನ ಸರಾಸರಿಗಿಂತ ನಂತರ
+icon_label|ಐಕಾನ್
+keep_editing|ಸಂಪಾದನೆಯನ್ನು ಮುಂದುವರಿಸಿ
+habit_link_diary|ಡೈರಿ ನಮೂದು
+link_practices|ಲಿಂಕ್
+link_practices_hint|ಈ ಅಭ್ಯಾಸವನ್ನು ಯಾವುದು ಪರಿಶೀಲಿಸುತ್ತದೆ ಎಂಬುದನ್ನು ಆಯ್ಕೆಮಾಡಿ: ಮುಗಿದ ಅಭ್ಯಾಸ, ಅಥವಾ ನೀವು ಡೈರಿಯಲ್ಲಿ ಬರೆಯುವ ದಿನ.
+linked_practices_title|ಲಿಂಕ್ಡ್ ಅಭ್ಯಾಸಗಳು
+load_more_button|ಹೆಚ್ಚು ಲೋಡ್ ಮಾಡಿ
+mixed_practice_label|ಮಿಶ್ರ ಅಭ್ಯಾಸ
+month_1|ಜನವರಿ %d
+month_10|ಅಕ್ಟೋಬರ್ %d
+month_11|ನವೆಂಬರ್ %d
+month_12|ಡಿಸೆಂಬರ್ %d
+month_2|ಫೆಬ್ರವರಿ %d
+month_3|ಮಾರ್ಚ್ %d
+month_4|ಏಪ್ರಿಲ್ %d
+month_5|ಮೇ %d
+month_6|ಜೂನ್ %d
+month_7|ಜುಲೈ %d
+month_8|ಆಗಸ್ಟ್ %d
+month_9|ಸೆಪ್ಟೆಂಬರ್ %d
+month_by_day|ದಿನಗಳಲ್ಲಿ
+month_by_weekday|ವಾರದ ದಿನದಂದು
+month_last_day|ತಿಂಗಳ ಕೊನೆಯ ದಿನ
+month_name_1|ಜನವರಿ
+month_name_10|ಅಕ್ಟೋಬರ್
+month_name_11|ನವೆಂಬರ್
+month_name_12|ಡಿಸೆಂಬರ್
+month_name_2|ಫೆಬ್ರವರಿ
+month_name_3|ಮಾರ್ಚ್
+month_name_4|ಏಪ್ರಿಲ್
+month_name_5|ಮೇ
+month_name_6|ಜೂನ್
+month_name_7|ಜುಲೈ
+month_name_8|ಆಗಸ್ಟ್
+month_name_9|ಸೆಪ್ಟೆಂಬರ್
+name_duplicate|ಈ ಹೆಸರು ಈಗಾಗಲೇ ಬಳಕೆಯಲ್ಲಿದೆ.
+name_required|ಅಭ್ಯಾಸದ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.
+new_button|+ ಹೊಸ ಅಭ್ಯಾಸ
+new_title|ಹೊಸ ಅಭ್ಯಾಸ
+question_add|ಪ್ರಶ್ನೆಯನ್ನು ಸೇರಿಸಿ
+question_placeholder|ಒಂದು ಪ್ರಶ್ನೆ, ಉದಾ. ನಾನು ಯಾವಾಗ ತಿನ್ನಲು ಪ್ರಾರಂಭಿಸಿದೆ?
+questions_label|ಮಾಡಿದಾಗ ಕೇಳಿ
+reminder_label|ಇಲ್ಲಿ ನನಗೆ ನೆನಪಿಸಿ
+reminder_off|ಆಫ್
+reminder_title|ಅಭ್ಯಾಸಕ್ಕಾಗಿ ಸಮಯ
+repeat_formula|ಫಾರ್ಮುಲಾ
+repeat_none|ಯಾವುದೇ ನಿಗದಿತ ದಿನಗಳಿಲ್ಲ
+routine_title|ವೇಳಾಪಟ್ಟಿ ಮತ್ತು ಜ್ಞಾಪನೆ
+schedule_custom|ಕಸ್ಟಮ್
+session_total_count|ಒಟ್ಟು ಎಣಿಕೆ %d
+shop_add_button|ಸೇರಿಸಿ
+shop_add_title|ಬಹುಮಾನವನ್ನು ಸೇರಿಸಿ ಖರ್ಚು ಮಾಡಲು
+shop_balance_label|ನಾಣ್ಯಗಳು
+shop_borrow_label|ವರೆಗೆ ಎರವಲು ಪಡೆಯಿರಿ
+shop_buy_button|ಖರೀದಿಸಿ
+shop_buy_left|ನಾಣ್ಯಗಳು ನಂತರ ಉಳಿದಿವೆ: %s
+shop_buy_title|ಈ ಬಹುಮಾನವನ್ನು ಖರೀದಿಸುವುದೇ?
+shop_daily_claim|ಹಕ್ಕು +%s
+shop_daily_claimed|ಇಂದು ಕ್ಲೈಮ್ ಮಾಡಲಾಗಿದೆ. ನಾಳೆ ಬನ್ನಿ.
+shop_daily_title|ದೈನಂದಿನ ಬಹುಮಾನ
+shop_edit_title|ಬಹುಮಾನವನ್ನು ಬದಲಾಯಿಸಿ
+shop_empty|ಇನ್ನೂ ಯಾವುದೇ ಬಹುಮಾನಗಳಿಲ್ಲ. ನೀವು ಆನಂದಿಸುವ ಯಾವುದನ್ನಾದರೂ ಸೇರಿಸಿ ಮತ್ತು ಅದಕ್ಕೆ ಬೆಲೆ ನೀಡಿ.
+shop_name_placeholder|ನೀವು ಆನಂದಿಸುವ ವಿಷಯ
+shop_price_label|ಬೆಲೆ
+shop_rewards_title|ನಿಮ್ಮ ಬಹುಮಾನಗಳು
+shop_stats_empty|ನಿಮ್ಮ ಖರೀದಿ ಇತಿಹಾಸವನ್ನು ಪ್ರಾರಂಭಿಸಲು ಬಹುಮಾನವನ್ನು ಖರೀದಿಸಿ.
+shop_stats_last|ಕೊನೆಯದಾಗಿ ಖರೀದಿಸಿದ್ದು: %s
+shop_stats_month|ಕಳೆದ 30 ದಿನಗಳು
+shop_stats_purchases|ಖರೀದಿಗಳು
+shop_stats_spent|ನಾಣ್ಯಗಳನ್ನು ಖರ್ಚು ಮಾಡಲಾಗಿದೆ
+shop_stats_title|ಖರೀದಿ ಅಂಕಿಅಂಶಗಳು
+shop_stats_week|ಕಳೆದ 7 ದಿನಗಳು
+shop_subtitle|ನಿಮ್ಮ ಅಭ್ಯಾಸಗಳು ಗಳಿಸುವ ನಾಣ್ಯಗಳೊಂದಿಗೆ ನೀವೇ ಚಿಕಿತ್ಸೆ ಮಾಡಿಕೊಳ್ಳಿ
+span_end|ಅಂತ್ಯ
+span_end_now|ಈಗ ಮುಕ್ತಾಯ
+span_goal_any|ಯಾವುದೇ ಉದ್ದ
+span_goal_longer|ನನ್ನ ಸರಾಸರಿಗಿಂತ ಉದ್ದವಾಗಿದೆ
+span_goal_shorter|ನನ್ನ ಸರಾಸರಿಗಿಂತ ಚಿಕ್ಕದಾಗಿದೆ
+span_mode|ಪ್ರಾರಂಭದಿಂದ ಅಂತ್ಯಕ್ಕೆ ಅಳೆಯಿರಿ
+span_running|ಚಾಲನೆಯಲ್ಲಿದೆ
+span_start|ಪ್ರಾರಂಭ
+statistics_title|ಅಂಕಿಅಂಶಗಳು
+stats_all_habits|ಎಲ್ಲಾ ಅಭ್ಯಾಸಗಳು
+stats_answered|ಉತ್ತರಿಸಲಾಗಿದೆ
+stats_answers_title|ಉತ್ತರಗಳು, ಕಳೆದ 30 ದಿನಗಳು
+stats_average|ಸರಾಸರಿ
+stats_best_hold|ಅತ್ಯುತ್ತಮ ಹಿಡಿತ
+stats_best_streak|ಅತ್ಯುತ್ತಮ ಸ್ಟ್ರೀಕ್
+stats_current_streak|ಪ್ರಸ್ತುತ ಸ್ಟ್ರೀಕ್
+stats_daily_completions|ದೈನಂದಿನ ಪೂರ್ಣಗೊಳಿಸುವಿಕೆಗಳು
+stats_day_plural|%d ದಿನಗಳು
+stats_day_singular|%d ದಿನ
+stats_ended|ಕೊನೆಗೊಂಡಿದೆ
+stats_last_30_days|ಕಳೆದ 30 ದಿನಗಳು
+stats_longest|ಉದ್ದವಾಗಿದೆ
+stats_metric_trends|ಅಳತೆಗಳು, ಕಳೆದ 30 ದಿನಗಳು
+stats_mood_average|ಸರಾಸರಿ ಮನಸ್ಥಿತಿ
+stats_mood_checkins|ಚೆಕ್-ಇನ್‌ಗಳು
+stats_mood_title|ಅಭ್ಯಾಸದ ನಂತರ ಮೂಡ್
+stats_no_rounds_month|ಕಳೆದ ತಿಂಗಳಲ್ಲಿ ಯಾವುದೇ ಸುತ್ತುಗಳಿಲ್ಲ
+stats_no_rounds_week|ಕಳೆದ ವಾರದಲ್ಲಿ ಯಾವುದೇ ಸುತ್ತುಗಳಿಲ್ಲ
+stats_on_target|ಗುರಿಯಲ್ಲಿ
+stats_point_off_target|ಆಫ್ ಗುರಿ: %s ಗುರಿಯಲ್ಲಿ
+stats_point_on_target|: %s
+stats_practice_time|ಅಭ್ಯಾಸದ ಸಮಯ
+stats_spans_title|ವ್ಯಾಪ್ತಿ, ಕಳೆದ 30 ದಿನಗಳು
+stats_started|ಪ್ರಾರಂಭಿಸಲಾಗಿದೆ
+stats_time_range|ಆರಂಭಿಕ - ಇತ್ತೀಚಿನ
+stats_total|ಒಟ್ಟು
+stats_total_hold|ಒಟ್ಟು ಹಿಡಿತ
+stats_weekday_pattern|ವಾರದ ದಿನದ ಮಾದರಿ
+stats_wim_hof_hold_rounds|ವಿಮ್ ಹಾಫ್ ಹೋಲ್ಡ್ ಸುತ್ತುಗಳು
+tracking_check|ದಿನವನ್ನು ಗುರುತಿಸಿ
+tracking_count|%d ಗೆ ಎಣಿಕೆ
+tracking_hint|ಲಿಂಕ್ಡ್ ಅಭ್ಯಾಸಗಳು ಮತ್ತು ಎಣಿಕೆಗಳು
+tracking_span|ಪ್ರಾರಂಭದಿಂದ ಅಂತ್ಯಕ್ಕೆ
+tracking_title|ಟ್ರ್ಯಾಕಿಂಗ್ ಆಯ್ಕೆಗಳು
+unit_hours|ಗಂ
+unit_minutes|ಮೀ
+unsaved_message|ತೊರೆಯುವ ಮೊದಲು ಈ ಅಭ್ಯಾಸಕ್ಕೆ ನಿಮ್ಮ ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸುವುದೇ?
+unsaved_title|ಉಳಿಸದ ಬದಲಾವಣೆಗಳು
+week_fifth|ಐದನೇ
+week_first|ಮೊದಲ
+week_fourth|ನಾಲ್ಕನೇ
+week_last|ಕೊನೆಯದು
+week_of_month_label|ತಿಂಗಳ ವಾರ
+week_second|ಎರಡನೇ
+week_third|ಮೂರನೇ
+deactivated_hint|ಅದನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲು ಅಭ್ಯಾಸವನ್ನು ಇಲ್ಲಿಗೆ ಎಳೆಯಿರಿ ಅಥವಾ ಅದನ್ನು ಮತ್ತೆ ಸಕ್ರಿಯಗೊಳಿಸಲು ನಿಮ್ಮ ಅಭ್ಯಾಸಗಳಿಗೆ ಎಳೆಯಿರಿ.
+done_count_label|%d / %d ಅಭ್ಯಾಸಗಳನ್ನು ಮಾಡಲಾಗಿದೆ
+guide_coins|ನೀವು ಪೂರ್ಣಗೊಳಿಸುವ ಪ್ರತಿಯೊಂದು ಅಭ್ಯಾಸವು ನಿಮಗೆ ನಾಣ್ಯಗಳನ್ನು ಗಳಿಸುತ್ತದೆ ಮತ್ತು ಕಠಿಣವಾದವುಗಳು ಹೆಚ್ಚು ಗಳಿಸುತ್ತವೆ. ನೀವೇ ಆಯ್ಕೆ ಮಾಡಿಕೊಳ್ಳುವ ಬಹುಮಾನಗಳಿಗಾಗಿ ಅವುಗಳನ್ನು ಖರ್ಚು ಮಾಡಲು ಅಂಗಡಿಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ!
+guide_meditation_edit|ಸಂಪಾದನೆಯಲ್ಲಿ, ನೀವು ಹೆಸರು, ಐಕಾನ್, ಬಣ್ಣ ಮತ್ತು ವೇಳಾಪಟ್ಟಿ, ಲಿಂಕ್ ಅಭ್ಯಾಸಗಳನ್ನು ಬದಲಾಯಿಸಬಹುದು ಮತ್ತು ಯಾವುದನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಬೇಕೆಂದು ಆಯ್ಕೆ ಮಾಡಬಹುದು: ಎಣಿಕೆ, ಪ್ರಾರಂಭದಿಂದ ಅಂತ್ಯದವರೆಗೆ ಅಥವಾ ಪ್ರಶ್ನೆಗಳು.
+guide_meditation_session_data|ನೀವು ಲಿಂಕ್ ಮಾಡಲಾದ ಅಭ್ಯಾಸವನ್ನು ಪೂರ್ಣಗೊಳಿಸಿದಾಗ, ಅದರ ದಿನವು ತಾನಾಗಿಯೇ ತುಂಬುತ್ತದೆ. ಅದರ ಸೆಷನ್‌ಗಳು ಮತ್ತು ಉತ್ತರಗಳನ್ನು ನೋಡಲು ಯಾವಾಗ ಬೇಕಾದರೂ ತುಂಬಿದ ದಿನವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.
+guide_meditation_statistics|ಅಂಕಿಅಂಶಗಳು ನೀವು ಹೇಗೆ ಬೆಳೆಯುತ್ತಿರುವಿರಿ ಎಂಬುದನ್ನು ತೋರಿಸುತ್ತದೆ: ನಿಮ್ಮ ಗೆರೆಗಳು, ನಿಮ್ಮ ಕೊನೆಯ 30 ದಿನಗಳು ಮತ್ತು ನಿಮ್ಮ ಉತ್ತರಗಳು, ವ್ಯಾಪ್ತಿಗಳು ಮತ್ತು ಅಭ್ಯಾಸಗಳು ಏನನ್ನು ಸೇರಿಸುತ್ತವೆ.
+guide_meditation_views|ಇದು ಅಭ್ಯಾಸದ ಇತಿಹಾಸವನ್ನು ವಾರದಿಂದ ವಾರಕ್ಕೆ ಅಥವಾ ಕ್ಯಾಲೆಂಡರ್‌ನಂತೆ ತೆರೆಯುತ್ತದೆ, ಆದ್ದರಿಂದ ನೀವು ಹಿಂತಿರುಗಿ ನೋಡಬಹುದು ಮತ್ತು ಯಾವುದೇ ದಿನವನ್ನು ಭರ್ತಿ ಮಾಡಬಹುದು.
+guide_overview_grid|ಪ್ರತಿ ವೃತ್ತವು ಒಂದು ದಿನವಾಗಿದೆ. ದಿನದ ರಜೆಯನ್ನು ಪರಿಶೀಲಿಸಲು ಅಥವಾ ಎಣಿಸಲು, ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಲು ಅಥವಾ ಅವಧಿಯನ್ನು ಪ್ರಾರಂಭಿಸಲು ಮತ್ತು ಅಂತ್ಯಗೊಳಿಸಲು ಅದನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ. ಹೆಚ್ಚಿನದಕ್ಕಾಗಿ ಅಭ್ಯಾಸವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ ಅಥವಾ ಅದನ್ನು ಮರುಕ್ರಮಗೊಳಿಸಲು ಅಥವಾ ನಿಷ್ಕ್ರಿಯಕ್ಕೆ ಸರಿಸಲು ಅದನ್ನು ಎಳೆಯಿರಿ.
+guide_overview_progress|ಇಲ್ಲಿ ನಾನು ಇಂದಿನ ಅಭ್ಯಾಸಗಳನ್ನು ಮತ್ತು ನೀವು ಎಷ್ಟು ಮಾಡಿದ್ದೀರಿ ಎಂದು ಲೆಕ್ಕ ಹಾಕುತ್ತೇನೆ. ನೀವು ಹೋಗುತ್ತಿರುವಾಗ ಬಾರ್ ಭರ್ತಿಯಾಗುವುದನ್ನು ವೀಕ್ಷಿಸಿ!
+inactive_section|ನಿಷ್ಕ್ರಿಯ ಅಭ್ಯಾಸಗಳು (%d)
+shop_button|ಅಂಗಡಿ
+today|ಇಂದು
+no_sessions|ಯಾವುದೇ ಸೆಷನ್‌ಗಳಿಲ್ಲ
+practice_home_repetitions|%d ಪ್ರತಿನಿಧಿಗಳು
+profile_progress_title|ಚಟುವಟಿಕೆ
+results_metric_seconds|%ds
+results_rounds|%d ಸುತ್ತುಗಳು
+review_count|ಎಣಿಕೆ
+reward_icon_bubble_tea|ಬಬಲ್ ಟೀ
+reward_icon_candle|ಸ್ಪಾ ಮೇಣದಬತ್ತಿ
+reward_icon_chocolate|ಚಾಕೊಲೇಟ್ ಬಾರ್
+stats_hourly_title|ಗಂಟೆಗೆ ಚಟುವಟಿಕೆ
+stats_hourly_empty|ಕಳೆದ 30 ದಿನಗಳಲ್ಲಿ ಯಾವುದೇ ಸ್ಥಳೀಯ ಸಮಯಗಳನ್ನು ದಾಖಲಿಸಲಾಗಿಲ್ಲ.
+reward_icon_coffee|ಕಾಫಿ / ಕೆಫೀನ್
+reward_icon_energy_drink|ಶಕ್ತಿ ಪಾನೀಯ
+reward_icon_soda|ಸೋಡಾ
+round_number_label|ರೌಂಡ್ %d
+save_button|ಉಳಿಸಿ
+session_count_plural|%d ಅವಧಿಗಳು
+session_count_singular|%d ಸೆಷನ್
+session_resize_button|ಮರುಗಾತ್ರಗೊಳಿಸಿ
+skip_button|ಬಿಟ್ಟುಬಿಡಿ
+statistics_day_offset_label|%dd
+statistics_now_label|ಈಗ
+sun_salutation_seconds_per_breath|%d ಸೆ / ಉಸಿರು
+tab_habits|ಅಭ್ಯಾಸಗಳು
+toggle_off|ಆಫ್
+toggle_on|ಆನ್
+results_write_failed|ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.
+links_unavailable|ಲಿಂಕ್ ಮಾಡಲಾದ ಚಟುವಟಿಕೆಗಳು ಲಭ್ಯವಿಲ್ಲ
+records_unavailable|ಅಭ್ಯಾಸ ದಾಖಲೆಗಳು ಲಭ್ಯವಿಲ್ಲ
+practice_start_button|ಅಭ್ಯಾಸವನ್ನು ಪ್ರಾರಂಭಿಸಿ
+tutorial_step_progress|ಹಂತ %d ರಲ್ಲಿ %d
+entity_profile|ಘಟಕದ ಪ್ರೊಫೈಲ್
+entity_unavailable|ಘಟಕವು ಲಭ್ಯವಿಲ್ಲ.
+entity_open_failed|ಘಟಕದ ಪ್ರೊಫೈಲ್ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.
+sync_unavailable|ಅಭ್ಯಾಸ ಸಿಂಕ್ ಲಭ್ಯವಿಲ್ಲ
+start_failed|ಅಭ್ಯಾಸಗಳನ್ನು ಪ್ರಾರಂಭಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.
+stats_trend_keyboard|ಅಂಕಗಳಿಗಾಗಿ ←/→ ಮತ್ತು ಅಳತೆಗಳಿಗಾಗಿ ↑/↓ ಬಳಸಿ.
+default_reading_name|ಓದಿ
+default_walking_name|ನಡಿಗೆ
+default_water_name|ನೀರು ಕುಡಿಯಿರಿ
+default_stretching_name|ಸ್ಟ್ರೆಚ್
+resize_habit_column|ಅಭ್ಯಾಸ ಕಾಲಮ್ ಅನ್ನು ಮರುಗಾತ್ರಗೊಳಿಸಿ

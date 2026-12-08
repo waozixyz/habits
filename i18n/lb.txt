@@ -1,0 +1,314 @@
+guide_title|Guide
+back_button|Zréck
+next_button|nächst
+done_button|fäerdeg
+overview_title|Iwwersiicht
+today_label|Haut
+shop_title|Buttek
+add_habit|Gewunnecht addéieren
+name_label|Numm
+diff_easy|Einfach
+diff_medium|Mëttel
+diff_hard|Hard
+diff_very_hard|Ganz schwéier
+kind_count|Grof
+kind_yes_no|Jo oder Nee
+goal_label|Gutt wann
+goal_invalid|Gitt e valabelt Zil. Benotzt Stonnen: Minutten fir Zäiten a Längt.
+streak_label|Sträif
+last_30_days|lescht 30 Deeg
+deactivate_button|Deaktivéieren
+activate_button|Aktivéieren
+rewards_title|Belounungen
+price_label|Präis
+buy_button|Kafen
+claim_button|Fuerderung
+claimed_label|Fuerderung
+kind_label|Art
+add_button|Add
+language_label|Sprooch
+cancel_button|Ofbriechen
+clear_button|Kloer
+close_button|Zoumaachen
+delete_button|Läschen
+discard_button|Verwerfen
+exercise_astral_projection|Astral Projektioun
+exercise_meditation|Meditation
+exercise_patterns|Atmungsmuster
+exercise_sun_salutation|Sonnegrouss
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof Atem
+exercise_workout|7-Minute Workout
+answer_as|Äntwert als
+answer_no|Nr
+answer_number|Zuel
+answer_text|Text
+answer_time|Zeit
+answer_yes|Jo
+answer_yes_no|Jo oder Nee
+change_coins|Mënzen: %s » %s
+change_color|Faarf geännert
+change_created|Erstellt
+change_deleted|geläscht
+change_description|Beschreiwung geännert
+change_difficulty|Schwieregkeet: %s » %s
+change_icon|Ikon geännert
+change_name|ëmbenannt: %s » %s
+change_paused|Pauséiert
+change_practices|Verknëppelt Praktiken geännert
+change_question_added|Fro dobäigesat: %s
+change_question_answer|%s: Äntwert als %s » %s
+change_question_goal|%s: gutt wann %s » %s
+change_question_removed|Fro ewechgeholl: %s
+change_question_words|Fro ëmgeschriwwen: %s » %s
+change_reminder|Erënnerung: %s » %s
+change_resumed|Weidergeholl
+change_schedule|Zäitplang geännert
+change_span_goal|Spannt gutt wann %s » %s
+change_tracking|Tracking: %s » %s
+changes_title|Ännerungen
+coins_per_occurrence|Mënzen pro Optriede
+coins_signed_hint|Negativ Wäerter ofsetzen Mënzen; 0 gëtt keen.
+color_label|Faarf
+counter_mode|Kontermodus
+counter_target|Deeglech Zil
+create_button|Gewunnecht schafen
+custom_coins|Benotzerdefinéiert Mënzen
+day_entries|Entréen
+day_fri|Fr
+day_mon|Mo
+day_sat|Sa
+day_sun|Sonn
+day_thu|Do
+day_total_count_suffix| / total %d
+day_tue|Di
+day_wed|Mi
+default_exercise_description|Fëllt de 7 Minutte Workout of.
+default_exercise_name|Übung
+default_meditation_description|Atmung a Meditatiounssitzungen.
+default_meditation_name|Meditation
+default_name_format|Gewunnecht %d
+default_yoga_description|Yoga Praxis Sessiounen.
+default_yoga_name|Yoga
+delete_habit_button|Gewunnecht läschen
+delete_message|Dës Gewunnecht läschen? Dëst kann net réckgängeg gemaach ginn.
+delete_title|Gewunnecht läschen?
+description_label|Beschreiwung (fakultativ)
+details_title|Detailer
+difficulty_earns_easy|Verdéngt ½ Mënz all Dag wou Dir et maacht.
+difficulty_earns_hard|Verdéngt 2 Mënzen all Dag Dir maacht et.
+difficulty_earns_medium|Verdéngt 1 Mënz all Dag Dir maacht et.
+difficulty_earns_very_hard|Verdéngt 3 Mënzen all Dag Dir maacht et.
+difficulty_easy|Einfach
+difficulty_hard|Hard
+difficulty_label|Schwieregkeet
+difficulty_medium|Mëttel
+difficulty_very_hard|Ganz schwéier
+edit_title|Änneren Gewunnecht
+empty_title|Keng Gewunnechten erstallt
+entry_add|Entrée derbäi
+every_day|All Dag
+every_month|All Mount
+every_n_days|All %d Deeg
+every_n_months|All %d Méint
+every_n_weeks|All %d Wochen
+every_n_years|All %d Joer
+every_week|All Woch
+every_year|All Joer
+focus_calendar|Kalenner
+focus_week|Woch
+formula_hint|D'Gewunnecht ass op Deeg geplangt wou d'Formel richteg ass. Variablen: days, weeks, months, years (zënter dem Zäitplang festgeluecht gouf), weekday (Méindeg 1 bis Sonndeg 7), day, month, year, yearday, daysleft (lénks am Mount) an nth (wat esou Wochendag am Mount). Bedreiwer: + - * / %, = != < > <= >=, and, or, not. Beispill: days % 3 = 0.
+formula_invalid|Dës Formel kann net gelies ginn.
+goal_above_average|Iwwer meng Moyenne
+goal_after|Nach
+goal_and|an
+goal_any|All
+goal_at_least|Op d'mannst
+goal_at_most|Héchstens
+goal_before|Virun
+goal_below_average|Ënnert mengem Duerchschnëtt
+goal_between|Zwischen
+goal_earlier_than_average|Fréier wéi meng Moyenne
+goal_later_than_average|Méi spéit wéi meng Moyenne
+icon_label|Ikon
+keep_editing|Änneren weider
+habit_link_diary|Tagebuchantrag
+link_practices|Link op
+link_practices_hint|Wielt wat dës Gewunnecht kontrolléiert: eng fäerdeg Praxis oder en Dag deen Dir am Tagebuch schreift.
+linked_practices_title|Verknëppelt Praktiken
+load_more_button|Lued méi
+mixed_practice_label|Gemëscht Praxis
+month_1|Januar %d
+month_10|Oktober %d
+month_11|November %d
+month_12|Dezember %d
+month_2|Februar %d
+month_3|Mäerz %d
+month_4|Abrëll %d
+month_5|Mee %d
+month_6|Juni %d
+month_7|Juli %d
+month_8|August %d
+month_9|September %d
+month_by_day|Op Deeg
+month_by_weekday|Op engem Wochendag
+month_last_day|Leschten Dag vum Mount
+month_name_1|Januar
+month_name_10|Okt
+month_name_11|November
+month_name_12|Dezember
+month_name_2|Februar
+month_name_3|Mäerz
+month_name_4|Abrëll
+month_name_5|Mai
+month_name_6|Juni
+month_name_7|Juli
+month_name_8|August
+month_name_9|September
+name_duplicate|Dësen Numm gëtt scho benotzt.
+name_required|Gitt e Gewunnecht Numm.
+new_button|+ Nei Gewunnecht
+new_title|Nei Gewunnecht
+question_add|Fro derbäi
+question_placeholder|Eng Fro, z.B. Wéini hunn ech ugefaang ze iessen?
+questions_label|Frot wann et fäerdeg ass
+reminder_label|Erënnert mech un
+reminder_off|Aus
+reminder_title|Zäit fir eng Gewunnecht
+repeat_formula|Formel
+repeat_none|Keng fest Deeg
+routine_title|Zäitplang & Erënnerung
+schedule_custom|Benotzerdefinéiert
+session_total_count|Gesamtzuel %d
+shop_add_button|Add
+shop_add_title|Füügt eng Belounung
+shop_balance_label|Mënzen ze verbréngen
+shop_borrow_label|Ausléinen bis
+shop_buy_button|Kafen
+shop_buy_left|Mënzen lénks duerno: %s
+shop_buy_title|Dës Belounung kafen?
+shop_daily_claim|Fuerderung +%s
+shop_daily_claimed|Haut gefuerdert. Kommt muer zréck.
+shop_daily_title|Deeglech Belounung
+shop_edit_title|Änneren Belounung
+shop_empty|Nach keng Belounungen. Füügt eppes wat Dir genéisst a gitt et e Präis.
+shop_name_placeholder|Eppes wat Dir genéisst
+shop_price_label|Präis
+shop_rewards_title|Är Belounungen
+shop_stats_empty|Kaaft eng Belounung fir Är Akafsgeschicht unzefänken.
+shop_stats_last|Lescht kaaft: %s
+shop_stats_month|lescht 30 Deeg
+shop_stats_purchases|Kafen
+shop_stats_spent|Mënzen ausginn
+shop_stats_title|Kafen Statistiken
+shop_stats_week|Last 7 Deeg
+shop_subtitle|Gënnt Iech mat de Mënzen Är Gewunnechten verdéngen
+span_end|Enn
+span_end_now|Enn elo
+span_goal_any|All Längt
+span_goal_longer|Méi laang wéi meng Moyenne
+span_goal_shorter|Méi kuerz wéi meng Moyenne
+span_mode|Mooss ufänken bis Enn
+span_running|lafen
+span_start|Start
+statistics_title|Statistiken
+stats_all_habits|All Gewunnechten
+stats_answered|Geäntwert
+stats_answers_title|Äntwerten, lescht 30 Deeg
+stats_average|Duerchschnëtt
+stats_best_hold|Bescht halen
+stats_best_streak|Beschte Sträif
+stats_current_streak|Aktuell Sträif
+stats_daily_completions|Deeglech Ofschloss
+stats_day_plural|%d Deeg
+stats_day_singular|%d Dag
+stats_ended|Enn
+stats_last_30_days|lescht 30 Deeg
+stats_longest|Längsten
+stats_metric_trends|Miessunge, lescht 30 Deeg
+stats_mood_average|Duerchschnëtt Stëmmung
+stats_mood_checkins|Check-ins
+stats_mood_title|Stëmmung no der Praxis
+stats_no_rounds_month|Keng Ronnen am leschte Mount
+stats_no_rounds_week|Keng Ronnen an der leschter Woch
+stats_on_target|Ziel
+stats_point_off_target|Off Zil: %s
+stats_point_on_target|op Zil: %s
+stats_practice_time|Praxis Zäit
+stats_spans_title|Spannungen, lescht 30 Deeg
+stats_started|ugefaangen
+stats_time_range|Fréierst - lescht
+stats_total|Ganzen
+stats_total_hold|Total halen
+stats_weekday_pattern|Wochendag Muster
+stats_wim_hof_hold_rounds|Wim Hof hale Ronnen
+tracking_check|Den Dag markéieren
+tracking_count|Zielen op %d
+tracking_hint|Verknëppelt Praktiken a zielt
+tracking_span|Start bis Enn
+tracking_title|Tracking Optiounen
+unit_hours|h
+unit_minutes|m
+unsaved_message|Är Ännerungen un dëser Gewunnecht späicheren ier Dir fortgeet?
+unsaved_title|Net gespäichert Ännerungen
+week_fifth|Fënneft
+week_first|Éischt
+week_fourth|Véiert
+week_last|Lescht
+week_of_month_label|Woch vum Mount
+week_second|Zweet
+week_third|Drëtten
+deactivated_hint|Drag eng Gewunnecht hei fir se inaktiv ze maachen, oder erop an Är Gewunnechten fir se erëm aktiv ze maachen.
+done_count_label|%d / %d Gewunnechten gemaach
+guide_coins|All Gewunnecht, déi Dir fäerdeg bréngt, verdéngt Iech Mënzen, a méi haart verdénge méi. Tippen op de Buttek fir se op Belounungen ze verbréngen déi Dir selwer wielt!
+guide_meditation_edit|Am Edit kënnt Dir den Numm, d'Ikon, d'Faarf an d'Zäitplang änneren, d'Verknëppungspraktiken änneren, a wielt wat fir ze verfolgen: e Grof, e Spann vun Ufank bis Enn oder Froen.
+guide_meditation_session_data|Wann Dir eng verbonne Praxis ofgeschloss hutt, fëllt säin Dag vu sech selwer aus. Tippen op e gefëllten Dag zu all Moment fir seng Sessiounen an Äntwerten ze gesinn.
+guide_meditation_statistics|Statistike weisen wéi Dir wuesse: Är Sträifen, Är lescht 30 Deeg, a wat Är Äntwerten, Spannungen a Praktiken opmaachen.
+guide_meditation_views|Dëst mécht d'Geschicht vun der Gewunnecht op, Woch fir Woch oder als Kalenner, fir datt Dir all Dag zréckkuckt an ausfëllt.
+guide_overview_grid|All Krees ass en Dag. Tippen op et fir den Dag ze kontrolléieren, oder fir ze zielen, Froen ze beäntweren oder eng Spann unzefänken an ofzeschléissen. Tippen op eng Gewunnecht fir méi, oder zitt se fir se nei ze bestellen oder op Inaktiv ze réckelen.
+guide_overview_progress|Hei halen ech d'Zuel vun de Gewunnechten vun haut a wéi vill Dir gemaach hutt. Kuckt d'Bar opfëllen wéi Dir gitt!
+inactive_section|Inaktiv Gewunnechten (%d)
+shop_button|Buttek
+today|Haut
+no_sessions|Keng Sëtzungen
+practice_home_repetitions|%d Wiederholungen
+profile_progress_title|Aktivitéit
+results_metric_seconds|%ds
+results_rounds|%d Ronnen
+review_count|Grof
+reward_icon_bubble_tea|Bubble Téi
+reward_icon_candle|Spa Käerz
+reward_icon_chocolate|Schockela Bar
+stats_hourly_title|Aktivitéit no Stonn
+stats_hourly_empty|Keng lokal Zäiten an de leschten 30 Deeg opgeholl.
+reward_icon_coffee|Kaffi / Kaffi
+reward_icon_energy_drink|Energie drénken
+reward_icon_soda|Soda
+round_number_label|Ronn %d
+save_button|Späicheren
+session_count_plural|%d Sessiounen
+session_count_singular|%d Sëtzung
+session_resize_button|Gréisst änneren
+skip_button|Skip
+statistics_day_offset_label|%dd
+statistics_now_label|Elo
+sun_salutation_seconds_per_breath|%d s / Atem
+tab_habits|Gewunnechten
+toggle_off|OFF
+toggle_on|AN
+results_write_failed|Konnt d'Ännerunge net späicheren. Probéiert w.e.g. nach eng Kéier.
+links_unavailable|Verknëppelt Aktivitéiten sinn net verfügbar
+records_unavailable|Gewunnecht records sinn net verfügbar
+practice_start_button|Start Praxis
+tutorial_step_progress|Schrëtt %d vun %d
+entity_profile|Entitéitsprofil
+entity_unavailable|Entitéit ass net verfügbar.
+entity_open_failed|Konnt den Entitéitsprofil net opmaachen.
+sync_unavailable|Gewunnecht Synchroniséierung net verfügbar
+start_failed|Konnt Gewunnechten net starten.
+stats_trend_keyboard|Benotzt ←/→ fir Punkten an ↑/↓ fir Miessunge.
+default_reading_name|Liesen
+default_walking_name|Spadséiergank
+default_water_name|Waasser drénken
+default_stretching_name|Streck
+resize_habit_column|Gréisst Gewunnecht Kolonn

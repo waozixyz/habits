@@ -1,0 +1,314 @@
+guide_title|Bweendelezi
+back_button|Kujokela
+next_button|Chitobela
+done_button|Kwamana
+overview_title|Kulanga-langa
+today_label|Mazubaano
+shop_title|Ula
+add_habit|Yungizya chiyanza
+name_label|Zina
+diff_easy|Kuubauba
+diff_medium|Aakati
+diff_hard|Chiyumu
+diff_very_hard|Chiyumu loko
+kind_count|Kubala
+kind_yes_no|Iyi naa peepe
+goal_label|Nchibotu aawo
+goal_invalid|Bika mbaakani iili kabotu. Belesya mawoola:maminiti kuziindi abulamfu.
+streak_label|Mulongo
+last_30_days|Mazuba aali 30 aamamanino
+deactivate_button|Kuzima
+activate_button|Chita kuti chibeleke
+rewards_title|Bulumbu
+price_label|Muulo
+buy_button|Ula
+claim_button|Kulomba
+claimed_label|Yakapegwa
+kind_label|Luzyalo
+add_button|Yungizya
+language_label|Mwaambo
+cancel_button|Kuleka
+clear_button|Kusalazya
+close_button|Jala
+delete_button|Zima
+discard_button|Kosowa
+exercise_astral_projection|Kulanga nyenyezi
+exercise_meditation|Kuzinzibala kuyeeya
+exercise_patterns|Nzila zyakuyoya
+exercise_sun_salutation|Kutambula Zuba
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof Kuyoya
+exercise_workout|Kunyanyaasya mubili kwamaminiti aali 7
+answer_as|Bwiinguzi mbuli
+answer_no|Peepe
+answer_number|Namba
+answer_text|Malembe
+answer_time|Chiindi
+answer_yes|Iyi
+answer_yes_no|Iyi naa peepe
+change_coins|Mali: %s » %s
+change_color|Mubala wakasanduka
+change_created|Yakapangwa
+change_deleted|Yakagwisigwa
+change_description|Bupanduluzi bwakachinchwa
+change_difficulty|Buyumuyumu: %s » %s
+change_icon|Cifwanikiso chakachinchwa
+change_name|Yakacincwa zina: %s » %s
+change_paused|Yakaimikwa
+change_practices|Nchito zijatikizyidwe zyakachinchwa
+change_question_added|Mubuzyo wakayungizigwa: %s
+change_question_answer|%s: kwiingula mbuli %s » %s
+change_question_goal|%s: chibotu aawo %s » %s
+change_question_removed|Mubuzyo wakagwisigwa: %s
+change_question_words|Mubuzyo wakabambululwa: %s » %s
+change_reminder|Chiyeekezyo: %s » %s
+change_resumed|Yakazumanana
+change_schedule|Mulongo wakachinchwa
+change_span_goal|Zilasika kabotu aawo %s » %s
+change_tracking|Kutobelezya: %s » %s
+changes_title|Kuchincha
+coins_per_occurrence|Mali amali aajanika
+coins_signed_hint|Zintu zitali kabotu zigwisya mali; 0 taakwe pe.
+color_label|Mubala
+counter_mode|Nzila yakubala
+counter_target|Chiyandisyo chabuzuba abuzuba
+create_button|Chita chiyanza
+custom_coins|Mali aabelesyegwa
+day_entries|Zilembedwe
+day_fri|muli Bwasanu
+day_mon|Mon
+day_sat|Mujibelo
+day_sun|Zuba
+day_thu|Thu
+day_total_count_suffix| / yoonse %d
+day_tue|Bwabili
+day_wed|Bwatatu
+default_exercise_description|Zuzikizya lwiiyo lwamaminiti aali 7.
+default_exercise_name|Chiiyo
+default_meditation_description|Kuyoya akuzinzibala kuyeeya.
+default_meditation_name|Kuzinzibala kuyeeya
+default_name_format|Chiyanza %d
+default_yoga_description|Ziindi zyakuliyiisya yoga.
+default_yoga_name|Yoga
+delete_habit_button|Zima Chiyanza
+delete_message|Kugwisya cilengwa eechi? Eezi tazikonzyi kujokolosyegwa pe.
+delete_title|Kuzima cilengwa?
+description_label|Bupanduluzi (kulisalila)
+details_title|Twaambo
+difficulty_earns_easy|Ulajana 1⁄2 kkoini buzuba abuzuba mbochita.
+difficulty_earns_hard|Ulajana mali obile abuzuba mbochita.
+difficulty_earns_medium|Ulajana 1 coin abuzuba mbochita.
+difficulty_earns_very_hard|Ulajana mali otatwe abuzuba mbochita.
+difficulty_easy|Kuubauba
+difficulty_hard|Chiyumu
+difficulty_label|Buyumuyumu
+difficulty_medium|Aakati
+difficulty_very_hard|Chiyumu loko
+edit_title|Kuchincha Chiyanza
+empty_title|Kunyina zilengwa zyakalengwa
+entry_add|Koyungizya
+every_day|Mazuba woonse
+every_month|Mwezi amwezi
+every_n_days|Mazuba woonse %d
+every_n_months|Amwi %d myezi
+every_n_weeks|Mvwiki zyoonse %d
+every_n_years|Amwi %d myaaka
+every_week|Mvwiki amvwiki
+every_year|Amwaka
+focus_calendar|Kkalenda
+focus_week|Mvwiki
+formula_hint|Chiyanza eechi chilabambwa mumazuba aawo fomuyula noili masimpe. Zintu: days, weeks, months, years (kuzwa muchiindi chakabikkwa), weekday (Mujibelo 1 kusikila muNsondo 7), day, month, year, yearday, daysleft (zyasyaala mumwezi) antoomwe a nth (ooyo mbuli buzuba bwamviki mumwezi). Basikubelesya: + - * / %, = != < > <= >=, and, or, not. Chikozyano: days % 3 = 0.
+formula_invalid|Fomula eeyi taikonzyi kubalwa pe.
+goal_above_average|Kwiinda mweelwe wangu
+goal_after|Musule
+goal_and|a
+goal_any|kufumbwa
+goal_at_least|Kucheya
+goal_at_most|Kuyungizya waawo
+goal_before|Kakutanaba
+goal_below_average|Munsi aamweelwe wangu
+goal_between|Akati ka
+goal_earlier_than_average|Kaitanainda mweelwe wangu
+goal_later_than_average|Musule kwiinda mweelwe wangu
+icon_label|Cifwanikiso
+keep_editing|Kozumanana kubamba
+habit_link_diary|Kulemba mubbuku lyamakani
+link_practices|Link to
+link_practices_hint|Sala eecho chikonzya kulesya cilengwa eechi: chiiyo chamana, naakuti buzuba mbolemba mubbuku lyamakani.
+linked_practices_title|Micito iiswaangene
+load_more_button|Bikka zyiingi
+mixed_practice_label|Kuchita zintu zisanganizidwe
+month_1|Mukubwekaangala %d
+month_10|Mukubwe Kaangala %d
+month_11|Mukubwekaangala %d
+month_12|Mukubwekaangala %d
+month_2|Mukubwekaangala %d
+month_3|Mukubwekaangala %d
+month_4|Mukubwe Kaangala %d
+month_5|May %d
+month_6|June %d
+month_7|Mukubwekaangala %d
+month_8|Mwezi Mupya %d
+month_9|September %d
+month_by_day|Mumazuba
+month_by_weekday|Mubuzuba bwamviki
+month_last_day|Buzuba bwamamanino bwamwezi
+month_name_1|Mukubwekaangala
+month_name_10|Mukubwekaangala
+month_name_11|Mukubwekaangala
+month_name_12|Mukubwekaangala
+month_name_2|Mukubwekaangala
+month_name_3|Muyoba
+month_name_4|Mukubwekaangala
+month_name_5|May
+month_name_6|June
+month_name_7|Mukubwekaangala
+month_name_8|Nsondo
+month_name_9|September
+name_duplicate|Izina eeli lilabelesegwa kale.
+name_required|Bikka zina lyachiyanza.
+new_button|+ Chiyanza Chipya
+new_title|Chiyanza Chipya
+question_add|Bikka mubuzyo
+question_placeholder|Mubuzyo, c.a. Ndakatalika lili kulya?
+questions_label|buzya kuti wamana
+reminder_label|Ndiyeezye a
+reminder_off|Kuzima
+reminder_title|Chiindi chakuba achiyanza
+repeat_formula|Fomula
+repeat_none|Taakwe mazuba aabikkidwe
+routine_title|Mulongo & chiyeekezyo
+schedule_custom|Chiyanza
+session_total_count|Mweelwe woonse %d
+shop_add_button|Yungizya
+shop_add_title|Bikka bulumbu
+shop_balance_label|mali aakubelesya
+shop_borrow_label|Kokweletesya kusikila
+shop_buy_button|Ula
+shop_buy_left|Mali yakasyaala musule: %s
+shop_buy_title|Ula bulumbu obu?
+shop_daily_claim|Kulomba +%s
+shop_daily_claimed|Yakapegwa sunu. Kojokela juunza.
+shop_daily_title|Bulumbu bwabuzuba abuzuba
+shop_edit_title|Kuchincha bulumbu
+shop_empty|Kunyina bulumbu pe. Koyungizya chintu nchoyandisya mpawo uchipe muulo.
+shop_name_placeholder|Chintu nchoyandisya
+shop_price_label|Muulo
+shop_rewards_title|Bulumbu bwako
+shop_stats_empty|Ula bulumbu bwakutalisya makani aako aakuula.
+shop_stats_last|Kuula kwamamanino: %s
+shop_stats_month|Mazuba aali 30 aamamanino
+shop_stats_purchases|Kuula
+shop_stats_spent|Mali yakabelesegwa
+shop_stats_title|Mweelwe wakuula
+shop_stats_week|Mazuba aali 7 aamamanino
+shop_subtitle|Kolibamba amali ngojana akaambo kazilengwa zyako
+span_end|Mamanino
+span_end_now|Manizya lino
+span_goal_any|Bulamfu buli boonse
+span_goal_longer|Chilamfu kwiinda mweelwe wangu
+span_goal_shorter|Mufwiifwi kwiinda mweelwe wangu
+span_mode|Pima kumatalikilo kusikila kumamanino
+span_running|kuzuza
+span_start|Talika
+statistics_title|Mweelwe
+stats_all_habits|Ziyanza zyoonse
+stats_answered|Yakaingulwa
+stats_answers_title|Bwiinguzi, mazuba aali 30 aakainda
+stats_average|Mweelwe
+stats_best_hold|Kujata kabotu
+stats_best_streak|Mulongo mubotu
+stats_current_streak|Mulongo wamazubaano
+stats_daily_completions|Kumanizya kwabuzuba abuzuba
+stats_day_plural|%d mazuba
+stats_day_singular|%d buzuba
+stats_ended|Yamana
+stats_last_30_days|Mazuba aali 30 aamamanino
+stats_longest|Chilamfu kwiinda
+stats_metric_trends|Kupima, mazuba aali 30 aakainda
+stats_mood_average|Kulimvwa kwaakati aakati
+stats_mood_checkins|Kunjila
+stats_mood_title|Kulimvwa musule aakuliyiisya
+stats_no_rounds_month|Kunyina kuzyunguluka mumwezi wamana
+stats_no_rounds_week|Kunyina nkondo mumviki yainda
+stats_on_target|Aawo
+stats_point_off_target|off target: %s
+stats_point_on_target|aachiyandisyo: %s
+stats_practice_time|Chiindi chakuliyiisya
+stats_spans_title|Chiindi, mazuba aali 30 aamamanino
+stats_started|Yakatalisyigwa
+stats_time_range|Chakusanguna - chamamanino
+stats_total|Oonse
+stats_total_hold|Kujata koonse
+stats_weekday_pattern|Nzila zyabuzuba bwamviki
+stats_wim_hof_hold_rounds|Wim Hof wakajata zibeela
+tracking_check|Bikka buzuba
+tracking_count|Bala kusika ku %d
+tracking_hint|Micito iiswaangene akubalwa
+tracking_span|Kutalikila kusikila kumamanino
+tracking_title|Nzila zyakutobelezya
+unit_hours|h
+unit_minutes|m
+unsaved_message|Kobamba kuchincha kwako kuchiyanza eechi kotanazwa?
+unsaved_title|Kuchincha kutabikkidwe
+week_fifth|wasanu
+week_first|Chakusanguna
+week_fourth|Chachina
+week_last|Yamamanino
+week_of_month_label|Mvwiki yamwezi
+week_second|Cabili
+week_third|Chatatu
+deactivated_hint|Kokwela chiyanza aawa kuti chichite kuti chibeleke, naakuti chichite kuti chibeleke alimwi.
+done_count_label|%d / %d zilengwa zyakachitika
+guide_coins|Chiyanza choonse nchochita chikupa mali, mpawo eezyo ziyumu zilajana mali manji. Tyanka chiyobwedo kuti uchibelesye kuzintu nzyoyanda omwini!
+guide_meditation_edit|Mukubamba, ulakonzya kuchincha zina, chikozyano, mubala achiindi, nzila zyakuswaanganya, mpawo usale nchoyelede kutobela: mweelwe, chiindi kuzwa kumatalikilo kusikila kumamanino, naa mibuzyo.
+guide_meditation_session_data|Eelyo wamaninsya kuchita chimwi chintu, buzuba bwacho bulazula bulikke. Tyanka buzuba buzwide kufumbwa chiindi kuti ubone zibeela abwiinguzi.
+guide_meditation_statistics|Myeelwe itondezya mbomukomena: zibeela zyanu, mazuba aanu aali 30 aamamanino, alimwi akuti bwiinguzi bwanu, mazuba aanu alimwi azintu nzyomucita zilayungizya buti.
+guide_meditation_views|Eezi zijula ​​makani aakaindi, mvwiki amvwiki naakuti mbuli kkalenda, kuchitila kuti ukonzye kulanga musule akuzuzya buzuba buli boonse.
+guide_overview_grid|Muzinguluko umwi awumwi mbuzuba. Tyanka kuti ubone buzuba bwakulyookezya, naakuti kubala, kwiingula mibuzyo, naakuti kutalika akumanizya chiindi. Tyanka chiyanza kuti ujane zyiingi, naakuti uchikwelelezye kuti uchichite kabotu naakuti uchichite kuti Utabeleki.
+guide_overview_progress|Aawa ndibamba kubala kwazilengwa zyasunu akuti nziingi nzyowachita. Langa bbaala kalizula mbuli mbouya!
+inactive_section|Ziyanza zitabeleki (%d)
+shop_button|Ula
+today|Mazubaano
+no_sessions|Taakwe zibeela
+practice_home_repetitions|%d kwiinduluka
+profile_progress_title|Mulimu
+results_metric_seconds|%ds
+results_rounds|%d zibeela
+review_count|Kubala
+reward_icon_bubble_tea|Tii yabubble
+reward_icon_candle|Kendulo ya Spa
+reward_icon_chocolate|Ibbaala lya chokoleti
+stats_hourly_title|Mulimu muwoola
+stats_hourly_empty|Taakwe chiindi chakalembedwe mumazuba aali 30 aakainda.
+reward_icon_coffee|Ikofi / kkofi
+reward_icon_energy_drink|Chakunywa chipa manguzu
+reward_icon_soda|Soda
+round_number_label|Muzingulukide %d
+save_button|bamba
+session_count_plural|%d zibeela
+session_count_singular|%d chiindi
+session_resize_button|Kuchincha bupati
+skip_button|Koza
+statistics_day_offset_label|%dd
+statistics_now_label|Lino
+sun_salutation_seconds_per_breath|%d s / kuyoya
+tab_habits|Ziyanza
+toggle_off|OFF
+toggle_on|ON
+results_write_failed|Tachikonzeka kubamba kusanduka. Kosola alimwi.
+links_unavailable|Zintu zijatikizyidwe tazijaniki pe
+records_unavailable|Malembe aazilengwa taakwe pe
+practice_start_button|Talika Kuliyiisya
+tutorial_step_progress|Ntaamu %d ya %d
+entity_profile|Chiimo chachintu
+entity_unavailable|Chintu tachiliko pe.
+entity_open_failed|Tachikonzeka kujalula mpuwo yaNkamu.
+sync_unavailable|Kubamba zilengwa takujaniki pe
+start_failed|Teewakakonzya kutalika zilengwa.
+stats_trend_keyboard|Belesya ←/→ kumapoinzi a ↑/↓ kuzipimyo.
+default_reading_name|Bala
+default_walking_name|kweenda
+default_water_name|Nywa maanzi
+default_stretching_name|Kutandabika
+resize_habit_column|Kuchincha bupati bwachikozyano

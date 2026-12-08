@@ -1,0 +1,314 @@
+guide_title|গাইড
+back_button|পিছলৈ
+next_button|পৰৱৰ্তী
+done_button|কৰা হৈছে
+overview_title|অভাৰভিউ
+today_label|আজি
+shop_title|দোকান
+add_habit|অভ্যাস যোগ কৰক
+name_label|নাম
+diff_easy|সহজ
+diff_medium|মধ্যমীয়া
+diff_hard|কঠিন
+diff_very_hard|অতি কঠিন
+kind_count|গণনা
+kind_yes_no|হয় বা নহয়
+goal_label|ভাল যেতিয়া
+goal_invalid|এটা বৈধ লক্ষ্য প্ৰৱেশ কৰক। সময় আৰু দৈৰ্ঘ্যৰ বাবে ঘন্টা:মিনিট ব্যৱহাৰ কৰক।
+streak_label|ষ্ট্ৰেইক
+last_30_days|যোৱা ৩০ দিন
+deactivate_button|নিষ্ক্ৰিয় কৰক
+activate_button|সক্ৰিয় কৰক
+rewards_title|পুৰস্কাৰ
+price_label|মূল্য
+buy_button|কিনিব
+claim_button|দাবী
+claimed_label|দাবী কৰা হৈছে
+kind_label|ধৰণৰ
+add_button|যোগ কৰক
+language_label|ভাষা
+cancel_button|বাতিল কৰা
+clear_button|স্পষ্ট
+close_button|বন্ধ কৰক
+delete_button|মচি পেলোৱা
+discard_button|বাতিল কৰা
+exercise_astral_projection|নক্ষত্ৰীয় প্ৰক্ষেপণ
+exercise_meditation|ধ্যান
+exercise_patterns|শ্বাস-প্ৰশ্বাসৰ ধৰণ
+exercise_sun_salutation|সূৰ্য্যৰ প্ৰণাম
+exercise_tai_chi|টাই চি
+exercise_wim_hof|উইম হফ শ্বাস-প্ৰশ্বাস
+exercise_workout|৭ মিনিটৰ ৱৰ্কআউট
+answer_as|উত্তৰ হিচাপে দিয়া
+answer_no|নং
+answer_number|সংখ্যা
+answer_text|পাঠ্য
+answer_time|সময়
+answer_yes|হয়
+answer_yes_no|হয় বা নহয়
+change_coins|মুদ্ৰা: %s » %s
+change_color|ৰং সলনি হৈছে
+change_created|সৃষ্টি কৰা হৈছে
+change_deleted|মচি পেলোৱা হৈছে
+change_description|বিৱৰণ সলনি কৰা হৈছে
+change_difficulty|অসুবিধা: %s » %s
+change_icon|আইকন সলনি কৰা হৈছে
+change_name|পুনৰনামকৰণ কৰা হৈছে: %s » %s
+change_paused|স্থগিত ৰখা হৈছে
+change_practices|সংযুক্ত পদ্ধতি সলনি কৰা হৈছে
+change_question_added|প্ৰশ্ন যোগ কৰা হৈছে: %s
+change_question_answer|%s: %s » %s হিচাপে উত্তৰ দিয়ক
+change_question_goal|%s: ভাল যেতিয়া %s » %s
+change_question_removed|প্ৰশ্ন আঁতৰোৱা হৈছে: %s
+change_question_words|প্ৰশ্নটো পুনৰ শব্দৰে লিখা হৈছে: %s » %s
+change_reminder|সোঁৱৰাই দিয়া: %s » %s
+change_resumed|পুনৰ আৰম্ভ কৰা হৈছে
+change_schedule|সূচী সলনি কৰা হৈছে
+change_span_goal|ভাল স্পেন কৰে যেতিয়া %s » %s
+change_tracking|অনুসৰণ: %s » %s
+changes_title|পৰিৱৰ্তন
+coins_per_occurrence|প্ৰতিটো সংঘটনৰ বাবে মুদ্ৰা
+coins_signed_hint|ঋণাত্মক মূল্যই মুদ্ৰা কৰ্তন কৰে; ০ য়ে একো নিদিয়ে।
+color_label|ৰং
+counter_mode|কাউণ্টাৰ মোড
+counter_target|দৈনিক লক্ষ্য
+create_button|অভ্যাস সৃষ্টি কৰা
+custom_coins|কাষ্টম মুদ্ৰা
+day_entries|প্ৰৱেশ
+day_fri|শুক্ৰবাৰ
+day_mon|সোম
+day_sat|শনিবাৰ
+day_sun|সূৰ্য্য
+day_thu|বৃহস্পতিবাৰ
+day_total_count_suffix| / মুঠ %d
+day_tue|মঙলবাৰ
+day_wed|বুধ
+default_exercise_description|৭ মিনিটৰ ৱৰ্কআউট সম্পূৰ্ণ কৰক।
+default_exercise_name|ব্যায়াম
+default_meditation_description|শ্বাস-প্ৰশ্বাস আৰু ধ্যান অধিবেশন।
+default_meditation_name|ধ্যান
+default_name_format|অভ্যাস %d
+default_yoga_description|যোগ অনুশীলনৰ অধিবেশন।
+default_yoga_name|যোগাসন
+delete_habit_button|অভ্যাস মচি পেলাওক
+delete_message|এই অভ্যাসটো মচি পেলাওক? এইটো বাতিল কৰিব নোৱাৰি।
+delete_title|অভ্যাস মচি পেলোৱা?
+description_label|বিৱৰণ (ঐচ্ছিক)
+details_title|বিৱৰণ
+difficulty_earns_easy|আপুনি প্ৰতিদিনে 1⁄2 মুদ্ৰা উপাৰ্জন কৰে।
+difficulty_earns_hard|আপুনি প্ৰতিদিনে 2 টা মুদ্ৰা উপাৰ্জন কৰে।
+difficulty_earns_medium|আপুনি প্ৰতিদিনে ১টা মুদ্ৰা উপাৰ্জন কৰে।
+difficulty_earns_very_hard|আপুনি প্ৰতিদিনে 3 টা মুদ্ৰা উপাৰ্জন কৰে।
+difficulty_easy|সহজ
+difficulty_hard|কঠিন
+difficulty_label|অসুবিধা
+difficulty_medium|মধ্যমীয়া
+difficulty_very_hard|অতি কঠিন
+edit_title|সম্পাদনা অভ্যাস
+empty_title|কোনো অভ্যাস সৃষ্টি কৰা হোৱা নাই
+entry_add|প্ৰৱেশ যোগ কৰক
+every_day|প্ৰতিদিনে
+every_month|প্ৰতিমাহে
+every_n_days|প্ৰতি %d দিনত
+every_n_months|প্ৰতি %d মাহৰ মূৰে মূৰে
+every_n_weeks|প্ৰতি %d সপ্তাহত
+every_n_years|প্ৰতি %d বছৰৰ মূৰে মূৰে
+every_week|প্ৰতি সপ্তাহত
+every_year|প্ৰতি বছৰে
+focus_calendar|কেলেণ্ডাৰ
+focus_week|সপ্তাহ
+formula_hint|অভ্যাসটো সেই দিনত পৰিকল্পনা কৰা হয় য’ত সূত্ৰটো সঁচা হয়। চলকসমূহ: days, weeks, months, years (যিহেতু সময়সূচী নিৰ্ধাৰণ কৰা হৈছিল), weekday (সোমবাৰ ১ৰ পৰা দেওবাৰ ৭লৈ), day, month, year, yearday, daysleft (মাহত বাকী) আৰু nth (যিবোৰ মাহত সপ্তাহৰ দিন)। অপাৰেটৰ: + - * / %, = != < > <= >=, and, or, not. উদাহৰণ: days % 3 = 0।
+formula_invalid|এই সূত্ৰটো পঢ়িব নোৱাৰি।
+goal_above_average|মোৰ গড়ৰ ওপৰত
+goal_after|পিছত
+goal_and|আৰু...
+goal_any|যিকোনো
+goal_at_least|অন্ততঃ
+goal_at_most|সৰ্বাধিক
+goal_before|আগতে
+goal_below_average|মোৰ গড়ৰ তলত
+goal_between|মাজত
+goal_earlier_than_average|মোৰ গড়তকৈ আগতে
+goal_later_than_average|মোৰ গড়তকৈ পিছত
+icon_label|আইকন
+keep_editing|সম্পাদনা কৰি থাকিব
+habit_link_diary|ডায়েৰীত প্ৰৱেশ
+link_practices|লিংকৰ সৈতে
+link_practices_hint|এই অভ্যাসটোক কিহৰ দ্বাৰা চেক অফ কৰে বাছক: এটা সমাপ্ত অভ্যাস, বা আপুনি ডায়েৰীত লিখা এটা দিন।
+linked_practices_title|সংযুক্ত পদ্ধতি
+load_more_button|অধিক লোড কৰক
+mixed_practice_label|মিশ্ৰিত অভ্যাস
+month_1|জানুৱাৰী %d
+month_10|অক্টোবৰ %d
+month_11|নৱেম্বৰ %d
+month_12|ডিচেম্বৰ %d
+month_2|ফেব্ৰুৱাৰী %d
+month_3|মাৰ্চ %d
+month_4|এপ্ৰিল %d
+month_5|মে' %d
+month_6|জুন %d
+month_7|জুলাই %d
+month_8|আগষ্ট %d
+month_9|ছেপ্টেম্বৰ %d
+month_by_day|দিনত
+month_by_weekday|সপ্তাহৰ এটা দিনত
+month_last_day|মাহৰ শেষ দিন
+month_name_1|জানুৱাৰী
+month_name_10|অক্টোবৰ
+month_name_11|নৱেম্বৰ
+month_name_12|ডিচেম্বৰ
+month_name_2|ফেব্ৰুৱাৰী
+month_name_3|মাৰ্চ
+month_name_4|এপ্ৰিল
+month_name_5|মে’
+month_name_6|জুন মাহত
+month_name_7|জুলাই
+month_name_8|আগষ্ট
+month_name_9|ছেপ্টেম্বৰ
+name_duplicate|এই নাম ইতিমধ্যে ব্যৱহাৰ কৰা হৈছে।
+name_required|এটা অভ্যাসৰ নাম লিখক।
+new_button|+ নতুন অভ্যাস
+new_title|নতুন অভ্যাস
+question_add|প্ৰশ্ন যোগ কৰক
+question_placeholder|এটা প্ৰশ্ন, যেনে- কেতিয়া খাবলৈ আৰম্ভ কৰিলোঁ?
+questions_label|কেতিয়া কৰা হয় সুধিব
+reminder_label|মোক সোঁৱৰাই দিয়ক এ
+reminder_off|বন্ধ
+reminder_title|এটা অভ্যাসৰ বাবে সময়
+repeat_formula|সূত্ৰ
+repeat_none|কোনো নিৰ্দিষ্ট দিন নাই
+routine_title|সময়সূচী আৰু সোঁৱৰাই দিয়া
+schedule_custom|কাষ্টম
+session_total_count|মুঠ গণনা %d
+shop_add_button|যোগ কৰক
+shop_add_title|এটা পুৰস্কাৰ যোগ কৰক
+shop_balance_label|খৰচ কৰিবলৈ মুদ্ৰা
+shop_borrow_label|লৈকে ঋণ লোৱা
+shop_buy_button|কিনিব
+shop_buy_left|পিছত এৰি দিয়া মুদ্ৰা: %s
+shop_buy_title|এই পুৰস্কাৰ কিনিবনে?
+shop_daily_claim|দাবী +%s
+shop_daily_claimed|আজি দাবী কৰা হৈছে। কাইলৈ ​​উভতি আহক।
+shop_daily_title|দৈনিক পুৰস্কাৰ
+shop_edit_title|পুৰস্কাৰ সলনি কৰক
+shop_empty|এতিয়াও কোনো পুৰস্কাৰ নাই। ভাল লগা কিবা এটা যোগ কৰি তাৰ মূল্য দিয়ক।
+shop_name_placeholder|আপুনি ভাল পোৱা কিবা এটা
+shop_price_label|মূল্য
+shop_rewards_title|আপোনাৰ পুৰস্কাৰ
+shop_stats_empty|আপোনাৰ ক্ৰয় ইতিহাস আৰম্ভ কৰিবলৈ এটা পুৰস্কাৰ কিনিব।
+shop_stats_last|শেষবাৰৰ বাবে কিনা: %s
+shop_stats_month|যোৱা ৩০ দিন
+shop_stats_purchases|ক্ৰয়
+shop_stats_spent|খৰচ কৰা মুদ্ৰা
+shop_stats_title|ক্ৰয়ৰ পৰিসংখ্যা
+shop_stats_week|যোৱা ৭ দিন
+shop_subtitle|আপোনাৰ অভ্যাসে উপাৰ্জন কৰা মুদ্ৰাৰে নিজকে ব্যৱহাৰ কৰক
+span_end|শেষ
+span_end_now|এতিয়াই শেষ
+span_goal_any|যিকোনো দৈৰ্ঘ্য
+span_goal_longer|মোৰ গড়তকৈ দীঘলীয়া
+span_goal_shorter|মোৰ গড়তকৈ চুটি
+span_mode|আৰম্ভণিৰ পৰা শেষলৈকে জোখা
+span_running|চলি থকা
+span_start|আৰম্ভ কৰক
+statistics_title|পৰিসংখ্যা
+stats_all_habits|সকলো অভ্যাস
+stats_answered|উত্তৰ দিয়া হৈছে
+stats_answers_title|উত্তৰ, যোৱা ৩০ দিন
+stats_average|গড়
+stats_best_hold|শ্ৰেষ্ঠ ধৰি ৰখা
+stats_best_streak|শ্ৰেষ্ঠ ধাৰা
+stats_current_streak|বৰ্তমানৰ ধাৰা
+stats_daily_completions|দৈনিক সম্পূৰ্ণ কৰা
+stats_day_plural|%d দিন
+stats_day_singular|%d দিন
+stats_ended|শেষ হ’ল
+stats_last_30_days|যোৱা ৩০ দিন
+stats_longest|আটাইতকৈ দীঘলীয়া
+stats_metric_trends|জোখ-মাখ, ৩০ দিনৰ বাবে
+stats_mood_average|গড় মেজাজ
+stats_mood_checkins|চেক-ইন
+stats_mood_title|অনুশীলনৰ পিছত মেজাজ
+stats_no_rounds_month|যোৱা মাহত কোনো ৰাউণ্ড নাই
+stats_no_rounds_week|যোৱা সপ্তাহত কোনো ৰাউণ্ড নাই
+stats_on_target|লক্ষ্যত
+stats_point_off_target|অফ টাৰ্গেট: %s লক্ষ্যত
+stats_point_on_target|: %s
+stats_practice_time|অনুশীলনৰ সময়
+stats_spans_title|স্পেন, ৩০ দিনৰ বাবে
+stats_started|আৰম্ভ কৰা হৈছে
+stats_time_range|আটাইতকৈ আগতীয়া - শেহতীয়া
+stats_total|মুঠ
+stats_total_hold|মুঠ ধৰি ৰখা
+stats_weekday_pattern|সপ্তাহৰ দিনৰ আৰ্হি
+stats_wim_hof_hold_rounds|উইম হফ ৰাউণ্ড ধৰি ৰাখে
+tracking_check|দিনটো চিহ্নিত কৰক
+tracking_count|%d লৈ গণনা কৰক
+tracking_hint|সংযুক্ত পদ্ধতি আৰু গণনা
+tracking_span|আৰম্ভণিৰ পৰা শেষলৈকে
+tracking_title|অনুসৰণ বিকল্পসমূহ
+unit_hours|জ
+unit_minutes|ম
+unsaved_message|যোৱাৰ আগতে এই অভ্যাসত আপোনাৰ পৰিৱৰ্তনসমূহ সংৰক্ষণ কৰক?
+unsaved_title|সংৰক্ষিত নোহোৱা পৰিবৰ্তনসমূহ
+week_fifth|পঞ্চম
+week_first|প্ৰথম
+week_fourth|চতুৰ্থ
+week_last|শেষ
+week_of_month_label|মাহৰ সপ্তাহ
+week_second|দ্বিতীয়
+week_third|তৃতীয়
+deactivated_hint|এটা অভ্যাস ইয়াক নিষ্ক্ৰিয় কৰিবলৈ ইয়ালৈ টানি নিয়ক, বা ইয়াক পুনৰ সক্ৰিয় কৰিবলৈ আপোনাৰ অভ্যাসলৈ ওপৰলৈ লৈ যাওক।
+done_count_label|%d / %d অভ্যাস কৰা
+guide_coins|আপুনি সম্পূৰ্ণ কৰা প্ৰতিটো অভ্যাসে আপোনাক মুদ্ৰা উপাৰ্জন কৰে, আৰু কঠিন অভ্যাসে অধিক উপাৰ্জন কৰে। আপুনি নিজেই বাছি লোৱা পুৰস্কাৰত সেইবোৰ খৰচ কৰিবলৈ দোকানখন টেপ কৰক!
+guide_meditation_edit|সম্পাদনাত, আপুনি নাম, আইকন, ৰং আৰু সময়সূচী, সংযোগ অনুশীলনসমূহ সলনি কৰিব পাৰে, আৰু কি অনুসৰণ কৰিব নিৰ্ব্বাচন কৰিব পাৰে: এটা গণনা, আৰম্ভণিৰ পৰা শেষলৈকে এটা স্পেন, বা প্ৰশ্নসমূহ।
+guide_meditation_session_data|যেতিয়া আপুনি এটা লিংকড প্ৰেকটিছ শেষ কৰে, তেতিয়া ইয়াৰ দিনটো নিজেই পূৰণ হয়। যিকোনো সময়তে ভৰা দিন এটা টেপ কৰক ইয়াৰ অধিবেশন আৰু উত্তৰসমূহ চাবলৈ।
+guide_meditation_statistics|পৰিসংখ্যাই দেখুৱাই যে আপুনি কেনেকৈ বৃদ্ধি পাইছে: আপোনাৰ ষ্ট্ৰেইক, আপোনাৰ শেষৰ 30 দিন, আৰু আপোনাৰ উত্তৰ, স্পেন আৰু অনুশীলনে কি যোগ কৰে।
+guide_meditation_views|ই অভ্যাসৰ ইতিহাস মুকলি কৰে, সপ্তাহৰ পিছত সপ্তাহ বা কেলেণ্ডাৰ হিচাপে, যাতে আপুনি পিছলৈ ঘূৰি চাব পাৰে আৰু যিকোনো দিনেই পূৰণ কৰিব পাৰে।
+guide_overview_grid|প্ৰতিটো বৃত্ত এটা দিন। বন্ধৰ দিনটো পৰীক্ষা কৰিবলৈ, বা গণনা কৰিবলৈ, প্ৰশ্নৰ উত্তৰ দিবলৈ, বা এটা স্পেন আৰম্ভ আৰু শেষ কৰিবলৈ ইয়াক টেপ কৰক। অধিক জানিবলৈ এটা অভ্যাস টেপ কৰক, বা ইয়াক পুনৰ ক্ৰমবদ্ধ কৰিবলৈ বা ইয়াক নিষ্ক্ৰিয়লৈ লৈ যাবলৈ ইয়াক টানি নিয়ক।
+guide_overview_progress|ইয়াত মই আজিৰ অভ্যাস আৰু আপুনি কিমান কৰিছে তাৰ হিচাপ ৰাখিছো। যোৱাৰ লগে লগে বাৰখন ভৰি পৰাটো চাওক!
+inactive_section|নিষ্ক্ৰিয় অভ্যাস (%d)
+shop_button|দোকান
+today|আজি
+no_sessions|কোনো অধিবেশন নাই
+practice_home_repetitions|%d প্ৰতিনিধি
+profile_progress_title|কাৰ্য্যকলাপ
+results_metric_seconds|%ds
+results_rounds|%d ৰাউণ্ড
+review_count|গণনা
+reward_icon_bubble_tea|বাবল টি
+reward_icon_candle|স্পা মমবাতি
+reward_icon_chocolate|চকলেট বাৰ
+stats_hourly_title|ঘণ্টাৰ ভিত্তিত কাৰ্য্যকলাপ
+stats_hourly_empty|যোৱা ৩০ দিনত কোনো স্থানীয় সময় ৰেকৰ্ড কৰা হোৱা নাই।
+reward_icon_coffee|কফি / কেফেইন
+reward_icon_energy_drink|শক্তি পানীয়
+reward_icon_soda|চোডা
+round_number_label|গোল %d
+save_button|সংৰক্ষণ কৰক
+session_count_plural|%d অধিবেশনসমূহ
+session_count_singular|%d অধিবেশন
+session_resize_button|আকাৰ সলনি কৰক
+skip_button|এৰি দিয়ক
+statistics_day_offset_label|%dঘ
+statistics_now_label|এতিয়া
+sun_salutation_seconds_per_breath|%d s / উশাহ
+tab_habits|অভ্যাস
+toggle_off|অফ
+toggle_on|অন
+results_write_failed|পৰিবৰ্তনসমূহ সংৰক্ষণ কৰিব পৰা নগ'ল। অনুগ্ৰহ কৰি পুনৰ চেষ্টা কৰক।
+links_unavailable|সংযুক্ত কাৰ্য্যকলাপসমূহ উপলব্ধ নহয়
+records_unavailable|অভ্যাসৰ ৰেকৰ্ড উপলব্ধ নহয়
+practice_start_button|অনুশীলন আৰম্ভ কৰক
+tutorial_step_progress|%d ৰ %d পদক্ষেপ
+entity_profile|সত্তাৰ প্ৰফাইল
+entity_unavailable|সত্তা উপলব্ধ নহয়।
+entity_open_failed|সত্তা প্ৰ'ফাইল খোলিব পৰা নগ'ল।
+sync_unavailable|অভ্যাস ছিংক উপলব্ধ নহয়
+start_failed|অভ্যাস আৰম্ভ কৰিব পৰা নগ'ল।
+stats_trend_keyboard|বিন্দুৰ বাবে ←/→ আৰু জোখৰ বাবে ↑/↓ ব্যৱহাৰ কৰক।
+default_reading_name|পঢ়ক
+default_walking_name|খোজ কাঢ়িব
+default_water_name|পানী খাব লাগে
+default_stretching_name|টানিব
+resize_habit_column|অভ্যাসৰ স্তম্ভৰ আকাৰ সলনি কৰক

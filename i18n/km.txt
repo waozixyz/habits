@@ -1,0 +1,314 @@
+guide_title|ការណែនាំ
+back_button|ថយក្រោយ
+next_button|បន្ទាប់
+done_button|រួចរាល់
+overview_title|ទិដ្ឋភាពទូទៅ
+today_label|ថ្ងៃនេះ
+shop_title|ហាង
+add_habit|បន្ថែមទម្លាប់
+name_label|ឈ្មោះ
+diff_easy|ងាយស្រួល
+diff_medium|មធ្យម
+diff_hard|រឹង
+diff_very_hard|ពិបាកណាស់។
+kind_count|រាប់
+kind_yes_no|បាទ/ចាស
+goal_label|ល្អនៅពេល
+goal_invalid|បញ្ចូលគោលដៅត្រឹមត្រូវ។ ប្រើម៉ោង៖ នាទីសម្រាប់ពេលវេលា និងរយៈពេល។
+streak_label|ស្ទ្រីម
+last_30_days|30 ថ្ងៃចុងក្រោយ
+deactivate_button|អសកម្ម
+activate_button|ធ្វើឱ្យសកម្ម
+rewards_title|រង្វាន់
+price_label|តម្លៃ
+buy_button|ទិញ
+claim_button|ការទាមទារ
+claimed_label|ទាមទារ
+kind_label|ប្រភេទ
+add_button|បន្ថែម
+language_label|ភាសា
+cancel_button|បោះបង់
+clear_button|ច្បាស់
+close_button|បិទ
+delete_button|លុប
+discard_button|បោះបង់
+exercise_astral_projection|ការព្យាករណ៍ Astral
+exercise_meditation|សមាធិ
+exercise_patterns|លំនាំដង្ហើម
+exercise_sun_salutation|ជំរាបសួរព្រះអាទិត្យ
+exercise_tai_chi|តៃជី
+exercise_wim_hof|Wim Hof ដកដង្ហើម
+exercise_workout|ការហាត់ប្រាណ 7 នាទី។
+answer_as|ឆ្លើយដូច
+answer_no|ទេ។
+answer_number|លេខ
+answer_text|អត្ថបទ
+answer_time|ពេលវេលា
+answer_yes|បាទ
+answer_yes_no|បាទ/ចាស
+change_coins|កាក់៖ %s » %s
+change_color|ពណ៌បានផ្លាស់ប្តូរ
+change_created|បង្កើត
+change_deleted|លុប
+change_description|ការពិពណ៌នាបានផ្លាស់ប្តូរ
+change_difficulty|ភាពលំបាក៖ %s » %s
+change_icon|រូបតំណាងបានផ្លាស់ប្តូរ
+change_name|ប្តូរឈ្មោះ៖ %s » %s
+change_paused|ផ្អាក
+change_practices|ការអនុវត្តដែលបានភ្ជាប់បានផ្លាស់ប្តូរ
+change_question_added|សំណួរបានបន្ថែម៖ %s
+change_question_answer|%s៖ ឆ្លើយជា %s » %s
+change_question_goal|%s: ល្អនៅពេល %s » %s
+change_question_removed|សំណួរត្រូវបានដកចេញ៖ %s
+change_question_words|សំណួរត្រូវបានបញ្ចូលឡើងវិញ៖ %s » %s
+change_reminder|ការរំលឹក៖ %s » %s
+change_resumed|បន្ត
+change_schedule|កាលវិភាគបានផ្លាស់ប្តូរ
+change_span_goal|ល្អនៅពេល %s » %s
+change_tracking|ការតាមដាន៖ %s » %s
+changes_title|ការផ្លាស់ប្តូរ
+coins_per_occurrence|កាក់ក្នុងមួយករណី
+coins_signed_hint|តម្លៃអវិជ្ជមានកាត់កាក់; 0 មិនផ្តល់ឱ្យទេ។
+color_label|ពណ៌
+counter_mode|របៀបប្រឆាំង
+counter_target|គោលដៅប្រចាំថ្ងៃ
+create_button|បង្កើតទម្លាប់
+custom_coins|កាក់ផ្ទាល់ខ្លួន
+day_entries|ធាតុ
+day_fri|ថ្ងៃសុក្រ
+day_mon|ច័ន្ទ
+day_sat|សៅរ៍
+day_sun|ព្រះអាទិត្យ
+day_thu|ធូ
+day_total_count_suffix| / សរុប %d
+day_tue|ថ្ងៃអង្គារ
+day_wed|ថ្ងៃពុធ
+default_exercise_description|បញ្ចប់ការហាត់ប្រាណ 7 នាទី។
+default_exercise_name|លំហាត់
+default_meditation_description|វគ្គដកដង្ហើម និងសមាធិ។
+default_meditation_name|សមាធិ
+default_name_format|ទម្លាប់ %d
+default_yoga_description|វគ្គហាត់យូហ្គា។
+default_yoga_name|យូហ្គា
+delete_habit_button|លុបទម្លាប់
+delete_message|លុបទម្លាប់នេះ? នេះមិនអាចត្រឡប់វិញបានទេ។
+delete_title|លុបទម្លាប់?
+description_label|ការពិពណ៌នា (ជាជម្រើស)
+details_title|ព័ត៌មានលម្អិត
+difficulty_earns_easy|រកបាន ½កាក់ ជារៀងរាល់ថ្ងៃដែលអ្នកធ្វើវា។
+difficulty_earns_hard|ទទួលបាន 2 កាក់ជារៀងរាល់ថ្ងៃដែលអ្នកធ្វើវា។
+difficulty_earns_medium|រកបាន 1 កាក់ជារៀងរាល់ថ្ងៃដែលអ្នកធ្វើវា។
+difficulty_earns_very_hard|រកបាន 3 កាក់ជារៀងរាល់ថ្ងៃដែលអ្នកធ្វើវា។
+difficulty_easy|ងាយស្រួល
+difficulty_hard|រឹង
+difficulty_label|ភាពលំបាក
+difficulty_medium|មធ្យម
+difficulty_very_hard|ពិបាកណាស់។
+edit_title|កែសម្រួលទម្លាប់
+empty_title|គ្មានទម្លាប់បង្កើតទេ។
+entry_add|បន្ថែមធាតុ
+every_day|ជារៀងរាល់ថ្ងៃ
+every_month|ជារៀងរាល់ខែ
+every_n_days|រៀងរាល់ %d ថ្ងៃ។
+every_n_months|រៀងរាល់ %d ខែ
+every_n_weeks|រៀងរាល់ %d សប្តាហ៍
+every_n_years|រៀងរាល់ %d ឆ្នាំ។
+every_week|រៀងរាល់សប្តាហ៍
+every_year|ជារៀងរាល់ឆ្នាំ
+focus_calendar|ប្រតិទិន
+focus_week|សប្តាហ៍
+formula_hint|ទម្លាប់ត្រូវបានគ្រោងទុកនៅថ្ងៃដែលរូបមន្តពិត។ អថេរ៖ days, weeks, months, years (ចាប់តាំងពីកាលវិភាគត្រូវបានកំណត់), weekday (ថ្ងៃចន្ទទី 1 ដល់ថ្ងៃអាទិត្យ 7), day, month, year, yearday, daysleft (ទុកក្នុងខែ) និង nth (ដែលថ្ងៃធ្វើការក្នុងខែ)។ ប្រតិបត្តិករ៖ + - * / %, = != < > <= >=, and, or, not។ ឧទាហរណ៍៖ days % 3 = 0។
+formula_invalid|រូបមន្តនេះមិនអាចអានបានទេ។
+goal_above_average|លើសពីមធ្យមរបស់ខ្ញុំ
+goal_after|បន្ទាប់
+goal_and|និង
+goal_any|ណាមួយ។
+goal_at_least|យ៉ាងហោចណាស់
+goal_at_most|ច្រើនបំផុត
+goal_before|មុន។
+goal_below_average|ទាបជាងមធ្យមរបស់ខ្ញុំ
+goal_between|រវាង
+goal_earlier_than_average|លឿនជាងមធ្យមរបស់ខ្ញុំ
+goal_later_than_average|យឺតជាងមធ្យមរបស់ខ្ញុំ
+icon_label|រូបតំណាង
+keep_editing|បន្តកែសម្រួល
+habit_link_diary|ការបញ្ចូលកំណត់ហេតុប្រចាំថ្ងៃ
+link_practices|ភ្ជាប់ទៅ
+link_practices_hint|ជ្រើសរើសអ្វីដែលពិនិត្យមើលទម្លាប់នេះ៖ ការអនុវត្តដែលបានបញ្ចប់ ឬថ្ងៃដែលអ្នកសរសេរក្នុងកំណត់ហេតុប្រចាំថ្ងៃ។
+linked_practices_title|ការអនុវត្តដែលបានភ្ជាប់
+load_more_button|ផ្ទុកច្រើនទៀត
+mixed_practice_label|ការអនុវត្តចម្រុះ
+month_1|ខែមករា %d
+month_10|ខែតុលា %d
+month_11|ខែវិច្ឆិកា %d
+month_12|ខែធ្នូ %d
+month_2|ខែកុម្ភៈ %d
+month_3|ខែមីនា %d
+month_4|ខែមេសា %d
+month_5|ឧសភា %d
+month_6|ខែមិថុនា %d
+month_7|ខែកក្កដា %d
+month_8|ខែសីហា %d
+month_9|ខែកញ្ញា %d
+month_by_day|នៅថ្ងៃ
+month_by_weekday|នៅថ្ងៃធ្វើការ
+month_last_day|ថ្ងៃចុងក្រោយនៃខែ
+month_name_1|ខែមករា
+month_name_10|ខែតុលា
+month_name_11|ខែវិច្ឆិកា
+month_name_12|ខែធ្នូ
+month_name_2|ខែកុម្ភៈ
+month_name_3|ខែមីនា
+month_name_4|មេសា
+month_name_5|ឧសភា
+month_name_6|មិថុនា
+month_name_7|ខែកក្កដា
+month_name_8|ខែសីហា
+month_name_9|ខែកញ្ញា
+name_duplicate|ឈ្មោះនេះត្រូវបានប្រើប្រាស់រួចហើយ។
+name_required|បញ្ចូលឈ្មោះទម្លាប់។
+new_button|+ ទម្លាប់ថ្មី។
+new_title|ទម្លាប់ថ្មី។
+question_add|បន្ថែមសំណួរ
+question_placeholder|សំណួរមួយ ឧ. តើខ្ញុំចាប់ផ្តើមញ៉ាំនៅពេលណា?
+questions_label|សួរនៅពេលរួចរាល់
+reminder_label|រំលឹកខ្ញុំនៅ
+reminder_off|បិទ
+reminder_title|ពេលវេលាសម្រាប់ទម្លាប់
+repeat_formula|រូបមន្ត
+repeat_none|គ្មានថ្ងៃកំណត់
+routine_title|កាលវិភាគ និងការរំលឹក
+schedule_custom|ផ្ទាល់ខ្លួន
+session_total_count|ចំនួនសរុប %d
+shop_add_button|បន្ថែម
+shop_add_title|បន្ថែមរង្វាន់
+shop_balance_label|កាក់ដែលត្រូវចំណាយ
+shop_borrow_label|ខ្ចីរហូតដល់
+shop_buy_button|ទិញ
+shop_buy_left|កាក់ដែលនៅសល់បន្ទាប់៖ %s
+shop_buy_title|ទិញរង្វាន់នេះ?
+shop_daily_claim|ទាមទារ +%s
+shop_daily_claimed|បានទាមទារនៅថ្ងៃនេះ។ ត្រលប់មកវិញនៅថ្ងៃស្អែក។
+shop_daily_title|រង្វាន់ប្រចាំថ្ងៃ
+shop_edit_title|ផ្លាស់ប្តូររង្វាន់
+shop_empty|មិនទាន់មានរង្វាន់នៅឡើយទេ។ បន្ថែមអ្វីដែលអ្នកពេញចិត្ត ហើយផ្តល់តម្លៃឱ្យវា។
+shop_name_placeholder|អ្វីដែលអ្នកពេញចិត្ត
+shop_price_label|តម្លៃ
+shop_rewards_title|រង្វាន់របស់អ្នក។
+shop_stats_empty|ទិញរង្វាន់ដើម្បីចាប់ផ្តើមប្រវត្តិទិញរបស់អ្នក។
+shop_stats_last|ទិញចុងក្រោយ៖ %s
+shop_stats_month|30 ថ្ងៃចុងក្រោយ
+shop_stats_purchases|ការទិញ
+shop_stats_spent|កាក់បានចំណាយ
+shop_stats_title|ស្ថិតិទិញ
+shop_stats_week|7 ថ្ងៃចុងក្រោយ
+shop_subtitle|ព្យាបាលខ្លួនអ្នកជាមួយនឹងកាក់ដែលទម្លាប់របស់អ្នករកបាន។
+span_end|បញ្ចប់
+span_end_now|បញ្ចប់ឥឡូវនេះ
+span_goal_any|ប្រវែងណាមួយ។
+span_goal_longer|វែងជាងមធ្យមរបស់ខ្ញុំ
+span_goal_shorter|ខ្លីជាងមធ្យមរបស់ខ្ញុំ
+span_mode|វាស់ចាប់ផ្តើមដល់ទីបញ្ចប់
+span_running|កំពុងដំណើរការ
+span_start|ចាប់ផ្តើម
+statistics_title|ស្ថិតិ
+stats_all_habits|ទម្លាប់ទាំងអស់។
+stats_answered|ឆ្លើយ
+stats_answers_title|ចម្លើយ 30 ថ្ងៃចុងក្រោយ
+stats_average|មធ្យម
+stats_best_hold|រក្សាបានល្អបំផុត
+stats_best_streak|កម្រិតល្អបំផុត
+stats_current_streak|ចរន្តបច្ចុប្បន្ន
+stats_daily_completions|ការបំពេញប្រចាំថ្ងៃ
+stats_day_plural|%d ថ្ងៃ។
+stats_day_singular|%d ថ្ងៃ។
+stats_ended|បញ្ចប់
+stats_last_30_days|30 ថ្ងៃចុងក្រោយ
+stats_longest|វែងបំផុត។
+stats_metric_trends|ការវាស់វែង 30 ថ្ងៃចុងក្រោយ
+stats_mood_average|អារម្មណ៍ជាមធ្យម
+stats_mood_checkins|ការចុះឈ្មោះចូល
+stats_mood_title|អារម្មណ៍បន្ទាប់ពីការអនុវត្ត
+stats_no_rounds_month|គ្មានជុំក្នុងខែចុងក្រោយ
+stats_no_rounds_week|គ្មានជុំក្នុងសប្តាហ៍ចុងក្រោយ
+stats_on_target|នៅលើគោលដៅ
+stats_point_off_target|បិទគោលដៅ៖ %s
+stats_point_on_target|លើគោលដៅ៖ %s
+stats_practice_time|ពេលវេលាអនុវត្ត
+stats_spans_title|ចន្លោះពេល 30 ថ្ងៃចុងក្រោយ
+stats_started|ចាប់ផ្តើម
+stats_time_range|ដំបូងបំផុត - ចុងក្រោយបំផុត។
+stats_total|សរុប
+stats_total_hold|ការកាន់កាប់សរុប
+stats_weekday_pattern|គំរូថ្ងៃធ្វើការ
+stats_wim_hof_hold_rounds|Wim Hof កាន់ជុំ
+tracking_check|សម្គាល់ថ្ងៃ
+tracking_count|រាប់ទៅ %d
+tracking_hint|ការអនុវត្ត និងចំនួនដែលបានភ្ជាប់
+tracking_span|ចាប់ផ្តើមដល់ទីបញ្ចប់
+tracking_title|ជម្រើសតាមដាន
+unit_hours|ម៉ោង។
+unit_minutes|ម
+unsaved_message|រក្សាទុកការផ្លាស់ប្តូររបស់អ្នកចំពោះទម្លាប់នេះមុនពេលចាកចេញ?
+unsaved_title|ការផ្លាស់ប្តូរដែលមិនបានរក្សាទុក
+week_fifth|ទីប្រាំ
+week_first|ទីមួយ
+week_fourth|ទីបួន
+week_last|ចុងក្រោយ
+week_of_month_label|សប្តាហ៍នៃខែ
+week_second|ទីពីរ
+week_third|ទីបី
+deactivated_hint|ទាញទម្លាប់មកទីនេះដើម្បីធ្វើឱ្យវាអសកម្ម ឬទម្លាប់របស់អ្នកដើម្បីធ្វើឱ្យវាសកម្មម្តងទៀត។
+done_count_label|%d / %d ទម្លាប់រួចរាល់
+guide_coins|រាល់ទំលាប់ដែលអ្នកបំពេញទទួលបានកាក់ដល់អ្នក ហើយអ្នកដែលពិបាករកបានកាន់តែច្រើន។ ប៉ះហាងដើម្បីចំណាយលើរង្វាន់ដែលអ្នកជ្រើសរើសដោយខ្លួនឯង!
+guide_meditation_edit|នៅក្នុងការកែសម្រួល អ្នកអាចផ្លាស់ប្តូរឈ្មោះ រូបតំណាង ពណ៌ និងកាលវិភាគ ការអនុវត្តតំណភ្ជាប់ និងជ្រើសរើសអ្វីដែលត្រូវតាមដាន៖ ចំនួនមួយ ចន្លោះពីដើមដល់ចប់ ឬសំណួរ។
+guide_meditation_session_data|នៅពេលអ្នកបញ្ចប់ការអនុវត្តដែលបានភ្ជាប់ នោះថ្ងៃនឹងបំពេញដោយខ្លួនវាផ្ទាល់។ ប៉ះថ្ងៃពេញគ្រប់ពេល ដើម្បីមើលវគ្គ និងចម្លើយរបស់វា។
+guide_meditation_statistics|ស្ថិតិបង្ហាញពីរបៀបដែលអ្នកកំពុងរីកចម្រើន៖ ការបន្តរបស់អ្នក រយៈពេល 30 ថ្ងៃចុងក្រោយរបស់អ្នក និងអ្វីដែលចម្លើយ វិសាលភាព និងការអនុវត្តរបស់អ្នកបន្ថែម។
+guide_meditation_views|នេះបើកប្រវត្តិនៃទម្លាប់ ពីមួយសប្តាហ៍ទៅមួយសប្តាហ៍ ឬជាប្រតិទិន ដូច្នេះអ្នកអាចមើលត្រឡប់មកវិញ និងបំពេញនៅថ្ងៃណាមួយ។
+guide_overview_grid|រង្វង់នីមួយៗគឺមួយថ្ងៃ។ ប៉ះវាដើម្បីពិនិត្យមើលថ្ងៃឈប់សម្រាក ឬដើម្បីរាប់ ឆ្លើយសំណួរ ឬចាប់ផ្តើម និងបញ្ចប់រយៈពេលមួយ។ ប៉ះទម្លាប់សម្រាប់ច្រើនទៀត ឬអូសវាដើម្បីតម្រៀបវាឡើងវិញ ឬផ្លាស់ទីវាទៅអសកម្ម។
+guide_overview_progress|នៅទីនេះខ្ញុំរក្សាទម្លាប់ប្រចាំថ្ងៃ និងចំនួនដែលអ្នកបានធ្វើ។ មើលរបារបំពេញឡើងនៅពេលអ្នកទៅ!
+inactive_section|ទម្លាប់អសកម្ម (%d)
+shop_button|ហាង
+today|ថ្ងៃនេះ
+no_sessions|គ្មានវគ្គ
+practice_home_repetitions|%d តំណាង
+profile_progress_title|សកម្មភាព
+results_metric_seconds|%ds
+results_rounds|%d ជុំ
+review_count|រាប់
+reward_icon_bubble_tea|តែពពុះ
+reward_icon_candle|ទៀនស្ប៉ា
+reward_icon_chocolate|របារសូកូឡា
+stats_hourly_title|សកម្មភាពតាមម៉ោង
+stats_hourly_empty|គ្មានម៉ោងក្នុងស្រុកត្រូវបានកត់ត្រាក្នុងរយៈពេល 30 ថ្ងៃចុងក្រោយ។
+reward_icon_coffee|កាហ្វេ / កាហ្វេអ៊ីន
+reward_icon_energy_drink|ភេសជ្ជៈប៉ូវកម្លាំង
+reward_icon_soda|សូដា
+round_number_label|ជុំទី %d
+save_button|រក្សាទុក
+session_count_plural|%d វគ្គ
+session_count_singular|%d សម័យ
+session_resize_button|ផ្លាស់ប្តូរទំហំ
+skip_button|រំលង
+statistics_day_offset_label|%dឃ
+statistics_now_label|ឥឡូវនេះ
+sun_salutation_seconds_per_breath|%d s / ដង្ហើម
+tab_habits|ទម្លាប់
+toggle_off|បិទ
+toggle_on|បើក
+results_write_failed|មិនអាចរក្សាទុកការផ្លាស់ប្តូរបានទេ។ សូមព្យាយាមម្តងទៀត។
+links_unavailable|សកម្មភាពដែលបានភ្ជាប់គឺមិនមានទេ។
+records_unavailable|កំណត់ត្រាទម្លាប់គឺមិនមានទេ។
+practice_start_button|ចាប់ផ្តើមអនុវត្ត
+tutorial_step_progress|ជំហាន %d នៃ %d
+entity_profile|ទម្រង់អង្គភាព
+entity_unavailable|អង្គភាពមិនអាចប្រើបានទេ។
+entity_open_failed|មិនអាចបើកទម្រង់អង្គភាពបានទេ។
+sync_unavailable|ការធ្វើសមកាលកម្មទម្លាប់មិនអាចប្រើបានទេ។
+start_failed|មិនអាចចាប់ផ្តើមទម្លាប់បានទេ។
+stats_trend_keyboard|ប្រើ ←/→ សម្រាប់ពិន្ទុ និង ↑/↓ សម្រាប់ការវាស់វែង។
+default_reading_name|អាន
+default_walking_name|ដើរ
+default_water_name|ផឹកទឹក។
+default_stretching_name|លាតសន្ធឹង
+resize_habit_column|ផ្លាស់ប្តូរទំហំជួរឈរទម្លាប់

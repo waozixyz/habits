@@ -1,0 +1,314 @@
+guide_title|Útmutató
+back_button|Vissza
+next_button|Következő
+done_button|Kész
+overview_title|Áttekintés
+today_label|Ma
+shop_title|Bolt
+add_habit|Szokás hozzáadása
+name_label|Név
+diff_easy|Könnyű
+diff_medium|Közepes
+diff_hard|Kemény
+diff_very_hard|Nagyon nehéz
+kind_count|Szám
+kind_yes_no|Igen vagy nem
+goal_label|Jó, ha
+goal_invalid|Adjon meg egy érvényes célt. Használja óra:perc az idők és hosszok meghatározásához.
+streak_label|Csík
+last_30_days|Az elmúlt 30 nap
+deactivate_button|Deaktiválás
+activate_button|Aktiválás
+rewards_title|Jutalmak
+price_label|Ár
+buy_button|Vásárlás
+claim_button|Követelés
+claimed_label|Igényelve
+kind_label|Kedves
+add_button|Kieg
+language_label|Nyelv
+cancel_button|Mégsem
+clear_button|Világos
+close_button|Bezárás
+delete_button|Törlés
+discard_button|Eldobni
+exercise_astral_projection|Asztrálvetítés
+exercise_meditation|Meditáció
+exercise_patterns|Légzési minták
+exercise_sun_salutation|Napüdvözlet
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof Légzés
+exercise_workout|7 perces edzés
+answer_as|Válasz mint
+answer_no|sz
+answer_number|Szám
+answer_text|Szöveg
+answer_time|Idő
+answer_yes|Igen
+answer_yes_no|Igen vagy nem
+change_coins|Érmék: %s » %s
+change_color|Szín megváltozott
+change_created|Létrehozva
+change_deleted|Törölve
+change_description|A leírás megváltozott
+change_difficulty|Nehézségi fok: %s » %s
+change_icon|Az ikon megváltozott
+change_name|Átnevezve: %s » %s
+change_paused|Szüneteltetve
+change_practices|A kapcsolódó gyakorlatok megváltoztak
+change_question_added|Kérdés hozzáadva: %s
+change_question_answer|%s: válasz: %s » %s
+change_question_goal|%s: jó, ha %s » %s
+change_question_removed|A kérdés eltávolítva: %s
+change_question_words|A kérdés átfogalmazva: %s » %s
+change_reminder|Emlékeztető: %s » %s
+change_resumed|Folytatás
+change_schedule|A menetrend megváltozott
+change_span_goal|Jól átível, ha %s » %s
+change_tracking|Követés: %s » %s
+changes_title|Változások
+coins_per_occurrence|Érmék előfordulásonként
+coins_signed_hint|A negatív értékek levonják az érméket; 0 nem ad semmit.
+color_label|Szín
+counter_mode|Számláló mód
+counter_target|Napi cél
+create_button|Szokás kialakítása
+custom_coins|Egyedi érmék
+day_entries|Bejegyzések
+day_fri|P
+day_mon|Hétfő
+day_sat|Szo
+day_sun|V
+day_thu|Cs
+day_total_count_suffix| / összesen %d
+day_tue|Ked
+day_wed|Sze
+default_exercise_description|Végezze el a 7 perces edzést.
+default_exercise_name|Gyakorlat
+default_meditation_description|Légzési és meditációs foglalkozások.
+default_meditation_name|Meditáció
+default_name_format|Szokás %d
+default_yoga_description|Jóga gyakorlatok.
+default_yoga_name|Jóga
+delete_habit_button|Szokás törlése
+delete_message|Törli ezt a szokást? Ezt nem lehet visszavonni.
+delete_title|Törli a szokást?
+description_label|Leírás (nem kötelező)
+details_title|Részletek
+difficulty_earns_easy|Minden nap ½ érmét keres.
+difficulty_earns_hard|Minden nap 2 érmét keresel.
+difficulty_earns_medium|Minden nap 1 érmét keresel.
+difficulty_earns_very_hard|Minden nap 3 érmét keresel.
+difficulty_easy|Könnyű
+difficulty_hard|Kemény
+difficulty_label|Nehézség
+difficulty_medium|Közepes
+difficulty_very_hard|Nagyon nehéz
+edit_title|Szokás szerkesztése
+empty_title|Nincsenek kialakított szokások
+entry_add|Bejegyzés hozzáadása
+every_day|Minden nap
+every_month|Minden hónapban
+every_n_days|%d naponként
+every_n_months|%d havonta
+every_n_weeks|%d hetente
+every_n_years|%d évente
+every_week|Minden héten
+every_year|Minden évben
+focus_calendar|Naptár
+focus_week|Hét
+formula_hint|A szokást olyan napokon tervezik, ahol a képlet igaz. Változók: days, weeks, months, years (az ütemezés beállítása óta), weekday (1. hétfőtől 7. vasárnapig), day, month, year, yearday, daysleft (a hónapban maradt) és nth (amely a hónap hétköznapja). Operátorok: + - * / %, = != < > <= >=, and, or, not. Példa: days % 3 = 0.
+formula_invalid|Ez a képlet nem olvasható.
+goal_above_average|Átlagom felett
+goal_after|Utána
+goal_and|és
+goal_any|Bármelyik
+goal_at_least|Legalább
+goal_at_most|Legfeljebb
+goal_before|Előtte
+goal_below_average|Az átlagom alatt van
+goal_between|Között
+goal_earlier_than_average|Korábban, mint az átlagom
+goal_later_than_average|Később, mint az átlagom
+icon_label|Ikon
+keep_editing|Folytassa a szerkesztést
+habit_link_diary|Naplóbejegyzés
+link_practices|Link a
+link_practices_hint|Válassza ki, mi akadályozza meg ezt a szokást: egy befejezett gyakorlat, vagy egy nap, amit a Naplóba ír.
+linked_practices_title|Kapcsolódó gyakorlatok
+load_more_button|Továbbiak betöltése
+mixed_practice_label|Vegyes gyakorlat
+month_1|január %d
+month_10|október %d
+month_11|november %d
+month_12|december %d
+month_2|február %d
+month_3|március %d
+month_4|április %d
+month_5|május %d
+month_6|június %d
+month_7|július %d
+month_8|augusztus %d
+month_9|szeptember %d
+month_by_day|Napokon
+month_by_weekday|Hétköznap
+month_last_day|A hónap utolsó napja
+month_name_1|január
+month_name_10|október
+month_name_11|november
+month_name_12|december
+month_name_2|február
+month_name_3|márc
+month_name_4|április
+month_name_5|máj
+month_name_6|június
+month_name_7|július
+month_name_8|augusztus
+month_name_9|szeptember
+name_duplicate|Ez a név már használatban van.
+name_required|Adja meg a szokás nevét.
+new_button|+ Új szokás
+new_title|Új szokás
+question_add|Kérdés hozzáadása
+question_placeholder|Kérdés, pl. Mikor kezdtem el enni?
+questions_label|Kérdezze meg, ha kész
+reminder_label|Emlékeztessen itt:
+reminder_off|Ki
+reminder_title|Ideje megszokni
+repeat_formula|Képlet
+repeat_none|Nincsenek meghatározott napok
+routine_title|Ütemezés és emlékeztető
+schedule_custom|Szokásos
+session_total_count|Teljes szám %d
+shop_add_button|Kieg
+shop_add_title|Jutalom hozzáadása
+shop_balance_label|elkölthető érmék
+shop_borrow_label|Kölcsönzés ig
+shop_buy_button|Vásárlás
+shop_buy_left|Utána maradt érmék: %s
+shop_buy_title|Megveszi ezt a jutalmat?
+shop_daily_claim|Követelés +%s
+shop_daily_claimed|Ma igényelték. Gyere vissza holnap.
+shop_daily_title|Napi jutalom
+shop_edit_title|Jutalom módosítása
+shop_empty|Még nincs jutalom. Adjon hozzá valamit, amit élvez, és adja meg az árat.
+shop_name_placeholder|Valami, amit élvez
+shop_price_label|Ár
+shop_rewards_title|Az Ön jutalma
+shop_stats_empty|Vásároljon jutalmat a vásárlási előzmények elindításához.
+shop_stats_last|Utolsó vásárlás: %s
+shop_stats_month|Az elmúlt 30 nap
+shop_stats_purchases|Vásárlások
+shop_stats_spent|Elköltött érmék
+shop_stats_title|Vásárlási statisztika
+shop_stats_week|Az elmúlt 7 nap
+shop_subtitle|Kényeztesse magát azokkal az érmékkel, amelyeket szokásai szerint keres
+span_end|Vége
+span_end_now|Vége most
+span_goal_any|Bármilyen hosszúságú
+span_goal_longer|Hosszabb, mint az átlagom
+span_goal_shorter|Rövidebb, mint az átlagom
+span_mode|Az intézkedés kezdete a vége
+span_running|fut
+span_start|Indul
+statistics_title|Statisztika
+stats_all_habits|Minden szokás
+stats_answered|Válaszolt
+stats_answers_title|Válaszok, elmúlt 30 nap
+stats_average|Átlag
+stats_best_hold|Legjobb tartás
+stats_best_streak|A legjobb sorozat
+stats_current_streak|Aktuális sorozat
+stats_daily_completions|Napi kitöltések
+stats_day_plural|%d nap
+stats_day_singular|%d nap
+stats_ended|Befejeződött
+stats_last_30_days|Az elmúlt 30 nap
+stats_longest|Leghosszabb
+stats_metric_trends|Mérések, utolsó 30 nap
+stats_mood_average|Átlagos hangulat
+stats_mood_checkins|Bejelentkezés
+stats_mood_title|Gyakorlat utáni hangulat
+stats_no_rounds_month|Nincs forduló az elmúlt hónapban
+stats_no_rounds_week|Nincs forduló az elmúlt héten
+stats_on_target|Célra
+stats_point_off_target|eltér a céltól: %s
+stats_point_on_target|a cél: %s
+stats_practice_time|Gyakorlati idő
+stats_spans_title|Terjedelmi, utolsó 30 nap
+stats_started|Megkezdődött
+stats_time_range|Legkorábbi – legkésőbbi
+stats_total|Összesen
+stats_total_hold|Teljes tartás
+stats_weekday_pattern|Hétköznapi minta
+stats_wim_hof_hold_rounds|Wim Hof tartsa köröket
+tracking_check|Jelölje meg a napot
+tracking_count|Számítás: %d
+tracking_hint|Kapcsolódó gyakorlatok és számítások
+tracking_span|Kezdéstől a végéig
+tracking_title|Nyomon követési lehetőségek
+unit_hours|h
+unit_minutes|m
+unsaved_message|Menti a szokás módosításait, mielőtt kilép?
+unsaved_title|Nem mentett változtatások
+week_fifth|Ötödik
+week_first|Először
+week_fourth|Negyedik
+week_last|Utolsó
+week_of_month_label|A hónap hete
+week_second|Második
+week_third|Harmadik
+deactivated_hint|Húzzon ide egy szokást, hogy inaktívvá tegye, vagy fel a szokásai közé, hogy újra aktívvá tegye.
+done_count_label|%d / %d szokások megtörtént
+guide_coins|Minden szokásod, amit végzel, érméket keres, a keményebbek pedig többet. Koppintson az üzletre, hogy saját maga által választott jutalmakra költse el!
+guide_meditation_edit|A Szerkesztésben módosíthatja a nevet, az ikont, a színt és az ütemezést, a linkelési gyakorlatokat, és kiválaszthatja, hogy mit szeretne követni: számlálást, időtartamot az elejétől a végéig vagy kérdéseket.
+guide_meditation_session_data|Amikor befejez egy kapcsolt gyakorlatot, annak napja magától telik be. Bármikor érintsen meg egy töltött napot, hogy megtekinthesse a munkameneteit és a válaszait.
+guide_meditation_statistics|A statisztikák megmutatják, hogyan fejlődsz: sorozataidat, az elmúlt 30 napot, valamint azt, hogy a válaszaid, hatótávolságaid és gyakorlataid mennyit adnak ki.
+guide_meditation_views|Ez megnyitja a szokás történetét hétről hétre vagy naptárként, így visszanézhet és bármelyik napot kitöltheti.
+guide_overview_grid|Minden kör egy nap. Koppintson rá, hogy ellenőrizze a szabadnapot, vagy számoljon, válaszoljon kérdésekre, vagy kezdjen és fejezzen be egy időszakot. Koppintson egy szokásra a továbbiakért, vagy húzza át az átrendezéshez, vagy helyezze át az Inaktív állapotba.
+guide_overview_progress|Itt folyamatosan számolom a mai szokásokat, és azt, hogy hányat tettél. Nézze meg, ahogy a bár megtelik!
+inactive_section|Inaktív szokások (%d)
+shop_button|Bolt
+today|Ma
+no_sessions|Nincs ülés
+practice_home_repetitions|%d ismétlés
+profile_progress_title|Tevékenység
+results_metric_seconds|%ds
+results_rounds|%d forduló
+review_count|Szám
+reward_icon_bubble_tea|Buborék tea
+reward_icon_candle|Gyógygyertya
+reward_icon_chocolate|Csokoládé
+stats_hourly_title|Tevékenység óra szerint
+stats_hourly_empty|Nincs rögzített helyi idő az elmúlt 30 napban.
+reward_icon_coffee|Kávé / koffein
+reward_icon_energy_drink|Energiaital
+reward_icon_soda|Szóda
+round_number_label|%d. forduló
+save_button|Mentés
+session_count_plural|%d munkamenet
+session_count_singular|%d munkamenet
+session_resize_button|Átméretezés
+skip_button|Kihagyás
+statistics_day_offset_label|%dd
+statistics_now_label|Jelenleg
+sun_salutation_seconds_per_breath|%d s / lélegzet
+tab_habits|Szokások
+toggle_off|LE
+toggle_on|ON
+results_write_failed|Nem sikerült menteni a változtatásokat. Kérjük, próbálja újra.
+links_unavailable|A kapcsolódó tevékenységek nem érhetők el
+records_unavailable|A szokásrekordok nem érhetők el
+practice_start_button|Kezdje el a gyakorlatot
+tutorial_step_progress|%d/%d. lépés
+entity_profile|Entitásprofil
+entity_unavailable|Az entitás nem elérhető.
+entity_open_failed|Nem sikerült megnyitni az entitásprofilt.
+sync_unavailable|A szokásszinkronizálás nem érhető el
+start_failed|Nem sikerült elindítani a Szokások.
+stats_trend_keyboard|Használja a ←/→ gombot a pontokhoz és a ↑/↓ gombot a mérésekhez.
+default_reading_name|Olvassa el
+default_walking_name|Séta
+default_water_name|Igyál vizet
+default_stretching_name|Nyújtás
+resize_habit_column|Szokás oszlop átméretezése

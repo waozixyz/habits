@@ -1,0 +1,314 @@
+guide_title|§ 10 ZPO
+back_button|IB
+next_button|1 ZPO
+done_button|IB
+overview_title|ZPO
+today_label|Hnub no
+shop_title|§ 31 ZPO
+add_habit|Ntxiv cwj pwm
+name_label|npe
+diff_easy|Ib
+diff_medium|Nr
+diff_hard|ZPO
+diff_very_hard|Nr
+kind_count|1 ZPO
+kind_yes_no|Yes or no
+goal_label|Zoo thaum
+goal_invalid|Nkag mus rau lub hom phiaj siv tau. Siv sij hawm: feeb rau lub sij hawm thiab ntev.
+streak_label|ZPO
+last_30_days|30 Hnub Kawg
+deactivate_button|TSO
+activate_button|Ua
+rewards_title|IB
+price_label|Nqe
+buy_button|IB
+claim_button|ZPO
+claimed_label|ZPO
+kind_label|IB
+add_button|IB
+language_label|Lus
+cancel_button|Ncua tseg
+clear_button|Nr
+close_button|ZPO
+delete_button|ZPO
+discard_button|ZPO
+exercise_astral_projection|Astral Projection
+exercise_meditation|1
+exercise_patterns|Ua pa qauv
+exercise_sun_salutation|Sun Salutation
+exercise_tai_chi|IB
+exercise_wim_hof|Wim Hof Ua pa
+exercise_workout|7-feeb workout
+answer_as|Teb as
+answer_no|Tsis muaj
+answer_number|Nr
+answer_text|ZPO
+answer_time|ZOS
+answer_yes|Aw
+answer_yes_no|Yes or no
+change_coins|Npib: %s » %s
+change_color|Xim hloov
+change_created|ZPO
+change_deleted|ZPO
+change_description|Cov lus piav qhia hloov pauv
+change_difficulty|Nyuaj: %s » %s
+change_icon|Icon hloov
+change_name|Renamed: %s » %s
+change_paused|Nr
+change_practices|Kev sib txuas cov kev coj ua tau hloov pauv
+change_question_added|Lus nug ntxiv: %s
+change_question_answer|%s: teb as %s » %s
+change_question_goal|%s: zoo thaum %s » %s
+change_question_removed|Lo lus nug tshem tawm: %s
+change_question_words|Lus nug reworded: %s » %s
+change_reminder|Lus Ceeb Toom: %s » %s
+change_resumed|ZPO
+change_schedule|Teem sijhawm hloov
+change_span_goal|Kev nthuav dav zoo thaum %s » %s
+change_tracking|Kev Taug Kev: %s » %s
+changes_title|Kev hloov pauv
+coins_per_occurrence|Npib ib qhov tshwm sim
+coins_signed_hint|Cov nqi tsis zoo txiav nyiaj npib; 0 muab tsis muaj.
+color_label|§ 10 ZPO
+counter_mode|Counter Mode
+counter_target|Lub Hom Phiaj Txhua Hnub
+create_button|Tsim tus cwj pwm
+custom_coins|Kev cai npib
+day_entries|ZPO
+day_fri|ZPO
+day_mon|1 ZPO
+day_sat|Sat
+day_sun|Hnub
+day_thu|Thu
+day_total_count_suffix| / tag nrho %d
+day_tue|Tue
+day_wed|Wed
+default_exercise_description|Ua kom tiav 7 feeb ua haujlwm.
+default_exercise_name|Kev
+default_meditation_description|Kev ua pa thiab kev xav.
+default_meditation_name|1
+default_name_format|Cwj Pwm %d
+default_yoga_description|Kev xyaum yoga.
+default_yoga_name|Yog
+delete_habit_button|Delete Habit
+delete_message|Rho tawm tus cwj pwm no? Qhov no tsis tuaj yeem thim rov qab.
+delete_title|Rho tawm tus cwj pwm?
+description_label|Nqe lus piav qhia (yeem)
+details_title|Cov ntsiab lus
+difficulty_earns_easy|Khwv tau ½ npib txhua hnub koj ua nws.
+difficulty_earns_hard|Khwv tau 2 npib txhua hnub koj ua nws.
+difficulty_earns_medium|Khwv tau 1 npib txhua hnub koj ua nws.
+difficulty_earns_very_hard|Khwv tau 3 npib txhua hnub koj ua nws.
+difficulty_easy|Ib
+difficulty_hard|ZPO
+difficulty_label|Kev Nyuaj Siab
+difficulty_medium|Nr
+difficulty_very_hard|Nr
+edit_title|Edit Habit
+empty_title|Tsis muaj tus cwj pwm tsim
+entry_add|Ntxiv nkag
+every_day|Nr
+every_month|Txhua hli
+every_n_days|Txhua %d hnub
+every_n_months|Txhua %d hli
+every_n_weeks|Txhua %d lis piam
+every_n_years|Txhua %d xyoo
+every_week|Txhua lub lim tiam
+every_year|Nr
+focus_calendar|ZPO
+focus_week|ZPO
+formula_hint|Tus cwj pwm yog npaj rau hnub uas cov mis muaj tseeb. Kev hloov pauv: days, weeks, months, years (txij li lub sijhawm teem tseg), weekday (Hnub 1 txog Hnub Sunday 7), day, month, year, yearday, daysleft (sab laug hauv lub hli) thiab nth (uas yog hnub ua haujlwm hauv lub hli). Cov neeg ua haujlwm: + - * / %, = != < > <= >=, and, or, not. Piv txwv: days % 3 = 0.
+formula_invalid|Cov qauv no tsis tuaj yeem nyeem tau.
+goal_above_average|Saum kuv qhov nruab nrab
+goal_after|ZPO
+goal_and|thiab
+goal_any|Ib
+goal_at_least|Yam tsawg kawg
+goal_at_most|Ib
+goal_before|ZPO
+goal_below_average|Hauv qab kuv qhov nruab nrab
+goal_between|IB
+goal_earlier_than_average|Ua ntej tshaj kuv qhov nruab nrab
+goal_later_than_average|Tom qab kuv qhov nruab nrab
+icon_label|Icon
+keep_editing|Khiav kho
+habit_link_diary|Nr
+link_practices|ZPO
+link_practices_hint|Xaiv qhov kev kuaj xyuas tus cwj pwm no: kev xyaum ua tiav, lossis ib hnub koj sau hauv Diary.
+linked_practices_title|Kev sib txuas ua ke
+load_more_button|Load more
+mixed_practice_label|Kev sib xyaw ua ke
+month_1|Lub Ib Hlis Ntuj %d
+month_10|Kaum Hli Ntuj %d
+month_11|Nov %d
+month_12|Kaum Ob Hlis Ntuj %d
+month_2|Lub Ob Hlis %d
+month_3|March %d
+month_4|Plaub Hlis Ntuj %d
+month_5|May %d
+month_6|Lub Rau Hli %d
+month_7|Lub Xya Hli Ntuj %d
+month_8|Aug %d
+month_9|Cuaj hlis %d
+month_by_day|Nr
+month_by_weekday|Nr
+month_last_day|Hnub kawg ntawm lub hli
+month_name_1|11 ZPO
+month_name_10|Nov
+month_name_11|Nov
+month_name_12|Nov
+month_name_2|Feb
+month_name_3|Peb
+month_name_4|4 ZPO
+month_name_5|Tsib
+month_name_6|Lub Rau Hli
+month_name_7|Jul
+month_name_8|Aug
+month_name_9|Sept
+name_duplicate|Lub npe no twb tau siv lawm.
+name_required|Sau npe tus cwj pwm.
+new_button|+ Nr
+new_title|New Habit
+question_add|Ntxiv lus nug
+question_placeholder|Ib lo lus nug, e.g. Thaum twg kuv pib noj?
+questions_label|Nug thaum ua tiav
+reminder_label|Remind me at
+reminder_off|ZPO
+reminder_title|Sijhawm rau tus cwj pwm
+repeat_formula|ZPO
+repeat_none|Tsis muaj hnub teem sijhawm
+routine_title|Teem sijhawm & ceeb toom
+schedule_custom|Kev
+session_total_count|Tag nrho cov suav %d
+shop_add_button|IB
+shop_add_title|Ntxiv ib qho khoom plig
+shop_balance_label|npib los siv
+shop_borrow_label|Qiv mus txog
+shop_buy_button|IB
+shop_buy_left|Npib tshuav tom qab: %s
+shop_buy_title|Yuav qhov khoom plig no?
+shop_daily_claim|Kev Cai + %s
+shop_daily_claimed|Kev lees paub hnub no. Rov los tag kis.
+shop_daily_title|Cov nqi zog txhua hnub
+shop_edit_title|Hloov nqi zog
+shop_empty|Tsis muaj nqi zog. Ntxiv ib yam dab tsi uas koj nyiam thiab muab tus nqi.
+shop_name_placeholder|Ib yam uas koj nyiam
+shop_price_label|Nqe
+shop_rewards_title|Koj cov khoom plig
+shop_stats_empty|Yuav khoom plig los pib koj cov keeb kwm kev yuav khoom.
+shop_stats_last|Xeem muas: %s
+shop_stats_month|30 Hnub Kawg
+shop_stats_purchases|Kev yuav khoom
+shop_stats_spent|Npib siv
+shop_stats_title|Kev yuav khoom txheeb cais
+shop_stats_week|7 hnub dhau los
+shop_subtitle|Kho koj tus kheej nrog cov nyiaj npib koj tus cwj pwm khwv tau
+span_end|ZPO
+span_end_now|Xaus now
+span_goal_any|Txhua qhov ntev
+span_goal_longer|Ntev dua kuv qhov nruab nrab
+span_goal_shorter|luv dua kuv qhov nruab nrab
+span_mode|Ntsuas pib mus xaus
+span_running|ZPO
+span_start|IB
+statistics_title|1
+stats_all_habits|Tag nrho cov cwj pwm
+stats_answered|Teb
+stats_answers_title|Lus Teb, 30 hnub dhau los
+stats_average|IB
+stats_best_hold|Kev tuav zoo
+stats_best_streak|Qhov zoo tshaj plaws streak
+stats_current_streak|Nr
+stats_daily_completions|Kev ua tiav txhua hnub
+stats_day_plural|%d hnub
+stats_day_singular|%d hnub
+stats_ended|1 ZPO
+stats_last_30_days|30 Hnub Kawg
+stats_longest|1
+stats_metric_trends|Kev Ntsuas, 30 hnub dhau los
+stats_mood_average|§ Nr
+stats_mood_checkins|§ 10 ZPO
+stats_mood_title|Mood after practice
+stats_no_rounds_month|Tsis muaj kev sib tw hauv lub hli tas los
+stats_no_rounds_week|Tsis muaj kev sib tw hauv lub lim tiam dhau los
+stats_on_target|ZPO
+stats_point_off_target|tawm lub hom phiaj: %s
+stats_point_on_target|§ 20 ZPO: %s
+stats_practice_time|Sijhawm xyaum
+stats_spans_title|Ncauj, dhau 30 hnub
+stats_started|IB
+stats_time_range|Thaum Ntxov - Tseeb
+stats_total|ZPO
+stats_total_hold|Tag nrho cov tuav
+stats_weekday_pattern|Hnub vas Xuv
+stats_wim_hof_hold_rounds|Wim Hof tuav rounds
+tracking_check|Mark the day
+tracking_count|suav rau %d
+tracking_hint|Kev sib txuas cov kev coj ua thiab suav
+tracking_span|Pib kom xaus
+tracking_title|Kev xaiv taug qab
+unit_hours|h
+unit_minutes|m
+unsaved_message|Txuag koj cov kev hloov pauv rau tus cwj pwm no ua ntej tawm mus?
+unsaved_title|Kev hloov pauv tsis tau txais kev cawmdim
+week_fifth|5 ZPO
+week_first|Ib
+week_fourth|4 ZPO
+week_last|1 ZPO
+week_of_month_label|Lub lis piam ntawm lub hli
+week_second|II
+week_third|3 ZPO
+deactivated_hint|Luag tus cwj pwm ntawm no ua rau nws tsis ua haujlwm, lossis nce mus rau hauv koj tus cwj pwm kom nws rov ua haujlwm dua.
+done_count_label|%d / %d tus cwj pwm ua tiav
+guide_coins|Txhua tus cwj pwm koj ua tiav koj khwv tau nyiaj npib, thiab cov nyuaj khwv tau ntau dua. Coj mus rhaub lub khw los siv lawv ntawm cov khoom plig uas koj xaiv koj tus kheej!
+guide_meditation_edit|Hauv Kho, koj tuaj yeem hloov lub npe, lub cim, xim thiab lub sijhawm, txuas cov kev coj ua, thiab xaiv seb yuav taug qab li cas: suav, ncua sij hawm txij thaum pib mus txog thaum xaus, lossis cov lus nug.
+guide_meditation_session_data|Thaum koj ua tiav qhov kev coj ua sib txuas, nws hnub ua tiav los ntawm nws tus kheej. Coj mus rhaub ib hnub puv txhua lub sijhawm kom pom nws cov ntu thiab cov lus teb.
+guide_meditation_statistics|Kev Txheeb Xyuas qhia tau tias koj loj hlob li cas: koj cov streaks, koj 30 hnub dhau los, thiab koj cov lus teb, ncua sij hawm thiab kev coj ua ntxiv li cas.
+guide_meditation_views|Qhov no qhib tus cwj pwm keeb kwm, ib lub lim tiam los ntawm lub lim tiam lossis raws li daim ntawv qhia hnub, yog li koj tuaj yeem saib rov qab thiab sau rau txhua hnub.
+guide_overview_grid|Txhua lub voj voog yog ib hnub. Coj mus rhaub nws txhawm rau txheeb xyuas hnub so, lossis suav, teb cov lus nug, lossis pib thiab xaus ib ntu. Coj mus rhaub tus cwj pwm kom ntau ntxiv, lossis rub nws kom rov xaj nws lossis txav mus rau Inactive.
+guide_overview_progress|Ntawm no kuv khaws cov cwj pwm niaj hnub no thiab pes tsawg koj tau ua. Saib lub bar puv li koj mus!
+inactive_section|Cov cwj pwm tsis ua haujlwm (%d)
+shop_button|§ 31 ZPO
+today|Hnub no
+no_sessions|Tsis muaj kev sib tham
+practice_home_repetitions|%d ib
+profile_progress_title|Kev ua
+results_metric_seconds|%ds
+results_rounds|%d ib
+review_count|1 ZPO
+reward_icon_bubble_tea|Bubble tea
+reward_icon_candle|SPA tswm ciab
+reward_icon_chocolate|Chocolate bar
+stats_hourly_title|Kev ua si los ntawm ib teev
+stats_hourly_empty|Tsis muaj lub sijhawm hauv zos sau tseg hauv 30 hnub dhau los.
+reward_icon_coffee|Kas fes / caffeine
+reward_icon_energy_drink|Haus zog
+reward_icon_soda|Dej qab zib
+round_number_label|Round %d
+save_button|ZPO
+session_count_plural|%d ntu
+session_count_singular|%d ib
+session_resize_button|1
+skip_button|ZPO
+statistics_day_offset_label|%dd
+statistics_now_label|Nr
+sun_salutation_seconds_per_breath|%d s / ua pa
+tab_habits|1 ZPO
+toggle_off|OFF
+toggle_on|ON
+results_write_failed|Tsis tuaj yeem khaws cov kev hloov pauv. Thov rov sim dua.
+links_unavailable|Cov haujlwm txuas tsis muaj
+records_unavailable|Cov ntaub ntawv cwj pwm tsis muaj
+practice_start_button|Pib xyaum
+tutorial_step_progress|Kauj Ruam %d ntawm %d
+entity_profile|Qhov profile
+entity_unavailable|Qhov chaw tsis muaj.
+entity_open_failed|Tsis tuaj yeem qhib qhov chaw profile.
+sync_unavailable|Habit sync tsis muaj
+start_failed|Tsis tuaj yeem pib Habits.
+stats_trend_keyboard|Siv ←/→ rau cov ntsiab lus thiab ↑/↓ rau kev ntsuas.
+default_reading_name|Ib
+default_walking_name|Taug kev
+default_water_name|Haus dej
+default_stretching_name|ZPO
+resize_habit_column|Resize tus cwj pwm kem

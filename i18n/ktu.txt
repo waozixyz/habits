@@ -1,0 +1,314 @@
+guide_title|Lutwadisu
+back_button|Na nima
+next_button|ya ke landa
+done_button|Me salama
+overview_title|Kutala mambu na bunda
+today_label|Bubu yai
+shop_title|Kusumba
+add_habit|Kuyika kikalulu .
+name_label|Zina
+diff_easy|Pete
+diff_medium|Na kati-kati
+diff_hard|ya ngolo
+diff_very_hard|Ngolo mingi .
+kind_count|Kutanga
+kind_yes_no|Ee to ve .
+goal_label|Mbote ntangu .
+goal_invalid|Kota na lukanu ya mbote. Sadila bangunga:miniti sambu na bantangu mpi nda.
+streak_label|Nzila
+last_30_days|Bilumbu 30 ya nsuka .
+deactivate_button|Kukanga
+activate_button|Kusala
+rewards_title|Balufutu
+price_label|Ntalu
+buy_button|Sumba
+claim_button|Kulomba
+claimed_label|Bo ke lomba
+kind_label|ya mutindu
+add_button|Yika
+language_label|Ndinga
+cancel_button|Kukatula
+clear_button|Kuzaba
+close_button|Kukanga
+delete_button|Kufwa
+discard_button|Kulosa
+exercise_astral_projection|Kumonisa ya bambwetete
+exercise_meditation|Kuyindulula
+exercise_patterns|Mutindu ya kupema .
+exercise_sun_salutation|Kupesa Ntangu mbote
+exercise_tai_chi|Tai chi
+exercise_wim_hof|Kupema ya Wim Hof
+exercise_workout|Kusala Ngalasisi ya Miniti 7
+answer_as|Mvutu bonso .
+answer_no|Ve
+answer_number|Ntalu ya
+answer_text|Masonuku
+answer_time|Ntangu
+answer_yes|Ee
+answer_yes_no|Ee to ve .
+change_coins|Mbongo ya bibende: %s » %s
+change_color|Kusoba mukubu .
+change_created|Kusalama .
+change_deleted|Bo me katula yo
+change_description|Ntendula me soba .
+change_difficulty|Mpasi: %s » %s
+change_icon|Bo me soba kifwanisu .
+change_name|Kubalula zina: %s » %s
+change_paused|Kupema
+change_practices|Bikalulu ya ke wakana me soba .
+change_question_added|Ngiufula ya bo me yika: %s
+change_question_answer|%s: mvutu bonso %s » %s
+change_question_goal|%s: mbote ntangu %s » %s
+change_question_removed|Ngiufula me katuka: %s
+change_question_words|Ngiufula ya bo me soba: %s » %s
+change_reminder|Kuyibusa: %s » %s
+change_resumed|Kuvutukila
+change_schedule|Manaka me soba .
+change_span_goal|Kutala mbote ntangu %s » %s
+change_tracking|Kulanda: %s » %s
+changes_title|Bansoba
+coins_per_occurrence|Mbongo ya bibende na mbala mosi .
+coins_signed_hint|Ba ntalu ya mbi ke katulaka mbongo ya bibende; 0 ke pesa ve ata mosi.
+color_label|Mukubu
+counter_mode|Mutindu ya kutanga
+counter_target|Lukanu ya konso kilumbu
+create_button|Kusala kikalulu .
+custom_coins|Bima ya bibende ya bo me yidika
+day_entries|Kukota
+day_fri|Kitanu
+day_mon|Kizole
+day_sat|Kilumbu
+day_sun|Ntangu
+day_thu|Kiya
+day_total_count_suffix| / kimvuka %d
+day_tue|Kizole
+day_wed|Kitatu
+default_exercise_description|Kumanisa Kusala Bansaka ya Miniti 7.
+default_exercise_name|Kusala ngalasisi
+default_meditation_description|Kupema ti kuyindulula.
+default_meditation_name|Kuyindulula
+default_name_format|Kikalulu %d
+default_yoga_description|Bantangu ya kusala yoga.
+default_yoga_name|Yoga
+delete_habit_button|Kufwa Kikalulu
+delete_message|Kufwa kikalulu yai? Dyambu yai lenda vutuka ve na nima.
+delete_title|Kufwa kikalulu?
+description_label|Ntendula (kupona) .
+details_title|Mambu ya fioti-fioti
+difficulty_earns_easy|Kubaka 1⁄2 ya mbongo ya kibende konso kilumbu ya nge ke sala yo.
+difficulty_earns_hard|Kubaka mbongo 2 ya bibende konso kilumbu ya nge ke sala yo.
+difficulty_earns_medium|Kubaka mbongo 1 ya kibende konso kilumbu ya nge ke sala yo.
+difficulty_earns_very_hard|Kubaka mbongo 3 ya bibende konso kilumbu ya nge ke sala yo.
+difficulty_easy|Pete
+difficulty_hard|ya ngolo
+difficulty_label|Mpasi .
+difficulty_medium|Na kati-kati
+difficulty_very_hard|Ngolo mingi .
+edit_title|Kuyidika Kikalulu .
+empty_title|Ata kikalulu mosi ve me salama .
+entry_add|Kuyika mambu
+every_day|Konso kilumbu .
+every_month|Konso ngonda .
+every_n_days|Konso %d bilumbu .
+every_n_months|Konso ngonda %d .
+every_n_weeks|Konso mposo %d .
+every_n_years|Konso %d mvula .
+every_week|Konso mposo .
+every_year|Konso mvula .
+focus_calendar|Manaka
+focus_week|Mposo .
+formula_hint|Kikalulu ke bongisamaka na bilumbu yina formule kele ya kieleka. Bima ya kusoba: days, weeks, months, years (sambu bo tulaka manaka), weekday (Kizole 1 tii na Lumingu 7), day, month, year, yearday, daysleft (me bikala na ngonda) mpi nth (yina kilumbu ya mposo ya mutindu yina na ngonda). Bantu ya ke salaka: + - * / %, = != < > <= >=, and, or, not. Kifwani: days % 3 = 0.
+formula_invalid|Formule yayi lenda tangama ve.
+goal_above_average|Na zulu ya mwayene na mono .
+goal_after|Na nima ya .
+goal_and|mpi
+goal_any|Konso .
+goal_at_least|Ata fioti ve .
+goal_at_most|Kuluta mingi .
+goal_before|Na Ntwala ya .
+goal_below_average|Na nsi ya mwayene na mono .
+goal_between|Na kati ya .
+goal_earlier_than_average|Na ntwala ya mwayene na mono .
+goal_later_than_average|Na nima ya mwayene na mono .
+icon_label|Kifwanisu
+keep_editing|Landa kuyidika .
+habit_link_diary|Kusonika na zulunalu
+link_practices|Kukangama na .
+link_practices_hint|Pona yina ke katula kikalulu yai: kikalulu mosi ya me manisa, to kilumbu mosi ya nge ke sonika na Zulunalu.
+linked_practices_title|Bisalu ya ke wakana .
+load_more_button|Kutula bima mingi
+mixed_practice_label|Kusala mambu ya kuvukisa .
+month_1|ya ngonda ya ntete %d
+month_10|Kumi %d
+month_11|Novembre %d
+month_12|Desembri %d
+month_2|ya ngonda ya zole %d
+month_3|ya ngonda ya tatu %d
+month_4|ya ngonda ya iya %d
+month_5|ya ngonda ya tanu %d
+month_6|ya ngonda ya sambanu %d
+month_7|Yuli %d
+month_8|ya ngonda ya nana %d
+month_9|ya ngonda ya nsambwadi %d
+month_by_day|Na bilumbu .
+month_by_weekday|Na kilumbu mosi ya mposo .
+month_last_day|Kilumbu ya nsuka ya ngonda .
+month_name_1|ya ngonda ya ntete
+month_name_10|ya ngonda ya kumi
+month_name_11|Novembri 2019
+month_name_12|Desembri 2019
+month_name_2|ya ngonda ya zole
+month_name_3|Marsi 2019
+month_name_4|ya ngonda ya iya
+month_name_5|ya Mayi
+month_name_6|Yuni 2019
+month_name_7|Yuli 2019
+month_name_8|ya ngonda ya nana
+month_name_9|ya ngonda ya nsambwadi
+name_duplicate|Zina yayi me salama dezia.
+name_required|Sonika zina ya kikalulu.
+new_button|+ Kikalulu ya Mpa .
+new_title|Kikalulu ya Mpa .
+question_add|Yika ngiufula .
+question_placeholder|Ngiufula mosi, m.s. Inki ntangu mu bandaka kudia?
+questions_label|Yula ntangu ya nge me manisa
+reminder_label|Yibusa mono na .
+reminder_off|Na nganda
+reminder_title|Ntangu ya kikalulu .
+repeat_formula|Mutindu ya kusadila
+repeat_none|Bilumbu ya bo me tula ve .
+routine_title|Manaka & ngibusa .
+schedule_custom|Kikalulu
+session_total_count|Ntalu ya mvimba %d
+shop_add_button|Yika
+shop_add_title|Kuyika lufutu .
+shop_balance_label|mbongo ya bibende ya kusadila .
+shop_borrow_label|Kudefa tii na .
+shop_buy_button|Sumba
+shop_buy_left|Mbongo ya bibende yina me bikala na nima: %s
+shop_buy_title|Kusumba lufutu yai?
+shop_daily_claim|Kulomba +%s
+shop_daily_claimed|Bo me lomba yo bubu yai. Vutuka mbasi.
+shop_daily_title|Dikabu ya konso kilumbu .
+shop_edit_title|Kusoba lufutu .
+shop_empty|Ata lufutu mosi ve. Yika kima mosi ya nge ke zolaka mpi pesa yo ntalu.
+shop_name_placeholder|Kima ya nge ke sepelaka na yo .
+shop_price_label|Ntalu
+shop_rewards_title|Balufutu na nge .
+shop_stats_empty|Sumba lufutu sambu na kuyantika disolo ya kusumba na nge.
+shop_stats_last|Nsuka ya kusumba: %s
+shop_stats_month|Bilumbu 30 ya nsuka .
+shop_stats_purchases|Kusumba bima
+shop_stats_spent|Mbongo ya bibende ya bo me basisa .
+shop_stats_title|Bantalu ya kusumba .
+shop_stats_week|Bilumbu 7 ya nsuka .
+shop_subtitle|Kudisansa ti mbongo ya bibende yina bikalulu na nge ke bakaka .
+span_end|Nsuka
+span_end_now|Sukisa ntangu yai .
+span_goal_any|Konso nda .
+span_goal_longer|Kuluta mwayene na mono .
+span_goal_shorter|Nkufi kuluta mwayene na mono .
+span_mode|Kutesa luyantiku tii na nsuka .
+span_running|kubaka ntinu
+span_start|Kuyantika
+statistics_title|Bantalu
+stats_all_habits|Bikalulu yonso .
+stats_answered|Mvutu
+stats_answers_title|Bamvutu, bilumbu 30 ya nsuka .
+stats_average|Mwayene
+stats_best_hold|Kusimba mbote
+stats_best_streak|Nzila ya kuluta mbote
+stats_current_streak|Nzila ya ntangu yai
+stats_daily_completions|Kumanisa konso kilumbu
+stats_day_plural|%d bilumbu
+stats_day_singular|%d kilumbu
+stats_ended|Kusuka
+stats_last_30_days|Bilumbu 30 ya nsuka .
+stats_longest|Kuluta nda
+stats_metric_trends|Bitesilu, bilumbu 30 ya nsuka .
+stats_mood_average|Humeur ya mwayene .
+stats_mood_checkins|Kukota na nzo
+stats_mood_title|Humeur na nima ya kusala ngalasisi .
+stats_no_rounds_month|Kukonda nziunga na ngonda ya nsuka .
+stats_no_rounds_week|Kukonda nziunga na mposo ya nsuka .
+stats_on_target|Na lukanu .
+stats_point_off_target|katuka na lukanu: %s
+stats_point_on_target|na lukanu: %s
+stats_practice_time|Ntangu ya kusala ngalasisi .
+stats_spans_title|Bantangu, bilumbu 30 ya nsuka
+stats_started|Kuyantika
+stats_time_range|Ya ntete - ya nsuka .
+stats_total|Na kimvuka
+stats_total_hold|Kukangama ya mvimba
+stats_weekday_pattern|Mbandu ya kilumbu ya mposo .
+stats_wim_hof_hold_rounds|Wim Hof ke simbaka ronde .
+tracking_check|Tula kidimbu na kilumbu .
+tracking_count|Kutanga tii na %d
+tracking_hint|Bikalulu ya ke wakana ti ntalu .
+tracking_span|Kuyantika tii na nsuka .
+tracking_title|Maponi ya kulanda
+unit_hours|h
+unit_minutes|m
+unsaved_message|Bumba bansoba na nge na kikalulu yai na ntwala ya kukwenda?
+unsaved_title|Bansoba yina bo me bumbaka ve .
+week_fifth|Ya tanu
+week_first|Ya ntete
+week_fourth|Ya iya
+week_last|ya nsuka
+week_of_month_label|Mposo ya ngonda .
+week_second|Ya zole
+week_third|Ya tatu .
+deactivated_hint|Benda kikalulu mosi awa sambu na kusala nde yo sala ve, to na zulu ya bikalulu na nge sambu na kusala nde yo sala diaka.
+done_count_label|%d / %d bikalulu me salama
+guide_coins|Konso kikalulu ya nge ke manisa ke pesa nge mbongo ya bibende, mpi yina ya ngolo ke pesa nge mbongo mingi. Fina na butiki sambu na kusadila yo na balufutu yina nge ke pona nge mosi!
+guide_meditation_edit|Na Editer, nge lenda soba zina, icon, langi mpe manaka, bisalu ya kukangama, mpe kupona yina nge ke landa: ntalu mosi, ntangu mosi banda na luyantiku tii na nsuka, to bangiufula.
+guide_meditation_session_data|Kana nge me manisa kikalulu mosi ya me vukana, kilumbu na yo ke fuluka yo mosi. Fina kilumbu ya kufuluka konso ntangu sambu na kumona bitini mpi bamvutu na yo.
+guide_meditation_statistics|Ba ntalu ke monisa mutindu nge ke yela: ba nzila na nge, bilumbu 30 ya nsuka, mpe yina bamvutu, ba span mpe bisalu na nge ke yika.
+guide_meditation_views|Yau ke kangula disolo ya kikalulu, mposo na mposo to bonso manaka, na mpila nde nge lenda tala na nima mpi kufulusa konso kilumbu.
+guide_overview_grid|Konso nziunga kele kilumbu mosi. Fina yo sambu na kutala kilumbu ya kupema, to sambu na kutanga, kupesa bamvutu na bangiufula, to kubanda mpi kumanisa ntangu mosi. Fina kikalulu mosi sambu na mambu mingi, to benda yo sambu na kutula yo diaka na ndonga to kunata yo na Inactif.
+guide_overview_progress|Awa mono ke landa kutanga bikalulu ya bubu yai mpi ntalu ya bikalulu yina nge me sala. Tala mutindu bar ke fuluka ntangu nge ke kwenda!
+inactive_section|Bikalulu ya kukonda kusala (%d)
+shop_button|Kusumba
+today|Bubu yai
+no_sessions|Kukonda balukutakanu .
+practice_home_repetitions|%d ba mvutu
+profile_progress_title|Kisalu
+results_metric_seconds|%ds
+results_rounds|%d nziunga
+review_count|Kutanga
+reward_icon_bubble_tea|Thé ya masa
+reward_icon_candle|Buzi ya spa
+reward_icon_chocolate|Nsinga ya chocolat .
+stats_hourly_title|Kisalu na ngunga .
+stats_hourly_empty|Ata ntangu mosi ve ya bwala me sonikama na bilumbu 30 ya nsuka.
+reward_icon_coffee|Kafe / kafeine .
+reward_icon_energy_drink|Malafu ya ngolo
+reward_icon_soda|Bicarbonate
+round_number_label|Kubaluka %d
+save_button|Kubumba
+session_count_plural|%d balukutakanu
+session_count_singular|Kitini %d
+session_resize_button|Kusoba nene
+skip_button|Kupumbuka
+statistics_day_offset_label|%dd
+statistics_now_label|Ntangu yai
+sun_salutation_seconds_per_breath|%d s / mpema
+tab_habits|Bikalulu
+toggle_off|KUKANGA
+toggle_on|NA
+results_write_failed|Kukonda kubumba bansoba. Mulemvo meka diaka.
+links_unavailable|Bisalu ya ke wakana kele ve .
+records_unavailable|Badosie ya bikalulu kele ve .
+practice_start_button|Kuyantika Kusala
+tutorial_step_progress|Kitambi ya %d ya %d
+entity_profile|Kifwanisu ya kimvuka
+entity_unavailable|Kimvuka kele ve.
+entity_open_failed|Kukangula ve nsangu ya Kimvuka.
+sync_unavailable|Kuwakanisa bikalulu kele ve .
+start_failed|Lenda kubanda ve Bikalulu.
+stats_trend_keyboard|Sadila ←/→ sambu na bapoint mpi ↑/↓ sambu na bitesilu.
+default_reading_name|Tanga
+default_walking_name|Kutambula
+default_water_name|Kunwa masa
+default_stretching_name|Kutandula
+resize_habit_column|Kusoba nene ya kikalulu

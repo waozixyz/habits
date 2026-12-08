@@ -1,0 +1,314 @@
+guide_title|Gabay
+back_button|Bumalik
+next_button|Susunod
+done_button|Tapos na
+overview_title|Pangkalahatang-ideya
+today_label|Ngayon
+shop_title|Tindahan
+add_habit|Magdagdag ng ugali
+name_label|Pangalan
+diff_easy|Madali
+diff_medium|Katamtaman
+diff_hard|Mahirap
+diff_very_hard|Napakahirap
+kind_count|Bilang
+kind_yes_no|Oo o hindi
+goal_label|Mabuti kung kailan
+goal_invalid|Magpasok ng wastong layunin. Gumamit ng mga oras: minuto para sa mga oras at haba.
+streak_label|guhit
+last_30_days|Huling 30 araw
+deactivate_button|I-deactivate
+activate_button|I-activate
+rewards_title|Mga Gantimpala
+price_label|Presyo
+buy_button|Bumili
+claim_button|Claim
+claimed_label|Inangkin
+kind_label|Mabait
+add_button|Idagdag
+language_label|Wika
+cancel_button|Kanselahin
+clear_button|Malinaw
+close_button|Isara
+delete_button|Tanggalin
+discard_button|Itapon
+exercise_astral_projection|Astral Projection
+exercise_meditation|Pagninilay
+exercise_patterns|Mga Pattern ng Paghinga
+exercise_sun_salutation|Pagpupugay sa Araw
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Paghinga ni Wim Hof
+exercise_workout|7-Minutong Pagsasanay
+answer_as|Sagutin bilang
+answer_no|Hindi
+answer_number|Numero
+answer_text|Teksto
+answer_time|Oras
+answer_yes|Oo
+answer_yes_no|Oo o hindi
+change_coins|Mga barya: %s » %s
+change_color|Nagbago ang kulay
+change_created|Nilikha
+change_deleted|Tinanggal
+change_description|Binago ang paglalarawan
+change_difficulty|Kahirapan: %s » %s
+change_icon|Nabago ang icon
+change_name|Pinalitan ng pangalan: %s » %s
+change_paused|Naka-pause
+change_practices|Nagbago ang mga nakaugnay na kasanayan
+change_question_added|Idinagdag ang tanong: %s
+change_question_answer|%s: sagutin bilang %s » %s
+change_question_goal|%s: mabuti kapag %s » %s
+change_question_removed|Inalis ang tanong: %s
+change_question_words|Na-reword ang tanong: %s » %s
+change_reminder|Paalala: %s » %s
+change_resumed|Ipinagpatuloy
+change_schedule|Binago ang iskedyul
+change_span_goal|Mahusay na sumasaklaw kapag %s » %s
+change_tracking|Pagsubaybay: %s » %s
+changes_title|Mga Pagbabago
+coins_per_occurrence|Mga barya bawat pangyayari
+coins_signed_hint|Binabawas ng mga negatibong halaga ang mga barya; 0 ay hindi nagbibigay.
+color_label|Kulay
+counter_mode|Counter mode
+counter_target|Araw-araw na target
+create_button|Lumikha ng ugali
+custom_coins|Mga custom na barya
+day_entries|Mga entry
+day_fri|Biy
+day_mon|Lun
+day_sat|Sab
+day_sun|Araw
+day_thu|Huwebes
+day_total_count_suffix| / kabuuang %d
+day_tue|Mar
+day_wed|Miy
+default_exercise_description|Kumpletuhin ang 7 Minutong Pagsasanay.
+default_exercise_name|Mag-ehersisyo
+default_meditation_description|Mga sesyon ng paghinga at pagmumuni-muni.
+default_meditation_name|Pagninilay
+default_name_format|Ugali %d
+default_yoga_description|Mga sesyon ng pagsasanay sa yoga.
+default_yoga_name|Yoga
+delete_habit_button|Tanggalin ang ugali
+delete_message|Tanggalin ang ugali na ito? Hindi na ito maaaring bawiin.
+delete_title|Tanggalin ang ugali?
+description_label|Paglalarawan (opsyonal)
+details_title|Mga Detalye
+difficulty_earns_easy|Kumikita ng ½ coin bawat araw na ginagawa mo ito.
+difficulty_earns_hard|Kumikita ng 2 barya bawat araw na ginagawa mo ito.
+difficulty_earns_medium|Kumikita ng 1 barya bawat araw na ginagawa mo ito.
+difficulty_earns_very_hard|Kumikita ng 3 coins bawat araw na ginagawa mo ito.
+difficulty_easy|Madali
+difficulty_hard|Mahirap
+difficulty_label|Kahirapan
+difficulty_medium|Katamtaman
+difficulty_very_hard|Napakahirap
+edit_title|I-edit ang ugali
+empty_title|Walang mga gawi na nilikha
+entry_add|Magdagdag ng entry
+every_day|Araw-araw
+every_month|Bawat buwan
+every_n_days|Bawat %d araw
+every_n_months|Bawat %d buwan
+every_n_weeks|Bawat %d na linggo
+every_n_years|Bawat %d taon
+every_week|Linggo-linggo
+every_year|Bawat taon
+focus_calendar|Kalendaryo
+focus_week|Linggo
+formula_hint|Ang ugali ay binalak sa mga araw kung saan totoo ang pormula. Mga Variable: days, weeks, months, years (mula nang naitakda ang iskedyul), weekday (Lunes 1 hanggang Linggo 7), day, month, year, yearday, daysleft (naiwan sa buwan) at nth (na ganoong araw ng linggo sa buwan). Mga Operator: + - * / %, = != < > <= >=, and, or, not. Halimbawa: days % 3 = 0.
+formula_invalid|Hindi mababasa ang formula na ito.
+goal_above_average|Higit sa karaniwan ko
+goal_after|Pagkatapos
+goal_and|at
+goal_any|Anuman
+goal_at_least|Hindi bababa sa
+goal_at_most|Sa karamihan
+goal_before|Bago
+goal_below_average|Mas mababa sa aking average
+goal_between|Sa pagitan
+goal_earlier_than_average|Mas maaga kaysa sa karaniwan ko
+goal_later_than_average|Lampas sa average ko
+icon_label|Icon
+keep_editing|Panatilihin ang pag-edit
+habit_link_diary|Pagpasok sa talaarawan
+link_practices|Link sa
+link_practices_hint|Piliin kung ano ang sumusuri sa ugali na ito: isang tapos na pagsasanay, o isang araw na isusulat mo sa Diary.
+linked_practices_title|Mga nakaugnay na kasanayan
+load_more_button|Mag-load ng higit pa
+mixed_practice_label|Pinaghalong pagsasanay
+month_1|Enero %d
+month_10|Oktubre %d
+month_11|Nobyembre %d
+month_12|Disyembre %d
+month_2|Pebrero %d
+month_3|Marso %d
+month_4|Abril %d
+month_5|Mayo %d
+month_6|Hunyo %d
+month_7|Hulyo %d
+month_8|Agosto %d
+month_9|Setyembre %d
+month_by_day|Sa mga araw
+month_by_weekday|Sa isang araw ng linggo
+month_last_day|Huling araw ng buwan
+month_name_1|Enero
+month_name_10|Oktubre
+month_name_11|Nobyembre
+month_name_12|Disyembre
+month_name_2|Pebrero
+month_name_3|Marso
+month_name_4|Abril
+month_name_5|Mayo
+month_name_6|Hunyo
+month_name_7|Hulyo
+month_name_8|Agosto
+month_name_9|Setyembre
+name_duplicate|Ginagamit na ang pangalang ito.
+name_required|Maglagay ng pangalan ng ugali.
+new_button|+ Bagong Ugali
+new_title|Bagong Ugali
+question_add|Magdagdag ng tanong
+question_placeholder|Isang tanong, hal. Kailan ako nagsimulang kumain?
+questions_label|Magtanong kapag tapos na
+reminder_label|Paalalahanan ako sa
+reminder_off|Naka-off
+reminder_title|Oras para sa isang ugali
+repeat_formula|Pormula
+repeat_none|Walang itinakdang araw
+routine_title|Iskedyul at paalala
+schedule_custom|Pasadya
+session_total_count|Kabuuang bilang %d
+shop_add_button|Idagdag
+shop_add_title|Magdagdag ng gantimpala
+shop_balance_label|mga barya na gagastusin
+shop_borrow_label|Humiram ng hanggang
+shop_buy_button|Bumili
+shop_buy_left|Mga barya na natitira pagkatapos: %s
+shop_buy_title|Bilhin ang reward na ito?
+shop_daily_claim|Claim +%s
+shop_daily_claimed|Inangkin ngayon. Bumalik ka bukas.
+shop_daily_title|Araw-araw na gantimpala
+shop_edit_title|Baguhin ang gantimpala
+shop_empty|Wala pang reward. Magdagdag ng bagay na tinatamasa mo at bigyan ito ng presyo.
+shop_name_placeholder|Isang bagay na tinatamasa mo
+shop_price_label|Presyo
+shop_rewards_title|Ang iyong mga gantimpala
+shop_stats_empty|Bumili ng reward para simulan ang iyong history ng pagbili.
+shop_stats_last|Huling binili: %s
+shop_stats_month|Huling 30 araw
+shop_stats_purchases|Mga Pagbili
+shop_stats_spent|Mga barya na ginastos
+shop_stats_title|Mga istatistika ng pagbili
+shop_stats_week|Huling 7 araw
+shop_subtitle|Tratuhin ang iyong sarili sa mga barya na kinikita ng iyong mga gawi
+span_end|Wakas
+span_end_now|Tapusin na
+span_goal_any|Anumang haba
+span_goal_longer|Mas mahaba kaysa sa karaniwan ko
+span_goal_shorter|Mas maikli kaysa sa karaniwan ko
+span_mode|Sukatin ang simula hanggang wakas
+span_running|tumatakbo
+span_start|Magsimula
+statistics_title|Istatistika
+stats_all_habits|Lahat ng gawi
+stats_answered|Sinagot
+stats_answers_title|Mga sagot, huling 30 araw
+stats_average|Karaniwan
+stats_best_hold|Pinakamahusay na hawak
+stats_best_streak|Pinakamahusay na streak
+stats_current_streak|Kasalukuyang streak
+stats_daily_completions|Pang-araw-araw na pagkumpleto
+stats_day_plural|%d araw
+stats_day_singular|%d araw
+stats_ended|Natapos na
+stats_last_30_days|Huling 30 araw
+stats_longest|Pinakamahaba
+stats_metric_trends|Mga Pagsukat, huling 30 araw
+stats_mood_average|Karaniwang mood
+stats_mood_checkins|Pag-check-in
+stats_mood_title|Mood pagkatapos ng pagsasanay
+stats_no_rounds_month|Walang round sa nakaraang buwan
+stats_no_rounds_week|Walang round sa nakaraang linggo
+stats_on_target|Nasa target
+stats_point_off_target|off target: %s
+stats_point_on_target|sa target: %s
+stats_practice_time|Oras ng pagsasanay
+stats_spans_title|Mga span, huling 30 araw
+stats_started|Nagsimula
+stats_time_range|Pinakamaaga - pinakabago
+stats_total|Kabuuan
+stats_total_hold|Kabuuang hold
+stats_weekday_pattern|pattern sa araw ng linggo
+stats_wim_hof_hold_rounds|Wim Hof hold rounds
+tracking_check|Markahan ang araw
+tracking_count|Bilangin hanggang %d
+tracking_hint|Mga nakaugnay na kasanayan at bilang
+tracking_span|Simula hanggang wakas
+tracking_title|Mga opsyon sa pagsubaybay
+unit_hours|h
+unit_minutes|m
+unsaved_message|I-save ang iyong mga pagbabago sa ugali na ito bago umalis?
+unsaved_title|Mga hindi na-save na pagbabago
+week_fifth|Ikalima
+week_first|Una
+week_fourth|Ikaapat
+week_last|Huli
+week_of_month_label|Linggo ng buwan
+week_second|Ikalawa
+week_third|Ikatlo
+deactivated_hint|I-drag ang isang ugali dito upang gawin itong hindi aktibo, o pataas sa iyong mga gawi upang gawin itong aktibo muli.
+done_count_label|%d / %d mga gawi tapos na
+guide_coins|Bawat ugali na nakumpleto mo ay kumikita ka ng mga barya, at ang mga mahirap ay kumikita ng higit pa. I-tap ang shop para gastusin sila sa mga reward na pipiliin mo mismo!
+guide_meditation_edit|Sa Edit, maaari mong baguhin ang pangalan, icon, kulay at iskedyul, mga kasanayan sa pag-link, at piliin kung ano ang susubaybayan: isang bilang, isang span mula simula hanggang katapusan, o mga tanong.
+guide_meditation_session_data|Kapag natapos mo ang isang naka-link na pagsasanay, ang araw nito ay mapupuno nang mag-isa. I-tap ang isang punong araw anumang oras para makita ang mga session at sagot nito.
+guide_meditation_statistics|Ipinapakita ng mga istatistika kung paano ka lumalaki: ang iyong mga streak, ang iyong huling 30 araw, at kung ano ang idinagdag ng iyong mga sagot, saklaw at kasanayan.
+guide_meditation_views|Binubuksan nito ang kasaysayan ng ugali, linggo-linggo o bilang isang kalendaryo, upang maaari kang tumingin pabalik at punan ang anumang araw.
+guide_overview_grid|Ang bawat bilog ay isang araw. I-tap ito para tingnan ang araw na walang pasok, o para magbilang, sumagot ng mga tanong, o magsimula at magtapos ng isang span. I-tap ang isang ugali para sa higit pa, o i-drag ito upang muling ayusin ito o ilipat ito sa Inactive.
+guide_overview_progress|Dito ko binibilang ang mga gawi ngayon at kung ilan na ang nagawa mo. Panoorin ang pagpuno ng bar habang pupunta ka!
+inactive_section|Mga hindi aktibong gawi (%d)
+shop_button|Tindahan
+today|Ngayon
+no_sessions|Walang mga sesyon
+practice_home_repetitions|%d reps
+profile_progress_title|Aktibidad
+results_metric_seconds|%ds
+results_rounds|%d round
+review_count|Bilang
+reward_icon_bubble_tea|Bubble tea
+reward_icon_candle|Kandila ng spa
+reward_icon_chocolate|Chocolate bar
+stats_hourly_title|Aktibidad ayon sa oras
+stats_hourly_empty|Walang lokal na oras na naitala sa huling 30 araw.
+reward_icon_coffee|Kape / caffeine
+reward_icon_energy_drink|Enerhiya na inumin
+reward_icon_soda|Soda
+round_number_label|Round %d
+save_button|I-save
+session_count_plural|%d session
+session_count_singular|%d session
+session_resize_button|Baguhin ang laki
+skip_button|Laktawan
+statistics_day_offset_label|%dd
+statistics_now_label|Ngayon
+sun_salutation_seconds_per_breath|%d s / hininga
+tab_habits|Mga gawi
+toggle_off|NAKA-OFF
+toggle_on|NAKA-ON
+results_write_failed|Hindi ma-save ang mga pagbabago. Pakisubukang muli.
+links_unavailable|Ang mga naka-link na aktibidad ay hindi magagamit
+records_unavailable|Ang mga rekord ng ugali ay hindi magagamit
+practice_start_button|Simulan ang Pagsasanay
+tutorial_step_progress|Hakbang %d ng %d
+entity_profile|Profile ng entidad
+entity_unavailable|Hindi available ang entity.
+entity_open_failed|Hindi mabuksan ang profile ng Entity.
+sync_unavailable|Hindi available ang pag-sync ng ugali
+start_failed|Hindi makapagsimula ng Habits.
+stats_trend_keyboard|Gamitin ang ←/→ para sa mga puntos at ↑/↓ para sa mga sukat.
+default_reading_name|Basahin
+default_walking_name|Maglakad
+default_water_name|Uminom ng tubig
+default_stretching_name|Iunat
+resize_habit_column|Baguhin ang laki ng hanay ng ugali

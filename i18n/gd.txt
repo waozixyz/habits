@@ -1,0 +1,314 @@
+guide_title|Treòir
+back_button|Ais
+next_button|Air adhart
+done_button|Deanta
+overview_title|Sealladh
+today_label|An diugh
+shop_title|Bùth
+add_habit|Cuir ghnàth ris
+name_label|Ainm
+diff_easy|Furasta
+diff_medium|Meadhanach
+diff_hard|Cruaidh
+diff_very_hard|Gu cruaidh
+kind_count|Aireamh
+kind_yes_no|Seadh no cha robh
+goal_label|Maith an uair
+goal_invalid|Cuir a-steach amas dligheach. Cleachd uairean: mionaidean airson amannan agus faid.
+streak_label|Sruth
+last_30_days|Na 30 latha mu dheireadh
+deactivate_button|Cuir dheth
+activate_button|Cuir an gnìomh
+rewards_title|Duaisean
+price_label|Prìs
+buy_button|Ceannaich
+claim_button|Claim
+claimed_label|Air a thagradh
+kind_label|Math
+add_button|Cuir
+language_label|Cànain
+cancel_button|Sguir dheth
+clear_button|Soilleir
+close_button|Dùin
+delete_button|Sguab às
+discard_button|Tilg air falbh
+exercise_astral_projection|Astral Projection
+exercise_meditation|Meditation
+exercise_patterns|Pàtrain anail
+exercise_sun_salutation|Beannachd na Grèine
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof Breathing
+exercise_workout|Eacarsaich 7-mionaidean
+answer_as|Freagair mar
+answer_no|Chan eil
+answer_number|Aireamh
+answer_text|Teacs
+answer_time|Am
+answer_yes|Tha
+answer_yes_no|Seadh no cha robh
+change_coins|Buinn: %s » %s
+change_color|Dh'atharraich dath
+change_created|Cruthaichte
+change_deleted|Air a sguabadh às
+change_description|Chaidh an tuairisgeul atharrachadh
+change_difficulty|Duilgheadas: %s » %s
+change_icon|Icon air atharrachadh
+change_name|Air ath-ainmeachadh: %s » %s
+change_paused|Stad
+change_practices|Dh'atharraich cleachdaidhean ceangailte
+change_question_added|Ceist air a chur ris: %s
+change_question_answer|%s: freagair mar %s » %s
+change_question_goal|%s: math nuair a bhios %s » %s
+change_question_removed|Ceist air a thoirt air falbh: %s
+change_question_words|Ceist air ath-sgrìobhadh: %s » %s
+change_reminder|Cuimhneachan: %s » %s
+change_resumed|Ath-thilleadh
+change_schedule|Clàr air atharrachadh
+change_span_goal|Tha e math nuair a bhios %s » %s
+change_tracking|Tracadh: %s » %s
+changes_title|Caochlaidhean
+coins_per_occurrence|Buinn gach tachartas
+coins_signed_hint|Bidh luachan àicheil a’ toirt bhuinn; Chan eil 0 a 'toirt seachad.
+color_label|Dath
+counter_mode|Modh cuntair
+counter_target|Targaid làitheil
+create_button|Cruthaich cleachdadh
+custom_coins|Buinn gnàthaichte
+day_entries|Inntrigeadh
+day_fri|Fri
+day_mon|Mon
+day_sat|Sat
+day_sun|Ghrian
+day_thu|Thu
+day_total_count_suffix| / iomlan %d
+day_tue|Tue
+day_wed|Dùin
+default_exercise_description|Cuir crìoch air an eacarsaich 7 mionaidean.
+default_exercise_name|Eacarsaich
+default_meditation_description|Seiseanan anail agus meòrachaidh.
+default_meditation_name|Meditation
+default_name_format|Cleachdadh %d
+default_yoga_description|Seiseanan cleachdaidh yoga.
+default_yoga_name|Ioga
+delete_habit_button|Sguab às Cleachdadh
+delete_message|Sguab às an cleachdadh seo? Chan urrainnear seo a chuir dheth.
+delete_title|Sguab às cleachdadh?
+description_label|Tuairisgeul (roghainneil)
+details_title|Mion-fhiosrachadh
+difficulty_earns_easy|Coisinn ½ bonn gach latha a nì thu e.
+difficulty_earns_hard|Coisinn 2 bhuinn gach latha a nì thu e.
+difficulty_earns_medium|Coisinn 1 bonn gach latha a nì thu e.
+difficulty_earns_very_hard|Coisinn 3 buinn gach latha a nì thu e.
+difficulty_easy|Furasta
+difficulty_hard|Cruaidh
+difficulty_label|Duilgheadas
+difficulty_medium|Meadhanach
+difficulty_very_hard|Gu cruaidh
+edit_title|Deasaich Gnàth
+empty_title|Cha deach cleachdaidhean a chruthachadh
+entry_add|Cuir a-steach
+every_day|Gach la
+every_month|Gach mìos
+every_n_days|A h-uile %d latha
+every_n_months|Gach %d mìosan
+every_n_weeks|A h-uile %d seachdainean
+every_n_years|Gach %d bliadhna
+every_week|Gach seachdain
+every_year|Gach bliadhna
+focus_calendar|Mìosachan
+focus_week|Seachdain
+formula_hint|Tha an cleachdadh air a phlanadh air làithean far a bheil am foirmle fìor. Caochlaidhean: days, weeks, months, years (bho chaidh an clàr a shuidheachadh), weekday (Diluain 1 gu Didòmhnaich 7), day, month, year, yearday, daysleft (air fhàgail sa mhìos) agus nth (a leithid de latha seachdaineach sa mhìos). Luchd-obrachaidh: + - * / %, = != < > <= >=, and, or, not. Eisimpleir: days % 3 = 0.
+formula_invalid|Cha ghabh am foirmle seo a leughadh.
+goal_above_average|Os cionn mo mheadhon
+goal_after|An deigh
+goal_and|agus
+goal_any|Sam bith
+goal_at_least|Co dhiù
+goal_at_most|Air a char as motha
+goal_before|Roimh
+goal_below_average|Fo mo chuibheasachd
+goal_between|Eadar
+goal_earlier_than_average|Na bu tràithe na mo chuibheas
+goal_later_than_average|Nas fhaide na mo chuibheasachd
+icon_label|An ìomhaigheag
+keep_editing|Cùm deasachadh
+habit_link_diary|Inntrigeadh leabhar-latha
+link_practices|Ceangal gu
+link_practices_hint|Tagh dè a chuireas às don chleachdadh seo: cleachdadh crìochnaichte, no latha a sgrìobhas tu ann an Leabhar-latha.
+linked_practices_title|Cleachdaidhean ceangailte
+load_more_button|Luchdaich barrachd
+mixed_practice_label|Cleachdadh measgaichte
+month_1|Faoilleach %d
+month_10|An Dàmhair %d
+month_11|Samhain %d
+month_12|An Dùbhlachd %d
+month_2|An Gearran %d
+month_3|Am Màrt %d
+month_4|An Giblean %d
+month_5|An Cèitean %d
+month_6|An t-Ògmhios %d
+month_7|Iuchar %d
+month_8|Lùnastal %d
+month_9|Sultain %d
+month_by_day|Ar laithean
+month_by_weekday|Air latha seachdain
+month_last_day|An latha mu dheireadh de'n mhios
+month_name_1|Faoilleach
+month_name_10|October
+month_name_11|Samhain
+month_name_12|An Dùbhlachd
+month_name_2|An Gearran
+month_name_3|Am Màrt
+month_name_4|An Giblean
+month_name_5|An Cèitean
+month_name_6|Og-mhios
+month_name_7|Iuchar
+month_name_8|August
+month_name_9|September
+name_duplicate|Tha an t-ainm seo ga chleachdadh mu thràth.
+name_required|Cuir a-steach ainm àbhaisteach.
+new_button|+ Cleachdadh Ùr
+new_title|Gnàths Nuaidh
+question_add|Cuir ceist
+question_placeholder|A question, e.g. Cuin a thòisich mi ag ithe?
+questions_label|Faighnich cuin a bhios tu deiseil
+reminder_label|Cuir an cuimhne mi aig
+reminder_off|dheth
+reminder_title|Ùine airson cleachdadh
+repeat_formula|Foirmle
+repeat_none|Gun làithean suidhichte
+routine_title|Clàr & cuimhneachan
+schedule_custom|Gnàthach
+session_total_count|Cunnt iomlan %d
+shop_add_button|Cuir
+shop_add_title|Cuir duais ris
+shop_balance_label|buinn r'a chaitheamh
+shop_borrow_label|Iasad suas gu
+shop_buy_button|Ceannaich
+shop_buy_left|Buinn air fhàgail às a dhèidh: %s
+shop_buy_title|Ceannaich an duais seo?
+shop_daily_claim|Tagradh +%s
+shop_daily_claimed|Air a thagradh an-diugh. Thig air ais a-màireach.
+shop_daily_title|Duais làitheil
+shop_edit_title|Atharraich duais
+shop_empty|Chan eil duaisean ann fhathast. Cuir rudeigin ris a tha thu a’ còrdadh agus thoir prìs dha.
+shop_name_placeholder|Rud a tha a 'còrdadh riut
+shop_price_label|Prìs
+shop_rewards_title|Do dhuaisean
+shop_stats_empty|Ceannaich duais gus an eachdraidh ceannach agad a thòiseachadh.
+shop_stats_last|Cheannaich mu dheireadh: %s
+shop_stats_month|Na 30 latha mu dheireadh
+shop_stats_purchases|Ceannach
+shop_stats_spent|Buinn air an caitheamh
+shop_stats_title|Staitistig ceannach
+shop_stats_week|7 dias mu dheireadh
+shop_subtitle|Dèilig thu fhèin leis na buinn a tha na cleachdaidhean agad a’ cosnadh
+span_end|Deireadh
+span_end_now|Crìoch a nis
+span_goal_any|Fad sam bith
+span_goal_longer|Nas fhaide na mo chuibheasachd
+span_goal_shorter|Nas giorra na mo chuibheas
+span_mode|Tomhais toiseach gu deireadh
+span_running|ruith
+span_start|Tòisich
+statistics_title|Staitistig
+stats_all_habits|Na h-uile bheusan
+stats_answered|Fhreagair
+stats_answers_title|Freagairtean, mu dheireadh 30 latha
+stats_average|Cuibheasach
+stats_best_hold|An grèim as fheàrr
+stats_best_streak|An t-sreath is fearr
+stats_current_streak|Sruth gnàthaichte
+stats_daily_completions|Crìochnachaidhean làitheil
+stats_day_plural|%d làithean
+stats_day_singular|%d latha
+stats_ended|Crìochnaichte
+stats_last_30_days|Na 30 latha mu dheireadh
+stats_longest|Is faide
+stats_metric_trends|Tomhais, mu dheireadh 30 latha
+stats_mood_average|Measg mheadhonach
+stats_mood_checkins|Clàr-seilbhe
+stats_mood_title|Mothachadh an dèidh cleachdadh
+stats_no_rounds_month|No cruinn sa mhios dheiridh
+stats_no_rounds_week|Cha robh cuairt san t-seachdain mu dheireadh
+stats_on_target|Air targaid
+stats_point_off_target|far an targaid: %s
+stats_point_on_target|air an targaid: %s
+stats_practice_time|Ùine cleachdaidh
+stats_spans_title|Spas, 30 latha mu dheireadh
+stats_started|Thoisich
+stats_time_range|Na bu tràithe - as ùire
+stats_total|Iomlan
+stats_total_hold|Sealbh iomlan
+stats_weekday_pattern|Pàtran latha na seachdain
+stats_wim_hof_hold_rounds|Cumail Wim Hof cruinn
+tracking_check|Comharraich an latha
+tracking_count|Cunnt ri %d
+tracking_hint|Cleachdaidhean agus cunntasan ceangailte
+tracking_span|Tòisich gu deireadh
+tracking_title|Roghainnean tracadh
+unit_hours|h
+unit_minutes|m
+unsaved_message|An sàbhail thu na h-atharraichean agad air a' chleachdadh seo mus fhalbh thu?
+unsaved_title|Atharrachaidhean gun sàbhaladh
+week_fifth|Còigeamh
+week_first|An toiseach
+week_fourth|An ceathramh
+week_last|Mu dheireadh
+week_of_month_label|Seachdain de'n mhios
+week_second|An dara
+week_third|San treas àite
+deactivated_hint|Slaod cleachdadh an seo gus a dhèanamh neo-ghnìomhach, no suas a-steach do na cleachdaidhean agad gus a dhèanamh gnìomhach a-rithist.
+done_count_label|%d / %d cleachdaidhean dèanta
+guide_coins|Bidh gach cleachdadh a choileanas tu a 'cosnadh buinn dhut, agus bidh feadhainn nas duilghe a' cosnadh barrachd. Tap air a’ bhùth gus an caitheamh air duaisean a thaghas tu fhèin!
+guide_meditation_edit|Ann an Deasaich, faodaidh tu an t-ainm, an ìomhaigh, an dath agus an clàr-ama atharrachadh, cleachdaidhean ceangail, agus tagh dè a lorgas tu: cunntas, rèis bho thoiseach gu deireadh, no ceistean.
+guide_meditation_session_data|Nuair a chuireas tu crìoch air cleachdadh ceangailte, bidh an latha aige a’ lìonadh a-steach leis fhèin. Tap air latha làn uair sam bith gus na seiseanan agus na freagairtean aige fhaicinn.
+guide_meditation_statistics|Tha staitistigean a’ sealltainn mar a tha thu a’ fàs: na sreathan agad, na 30 latha mu dheireadh agad, agus na tha do fhreagairtean, rèisean agus cleachdaidhean a’ cur ris.
+guide_meditation_views|Bidh seo a’ fosgladh eachdraidh a’ chleachdaidh, seachdain às deidh seachdain no mar mhìosachan, gus an urrainn dhut coimhead air ais agus latha sam bith a lìonadh.
+guide_overview_grid|Is dia gach cearcall. Tap air gus sùil a thoirt air an latha dheth, no airson cunntadh, ceistean a fhreagairt, no tòiseachadh is crìoch a chur air rèis. Tap air cleachdadh airson barrachd, no slaod e gus ath-òrdachadh no gluasad gu Inactive.
+guide_overview_progress|An seo tha mi a 'cumail cunntas air cleachdaidhean an latha an-diugh agus cia mheud a rinn thu. Coimhead air a’ bhàr a’ lìonadh mar a thèid thu air adhart!
+inactive_section|Cleachdaidhean neo-ghnìomhach (%d)
+shop_button|Bùth
+today|An diugh
+no_sessions|Gun seisean
+practice_home_repetitions|%d riochdairean
+profile_progress_title|Gnìomh
+results_metric_seconds|%ds
+results_rounds|%d chuairt
+review_count|Aireamh
+reward_icon_bubble_tea|Tì builg
+reward_icon_candle|Coinneal spaid
+reward_icon_chocolate|Bàr seoclaid
+stats_hourly_title|Gnìomh san uair
+stats_hourly_empty|Cha deach amannan ionadail a chlàradh anns na 30 latha mu dheireadh.
+reward_icon_coffee|Cofaidh / caffeine
+reward_icon_energy_drink|Deoch lùth
+reward_icon_soda|Soda
+round_number_label|Cuairt %d
+save_button|Sàbhail
+session_count_plural|%d seisean
+session_count_singular|%d seisean
+session_resize_button|Ath-mheudachadh
+skip_button|Sgiob
+statistics_day_offset_label|%dd
+statistics_now_label|A-nis
+sun_salutation_seconds_per_breath|%d s / anail
+tab_habits|Cleachdaidhean
+toggle_off|OFF
+toggle_on|AIR
+results_write_failed|Cha b' urrainn dhuinn na h-atharraichean a shàbhaladh. Feuch ris a-rithist.
+links_unavailable|Chan eil gnìomhan ceangailte ri fhaighinn
+records_unavailable|Chan eil clàran cleachdaidh rim faighinn
+practice_start_button|Cleachdadh tòiseachaidh
+tutorial_step_progress|Ceum %d de %d
+entity_profile|Pròifil eintiteas
+entity_unavailable|Chan eil eintiteas ri fhaighinn.
+entity_open_failed|Cha b' urrainn dhuinn pròifil an Aonaid fhosgladh.
+sync_unavailable|Chan eil sioncronadh cleachdaidh ri fhaighinn
+start_failed|Cha b' urrainn dhuinn cleachdaidhean a thòiseachadh.
+stats_trend_keyboard|Cleachd ←/→ airson puingean agus ↑/↓ airson tomhais.
+default_reading_name|Leugh
+default_walking_name|Coiseachd
+default_water_name|Deoch uisge
+default_stretching_name|Sìn
+resize_habit_column|Ath-mheudaich colbh cleachdadh

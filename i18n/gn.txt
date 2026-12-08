@@ -1,0 +1,314 @@
+guide_title|Ñemboguatarã
+back_button|Ojevy
+next_button|Upe rire
+done_button|Ojejapo
+overview_title|Ñe’ẽryru
+today_label|Ko árape
+shop_title|Tenda rehegua
+add_habit|Ombojoapy jepokuaa
+name_label|Téra
+diff_easy|Ndahasýiva
+diff_medium|Medio rehegua
+diff_hard|Hasy
+diff_very_hard|Hasyeterei
+kind_count|Conteo rehegua
+kind_yes_no|Heẽ térã nahániri
+goal_label|Iporã araka’épa
+goal_invalid|Oike peteĩ meta ovaléva. Eipuru aravo:minuto aravo ha ipukukue rehegua.
+streak_label|Racha rehegua
+last_30_days|30 ára paha
+deactivate_button|Ojedesactiva haguã
+activate_button|Ojejapo haguã
+rewards_title|Jopói rehegua
+price_label|Precio rehegua
+buy_button|Ojogua
+claim_button|Reclamación rehegua
+claimed_label|Ojejeruréva
+kind_label|Mba’eporã
+add_button|Oñemoĩve
+language_label|Ñe’ẽ
+cancel_button|Oñembogue haguã
+clear_button|Hesakã porã
+close_button|Oñemboty
+delete_button|Ombogue haguã
+discard_button|Ñemboyke
+exercise_astral_projection|Proyección Astral rehegua
+exercise_meditation|Jepy’amongeta
+exercise_patterns|Mba’éichapa ojepytu’u
+exercise_sun_salutation|Kuarahy Maitei
+exercise_tai_chi|Tai Chi rehegua
+exercise_wim_hof|Wim Hof Ñepytu’u rehegua
+exercise_workout|Ñembokatupyry 7 Minuto-pe
+answer_as|Ombohovái ha’eháicha
+answer_no|No
+answer_number|Papapy rehegua
+answer_text|Ñe’ẽpoty
+answer_time|Aravo rehegua
+answer_yes|Heẽ
+answer_yes_no|Heẽ térã nahániri
+change_coins|Moneda: %s » %s
+change_color|Oñemoambue sa’y
+change_created|Ojejapo
+change_deleted|Ojepe’a
+change_description|Oñemoambue ñemombe’u
+change_difficulty|Hasy: %s » %s
+change_icon|Icono oñemoambue
+change_name|Oñembohéra jey: %s » %s
+change_paused|Ojepytu’u
+change_practices|Oñemoambue umi jepokuaa ojoajúva
+change_question_added|Porandu oñembojoapýva: %s
+change_question_answer|%s: ombohovái %s » %s ramo.
+change_question_goal|%s: iporã jave %s » %s
+change_question_removed|Porandu ojeipe’a: %s
+change_question_words|Porandu oñemboheko jey: %s » %s
+change_reminder|Mandu’arã: %s » %s
+change_resumed|Oñepyrũ jey
+change_schedule|Oñemoambue horario
+change_span_goal|Ombohape porã %s » %s jave.
+change_tracking|Seguimiento: %s » %s Ñe’ẽpoty ha ñe’ẽpoty ñemohenda.
+changes_title|Ñemoambue
+coins_per_occurrence|Moneda por ocurrencia rehegua
+coins_signed_hint|Umi valor negativo oipe’a umi moneda; 0 nome’ẽi mba’eve.
+color_label|Sa’y rehegua
+counter_mode|Modo contador rehegua
+counter_target|Ojehupytyséva ára ha ára
+create_button|Omoheñói jepokuaa
+custom_coins|Moneda personalizada rehegua
+day_entries|Ñe’ẽryru
+day_fri|Vie
+day_mon|Lun
+day_sat|Sáb
+day_sun|Kuarahy
+day_thu|Jue
+day_total_count_suffix| / opaite %d rehegua.
+day_tue|Mar. 104§ Ñe’ẽpoty ha purahéi
+day_wed|Ara
+default_exercise_description|Oñemohu’ã pe Entrenamiento 7 Minuto rehegua.
+default_exercise_name|Ñembokatupyryrã
+default_meditation_description|Sesiones de respiración ha meditación rehegua.
+default_meditation_name|Jepy’amongeta
+default_name_format|Jepokuaa %d rehegua.
+default_yoga_description|Yoga jepokuaa rehegua.
+default_yoga_name|Yoga rehegua
+delete_habit_button|Ojepe’a jepokuaa
+delete_message|¿Ombogue ko jepokuaa? Péva ndaikatúi ojedesatina.
+delete_title|¿Ombogue jepokuaa?
+description_label|Ñemombe’u (ojeporavóva) .
+details_title|Detalle rehegua
+difficulty_earns_easy|Ogana 1⁄2 moneda ára ha ára rejapo jave.
+difficulty_earns_hard|Ogana 2 moneda ára ha ára rejapo jave.
+difficulty_earns_medium|Ogana 1 moneda ára ha ára rejapo jave.
+difficulty_earns_very_hard|Ogana 3 moneda ára ha ára rejapo jave.
+difficulty_easy|Ndahasýiva
+difficulty_hard|Hasy
+difficulty_label|Hasy’ỹva
+difficulty_medium|Medio rehegua
+difficulty_very_hard|Hasyeterei
+edit_title|Jepokuaa Ñemohenda rehegua
+empty_title|Ndaipóri jepokuaa ojejapóva
+entry_add|Oñemoĩve jeike
+every_day|Ára ha ára
+every_month|Káda jasy
+every_n_days|Opaite %d ára
+every_n_months|Opaite %d jasy
+every_n_weeks|Opaite %d arapokõindy
+every_n_years|Opaite %d ary
+every_week|Káda arapokõindy
+every_year|Káda arýpe
+focus_calendar|Arapapaha rehegua
+focus_week|Arapokõindy rehegua
+formula_hint|Pe jepokuaa oñeplanifika umi ára añetehápe pe fórmula. Variables: days, weeks, months, years (oñemohenda guive horario), weekday (lunes 1 guive domingo 7 peve), day, month, year, yearday, daysleft (ojeheja jasype) ha nth (ha’éva peichagua arapokõindy ára jasype). Operador-kuéra: + - * / %, = != < > <= >=, and, or, not. Techapyrã: days % 3 = 0.
+formula_invalid|Ko fórmula ndaikatúi ojelee.
+goal_above_average|Che promedio ári
+goal_after|Upe rire
+goal_and|ha
+goal_any|Oimeraẽva
+goal_at_least|Por lo menos
+goal_at_most|Hetavépe
+goal_before|Ymave
+goal_below_average|Che promedio guýpe
+goal_between|Apytégui
+goal_earlier_than_average|Tenonderãve che promedio-gui
+goal_later_than_average|Upe rire che promedio-gui
+icon_label|Ikóna rehegua
+keep_editing|Oñemotenonde edición
+habit_link_diary|Diario jeike
+link_practices|Ñembojoaju
+link_practices_hint|Eiporavo mba’épa omarka ko jepokuaa: peteĩ jepokuaa oñemohu’ãva, térã peteĩ ára rehaíva Diario-pe.
+linked_practices_title|Tembiaporã ojoajúva
+load_more_button|Ojekarga hetave mba’e
+mixed_practice_label|Jepokuaa oñembojehe’áva
+month_1|Jasyporundy %d
+month_10|Octubre %d rehegua.
+month_11|Noviembre %d rehegua.
+month_12|Diciembre %d rehegua.
+month_2|Jasyporundy %d
+month_3|Marzo %d rehegua.
+month_4|Jasyporundy %d
+month_5|Jasypokõi %d
+month_6|Junio %d rehegua.
+month_7|Julio %d rehegua.
+month_8|Agosto %d rehegua.
+month_9|Jasypoteĩ %d
+month_by_day|Ára rehegua
+month_by_weekday|Peteĩ arapokõindy árape
+month_last_day|Ára paha jasy rehegua
+month_name_1|Jasyporundy rehegua
+month_name_10|Octubre rehegua
+month_name_11|Jasyporundy
+month_name_12|Diciembre rehegua
+month_name_2|Jasyporundy rehegua
+month_name_3|Marzo rehegua
+month_name_4|Jasyporundy rehegua
+month_name_5|Jasypokõi
+month_name_6|Jasyporundy rehegua
+month_name_7|Julio rehegua
+month_name_8|Agosto-pe
+month_name_9|Jasypoteĩ
+name_duplicate|Ko téra ojeporúma.
+name_required|Emoinge peteĩ jepokuaa réra.
+new_button|+ Jepokuaa pyahu
+new_title|Jepokuaa pyahu
+question_add|Oñemoĩve porandu
+question_placeholder|Peteĩ porandu, p.e. Araka’épa añepyrũ akaru?
+questions_label|Eporandu araka’épa ojejapo
+reminder_label|Chemomandu’a ko’ápe
+reminder_off|Ñembogue
+reminder_title|Aravo peteĩ jepokuaarã
+repeat_formula|Fórmula rehegua
+repeat_none|Ndaipóri ára oje’éva
+routine_title|Horario & mandu’arã
+schedule_custom|Jepokuaa rehegua
+session_total_count|Conteo total %d rehegua.
+shop_add_button|Oñemoĩve
+shop_add_title|Oñemoĩve peteĩ jopói
+shop_balance_label|moneda ojeporu haguã
+shop_borrow_label|Ojejerure préstamo peve
+shop_buy_button|Ojogua
+shop_buy_left|Moneda ojehejáva upe rire: %s
+shop_buy_title|¿Rejogua ko jopói?
+shop_daily_claim|Reclamación +%s rehegua.
+shop_daily_claimed|Ojejerure ko árape. Eju jey ko'ẽrõ.
+shop_daily_title|Jopói ára ha ára
+shop_edit_title|Omoambue jopói
+shop_empty|Ndaipóri gueteri jopói. Emoĩ peteĩ mba’e ndegustáva ha eme’ẽ chupe peteĩ precio.
+shop_name_placeholder|Mba’e ndegustáva
+shop_price_label|Precio rehegua
+shop_rewards_title|Nde jopói
+shop_stats_empty|Ejogua peteĩ jopói eñepyrũ hag̃ua nde jogua rembiasakue.
+shop_stats_last|Ojejogua ipahaitépe: %s
+shop_stats_month|30 ára paha
+shop_stats_purchases|Umi mba’e ojejoguáva
+shop_stats_spent|Moneda ojeporúva
+shop_stats_title|Estadística ojejoguáva rehegua
+shop_stats_week|7 ára paha
+shop_subtitle|Ejetrata umi moneda nde jepokuaa oganáva reheve
+span_end|Oñemohu’ã
+span_end_now|Opa ko’áĝa
+span_goal_any|Oimeraẽ ipukukue
+span_goal_longer|Ipukuve che promedio-gui
+span_goal_shorter|Mbykyve che promedio-gui
+span_mode|Medida oñepyrũ guive opa peve
+span_running|oñemboguatáva
+span_start|Ñepyrũrã
+statistics_title|Estadística rehegua
+stats_all_habits|Opaite jepokuaa
+stats_answered|Oñembohovái
+stats_answers_title|Mbohovái, 30 ára pukukue
+stats_average|Promedio rehegua
+stats_best_hold|Ojejoko porãve haguã
+stats_best_streak|Racha iporãvéva
+stats_current_streak|Racha ko’áĝagua
+stats_daily_completions|Oñemohu’ãva ára ha ára
+stats_day_plural|%d ára rehegua
+stats_day_singular|%d ára
+stats_ended|Oñemohu’ã
+stats_last_30_days|30 ára paha
+stats_longest|Ipukuvéva
+stats_metric_trends|Medidakuéra, 30 ára pukukue
+stats_mood_average|Estado de ánimo promedio rehegua
+stats_mood_checkins|Ojeike haguã
+stats_mood_title|Tekopy tee ojehechakuaa’ỹva ojejapo rire
+stats_no_rounds_month|Ndaipóri ronda jasy ohasávape
+stats_no_rounds_week|Ndaipóri ronda arapokõindy ohasávape
+stats_on_target|Ojehupytyséva rehe
+stats_point_off_target|osẽva meta: %s
+stats_point_on_target|ojehupytyséva rehe: %s
+stats_practice_time|Aravo oñembokatupyry haguã
+stats_spans_title|Spans, ipukúva 30 ára
+stats_started|Oñepyrũ
+stats_time_range|Iñepyrũhavéva - ipyahuvéva
+stats_total|Opaite mba’e rehegua
+stats_total_hold|Total jeguereko rehegua
+stats_weekday_pattern|Arapokõindy ára rehegua
+stats_wim_hof_hold_rounds|Wim Hof oguereko ronda
+tracking_check|Emarka ára
+tracking_count|Ojepapa %d peve.
+tracking_hint|Jepokuaa ha jepapa ojoajúva
+tracking_span|Oñepyrũ guive opa peve
+tracking_title|Opciones seguimiento rehegua
+unit_hours|rehegua h
+unit_minutes|m
+unsaved_message|¿Eñongatu ne ñemoambue ko jepokuaa rehegua resẽ mboyve?
+unsaved_title|Ñemoambue noñongatúiva
+week_fifth|Pokõiha
+week_first|Peteĩha
+week_fourth|Irundyha
+week_last|Ipahaitépe
+week_of_month_label|Arapokõindy jasy rehegua
+week_second|Mokõiha
+week_third|Mbohapyha
+deactivated_hint|Emoinge peteĩ jepokuaa ko’ápe ejapo hag̃ua inactivo, térã yvate nde jepokuaakuérape ejapo jey hag̃ua activo.
+done_count_label|%d / %d jepokuaa ojejapóva
+guide_coins|Opaite jepokuaa remohu’ãva ogana ndéve moneda, ha umi hasyvéva ogana hetave. ¡Epoko pe tenda rehe regasta haĝua chupekuéra umi recompensa nde voi reiporavóvape!
+guide_meditation_edit|Editar-pe, ikatu emoambue téra, icono, color ha horario, enlace jepokuaa ha eiporavo mba’épa ejapo seguimiento: peteĩ conteo, peteĩ span oñepyrũ guive opa peve térã porandu.
+guide_meditation_session_data|Remohu’ãvo peteĩ práctica ojoajúva, hi’ára omyenyhẽ ijehegui. Epoko peteĩ ára henyhẽva rehe oimeraẽ jave rehecha hag̃ua isesión ha iñembohovái.
+guide_meditation_statistics|Estadística ohechauka mba’éichapa rekakuaa: nde racha, nde 30 ára paha, ha mba’épa oñesuma ne ñembohovái, span ha práctica.
+guide_meditation_views|Kóva oipe’a jepokuaa rembiasakue, arapokõindy ha arapokõindy térã arapokõindy ramo, ikatu hag̃uáicha remaña tapykue gotyo ha remyenyhẽ oimeraẽ ára.
+guide_overview_grid|Káda círculo ha’e peteĩ ára. Epoko hese ehecha hag̃ua pe ára vacación, térã eipapa, embohovái porandu térã eñepyrũ ha emohu’ã peteĩ span. Epoko peteĩ jepokuaa rehe hetave, térã emboguejy emohenda jey hag̃ua térã emoinge Inactivo-pe.
+guide_overview_progress|Ko'ápe añongatu conteo ko'ãgagua jepokuaa ha mboýpa rejapo. ¡Emaña pe bar henyhẽha reho aja!
+inactive_section|Jepokuaa ndojejapóiva (%d) .
+shop_button|Tenda rehegua
+today|Ko árape
+no_sessions|Ndaipóri sesión
+practice_home_repetitions|%d ñe’ẽmondo
+profile_progress_title|Tembiaporã
+results_metric_seconds|%d rehegua
+results_rounds|%d jere rehegua
+review_count|Conteo rehegua
+reward_icon_bubble_tea|Té burbuja rehegua
+reward_icon_candle|Vela balneario rehegua
+reward_icon_chocolate|Chocolate rehegua
+stats_hourly_title|Tembiaporã aravo rupive
+stats_hourly_empty|Ndaipóri aravo local ojeregistráva 30 ára ohasávape.
+reward_icon_coffee|Ka’a / cafeína rehegua
+reward_icon_energy_drink|Mba’yru energía rehegua
+reward_icon_soda|Gaseosa rehegua
+round_number_label|Ronda %d rehegua.
+save_button|Oñongatu
+session_count_plural|%d sesiones rehegua
+session_count_singular|%d sesión rehegua
+session_resize_button|Oñemoambue tuichaha
+skip_button|Ojeheja rei
+statistics_day_offset_label|%dd
+statistics_now_label|Ko’ágã
+sun_salutation_seconds_per_breath|%d s / pytuhẽ rehegua
+tab_habits|Jepokuaa rehegua
+toggle_off|OFF rehegua
+toggle_on|ÑE’ẼTEKUAA
+results_write_failed|Ndaikatúi oñongatu umi ñemoambue. Eñeha’ã jey.
+links_unavailable|Umi tembiapo ojoajúva ndojeguerekói
+records_unavailable|Umi registro jepokuaa rehegua ndojeguerekói
+practice_start_button|Ñepyrũrã Ñembokatupyry
+tutorial_step_progress|Paso %d %d rehegua.
+entity_profile|Entidad rehegua perfil
+entity_unavailable|Entidad ndojeguerekói.
+entity_open_failed|Ndaikatúi ojeipe’a Entidad perfil.
+sync_unavailable|Jepokuaa sincronización ndojeguerekói
+start_failed|Ndaikatúi oñepyrũ Jepokuaa.
+stats_trend_keyboard|Jaipuru ←/→ umi punto rehegua ha ↑/↓ medida rehegua.
+default_reading_name|Moñe’ẽrã
+default_walking_name|Oguata
+default_water_name|Ojey’u y
+default_stretching_name|Ojepyso hagua
+resize_habit_column|Oñemoambue tuichaháicha columna jepokuaa rehegua

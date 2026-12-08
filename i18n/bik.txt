@@ -1,0 +1,314 @@
+guide_title|Giya
+back_button|Balik
+next_button|Sunod
+done_button|Tapos na
+overview_title|Kabilogan
+today_label|Ngonyan
+shop_title|Magtinda
+add_habit|Magdagdag nin ugale
+name_label|Pangaran
+diff_easy|Madali
+diff_medium|Katamtaman
+diff_hard|Masakit
+diff_very_hard|Masakit na gayo
+kind_count|Bilang
+kind_yes_no|Iyo o dai
+goal_label|Marahay kun
+goal_invalid|Maglaog nin balidong katuyuhan. Gamiton an mga oras:minuto para sa mga oras asin lawig.
+streak_label|Streak
+last_30_days|Huring 30 aldaw
+deactivate_button|I-deactivate
+activate_button|I-aktibo
+rewards_title|Mga Premyo
+price_label|Presyo
+buy_button|Magbakal
+claim_button|Pag-angkin
+claimed_label|Pig-angkin
+kind_label|Maboot
+add_button|Idagdag
+language_label|Tataramon
+cancel_button|Kanselaron
+clear_button|Malinaw
+close_button|Isara
+delete_button|Buraon
+discard_button|Iapon
+exercise_astral_projection|Astral Projection
+exercise_meditation|Paghorop-horop
+exercise_patterns|Mga Pattern nin Paghangos
+exercise_sun_salutation|Pagbati sa Aldaw
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Paghangos ni Wim Hof
+exercise_workout|7-Minutong Pag-ehersisyo
+answer_as|Simbag bilang
+answer_no|Dai
+answer_number|Numero
+answer_text|Teksto
+answer_time|Oras
+answer_yes|Iyo
+answer_yes_no|Iyo o dai
+change_coins|Mga sinsilyo: %s » %s
+change_color|Nagbago an kolor
+change_created|Ginibo
+change_deleted|Pinara
+change_description|An deskripsyon binago
+change_difficulty|Kadepisilan: %s » %s
+change_icon|Naliwat an icon
+change_name|Liniwat an pangaran: %s » %s
+change_paused|Nagpondo
+change_practices|An mga nakakonektar na gawi binago
+change_question_added|Idinagdag an hapot: %s
+change_question_answer|%s: simbagon bilang %s » %s
+change_question_goal|%s: marahay kun %s » %s
+change_question_removed|Hinale an hapot: %s
+change_question_words|Hapot na pigbago: %s » %s
+change_reminder|Pagirumdom: %s » %s
+change_resumed|Ipinadagos
+change_schedule|An iskedyul binago
+change_span_goal|Naglalakop nin marahay kun %s » %s
+change_tracking|Pagsubaybay: %s » %s
+changes_title|Mga Pagbabago
+coins_per_occurrence|Mga sinsilyo kada pangyayari
+coins_signed_hint|An mga negatibong halaga nagbabawas nin mga sinsilyo; 0 nagtatao nin mayo.
+color_label|Kolor
+counter_mode|Mode nin pagkontra
+counter_target|Aroaldaw na target
+create_button|Magmukna nin ugale
+custom_coins|Mga pasadyang sinsilyo
+day_entries|Mga Entry
+day_fri|Biyernes
+day_mon|Lunes
+day_sat|Sabado
+day_sun|Sun
+day_thu|Huwebes
+day_total_count_suffix| / total %d
+day_tue|Martes
+day_wed|Miyerkules
+default_exercise_description|Tapuson an 7 Minutong Pag-ehersisyo.
+default_exercise_name|Ehersisyo
+default_meditation_description|Mga sesyon nin paghangos asin paghorop-horop.
+default_meditation_name|Paghorop-horop
+default_name_format|Ugali %d
+default_yoga_description|Mga sesyon nin pag-ensayo sa yoga.
+default_yoga_name|Yoga
+delete_habit_button|Buraon an Ugali
+delete_message|Buraon an ugale na ini? Dai na ini pwedeng ibalik.
+delete_title|Buraon an ugale?
+description_label|Deskripsyon (opsyonal)
+details_title|Mga Detalye
+difficulty_earns_easy|Nagkukua nin 1⁄2 sinsilyo kada aldaw na ginigibo mo ini.
+difficulty_earns_hard|Nagkukua nin 2 sinsilyo kada aldaw na ginigibo mo ini.
+difficulty_earns_medium|Nagkukua nin 1 sinsilyo kada aldaw na ginigibo mo ini.
+difficulty_earns_very_hard|Nagkukua nin 3 sinsilyo kada aldaw na ginigibo mo ini.
+difficulty_easy|Madali
+difficulty_hard|Masakit
+difficulty_label|Kadepisilan
+difficulty_medium|Katamtaman
+difficulty_very_hard|Masakit na gayo
+edit_title|I-edit an Ugali
+empty_title|Mayo nin mga gawi na ginibo
+entry_add|Magdagdag nin entry
+every_day|Aroaldaw
+every_month|Kada bulan
+every_n_days|Kada %d aldaw
+every_n_months|Kada %d bulan
+every_n_weeks|Kada %d na semana
+every_n_years|Kada %d taon
+every_week|Kada semana
+every_year|Kada taon
+focus_calendar|Kalendaryo
+focus_week|Semana
+formula_hint|An ugali pigplano sa mga aldaw kun saen an pormula totoo. Mga variable: days, weeks, months, years (puon kan an iskedyul itinalaga), weekday (Lunes 1 sagkod Domingo 7), day, month, year, yearday, daysleft (nawalat sa bulan) asin nth (na iyo an aldaw kan semana sa bulan). Mga Operator: + - * / %, = != < > <= >=, and, or, not. Halimbawa: days % 3 = 0.
+formula_invalid|Dai mababasa an pormula na ini.
+goal_above_average|Labi sa sakuyang average
+goal_after|Pagkatapos
+goal_and|asin
+goal_any|Anuman
+goal_at_least|Sa pinakahababa
+goal_at_most|Sa pinakadakol
+goal_before|Bago
+goal_below_average|Mas hababa sa sakuyang average
+goal_between|Sa pag-ultanan kan
+goal_earlier_than_average|Mas amay pa sa sakuyang average
+goal_later_than_average|Mas huri sa sakuyang average
+icon_label|Icon
+keep_editing|Padagos na mag-edit
+habit_link_diary|Entry sa talaarawan
+link_practices|Link sa
+link_practices_hint|Pilion kun ano an nakaka-check off sa ugali na ini: sarong tapos nang praktis, o sarong aldaw na ika nagsusurat sa Diary.
+linked_practices_title|Mga nakasumpay na gawi
+load_more_button|Magkarga pa
+mixed_practice_label|Halo-halong praktis
+month_1|Enero %d
+month_10|Oktubre %d
+month_11|Nobyembre %d
+month_12|Disyembre %d
+month_2|Pebrero %d
+month_3|Marso %d
+month_4|Abril %d
+month_5|Mayo %d
+month_6|Hunyo %d
+month_7|Hulyo %d
+month_8|Agosto %d
+month_9|Setyembre %d
+month_by_day|Sa mga aldaw
+month_by_weekday|Sa sarong aldaw nin semana
+month_last_day|Huring aldaw kan bulan
+month_name_1|Enero
+month_name_10|Oktubre
+month_name_11|Nobyembre
+month_name_12|Disyembre
+month_name_2|Pebrero
+month_name_3|Marso
+month_name_4|Abril
+month_name_5|Mayo
+month_name_6|Hunyo
+month_name_7|Hulyo
+month_name_8|Agosto
+month_name_9|Setyembre
+name_duplicate|An pangaran na ini ginagamit na.
+name_required|Maglaog nin pangaran nin ugale.
+new_button|+ Bagong Ugali
+new_title|Bagong Gawi
+question_add|Magdagdag nin hapot
+question_placeholder|Sarong hapot, halimbawa. Kasuarin ako nagpoon magkakan?
+questions_label|Maghapot kun tapos na
+reminder_label|Pagirumdoma ako sa
+reminder_off|Off
+reminder_title|Panahon para sa sarong ugale
+repeat_formula|Pormula
+repeat_none|Mayo nin itinalaan na mga aldaw
+routine_title|Iskedyul asin pagirumdom
+schedule_custom|Pasadya
+session_total_count|Total na bilang %d
+shop_add_button|Idagdag
+shop_add_title|Magdagdag nin premyo
+shop_balance_label|mga sinsilyo na gagamiton
+shop_borrow_label|Mag-utang sagkod sa
+shop_buy_button|Magbakal
+shop_buy_left|Mga sinsilyo na nawalat pagkatapos: %s
+shop_buy_title|Magbakal kan premyong ini?
+shop_daily_claim|Mag-claim +%s
+shop_daily_claimed|Na-claim ngonian na aldaw. Magbalik ka saaga.
+shop_daily_title|Aroaldaw na premyo
+shop_edit_title|Bagohon an premyo
+shop_empty|Mayo pang mga premyo. Magdagdag nin sarong bagay na saimong naoogmahan asin tawan ini nin presyo.
+shop_name_placeholder|Sarong bagay na saimong naoogmahan
+shop_price_label|Presyo
+shop_rewards_title|An saimong mga premyo
+shop_stats_empty|Magbakal nin premyo tanganing magpoon kan saimong kasaysayan nin pagbakal.
+shop_stats_last|Huring binakal: %s
+shop_stats_month|Huring 30 aldaw
+shop_stats_purchases|Mga Pagbakal
+shop_stats_spent|Mga sinsilyo na nagastos
+shop_stats_title|Mga estadistika sa pagbakal
+shop_stats_week|Huring 7 aldaw
+shop_subtitle|Tratuhon an saimong sadiri sa mga sinsilyo na nakukua kan saimong mga gawi
+span_end|Katapusan
+span_end_now|Tapos na ngonyan
+span_goal_any|Anuman na laba
+span_goal_longer|Mas halawig pa sa sakuyang average
+span_goal_shorter|Mas halipot sa sakuyang average
+span_mode|Sukdon an pagpoon sagkod sa katapusan
+span_running|nagdadalagan
+span_start|Magpoon
+statistics_title|Mga Estadistika
+stats_all_habits|Gabos na gawi
+stats_answered|Sinimbag
+stats_answers_title|Mga simbag, huring 30 aldaw
+stats_average|Average
+stats_best_hold|Pinakamarahay na kapot
+stats_best_streak|Pinakamarahay na streak
+stats_current_streak|Kasalukuyang streak
+stats_daily_completions|Mga aroaldaw na pagtapos
+stats_day_plural|%d aldaw
+stats_day_singular|%d aldaw
+stats_ended|Natapos
+stats_last_30_days|Huring 30 aldaw
+stats_longest|Pinakahalawig
+stats_metric_trends|Mga pagsukol, huring 30 aldaw
+stats_mood_average|Average na kamugtakan nin boot
+stats_mood_checkins|Mga Pag-check-in
+stats_mood_title|Mood pagkatapos kan praktis
+stats_no_rounds_month|Mayo nin mga round sa nakaaging bulan
+stats_no_rounds_week|Mayo nin mga round sa nakaaging semana
+stats_on_target|Sa target
+stats_point_off_target|off target: %s
+stats_point_on_target|sa target: %s
+stats_practice_time|Oras nin pag-ensayo
+stats_spans_title|Mga span, huring 30 aldaw
+stats_started|Nagpoon
+stats_time_range|Pinakaamay - pinakahuri
+stats_total|Total
+stats_total_hold|Total na kapot
+stats_weekday_pattern|Pattern sa aldaw nin semana
+stats_wim_hof_hold_rounds|Si Wim Hof nagkakapot nin mga round
+tracking_check|Markahan an aldaw
+tracking_count|Bilangon sagkod sa %d
+tracking_hint|Mga nakasumpay na gawi asin bilang
+tracking_span|Magpoon sagkod sa katapusan
+tracking_title|Mga pagpipilian sa pagsubaybay
+unit_hours|h
+unit_minutes|m
+unsaved_message|I-save an saimong mga pagbabago sa ugale na ini bago maghale?
+unsaved_title|Mga dai na-save na pagbabago
+week_fifth|Ikalima
+week_first|Enot
+week_fourth|Ikaapat
+week_last|Huring
+week_of_month_label|Semana kan bulan
+week_second|Ikaduwa
+week_third|Ikatolo
+deactivated_hint|I-drag an sarong ugale digdi tanganing magin inaktibo, o mag-itaas sa saimong mga ugale tanganing magin aktibo giraray.
+done_count_label|%d / %d mga gawi na ginibo
+guide_coins|An lambang ugale na saimong natapos nagtatao saimo nin mga sinsilyo, asin an mas masakit nagkukua nin mas dakul. I-tap an tindahan tanganing gastuson sinda sa mga premyo na saimong pipilion!
+guide_meditation_edit|Sa Pag-edit, puede mong baguhon an pangaran, icon, kolor asin iskedyul, mag-link nin mga gawi, asin magpili kun ano an susundan: sarong bilang, sarong span poon sa kapinunan sagkod sa katapusan, o mga hapot.
+guide_meditation_session_data|Kun matapos mo an sarong nakasumpay na praktis, an aldaw kaini minapano nin sadiri. I-tap an sarong pano na aldaw ano man na oras tanganing mahiling an mga sesyon asin simbag kaini.
+guide_meditation_statistics|An mga estadistika nagpapahiling kun pano ka nagtatalubo: an saimong mga streak, an saimong huring 30 aldaw, asin kun ano an saimong mga simbag, mga span asin mga gawi na nagdadagdag.
+guide_meditation_views|Ini nagbubukas kan kasaysayan kan ugale, semana-semana o bilang sarong kalendaryo, tanganing ika makahiling pabalik asin makapano nin arin man na aldaw.
+guide_overview_grid|An lambang bilog sarong aldaw. I-tap ini tanganing helingon an aldaw na bakasyon, o tanganing magbilang, magsimbag nin mga hapot, o magpoon asin magtapos nin sarong span. I-tap an sarong ugale para sa dugang pa, o i-drag ini tanganing i-reorder ini o ibalyo ini sa Inaktibo.
+guide_overview_progress|Digdi ko pigbibilang an mga gawi-gawi ngunyan na aldaw asin kun pira an saimong nagibo. Hilingon an bar na pano mantang ika naglalakaw!
+inactive_section|Mga bakong aktibong gawi (%d)
+shop_button|Magtinda
+today|Ngonyan
+no_sessions|Mayo nin mga sesyon
+practice_home_repetitions|%d reps
+profile_progress_title|Gibohon
+results_metric_seconds|%ds
+results_rounds|%d mga bilog
+review_count|Bilang
+reward_icon_bubble_tea|Bubble tea
+reward_icon_candle|Kandila sa spa
+reward_icon_chocolate|Chocolate bar
+stats_hourly_title|Aktibidad sa oras
+stats_hourly_empty|Mayo nin lokal na oras na naitala sa laog kan huring 30 aldaw.
+reward_icon_coffee|Kape / kapeina
+reward_icon_energy_drink|Inomon na enerhiya
+reward_icon_soda|Soda
+round_number_label|Bilog %d
+save_button|I-save
+session_count_plural|%d na mga sesyon
+session_count_singular|%d sesyon
+session_resize_button|Baguhon an kadakulaan
+skip_button|Laktawan
+statistics_day_offset_label|%dd
+statistics_now_label|Ngonyan
+sun_salutation_seconds_per_breath|%d s / paghangos
+tab_habits|Mga gawi
+toggle_off|OFF
+toggle_on|SA
+results_write_failed|Dai na-save an mga pagbabago. Pakiprobaran giraray.
+links_unavailable|An mga aktibidad na naka-link dai makukua
+records_unavailable|An mga rekord nin ugale dai makukua
+practice_start_button|Magpoon nin Pagpraktis
+tutorial_step_progress|Lakdang %d kan %d
+entity_profile|Profile kan entidad
+entity_unavailable|An entidad dai makukua.
+entity_open_failed|Dai nabuksan an profile kan Entidad.
+sync_unavailable|Dai makukua an pag-sync kan ugale
+start_failed|Dai nakapoon nin mga Ugali.
+stats_trend_keyboard|Gamiton an ←/→ para sa mga punto asin ↑/↓ para sa mga sukol.
+default_reading_name|Basahon
+default_walking_name|Maglakaw
+default_water_name|Mag-inom nin tubig
+default_stretching_name|Pag-unat
+resize_habit_column|Baguhon an sukol kan kolum nin ugale

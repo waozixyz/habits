@@ -1,0 +1,314 @@
+guide_title|गाइड
+back_button|वापस
+next_button|अगला
+done_button|होइ गवा
+overview_title|अवलोकन
+today_label|आज
+shop_title|दुकान
+add_habit|आदत जोड़ौ
+name_label|नाम
+diff_easy|आसान
+diff_medium|मध्यम
+diff_hard|कठिन
+diff_very_hard|बहुत कठिन
+kind_count|गिनती
+kind_yes_no|हाँ या नाहीं
+goal_label|अच्छा जब
+goal_invalid|एक वैध लक्ष्य दर्ज करा। समय अऊर लंबाई के लिए घंटे: मिनट का उपयोग करा।
+streak_label|लकीर
+last_30_days|पिछले 30 दिन
+deactivate_button|निष्क्रिय करा
+activate_button|सक्रिय करा
+rewards_title|पुरस्कार
+price_label|कीमत
+buy_button|खरीदौ
+claim_button|दावा
+claimed_label|दावा कीन गा
+kind_label|दयालु
+add_button|जोड़ौ
+language_label|भाषा
+cancel_button|रद्द करा
+clear_button|साफ़ करा
+close_button|बंद करा
+delete_button|हटावा
+discard_button|खारिज करौ
+exercise_astral_projection|सूक्ष्म प्रक्षेपण
+exercise_meditation|ध्यान
+exercise_patterns|साँस लेय के पैटर्न
+exercise_sun_salutation|सूर्य नमस्कार
+exercise_tai_chi|ताई ची
+exercise_wim_hof|विम होफ साँस लेत
+exercise_workout|7-मिनट का कसरत
+answer_as|उत्तर के रूप मा
+answer_no|नाहीं
+answer_number|संख्या
+answer_text|पाठ
+answer_time|समय
+answer_yes|हाँ
+answer_yes_no|हाँ या नाहीं
+change_coins|सिक्का: %s » %s
+change_color|रंग बदल गवा
+change_created|बनावा गा
+change_deleted|हटावा गा
+change_description|विवरण बदल गा है
+change_difficulty|कठिनाई: %s » %s
+change_icon|आइकन बदल गा है
+change_name|नाम बदला: %s » %s
+change_paused|रोका गा
+change_practices|लिंक कीन गा प्रथा बदल गै
+change_question_added|प्रश्न जोड़ा गा: %s
+change_question_answer|%s: %s » %s के रूप मा उत्तर
+change_question_goal|%s: अच्छा जब %s » %s
+change_question_removed|प्रश्न हटावा गा: %s
+change_question_words|प्रश्न का फिर से लिखा गा: %s » %s
+change_reminder|अनुस्मारक: %s » %s
+change_resumed|फिर से शुरू कीन गा
+change_schedule|अनुसूची बदलि गै
+change_span_goal|अच्छा स्पैन होत है जब %s » %s
+change_tracking|ट्रैकिंग: %s » %s
+changes_title|बदलाव
+coins_per_occurrence|प्रति घटना सिक्का
+coins_signed_hint|नकारात्मक मान सिक्कन का काटत हैं; 0 कौनो नाहीं देत है।
+color_label|रंग
+counter_mode|काउंटर मोड
+counter_target|दैनिक लक्ष्य
+create_button|आदत बनावा
+custom_coins|कस्टम सिक्के
+day_entries|प्रविष्टियाँ
+day_fri|शुक्र
+day_mon|सोमवार
+day_sat|शनि
+day_sun|सन
+day_thu|गुरु
+day_total_count_suffix| / कुल %d
+day_tue|मंगल
+day_wed|बुध
+default_exercise_description|7 मिनट के कसरत पूरा करा।
+default_exercise_name|व्यायाम
+default_meditation_description|साँस लेय अऊर ध्यान के सत्र।
+default_meditation_name|ध्यान
+default_name_format|आदत %d
+default_yoga_description|योग अभ्यास सत्र।
+default_yoga_name|योग
+delete_habit_button|आदत हटावा
+delete_message|ई आदत का हटावा जाय? ईका पूर्ववत नाहीं कीन जा सकत है।
+delete_title|आदत हटावा?
+description_label|विवरण (वैकल्पिक)
+details_title|विवरण
+difficulty_earns_easy|हर दिन 1⁄2 सिक्का कमात है जब आप ई करत हैं।
+difficulty_earns_hard|हर दिन 2 सिक्का कमात है जब आप ई करत हैं।
+difficulty_earns_medium|हर दिन 1 सिक्का कमात है जब आप ई करत हैं।
+difficulty_earns_very_hard|हर दिन 3 सिक्का कमात है जब आप ई करत हैं।
+difficulty_easy|आसान
+difficulty_hard|कठिन
+difficulty_label|कठिनाई
+difficulty_medium|मध्यम
+difficulty_very_hard|बहुत कठिन
+edit_title|आदत संपादित करा
+empty_title|कौनो आदत नाहीं बनाई गै
+entry_add|प्रविष्टि जोड़ौ
+every_day|हर दिन
+every_month|हर महीना
+every_n_days|हर %d दिन
+every_n_months|हर %d महीना
+every_n_weeks|हर %d हफ्ता
+every_n_years|हर %d साल
+every_week|हर हफ्ता
+every_year|हर साल
+focus_calendar|कैलेंडर
+focus_week|सप्ताह
+formula_hint|आदत ओन दिनन मा योजनाबद्ध कीन जात है जब सूत्र सच होत है। चर: days, weeks, months, years (चूंकि अनुसूची सेट कीन गा रहा), weekday (सोमवार 1 से रविवार 7), day, month, year, yearday, daysleft (महीना मा छोड़ा गा) अऊर nth (जो महीना मा अइसन सप्ताह के दिन)। संचालक: + - * / %, = != < > <= >=, and, or, not। उदाहरण: days % 3 = 0।
+formula_invalid|ई सूत्र नाहीं पढ़ा जा सकत है।
+goal_above_average|मोर औसत से ऊपर
+goal_after|के बाद
+goal_and|अऊर
+goal_any|कौनो भी
+goal_at_least|कम से कम
+goal_at_most|अधिकतम
+goal_before|पहिले
+goal_below_average|मोर औसत से नीचे
+goal_between|के बीच
+goal_earlier_than_average|मोर औसत से पहिले
+goal_later_than_average|मोर औसत से बाद मा
+icon_label|आइकन
+keep_editing|संपादन करत रहा
+habit_link_diary|डायरी प्रविष्टि
+link_practices|लिंक से
+link_practices_hint|चुनौ कि ई आदत का का चेक करत है: एक तैयार अभ्यास, या एक दिन जवन आप डायरी मा लिखत हैं।
+linked_practices_title|लिंक कीन गा प्रथा
+load_more_button|अउर लोड करा
+mixed_practice_label|मिश्रित अभ्यास
+month_1|जनवरी %d
+month_10|अक्टूबर %d
+month_11|नवंबर %d
+month_12|दिसम्बर %d
+month_2|फरवरी %d
+month_3|मार्च %d
+month_4|अप्रैल %d
+month_5|मई %d
+month_6|जून %d
+month_7|जुलाई %d
+month_8|अगस्त %d
+month_9|सितम्बर %d
+month_by_day|दिनन मा
+month_by_weekday|एक सप्ताह के दिन
+month_last_day|महीना का आखिरी दिन
+month_name_1|जनवरी
+month_name_10|अक्टूबर
+month_name_11|नवम्बर
+month_name_12|दिसम्बर
+month_name_2|फरवरी
+month_name_3|मार्च
+month_name_4|अप्रैल
+month_name_5|मई
+month_name_6|जून
+month_name_7|जुलाई
+month_name_8|अगस्त
+month_name_9|सितम्बर
+name_duplicate|ई नाम पहिले से ही उपयोग मा है।
+name_required|एक आदत नाम दर्ज करा।
+new_button|+ नई आदत
+new_title|नई आदत
+question_add|प्रश्न जोड़ौ
+question_placeholder|एक प्रश्न, जइसे हम खाना कब से शुरू किहेन?
+questions_label|जब होइ तब पूछौ
+reminder_label|मोका याद दिलावा
+reminder_off|बंद
+reminder_title|एक आदत का समय
+repeat_formula|सूत्र
+repeat_none|कौनो निर्धारित दिन नाहीं
+routine_title|अनुसूची अऊर अनुस्मारक
+schedule_custom|कस्टम
+session_total_count|कुल गिनती %d
+shop_add_button|जोड़ौ
+shop_add_title|एक इनाम जोड़ौ
+shop_balance_label|सिक्का खर्च करै के लिए
+shop_borrow_label|तक उधार लें
+shop_buy_button|खरीदौ
+shop_buy_left|बाद मा छोड़े गए सिक्के: %s
+shop_buy_title|ई इनाम खरीदौ?
+shop_daily_claim|दावा +%s
+shop_daily_claimed|आज दावा कीन गा है। काल्हि वापस आवा।
+shop_daily_title|दैनिक इनाम
+shop_edit_title|इनाम बदलौ
+shop_empty|अबहीं तक कौनो इनाम नाहीं है। कुछ अइसन जोड़ा जवन आपका पसंद है अऊर ओका कीमत दइ द्या।
+shop_name_placeholder|कुछ अइसन जवन आप आनंद लेत हई
+shop_price_label|कीमत
+shop_rewards_title|आपके पुरस्कार
+shop_stats_empty|आपन खरीद इतिहास शुरू करै के लिए एक इनाम खरीदौ।
+shop_stats_last|पिछला खरीद: %s
+shop_stats_month|पिछले 30 दिन
+shop_stats_purchases|खरीदारी
+shop_stats_spent|खर्च कीन गा सिक्का
+shop_stats_title|खरीद के आंकड़ा
+shop_stats_week|पिछले 7 दिन
+shop_subtitle|अपने आदतन से कमाए गए सिक्कन से अपने आप का इलाज करा
+span_end|खतम
+span_end_now|अब खतम होइ जा
+span_goal_any|कौनो भी लंबाई
+span_goal_longer|मोर औसत से लंबा
+span_goal_shorter|मोर औसत से कम
+span_mode|माप शुरू से अंत तक
+span_running|चलत अहै
+span_start|शुरू करा
+statistics_title|आंकड़ा
+stats_all_habits|सब आदत
+stats_answered|उत्तर दीन गा
+stats_answers_title|उत्तर, पिछले 30 दिन
+stats_average|औसत
+stats_best_hold|सबसे अच्छा पकड़
+stats_best_streak|सबसे अच्छा लकीर
+stats_current_streak|वर्तमान लकीर
+stats_daily_completions|दैनिक पूरा होब
+stats_day_plural|%d दिन
+stats_day_singular|%d दिन
+stats_ended|समाप्त होइ गवा
+stats_last_30_days|पिछले 30 दिन
+stats_longest|सबसे लंबा
+stats_metric_trends|माप, पिछले 30 दिन
+stats_mood_average|औसत मूड
+stats_mood_checkins|चेक-इन
+stats_mood_title|अभ्यास के बाद मूड
+stats_no_rounds_month|पिछले महीना मा कौनो दौर नाहीं
+stats_no_rounds_week|पिछले हफ्ता मा कौनो दौर नाहीं
+stats_on_target|लक्ष्य पर
+stats_point_off_target|लक्ष्य से दूर: %s
+stats_point_on_target|लक्ष्य पर: %s
+stats_practice_time|अभ्यास समय
+stats_spans_title|स्पैन, पिछले 30 दिन
+stats_started|शुरू होइ गवा
+stats_time_range|सबसे पहिले - सबसे ताजा
+stats_total|कुल
+stats_total_hold|कुल पकड़
+stats_weekday_pattern|सप्ताह के दिन पैटर्न
+stats_wim_hof_hold_rounds|विम होफ राउंड रखत हैं
+tracking_check|दिन चिन्हित करा
+tracking_count|%d तक गिनती
+tracking_hint|लिंक कीन गा प्रथा अऊर गिनती
+tracking_span|शुरू से अंत तक
+tracking_title|ट्रैकिंग विकल्प
+unit_hours|ज
+unit_minutes|एम
+unsaved_message|छोड़ै से पहिले ई आदत मा आपन बदलाव सहेजौ?
+unsaved_title|असहेज परिवर्तन
+week_fifth|पांचवा
+week_first|पहिला
+week_fourth|चौथा
+week_last|अंतिम
+week_of_month_label|महीना का सप्ताह
+week_second|दूसरा
+week_third|तीसरा
+deactivated_hint|एक आदत का निष्क्रिय बनावै के लिए इहाँ खींचौ, या ओका फिर से सक्रिय करै के लिए अपनी आदतन मा ऊपर खींचौ।
+done_count_label|%d / %d आदत होइ गै
+guide_coins|हर आदत जवन आप पूरा करत हैं, आपका सिक्का कमात है, अऊर कठिन लोग अधिक कमात हैं। आप खुद चुने गए पुरस्कारन पर ओनका खर्च करै के लिए दुकान पर टैप करा!
+guide_meditation_edit|संपादन मा, आप नाम, आइकन, रंग अऊर अनुसूची, लिंक प्रथाओं का बदल सकत हैं, अऊर चुन सकत हैं कि का ट्रैक करै का है: एक गिनती, शुरू से अंत तक एक अवधि, या प्रश्न।
+guide_meditation_session_data|जब आप एक लिंक्ड प्रैक्टिस खतम करत हैं, तौ ओकर दिन अपने आप भर जात है। ओकरे सत्रन अऊर जवाबन का देखै के लिए कभौ भी एक भरे दिन का टैप करा।
+guide_meditation_statistics|आंकड़ा बतावत हैं कि आप कैसे बढ़त हैं: आपके लकीर, आपके पिछले 30 दिन, अऊर आपके जवाब, अवधि अऊर अभ्यास का जोड़त हैं।
+guide_meditation_views|ई आदत के इतिहास का हफ्ता दर हफ्ता या कैलेंडर के रूप मा खोलत है, जेहिसे आप पीछे मुड़ के देख सकत हैं अऊर कौनो भी दिन भर सकत हैं।
+guide_overview_grid|हर घेरा एक दिन है। छुट्टी के दिन के जाँच करै, या गिनती करै, सवालन के जवाब देय, या एक अवधि शुरू करै अऊर समाप्त करै के लिए यहिका टैप करा। अउर अधिक के लिए एक आदत पर टैप करा, या ओका फिर से क्रमबद्ध करै या ओका निष्क्रिय मा स्थानांतरित करै के लिए ओका खींचौ।
+guide_overview_progress|इहाँ हम आज के आदतन के गिनती करत हई अऊर आपने केतना कीन है। जब आप जात हई त बार का भरत देखौ!
+inactive_section|निष्क्रिय आदत (%d)
+shop_button|दुकान
+today|आज
+no_sessions|कौनो सत्र नाहीं
+practice_home_repetitions|%d प्रतिनिधि
+profile_progress_title|गतिविधि
+results_metric_seconds|%ds
+results_rounds|%d राउंड
+review_count|गिनती
+reward_icon_bubble_tea|बबल टी
+reward_icon_candle|स्पा कैंडल
+reward_icon_chocolate|चॉकलेट बार
+stats_hourly_title|घंटा के अनुसार गतिविधि
+stats_hourly_empty|पिछले 30 दिनन मा कौनो स्थानीय समय दर्ज नाहीं कीन गा है।
+reward_icon_coffee|कॉफी / कैफीन
+reward_icon_energy_drink|ऊर्जा पेय
+reward_icon_soda|सोडा
+round_number_label|गोल %d
+save_button|सहेजौ
+session_count_plural|%d सत्र
+session_count_singular|%d सत्र
+session_resize_button|आकार बदलौ
+skip_button|छोड़ौ
+statistics_day_offset_label|%dd
+statistics_now_label|अब
+sun_salutation_seconds_per_breath|%d एस / साँस
+tab_habits|आदत
+toggle_off|बंद
+toggle_on|चालू
+results_write_failed|बदलावन का सहेजा नाहीं जा सकत रहा। कृपया फिर से कोशिश करा।
+links_unavailable|लिंक कीन गा गतिविधियाँ अनुपलब्ध हैं
+records_unavailable|आदत रिकॉर्ड अनुपलब्ध हैं
+practice_start_button|अभ्यास शुरू करा
+tutorial_step_progress|%d का चरण %d
+entity_profile|इकाई प्रोफाइल
+entity_unavailable|इकाई अनुपलब्ध है।
+entity_open_failed|इकाई प्रोफाइल नाहीं खोला जा सकत रहा।
+sync_unavailable|आदत सिंक अनुपलब्ध है
+start_failed|आदत शुरू नाहीं होइ पावा।
+stats_trend_keyboard|बिंदुओं के लिए ←/→ अऊर माप के लिए ↑/↓ का उपयोग करा।
+default_reading_name|पढ़ौ
+default_walking_name|चलौ
+default_water_name|पानी पियौ
+default_stretching_name|खिंचाव
+resize_habit_column|आदत कॉलम का आकार बदलौ

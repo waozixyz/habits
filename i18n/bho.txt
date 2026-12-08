@@ -1,0 +1,314 @@
+guide_title|गाइड के बा
+back_button|वापस आ गइल बा
+next_button|आगे के बा
+done_button|हो गइल बा
+overview_title|अवलोकन के बारे में बतावल गइल बा
+today_label|आज के समय में
+shop_title|दुकान के बा
+add_habit|आदत जोड़ल जाला
+name_label|नाम के बारे में बतावल गइल बा
+diff_easy|आसान बा
+diff_medium|माध्यम के बा
+diff_hard|कठिन बा
+diff_very_hard|बहुत कठिन बा
+kind_count|गिनती के बा
+kind_yes_no|हाँ भा ना
+goal_label|जब अच्छा बा
+goal_invalid|एगो वैध लक्ष्य दर्ज करीं। समय आ लंबाई खातिर घंटा:मिनट के इस्तेमाल करीं।
+streak_label|लकीर के बा
+last_30_days|पिछला 30 दिन के बा
+deactivate_button|निष्क्रिय कर दिहल जाला
+activate_button|सक्रिय कइल जाला
+rewards_title|इनाम के बारे में बतावल गइल बा
+price_label|कीमत के बा
+buy_button|खरीदे के बा
+claim_button|दावा के बा
+claimed_label|दावा कइल गइल बा
+kind_label|तरह के बा
+add_button|जोड़ल जाला
+language_label|भाषा के बारे में बतावल गइल बा
+cancel_button|रद्द कर दिहल जाला
+clear_button|साफ बा
+close_button|बंद कर दिहल जाला
+delete_button|हटा दिहल जाला
+discard_button|फेंक दिहल जाला
+exercise_astral_projection|सूक्ष्म प्रक्षेपण के बारे में बतावल गइल बा
+exercise_meditation|ध्यान के बारे में बतावल गइल बा
+exercise_patterns|साँस लेवे के पैटर्न
+exercise_sun_salutation|सूर्य के नमन कइल
+exercise_tai_chi|ताई ची के बा
+exercise_wim_hof|विम होफ साँस लेवे के बा
+exercise_workout|7 मिनट के कसरत के बा
+answer_as|के रूप में जवाब दिहल जाव
+answer_no|सं 1 के बा
+answer_number|नंबर के बा
+answer_text|पाठ के बा
+answer_time|समय के बारे में बतावल गइल बा
+answer_yes|हँ, हँ
+answer_yes_no|हाँ भा ना
+change_coins|सिक्का: %s » %s के बा।
+change_color|रंग बदल गइल बा
+change_created|बनावल गइल बा
+change_deleted|हटा दिहल गइल बा
+change_description|विवरण बदल गइल बा
+change_difficulty|कठिनाई: %s » %s के बा।
+change_icon|आइकन बदल गइल बा
+change_name|नाम बदल दिहल गइल: %s » %s
+change_paused|रुक गइल बा
+change_practices|लिंक कइल प्रथा में बदलाव भइल
+change_question_added|सवाल जोड़ा गइल: %s
+change_question_answer|%s: %s » %s के रूप में जवाब दिहल जाला।
+change_question_goal|%s: अच्छा जब %s » %s
+change_question_removed|सवाल हटा दिहल गइल: %s
+change_question_words|सवाल के दोबारा शब्दबद्ध कइल गइल: %s » %s
+change_reminder|याद दिलावत बानी: %s » %s
+change_resumed|फिर से शुरू हो गइल
+change_schedule|अनुसूची में बदलाव भइल बा
+change_span_goal|जब %s » %s अच्छा स्पैन करेला।
+change_tracking|ट्रैकिंग: %s » %s के बा।
+changes_title|बदलाव के बा
+coins_per_occurrence|प्रति घटना के सिक्का
+coins_signed_hint|नकारात्मक मूल्य सिक्का के कटौती करेला; 0 कवनो ना देला।
+color_label|रंग के बा
+counter_mode|काउंटर मोड के बा
+counter_target|रोजाना के लक्ष्य बा
+create_button|आदत पैदा करे के बा
+custom_coins|कस्टम सिक्का के बारे में बतावल गइल बा
+day_entries|प्रविष्टि के बारे में बतावल गइल बा
+day_fri|शुक्रवार के बा
+day_mon|सोम के बा
+day_sat|शनिवार के बा
+day_sun|रवि के बा
+day_thu|गुरु के बा
+day_total_count_suffix| / कुल %d के बा।
+day_tue|मंगलवार के बा
+day_wed|बुधवार के बा
+default_exercise_description|7 मिनट के कसरत पूरा करीं।
+default_exercise_name|व्यायाम के बारे में बतावल गइल बा
+default_meditation_description|साँस लेवे आ ध्यान के सत्र।
+default_meditation_name|ध्यान के बारे में बतावल गइल बा
+default_name_format|आदत %d के बा।
+default_yoga_description|योग अभ्यास सत्र के बारे में बतावल गइल बा।
+default_yoga_name|योग के बारे में बतावल गइल बा
+delete_habit_button|आदत हटावे के बा
+delete_message|एह आदत के हटा दिहल जाव? एकरा के वापस ना कइल जा सके.
+delete_title|आदत हटावे के बा?
+description_label|विवरण (वैकल्पिक) के बा।
+details_title|विवरण के बा
+difficulty_earns_easy|हर दिन रउआ कइला पर 1⁄2 सिक्का कमा लेला।
+difficulty_earns_hard|हर दिन 2 सिक्का कमाता रउआ ई काम करीं।
+difficulty_earns_medium|हर दिन 1 सिक्का कमाता रउआ ई काम करीं।
+difficulty_earns_very_hard|हर दिन 3 सिक्का कमाता रउआ ई काम करीं।
+difficulty_easy|आसान बा
+difficulty_hard|कठिन बा
+difficulty_label|कठिनाई के बा
+difficulty_medium|माध्यम के बा
+difficulty_very_hard|बहुत कठिन बा
+edit_title|संपादन के आदत बा
+empty_title|कवनो आदत ना बनल
+entry_add|प्रविष्टि जोड़ल जाला
+every_day|हर दिन के बा
+every_month|हर महीना के बा
+every_n_days|हर %d दिन पर
+every_n_months|हर %d महीना पर
+every_n_weeks|हर %d हफ्ता में
+every_n_years|हर %d साल पर
+every_week|हर हफ्ता के बा
+every_year|हर साल के बा
+focus_calendar|कैलेंडर के बारे में बतावल गइल बा
+focus_week|हफ्ता के बा
+formula_hint|आदत के योजना ओह दिन बनावल जाला जब सूत्र सही होखे। चर: days, weeks, months, years (चूंकि शेड्यूल सेट कइल गइल रहे), weekday (सोमार 1 से अतवार 7), day, month, year, yearday, daysleft (महीना में छोड़ दिहल गइल) आ nth (जवन महीना में अइसन हफ्ता के दिन)। ऑपरेटर लोग: + - * / %, = != < > <= >=, and, or, not के बा। उदाहरण खातिर: days % 3 = 0।
+formula_invalid|ई सूत्र पढ़ल नइखे जा सकत।
+goal_above_average|हमरा औसत से ऊपर बा
+goal_after|के बाद के बा
+goal_and|आ के बा
+goal_any|कवनो भी बा
+goal_at_least|कम से कम बा
+goal_at_most|अधिकतम बा
+goal_before|पहिले के बा
+goal_below_average|हमरा औसत से नीचे बा
+goal_between|बीच के बा
+goal_earlier_than_average|हमरा औसत से पहिले
+goal_later_than_average|हमरा औसत से बाद में
+icon_label|आइकन के बा
+keep_editing|संपादन करत रहीं
+habit_link_diary|डायरी में प्रविष्टि के बा
+link_practices|के लिंक दिहल गइल बा
+link_practices_hint|चुनीं कि जवन एह आदत के चेक ऑफ करेला: कवनो तइयार अभ्यास, भा कवनो दिन जवना के रउरा डायरी में लिखत बानी.
+linked_practices_title|लिंक कइल गइल प्रथा
+load_more_button|अउरी लोड करीं
+mixed_practice_label|मिश्रित अभ्यास के बा
+month_1|जनवरी %d के बा।
+month_10|अक्टूबर %d के बा।
+month_11|नवंबर %d के बा।
+month_12|दिसंबर %d के बा।
+month_2|फरवरी %d के बा।
+month_3|मार्च %d के बा।
+month_4|अप्रैल %d के बा।
+month_5|मई %d के बा।
+month_6|जून %d के बा।
+month_7|जुलाई %d के बा।
+month_8|अगस्त %d के बा।
+month_9|सितंबर %d के बा।
+month_by_day|दिन पर बा
+month_by_weekday|हफ्ता के कवनो दिन पर
+month_last_day|महीना के आखिरी दिन
+month_name_1|जनवरी के बा
+month_name_10|अक्टूबर के बा
+month_name_11|नवंबर के बा
+month_name_12|दिसंबर के बा
+month_name_2|फरवरी के बा
+month_name_3|मार्च के बा
+month_name_4|अप्रैल के बा
+month_name_5|मई के बा
+month_name_6|जून के बा
+month_name_7|जुलाई के बा
+month_name_8|अगस्त के बा
+month_name_9|सितंबर के बा
+name_duplicate|ई नाँव पहिलहीं से प्रयोग में बा।
+name_required|एगो आदत के नाम दर्ज करीं।
+new_button|+ नया आदत के बा
+new_title|नया आदत के बारे में बतावल गइल बा
+question_add|सवाल जोड़ल जाला
+question_placeholder|कवनो सवाल, जइसे कि. हम कब से खाए लगनी?
+questions_label|जब कइल जाला त पूछीं
+reminder_label|पर याद दिला दीं
+reminder_off|बंद बा
+reminder_title|एगो आदत के समय
+repeat_formula|सूत्र के बारे में बतावल गइल बा
+repeat_none|कवनो निर्धारित दिन नइखे
+routine_title|शेड्यूल & याद दिलावत बा
+schedule_custom|रिवाज के बा
+session_total_count|कुल गिनती %d के बा।
+shop_add_button|जोड़ल जाला
+shop_add_title|एगो इनाम जोड़ल जाला
+shop_balance_label|सिक्का खर्च करे के बा
+shop_borrow_label|तक के उधार लेवे के बा
+shop_buy_button|खरीदे के बा
+shop_buy_left|बाद में छोड़ल गइल सिक्का: %s
+shop_buy_title|ई इनाम खरीदे के बा?
+shop_daily_claim|दावा +%s के बा।
+shop_daily_claimed|आज दावा कइल गइल। काल्ह वापस आ जाइए।
+shop_daily_title|रोजाना के इनाम दिहल जाला
+shop_edit_title|इनाम बदले के बा
+shop_empty|अभी तक कवनो इनाम नइखे। कुछ अइसन जोड़ के जवना के मजा आवे आ ओकर दाम दे दीं.
+shop_name_placeholder|कुछ अइसन जवना के रउरा मजा लेत बानी
+shop_price_label|कीमत के बा
+shop_rewards_title|राउर इनाम दिहल जाला
+shop_stats_empty|आपन खरीदारी के इतिहास शुरू करे खातिर एगो इनाम खरीदीं।
+shop_stats_last|आखिरी बेर खरीदल गइल: %s
+shop_stats_month|पिछला 30 दिन के बा
+shop_stats_purchases|खरीददारी के बारे में बतावल गइल बा
+shop_stats_spent|खर्च भइल सिक्का
+shop_stats_title|खरीद के आँकड़ा के बारे में बतावल गइल बा
+shop_stats_week|पिछला 7 दिन के बा
+shop_subtitle|अपना आदत से कमाईल सिक्का से अपना के इलाज करीं
+span_end|अंत के बा
+span_end_now|अब समाप्त हो जाला
+span_goal_any|कवनो लंबाई के बा
+span_goal_longer|हमरा औसत से लंबा
+span_goal_shorter|हमरा औसत से छोट
+span_mode|शुरू से अंत तक माप
+span_running|चल रहल बा
+span_start|शुरू कइल जाला
+statistics_title|आँकड़ा के बारे में बतावल गइल बा
+stats_all_habits|सब आदत के बारे में बतावल गइल बा
+stats_answered|जवाब दिहल गइल
+stats_answers_title|जवाब, पिछला 30 दिन के बा
+stats_average|औसत के बा
+stats_best_hold|सबसे अच्छा पकड़ बा
+stats_best_streak|सबसे बढ़िया लकीर बा
+stats_current_streak|वर्तमान लकीर के बा
+stats_daily_completions|रोजाना पूरा होखे के बा
+stats_day_plural|%d दिन के बा
+stats_day_singular|%d दिन के बा
+stats_ended|समाप्त हो गइल
+stats_last_30_days|पिछला 30 दिन के बा
+stats_longest|सबसे लंबा बा
+stats_metric_trends|माप, 30 दिन तक चले वाला
+stats_mood_average|औसत मनोदशा के बा
+stats_mood_checkins|चेक-इन के बारे में बतावल गइल बा
+stats_mood_title|अभ्यास के बाद के मनोदशा
+stats_no_rounds_month|पिछला महीना में कवनो दौर ना भइल
+stats_no_rounds_week|पिछला हफ्ता में कवनो दौर ना भइल
+stats_on_target|लक्ष्य पर बा
+stats_point_off_target|लक्ष्य से बाहर: %s बा।
+stats_point_on_target|लक्ष्य पर बा: %s
+stats_practice_time|अभ्यास के समय बा
+stats_spans_title|स्पैन, 30 दिन तक चलेला
+stats_started|शुरू हो गइल बा
+stats_time_range|सबसे पहिले - नवीनतम बा
+stats_total|कुल के बा
+stats_total_hold|कुल पकड़ के बा
+stats_weekday_pattern|हफ्ता के दिन के पैटर्न
+stats_wim_hof_hold_rounds|विम होफ के दौर के आयोजन होला
+tracking_check|दिन के निशान लगाईं
+tracking_count|%d तक गिनती करीं।
+tracking_hint|जुड़ल प्रथा आ गिनती
+tracking_span|शुरू से अंत तक के बा
+tracking_title|ट्रैकिंग के विकल्प बा
+unit_hours|ज के बा
+unit_minutes|एम के बा
+unsaved_message|जाए से पहिले एह आदत में आपन बदलाव सेव करीं?
+unsaved_title|बिना सहेजल गइल बदलाव
+week_fifth|पांचवा बा
+week_first|पहिला बा
+week_fourth|चौथा बा
+week_last|अंतिम बा
+week_of_month_label|महीना के हफ्ता के ह
+week_second|दूसरा के बा
+week_third|तीसरा के बा
+deactivated_hint|कवनो आदत के निष्क्रिय बनावे खातिर इहाँ खींची, भा ओकरा के फेर से सक्रिय बनावे खातिर अपना आदत में ऊपर।
+done_count_label|%d / %d आदत कइल गइल
+guide_coins|रउरा हर आदत के पूरा कइला से रउरा सिक्का मिलेला, आ कठिन से अधिका कमाई होला. दुकान पर टैप करीं कि रउरा खुदे चुने वाला इनाम पर ओह लोग के खरच करीं!
+guide_meditation_edit|संपादन में, रउआँ नाँव, आइकन, रंग आ शेड्यूल, लिंक प्रैक्टिस बदल सकत बानी आ चुन सकत बानी कि का ट्रैक कइल जाय: एगो गिनती, शुरू से अंत ले स्पैन, या सवाल।
+guide_meditation_session_data|जब रउआ कवनो लिंक कइल प्रैक्टिस खतम कर देनी त ओकर दिन अपने आप भर जाला। कवनो भरल दिन के कबो टैप करीं आ ओकर सत्र आ जवाब देखीं.
+guide_meditation_statistics|आँकड़ा बतावेला कि रउआ कइसे बढ़ रहल बानी: राउर लकीर, राउर पिछला 30 दिन, आ राउर जवाब, स्पैन आ अभ्यास जोड़ के का होला।
+guide_meditation_views|एह से आदत के इतिहास खुलेला, हफ्ता दर हफ्ता भा कैलेंडर के रूप में, ताकि रउआ पीछे मुड़ के देख सकेनी आ कवनो भी दिन भर सकेनी।
+guide_overview_grid|हर घेरा एक दिन के होला। छुट्टी के दिन के जांच करे खातिर, या गिनती करे खातिर, सवाल के जवाब देवे खातिर, या स्पैन शुरू करे आ खतम करे खातिर एकरा पर टैप करीं। अउरी कुछ खातिर कवनो आदत के टैप करीं, भा ओकरा के फेर से क्रमबद्ध करे खातिर ओकरा के खींची भा ओकरा के निष्क्रिय में ले जाईं.
+guide_overview_progress|इहाँ हम आज के आदत के गिनती रखले बानी आ रउआ केतना कइले बानी। जात-जात देखऽ बार भरत बा!
+inactive_section|निष्क्रिय आदत (%d) के बा।
+shop_button|दुकान के बा
+today|आज के समय में
+no_sessions|कवनो सत्र ना होखे
+practice_home_repetitions|%d प्रतिनिधियन के बा
+profile_progress_title|गतिविधि के बारे में बतावल गइल बा
+results_metric_seconds|%d के बा
+results_rounds|%d दौर के बा
+review_count|गिनती के बा
+reward_icon_bubble_tea|बबल चाय के बारे में बतावल गइल बा
+reward_icon_candle|स्पा मोमबत्ती के बा
+reward_icon_chocolate|चॉकलेट बार के बा
+stats_hourly_title|घंटा के हिसाब से गतिविधि
+stats_hourly_empty|पिछला 30 दिन में कवनो स्थानीय समय दर्ज ना भइल।
+reward_icon_coffee|कॉफी / कैफीन के बारे में बतावल गइल बा
+reward_icon_energy_drink|ऊर्जा पेय के बारे में बतावल गइल बा
+reward_icon_soda|सोडा के बा
+round_number_label|गोल %d के बा।
+save_button|बचावे के बा
+session_count_plural|%d सत्र के बा
+session_count_singular|%d सत्र के बा
+session_resize_button|आकार बदले के बा
+skip_button|छोड़ दिहल जाला
+statistics_day_offset_label|%dघ के बा
+statistics_now_label|अब बा
+sun_salutation_seconds_per_breath|%d s / साँस के बारे में बतावल गइल बा
+tab_habits|आदत के बारे में बतावल गइल बा
+toggle_off|बंद बा
+toggle_on|चालू बा
+results_write_failed|बदलाव के सहेजल ना जा सकल। कृपया दोबारा कोशिश करीं।
+links_unavailable|लिंक कइल गतिविधि उपलब्ध नइखे
+records_unavailable|आदत के रिकार्ड उपलब्ध नइखे
+practice_start_button|अभ्यास शुरू करीं
+tutorial_step_progress|%d के चरण %d बा।
+entity_profile|इकाई के प्रोफाइल के बारे में बतावल गइल बा
+entity_unavailable|इकाई अनुपलब्ध बा।
+entity_open_failed|इकाई प्रोफाइल ना खोल सकल।
+sync_unavailable|आदत सिंक अनुपलब्ध बा
+start_failed|आदत शुरू ना कर सकल।
+stats_trend_keyboard|बिंदु खातिर ←/→ आ माप खातिर ↑/↓ के प्रयोग करीं।
+default_reading_name|पढ़ल जा सकेला
+default_walking_name|चले के बा
+default_water_name|पानी पीये के बा
+default_stretching_name|खिंचाव के बा
+resize_habit_column|आदत कॉलम के आकार बदलल जाला

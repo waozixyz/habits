@@ -1,0 +1,314 @@
+guide_title|გზამკვლევი
+back_button|უკან
+next_button|შემდეგი
+done_button|შესრულებულია
+overview_title|მიმოხილვა
+today_label|დღეს
+shop_title|მაღაზია
+add_habit|დაამატეთ ჩვევა
+name_label|დასახელება
+diff_easy|მარტივი
+diff_medium|საშუალო
+diff_hard|მძიმე
+diff_very_hard|ძალიან რთული
+kind_count|გრაფი
+kind_yes_no|დიახ ან არა
+goal_label|კარგი როცა
+goal_invalid|შეიყვანეთ სწორი მიზანი. გამოიყენეთ საათები: წუთები დროებისთვის და ხანგრძლივებისთვის.
+streak_label|სტრიკი
+last_30_days|ბოლო 30 დღე
+deactivate_button|გამორთვა
+activate_button|გააქტიურება
+rewards_title|ჯილდოები
+price_label|ფასი
+buy_button|ყიდვა
+claim_button|პრეტენზია
+claimed_label|მოთხოვნილი
+kind_label|კეთილი
+add_button|დამატება
+language_label|ენა
+cancel_button|გაუქმება
+clear_button|წმინდა
+close_button|დახურვა
+delete_button|წაშლა
+discard_button|გაუქმება
+exercise_astral_projection|ასტრალური პროექცია
+exercise_meditation|მედიტაცია
+exercise_patterns|სუნთქვის ნიმუშები
+exercise_sun_salutation|მზის მისალმება
+exercise_tai_chi|ტაი ჩი
+exercise_wim_hof|ვიმ ჰოფის სუნთქვა
+exercise_workout|7-წუთიანი ვარჯიში
+answer_as|უპასუხე როგორც
+answer_no|No
+answer_number|ნომერი
+answer_text|ტექსტი
+answer_time|დრო
+answer_yes|დიახ
+answer_yes_no|დიახ ან არა
+change_coins|მონეტები: %s » %s
+change_color|ფერი შეიცვალა
+change_created|შექმნილი
+change_deleted|წაშლილია
+change_description|აღწერა შეიცვალა
+change_difficulty|სირთულე: %s » %s
+change_icon|ხატულა შეიცვალა
+change_name|გადაერქვა: %s » %s
+change_paused|შეჩერებულია
+change_practices|შეიცვალა დაკავშირებული პრაქტიკა
+change_question_added|შეკითხვა დამატებულია: %s
+change_question_answer|%s: უპასუხეთ როგორც %s » %s
+change_question_goal|%s: კარგია, როდესაც %s » %s
+change_question_removed|კითხვა ამოღებულია: %s
+change_question_words|კითხვა გადაფორმებულია: %s » %s
+change_reminder|შეხსენება: %s » %s
+change_resumed|განახლდა
+change_schedule|განრიგი შეიცვალა
+change_span_goal|კარგად ვრცელდება, როდესაც %s » %s
+change_tracking|თვალყურის დევნება: %s » %s
+changes_title|ცვლილებები
+coins_per_occurrence|მონეტები ყოველ შემთხვევაში
+coins_signed_hint|უარყოფითი მნიშვნელობები აკლდება მონეტებს; 0 არ იძლევა არცერთს.
+color_label|ფერი
+counter_mode|მრიცხველის რეჟიმი
+counter_target|ყოველდღიური სამიზნე
+create_button|შექმენით ჩვევა
+custom_coins|მორგებული მონეტები
+day_entries|ჩანაწერები
+day_fri|პარას
+day_mon|ორშ
+day_sat|შ
+day_sun|მზე
+day_thu|ხუთ
+day_total_count_suffix| / სულ %d
+day_tue|სამ
+day_wed|ოთხ
+default_exercise_description|დაასრულეთ 7 წუთიანი ვარჯიში.
+default_exercise_name|ვარჯიში
+default_meditation_description|სუნთქვისა და მედიტაციის სესიები.
+default_meditation_name|მედიტაცია
+default_name_format|ჩვევა %d
+default_yoga_description|იოგას სავარჯიშო სესიები.
+default_yoga_name|იოგა
+delete_habit_button|წაშლა ჩვევა
+delete_message|წავშალო ეს ჩვევა? ამის გაუქმება შეუძლებელია.
+delete_title|წაშალოთ ჩვევა?
+description_label|აღწერა (არასავალდებულო)
+details_title|დეტალები
+difficulty_earns_easy|შოულობს ½ მონეტას ყოველ დღე, როცა ამას აკეთებთ.
+difficulty_earns_hard|თქვენ აკეთებთ 2 მონეტას ყოველ დღე.
+difficulty_earns_medium|თქვენ აკეთებთ 1 მონეტას ყოველ დღე.
+difficulty_earns_very_hard|თქვენ აკეთებთ 3 მონეტას ყოველ დღე.
+difficulty_easy|მარტივი
+difficulty_hard|მძიმე
+difficulty_label|სირთულე
+difficulty_medium|საშუალო
+difficulty_very_hard|ძალიან რთული
+edit_title|რედაქტირება ჩვევა
+empty_title|არ არის შექმნილი ჩვევები
+entry_add|ჩანაწერის დამატება
+every_day|ყოველ დღე
+every_month|ყოველთვიურად
+every_n_days|ყოველ %d დღეში
+every_n_months|ყოველ %d თვეში
+every_n_weeks|ყოველ %d კვირაში
+every_n_years|ყოველ %d წელიწადში
+every_week|ყოველ კვირას
+every_year|ყოველწლიურად
+focus_calendar|კალენდარი
+focus_week|კვირა
+formula_hint|ჩვევა დაგეგმილია იმ დღეებში, როდესაც ფორმულა მართალია. ცვლადები: days, weeks, months, years (რადგან დაყენებულია განრიგი), weekday (ორშაბათი 1-დან კვირა 7-მდე), day, month, year, yearday, daysleft (დატოვა თვეში) და nth (რომელიც ასეთი კვირის დღეა თვეში). ოპერატორები: + - * / %, = != < > <= >=, and, or, not. მაგალითი: days % 3 = 0.
+formula_invalid|ამ ფორმულის წაკითხვა შეუძლებელია.
+goal_above_average|ჩემს საშუალოზე მაღალი
+goal_after|შემდეგ
+goal_and|და
+goal_any|ნებისმიერი
+goal_at_least|მაინც
+goal_at_most|მაქსიმუმ
+goal_before|მანამდე
+goal_below_average|ჩემს საშუალოზე დაბალი
+goal_between|შორის
+goal_earlier_than_average|ჩემს საშუალოზე ადრე
+goal_later_than_average|ჩემს საშუალოზე გვიან
+icon_label|ხატი
+keep_editing|გააგრძელეთ რედაქტირება
+habit_link_diary|დღიურის ჩანაწერი
+link_practices|ბმული
+link_practices_hint|აირჩიეთ, რა არღვევს ამ ჩვევას: დასრულებული პრაქტიკა ან დღე, რომელსაც წერთ დღიურში.
+linked_practices_title|დაკავშირებული პრაქტიკა
+load_more_button|ჩატვირთეთ მეტი
+mixed_practice_label|შერეული პრაქტიკა
+month_1|იანვარი %d
+month_10|ოქტომბერი %d
+month_11|ნოემბერი %d
+month_12|დეკემბერი %d
+month_2|თებერვალი %d
+month_3|მარტი %d
+month_4|აპრილი %d
+month_5|მაისი %d
+month_6|ივნისი %d
+month_7|ივლისი %d
+month_8|აგვისტო %d
+month_9|სექტემბერი %d
+month_by_day|დღეებში
+month_by_weekday|სამუშაო დღეს
+month_last_day|თვის ბოლო დღე
+month_name_1|იანვარი
+month_name_10|ოქტომბერი
+month_name_11|ნოემბერი
+month_name_12|დეკემბერი
+month_name_2|თებერვალი
+month_name_3|მარტი
+month_name_4|აპრილი
+month_name_5|მაისი
+month_name_6|ივნისი
+month_name_7|ივლისი
+month_name_8|აგვისტო
+month_name_9|სექტემბერი
+name_duplicate|ეს სახელი უკვე გამოიყენება.
+name_required|შეიყვანეთ ჩვევის სახელი.
+new_button|+ ახალი ჩვევა
+new_title|ახალი ჩვევა
+question_add|დაამატეთ შეკითხვა
+question_placeholder|შეკითხვა, ე.ი. როდის დავიწყე ჭამა?
+questions_label|იკითხეთ, როცა დასრულდება
+reminder_label|შემახსენე ზე
+reminder_off|გამორთულია
+reminder_title|ჩვევის დრო
+repeat_formula|ფორმულა
+repeat_none|არ არის დადგენილი დღეები
+routine_title|განრიგი და შეხსენება
+schedule_custom|საბაჟო
+session_total_count|საერთო რაოდენობა %d
+shop_add_button|დამატება
+shop_add_title|დაამატეთ ჯილდო
+shop_balance_label|მონეტები დასახარჯად
+shop_borrow_label|სესხება მდე
+shop_buy_button|ყიდვა
+shop_buy_left|შემდეგ დარჩენილი მონეტები: %s
+shop_buy_title|იყიდე ეს ჯილდო?
+shop_daily_claim|პრეტენზია +%s
+shop_daily_claimed|მოითხოვა დღეს. ხვალ დაბრუნდი.
+shop_daily_title|ყოველდღიური ჯილდო
+shop_edit_title|ჯილდოს შეცვლა
+shop_empty|ჯერ არ არის ჯილდოები. დაამატეთ ის, რაც მოგწონთ და მიეცით ფასი.
+shop_name_placeholder|რაღაც, რაც გსიამოვნებთ
+shop_price_label|ფასი
+shop_rewards_title|თქვენი ჯილდოები
+shop_stats_empty|იყიდეთ ჯილდო თქვენი შესყიდვების ისტორიის დასაწყებად.
+shop_stats_last|ბოლო ნაყიდი: %s
+shop_stats_month|ბოლო 30 დღე
+shop_stats_purchases|შესყიდვები
+shop_stats_spent|დახარჯული მონეტები
+shop_stats_title|შესყიდვების სტატისტიკა
+shop_stats_week|ბოლო 7 დღე
+shop_subtitle|მოეპყარით საკუთარ თავს იმ მონეტებით, რომლებსაც თქვენი ჩვევები აგროვებთ
+span_end|დასასრული
+span_end_now|დასრულდეს ახლავე
+span_goal_any|ნებისმიერი სიგრძე
+span_goal_longer|ჩემს საშუალოზე გრძელი
+span_goal_shorter|ჩემს საშუალოზე მოკლე
+span_mode|გაზომეთ დასაწყისი დასრულებამდე
+span_running|გაშვებული
+span_start|დაწყება
+statistics_title|სტატისტიკა
+stats_all_habits|ყველა ჩვევა
+stats_answered|უპასუხა
+stats_answers_title|პასუხები, ბოლო 30 დღე
+stats_average|საშუალო
+stats_best_hold|საუკეთესო შეკავება
+stats_best_streak|საუკეთესო სერია
+stats_current_streak|მიმდინარე სერია
+stats_daily_completions|ყოველდღიური დასრულებები
+stats_day_plural|%d დღე
+stats_day_singular|%d დღე
+stats_ended|დასრულდა
+stats_last_30_days|ბოლო 30 დღე
+stats_longest|ყველაზე გრძელი
+stats_metric_trends|გაზომვები, ბოლო 30 დღე
+stats_mood_average|საშუალო განწყობა
+stats_mood_checkins|შემოწმება
+stats_mood_title|განწყობა ვარჯიშის შემდეგ
+stats_no_rounds_month|ბოლო თვეში რაუნდი არ არის
+stats_no_rounds_week|ბოლო კვირაში რაუნდი არ არის
+stats_on_target|მიზანში
+stats_point_off_target|მიზანმიმართული: %s
+stats_point_on_target|სამიზნეზე: %s
+stats_practice_time|ვარჯიშის დრო
+stats_spans_title|სპანები, ბოლო 30 დღე
+stats_started|დაიწყო
+stats_time_range|უადრესი - უახლესი
+stats_total|სულ
+stats_total_hold|სულ შეკავება
+stats_weekday_pattern|სამუშაო დღის ნიმუში
+stats_wim_hof_hold_rounds|ვიმ ჰოფი გამართავს რაუნდებს
+tracking_check|მონიშნე დღე
+tracking_count|დათვლა %d-მდე
+tracking_hint|დაკავშირებული პრაქტიკა და რაოდენობა
+tracking_span|დასაწყისი დასრულებამდე
+tracking_title|თვალთვალის ვარიანტები
+unit_hours|თ
+unit_minutes|მ
+unsaved_message|შეინახეთ ცვლილებები ამ ჩვევაში წასვლამდე?
+unsaved_title|შენახული ცვლილებები
+week_fifth|მეხუთე
+week_first|პირველი
+week_fourth|მეოთხე
+week_last|ბოლო
+week_of_month_label|თვის კვირა
+week_second|მეორე
+week_third|მესამე
+deactivated_hint|გადაიტანეთ ჩვევა აქ, რათა ის არააქტიური გახადოთ, ან გადაიტანეთ თქვენს ჩვევებში, რათა კვლავ გააქტიურდეს. შესრულებულია
+done_count_label|%d / %d ჩვევები
+guide_coins|ყოველი ჩვევა, რომელსაც თქვენ ასრულებთ, მოგცემთ მონეტებს, ხოლო უფრო მძიმეები უფრო მეტს გამოიმუშავებენ. შეეხეთ მაღაზიას, რომ დახარჯოთ ისინი თქვენს მიერ არჩეულ ჯილდოებზე!
+guide_meditation_edit|რედაქტირებაში შეგიძლიათ შეცვალოთ სახელი, ხატულა, ფერი და განრიგი, დააკავშიროთ პრაქტიკა და აირჩიოთ რა თვალყური ადევნოთ: დათვლა, დიაპაზონი თავიდან ბოლომდე ან კითხვები.
+guide_meditation_session_data|როდესაც თქვენ დაასრულებთ დაკავშირებულ პრაქტიკას, მისი დღე თავისთავად ივსება. შეეხეთ სავსე დღეს ნებისმიერ დროს, რომ ნახოთ მისი სესიები და პასუხები.
+guide_meditation_statistics|სტატისტიკა აჩვენებს, თუ როგორ იზრდებით: თქვენი სტრიქონები, თქვენი ბოლო 30 დღე და რას ემატება თქვენი პასუხები, სპექტაკლები და პრაქტიკა.
+guide_meditation_views|ეს ხსნის ჩვევის ისტორიას, კვირიდან კვირაში ან კალენდრის სახით, ასე რომ თქვენ შეგიძლიათ გადახედოთ უკან და შეავსოთ ნებისმიერი დღე.
+guide_overview_grid|თითოეული წრე არის დღე. შეეხეთ მას დასვენების დღის შესამოწმებლად, ან დასათვლელად, კითხვებზე პასუხის გასაცემად, ან პერიოდის დასაწყებად და დასასრულებლად. შეეხეთ ჩვევას მეტის სანახავად, ან გადაიტანეთ, რათა ხელახლა მოაწყოთ იგი ან გადაიტანოთ არააქტიურზე.
+guide_overview_progress|აქ მე ვიანგარიშებ დღევანდელ ჩვევებს და რამდენი გააკეთე. უყურეთ, რომ ბარი ივსება წასვლისას!
+inactive_section|არააქტიური ჩვევები (%d)
+shop_button|მაღაზია
+today|დღეს
+no_sessions|სესიები არ არის
+practice_home_repetitions|%d გამეორება
+profile_progress_title|აქტივობა
+results_metric_seconds|%dს
+results_rounds|%d რაუნდი
+review_count|გრაფი
+reward_icon_bubble_tea|ბუშტის ჩაი
+reward_icon_candle|სპა სანთელი
+reward_icon_chocolate|შოკოლადის ფილა
+stats_hourly_title|აქტივობა საათის მიხედვით
+stats_hourly_empty|ბოლო 30 დღის განმავლობაში ადგილობრივი დრო არ დაფიქსირებულა.
+reward_icon_coffee|ყავა / კოფეინი
+reward_icon_energy_drink|ენერგეტიკული სასმელი
+reward_icon_soda|სოდა
+round_number_label|რაუნდი %d
+save_button|შენახვა
+session_count_plural|%d სესიები
+session_count_singular|%d სესია
+session_resize_button|ზომის შეცვლა
+skip_button|გამოტოვება
+statistics_day_offset_label|%dდ
+statistics_now_label|ახლა
+sun_salutation_seconds_per_breath|%d ს / სუნთქვა
+tab_habits|ჩვევები
+toggle_off|გამორთულია
+toggle_on|ON
+results_write_failed|ცვლილებების შენახვა ვერ მოხერხდა. გთხოვთ, სცადოთ ხელახლა.
+links_unavailable|დაკავშირებული აქტივობები მიუწვდომელია
+records_unavailable|ჩვევების ჩანაწერები მიუწვდომელია
+practice_start_button|დაიწყეთ ვარჯიში
+tutorial_step_progress|ნაბიჯი %d %d-დან
+entity_profile|ერთეულის პროფილი
+entity_unavailable|ერთეული მიუწვდომელია.
+entity_open_failed|პირის პროფილის გახსნა ვერ მოხერხდა.
+sync_unavailable|ჩვევების სინქრონიზაცია მიუწვდომელია
+start_failed|ჩვევების დაწყება ვერ მოხერხდა.
+stats_trend_keyboard|გამოიყენეთ ←/→ წერტილებისთვის და ↑/↓ გაზომვებისთვის.
+default_reading_name|წაიკითხეთ
+default_walking_name|გასეირნება
+default_water_name|დალიეთ წყალი
+default_stretching_name|გაჭიმვა
+resize_habit_column|ზომის შეცვლა ჩვევის სვეტი

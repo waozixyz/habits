@@ -1,0 +1,314 @@
+guide_title|Нұсқаулық
+back_button|Артқа
+next_button|Келесі
+done_button|Орындалды
+overview_title|Шолу
+today_label|Бүгін
+shop_title|Дүкен
+add_habit|Әдет қосу
+name_label|Аты
+diff_easy|Жеңіл
+diff_medium|Орта
+diff_hard|Қатты
+diff_very_hard|Өте қиын
+kind_count|Санау
+kind_yes_no|Иә немесе жоқ
+goal_label|Жақсы
+goal_invalid|Жарамды мақсатты енгізіңіз. Уақыт пен ұзақтық үшін сағаттарды: минуттарды пайдаланыңыз.
+streak_label|Жолақ
+last_30_days|Соңғы 30 күн
+deactivate_button|Өшіру
+activate_button|Іске қосу
+rewards_title|Марапаттар
+price_label|Бағасы
+buy_button|Сатып алу
+claim_button|Талап
+claimed_label|Талап етілген
+kind_label|Түрі
+add_button|Қосу
+language_label|Тіл
+cancel_button|Болдырмау
+clear_button|Таза
+close_button|Жабу
+delete_button|Жою
+discard_button|Жою
+exercise_astral_projection|Астральды проекция
+exercise_meditation|Медитация
+exercise_patterns|Тыныс алу үлгілері
+exercise_sun_salutation|Күнмен сәлемдесу
+exercise_tai_chi|Тай Чи
+exercise_wim_hof|Вим Хофтың тыныс алуы
+exercise_workout|7 минуттық жаттығу
+answer_as|Жауап ретінде
+answer_no|№
+answer_number|Сан
+answer_text|Мәтін
+answer_time|Уақыт
+answer_yes|Иә
+answer_yes_no|Иә немесе жоқ
+change_coins|Монеталар: %s » %s
+change_color|Түсі өзгерді
+change_created|Жасалған
+change_deleted|Жойылған
+change_description|Сипаттама өзгертілді
+change_difficulty|Күрделілігі: %s » %s
+change_icon|Белгіше өзгертілді
+change_name|Аты өзгертілді: %s » %s
+change_paused|Кідіртілген
+change_practices|Байланысты тәжірибелер өзгертілді
+change_question_added|Сұрақ қосылды: %s
+change_question_answer|%s: %s » %s ретінде жауап беріңіз
+change_question_goal|%s: %s » %s болғанда жақсы
+change_question_removed|Сұрақ жойылды: %s
+change_question_words|Сұрақ өзгертілді: %s » %s
+change_reminder|Еске салғыш: %s » %s
+change_resumed|Жалғастырылды
+change_schedule|Сабақ кестесі өзгертілді
+change_span_goal|%s » %s болғанда жақсы болады
+change_tracking|Бақылау: %s » %s
+changes_title|Өзгерістер
+coins_per_occurrence|Әр оқиғаға тиындар
+coins_signed_hint|Теріс мәндер монеталарды шегереді; 0 ешқайсысын бермейді.
+color_label|Түс
+counter_mode|Есептегіш режимі
+counter_target|Күнделікті мақсат
+create_button|Әдет қалыптастыру
+custom_coins|Арнайы монеталар
+day_entries|Жазбалар
+day_fri|жұма
+day_mon|дүйсенб
+day_sat|сенб
+day_sun|Күн
+day_thu|Бсен
+day_total_count_suffix| / барлығы %d
+day_tue|Сейс
+day_wed|Сәр
+default_exercise_description|7 минуттық жаттығуды аяқтаңыз.
+default_exercise_name|Жаттығу
+default_meditation_description|Тыныс алу және медитация сеанстары.
+default_meditation_name|Медитация
+default_name_format|Әдет %d
+default_yoga_description|Йога жаттығулары.
+default_yoga_name|Йога
+delete_habit_button|Әдетті жою
+delete_message|Бұл әдетті жою керек пе? Бұл әрекетті қайтару мүмкін емес.
+delete_title|Әдетті жою керек пе?
+description_label|Сипаттама (міндетті емес)
+details_title|Мәліметтер
+difficulty_earns_easy|Сіз мұны жасаған сайын ½ тиын алады.
+difficulty_earns_hard|Әр күн сайын 2 тиын алады.
+difficulty_earns_medium|Әр күн сайын 1 тиын алады.
+difficulty_earns_very_hard|Сіз мұны жасаған сайын 3 тиын алады.
+difficulty_easy|Жеңіл
+difficulty_hard|Қатты
+difficulty_label|Қиындық
+difficulty_medium|Орта
+difficulty_very_hard|Өте қиын
+edit_title|Әдетті өңдеу
+empty_title|Ешқандай әдет жасалмады
+entry_add|Жазба қосу
+every_day|Күн сайын
+every_month|Ай сайын
+every_n_days|%d күн сайын
+every_n_months|%d ай сайын
+every_n_weeks|%d апта сайын
+every_n_years|%d жыл сайын
+every_week|Апта сайын
+every_year|Жыл сайын
+focus_calendar|Күнтізбе
+focus_week|Апта
+formula_hint|Әдет формула ақиқат болатын күндерге жоспарланады. Айнымалылар: days, weeks, months, years (кесте орнатылғандықтан), weekday (1 дүйсенбіден 7 жексенбіге дейін), day, month, year, yearday, daysleft (айда қалды) және nth (айдағы жұмыс күні). Операторлар: + - * / %, = != < > <= >=, and, or, not. Мысалы: days % 3 = 0.
+formula_invalid|Бұл формуланы оқу мүмкін емес.
+goal_above_average|Менің орташа көрсеткішімнен жоғары
+goal_after|Кейін
+goal_and|және
+goal_any|Кез келген
+goal_at_least|Кем дегенде
+goal_at_most|Ең көбі
+goal_before|Бұрын
+goal_below_average|Менің орташа көрсеткішімнен төмен
+goal_between|Арасында
+goal_earlier_than_average|Менің орташа көрсеткішімнен ертерек
+goal_later_than_average|Менің орташа көрсеткішімнен кеш
+icon_label|Белгіше
+keep_editing|Өңдеуді жалғастырыңыз
+habit_link_diary|Күнделік жазбасы
+link_practices|Сілтеме
+link_practices_hint|Бұл әдеттен нені кетіретінін таңдаңыз: аяқталған жаттығу немесе күнделікке жазатын күн.
+linked_practices_title|Байланысты тәжірибелер
+load_more_button|Көбірек жүктеңіз
+mixed_practice_label|Аралас тәжірибе
+month_1|қаңтар %d
+month_10|қазан %d
+month_11|қараша %d
+month_12|желтоқсан %d
+month_2|ақпан %d
+month_3|наурыз %d
+month_4|сәуір %d
+month_5|мамыр %d
+month_6|маусым %d
+month_7|шілде %d
+month_8|тамыз %d
+month_9|қыркүйек %d
+month_by_day|Күндерде
+month_by_weekday|Жұмыс күні
+month_last_day|Айдың соңғы күні
+month_name_1|қаңтар
+month_name_10|қазан
+month_name_11|қараша
+month_name_12|желтоқсан
+month_name_2|ақпан
+month_name_3|наурыз
+month_name_4|сәуір
+month_name_5|мамыр
+month_name_6|маусым
+month_name_7|шілде
+month_name_8|тамыз
+month_name_9|қыркүйек
+name_duplicate|Бұл атау бұрыннан қолданыста.
+name_required|Әдет атын енгізіңіз.
+new_button|+ Жаңа әдет
+new_title|Жаңа әдет
+question_add|Сұрақ қосу
+question_placeholder|Сұрақ, мысалы. Мен қашан тамақ жей бастадым?
+questions_label|Орындаған кезде сұраңыз
+reminder_label|Еске салыңыз
+reminder_off|Өшірулі
+reminder_title|Әдеттің уақыты
+repeat_formula|Формула
+repeat_none|Белгіленген күндер жоқ
+routine_title|Кесте және еске салғыш
+schedule_custom|Пайдаланушы
+session_total_count|Жалпы саны %d
+shop_add_button|Қосу
+shop_add_title|Сыйақы қосыңыз
+shop_balance_label|жұмсауға арналған монеталар
+shop_borrow_label|Қарызға дейін
+shop_buy_button|Сатып алу
+shop_buy_left|Содан кейін қалған монеталар: %s
+shop_buy_title|Осы сыйлықты сатып аласың ба?
+shop_daily_claim|Шағым +%s
+shop_daily_claimed|Бүгін талап етілді. Ертең қайтып кел.
+shop_daily_title|Күнделікті сыйақы
+shop_edit_title|Сыйақыны өзгерту
+shop_empty|Сыйақылар әлі жоқ. Өзіңізге ұнайтын нәрсені қосып, бағасын беріңіз.
+shop_name_placeholder|Сізге ұнайтын нәрсе
+shop_price_label|Бағасы
+shop_rewards_title|Сіздің марапаттарыңыз
+shop_stats_empty|Сатып алу тарихын бастау үшін сыйлық сатып алыңыз.
+shop_stats_last|Соңғы сатып алу: %s
+shop_stats_month|Соңғы 30 күн
+shop_stats_purchases|Сатып алулар
+shop_stats_spent|Монеталар жұмсалды
+shop_stats_title|Сатып алу статистикасы
+shop_stats_week|Соңғы 7 күн
+shop_subtitle|Өз әдеттеріңізбен тапқан тиындарыңызбен өзіңізді сыйлаңыз
+span_end|Соңы
+span_end_now|Қазір аяқтаңыз
+span_goal_any|Кез келген ұзындық
+span_goal_longer|Менің орташа көрсеткішімнен ұзағырақ
+span_goal_shorter|Менің орташа көрсеткішімнен қысқа
+span_mode|Басынан аяғына дейін өлшеу
+span_running|жүгіру
+span_start|Бастау
+statistics_title|Статистика
+stats_all_habits|Барлық әдеттер
+stats_answered|Жауап берді
+stats_answers_title|Жауаптар, соңғы 30 күн
+stats_average|Орташа
+stats_best_hold|Ең жақсы ұстау
+stats_best_streak|Ең жақсы жол
+stats_current_streak|Ағымдағы жолақ
+stats_daily_completions|Күнделікті аяқтаулар
+stats_day_plural|%d күн
+stats_day_singular|%d күн
+stats_ended|Аяқталды
+stats_last_30_days|Соңғы 30 күн
+stats_longest|Ең ұзын
+stats_metric_trends|Өлшемдер, соңғы 30 күн
+stats_mood_average|Орташа көңіл-күй
+stats_mood_checkins|Тіркеу
+stats_mood_title|Жаттығудан кейінгі көңіл-күй
+stats_no_rounds_month|Соңғы айда айналым жоқ
+stats_no_rounds_week|Соңғы аптада раундтар жоқ
+stats_on_target|Мақсатқа
+stats_point_off_target|мақсаттан тыс: %s
+stats_point_on_target|нысанаға: %s
+stats_practice_time|Жаттығу уақыты
+stats_spans_title|Аралық, соңғы 30 күн
+stats_started|Басталды
+stats_time_range|Ең ерте - соңғы
+stats_total|Барлығы
+stats_total_hold|Жалпы ұстау
+stats_weekday_pattern|Жұмыс күнінің үлгісі
+stats_wim_hof_hold_rounds|Вим Хоф раундтарды өткізеді
+tracking_check|Күнді белгілеңіз
+tracking_count|%d дейін санау
+tracking_hint|Байланысты тәжірибелер мен сандар
+tracking_span|Басынан аяғына дейін
+tracking_title|Бақылау опциялары
+unit_hours|сағ
+unit_minutes|м
+unsaved_message|Шығар алдында осы әдетке өзгертулеріңізді сақтау керек пе?
+unsaved_title|Сақталмаған өзгертулер
+week_fifth|Бесінші
+week_first|Бірінші
+week_fourth|Төртінші
+week_last|Соңғы
+week_of_month_label|Айдың аптасы
+week_second|Екінші
+week_third|Үшінші
+deactivated_hint|Әдетті әрекетсіз ету үшін осы жерге сүйреңіз немесе оны қайтадан белсенді ету үшін әдеттеріңізге жылжытыңыз.
+done_count_label|%d / %d әдеттер орындалды
+guide_coins|Сіз аяқтаған әрбір әдет сізге тиын әкеледі, ал қиынырақтар көбірек табады. Оларды өзіңіз таңдаған сыйлықтарға жұмсау үшін дүкенді түртіңіз!
+guide_meditation_edit|Өңдеуде атауды, белгішені, түс пен кестені, байланыстыру тәжірибесін өзгертуге және нені қадағалау керектігін таңдауға болады: санақ, басынан аяғына дейінгі аралықты немесе сұрақтарды.
+guide_meditation_session_data|Байланыстырылған жаттығуды аяқтаған кезде оның күні өздігінен толтырылады. Сеанстары мен жауаптарын көру үшін кез келген уақытта толтырылған күнді түртіңіз.
+guide_meditation_statistics|Статистика сіздің қалай өсіп жатқаныңызды көрсетеді: сіздің жолақтарыңыз, соңғы 30 күніңіз және жауаптарыңыз, аралықтарыңыз бен тәжірибелеріңіз нені қосады.
+guide_meditation_views|Бұл әдеттің тарихын апта сайын немесе күнтізбе ретінде ашады, осылайша артқа қарап, кез келген күні толтыра аласыз.
+guide_overview_grid|Әрбір шеңбер бір күн. Демалыс күнін тексеру немесе санау, сұрақтарға жауап беру немесе кезеңді бастау және аяқтау үшін оны түртіңіз. Көбірек алу үшін әдетті түртіңіз немесе оның ретін өзгерту үшін сүйреңіз немесе белсенді емес күйіне жылжытыңыз.
+guide_overview_progress|Мұнда мен бүгінгі әдеттер мен қанша істегендеріңізді санаймын. Барған сайын жолақ толып жатқанын қараңыз!
+inactive_section|Белсенді емес әдеттер (%d)
+shop_button|Дүкен
+today|Бүгін
+no_sessions|Сеанстар жоқ
+practice_home_repetitions|%d қайталау
+profile_progress_title|Белсенділік
+results_metric_seconds|%dс
+results_rounds|%d раунд
+review_count|Санау
+reward_icon_bubble_tea|Көпіршікті шай
+reward_icon_candle|СПА шамы
+reward_icon_chocolate|Шоколадты батончик
+stats_hourly_title|Сағат бойынша әрекет
+stats_hourly_empty|Соңғы 30 күнде жергілікті уақыт жазылмады.
+reward_icon_coffee|Кофе / кофеин
+reward_icon_energy_drink|Энергетикалық сусын
+reward_icon_soda|Сода
+round_number_label|%d раунд
+save_button|Сақтау
+session_count_plural|%d сеанс
+session_count_singular|%d сеансы
+session_resize_button|Өлшемін өзгерту
+skip_button|Өткізіп жіберу
+statistics_day_offset_label|%dd
+statistics_now_label|Қазір
+sun_salutation_seconds_per_breath|%d с / тыныс
+tab_habits|Әдеттер
+toggle_off|ӨШІРУ
+toggle_on|ҚОСУ
+results_write_failed|Өзгерістерді сақтау мүмкін болмады. Қайталап көріңіз.
+links_unavailable|Байланысты әрекеттер қолжетімсіз
+records_unavailable|Әдеттер туралы жазбалар қолжетімді емес
+practice_start_button|Жаттығуды бастау
+tutorial_step_progress|%d/%d-қадам
+entity_profile|Нысан профилі
+entity_unavailable|Нысан қолжетімді емес.
+entity_open_failed|Нысан профилін ашу мүмкін болмады.
+sync_unavailable|Әдеттегі синхрондау қолжетімсіз
+start_failed|Әдеттерді бастау мүмкін болмады.
+stats_trend_keyboard|Нүктелер үшін ←/→ және өлшемдер үшін ↑/↓ пайдаланыңыз.
+default_reading_name|Оқыңыз
+default_walking_name|Жаяу
+default_water_name|Су ішіңіз
+default_stretching_name|Созылу
+resize_habit_column|Әдеттегі баған өлшемін өзгерту

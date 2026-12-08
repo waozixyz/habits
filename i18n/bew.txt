@@ -1,0 +1,314 @@
+guide_title|Panduan
+back_button|Balik
+next_button|Selanjutnye
+done_button|Selesai
+overview_title|Tinjauan Umum
+today_label|Hari ini
+shop_title|Belanja
+add_habit|Tambahin kebiasaan
+name_label|Nama
+diff_easy|Gampang
+diff_medium|Sedang
+diff_hard|Keras
+diff_very_hard|Keras banget
+kind_count|Hitung
+kind_yes_no|Iye atau kagak
+goal_label|Bagus pas
+goal_invalid|Masukin tujuan yang valid. Pake jam: menit buat waktu dan panjang.
+streak_label|Streak
+last_30_days|30 hari terakhir
+deactivate_button|Nonaktifin
+activate_button|Aktifin
+rewards_title|Hadiah
+price_label|Harga
+buy_button|Beli
+claim_button|Klaim
+claimed_label|Diklaim
+kind_label|Baik
+add_button|Tambahin
+language_label|Bahasa
+cancel_button|Batal
+clear_button|Jelas
+close_button|Tutup
+delete_button|Hapus
+discard_button|Buang
+exercise_astral_projection|Proyeksi Astral
+exercise_meditation|Meditasi
+exercise_patterns|Pola Pernapasan
+exercise_sun_salutation|Salam Matahari
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof Bernapas
+exercise_workout|Latihan 7 Menit
+answer_as|Jawab sebagai
+answer_no|Kagak
+answer_number|Nomor
+answer_text|Teks
+answer_time|Waktu
+answer_yes|Iye
+answer_yes_no|Iye atau kagak
+change_coins|Koin: %s » %s
+change_color|Warna berubah
+change_created|Dibuat
+change_deleted|Dihapus
+change_description|Deskripsi diubah
+change_difficulty|Kesulitan: %s » %s
+change_icon|Ikon berubah
+change_name|Diganti nama: %s » %s
+change_paused|Dijeda
+change_practices|Praktek yang terkait berubah
+change_question_added|Pertanyaan ditambahkan: %s
+change_question_answer|%s: jawab sebagai %s » %s
+change_question_goal|%s: bagus pas %s » %s
+change_question_removed|Pertanyaan dihapus: %s
+change_question_words|Pertanyaan diubah: %s » %s
+change_reminder|Pengingat: %s » %s
+change_resumed|Dilanjutin
+change_schedule|Jadwal diubah
+change_span_goal|Bagus pas %s » %s
+change_tracking|Pelacakan: %s » %s
+changes_title|Perubahan
+coins_per_occurrence|Koin per kejadian
+coins_signed_hint|Nilai negatif ngurangin koin; 0 kagak ngasih satupun.
+color_label|Warna
+counter_mode|Mode counter
+counter_target|Target harian
+create_button|Bikin kebiasaan
+custom_coins|Koin khusus
+day_entries|Entri
+day_fri|Jumat
+day_mon|Sen
+day_sat|Sabtu
+day_sun|Matahari
+day_thu|Kamis
+day_total_count_suffix| / total %d
+day_tue|Selasa
+day_wed|Rabu
+default_exercise_description|Selesaiin Latihan 7 Menit.
+default_exercise_name|Latihan
+default_meditation_description|Sesi pernapasan dan meditasi.
+default_meditation_name|Meditasi
+default_name_format|Kebiasaan %d
+default_yoga_description|Sesi latihan yoga.
+default_yoga_name|Yoga
+delete_habit_button|Hapus Kebiasaan
+delete_message|Hapus kebiasaan ini? Ini kagak bisa dibalikin.
+delete_title|Hapus kebiasaan?
+description_label|Deskripsi (opsional)
+details_title|Rincian
+difficulty_earns_easy|Dapet 1⁄2 koin tiap hari lu ngelakuinnya.
+difficulty_earns_hard|Dapet 2 koin tiap hari lu ngelakuinnya.
+difficulty_earns_medium|Dapet 1 koin tiap hari lu ngelakuinnya.
+difficulty_earns_very_hard|Dapet 3 koin tiap hari lu ngelakuinnya.
+difficulty_easy|Gampang
+difficulty_hard|Keras
+difficulty_label|Kesulitan
+difficulty_medium|Sedang
+difficulty_very_hard|Keras banget
+edit_title|Edit Kebiasaan
+empty_title|Kagak ada kebiasaan yang dibuat
+entry_add|Tambahin entri
+every_day|Tiap hari
+every_month|Tiap bulan
+every_n_days|Setiap %d hari
+every_n_months|Setiap %d bulan
+every_n_weeks|Setiap %d minggu
+every_n_years|Setiap %d tahun
+every_week|Tiap minggu
+every_year|Tiap taun
+focus_calendar|Kalender
+focus_week|Minggu
+formula_hint|Kebiasaan direncanakan pada hari-hari di mana rumusnya benar. Variabel: days, weeks, months, years (sejak jadwal udah diatur), weekday (Senin 1 sampe Minggu 7), day, month, year, yearday, daysleft (tersisa di bulan) dan nth (yang kayak hari kerja di bulan). Operator: + - * / %, = != < > <= >=, and, or, not. Contoh: days % 3 = 0.
+formula_invalid|Rumus ini kagak bisa dibaca.
+goal_above_average|Di atas rata-rata gue
+goal_after|Setelah
+goal_and|dan
+goal_any|Apa aja
+goal_at_least|Paling kagak
+goal_at_most|Paling banyak
+goal_before|Sebelum
+goal_below_average|Dibawah rata-rata gue
+goal_between|Antara
+goal_earlier_than_average|Lebih awal dari rata-rata gue
+goal_later_than_average|Lebih lambat dari rata-rata gue
+icon_label|Ikon
+keep_editing|Terus ngedit
+habit_link_diary|Entri buku harian
+link_practices|Tautan ke
+link_practices_hint|Pilih apa yang ngecek kebiasaan ini: latihan yang udah selesai, atau hari yang lu tulis di Buku Harian.
+linked_practices_title|Praktek yang terkait
+load_more_button|Muat lebih banyak
+mixed_practice_label|Praktek campuran
+month_1|Januari %d
+month_10|Oktober %d
+month_11|November %d
+month_12|Desember %d
+month_2|Februari %d
+month_3|Maret %d
+month_4|April %d
+month_5|Mei %d
+month_6|Juni %d
+month_7|Juli %d
+month_8|Agustus %d
+month_9|September %d
+month_by_day|Di hari-hari
+month_by_weekday|Di hari kerja
+month_last_day|Hari terakhir bulan
+month_name_1|Januari
+month_name_10|Oktober
+month_name_11|November
+month_name_12|Desember
+month_name_2|Februari
+month_name_3|Maret
+month_name_4|April
+month_name_5|Mei
+month_name_6|Juni
+month_name_7|Juli
+month_name_8|Agustus
+month_name_9|September
+name_duplicate|Nama ini udah dipake.
+name_required|Masukin nama kebiasaan.
+new_button|+ Kebiasaan Baru
+new_title|Kebiasaan Baru
+question_add|Tambahin pertanyaan
+question_placeholder|Sebuah pertanyaan, misalnya Kapan gue mulai makan?
+questions_label|Tanyain kalo udah selesai
+reminder_label|Ingetin gue di
+reminder_off|Mati
+reminder_title|Waktunye buat jadi kebiasaan
+repeat_formula|Rumus
+repeat_none|Gak ada hari yang ditentuin
+routine_title|Jadwal & pengingat
+schedule_custom|Custom
+session_total_count|Jumlah total %d
+shop_add_button|Tambahin
+shop_add_title|Tambahin hadiah
+shop_balance_label|koin buat dibelanjain
+shop_borrow_label|Pinjem sampe
+shop_buy_button|Beli
+shop_buy_left|Koin yang ditinggalin setelahnya: %s
+shop_buy_title|Beli hadiah ini?
+shop_daily_claim|Klaim +%s
+shop_daily_claimed|Diklaim hari ini. Besok balik lagi.
+shop_daily_title|Hadiah harian
+shop_edit_title|Ganti hadiah
+shop_empty|Belom ada hadiah. Tambahin sesuatu yang lu suka dan kasih harga.
+shop_name_placeholder|Sesuatu yang lu nikmatin
+shop_price_label|Harga
+shop_rewards_title|Hadiah lu
+shop_stats_empty|Beli hadiah buat mulai riwayat pembelian lu.
+shop_stats_last|Terakhir dibeli: %s
+shop_stats_month|30 hari terakhir
+shop_stats_purchases|Pembelian
+shop_stats_spent|Koin abis
+shop_stats_title|Statistik pembelian
+shop_stats_week|7 hari terakhir
+shop_subtitle|Traktir diri lu sendiri dengan koin yang kebiasaan lu dapetin
+span_end|Akhir
+span_end_now|Berakhir sekarang
+span_goal_any|Panjang apa aja
+span_goal_longer|Lebih lama dari rata-rata gue
+span_goal_shorter|Lebih pendek dari rata-rata gue
+span_mode|Ukur dari awal sampe akhir
+span_running|lari
+span_start|Mulai
+statistics_title|Statistik
+stats_all_habits|Semua kebiasaan
+stats_answered|Dijawab
+stats_answers_title|Jawaban, 30 hari terakhir
+stats_average|Rata-rata
+stats_best_hold|Pegangan terbaik
+stats_best_streak|Rekor terbaik
+stats_current_streak|Streak saat ini
+stats_daily_completions|Penyelesaian harian
+stats_day_plural|%d hari
+stats_day_singular|%d hari
+stats_ended|Berakhir
+stats_last_30_days|30 hari terakhir
+stats_longest|Paling panjang
+stats_metric_trends|Pengukuran, 30 hari terakhir
+stats_mood_average|Suasana hati rata-rata
+stats_mood_checkins|Check-in
+stats_mood_title|Suasana hati setelah latihan
+stats_no_rounds_month|Gak ada putaran di bulan terakhir
+stats_no_rounds_week|Gak ada babak di minggu terakhir
+stats_on_target|Di target
+stats_point_off_target|off target: %s
+stats_point_on_target|di target: %s
+stats_practice_time|Waktu latihan
+stats_spans_title|Rentang, 30 hari terakhir
+stats_started|Dimulai
+stats_time_range|Paling awal - paling baru
+stats_total|Total
+stats_total_hold|Pegangan total
+stats_weekday_pattern|Pola hari kerja
+stats_wim_hof_hold_rounds|Wim Hof nahan putaran
+tracking_check|Tandain harinye
+tracking_count|Hitung sampe %d
+tracking_hint|Praktek dan hitungan yang terkait
+tracking_span|Mulai sampe akhir
+tracking_title|Pilihan pelacakan
+unit_hours|h
+unit_minutes|m
+unsaved_message|Simpan perubahan lu ke kebiasaan ini sebelum pergi?
+unsaved_title|Perubahan yang kagak disimpan
+week_fifth|Kelima
+week_first|Pertama
+week_fourth|Keempat
+week_last|Terakhir
+week_of_month_label|Minggu bulan
+week_second|Kedua
+week_third|Ketiga
+deactivated_hint|Seret kebiasaan di sini biar kagak aktif, atau masukin ke kebiasaan lu biar aktif lagi.
+done_count_label|%d / %d kebiasaan udah selesai
+guide_coins|Setiap kebiasaan yang lu selesaikan bakal dapetin koin, dan yang lebih sulit bakal dapetin lebih banyak. Ketuk tokonya buat ngeluarin duit buat hadiah yang lu pilih sendiri!
+guide_meditation_edit|Di Edit, lu bisa ganti nama, ikon, warna, dan jadwal, tautan praktek, dan milih apa yang mau dilacak: hitungan, rentang dari awal ke akhir, atau pertanyaan.
+guide_meditation_session_data|Pas lu selesai latihan yang terkait, harinya ngisi dengan sendirinya. Pencet hari yang penuh kapan aja buat ngeliat sesi dan jawabannya.
+guide_meditation_statistics|Statistik nunjukin gimane lu tumbuh: garis lu, 30 hari terakhir lu, dan apa jawaban, rentang dan praktek lu.
+guide_meditation_views|Ini ngebuka sejarah kebiasaan, minggu demi minggu atau sebagai kalender, jadi lu bisa ngeliat ke belakang dan ngisi hari apa aja.
+guide_overview_grid|Setiap lingkaran adalah sehari. Pencet itu buat ngecek hari libur, atau buat ngitung, jawab pertanyaan, atau mulai dan mengakhiri rentang waktu. Pencet kebiasaan buat lebih lanjut, atau seret buat ngurutin ulang atau pindahin ke Nonaktif.
+guide_overview_progress|Di sini gue ngitung kebiasaan hari ini dan berapa banyak yang udah lu lakuin. Liat barnya penuh pas lu pergi!
+inactive_section|Kebiasaan kagak aktif (%d)
+shop_button|Belanja
+today|Hari ini
+no_sessions|Kagak ada sesi
+practice_home_repetitions|%d reps
+profile_progress_title|Kegiatan
+results_metric_seconds|%ds
+results_rounds|%d putaran
+review_count|Hitung
+reward_icon_bubble_tea|Teh gelembung
+reward_icon_candle|Lilin spa
+reward_icon_chocolate|Coklat batangan
+stats_hourly_title|Kegiatan berdasarkan jam
+stats_hourly_empty|Gak ada waktu lokal yang direkam dalam 30 hari terakhir.
+reward_icon_coffee|Kopi / kafein
+reward_icon_energy_drink|Minuman energi
+reward_icon_soda|Soda
+round_number_label|Bulat %d
+save_button|Simpan
+session_count_plural|%d sesi
+session_count_singular|%d sesi
+session_resize_button|Ubah ukuran
+skip_button|Lewati
+statistics_day_offset_label|%dd
+statistics_now_label|Sekarang
+sun_salutation_seconds_per_breath|%d s / napas
+tab_habits|Kebiasaan
+toggle_off|OFF
+toggle_on|ON
+results_write_failed|Gak bisa nyimpen perubahan. Tolong coba lagi.
+links_unavailable|Kegiatan yang terkait kagak tersedia
+records_unavailable|Catatan kebiasaan kagak tersedia
+practice_start_button|Mulai Latihan
+tutorial_step_progress|Langkah %d dari %d
+entity_profile|Profil entitas
+entity_unavailable|Entitas kagak tersedia.
+entity_open_failed|Gak bisa buka profil Entitas.
+sync_unavailable|Sinkronisasi kebiasaan kagak tersedia
+start_failed|Gak bisa mulai kebiasaan.
+stats_trend_keyboard|Pake ←/→ buat titik dan ↑/↓ buat pengukuran.
+default_reading_name|Baca
+default_walking_name|Jalan kaki
+default_water_name|Minum air putih
+default_stretching_name|Peregangan
+resize_habit_column|Ubah ukuran kolom kebiasaan

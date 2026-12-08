@@ -1,0 +1,314 @@
+guide_title|Titouroù
+back_button|En-dro
+next_button|Da heul
+done_button|Echu
+overview_title|Gwelet dre vras
+today_label|Hiziv
+shop_title|Stal
+add_habit|Ouzhpennañ kustum
+name_label|Anv
+diff_easy|Aes
+diff_medium|Etre
+diff_hard|Diaes
+diff_very_hard|Diaes-tre
+kind_count|Kont
+kind_yes_no|Ya pe nann
+goal_label|Mat pa
+goal_invalid|Lakaat ur pal reizh. Implijit eurvezhioù:munutennoù evit an amzerioù hag an hirder.
+streak_label|Streak
+last_30_days|30 devezh diwezhañ
+deactivate_button|Diweredekaat
+activate_button|Gweredekaat
+rewards_title|Goproù
+price_label|Priz
+buy_button|Prenañ
+claim_button|Goulenn
+claimed_label|Goulennet
+kind_label|Dous
+add_button|Ouzhpennañ
+language_label|Yezh
+cancel_button|Nullañ
+clear_button|Sklaer
+close_button|Serriñ
+delete_button|Dilemel
+discard_button|Dilemel
+exercise_astral_projection|Raktresadur astral
+exercise_meditation|Prederiañ
+exercise_patterns|Patromoù analañ
+exercise_sun_salutation|Salud an Heol
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Anal Wim Hof
+exercise_workout|Embregerezh 7 munutenn
+answer_as|Respont evel
+answer_no|Nann
+answer_number|Niver
+answer_text|Testenn
+answer_time|Amzer
+answer_yes|Ya
+answer_yes_no|Ya pe nann
+change_coins|Pezhioù moneiz : %s » %s
+change_color|Cheñchet eo bet al liv
+change_created|Krouet
+change_deleted|Diverket
+change_description|Kemmet eo bet an deskrivadur
+change_difficulty|Diaester : %s » %s
+change_icon|Cheñchet eo bet an arlun
+change_name|Adanvet : %s » %s
+change_paused|Paouezet
+change_practices|Cheñchet eo bet ar pratikoù liammet
+change_question_added|Goulenn ouzhpennet : %s
+change_question_answer|%s: respont evel %s » %s
+change_question_goal|%s: mat pa %s » %s
+change_question_removed|Goulenn tennet : %s
+change_question_words|Goulenn adskrivet : %s » %s
+change_reminder|Soñj : %s » %s
+change_resumed|Adkregiñ
+change_schedule|Cheñchet eo bet an deiziataer
+change_span_goal|Spont mat pa vez %s » %s
+change_tracking|Heuliañ : %s » %s
+changes_title|Kemmoù
+coins_per_occurrence|Pezhioù moneiz dre zarvoud
+coins_signed_hint|Ar gwerzhioù negativel a ziverk ar pezhioù moneiz ; 0 ne ro hini ebet.
+color_label|Liv
+counter_mode|Mod kontañ
+counter_target|Pal pemdeziek
+create_button|Krouiñ kustumoù
+custom_coins|Pezhioù moneiz personelaet
+day_entries|Enskrivadurioù
+day_fri|Gwener
+day_mon|Lun
+day_sat|Sadorn
+day_sun|Heol
+day_thu|Yaou
+day_total_count_suffix| / hollad %d
+day_tue|Meurzh
+day_wed|Merc'her
+default_exercise_description|Echuiñ an embregerezh 7 munutenn.
+default_exercise_name|Labour
+default_meditation_description|Amzeroù analañ ha prederiañ.
+default_meditation_name|Prederiañ
+default_name_format|Kustum %d
+default_yoga_description|Pleustradegoù yoga.
+default_yoga_name|Yoga
+delete_habit_button|Dilemel ar boaz
+delete_message|Dilemel ar boaz-mañ ? Ne c'haller ket distreiñ.
+delete_title|Dilemel ar c'hiz?
+description_label|Deskrivadur (dibar)
+details_title|Munudoù
+difficulty_earns_easy|Gounit a ra 1⁄2 moneiz bep deiz ma rit.
+difficulty_earns_hard|Gounit a ra 2 skoed bep deiz ma rit.
+difficulty_earns_medium|Gounit a ra 1 moneiz bep deiz ma rit.
+difficulty_earns_very_hard|Gounit a ra 3 moneiz bep deiz ma rit.
+difficulty_easy|Aes
+difficulty_hard|Diaes
+difficulty_label|Diaester
+difficulty_medium|Etre
+difficulty_very_hard|Diaes-tre
+edit_title|Kemmañ ar boaz
+empty_title|N'eus bet krouet kustum ebet
+entry_add|Ouzhpennañ an enskrivadur
+every_day|Bemdez
+every_month|Bep miz
+every_n_days|Bep %d devezh
+every_n_months|Bep %d miz
+every_n_weeks|Bep %d sizhun
+every_n_years|Bep %d bloaz
+every_week|Bep sizhun
+every_year|Bep bloaz
+focus_calendar|Deiziataer
+focus_week|Sizhun
+formula_hint|Ar c'hiz a zo raktreset d'an deizioù ma vez gwir ar formulenn. Argemmennoù : days, weeks, months, years (abaoe m'eo bet lakaet an amzer-da-zont), weekday (al Lun 1 betek ar Sul 7), day, month, year, yearday, daysleft (a chom er miz) ha nth (a zo evel deiz-sizhun er miz). Obererien : + - * / %, = != < > <= >=, and, or, not. Skouer : days % 3 = 0.
+formula_invalid|N'haller ket lenn ar formulenn-mañ.
+goal_above_average|A-us d'am c'hementad
+goal_after|Goude
+goal_and|ha
+goal_any|Ne vern
+goal_at_least|Da nebeutañ
+goal_at_most|D'ar muiañ
+goal_before|A-raok
+goal_below_average|Dindan ma c'hementad
+goal_between|Etre
+goal_earlier_than_average|Abretoc'h eget ma c'hementad
+goal_later_than_average|Diwezhatoc'h eget ma c'hementad
+icon_label|Arlun
+keep_editing|Kenderc'hel da gemmañ
+habit_link_diary|Enskrivadur en deizlevr
+link_practices|Liamm da
+link_practices_hint|Dibabit ar pezh a vir ouzh ar c'hiz-se : ur pratik echu, pe un devezh a skrivit en Deiziataer.
+linked_practices_title|Ar pratikoù liammet
+load_more_button|Kargañ muioc'h
+mixed_practice_label|Praktik kemmesk
+month_1|Genver %d
+month_10|Here %d
+month_11|Gwengolo %d
+month_12|Du %d
+month_2|C'hwevrer %d
+month_3|Meurzh %d
+month_4|Ebrel %d
+month_5|Mae %d
+month_6|Mezheven %d
+month_7|Gouere %d
+month_8|Eost %d
+month_9|Gwengolo %d
+month_by_day|War an deizioù
+month_by_weekday|En un devezh labour
+month_last_day|Devez diwezhañ ar miz
+month_name_1|Genver
+month_name_10|Here
+month_name_11|Gwengolo
+month_name_12|Du
+month_name_2|C'hwevrer
+month_name_3|Meurzh
+month_name_4|Ebrel
+month_name_5|Mae
+month_name_6|Mezheven
+month_name_7|Gouere
+month_name_8|Eost
+month_name_9|Gwengolo
+name_duplicate|Implijet e vez an anv-mañ dija.
+name_required|Lakait un anv kustum.
+new_button|+ Kustum nevez
+new_title|Kustum nevez
+question_add|Ouzhpennañ ur goulenn
+question_placeholder|Ur goulenn, da sk. Pegoulz em eus kroget da zebriñ?
+questions_label|Goulenn pa vo echu
+reminder_label|Lakait ac'hanon da soñjal e
+reminder_off|Diweredekaet
+reminder_title|Amzer evit ur boaz
+repeat_formula|Formulenn
+repeat_none|Deizioù termenet ebet
+routine_title|Deiziataer & soñj
+schedule_custom|Personelaet
+session_total_count|Niver hollek %d
+shop_add_button|Ouzhpennañ
+shop_add_title|Ouzhpennañ ur gopr
+shop_balance_label|pezhioù moneiz da gas
+shop_borrow_label|Amprestañ betek
+shop_buy_button|Prenañ
+shop_buy_left|Pezhioù moneiz chomet goude : %s
+shop_buy_title|Prenañ ar gopr-mañ ?
+shop_daily_claim|Goulenn +%s
+shop_daily_claimed|Goulennet hiziv. Deuit en-dro warc'hoazh.
+shop_daily_title|Gopr pemdeziek
+shop_edit_title|Cheñch ar gopr
+shop_empty|Gopr ebet c'hoazh. Ouzhpennit un dra bennak a blij deoc'h ha roit ur priz dezhañ.
+shop_name_placeholder|Un dra bennak a blij deoc'h
+shop_price_label|Priz
+shop_rewards_title|Ho goproù
+shop_stats_empty|Prenit ur gopr evit kregiñ gant ho istor prenañ.
+shop_stats_last|Prenet diwezhañ : %s
+shop_stats_month|30 devezh diwezhañ
+shop_stats_purchases|Prenadennoù
+shop_stats_spent|Pezhioù moneiz dispignet
+shop_stats_title|Stadegoù prenañ
+shop_stats_week|7 devezh diwezhañ
+shop_subtitle|Treiñ ac'hanoc'h gant ar pezhioù moneiz a c'hounez ho kustumoù
+span_end|Fin
+span_end_now|Echu bremañ
+span_goal_any|Ne vern pe hirder
+span_goal_longer|Hiroc'h eget ma c'hementad
+span_goal_shorter|Berroc'h eget ma c'hementad
+span_mode|Muzuliañ penn-kentañ betek dibenn
+span_running|o redek
+span_start|Kregiñ
+statistics_title|Stadegoù
+stats_all_habits|An holl boazioù
+stats_answered|Respontet
+stats_answers_title|Respontoù, 30 devezh diwezhañ
+stats_average|Keitat
+stats_best_hold|Gwellañ dalc'h
+stats_best_streak|Gwellañ heuliad
+stats_current_streak|Heuliad bremañ
+stats_daily_completions|Echuiñ pemdeziek
+stats_day_plural|%d devezh
+stats_day_singular|%d devezh
+stats_ended|Echu
+stats_last_30_days|30 devezh diwezhañ
+stats_longest|An hirañ
+stats_metric_trends|Muzulioù, 30 devezh diwezhañ
+stats_mood_average|Emzalc'h keitat
+stats_mood_checkins|Enskrivadurioù
+stats_mood_title|An aergelc'h goude ar pratikoù
+stats_no_rounds_month|Tro ebet e-kerzh ar miz diwezhañ
+stats_no_rounds_week|Tro ebet e-kerzh ar sizhun dremenet
+stats_on_target|War ar pal
+stats_point_off_target|diouzh ar pal : %s
+stats_point_on_target|war ar pal : %s
+stats_practice_time|Amzer pleustriñ
+stats_spans_title|Padelezh, 30 devezh diwezhañ
+stats_started|Kroget
+stats_time_range|Kentañ - diwezhañ
+stats_total|En holl
+stats_total_hold|Dalc'h hollek
+stats_weekday_pattern|Patrom an deizioù-sizhun
+stats_wim_hof_hold_rounds|Wim Hof a zalc'h troioù
+tracking_check|Merkañ an deiz
+tracking_count|Kontañ betek %d
+tracking_hint|Pratikoù ha kontoù liammet
+tracking_span|Kregiñ betek fin
+tracking_title|Dibarzhioù heuliañ
+unit_hours|h
+unit_minutes|m
+unsaved_message|Enrollañ ho kemmoù d'ar boaz-mañ a-raok mont kuit ?
+unsaved_title|Kemmoù nann-enrollet
+week_fifth|Pempvet
+week_first|Da gentañ
+week_fourth|Pevare
+week_last|Diwezhañ
+week_of_month_label|Sizhun ar miz
+week_second|Eil
+week_third|Trede
+deactivated_hint|Riklañ ur boaz amañ evit e lakaat da vezañ diweredekaet, pe war-zu ho kustumoù evit e lakaat da vezañ oberiant en-dro.
+done_count_label|%d / %d boazioù graet
+guide_coins|Pep kustum a vez graet ganeoc'h a c'hounez moneiz deoc'h, hag ar re diaesoc'h a c'hounez muioc'h. Klikit war ar stal evit o dispign war ar goproù a zibabit hoc'h-unan !
+guide_meditation_edit|E-barzh Kemmañ e c'hallit cheñch an anv, an arlun, al liv hag an deiziataer, liammañ ar pratikoù, ha dibab ar pezh a rankit heuliañ : ur c'hont, ur prantad eus ar penn-kentañ d'ar fin, pe goulennoù.
+guide_meditation_session_data|Pa vez echuet gant ur pratik liammet e vez leuniet e devezh e-unan. Pouezit war un devezh leun e kement mare evit gwelet e abadennoù hag e respontoù.
+guide_meditation_statistics|Diskouez a ra ar stadegoù penaos emaoc'h o kreskiñ : ho taolioù-arnod, ho 30 devezh diwezhañ, ha petra eo ho respontoù, ho prantadoù hag ho pratikoù.
+guide_meditation_views|Gant-se e vez digoret istor ar c'hiz, sizhun dre sizhun pe evel un deiziadur, evit ma c'hellit sellet en-dro ha leuniañ un deiz bennak.
+guide_overview_grid|Pep kelc'h a zo un deiz. Pouezit warni evit gwiriañ an devezh labour, pe evit kontañ, respont da c'houlennoù, pe kregiñ ha termeniñ ur prantad. Pouezit war ur c'hiz evit gouzout hiroc'h, pe riklit anezhañ evit e adreizhañ pe e zilec'hiañ da Dioberiant.
+guide_overview_progress|Amañ e ran kont eus ar boazioù hiziv ha pegen niverus hoc'h eus graet. Sellit ouzh ar bar o leuniañ e-keit ma'z it !
+inactive_section|Kustumoù diweredekaet (%d)
+shop_button|Stal
+today|Hiziv
+no_sessions|Emvod ebet
+practice_home_repetitions|%d adlavarennoù
+profile_progress_title|Obererezh
+results_metric_seconds|%ds
+results_rounds|%d troioù
+review_count|Kont
+reward_icon_bubble_tea|Te gant boulloù
+reward_icon_candle|Goulaouenn spa
+reward_icon_chocolate|Barrenn chokolad
+stats_hourly_title|Obererezh dre eurvezh
+stats_hourly_empty|N'eus bet enrollet eur lec'hel ebet e-kerzh an 30 devezh diwezhañ.
+reward_icon_coffee|Kafe / kafein
+reward_icon_energy_drink|Evaj energiezh
+reward_icon_soda|Soda
+round_number_label|Tro %d
+save_button|Enrollañ
+session_count_plural|%d abadennoù
+session_count_singular|%d dalc'h
+session_resize_button|Adkempenn ment
+skip_button|Dilemel
+statistics_day_offset_label|%dd
+statistics_now_label|Bremañ
+sun_salutation_seconds_per_breath|%d s / breath
+tab_habits|Kustumoù
+toggle_off|OFF
+toggle_on|WAR
+results_write_failed|N'haller ket enrollañ ar c'hemmoù. Klaskit en-dro mar plij.
+links_unavailable|N'eo ket hegerz an obererezhioù liammet
+records_unavailable|N'eus ket tu da gaout an enrolladennoù kustumoù
+practice_start_button|Kregiñ gant ar pratikoù
+tutorial_step_progress|Pazenn %d eus %d
+entity_profile|Profil an ensavadurioù
+entity_unavailable|N'eo ket hegerz an entite.
+entity_open_failed|N'haller ket digeriñ ar profil Entite.
+sync_unavailable|Sinkronelaat ar c'hiz n'eo ket hegerz
+start_failed|N'haller ket kregiñ gant ar boazioù.
+stats_trend_keyboard|Implijit ←/→ evit ar poentoù ha ↑/↓ evit ar muzulioù.
+default_reading_name|Lenn
+default_walking_name|Kerzhout
+default_water_name|Evañ dour
+default_stretching_name|Astenn
+resize_habit_column|Admentañ ar bann kustumoù

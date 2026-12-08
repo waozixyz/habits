@@ -1,0 +1,314 @@
+guide_title|Гид
+back_button|Каялла
+next_button|Малалла
+done_button|Пулнӑ
+overview_title|Пӗтӗмлетӳ
+today_label|Паян
+shop_title|Лавкка
+add_habit|Хӑнӑхӑва хушӑр
+name_label|Ят
+diff_easy|Ҫӑмӑл
+diff_medium|Вӑтам
+diff_hard|Хытӑ
+diff_very_hard|Питӗ йывӑр
+kind_count|Граф
+kind_yes_no|Ҫапла е ҫук
+goal_label|Лайӑх чухне
+goal_invalid|Тӗрӗс тӗллев лартӑр. Вӑхӑтсемпе тӑршшӗсем валли сехетсем:минутсемпе усӑ курӑр.
+streak_label|Стрик
+last_30_days|Юлашки 30 кун
+deactivate_button|Деактиваци
+activate_button|Активизаци
+rewards_title|Наградӑсем
+price_label|Хак
+buy_button|Туян
+claim_button|Претензи
+claimed_label|Ҫирӗплетнӗ
+kind_label|Ырӑ
+add_button|Хуш
+language_label|Чӗлхе
+cancel_button|Пӑрахӑҫла
+clear_button|Тасат
+close_button|Хуп
+delete_button|Пӗтер
+discard_button|Пӑрахӑр
+exercise_astral_projection|Астраллӑ проекци
+exercise_meditation|Медитаци
+exercise_patterns|Сывлӑш йӗркисем
+exercise_sun_salutation|Хӗвел саламӗ
+exercise_tai_chi|Тай-чи
+exercise_wim_hof|Вим Хоф Сывлӑш
+exercise_workout|7 минутлӑ тренировка
+answer_as|Ответить как
+answer_no|Ҫук
+answer_number|Номер
+answer_text|Текст
+answer_time|Вӑхӑт
+answer_yes|Ҫапла
+answer_yes_no|Ҫапла е ҫук
+change_coins|Укҫасем: %s » %s
+change_color|Тӗсӗ улшӑннӑ
+change_created|тунӑ
+change_deleted|Пӗтернӗ
+change_description|Описание изменен
+change_difficulty|Йывӑрлӑхӗ: %s » %s
+change_icon|Иконка улшӑннӑ
+change_name|Ятне улӑштарнӑ: %s » %s
+change_paused|Чарӑннӑ
+change_practices|Ҫыхӑннӑ практикӑсем улшӑннӑ
+change_question_added|Ыйту хушнӑ: %s
+change_question_answer|%s: ответ %s » %s
+change_question_goal|%s: лайӑх чухне %s » %s
+change_question_removed|Ыйтӑва кӑларса пӑрахнӑ: %s
+change_question_words|Ыйтӑва ҫӗнӗрен ҫырнӑ: %s » %s
+change_reminder|Аса илтеретпӗр: %s » %s
+change_resumed|Ҫӗнӗрен пуҫланӑ
+change_schedule|График улшӑннӑ
+change_span_goal|%s » %s чухне лайӑх сарӑлать
+change_tracking|Сӑнаса тӑрасси: %s » %s
+changes_title|Улшӑнусем
+coins_per_occurrence|Пӗр пулӑмшӑн укҫа
+coins_signed_hint|Отрицательнӑй хаксем укҫасене кӑларса пӑрахаҫҫӗ; 0 нимӗн те памасть.
+color_label|Тӗс
+counter_mode|Счетчик режимӗ
+counter_target|Кулленхи тӗллев
+create_button|Хӑнӑху йӗркеле
+custom_coins|Ятарлӑ укҫа
+day_entries|Ҫырусем
+day_fri|эрнекун
+day_mon|пон
+day_sat|Сб
+day_sun|Хӗвел
+day_thu|Кӗҫнерникун
+day_total_count_suffix| / пурӗ %d
+day_tue|Вт
+day_wed|юн
+default_exercise_description|7 минутлӑх тренировкӑна вӗҫлӗр.
+default_exercise_name|Хӑнӑхтару
+default_meditation_description|Сывлӑш тата медитаци сеансӗсем.
+default_meditation_name|Медитаци
+default_name_format|Йӑла %d
+default_yoga_description|Йога практикин сеансӗсем.
+default_yoga_name|Йога
+delete_habit_button|Йӑлана пӗтерме
+delete_message|Ҫак йӑлана пӗтермелле-и? Ҫакна каялла тавӑрма ҫук.
+delete_title|Йӑлана пӗтермелле-и?
+description_label|Описание (опционально)
+details_title|Тӗплӗнрех
+difficulty_earns_easy|Кашни кун 1⁄2 укҫа ӗҫлесе илетӗн.
+difficulty_earns_hard|Кашни кун 2 укҫа ӗҫлесе илетӗн.
+difficulty_earns_medium|Кашни кун 1 укҫа ӗҫлесе илетӗн.
+difficulty_earns_very_hard|Кашни кун 3 укҫа ӗҫлесе илетӗн.
+difficulty_easy|Ҫӑмӑл
+difficulty_hard|Хытӑ
+difficulty_label|Йывӑрлӑх
+difficulty_medium|Вӑтам
+difficulty_very_hard|Питӗ йывӑр
+edit_title|Тӳрлетӳ йӑли
+empty_title|Йӑлана кӗмен
+entry_add|Ҫырӑва хуш
+every_day|Кашни кун
+every_month|Кашни уйӑхра
+every_n_days|Кашни %d кун
+every_n_months|Кашни %d уйӑхра
+every_n_weeks|Кашни %d эрнере
+every_n_years|Кашни %d ҫулта
+every_week|Кашни эрнере
+every_year|Кашни ҫулах
+focus_calendar|Календарь
+focus_week|Эрне
+formula_hint|Йӑлана формула тӗрӗс пулнӑ кунсенче палӑртнӑ. Улшӑнакансем: days, weeks, months, years (график лартнӑранпа), weekday (1-мӗш тунтикунран пуҫласа 7-мӗш вырсарникунччен), day, month, year, yearday, daysleft (уйӑхра юлнӑ) тата nth (уйӑхра ҫавӑн пек ӗҫ кунӗ). Операторсем: + - * / %, = != < > <= >=, and, or, not. Тӗслӗх: days % 3 = 0.
+formula_invalid|Ку формулӑна вулама май ҫук.
+goal_above_average|Манӑн вӑтамран ҫӳлерех
+goal_after|Хыҫҫӑн
+goal_and|тата
+goal_any|Кирек мӗнле
+goal_at_least|Сахалтан та
+goal_at_most|Чи нумаййи
+goal_before|Унччен
+goal_below_average|Манӑн вӑтамран каярах
+goal_between|хушшинче
+goal_earlier_than_average|Манӑн вӑтамран маларах
+goal_later_than_average|Манӑн вӑтамран каярах
+icon_label|Иконка
+keep_editing|Тӳрлетсе пырӑр
+habit_link_diary|Дневник ҫырӑвӗ
+link_practices|Ссылка на
+link_practices_hint|Ҫак йӑлана мӗн сирсе янине суйласа илӗр: туса пӗтернӗ практика е кун ҫинчен ҫырнӑ кун.
+linked_practices_title|Ҫыхӑннӑ практикӑсем
+load_more_button|Ытларах ҫырӑр
+mixed_practice_label|Хутӑш практика
+month_1|Январь %d
+month_10|Октябрь %d
+month_11|Ноябрь %d
+month_12|Декабрь %d
+month_2|Февраль %d
+month_3|Март %d
+month_4|Апрель %d
+month_5|Май %d
+month_6|Июнь %d
+month_7|Юпа уйӑхӗ %d
+month_8|Август %d
+month_9|Сентябрь %d
+month_by_day|Кунсенче
+month_by_weekday|Ӗҫ кунӗ
+month_last_day|Уйӑхӑн юлашки кунӗ
+month_name_1|Январь
+month_name_10|Октябрь
+month_name_11|Ноябрь
+month_name_12|декабрь
+month_name_2|февраль
+month_name_3|Март
+month_name_4|Апрель
+month_name_5|Май
+month_name_6|Июнь
+month_name_7|Июль
+month_name_8|Август
+month_name_9|Сентябрь
+name_duplicate|Ку ятпа усӑ кураҫҫӗ ӗнтӗ.
+name_required|Йӑла ятне кӗртӗр.
+new_button|+ Ҫӗнӗ йӑла
+new_title|Ҫӗнӗ йӑла
+question_add|Ыйту хушӑр
+question_placeholder|Ыйту, т. е. Эпӗ хӑҫан ҫиме пуҫларӑм?
+questions_label|Пӗтерсен ыйтӑр
+reminder_label|Аса илтерӗр мана
+reminder_off|Ҫук
+reminder_title|Хӑнӑхма вӑхӑт
+repeat_formula|Формула
+repeat_none|Палӑртнӑ кунсем ҫук
+routine_title|Расписание тата аса илтерӳ
+schedule_custom|Ятарлӑ
+session_total_count|Пӗтӗмӗшле шут %d
+shop_add_button|Хуш
+shop_add_title|Награда хушӑр
+shop_balance_label|укҫа тӑкаклама
+shop_borrow_label|таран кивҫен илӗр
+shop_buy_button|Туян
+shop_buy_left|Кайран юлнӑ укҫасем: %s
+shop_buy_title|Ҫак наградӑна туянмалла-и?
+shop_daily_claim|Претензи +%s
+shop_daily_claimed|Паян ыйтнӑ. Ыран таврӑнӑр.
+shop_daily_title|Кулленхи награда
+shop_edit_title|Улшӑну награди
+shop_empty|Хальлӗхе наградӑсем ҫук-ха. Хӑвӑра килӗшекен япалана хушӑр та ӑна хак парӑр.
+shop_name_placeholder|Мӗн те пулин эсир юрататӑр
+shop_price_label|Хак
+shop_rewards_title|Сирӗн наградӑсем
+shop_stats_empty|Туяну историне пуҫлама награда туянӑр.
+shop_stats_last|Юлашки хут туяннӑ: %s
+shop_stats_month|Юлашки 30 кун
+shop_stats_purchases|Туяннисем
+shop_stats_spent|Укҫасем тӑкакланӑ
+shop_stats_title|Туяну статистики
+shop_stats_week|Юлашки 7 кун
+shop_subtitle|Хӑвӑрӑн йӑласем ӗҫлесе илнӗ укҫапа хӑвӑра хӑналанӑр
+span_end|Вӗҫӗ
+span_end_now|Халех вӗҫ
+span_goal_any|Кирек мӗнле тӑршшӗ те
+span_goal_longer|Манӑн вӑтамран вӑрӑмрах
+span_goal_shorter|Манӑн вӑтамран кӗскерех
+span_mode|Пуҫламӑшӗнчен вӗҫне ҫитиччен виҫе
+span_running|чупать
+span_start|Пуҫламӑш
+statistics_title|Статистика
+stats_all_habits|Пур йӑла та
+stats_answered|Хуравланӑ
+stats_answers_title|Хуравсем, юлашки 30 кун
+stats_average|Вӑтам
+stats_best_hold|Чи лайӑх тытса тӑма
+stats_best_streak|Чи лайӑх йӗр
+stats_current_streak|Хальхи йӗр
+stats_daily_completions|Кулленхи ӗҫсем
+stats_day_plural|%d кун
+stats_day_singular|%d кун
+stats_ended|Пӗтнӗ
+stats_last_30_days|Юлашки 30 кун
+stats_longest|Чи вӑрӑмми
+stats_metric_trends|Виҫевсем, юлашки 30 кун
+stats_mood_average|Вӑтам кӑмӑл-туйӑм
+stats_mood_checkins|Регистрацисем
+stats_mood_title|Практика хыҫҫӑнхи кӑмӑл-туйӑм
+stats_no_rounds_month|Юлашки уйӑхра нимӗнле тур та пулман
+stats_no_rounds_week|Юлашки эрнере турсем пулман
+stats_on_target|Тӗллев ҫинче
+stats_point_off_target|тӗллевсӗр: %s
+stats_point_on_target|тӗллев ҫинче: %s
+stats_practice_time|Практика вӑхӑчӗ
+stats_spans_title|Вӑхӑтсем, юлашки 30 кун
+stats_started|Пуҫланнӑ
+stats_time_range|Чи малтанхи - юлашки
+stats_total|Пурӗ
+stats_total_hold|Пӗтӗмӗшле тытса тӑни
+stats_weekday_pattern|Эрнекунхи йӗрке
+stats_wim_hof_hold_rounds|Вим Хоф раундсем тытать
+tracking_check|Куна паллӑ тӑвӑр
+tracking_count|%d таран шутла
+tracking_hint|Ҫыхӑннӑ практикӑсемпе шутлавсем
+tracking_span|Пуҫламӑшӗнчен вӗҫне ҫитиччен
+tracking_title|Сӑнав опцийӗсем
+unit_hours|h
+unit_minutes|м
+unsaved_message|Ҫак йӑлана улӑштарнӑ чухне хӑвӑрӑн улшӑнусене упраса хӑварӑр-и?
+unsaved_title|Упранман улшӑнусем
+week_fifth|Пиллӗкмӗш
+week_first|Пӗрремӗш
+week_fourth|Тӑваттӑмӗш
+week_last|Юлашки
+week_of_month_label|Уйӑх эрни
+week_second|Иккӗмӗш
+week_third|Виҫҫӗмӗш
+deactivated_hint|Кунта йӑлана сӗтӗрсе кӑларӑр, ӑна ӗҫлеме пӑрахӑр, е ӑна каллех ӗҫлеттерме хӑвӑрӑн йӑласене кӗртӗр.
+done_count_label|%d / %d йӑласем тунӑ
+guide_coins|Эсир пурнӑҫланӑ кашни йӑла сире укҫа ӗҫлесе илет, йывӑртараххисем вара ытларах ӗҫлесе илеҫҫӗ. Хӑвӑр суйласа илнӗ наградӑсем ҫине тӑкаклама лавккана пусӑр!
+guide_meditation_edit|Тӳрлетӳре эсир ят, значок, тӗс тата график улӑштарма, практикӑсене ҫыхӑнтарма тата мӗн сӑнаса тӑмаллине суйласа илме пултаратӑр: шут, пуҫламӑшӗнчен вӗҫне ҫитичченхи тапхӑр е ыйтусем.
+guide_meditation_session_data|Ҫыхӑннӑ практикӑна пӗтерсен, унӑн кунӗ хӑй тӗллӗнех тулать. Унӑн сеансӗсемпе хуравӗсене курма кирек хӑҫан та тулли кун ҫине пусӑр.
+guide_meditation_statistics|Статистика эсир мӗнле ӳснине кӑтартать: сирӗн йӗрсем, юлашки 30 кун тата сирӗн хуравсем, тапхӑрсем тата практикӑсем мӗн чухлӗ хушӑнаҫҫӗ.
+guide_meditation_views|Ку йӑла историне уҫать, эрне хыҫҫӑн эрне е календарь пек, ҫапла вара эсир каялла ҫаврӑнса пӑхма тата кирек хӑш куна та тултарма пултаратӑр.
+guide_overview_grid|Кашни ҫаврашка пӗр кун. Ӑна канмалли куна тӗрӗслеме е шутлама, ыйтусем ҫине хуравлама е тапхӑр пуҫлама тата вӗҫлеме пусӑр. Ытларах пӗлес тесен, йӑлана пусӑр е ӑна ҫӗнӗрен йӗркелеме е «Ӗҫлеменни» ҫине куҫарма сӗтӗрсе илӗр.
+guide_overview_progress|Кунта эпӗ паянхи йӑласене тата эсир мӗн чухлӗ тунине шутлатӑп. Эсир кайнӑ май бар тулнине сӑнаса тӑрӑр!
+inactive_section|Ӗҫлемен йӑласем (%d)
+shop_button|Лавкка
+today|Паян
+no_sessions|Сеанссем ҫук
+practice_home_repetitions|%d репс
+profile_progress_title|Ӗҫ
+results_metric_seconds|%ds
+results_rounds|%d турсем
+review_count|Граф
+reward_icon_bubble_tea|Хӑмпӑллӑ чей
+reward_icon_candle|Спа-ҫурта
+reward_icon_chocolate|Шоколад татӑкӗ
+stats_hourly_title|Ӗҫ-хӗл сехет тӑрӑх
+stats_hourly_empty|Юлашки 30 кун хушшинче вырӑнти вӑхӑта ҫырса хуман.
+reward_icon_coffee|Кофе / кофеин
+reward_icon_energy_drink|Энергетикӑллӑ напиток
+reward_icon_soda|Сода
+round_number_label|Ҫаврашка %d
+save_button|Упра
+session_count_plural|%d сеанссем
+session_count_singular|%d сеанс
+session_resize_button|Пысӑкӑшне улӑштармалла
+skip_button|Сиктерсе хӑвар
+statistics_day_offset_label|%dd
+statistics_now_label|Халӗ
+sun_salutation_seconds_per_breath|%d с / сывлӑш
+tab_habits|Хӑнӑхусем
+toggle_off|ОФФ
+toggle_on|ОН
+results_write_failed|Улшӑнусене упрама май килмерӗ. Тархасшӑн, тепӗр хут тытӑнса пӑхӑр.
+links_unavailable|Ҫыхӑннӑ ӗҫсем ҫук
+records_unavailable|Йӑла ҫырӑвӗсем ҫук
+practice_start_button|Практика пуҫла
+tutorial_step_progress|%d утӑмӗн %d утӑмӗ
+entity_profile|Субъект профилӗ
+entity_unavailable|Объект ҫук.
+entity_open_failed|Entity профильне уҫма май килмерӗ.
+sync_unavailable|Йӑла синхронизацийӗ ҫук
+start_failed|Йӑласене пуҫлама май килмерӗ.
+stats_trend_keyboard|Точкасем валли ←/→ тата виҫевсем валли ↑/↓ усӑ курӑр.
+default_reading_name|Вула
+default_walking_name|Ут
+default_water_name|Шыв ӗҫмелле
+default_stretching_name|Тӑсӑласси
+resize_habit_column|Йӑла колонкин калӑпӑшне улӑштармалла

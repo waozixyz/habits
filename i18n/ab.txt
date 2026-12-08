@@ -1,0 +1,314 @@
+guide_title|Амҩақәҵага
+back_button|Шьҭахьҟа
+next_button|Анаҩстәи
+done_button|Иҟаҵоуп
+overview_title|Ахҳәаа
+today_label|Иахьа
+shop_title|Адәқьан
+add_habit|Аҵас ацҵа
+name_label|Ахьӡ
+diff_easy|Имариоуп
+diff_medium|Абжьаратәи
+diff_hard|Ихьанҭоу
+diff_very_hard|Даара ихьанҭоуп
+kind_count|Аԥхьаӡара
+kind_yes_no|Ааи ма мап
+goal_label|Ибзиоуп
+goal_invalid|Иҭажәгал ииашоу ахықәкы. Аамҭеи аурақәеи рзы асааҭқәа: аминуҭқәа шәхы иашәырхәа.
+streak_label|Ацәаҳәа
+last_30_days|Аҵыхәтәантәи 30 мшы
+deactivate_button|Иаҿыхтәуп
+activate_button|Аус арура
+rewards_title|Аҳамҭақәа
+price_label|Ахә
+buy_button|Аахәара
+claim_button|Аҳәара
+claimed_label|Иаҳәо
+kind_label|Ахкы
+add_button|Ацҵара
+language_label|Абызшәа
+cancel_button|Аԥыхра
+clear_button|Ицқьоуп
+close_button|Иарктәуп
+delete_button|Аныхра
+discard_button|Иқәгатәуп
+exercise_astral_projection|Астралтә проециа
+exercise_meditation|Амедитациа
+exercise_patterns|Аԥсыԥлагара аԥҟарақәа
+exercise_sun_salutation|Амра аԥсшәаҳәара
+exercise_tai_chi|Таи Чи
+exercise_wim_hof|Вим Хоф Аԥсыԥлагара
+exercise_workout|7-минуҭтәи абаҩрҵәыра
+answer_as|Аҭак абас
+answer_no|Мап
+answer_number|Ахыԥхьаӡара
+answer_text|Атекст
+answer_time|Аамҭа
+answer_yes|Ааи
+answer_yes_no|Ааи ма мап
+change_coins|Аԥарақәа: %s » %s
+change_color|Аԥштәы ԥсахуп
+change_created|Иаԥҵоуп
+change_deleted|Ианыхуп
+change_description|Ахҳәаа ԥсахуп
+change_difficulty|Ауадаҩра: %s » %s
+change_icon|Адыргаҷа ԥсахуп
+change_name|Ахьӡ ԥсахуп: %s » %s
+change_paused|Ааҭгылара
+change_practices|Еидҳәалоу аԥышәақәа ԥсахуп
+change_question_added|Азҵаара ацҵоуп: %s
+change_question_answer|%s: аҭак %s » %s
+change_question_goal|%s: ибзиоуп %s » %s
+change_question_removed|Азҵаара аԥыхуп: %s
+change_question_words|Азҵаара ԥсахуп: %s » %s
+change_reminder|Агәаларшәара: %s » %s
+change_resumed|Еиҭалагоит
+change_schedule|Аграфик ԥсахуп
+change_span_goal|Ибзианы иаҵанакуеит %s » %s
+change_tracking|Ашьҭаҵара: %s » %s
+changes_title|Аԥсахрақәа
+coins_per_occurrence|Аԥарақәа хҭысцыԥхьаӡа
+coins_signed_hint|Негативтәи ахәқәа аԥарақәа рыхгара; 0 акгьы анаҭом.
+color_label|Аԥштәы
+counter_mode|Аԥхьаӡага режим
+counter_target|Есыҽнытәи ахықәкы
+create_button|Аҵас аԥҵара
+custom_coins|Аԥарақәа
+day_entries|Аҭагаларақәа
+day_fri|Ахәаша
+day_mon|Аҩаша
+day_sat|Саб
+day_sun|Амра
+day_thu|Ахаша
+day_total_count_suffix| / зегьы %d
+day_tue|Аҩаша
+day_wed|Аҩаша
+default_exercise_description|7 минуҭк рыла аҽазыҟаҵара хыркәшатәуп.
+default_exercise_name|Абаҩрҵәыра
+default_meditation_description|Аԥсыԥ агара, насгьы амедитациа аамҭақәа.
+default_meditation_name|Амедитациа
+default_name_format|Аҵас %d
+default_yoga_description|Аиога азыҟаҵарақәа.
+default_yoga_name|Аиога
+delete_habit_button|Аҵас аԥыхра
+delete_message|Ари аҟазшьа аԥыхра? Ари ԥсахра ауам.
+delete_title|Аҟазшьа аԥыхра?
+description_label|Ахҳәаа (иаҭахым)
+details_title|Ахәҭаҷқәа
+difficulty_earns_easy|Есыҽны 1⁄2 амонета уаҳауеит.
+difficulty_earns_hard|Есыҽны 2 ԥара урҳауеит.
+difficulty_earns_medium|Есыҽны 1 ԥара уаҳауеит.
+difficulty_earns_very_hard|Есыҽны 3 ԥара урҳауеит.
+difficulty_easy|Имариоуп
+difficulty_hard|Ихьанҭоу
+difficulty_label|Ауадаҩра
+difficulty_medium|Абжьаратәи
+difficulty_very_hard|Даара ихьанҭоуп
+edit_title|Аҵас аредакциа азутәуп
+empty_title|Ҵасқәак ҟаҵаӡам
+entry_add|Аҭагалара ацҵатәуп
+every_day|Есыҽны
+every_month|Есымза
+every_n_days|Есы %d мшы
+every_n_months|Есы %d мзы
+every_n_weeks|Есы %d абжьарак
+every_n_years|Есышықәса %d
+every_week|Есымчыбжьа
+every_year|Есышықәса
+focus_calendar|Амзар
+focus_week|Амчыбжь
+formula_hint|Аҵас еиҿкаауп аформула ииашоу амшқәа рзы. Аҽеиҭакқәа: days, weeks, months, years (ахсаала шьақәыргылан инаркны), weekday (аҩаша 1 инаркны аҳәахьа 7 рҟынӡа), day, month, year, yearday, daysleft (амз аҿы иаанхаз) иара убас nth (амз аҿы абас еиԥш иҟоу амчыбжь). Аоператорқәа: + - * / %, = != < > <= >=, and, or, not. Аҿырԥштәы: days % 3 = 0.
+formula_invalid|Ари аформула аԥхьара ауам.
+goal_above_average|Сара сбжьаратәи аҩаӡара аҵкыс
+goal_after|Ашьҭахь
+goal_and|и
+goal_any|Иарбанзаалак
+goal_at_least|Иаҵанакуа
+goal_at_most|Еиҳарак
+goal_before|Аԥхьа
+goal_below_average|Сара сбжьаратәи аҵаҟа
+goal_between|Абжьара
+goal_earlier_than_average|Сара сбжьаратәи аҵкыс заа
+goal_later_than_average|Сара сбжьаратәи аҵкыс ашьҭахь
+icon_label|Аикона
+keep_editing|Аредакциа ҟашәҵала
+habit_link_diary|Амшынҵа аҭагалара
+link_practices|Азхьарԥш
+link_practices_hint|Иалышәх ари аҟазшьа ԥызҵәо: ихыркәшоу апрактика, ма амшынҵаҿы ишәҩуа амш.
+linked_practices_title|Еидҳәалоу апрактикақәа
+load_more_button|Еиҳаны аҭагалара
+mixed_practice_label|Еилаԥсоу апрактика
+month_1|Ҭырқәтәыла %d
+month_10|Ҵабрзән %d
+month_11|Ноиабр %d
+month_12|Декабрь %d
+month_2|Февраль %d
+month_3|Март %d
+month_4|Апрель %d
+month_5|Маи %d
+month_6|Иуни %d
+month_7|Июль %d
+month_8|Август %d
+month_9|Сентиабр %d
+month_by_day|Амшқәа рзы
+month_by_weekday|Амчыбжь аҽны
+month_last_day|Амза аҵыхәтәантәи амш
+month_name_1|Ҭырқәтәыла
+month_name_10|Ҵабрзән
+month_name_11|Ноиабр
+month_name_12|Декабрь
+month_name_2|Февраль
+month_name_3|Март
+month_name_4|Апрель
+month_name_5|Маи
+month_name_6|Иуни
+month_name_7|Июль
+month_name_8|Август
+month_name_9|Сентиабр
+name_duplicate|Ари ахьӡ ахархәара амоуп.
+name_required|Иҭажәгал аҟазшьа ахьӡ.
+new_button|+ Аҵас ҿыц
+new_title|Аҵас ҿыц
+question_add|Азҵаара ацҵа
+question_placeholder|Азҵаара, е.г. Ианбалагеи акрыфара?
+questions_label|Ианыҟаҵахо шәазҵаа
+reminder_label|Исгәалашәыршәа
+reminder_off|Иҿыхуп
+reminder_title|Аҵас аамҭа
+repeat_formula|Аформула
+repeat_none|Иалху амшқәа ыҟам
+routine_title|Ахсаала & агәаларшәара
+schedule_custom|Аҵас
+session_total_count|Зегьы рыԥхьаӡара %d
+shop_add_button|Ацҵара
+shop_add_title|Аҳамҭа ацҵа
+shop_balance_label|ахарџьтә ԥарақәа
+shop_borrow_label|Аԥсахра аҟынӡа
+shop_buy_button|Аахәара
+shop_buy_left|Аԥарақәа ашьҭахь иаанхаз: %s
+shop_buy_title|Ари аҳамҭа аахәара?
+shop_daily_claim|Аҳәара +%s
+shop_daily_claimed|Иахьа иҳәоуп. Уаҵәы уааи.
+shop_daily_title|Есыҽнытәи аҳамҭа
+shop_edit_title|Аҳамҭа аԥсахра
+shop_empty|Макьана аҳамҭақәа ыҟам. Угәы иахәо акы ацҵаны, ахә ақәҵа.
+shop_name_placeholder|Уара иугәаԥхо акы
+shop_price_label|Ахә
+shop_rewards_title|Шәара шәҳамҭақәа
+shop_stats_empty|Уахәаахәҭратә ҭоурых алагаразы аҳамҭа аахәа.
+shop_stats_last|Аҵыхәтәантәи иаахәаз: %s
+shop_stats_month|Аҵыхәтәантәи 30 мшы
+shop_stats_purchases|Аахәарақәа
+shop_stats_spent|Иныхыз аԥарақәа
+shop_stats_title|Аахәарақәа рыстатистика
+shop_stats_week|Аҵыхәтәантәи 7 мшы
+shop_subtitle|Уҟазшьақәа ирҳауа аԥарақәа рыла ухы хылаԥшла
+span_end|Аҵыхәтәа
+span_end_now|Уажәы иалгатәуп
+span_goal_any|Иарбанзаалак аура
+span_goal_longer|Сара ибжьаратәу аасҭа еиҳауп
+span_goal_shorter|Сара ибжьаратәу аасҭа икьаҿуп
+span_mode|Ашәагаа алагамҭа аҟынӡа
+span_running|аҩра
+span_start|Алагара
+statistics_title|Астатистика
+stats_all_habits|Аҵасқәа зегьы
+stats_answered|Аҭак ҟаҵоуп
+stats_answers_title|Аҭакқәа, аҵыхәтәантәи 30 мшы
+stats_average|Ибжьаратәу
+stats_best_hold|Иреиӷьу акра
+stats_best_streak|Иреиӷьу ацәаҳәа
+stats_current_streak|Уажәтәи ацәаҳәа
+stats_daily_completions|Есыҽнытәи ахыркәшара
+stats_day_plural|%d мшы
+stats_day_singular|%d амш
+stats_ended|Ихыркәшоуп
+stats_last_30_days|Аҵыхәтәантәи 30 мшы
+stats_longest|Еиҳа иауу
+stats_metric_trends|Ашәарақәа, аҵыхәтәантәи 30 мшы
+stats_mood_average|Ибжьаратәу агәалаҟазаара
+stats_mood_checkins|Аҭаларақәа
+stats_mood_title|Апрактика ашьҭахь агәалаҟазаара
+stats_no_rounds_month|Иҳаҩсыз амзазы раундқәа ҟамлаӡеит
+stats_no_rounds_week|Иҳаҩсыз амчыбжь азы раундқәа ҟамлаӡеит
+stats_on_target|Ахықәкы аҟны
+stats_point_off_target|ахықәкы ацәхьаҵра: %s
+stats_point_on_target|ахықәкы аҟны: %s
+stats_practice_time|Аҽазыҟаҵара аамҭа
+stats_spans_title|Аамҭа, аҵыхәтәантәи 30 мшы
+stats_started|Иалагеит
+stats_time_range|Ираԥхьатәиу - иҵыхәтәантәиу
+stats_total|Зегьы
+stats_total_hold|Зегьы аанкылара
+stats_weekday_pattern|Амчыбжь амш ахсаала
+stats_wim_hof_hold_rounds|Вим Хоф араундқәа мҩаԥигоит
+tracking_check|Амш азгәаҭа
+tracking_count|Аԥхьаӡара %d ахь
+tracking_hint|Еидҳәалоу аԥышәақәеи аԥхьаӡарақәеи
+tracking_span|Алагамҭа инаркны анҵәамҭанӡа
+tracking_title|Ашьҭаҵара авариантқәа
+unit_hours|ҳ
+unit_minutes|м
+unsaved_message|Ари аҟазшьаҿы иҟашәҵаз аԥсахрақәа шәцаанӡа иҵәахтәума?
+unsaved_title|Еиқәырхам аԥсахрақәа
+week_fifth|Ахәбатәи
+week_first|Актәи
+week_fourth|Аԥшьбатәи
+week_last|Аҵыхәтәантәи
+week_of_month_label|Амза амчыбжь
+week_second|Аҩбатәи
+week_third|Ахԥатәи
+deactivated_hint|Абрахь ҟазшьак ҭагала, уи активтәымхарц азы, мамзаргьы уҟазшьақәа рахь еиҭа активтәны аҟаҵаразы.
+done_count_label|%d / %d ашьцыларақәа ҟаҵоуп
+guide_coins|Иҟауҵо ҟазшьацыԥхьаӡа аԥара узаанагоит, еиҳа иуадаҩу еиҳаны иузаанагоит. Уара ухала иалухыз аҳамҭақәа рзы урҭ рхархәаразы адәқьан иақәыӷәӷәа!
+guide_meditation_edit|Аредакциаҿы, шәара ишәылшоит ахьӡ, аҵакы, апшьы, ахсаала, аԥышәақәа рыбжьаҵара, насгьы ашьҭаҵара алхра: аԥхьаӡара, алагамҭа инаркны аҵыхәанӡа аамҭа, ма азҵаарақәа.
+guide_meditation_session_data|Еидҳәалоу апрактика анҵәамҭазы, уи амш ахаҭа иҭәуеит. Ианакәызаалакгьы амш ҭәы иақәыӷәӷәа, уи асесиақәеи аҭакқәеи рбаразы.
+guide_meditation_statistics|Астатистика иаанарԥшуеит ушызҳауа: уцәаҳәақәа, уҵыхәтәантәи 30 мшы, уҭакқәа, уԥышәақәа, уԥышәақәа зегьы еицҵаны.
+guide_meditation_views|Уи аҟазшьа аҭоурых аанартуеит, бжьышәа-бжьышәа ма амзаԥхьаӡага еиԥш, убас ала ушьҭахьҟа уԥшны иарбан мшызаалакгьы уҭәыр улшоит.
+guide_overview_grid|Агьежь зегьы мышуп. Иақәыӷәӷәа аԥсшьарамш агәаҭаразы, мамзаргьы аԥхьаӡаразы, азҵаарақәа рҭак аҟаҵаразы, мамзаргьы аамҭа алагареи алгареи рзы. Еиҳаны азы аҟазшьа иақәыӷәӷәа, ма иҭагала ҿыц еишьҭаргылатәуп ма Иактивым ахь ииагатәуп.
+guide_overview_progress|Абраҟа сара иахьатәи аҟазшьақәеи шаҟа ҟашәҵахьоуи рыԥхьаӡара мҩаԥызгоит. Уахьцалак абара ҭәуеит ҳәа уахәаԥш!
+inactive_section|Иактивым аҟазшьақәа (%d)
+shop_button|Адәқьан
+today|Иахьа
+no_sessions|Асесиақәа ыҟам
+practice_home_repetitions|%d ақәҭыхрақәа
+profile_progress_title|Аусура
+results_metric_seconds|%dс
+results_rounds|%d агьежьқәа
+review_count|Аԥхьаӡара
+reward_icon_bubble_tea|Ачаи аҟәаҟәа
+reward_icon_candle|Аспа ацәашьы
+reward_icon_chocolate|Ашоколадтә кәалаԥ
+stats_hourly_title|Аусура сааҭла
+stats_hourly_empty|Аҵыхәтәантәи 30 мшы рзы аҭыԥантәи аамҭақәа ҭаҩӡам.
+reward_icon_coffee|Акаҳуа / акафеин
+reward_icon_energy_drink|Аенергетикатә рыжәтә
+reward_icon_soda|Асода
+round_number_label|Агьежь %d
+save_button|Аиқәырхара
+session_count_plural|%d асесиақәа
+session_count_singular|%d асессиа
+session_resize_button|Ашәагаа аԥсахра
+skip_button|Ахыԥара
+statistics_day_offset_label|%dг
+statistics_now_label|Уажәы
+sun_salutation_seconds_per_breath|%d с / аԥсыԥ
+tab_habits|Аҵасқәа
+toggle_off|Аҿыхра
+toggle_on|ИАЦ
+results_write_failed|Аԥсахрақәа рыхьчара ауам. Ҳаҳәоит даҽазнык шәҽазышәшәа.
+links_unavailable|Иадҳәалоу аусмҩаԥгатәқәа ыҟаӡам
+records_unavailable|Аҟазшьақәа рҭаҩрақәа ыҟаӡам
+practice_start_button|Аҽазыҟаҵара алагара
+tutorial_step_progress|Ашьаҿа %d аҟынтә %d
+entity_profile|Ахаҭара апрофиль
+entity_unavailable|Ахаҭара ыҟаӡам.
+entity_open_failed|Ахаҭара апрофиль аартра ауам.
+sync_unavailable|Аҟазшьа асинхронизациа ыҟаӡам
+start_failed|Аҟазшьақәа ралагара ауам.
+stats_trend_keyboard|Ахәҭақәа рзы ←/→ ахархәара, ашәарақәа рзы ↑/↓ ахархәара.
+default_reading_name|Аԥхьара
+default_walking_name|Аныҟәара
+default_water_name|Аӡы жәтәуп
+default_stretching_name|Аиҵыхра
+resize_habit_column|Аҵас абӷьыц ашәагаа аԥсахра

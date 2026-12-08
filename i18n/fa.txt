@@ -1,0 +1,314 @@
+guide_title|راهنما
+back_button|برگشت
+next_button|بعدی
+done_button|انجام شد
+overview_title|بررسی اجمالی
+today_label|امروز
+shop_title|خرید
+add_habit|عادت اضافه کنید
+name_label|نام
+diff_easy|آسان
+diff_medium|متوسط
+diff_hard|سخت
+diff_very_hard|خیلی سخت است
+kind_count|شمارش
+kind_yes_no|بله یا خیر
+goal_label|وقتی خوب است
+goal_invalid|یک هدف معتبر وارد کنید. استفاده از ساعت: دقیقه برای زمان و طول.
+streak_label|رگه
+last_30_days|30 روز گذشته
+deactivate_button|غیرفعال کردن
+activate_button|فعال کردن
+rewards_title|پاداش
+price_label|قیمت
+buy_button|خرید
+claim_button|ادعا
+claimed_label|ادعا شده است
+kind_label|مهربان
+add_button|افزودن
+language_label|زبان
+cancel_button|لغو
+clear_button|پاک
+close_button|بستن
+delete_button|حذف
+discard_button|دور انداختن
+exercise_astral_projection|فرافکنی اختری
+exercise_meditation|مراقبه
+exercise_patterns|الگوهای تنفس
+exercise_sun_salutation|سلام بر خورشید
+exercise_tai_chi|تای چی
+exercise_wim_hof|تنفس ویم هوف
+exercise_workout|تمرین 7 دقیقه ای
+answer_as|پاسخ به عنوان
+answer_no|شماره
+answer_number|شماره
+answer_text|متن
+answer_time|زمان
+answer_yes|بله
+answer_yes_no|بله یا خیر
+change_coins|سکه: %s » %s
+change_color|رنگ تغییر کرد
+change_created|ایجاد شد
+change_deleted|حذف شد
+change_description|توضیحات تغییر کرد
+change_difficulty|دشواری: %s » %s
+change_icon|نماد تغییر کرد
+change_name|تغییر نام: %s » %s
+change_paused|مکث شد
+change_practices|شیوه های مرتبط تغییر کرد
+change_question_added|سوال اضافه شد: %s
+change_question_answer|%s: پاسخ به عنوان %s » %s
+change_question_goal|%s: زمانی خوب است که %s » %s
+change_question_removed|سؤال حذف شد: %s
+change_question_words|سؤال بازنویسی شد: %s » %s
+change_reminder|یادآوری: %s » %s
+change_resumed|از سر گرفته شد
+change_schedule|برنامه تغییر کرد
+change_span_goal|زمانی خوب است که %s » %s
+change_tracking|پیگیری: %s » %s
+changes_title|تغییرات
+coins_per_occurrence|سکه در هر بار
+coins_signed_hint|مقادیر منفی سکه ها را کسر می کند. 0 هیچکدام را نمی دهد.
+color_label|رنگ
+counter_mode|حالت شمارنده
+counter_target|هدف روزانه
+create_button|ایجاد عادت
+custom_coins|سکه های سفارشی
+day_entries|ورودی ها
+day_fri|جمعه
+day_mon|دوشنبه
+day_sat|شنبه
+day_sun|یکشنبه
+day_thu|پنجشنبه
+day_total_count_suffix| / مجموع %d
+day_tue|سه شنبه
+day_wed|چهارشنبه
+default_exercise_description|تمرین 7 دقیقه ای را کامل کنید.
+default_exercise_name|ورزش
+default_meditation_description|جلسات تنفس و مراقبه.
+default_meditation_name|مراقبه
+default_name_format|عادت %d
+default_yoga_description|جلسات تمرین یوگا.
+default_yoga_name|یوگا
+delete_habit_button|حذف عادت
+delete_message|این عادت حذف شود؟ این قابل واگرد نیست.
+delete_title|حذف عادت؟
+description_label|توضیحات (اختیاری)
+details_title|جزئیات
+difficulty_earns_easy|هر روز که این کار را انجام می دهید ½ سکه به دست می آورید.
+difficulty_earns_hard|هر روز 2 سکه به دست می آورد.
+difficulty_earns_medium|هر روز 1 سکه به دست می آورد.
+difficulty_earns_very_hard|هر روز 3 سکه به دست می آورد.
+difficulty_easy|آسان
+difficulty_hard|سخت
+difficulty_label|دشواری
+difficulty_medium|متوسط
+difficulty_very_hard|خیلی سخت است
+edit_title|ویرایش عادت
+empty_title|هیچ عادتی ایجاد نشده است
+entry_add|افزودن مدخل
+every_day|هر روز
+every_month|هر ماه
+every_n_days|هر %d روز
+every_n_months|هر %d ماه
+every_n_weeks|هر %d هفته
+every_n_years|هر %d سال
+every_week|هر هفته
+every_year|هر سال
+focus_calendar|تقویم
+focus_week|هفته
+formula_hint|عادت در روزهایی برنامه ریزی می شود که فرمول درست است. متغیرها: days, weeks, months, years (از زمانی که برنامه تنظیم شده است)، weekday (دوشنبه 1 تا یکشنبه 7)، day, month, year, yearday، daysleft (در ماه باقی مانده است) و nth (که مانند روزهای هفته در ماه است). اپراتورها: + - * / %, = != < > <= >=, and, or, not. مثال: days % 3 = 0.
+formula_invalid|این فرمول قابل خواندن نیست.
+goal_above_average|بالاتر از میانگین من
+goal_after|بعد
+goal_and|و
+goal_any|هر
+goal_at_least|حداقل
+goal_at_most|حداکثر
+goal_before|قبل
+goal_below_average|زیر میانگین من
+goal_between|بین
+goal_earlier_than_average|زودتر از میانگین من
+goal_later_than_average|دیرتر از میانگین من
+icon_label|نماد
+keep_editing|به ویرایش ادامه دهید
+habit_link_diary|مدخل خاطرات
+link_practices|پیوند به
+link_practices_hint|چیزی را انتخاب کنید که این عادت را از بین می برد: تمرین تمام شده یا روزی که در دفتر خاطرات می نویسید.
+linked_practices_title|شیوه های مرتبط
+load_more_button|بارگذاری بیشتر
+mixed_practice_label|تمرین ترکیبی
+month_1|ژانویه %d
+month_10|اکتبر %d
+month_11|نوامبر %d
+month_12|دسامبر %d
+month_2|فوریه %d
+month_3|مارس %d
+month_4|آوریل %d
+month_5|می %d
+month_6|ژوئن %d
+month_7|ژوئیه %d
+month_8|اوت %d
+month_9|سپتامبر %d
+month_by_day|در روزها
+month_by_weekday|در یک روز هفته
+month_last_day|آخرین روز ماه
+month_name_1|ژانویه
+month_name_10|اکتبر
+month_name_11|نوامبر
+month_name_12|دسامبر
+month_name_2|فوریه
+month_name_3|مارس
+month_name_4|آوریل
+month_name_5|می
+month_name_6|ژوئن
+month_name_7|جولای
+month_name_8|اوت
+month_name_9|سپتامبر
+name_duplicate|این نام در حال حاضر در حال استفاده است.
+name_required|یک نام عادت وارد کنید.
+new_button|+ عادت جدید
+new_title|عادت جدید
+question_add|افزودن سؤال
+question_placeholder|یک سؤال، به عنوان مثال. از کی شروع به خوردن کردم؟
+questions_label|وقتی تمام شد بپرسید
+reminder_label|به من یادآوری کن در
+reminder_off|خاموش
+reminder_title|زمان عادت است
+repeat_formula|فرمول
+repeat_none|روزهای مشخصی وجود ندارد
+routine_title|برنامه و یادآوری
+schedule_custom|سفارشی
+session_total_count|تعداد کل %d
+shop_add_button|افزودن
+shop_add_title|یک جایزه اضافه کنید
+shop_balance_label|سکه برای خرج کردن
+shop_borrow_label|قرض تا
+shop_buy_button|خرید
+shop_buy_left|سکه های باقی مانده پس از آن: %s
+shop_buy_title|این جایزه را بخرم؟
+shop_daily_claim|ادعا +%s
+shop_daily_claimed|امروز ادعا شد. فردا برگرد
+shop_daily_title|پاداش روزانه
+shop_edit_title|تغییر پاداش
+shop_empty|هنوز پاداشی دریافت نشده است. چیزی را که از آن لذت می برید اضافه کنید و به آن قیمت بدهید.
+shop_name_placeholder|چیزی که از آن لذت می برید
+shop_price_label|قیمت
+shop_rewards_title|پاداش های شما
+shop_stats_empty|برای شروع سابقه خرید خود یک جایزه بخرید.
+shop_stats_last|آخرین خرید: %s
+shop_stats_month|30 روز گذشته
+shop_stats_purchases|خرید
+shop_stats_spent|سکه خرج شده
+shop_stats_title|آمار خرید
+shop_stats_week|7 روز گذشته
+shop_subtitle|با سکه هایی که عادت هایتان به دست می آورید، از خودتان رفتار کنید
+span_end|پایان
+span_end_now|همین الان تمام شود
+span_goal_any|هر طول
+span_goal_longer|طولانی تر از میانگین من
+span_goal_shorter|کوتاه تر از میانگین من
+span_mode|شروع تا پایان را اندازه گیری کنید
+span_running|در حال اجرا
+span_start|شروع
+statistics_title|آمار
+stats_all_habits|همه عادات
+stats_answered|پاسخ داده شد
+stats_answers_title|پاسخ ها، 30 روز گذشته
+stats_average|میانگین
+stats_best_hold|بهترین نگه داشتن
+stats_best_streak|بهترین خط
+stats_current_streak|رگه فعلی
+stats_daily_completions|تکمیل روزانه
+stats_day_plural|%d روز
+stats_day_singular|%d روز
+stats_ended|پایان یافت
+stats_last_30_days|30 روز گذشته
+stats_longest|طولانی ترین
+stats_metric_trends|اندازه گیری ها، 30 روز طول می کشد
+stats_mood_average|خلق و خوی متوسط
+stats_mood_checkins|ورود
+stats_mood_title|حالت بعد از تمرین
+stats_no_rounds_month|هیچ دور در ماه گذشته
+stats_no_rounds_week|هیچ دور در هفته گذشته
+stats_on_target|در هدف
+stats_point_off_target|خارج از هدف: %s
+stats_point_on_target|در هدف: %s
+stats_practice_time|زمان تمرین
+stats_spans_title|گستره، 30 روز طول می کشد
+stats_started|شروع شد
+stats_time_range|زودترین - جدیدترین
+stats_total|مجموع
+stats_total_hold|کل نگهداری
+stats_weekday_pattern|الگوی روزهای هفته
+stats_wim_hof_hold_rounds|ویم هوف راندها را نگه دارید
+tracking_check|روز را علامت گذاری کنید
+tracking_count|شمارش تا %d
+tracking_hint|شیوه ها و شمارش های مرتبط
+tracking_span|شروع تا پایان
+tracking_title|گزینه های ردیابی
+unit_hours|h
+unit_minutes|m
+unsaved_message|تغییرات خود را در این عادت قبل از ترک ذخیره کنید؟
+unsaved_title|تغییرات ذخیره نشده
+week_fifth|پنجم
+week_first|اول
+week_fourth|چهارم
+week_last|آخرین
+week_of_month_label|هفته از ماه
+week_second|دوم
+week_third|سوم
+deactivated_hint|یک عادت را به اینجا بکشید تا غیرفعال شود، یا برای فعال کردن دوباره آن را در عادت خود به بالا بکشید.
+done_count_label|%d / %d عادت انجام شد
+guide_coins|هر عادتی که تکمیل می‌کنید سکه‌هایی برای شما به همراه دارد و آن‌هایی که سخت‌تر هستند درآمد بیشتری دارند. روی فروشگاه ضربه بزنید تا آنها را برای جوایزی که خودتان انتخاب می کنید خرج کنید!
+guide_meditation_edit|در ویرایش، می‌توانید نام، نماد، رنگ و زمان‌بندی، شیوه‌های پیوند را تغییر دهید، و انتخاب کنید که چه چیزی دنبال شود: تعداد، فاصله از ابتدا تا انتها، یا سؤالات.
+guide_meditation_session_data|وقتی یک تمرین مرتبط را به پایان می رسانید، روز آن به خودی خود پر می شود. برای دیدن جلسات و پاسخ‌های آن، در هر زمان روی یک روز پر ضربه بزنید.
+guide_meditation_statistics|آمار نشان می دهد که چگونه در حال رشد هستید: رگه های شما، 30 روز گذشته، و پاسخ ها، دامنه ها و تمرینات شما به چه چیزی می رسد.
+guide_meditation_views|این تاریخچه عادت را هفته به هفته یا به صورت تقویم باز می کند، بنابراین می توانید به گذشته نگاه کنید و هر روز را پر کنید.
+guide_overview_grid|هر دایره یک روز است. برای بررسی روز تعطیل، یا شمارش، پاسخ دادن به سؤالات، یا شروع و پایان یک دوره، روی آن ضربه بزنید. برای اطلاعات بیشتر روی یک عادت ضربه بزنید یا آن را بکشید تا دوباره ترتیبش دهید یا به غیرفعال منتقل کنید.
+guide_overview_progress|در اینجا من به شمارش عادت های امروزی می پردازم و تعداد آنها را که انجام داده اید. تماشا کنید که در حین رفتن، نوار پر می شود!
+inactive_section|عادات غیرفعال (%d)
+shop_button|خرید
+today|امروز
+no_sessions|بدون جلسه
+practice_home_repetitions|%d تکرار
+profile_progress_title|فعالیت
+results_metric_seconds|%ds
+results_rounds|%d دور
+review_count|شمارش
+reward_icon_bubble_tea|چای حباب دار
+reward_icon_candle|شمع آبگرم
+reward_icon_chocolate|شکلات تخته ای
+stats_hourly_title|فعالیت بر حسب ساعت
+stats_hourly_empty|هیچ زمان محلی در 30 روز گذشته ثبت نشده است.
+reward_icon_coffee|قهوه / کافئین
+reward_icon_energy_drink|نوشیدنی انرژی زا
+reward_icon_soda|سودا
+round_number_label|دور %d
+save_button|ذخیره
+session_count_plural|%d جلسه
+session_count_singular|%d جلسه
+session_resize_button|تغییر اندازه
+skip_button|پرش
+statistics_day_offset_label|%dد
+statistics_now_label|اکنون
+sun_salutation_seconds_per_breath|%d ثانیه / تنفس
+tab_habits|عادات
+toggle_off|خاموش
+toggle_on|روشن
+results_write_failed|تغییرات ذخیره نشد. لطفا دوباره امتحان کنید.
+links_unavailable|فعالیت های مرتبط در دسترس نیستند
+records_unavailable|سوابق عادت در دسترس نیست
+practice_start_button|شروع تمرین
+tutorial_step_progress|مرحله %d از %d
+entity_profile|نمایه نهاد
+entity_unavailable|موجودیت در دسترس نیست.
+entity_open_failed|نمایه نهاد باز نشد.
+sync_unavailable|همگام سازی عادت در دسترس نیست
+start_failed|عادت ها شروع نشد.
+stats_trend_keyboard|از ←/→ برای نقاط و ↑/↓ برای اندازه گیری استفاده کنید.
+default_reading_name|بخوانید
+default_walking_name|پیاده روی
+default_water_name|آب بنوشید
+default_stretching_name|کشش
+resize_habit_column|تغییر اندازه ستون عادت

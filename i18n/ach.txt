@@ -1,0 +1,314 @@
+guide_title|Lanyut
+back_button|Dok cen
+next_button|Ma lubo
+done_button|Otum
+overview_title|Neno lok
+today_label|Tin
+shop_title|Wil
+add_habit|Medo kit
+name_label|Nying
+diff_easy|Yot
+diff_medium|I kin piny
+diff_hard|Tek
+diff_very_hard|Tek tutwal
+kind_count|Kwan
+kind_yes_no|Ada onyo ku
+goal_label|Ber ka
+goal_invalid|Ket gin ma imito timo. Tii ki cawa: dakika pi cawa ki borre.
+streak_label|Streak
+last_30_days|Nino 30 ma okato
+deactivate_button|Gengo
+activate_button|Yabo
+rewards_title|Mic
+price_label|wel
+buy_button|Wil
+claim_button|Cim
+claimed_label|Ki waco
+kind_label|Ber
+add_button|Med
+language_label|Leb
+cancel_button|Juko
+clear_button|Cwer
+close_button|Ceng
+delete_button|Kwanyo
+discard_button|Bolo
+exercise_astral_projection|Astral Projection
+exercise_meditation|Tam matut
+exercise_patterns|Kit me yweyo
+exercise_sun_salutation|Mot ceng
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof tye ka yweyo
+exercise_workout|7-Dakika me tic
+answer_as|Lagam ma calo
+answer_no|Ku
+answer_number|Namba
+answer_text|Coc
+answer_time|Cawa
+answer_yes|Ada
+answer_yes_no|Ada onyo ku
+change_coins|Cente: %s » %s
+change_color|Kala ma ki loko
+change_created|Ki yubu
+change_deleted|Ki kwanyo woko
+change_description|Lok ma ki waco ni ki loko
+change_difficulty|Peko: %s » %s
+change_icon|Gin ma ki nyutu ni ki loko
+change_name|Ki loko nying: %s » %s
+change_paused|Ki juku
+change_practices|Tic ma ki keto kacel oloko
+change_question_added|Lapeny ma ki medo: %s
+change_question_answer|%s: lagam ma calo %s » %s
+change_question_goal|%s: ber ka %s » %s
+change_question_removed|Lapeny ma ki kwanyo: %s
+change_question_words|Lapeny ma ki loko: %s » %s
+change_reminder|Poyo wic: %s » %s
+change_resumed|Ki medo
+change_schedule|Ki loko kare me tic
+change_span_goal|Spans maber ka %s » %s
+change_tracking|Lubu: %s » %s
+changes_title|Aloka loka
+coins_per_occurrence|Cente ma ki nongo pi gin acel acel
+coins_signed_hint|Wel ma pe opore kwanyo cente; 0 pe miyo gin mo.
+color_label|kala
+counter_mode|Kit me kwano
+counter_target|Gin ma ki miito nino ducu
+create_button|Yub kit
+custom_coins|Cente ma ki yubu pi ngat acel acel
+day_entries|Donyo
+day_fri|Ceng Abicel
+day_mon|Mon
+day_sat|Ceng Abicel
+day_sun|Ceng
+day_thu|Ceng Abicel
+day_total_count_suffix| / wel %d
+day_tue|Ceng Abicel
+day_wed|Wed
+default_exercise_description|Tyeko tic me dakika 7.
+default_exercise_name|Tic
+default_meditation_description|Yweyo ki lwodo lok.
+default_meditation_name|Tam matut
+default_name_format|Kit %d
+default_yoga_description|Kare me pwonyo yoga.
+default_yoga_name|Yoga
+delete_habit_button|Kwanyo kit ma ki timo kwede
+delete_message|Kwany tim eni woko? Man pe kitwero dwoko cen.
+delete_title|Kwanyo kit ma itiimo kwede?
+description_label|Lok ma ki tito (pe imito)
+details_title|Lok matut
+difficulty_earns_easy|Nongo 1⁄2 cente nino weng ma itimo ne.
+difficulty_earns_hard|Nwongo cente 2 nino weng ma itimo ne.
+difficulty_earns_medium|Nwongo cente 1 nino weng ma itimo ne.
+difficulty_earns_very_hard|Nwongo cente 3 nino weng ma itimo ne.
+difficulty_easy|Yot
+difficulty_hard|Tek
+difficulty_label|Peko
+difficulty_medium|I kin piny
+difficulty_very_hard|Tek tutwal
+edit_title|Lok kit ma ki timo kwede
+empty_title|Pe ki yubu kit tim mo
+entry_add|Medo gin ma ki coyo
+every_day|Nino weng
+every_month|Dwe ki dwe
+every_n_days|Nino %d weng
+every_n_months|I dwe %d weng
+every_n_weeks|Cabit %d weng
+every_n_years|mwaka %d weng
+every_week|Cabit weng
+every_year|Mwaka ki mwaka
+focus_calendar|Calendar
+focus_week|Cabit
+formula_hint|Kit me timo ne ki yubu i nino ma gin ma ki coyo ni tye kakare. Jami ma twero loko: days, weeks, months, years (cake ma ki keto yub ni), weekday (Ceng baraja 1 nio wa i Ceng Cabit 7), day, month, year, yearday, daysleft (ma odong i dwe) ki nth (ma calo nino me cabit i dwe). Lutic: + - * / %, = != < > <= >=, and, or, not. Labol: days % 3 = 0.
+formula_invalid|Fomula man pe kitwero kwano.
+goal_above_average|Ma kato rwom na
+goal_after|Ingee
+goal_and|ki
+goal_any|Gin mo keken
+goal_at_least|Ma nok loyo
+goal_at_most|Ma kato
+goal_before|Mapwod
+goal_below_average|Piny ma nok loyo ma atye kwede
+goal_between|I kin
+goal_earlier_than_average|Macon loyo wel ma atye kwede
+goal_later_than_average|Lacen loyo rwom na
+icon_label|Icon
+keep_editing|Medo loko
+habit_link_diary|Diary entry
+link_practices|Link to
+link_practices_hint|Yer ngo ma gengo tim eni: gin ma dong ityeko timo, onyo nino ma i coyo i Diary.
+linked_practices_title|Tic ma ki keto kacel
+load_more_button|Med mukene
+mixed_practice_label|Tic ma ki rubu
+month_1|Dwe me acel %d
+month_10|Dwe me apar %d
+month_11|Dwe me apar wiye acel %d
+month_12|Decemba %d
+month_2|Dwe me aryo %d
+month_3|March %d
+month_4|April %d
+month_5|May %d
+month_6|Dwe me abicel %d
+month_7|Dwe me Abiro %d
+month_8|Dwe me Aboro %d
+month_9|Dwe me abongwen %d
+month_by_day|I nino
+month_by_weekday|I nino me cabit
+month_last_day|Nino me agiki me dwe
+month_name_1|Dwe me acel
+month_name_10|Dwe me apar
+month_name_11|Dwe me apar wiye acel
+month_name_12|Decemba
+month_name_2|Dwe me aryo
+month_name_3|Dwe me Adek
+month_name_4|Dwe me Angwen
+month_name_5|Dwe me Abic
+month_name_6|Dwe me abicel
+month_name_7|Dwe me Abiro
+month_name_8|Dwe me Aboro
+month_name_9|Dwe me abongwen
+name_duplicate|Nying man dong tye ka tic.
+name_required|Ket nying gin ma itiimo.
+new_button|+ Kit manyen
+new_title|Kit manyen
+question_add|Medo lapeny
+question_placeholder|Lapeny, e.g. Acako camo awene?
+questions_label|Peny ka dong ityeko
+reminder_label|Poyo wiya i
+reminder_off|Off
+reminder_title|Kare me timo gin mo
+repeat_formula|Formula
+repeat_none|Pe ki keto nino mo
+routine_title|Yub & poyo wic
+schedule_custom|Custom
+session_total_count|Wel weny %d
+shop_add_button|Med
+shop_add_title|Medo mot
+shop_balance_label|cente me tic kwede
+shop_borrow_label|Deno nio wa
+shop_buy_button|Wil
+shop_buy_left|Cente ma ki weko ingeye: %s
+shop_buy_title|Wil mot eni?
+shop_daily_claim|Claim +%s
+shop_daily_claimed|Ki kwanyo tin. Dwog cen diki.
+shop_daily_title|Mic me nino ducu
+shop_edit_title|Lok mot
+shop_empty|Pe tye mic mo keken. Med gin mo ma yomo cwinyi ki imi wel ne.
+shop_name_placeholder|Gin mo ma imaro
+shop_price_label|wel
+shop_rewards_title|Gin ma ibi nongo
+shop_stats_empty|Wil gin ma ki miini me cako lok me wilo jami ni.
+shop_stats_last|Gin ma ki wilo me agiki: %s
+shop_stats_month|Nino 30 ma okato
+shop_stats_purchases|Wil
+shop_stats_spent|Cente ma ki tiyo kwede
+shop_stats_title|wel jami ma ki wilo
+shop_stats_week|Nino 7 ma okato
+shop_subtitle|Gwok komi ki cente ma jami ma itiimo ni inongo
+span_end|Agiki
+span_end_now|Gik kombedi
+span_goal_any|Bor mo keken
+span_goal_longer|Bor loyo ma atye kwede
+span_goal_shorter|Cok loyo ma atye kwede
+span_mode|Pimo acaki nio wa agiki
+span_running|tye ka ngwec
+span_start|Cako
+statistics_title|Wel dano
+stats_all_habits|Kit tim weng
+stats_answered|Ki gamo
+stats_answers_title|Lagam, nino 30 mukato
+stats_average|Average
+stats_best_hold|Best hold
+stats_best_streak|Gin maber loyo
+stats_current_streak|Current streak
+stats_daily_completions|Tic me nino ducu
+stats_day_plural|%d nino
+stats_day_singular|%d nino
+stats_ended|Otum
+stats_last_30_days|Nino 30 ma okato
+stats_longest|Bor loyo
+stats_metric_trends|Piimo, nino 30 ma okato
+stats_mood_average|Kit ma dano winyo kwede
+stats_mood_checkins|Donyo i ot
+stats_mood_title|Kit ma iwiinyo kwede ingee pwonye
+stats_no_rounds_month|Pe tye ngwec mo i dwe ma okato ni
+stats_no_rounds_week|Pe tye yub mo i cabit mukato
+stats_on_target|I kom gin ma ki miito
+stats_point_off_target|off target: %s
+stats_point_on_target|on target: %s
+stats_practice_time|Cawa me pwonye
+stats_spans_title|Spans, last 30 days
+stats_started|oyabe
+stats_time_range|Ma okwongo - ma lacen loyo
+stats_total|Wel
+stats_total_hold|Gwok weny
+stats_weekday_pattern|Kit me nino me cabit
+stats_wim_hof_hold_rounds|Wim Hof omako jami ma ki lwongo ni rounds
+tracking_check|Ket nino ni
+tracking_count|Kwan nio wa i %d
+tracking_hint|Tic ma ki keto kacel ki wel
+tracking_span|Cakke me oo i agiki
+tracking_title|Kit me lubo kor jami
+unit_hours|h
+unit_minutes|m
+unsaved_message|Gwok aloka loka ni i kom kit man ma pwod pi i aa?
+unsaved_title|Alokaloka ma pe ki gwoko
+week_fifth|Me abic
+week_first|Mukwongo
+week_fourth|Me angwen
+week_last|me agiki
+week_of_month_label|Cabit me dwe
+week_second|Me aryo
+week_third|Me adek
+deactivated_hint|Cwal gin ma itiimo kany me miyo en bedo ma pe tiyo, onyo medo i kit ma itiimo kwede me miyo en dok tiyo.
+done_count_label|%d / %d kit ma ki timo kwede
+guide_coins|Kit tim mo keken ma itimo kelo cente, ki ma tek kelo cente madwong. Dii dukan ni me tic kwede i kom jami ma in iyero piri keni!
+guide_meditation_edit|I loko, ki in itwero loko nying, lanyut, rangi ki kare me tic, rwate, ki yero ngo ma imito lubo: wel, kare ki i acaki nio wa i agiki, onyo lapeny.
+guide_meditation_session_data|Ka i tyeko tic ma ki keto kacel, nino ne bino kene. Dii nino ma opong cawa mo keken me neno yub ki lagam ne.
+guide_meditation_statistics|Wel ma ki kwano nyutu kit ma itye ka dongo kwede: rwom me kwo ni, nino 30 ma okato ni, ki ngo ma lagam ni, kare ni ki jami ma itiimo medo iye.
+guide_meditation_views|Man yabo lok ma mako tim ni, cabit ki cabit onyo calo kalenda, wek ibed no itwero neno angec ki pongo nino mo keken.
+guide_overview_grid|Dul acel acel tye nino acel. Dii ne me neno nino me yweyo, onyo me kwano, gamo lapeny, onyo cako ki tyeko nino mo. Dii i kom kit ma itiimo kwede me nongo mukene, onyo ywayo ne me dwoko rwom ne onyo lok ne kama pe tiiyo iye.
+guide_overview_progress|Kany atye ka kwano wel jami ma itiimo tin ki wel ma itimo. Nen bar ma opong ka itye ka wot!
+inactive_section|Kit ma pe tiyo kwede (%d)
+shop_button|Wil
+today|Tin
+no_sessions|Pe ki yub mo
+practice_home_repetitions|%d reps
+profile_progress_title|Tic
+results_metric_seconds|%ds
+results_rounds|%d rounds
+review_count|Kwan
+reward_icon_bubble_tea|Bubble tea
+reward_icon_candle|Spa candle
+reward_icon_chocolate|Chocolate bar
+stats_hourly_title|Tic ki cawa
+stats_hourly_empty|Pe tye cawa ma ki coyo i nino 30 mukato ni.
+reward_icon_coffee|Mwony / mwony
+reward_icon_energy_drink|Gin amata ma miyo teko
+reward_icon_soda|Soda
+round_number_label|Round %d
+save_button|Gwok
+session_count_plural|%d yub
+session_count_singular|%d session
+session_resize_button|Lok dit
+skip_button|Kato
+statistics_day_offset_label|%dd
+statistics_now_label|Kombedi
+sun_salutation_seconds_per_breath|%d s / yweyo
+tab_habits|Kit me kwo
+toggle_off|OFF
+toggle_on|ON
+results_write_failed|Pe kitwero gwoko alokaloka ni. Tim ber item doki.
+links_unavailable|Tic ma ki keto kacel pe tye
+records_unavailable|Rekod me kit ma dano timo kwede pe tye
+practice_start_button|Yab pwonye
+tutorial_step_progress|Tyelo %d me %d
+entity_profile|Kit ma ngat moni tye kwede
+entity_unavailable|Entity pe tye.
+entity_open_failed|Pi twero yabo gin ma ki lwongo ni Entity profile.
+sync_unavailable|Habit sync pe tye
+start_failed|Pe twero cako kit me kwo.
+stats_trend_keyboard|Tii ki ←/→ pi lanyut ki ↑/↓ pi pimo.
+default_reading_name|Kwan
+default_walking_name|Wot
+default_water_name|Mat pii
+default_stretching_name|Medo
+resize_habit_column|Lok dit pa dul ma ki lwongo ni habit column

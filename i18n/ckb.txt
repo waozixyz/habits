@@ -1,0 +1,314 @@
+guide_title|ڕێنمایی
+back_button|گەڕانەوە
+next_button|دواتر
+done_button|ئەنجامدراوە
+overview_title|تێڕوانینێکی گشتی
+today_label|ئەمڕۆ
+shop_title|دوکان
+add_habit|خوو زیاد بکە
+name_label|ناو
+diff_easy|ئاسانە
+diff_medium|مامناوەند
+diff_hard|سەختە
+diff_very_hard|زۆر سەختە
+kind_count|ژمارە
+kind_yes_no|بەڵێ یان نەخێر
+goal_label|باشە کاتێک
+goal_invalid|ئامانجێکی دروست دابنێ. کاتژمێر:خولەک بۆ کات و درێژییەکان بەکاربهێنە.
+streak_label|هێڵکاری
+last_30_days|30 ڕۆژی ڕابردوو
+deactivate_button|ناچالاککردن
+activate_button|چالاککردن
+rewards_title|پاداشتەکان
+price_label|نرخ
+buy_button|کڕین
+claim_button|داواکاری
+claimed_label|داواکاری
+kind_label|جۆرە
+add_button|زیادکردن
+language_label|زمان
+cancel_button|هەڵوەشاندنەوە
+clear_button|ڕوون بێت
+close_button|داخستنی
+delete_button|سڕینەوە
+discard_button|فڕێدان
+exercise_astral_projection|پێشبینی ئەستێرەیی
+exercise_meditation|مێدیتەیشن
+exercise_patterns|شێوازی هەناسەدان
+exercise_sun_salutation|سڵاو لە خۆر
+exercise_tai_chi|تای چی
+exercise_wim_hof|هەناسەدانی ویم هۆف
+exercise_workout|ڕاهێنانی 7 خولەکی
+answer_as|وەڵام بەم شێوەیە
+answer_no|ژمارە 10
+answer_number|ژمارە
+answer_text|دەق
+answer_time|کات
+answer_yes|بەڵێ
+answer_yes_no|بەڵێ یان نەخێر
+change_coins|دراوەکان: %s » %s
+change_color|ڕەنگەکەی گۆڕاوە
+change_created|دروستکراوە
+change_deleted|سڕاوەتەوە
+change_description|وەسفەکە گۆڕاوە
+change_difficulty|سەختی: %s » %s
+change_icon|ئایکۆن گۆڕاوە
+change_name|ناوی گۆڕدرا: %s » %s
+change_paused|وەستان
+change_practices|پراکتیزە بەستراوەکان گۆڕاون
+change_question_added|پرسیار زیادکرا: %s
+change_question_answer|%s: وەڵام وەک %s » %s
+change_question_goal|%s: باشە کاتێک %s » %s
+change_question_removed|پرسیارەکە لابرا: %s
+change_question_words|پرسیارەکە وشەی گۆڕاوە: %s » %s
+change_reminder|بیرخستنەوە: %s » %s
+change_resumed|دەستی پێکردەوە
+change_schedule|خشتەی کارەکان گۆڕدرا
+change_span_goal|باش دەگرێتەوە کاتێک %s » %s
+change_tracking|بەدواداچوون: %s » %s
+changes_title|گۆڕانکارییەکان
+coins_per_occurrence|سکە بۆ هەر ڕووداوێک
+coins_signed_hint|بەها نەرێنییەکان سکە دەبڕن؛ 0 هیچ نادات.
+color_label|ڕەنگ
+counter_mode|دۆخی ژمێریار
+counter_target|ئامانجی ڕۆژانە
+create_button|خوو دروست بکە
+custom_coins|دراوی تایبەت
+day_entries|نووسراوەکان
+day_fri|هەینی
+day_mon|دووشەممە
+day_sat|شەممە
+day_sun|خۆر
+day_thu|پێنجشەممە
+day_total_count_suffix| / کۆی گشتی %d
+day_tue|سێشەممە
+day_wed|چوارشەممە
+default_exercise_description|ڕاهێنانی 7 خولەکی تەواو بکە.
+default_exercise_name|مەشقکردن
+default_meditation_description|کۆبوونەوەکانی هەناسەدان و مێدیتەیشن.
+default_meditation_name|مێدیتەیشن
+default_name_format|خوو %d
+default_yoga_description|کۆبوونەوەکانی مەشقی یۆگا.
+default_yoga_name|یۆگا
+delete_habit_button|سڕینەوەی خوو
+delete_message|ئەم خووە بسڕەوە؟ ئەمەش ناتوانرێت هەڵبوەشێتەوە.
+delete_title|خووی سڕینەوە؟
+description_label|وەسف (ئیختیاری)
+details_title|وردەکارییەکان
+difficulty_earns_easy|هەر ڕۆژێک کە ئەنجامی دەدەیت 1⁄2 سکە بەدەست دەهێنێت.
+difficulty_earns_hard|هەر ڕۆژێک کە ئەنجامی دەدەیت 2 سکە بەدەست دەهێنێت.
+difficulty_earns_medium|هەر ڕۆژێک کە ئەنجامی دەدەیت 1 سکە بەدەست دەهێنێت.
+difficulty_earns_very_hard|هەر ڕۆژێک کە ئەنجامی دەدەیت 3 سکە بەدەست دەهێنێت.
+difficulty_easy|ئاسانە
+difficulty_hard|سەختە
+difficulty_label|سەختی
+difficulty_medium|مامناوەند
+difficulty_very_hard|زۆر سەختە
+edit_title|خووی دەستکاریکردن
+empty_title|هیچ خوویەک دروست نەکراوە
+entry_add|زیادکردنی هاتنە ژوورەوە
+every_day|هەموو ڕۆژێک
+every_month|هەموو مانگێک
+every_n_days|هەر %d ڕۆژێک
+every_n_months|هەر %d مانگ جارێک
+every_n_weeks|هەر %d هەفتەیەک
+every_n_years|هەر %d ساڵ جارێک
+every_week|هەموو هەفتەیەک
+every_year|هەموو ساڵێک
+focus_calendar|ساڵنامە
+focus_week|هەفتە
+formula_hint|خووەکە لەو ڕۆژانەدا پلانی بۆ دانراوە کە فۆرمولەکە ڕاستە. گۆڕاوەکان: days, weeks, months, years (لەو کاتەوەی خشتەکە دانراوە)، weekday (دووشەممە 1 تا یەکشەممە 7)، day, month, year, yearday، daysleft (لە مانگەکەدا بەجێماوە) و nth (کە بەو شێوەیە ڕۆژی هەفتە لە مانگەکەدا). بەڕێوەبەران: + - * / %, = != < > <= >=, and, or, not. نموونە: days % 3 = 0.
+formula_invalid|ئەم فۆرمولەیە ناتوانرێت بخوێنرێتەوە.
+goal_above_average|لە سەرووی تێکڕای منەوە
+goal_after|دوای
+goal_and|و
+goal_any|هەریەک
+goal_at_least|لانیکەم
+goal_at_most|زۆرترین
+goal_before|پێش
+goal_below_average|لە خوار تێکڕای منەوە
+goal_between|لە نێوان
+goal_earlier_than_average|زووتر لە تێکڕای من
+goal_later_than_average|دواتر لە تێکڕای من
+icon_label|ئایکۆن
+keep_editing|بەردەوام بە لە دەستکاریکردن
+habit_link_diary|نووسینی ڕۆژنامە
+link_practices|لینکی...
+link_practices_hint|هەڵبژێرە کە چی ئەم خووە دەشکێنێت: پراکتیزەیەکی تەواو، یان ڕۆژێک کە لە یاداشتنامەدا دەنووسیت.
+linked_practices_title|پراکتیزە بەستراوەکان
+load_more_button|زیاتر بار بکە
+mixed_practice_label|پراکتیکی تێکەڵاو
+month_1|مانگی یەک %d
+month_10|تشرینی یەکەم %d
+month_11|تشرینی دووەم %d
+month_12|کانوونی دووەم %d
+month_2|شوبات %d
+month_3|ئازار %d
+month_4|نیسان %d
+month_5|ئایار %d
+month_6|حوزەیران %d
+month_7|تەمموز %d
+month_8|ئاب %d
+month_9|ئەیلول %d
+month_by_day|لە ڕۆژەکاندا
+month_by_weekday|لە ڕۆژێکی هەفتەدا
+month_last_day|کۆتا ڕۆژی مانگ
+month_name_1|مانگی یەک
+month_name_10|ئۆکتۆبەر
+month_name_11|تشرینی دووەم
+month_name_12|کانوونی دووەم
+month_name_2|شوبات
+month_name_3|ئازار
+month_name_4|نیسان
+month_name_5|ئایار
+month_name_6|حوزەیران
+month_name_7|تەمموز
+month_name_8|ئاب
+month_name_9|ئەیلول
+name_duplicate|ئەم ناوە پێشتر بەکارهاتووە.
+name_required|ناوی خوویەک داخڵ بکە.
+new_button|+ خووی نوێ
+new_title|خووی نوێ
+question_add|پرسیار زیاد بکە
+question_placeholder|پرسیارێک، بۆ نموونە. کەی دەستم بە خواردن کرد؟
+questions_label|پرسیار بکە کەی تەواو بوو
+reminder_label|بیرم بخەرەوە لە
+reminder_off|کوژاوە
+reminder_title|کاتی خوویەک
+repeat_formula|فۆرمۆلەی
+repeat_none|هیچ ڕۆژێکی دیاریکراو نییە
+routine_title|خشتەی کار و بیرخستنەوە
+schedule_custom|داب و نەریت
+session_total_count|ژمارەی کۆی گشتی %d
+shop_add_button|زیادکردن
+shop_add_title|پاداشتێک زیاد بکە
+shop_balance_label|سکە بۆ خەرجکردن
+shop_borrow_label|قەرزکردن تا...
+shop_buy_button|کڕین
+shop_buy_left|ئەو دراوانەی کە دوای ئەوە بەجێماوە: %s
+shop_buy_title|ئەم پاداشتە بکڕیت؟
+shop_daily_claim|داواکاری +%s
+shop_daily_claimed|ئەمڕۆ داوای کردووە. سبەی وەرەوە.
+shop_daily_title|پاداشتی ڕۆژانە
+shop_edit_title|پاداشتی گۆڕینی
+shop_empty|هێشتا هیچ پاداشتێک نییە. شتێک زیاد بکە کە حەزت لێیە و نرخێکی پێ بدە.
+shop_name_placeholder|شتێک کە چێژت لێ وەردەگریت
+shop_price_label|نرخ
+shop_rewards_title|پاداشتەکانت
+shop_stats_empty|پاداشتێک بکڕە بۆ دەستپێکردنی مێژووی کڕینەکەت.
+shop_stats_last|دوایین کڕین: %s
+shop_stats_month|30 ڕۆژی ڕابردوو
+shop_stats_purchases|کڕینەکان
+shop_stats_spent|دراوی خەرجکراو
+shop_stats_title|ئاماری کڕین
+shop_stats_week|7 ڕۆژی ڕابردوو
+shop_subtitle|بەو سکانەی خووەکانت بەدەستی دەهێنن مامەڵە لەگەڵ خۆت بکە
+span_end|کۆتایی
+span_end_now|ئێستا کۆتایی دێت
+span_goal_any|هەر درێژییەک
+span_goal_longer|درێژترە لە تێکڕای من
+span_goal_shorter|کورتترە لە تێکڕای من
+span_mode|پێوانە لە سەرەتاوە تا کۆتایی
+span_running|ڕاکردن
+span_start|دەستپێکردن
+statistics_title|ئامار
+stats_all_habits|هەموو خووەکان
+stats_answered|وەڵام دراوەتەوە
+stats_answers_title|وەڵامەکان، 30 ڕۆژی ڕابردوو
+stats_average|تێکڕای
+stats_best_hold|باشترین ڕاگرتن
+stats_best_streak|باشترین ڕیزبەندی
+stats_current_streak|هێڵی ئێستا
+stats_daily_completions|تەواوکردنی ڕۆژانە
+stats_day_plural|%d ڕۆژ
+stats_day_singular|%d ڕۆژ
+stats_ended|کۆتایی هات
+stats_last_30_days|30 ڕۆژی ڕابردوو
+stats_longest|درێژترین
+stats_metric_trends|پێوانەکان، 30 ڕۆژ دەخایەنێت
+stats_mood_average|تێکڕای باری دەروونی
+stats_mood_checkins|چێک-ئین
+stats_mood_title|باری دەروونی دوای مەشقکردن
+stats_no_rounds_month|لە مانگی کۆتاییدا هیچ خولێک نەکراوە
+stats_no_rounds_week|لە هەفتەی کۆتاییدا هیچ خولێک نەکراوە
+stats_on_target|لەسەر ئامانج
+stats_point_off_target|لە دەرەوەی ئامانج: %s
+stats_point_on_target|لەسەر ئامانج: %s
+stats_practice_time|کاتی مەشقکردن
+stats_spans_title|spans، 30 ڕۆژ دەخایەنێت
+stats_started|دەستی پێکردووە
+stats_time_range|زووترین - نوێترین
+stats_total|کۆی گشتی
+stats_total_hold|کۆی گشتی ڕاگرتن
+stats_weekday_pattern|شێوازی ڕۆژانی هەفتە
+stats_wim_hof_hold_rounds|ویم هۆف خولەکانی ڕاگرتن
+tracking_check|ڕۆژەکە دیاری بکە
+tracking_count|ژماردن بۆ %d
+tracking_hint|پراکتیزە و ژمارە پەیوەندیدارەکان
+tracking_span|دەستپێکردن تا کۆتایی
+tracking_title|هەڵبژاردەکانی بەدواداچوون
+unit_hours|ه
+unit_minutes|م
+unsaved_message|گۆڕانکارییەکانتان لەم خووەدا هەڵبگرن پێش ئەوەی بڕۆن؟
+unsaved_title|گۆڕانکارییە پاشەکەوت نەکراوەکان
+week_fifth|پێنجەم
+week_first|یەکەم
+week_fourth|چوارەم
+week_last|دواهەمین
+week_of_month_label|هەفتەی مانگ
+week_second|دووەم
+week_third|سێیەم
+deactivated_hint|خوویەک لێرە ڕابکێشە بۆ ئەوەی ناچالاک بێت، یان بەرەو سەرەوە بۆ خووەکانت بۆ ئەوەی چالاک بکەیتەوە.
+done_count_label|%d / %d خووەکان ئەنجامدراون
+guide_coins|هەر خوویەک کە تەواو دەکەیت سکەت دەستدەکەوێت، ئەوانەی سەختترن زیاتر بەدەست دەهێنن. پەنجە بنێ بە دوکانەکە بۆ ئەوەی خەرجیان بکەیت لەسەر ئەو پاداشتانەی کە خۆت هەڵیدەبژێریت!
+guide_meditation_edit|لە دەستکاریکردندا، دەتوانیت ناو، ئایکۆن، ڕەنگ و خشتەکە بگۆڕیت، پراکتیزەکانی بەستەر، و هەڵبژێریت کە چی بەدواداچوون بکەیت: ژماردنێک، spanێک لە سەرەتاوە تا کۆتایی، یان پرسیارەکان.
+guide_meditation_session_data|کاتێک کە پراکتیزەیەکی بەستراو تەواو دەکەیت، ڕۆژەکەی خۆی پڕ دەبێتەوە. لە هەر کاتێکدا ڕۆژێکی پڕکراو پەنجە بنێ بۆ بینینی دانیشتن و وەڵامەکانی.
+guide_meditation_statistics|ئامارەکان نیشان دەدەن کە چۆن گەشە دەکەیت: هێڵەکانت، 30 ڕۆژی کۆتاییت، و وەڵامەکانت، spans و پراکتیزەکانت کۆدەبنەوە بۆ چی.
+guide_meditation_views|ئەمەش مێژووی خووەکە دەکاتەوە، هەفتە بە هەفتە یان وەک ساڵنامە، بۆیە دەتوانیت ئاوڕێک لە دواوە بدەیتەوە و هەر ڕۆژێک پڕیبکەیتەوە.
+guide_overview_grid|هەر بازنەیەک ڕۆژێکە. بۆ پشکنینی ڕۆژی پشوو، یان بۆ ژماردن، وەڵامدانەوەی پرسیارەکان، یان دەستپێکردن و کۆتایی هێنان بە سپانێک، لێی بدە. بۆ زانیاری زیاتر لەسەر خوویەک پەنجە بنێ، یان ڕایبکێشە بۆ ئەوەی ڕێکبخەیتەوە یان بیگوازیتەوە بۆ ناچالاک.
+guide_overview_progress|لێرەدا من حساب بۆ خووەکانی ئەمڕۆ دەکەم و چەندت کردووە. سەیری پڕبوونی بارەکە بکە لەگەڵ ڕۆشتنت!
+inactive_section|خووەکانی ناچالاک (%d)
+shop_button|دوکان
+today|ئەمڕۆ
+no_sessions|هیچ دانیشتنێک نییە
+practice_home_repetitions|%d دووبارەکردنەوە
+profile_progress_title|چالاکیی
+results_metric_seconds|%ds
+results_rounds|%d خولەکان
+review_count|ژمارە
+reward_icon_bubble_tea|چای بڵق
+reward_icon_candle|مۆمی سپا
+reward_icon_chocolate|شوکولاتە بار
+stats_hourly_title|چالاکیی بەپێی کاتژمێر
+stats_hourly_empty|هیچ کاتێکی ناوخۆیی لە 30 ڕۆژی ڕابردوودا تۆمار نەکراوە.
+reward_icon_coffee|قاوە / کافاین
+reward_icon_energy_drink|خواردنەوەی وزە
+reward_icon_soda|سۆدە
+round_number_label|خولی %d
+save_button|پاشەکەوتکردن
+session_count_plural|%d دانیشتنەکان
+session_count_singular|دانیشتنی %d
+session_resize_button|گۆڕینی قەبارە
+skip_button|پەڕینەوە
+statistics_day_offset_label|%dد
+statistics_now_label|ئێستا
+sun_salutation_seconds_per_breath|%d s / هەناسەدان
+tab_habits|خووەکان
+toggle_off|OFF
+toggle_on|ON
+results_write_failed|نەتوانرا گۆڕانکارییەکان پاشەکەوت بکات. تکایە دووبارە هەوڵبدەرەوە.
+links_unavailable|چالاکییە پەیوەندیدارەکان بەردەست نین
+records_unavailable|تۆمارەکانی خووەکان بەردەست نین
+practice_start_button|دەستپێکردنی مەشقکردن
+tutorial_step_progress|هەنگاوی %d لە %d
+entity_profile|پرۆفایلی یەکە
+entity_unavailable|یەکە بەردەست نییە.
+entity_open_failed|نەتوانرا پرۆفایلی یەکە بکرێتەوە.
+sync_unavailable|هاوکاتکردنی خوو بەردەست نییە
+start_failed|نەتوانرا خووەکان دەستپێبکات.
+stats_trend_keyboard|بۆ خاڵەکان ←/→ و بۆ پێوانەکان ↑/↓ بەکاربهێنە.
+default_reading_name|خوێندنەوە
+default_walking_name|بە پێ ڕۆیشتن
+default_water_name|ئاو بخۆرەوە
+default_stretching_name|کشانی جەستە
+resize_habit_column|گۆڕینی قەبارەی ستوونی خوو

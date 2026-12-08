@@ -1,0 +1,314 @@
+guide_title|Mɔfiame
+back_button|Trɔ yi megbe
+next_button|Eyome
+done_button|Wowɔe
+overview_title|Kpɔɖeŋu bliboa
+today_label|Egbea
+shop_title|Fiase me tɔ
+add_habit|Tsɔ numame kpee
+name_label|Ŋkɔ
+diff_easy|Ele bɔbɔe
+diff_medium|Gbeƒãɖela
+diff_hard|Sesẽ
+diff_very_hard|Esesẽ ŋutɔ
+kind_count|Xexlẽme
+kind_yes_no|Ẽ alo ao
+goal_label|Enyo ne
+goal_invalid|Ŋlɔ taɖodzinu si sɔ. Zã gaƒoƒo:aɖabaƒoƒo na ɣeyiɣiwo kple didimewo.
+streak_label|Ʋuʋudedi
+last_30_days|Ŋkeke 30 siwo va yi
+deactivate_button|Tsɔe de dɔwɔwɔ nu
+activate_button|Wɔ dɔ
+rewards_title|Teƒeɖoɖowo
+price_label|Ga home si woaxe
+buy_button|Ƒle nu
+claim_button|Nyabiase
+claimed_label|Wobia tso ame si
+kind_label|Dɔmenyonyo
+add_button|Tsɔ kpe ɖe eŋu
+language_label|Gbegbɔgblɔ
+cancel_button|Te fli ɖe eme
+clear_button|Eme kɔ
+close_button|Kloe
+delete_button|Tsɔe ɖa
+discard_button|Tsɔe ƒu gbe
+exercise_astral_projection|Ɣletivimefakaka ƒe Nukpɔkpɔ
+exercise_meditation|Ŋugbledede
+exercise_patterns|Gbɔgbɔ ƒe Nɔnɔmewo
+exercise_sun_salutation|Ɣe ƒe Gbedoname
+exercise_tai_chi|Tai Chi ƒe nya
+exercise_wim_hof|Wim Hof Gbɔgbɔ
+exercise_workout|Aɖabaƒoƒo 7 ƒe Kamedede
+answer_as|Ŋuɖoɖo abe
+answer_no|Ao
+answer_number|Xexlẽdzesi
+answer_text|Nuŋɔŋlɔ
+answer_time|Ɣeyiɣi
+answer_yes|Ẽ
+answer_yes_no|Ẽ alo ao
+change_coins|Gakuwo: %s » %s
+change_color|Amadede trɔ
+change_created|Wowɔe
+change_deleted|Wotutui ɖa
+change_description|Wotrɔ numeɖeɖe
+change_difficulty|Sesẽme: %s » %s
+change_icon|Wotrɔ dzesi
+change_name|Wotrɔ ŋkɔ nɛ be: %s » %s
+change_paused|Wotɔ vie
+change_practices|Nuwɔna siwo do ƒome kple wo nɔewo trɔ
+change_question_added|Nyabiase si wotsɔ kpe ɖe eŋu: %s
+change_question_answer|%s: ŋuɖoɖo abe %s » %s ene.
+change_question_goal|%s: nyui ne %s » %s
+change_question_removed|Woɖe nyabiasea ɖa: %s
+change_question_words|Nyabiase si wogbugbɔ gblɔ be: %s » %s
+change_reminder|Ŋkuɖodzinya: %s » %s
+change_resumed|Wogadze egɔme ake
+change_schedule|Wotrɔ ɖoɖowɔɖia
+change_span_goal|Spans nyuie ne %s » %s .
+change_tracking|Dzɔdzɔmenuwo yometiti: %s » %s
+changes_title|Tɔtrɔwo
+coins_per_occurrence|Gakuwo le nudzɔdzɔ ɖesiaɖe me
+coins_signed_hint|Asixɔxɔ manyomanyowo ɖea gakuwo le eme; 0 menaa ɖeke o.
+color_label|Amadede ƒe amadede
+counter_mode|Xexlẽdzesi ƒe nɔnɔme
+counter_target|Gbesiagbe taɖodzinu
+create_button|Wɔ numame na ame
+custom_coins|Gaku siwo wowɔ ɖe ɖoɖo nu
+day_entries|Nya siwo woŋlɔ
+day_fri|Dzoɖagbe
+day_mon|Memleɖagbe
+day_sat|Memleɖagbe
+day_sun|Ɣe
+day_thu|Yawoɖagbe
+day_total_count_suffix| / katã %d
+day_tue|Kuɖagbe
+day_wed|Kuɖagbe
+default_exercise_description|Wu Aɖabaƒoƒo 7 ƒe Kamededea nu.
+default_exercise_name|Kamedede
+default_meditation_description|Gbɔgbɔ kple ŋugbledede ƒe ɣeyiɣiwo.
+default_meditation_name|Ŋugbledede
+default_name_format|Numame %d .
+default_yoga_description|Yoga ƒe hehexɔxɔ ƒe ɣeyiɣiwo.
+default_yoga_name|Yoga ƒe nuwɔna
+delete_habit_button|Tutu Numame
+delete_message|Ðe numame sia ɖaa? Womate ŋu atrɔ esia o.
+delete_title|Ðe numame ɖaa?
+description_label|Numeɖeɖe (ne èdi) .
+details_title|Nyatakakawo tsitotsito
+difficulty_earns_easy|Ekpɔa gaku 1⁄2 gbesiagbe si nèwɔe.
+difficulty_earns_hard|Ekpɔa gaku 2 gbesiagbe si nèwɔe.
+difficulty_earns_medium|Ekpɔa gaku 1 gbesiagbe si nèwɔe.
+difficulty_earns_very_hard|Ekpɔa gaku 3 gbesiagbe si nèwɔe.
+difficulty_easy|Ele bɔbɔe
+difficulty_hard|Sesẽ
+difficulty_label|Sesẽme
+difficulty_medium|Gbeƒãɖela
+difficulty_very_hard|Esesẽ ŋutɔ
+edit_title|Trɔ Asi Le Nu Ŋu ƒe Numame
+empty_title|Womewɔ numame aɖeke o
+entry_add|Tsɔ nya si woŋlɔ kpee
+every_day|Gbesiagbe
+every_month|Ɣleti sia ɣleti
+every_n_days|Ŋkeke ɖesiaɖe %d
+every_n_months|Ɣleti %d ɖesiaɖe
+every_n_weeks|Kwasiɖa ɖesiaɖe %d
+every_n_years|Ƒe ɖesiaɖe %d
+every_week|Kwasiɖa sia kwasiɖa
+every_year|Ƒe sia ƒe
+focus_calendar|Ɣletigbalẽ
+focus_week|Kwasiɖa
+formula_hint|Wowɔa ɖoɖo ɖe numamea ŋu le ŋkeke siwo dzi mɔxexeɖedɔléle nu ƒe mɔnu la nye nyateƒe. Trɔtrɔwo: days, weeks, months, years (esi woɖo ɖoɖowɔɖia), weekday (Memleɖa 1 vaseɖe Kwasiɖagbe 7), day, month, year, yearday, daysleft (si susɔ le ɣletia me) kple nth (siwo nye kwasiɖanuwuwu le ɣletia me nenema). Dɔwɔlawo: + - * / %, = != < > <= >=, and, or, not. Kpɔɖeŋu: days % 3 = 0.
+formula_invalid|Womate ŋu axlẽ mɔfiame sia o.
+goal_above_average|Ewu nye mamã dedie nu
+goal_after|Le ema megbe
+goal_and|kple
+goal_any|Ðesiaɖe
+goal_at_least|Ne mede ɖeke o la,
+goal_at_most|Ne mede ɖeke o la,
+goal_before|Do ŋgɔ na
+goal_below_average|Le nye mamã dedie nu
+goal_between|Le dome
+goal_earlier_than_average|Do ŋgɔ na nye mamã dedie
+goal_later_than_average|Emegbe wu nye mamã dedie
+icon_label|Nɔnɔmetata
+keep_editing|Yi edzi nànɔ asitɔtrɔ wɔm
+habit_link_diary|Ŋkekegbalẽ me nyawo ŋɔŋlɔ
+link_practices|Kadodo si yi
+link_practices_hint|Tia nusi xea mɔ na numame sia: nuwɔna aɖe si nèwu enu, alo ŋkeke si nàŋlɔ ɖe Ŋkekegbalẽ me.
+linked_practices_title|Nuwɔna siwo do ƒome kple wo nɔewo
+load_more_button|Tsɔ agba bubuwo de eme
+mixed_practice_label|Nuwɔna si wotsaka
+month_1|Dzove %d
+month_10|October %d ƒe ɣleti gbãtɔ.
+month_11|November %d ƒe ɣleti gbãtɔ.
+month_12|December %d ƒe ɣleti gbãtɔ.
+month_2|February %d ƒe ɣleti gbãtɔ.
+month_3|March %d ƒe xexlẽme.
+month_4|April %d ƒe ɣleti gbãtɔ.
+month_5|May %d ƒe ɣeyiɣia me.
+month_6|June %d ƒe ɣleti gbãtɔ.
+month_7|Dzomegbe %d
+month_8|Afɔfiɛ %d
+month_9|September %d ƒe ɣleti gbãtɔ.
+month_by_day|Le ŋkekewo dzi
+month_by_weekday|Le kwasiɖanuwuwu aɖe dzi
+month_last_day|Ɣletia ƒe ŋkeke mamlɛtɔ
+month_name_1|January ƒe ɣleti gbãtɔ
+month_name_10|October ƒe ɣeyiɣia me
+month_name_11|November ƒe ɣleti
+month_name_12|December ƒe ɣleti
+month_name_2|February ƒe ɣleti gbãtɔ
+month_name_3|March ƒe ɣleti
+month_name_4|April ƒe ɣeyiɣia me
+month_name_5|May
+month_name_6|June ƒe ɣleti
+month_name_7|July ƒe ɣleti
+month_name_8|August ƒe ɣleti
+month_name_9|September ƒe ɣleti
+name_duplicate|Wole ŋkɔ sia zãm xoxo.
+name_required|Ŋlɔ numame ƒe ŋkɔ.
+new_button|+ Numame Yeye
+new_title|Numame Yeye
+question_add|Tsɔ nyabiase kpee
+question_placeholder|Nyabiase aɖe, e.g. Ɣekaɣie medze nuɖuɖu gɔme?
+questions_label|Bia ne èwɔe vɔ
+reminder_label|Ðo ŋku edzi nam le
+reminder_off|Tsi
+reminder_title|Ɣeyiɣi na numame aɖe
+repeat_formula|Mɔfiame
+repeat_none|Ŋkeke aɖeke meli si woɖo ɖi o
+routine_title|Ðoɖowɔɖi & ŋkuɖodzinya
+schedule_custom|Dekɔnu
+session_total_count|Xexlẽme bliboa %d
+shop_add_button|Tsɔ kpe ɖe eŋu
+shop_add_title|Tsɔ teƒeɖoɖo kpee
+shop_balance_label|gaku siwo woazã
+shop_borrow_label|Do ga vaseɖe
+shop_buy_button|Ƒle nu
+shop_buy_left|Gaku siwo wogblẽ ɖi le ema megbe: %s
+shop_buy_title|Ƒle teƒeɖoɖo sia?
+shop_daily_claim|Nyabiase +%s
+shop_daily_claimed|Wobia egbea. Trɔ va etsɔ.
+shop_daily_title|Gbesiagbe fetu
+shop_edit_title|Trɔ fetu
+shop_empty|Teƒeɖoɖo aɖeke meli haɖe o. Tsɔ nane si doa dzidzɔ na wò kpe ɖe eŋu eye nàna asixɔxɔ aɖe nɛ.
+shop_name_placeholder|Nane si doa dzidzɔ na wò
+shop_price_label|Ga home si woaxe
+shop_rewards_title|Wò teƒeɖoɖowo
+shop_stats_empty|Ƒle teƒeɖoɖo aɖe be nàdze wò nuƒle ŋutinya gɔme.
+shop_stats_last|Woƒle mamlɛtɔ: %s
+shop_stats_month|Ŋkeke 30 siwo va yi
+shop_stats_purchases|Nuƒleƒewo
+shop_stats_spent|Gaku siwo wozã
+shop_stats_title|Nuƒle ŋuti akɔntabubuwo
+shop_stats_week|Ŋkeke 7 mamlɛawo
+shop_subtitle|Tsɔ gaku siwo wò numamewo kpɔna la wɔ nu ɖe ɖokuiwò ŋu
+span_end|Nuwuwu
+span_end_now|Wu enu fifia
+span_goal_any|Didime ɖesiaɖe
+span_goal_longer|Edidi wu nye mamã dedie
+span_goal_shorter|Kpuie wu nye mamã dedie
+span_mode|Dzidze gɔmedzedze vaseɖe nuwuwu
+span_running|duƒuƒu
+span_start|Dze egɔme
+statistics_title|Akɔntabubuwo
+stats_all_habits|Numamewo katã
+stats_answered|Woɖo eŋu
+stats_answers_title|Ŋuɖoɖowo, ŋkeke 30 sɔŋ
+stats_average|Mamã dedie nu
+stats_best_hold|Lé asi nyuie wu
+stats_best_streak|Streak nyuitɔ kekeake
+stats_current_streak|Fifia ƒe streak
+stats_daily_completions|Gbesiagbe nuwuwu
+stats_day_plural|%d ŋkekewo
+stats_day_singular|%d ŋkeke
+stats_ended|Wowu enu
+stats_last_30_days|Ŋkeke 30 siwo va yi
+stats_longest|Diditɔ kekeake
+stats_metric_trends|Dzidzenuwo, ŋkeke 30 sɔŋ
+stats_mood_average|Seselelãme le mama dedie nu
+stats_mood_checkins|Amewo ƒe xɔxlɔ̃
+stats_mood_title|Seselelãme le hehexɔxɔ vɔ megbe
+stats_no_rounds_month|Womewɔ ƒoƒo aɖeke le ɣleti mamlɛtɔ me o
+stats_no_rounds_week|Womewɔ ƒoƒo aɖeke le kwasiɖa mamlɛtɔ me o
+stats_on_target|Le taɖodzinua dzi
+stats_point_off_target|off taɖodzinu: %s
+stats_point_on_target|le taɖodzinu ŋu: %s
+stats_practice_time|Ɣeyiɣi si woatsɔ asrɔ̃e
+stats_spans_title|Spans, xɔa ŋkeke 30
+stats_started|Wodze egɔme
+stats_time_range|Gbãtɔ - yeyetɔ
+stats_total|Wo katã ƒe xexlẽme
+stats_total_hold|Nusiwo katã lé ɖe asi
+stats_weekday_pattern|Kwasiɖagbe ƒe kpɔɖeŋu
+stats_wim_hof_hold_rounds|Wim Hof léa ƒoƒo
+tracking_check|De dzesi ŋkekea
+tracking_count|Xlẽe vaseɖe %d.
+tracking_hint|Nuwɔna siwo do ƒome kple wo nɔewo kple xexlẽdzesiwo
+tracking_span|Dze egɔme vaseɖe nuwuwu
+tracking_title|Tiatia siwo woatsɔ akplɔe ɖo
+unit_hours|h
+unit_minutes|m
+unsaved_message|Dzra wò tɔtrɔwo ɖo ɖe numame sia ŋu hafi nàdzoa?
+unsaved_title|Tɔtrɔ siwo womedzra ɖo o
+week_fifth|Atɔ̃lia
+week_first|Gbãtɔ
+week_fourth|Enelia
+week_last|Mlɔetɔ
+week_of_month_label|Ɣletia ƒe kwasiɖa
+week_second|Evelia
+week_third|Etɔ̃lia
+deactivated_hint|He numame aɖe va afisia be wòagawɔ dɔ o, alo yi dzi ɖe wò numamewo me be wòagawɔ dɔ ake.
+done_count_label|%d / %d numame siwo wowɔ
+guide_coins|Numame ɖesiaɖe si nèwu enu la naa gaku nɔa asiwò, eye esiwo sesẽ wu la kpɔa ga geɖe wu. Zi fiasea dzi be nàzã wo ɖe teƒeɖoɖo siwo wò ŋutɔ nètia ŋu!
+guide_meditation_edit|Le Trɔ asi le eŋu me la, àte ŋu atrɔ ŋkɔ, dzesi, amadede kple ɖoɖowɔɖi, kadodo ƒe nuwɔnawo, eye nàtia nusi nàkplɔ ɖo: xexlẽme aɖe, span tso gɔmedzedze vaseɖe nuwuwu, alo nyabiasewo.
+guide_meditation_session_data|Ne èwu nuwɔna si do ƒome kplii nu la, eƒe ŋkekea yɔa eme le eɖokui si. Zi ŋkeke si yɔ fũu dzi ɣesiaɣi be nàkpɔ eƒe ɣeyiɣiwo kple ŋuɖoɖowo.
+guide_meditation_statistics|Akɔntabubuwo ɖe alesi nèle tsitsim fia: wò streaks, wò ŋkeke 30 mamlɛawo, kple nusi wò ŋuɖoɖowo, spans kple nuwɔnawo ƒo ƒu.
+guide_meditation_views|Esia ʋua numamea ƒe ŋutinya, kwasiɖa sia kwasiɖa alo abe ɣletigbalẽ ene, ale be nàte ŋu atrɔ akpɔ megbe ahakpee ɖo gbesiagbe.
+guide_overview_grid|Kplɔ̃ɖoƒe ɖesiaɖe nye ŋkeke ɖeka. Zi edzi be nàlé ŋku ɖe mɔkekea ŋu, alo nàxlẽ, aɖo nyabiasewo ŋu, alo adze span aɖe gɔme ahawu enu. Zi numame aɖe dzi be nàkpɔ bubuwo, alo hee be nàgbugbɔ aɖoe ɖe ɖoɖo nu alo nàtsɔe ayi Inactive.
+guide_overview_progress|Le afisia la, mexlẽa egbe ƒe numamewo kple agbɔsɔsɔme si nèwɔ. Kpɔ ahadzraƒea wòayɔ fũu esi nèle yiyim!
+inactive_section|Numame siwo mewɔa dɔ o (%d) .
+shop_button|Fiase me tɔ
+today|Egbea
+no_sessions|Kpekpe aɖeke meli o
+practice_home_repetitions|%d ƒe amedɔdɔwo
+profile_progress_title|Dɔwɔna
+results_metric_seconds|%d ƒe nya
+results_rounds|%d ƒe ƒuƒoƒo
+review_count|Xexlẽme
+reward_icon_bubble_tea|Tii si wotsɔa bubble wɔe
+reward_icon_candle|Spa ƒe bosomikaɖi
+reward_icon_chocolate|Tsokolet ƒomevi aɖe
+stats_hourly_title|Dɔwɔna le gaƒoƒo nu
+stats_hourly_empty|Womeŋlɔ nutoa me ɣeyiɣi aɖeke ɖi le ŋkeke 30 siwo va yi me o.
+reward_icon_coffee|Kɔfi / caffeine ƒe nuɖuɖu
+reward_icon_energy_drink|Ŋusẽnono
+reward_icon_soda|Soda ƒe ƒuƒoƒo
+round_number_label|Kplɔ̃ɖoɖo %d
+save_button|Ðe Ðoƒe
+session_count_plural|%d ɣeyiɣiwo
+session_count_singular|%d ƒe ɣeyiɣi
+session_resize_button|Trɔ asi le eƒe lolome ŋu
+skip_button|Tsɔe ƒu gbe
+statistics_day_offset_label|%dd
+statistics_now_label|Fifia
+sun_salutation_seconds_per_breath|%d s / gbɔgbɔ
+tab_habits|Numamewo
+toggle_off|ƲUƲU ƑE NUÐEÐEŊUTI
+toggle_on|NU SIWO WOKPƆNA
+results_write_failed|Mete ŋu dzra tɔtrɔwo ɖo o. Taflatse gadze agbagba ake.
+links_unavailable|Dɔwɔna siwo do ƒome kplii la meli o
+records_unavailable|Numame ŋuti nuŋlɔɖiwo meli o
+practice_start_button|Dze Nusɔsrɔ̃ gɔme
+tutorial_step_progress|Afɔɖeɖe %d si le %d me.
+entity_profile|Dɔwɔƒe ƒe nɔnɔmetata
+entity_unavailable|Dɔwɔƒea meli o.
+entity_open_failed|Mete ŋu ʋu Entity ƒe nɔnɔmetata o.
+sync_unavailable|Numame ƒe wɔwɔ ɖekae mele dɔ wɔm o
+start_failed|Mete ŋu dze Numamewo gɔme o.
+stats_trend_keyboard|Zã ←/→ na teƒewo eye ↑/↓ na dzidzenuwo.
+default_reading_name|Xlẽe
+default_walking_name|Azɔlizɔzɔ
+default_water_name|No tsi
+default_stretching_name|Kekeɖenudɔwɔwɔ
+resize_habit_column|Trɔ asi le numame ƒe sɔti ŋu

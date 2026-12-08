@@ -1,6 +1,6 @@
 import { signal, type Signal } from "ziran";
 import { setting, setSetting } from "./data/client";
-import { languageCodes } from "./locale";
+import {languageCodes} from "../../modules/i18n/languages";
 import { today } from "../../modules/time/time";
 
 function localeIndex(): number {

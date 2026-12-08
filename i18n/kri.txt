@@ -1,0 +1,314 @@
+guide_title|Gayd fɔ di pɔsin
+back_button|Bak bak
+next_button|Di nɛks wan
+done_button|Dɛn dɔn du am
+overview_title|Ɔvaviu
+today_label|Tide
+shop_title|Shop na di shɔp
+add_habit|Ad abit
+name_label|Nem fɔ di pɔsin
+diff_easy|I izi fɔ du
+diff_medium|Midiɔm
+diff_hard|I at fɔ du
+diff_very_hard|I rili at fɔ du
+kind_count|Kɔnt
+kind_yes_no|Yɛs ɔ nɔ
+goal_label|Gud we
+goal_invalid|Ɛntay wan valid gol. Yuz awa:minit fɔ di tɛm ɛn lɔng.
+streak_label|Strik we yu de du
+last_30_days|Las 30 dez
+deactivate_button|Diaktiv am
+activate_button|Aktivet yu
+rewards_title|Riwɔd dɛn
+price_label|Prays fɔ di pɔsin
+buy_button|Bay
+claim_button|Klɛm fɔ di pɔsin
+claimed_label|Dɛn kin aks fɔ am
+kind_label|Di kayn we aw pɔsin de du am
+add_button|Ad
+language_label|Langwej we yu de tɔk
+cancel_button|Kansel fɔ di wok
+clear_button|Klia wan
+close_button|Klos
+delete_button|Dilit di pɔsin
+discard_button|Fɔ trowe am
+exercise_astral_projection|Astral Projɛkshɔn
+exercise_meditation|Fɔ tink gud wan
+exercise_patterns|Di we aw yu de blo
+exercise_sun_salutation|Salut fɔ di San
+exercise_tai_chi|Tai Chi we de na di wɔl
+exercise_wim_hof|Wim Hof we yu de blo
+exercise_workout|7-Minit Wokɔt
+answer_as|Ansa as
+answer_no|Nɔ
+answer_number|Nɔmba
+answer_text|Tɛks
+answer_time|Tɛm
+answer_yes|Yɛs
+answer_yes_no|Yɛs ɔ nɔ
+change_coins|Kɔyn dɛn: %s » %s
+change_color|Di kɔlɔ chenj
+change_created|Dɛn mek am
+change_deleted|Dɛn dɔn dilit am
+change_description|Diskripshɔn chenj
+change_difficulty|Difikulti: %s » %s
+change_icon|Aykɔn chenj
+change_name|Dɛn chenj di nem: %s » %s
+change_paused|Dɛn dɔn stɔp fɔ tɔk
+change_practices|Dɛn chenj di we aw dɛn de du tin we gɛt fɔ du wit dɛnsɛf
+change_question_added|Kwɛshɔn ad: %s
+change_question_answer|%s: ansa as %s » %s
+change_question_goal|%s: gud we %s » %s
+change_question_removed|Kwɛshɔn we dɛn pul: %s
+change_question_words|Kwɛshɔn we dɛn riwɔd: %s » %s
+change_reminder|Mɛmba: %s » %s
+change_resumed|Dɛn dɔn bigin fɔ du am bak
+change_schedule|Dɛn chenj di schedule
+change_span_goal|Spans gud we %s » %s
+change_tracking|Trak: %s » %s we yu de trak.
+changes_title|Chenj dɛn
+coins_per_occurrence|Kɔyn dɛn fɔ ɛni wan we apin
+coins_signed_hint|Negativ valyu dɛn kin pul kɔyn dɛn; 0 nɔ de gi ɛni wan.
+color_label|Kɔlɔ
+counter_mode|Kɔnta mɔd
+counter_target|Di target fɔ ɛvride
+create_button|Krio abit
+custom_coins|Kɔstɔm kɔyn dɛn
+day_entries|Ɛntri dɛn
+day_fri|Fri
+day_mon|Mɔn
+day_sat|Sat
+day_sun|San
+day_thu|Tɔs
+day_total_count_suffix| / tot ɔl %d.
+day_tue|Tɛstamɛnt
+day_wed|Wed
+default_exercise_description|Kɔmplit di 7 minit Wokɔt.
+default_exercise_name|Ɛksesaiz
+default_meditation_description|Seshɔn fɔ blo ɛn tink gud wan.
+default_meditation_name|Fɔ tink gud wan
+default_name_format|Abit %d
+default_yoga_description|Yoga prɛktis sɛshɔn dɛn.
+default_yoga_name|Yoga we yu de du
+delete_habit_button|Dilit di Abit
+delete_message|Dilit dis abit? Dis nɔ go ebul fɔ chenj.
+delete_title|Dilit di abit?
+description_label|Diskripshɔn (we yu kin pik) .
+details_title|Ditiɛl dɛn
+difficulty_earns_easy|I de gɛt 1⁄2 kɔyn ɛvride we yu du am.
+difficulty_earns_hard|I de gɛt 2 kɔyn ɛvride we yu du am.
+difficulty_earns_medium|I de gɛt 1 kɔyn ɛvride we yu du am.
+difficulty_earns_very_hard|I de gɛt 3 kɔyn ɛvride we yu du am.
+difficulty_easy|I izi fɔ du
+difficulty_hard|I at fɔ du
+difficulty_label|I nɔ izi fɔ du
+difficulty_medium|Midiɔm
+difficulty_very_hard|I rili at fɔ du
+edit_title|Ɛdit Abit
+empty_title|Dɛn nɔ mek ɛni abit
+entry_add|Ad ɛntri
+every_day|Ɛvride
+every_month|Ɛvri mɔnt
+every_n_days|Ɛvri %d dez
+every_n_months|Ɛvri %d mɔnt
+every_n_weeks|Ɛvri %d wik
+every_n_years|Ɛvri %d ia
+every_week|Ɛvri wik
+every_year|Ɛvri ia
+focus_calendar|Kalɛnda fɔ di wok
+focus_week|Wik fɔ di wik
+formula_hint|Dɛn kin plan di abit pan de dɛn we di fɔmula na tru. Variables: days, weeks, months, years (bikɔs dɛn dɔn sɛt di schedule), weekday (Mɔnde 1 to Sɔnde 7), day, month, year, yearday, daysleft (lɛf insay di mɔnt) ɛn nth (we da kayn wikde de insay di mɔnt). Di wan dɛn we de ɔpreshɔn: + - * / %, = != < > <= >=, and, or, not. Ɛgzampul: days % 3 = 0.
+formula_invalid|Dis fɔmula nɔ kin rid.
+goal_above_average|Abov mi avrej
+goal_after|Afta
+goal_and|ɛn
+goal_any|Ɛni wan
+goal_at_least|At ɔl
+goal_at_most|If i pas ɔl
+goal_before|Bifo dis tɛm
+goal_below_average|Dɔŋ mi avrej
+goal_between|Bitwin
+goal_earlier_than_average|Bifo pas mi avrej
+goal_later_than_average|Leta pas mi avrej
+icon_label|Aykɔn
+keep_editing|Kip fɔ ɛdit
+habit_link_diary|Di ɛntrɛ na di dayari
+link_practices|Link to
+link_practices_hint|Pik wetin de chɛk ɔf dis abit: wan prɛktis we dɔn dɔn, ɔ wan de we yu rayt na Dayari.
+linked_practices_title|Prɔsis dɛn we gɛt fɔ du wit dɛnsɛf
+load_more_button|Lod mɔ
+mixed_practice_label|Miks prɔsis
+month_1|Janwari %d
+month_10|Ɔktoba %d
+month_11|Novɛmba %d
+month_12|Disɛmba %d
+month_2|Fɛbwari %d
+month_3|Mach %d
+month_4|Epril %d
+month_5|May %d
+month_6|Jun %d
+month_7|Julay %d
+month_8|Ɔgɔst %d
+month_9|Sɛptɛmba %d
+month_by_day|Na di de dɛn
+month_by_weekday|Na wan wik de
+month_last_day|Las de fɔ di mɔnt
+month_name_1|Janwari
+month_name_10|Ɔktoba
+month_name_11|Novɛmba
+month_name_12|Disɛmba
+month_name_2|Fɛbwari
+month_name_3|Mach
+month_name_4|Epril
+month_name_5|May
+month_name_6|Jun
+month_name_7|Julay
+month_name_8|Ɔgɔst
+month_name_9|Sɛptɛmba
+name_duplicate|Dɛn dɔn ɔlrɛdi de yuz dis nem.
+name_required|Ɛntay wan abit nem.
+new_button|+ Nyu Abit
+new_title|Nyu Abit
+question_add|Ad kwɛstyɔn
+question_placeholder|Wan kwɛstyɔn, ɛgz. Ustɛm a bigin fɔ it?
+questions_label|Aks we yu dɔn du am
+reminder_label|Mɛmba mi na
+reminder_off|Ɔf
+reminder_title|Taym fɔ wan abit
+repeat_formula|Fɔmula
+repeat_none|Nɔ de dɛn we dɛn dɔn sɛt
+routine_title|Skedul & mɛmba
+schedule_custom|Kɔstɔm
+session_total_count|Tɔtɔl kɔnt %d
+shop_add_button|Ad
+shop_add_title|Ad wan blɛsin
+shop_balance_label|kɔyn dɛn fɔ spɛn
+shop_borrow_label|Borrow te to
+shop_buy_button|Bay
+shop_buy_left|Kɔyn dɛn we dɛn lɛf afta dat: %s
+shop_buy_title|Bay dis prayz?
+shop_daily_claim|Klɛm +%s
+shop_daily_claimed|Dɛn klem am tide. Kam bak tumara.
+shop_daily_title|Riwɔd ɛvride
+shop_edit_title|Chenj riwɔd
+shop_empty|Nɔ riwɔd yet. Ad sɔntin we yu lɛk ɛn gi am prayz.
+shop_name_placeholder|Sɔntin we yu lɛk
+shop_price_label|Prays fɔ di pɔsin
+shop_rewards_title|Yu blɛsin dɛn
+shop_stats_empty|Bay wan riwɔd fɔ stat yu bay istri.
+shop_stats_last|Di las tin we dɛn bay: %s
+shop_stats_month|Las 30 dez
+shop_stats_purchases|Di tin dɛn we pɔsin kin bay
+shop_stats_spent|Kɔyn dɛn we dɛn spɛn
+shop_stats_title|Statistikin fɔ bay tin dɛn
+shop_stats_week|Las 7 dez
+shop_subtitle|Trit yusɛf wit di kɔyn dɛn we yu abit dɛn de gɛt
+span_end|Ɛnd
+span_end_now|Ɛnd naw
+span_goal_any|Ɛni lɔng
+span_goal_longer|Lɔng pas mi avrej
+span_goal_shorter|Shot pas mi avrej
+span_mode|Mɛzhɔ stat to ɛnd
+span_running|we de rɔn
+span_start|Start
+statistics_title|Statistikin dɛn
+stats_all_habits|Ɔl di abit dɛn
+stats_answered|Dɛn ansa am
+stats_answers_title|Ansa dɛn, las 30 dez
+stats_average|Avrej
+stats_best_hold|Di bɛst fɔ ol
+stats_best_streak|Di bɛst strik
+stats_current_streak|Strik we de naw
+stats_daily_completions|Di kɔmplitmɛnt dɛn ɛvride
+stats_day_plural|%d dez
+stats_day_singular|%d de
+stats_ended|I dɔn dɔn
+stats_last_30_days|Las 30 dez
+stats_longest|Di wan we lɔng pas ɔl
+stats_metric_trends|Di mɛzhɔmɛnt dɛn, las fɔ 30 dez
+stats_mood_average|Avrej muud
+stats_mood_checkins|Chɛk-in dɛn
+stats_mood_title|Di we aw pɔsin de fil afta i dɔn praktis
+stats_no_rounds_month|Nɔ rawnd insay di las mɔnt
+stats_no_rounds_week|Nɔ rawnd insay di las wik
+stats_on_target|Na di target
+stats_point_off_target|ɔf target: %s
+stats_point_on_target|pan di target: %s
+stats_practice_time|Praktis tɛm
+stats_spans_title|Spans, las fɔ 30 dez
+stats_started|I dɔn bigin
+stats_time_range|Di fɔs wan - di las wan
+stats_total|Tɔtɔl
+stats_total_hold|Tɔtɔl fɔ ol
+stats_weekday_pattern|Wikde patɛn
+stats_wim_hof_hold_rounds|Wim Hof de ol rawnd
+tracking_check|Mak di de
+tracking_count|Kɔnt to %d
+tracking_hint|Linked prɔsis ɛn kɔnt
+tracking_span|Start to ɛnd
+tracking_title|Di opshɔn dɛn fɔ trak
+unit_hours|h
+unit_minutes|m
+unsaved_message|Sev yu chenj dɛm to dis abit bifo yu kɔmɔt?
+unsaved_title|Chenj dɛn we dɛn nɔ sev
+week_fifth|Di nɔmba fayv tin
+week_first|Fɔs
+week_fourth|Di nɔmba 4
+week_last|Las wan
+week_of_month_label|Wik fɔ di mɔnt
+week_second|Sɛkɔn
+week_third|Tɔd wan
+deactivated_hint|Dray wan abit ya fɔ mek i nɔ aktif, ɔ ɔp insay yu abit fɔ mek i aktif bak.
+done_count_label|%d / %d abit dɛn we dɛn dɔn du
+guide_coins|Ɛvri abit we yu dɔn kɔmplit de mek yu gɛt kɔyn, ɛn di wan dɛn we at de gɛt mɔ. Tap di shop fɔ spɛn dɛn pan riwɔd dɛn we yu pik yusɛf!
+guide_meditation_edit|Insay Ɛdit, yu kin chenj di nem, aykɔn, kɔlɔ ɛn schedule, link prɔsis, ɛn pik wetin fɔ trak: wan kɔnt, wan span frɔm di biginin to di ɛnd, ɔ kwɛstyɔn dɛn.
+guide_meditation_session_data|We yu dɔn wan linked prɔsis, in de ful-ɔp insɛf. Tap wan de we ful-ɔp ɛnitɛm fɔ si in sɛshɔn ɛn ansa dɛn.
+guide_meditation_statistics|Statistikin sho aw yu de gro: yu streak, yu las 30 dez, ɛn wetin yu ansa, span ɛn prɔsis ad pan.
+guide_meditation_views|Dis de opin di abit in histri, wik bay wik ɔr as kalenda, so yu kin luk bak ɛn ful-ɔp ɛni de.
+guide_overview_grid|Ɛni sɛklɔ na wan de. Tap am fɔ chɛk di de fɔ lɛf, ɔ fɔ kɔnt, ansa kwɛstyɔn dɛn, ɔ fɔ bigin ɛn dɔn wan span. Tap wan abit fɔ mɔ, ɔ drɛg am fɔ ɔda am bak ɔ muv am to Inactive.
+guide_overview_progress|Na ya a kip kɔnt fɔ tide in abit ɛn ɔmɔs yu dɔn du. Wach di bar ful-ɔp as yu de go!
+inactive_section|Abit dɛn we nɔ de du natin (%d) .
+shop_button|Shop na di shɔp
+today|Tide
+no_sessions|Nɔ sɛshɔn nɔ de
+practice_home_repetitions|%d rεpshכn
+profile_progress_title|Aktiviti we yu de du
+results_metric_seconds|%d dɛn
+results_rounds|%d rawnd dɛn
+review_count|Kɔnt
+reward_icon_bubble_tea|Bɔbul ti
+reward_icon_candle|Spa kandul
+reward_icon_chocolate|Chɔklɛt bar
+stats_hourly_title|Aktiviti bay awa
+stats_hourly_empty|Nɔ lokal tɛm dɛn nɔ rayt insay di las 30 dez.
+reward_icon_coffee|Kɔfi / kafin
+reward_icon_energy_drink|Enaji drink
+reward_icon_soda|Soda we dɛn kɔl Soda
+round_number_label|Raun %d
+save_button|Sev
+session_count_plural|%d sɛshɔn dɛn
+session_count_singular|%d sɛshɔn
+session_resize_button|Risayz di sayz
+skip_button|Skip di ɔda wan dɛn
+statistics_day_offset_label|%dd
+statistics_now_label|Naw
+sun_salutation_seconds_per_breath|%d s / briz
+tab_habits|Di abit dɛn
+toggle_off|ƆF
+toggle_on|ON
+results_write_failed|Nɔ ebul fɔ sev chenj dɛn. Duya tray bak.
+links_unavailable|Aktiviti dɛn we gɛt link nɔ de
+records_unavailable|Abit rεkɔd nɔ de
+practice_start_button|Start fɔ Praktis
+tutorial_step_progress|Step %d fɔ %d
+entity_profile|Ɛntiti prɔfayl
+entity_unavailable|Ɛntiti nɔ de.
+entity_open_failed|Nɔ bin ebul fɔ opin di Ɛntiti prɔfayl.
+sync_unavailable|Habit sink nɔ de
+start_failed|Nɔ bin ebul fɔ stat Abit.
+stats_trend_keyboard|Yuz ←/→ fɔ pɔynt ɛn ↑/↓ fɔ mɛzhɔmɛnt.
+default_reading_name|Rid
+default_walking_name|Wok fɔ waka
+default_water_name|Drink wata
+default_stretching_name|Stret yu
+resize_habit_column|Risayz abit kɔlɔm

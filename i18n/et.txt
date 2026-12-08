@@ -1,0 +1,314 @@
+guide_title|Juhend
+back_button|Tagasi
+next_button|Edasi
+done_button|Tehtud
+overview_title|Ülevaade
+today_label|Täna
+shop_title|Kauplus
+add_habit|Lisa harjumus
+name_label|Nimi
+diff_easy|Lihtne
+diff_medium|Keskmine
+diff_hard|Raske
+diff_very_hard|Väga raske
+kind_count|Count
+kind_yes_no|Jah või ei
+goal_label|Hea, kui
+goal_invalid|Sisesta kehtiv eesmärk. Aegade ja pikkuste jaoks kasutage tundi:minutit.
+streak_label|Triip
+last_30_days|Viimased 30 päeva
+deactivate_button|Deaktiveeri
+activate_button|Aktiveeri
+rewards_title|Preemiad
+price_label|Hind
+buy_button|Osta
+claim_button|Nõue
+claimed_label|Nõutud
+kind_label|Kind
+add_button|Lisa
+language_label|Keel
+cancel_button|Tühista
+clear_button|Selge
+close_button|Sule
+delete_button|Kustuta
+discard_button|Visake ära
+exercise_astral_projection|Astraalprojektsioon
+exercise_meditation|Meditatsioon
+exercise_patterns|Hingamismustrid
+exercise_sun_salutation|Päikese tervitus
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof Hingamine
+exercise_workout|7-minutiline treening
+answer_as|Vastus kui
+answer_no|nr
+answer_number|Number
+answer_text|Tekst
+answer_time|Aeg
+answer_yes|Jah
+answer_yes_no|Jah või ei
+change_coins|Mündid: %s » %s
+change_color|Värv muudetud
+change_created|Loodud
+change_deleted|Kustutatud
+change_description|Kirjeldust muudetud
+change_difficulty|Raskusaste: %s » %s
+change_icon|Ikoon muudetud
+change_name|Ümbernimetatud: %s » %s
+change_paused|Peatatud
+change_practices|Seotud praktikad muutunud
+change_question_added|Lisatud küsimus: %s
+change_question_answer|%s: vastake kui %s » %s
+change_question_goal|%s: hea, kui %s » %s
+change_question_removed|Küsimus eemaldatud: %s
+change_question_words|Küsimus ümbersõnastatud: %s » %s
+change_reminder|Meeldetuletus: %s » %s
+change_resumed|Jätkati
+change_schedule|Ajakava muudetud
+change_span_goal|Kehtib hästi, kui %s » %s
+change_tracking|Jälgimine: %s » %s
+changes_title|Muudatused
+coins_per_occurrence|Mündid juhtumi kohta
+coins_signed_hint|Negatiivsed väärtused arvavad maha mündid; 0 ei anna ühtegi.
+color_label|Värv
+counter_mode|Loendurirežiim
+counter_target|Päevane eesmärk
+create_button|Loo harjumus
+custom_coins|Kohandatud mündid
+day_entries|kanded
+day_fri|P
+day_mon|Esmasp
+day_sat|laup
+day_sun|Pühap
+day_thu|Neljap
+day_total_count_suffix| / kokku %d
+day_tue|Teis
+day_wed|K
+default_exercise_description|Soorita 7-minutiline treening.
+default_exercise_name|Harjutus
+default_meditation_description|Hingamis- ja meditatsiooniseansid.
+default_meditation_name|Meditatsioon
+default_name_format|harjumus %d
+default_yoga_description|Joogaharjutused.
+default_yoga_name|Jooga
+delete_habit_button|Kustuta harjumus
+delete_message|Kas kustutada see harjumus? Seda ei saa tagasi võtta.
+delete_title|Kustuta harjumus?
+description_label|Kirjeldus (valikuline)
+details_title|Üksikasjad
+difficulty_earns_easy|Teenite iga päev ½ münti.
+difficulty_earns_hard|Teenite iga päev 2 münti.
+difficulty_earns_medium|Teenite iga päev 1 mündi.
+difficulty_earns_very_hard|Teenite iga päev 3 münti.
+difficulty_easy|Lihtne
+difficulty_hard|Raske
+difficulty_label|Raskus
+difficulty_medium|Keskmine
+difficulty_very_hard|Väga raske
+edit_title|Muuda harjumust
+empty_title|Ei tekita harjumusi
+entry_add|Lisa kirje
+every_day|Iga päev
+every_month|Iga kuu
+every_n_days|Iga %d päeva järel
+every_n_months|Iga %d kuu järel
+every_n_weeks|Iga %d nädala järel
+every_n_years|Iga %d aasta järel
+every_week|Iga nädal
+every_year|Igal aastal
+focus_calendar|Kalender
+focus_week|Nädal
+formula_hint|Harjumus on planeeritud päevadel, kus valem vastab tõele. Muutujad: days, weeks, months, years (alates ajakava määramisest), weekday (esmaspäevast 1. kuni 7. pühapäevani), day, month, year, yearday, daysleft (kuusse jäänud) ja nth (mis on kuu nädalapäev). Operaatorid: + - * / %, = != < > <= >=, and, or, not. Näide: days % 3 = 0.
+formula_invalid|Seda valemit ei saa lugeda.
+goal_above_average|Üle minu keskmise
+goal_after|Pärast
+goal_and|ja
+goal_any|Igasugune
+goal_at_least|Vähemalt
+goal_at_most|Kõige rohkem
+goal_before|Enne
+goal_below_average|Alla minu keskmise
+goal_between|Vahel
+goal_earlier_than_average|Minu keskmisest varem
+goal_later_than_average|Minu keskmisest hilisem
+icon_label|Ikoon
+keep_editing|Jätka toimetamist
+habit_link_diary|Päeviku sissekanne
+link_practices|Link to
+link_practices_hint|Valige, mis selle harjumuse maha võtab: kas lõpetatud praktika või päev, mille kirjutate päevikusse.
+linked_practices_title|Seotud tavad
+load_more_button|Laadi rohkem
+mixed_practice_label|Segapraktika
+month_1|jaanuar %d
+month_10|oktoober %d
+month_11|november %d
+month_12|detsember %d
+month_2|veebruar %d
+month_3|märts %d
+month_4|aprill %d
+month_5|mai %d
+month_6|juuni %d
+month_7|juuli %d
+month_8|august %d
+month_9|September %d
+month_by_day|Päevadel
+month_by_weekday|Argipäeval
+month_last_day|Kuu viimane päev
+month_name_1|jaanuar
+month_name_10|oktoober
+month_name_11|november
+month_name_12|detsember
+month_name_2|veebruar
+month_name_3|märts
+month_name_4|aprill
+month_name_5|mai
+month_name_6|juuni
+month_name_7|juuli
+month_name_8|august
+month_name_9|september
+name_duplicate|See nimi on juba kasutusel.
+name_required|Sisestage harjumuse nimi.
+new_button|+ Uus harjumus
+new_title|Uus harjumus
+question_add|Lisa küsimus
+question_placeholder|Küsimus, nt. Millal ma sööma hakkasin?
+questions_label|Küsi, kui tehtud
+reminder_label|Tuleta meelde kl
+reminder_off|Väljas
+reminder_title|Aeg harjumuseks
+repeat_formula|Valem
+repeat_none|Määratud päevad puuduvad
+routine_title|Ajakava ja meeldetuletus
+schedule_custom|Tava
+session_total_count|Koguarv %d
+shop_add_button|Lisa
+shop_add_title|Lisa preemia
+shop_balance_label|münte kulutada
+shop_borrow_label|Laena kuni
+shop_buy_button|Osta
+shop_buy_left|Hiljem jäetud mündid: %s
+shop_buy_title|Kas ostate selle preemia?
+shop_daily_claim|Nõue +%s
+shop_daily_claimed|Nõutud täna. Tule homme tagasi.
+shop_daily_title|Päevatasu
+shop_edit_title|Muuda tasu
+shop_empty|Preemiaid veel pole. Lisage midagi, mis teile meeldib, ja määrake sellele hind.
+shop_name_placeholder|Midagi, mis sulle meeldib
+shop_price_label|Hind
+shop_rewards_title|Teie preemiad
+shop_stats_empty|Ostke oma ostuajaloo alustamiseks preemia.
+shop_stats_last|Viimati ostetud: %s
+shop_stats_month|Viimased 30 päeva
+shop_stats_purchases|Ostud
+shop_stats_spent|Kulutatud mündid
+shop_stats_title|Ostustatistika
+shop_stats_week|Viimased 7 päeva
+shop_subtitle|Lubage end müntidega, mida teie harjumused teenivad
+span_end|Lõpp
+span_end_now|Lõpeta kohe
+span_goal_any|Igasugune pikkus
+span_goal_longer|Minu keskmisest pikem
+span_goal_shorter|Minu keskmisest lühem
+span_mode|Meetme algusest lõpuni
+span_running|jooksmine
+span_start|Algus
+statistics_title|Statistika
+stats_all_habits|Kõik harjumused
+stats_answered|Vastatud
+stats_answers_title|Vastused, viimased 30 päeva
+stats_average|Keskmine
+stats_best_hold|Parim hoidmine
+stats_best_streak|Parim seeria
+stats_current_streak|Hetkeseeria
+stats_daily_completions|Igapäevased täitmised
+stats_day_plural|%d päeva
+stats_day_singular|%d päev
+stats_ended|Lõppenud
+stats_last_30_days|Viimased 30 päeva
+stats_longest|Pikim
+stats_metric_trends|Mõõtmised, viimased 30 päeva
+stats_mood_average|Keskmine meeleolu
+stats_mood_checkins|Sisseregistreerimised
+stats_mood_title|Meeleolu pärast praktikat
+stats_no_rounds_month|Viimasel kuul pole ühtegi vooru
+stats_no_rounds_week|Viimasel nädalal pole ühtegi vooru
+stats_on_target|Sihile
+stats_point_off_target|eesmärgist väljas: %s
+stats_point_on_target|sihtmärgiks: %s
+stats_practice_time|Harjutusaeg
+stats_spans_title|Kehtib, kestab 30 päeva
+stats_started|Alustatud
+stats_time_range|Varaseim – hilisem
+stats_total|Kokku
+stats_total_hold|Kogu hoidmine
+stats_weekday_pattern|Nädalapäeva muster
+stats_wim_hof_hold_rounds|Wim Hof hoia ringe
+tracking_check|Märkige päev
+tracking_count|Arvestada kuni %d
+tracking_hint|Seotud tavad ja arvestused
+tracking_span|Algusest lõpuni
+tracking_title|Jälgimise võimalused
+unit_hours|h
+unit_minutes|m
+unsaved_message|Kas salvestada selle harjumuse muudatused enne lahkumist?
+unsaved_title|Salvestamata muudatused
+week_fifth|Viies
+week_first|Esiteks
+week_fourth|Neljas
+week_last|Viimane
+week_of_month_label|Kuu nädal
+week_second|Teine
+week_third|Kolmas
+deactivated_hint|Lohistage harjumus siia, et see passiivseks muuta, või üles oma harjumuste hulka, et see uuesti aktiivseks muuta.
+done_count_label|%d / %d harjumused tehtud
+guide_coins|Iga harjumus, mille lõpetate, teenib teile münte ja raskemad teenivad rohkem. Puudutage poodi, et kulutada need preemiatele, mille ise valite!
+guide_meditation_edit|Redigeerimises saate muuta nime, ikooni, värvi ja ajakava, linkimispraktikat ning valida, mida jälgida: loendust, ajavahemikku algusest lõpuni või küsimusi.
+guide_meditation_session_data|Kui lõpetate lingitud praktika, täitub selle päev iseenesest. Puudutage igal ajal täidetud päeva, et näha selle seansse ja vastuseid.
+guide_meditation_statistics|Statistika näitab, kuidas te arenete: teie triibud, teie viimased 30 päeva ning millised on teie vastused, ulatused ja tavad.
+guide_meditation_views|See avab harjumuse ajaloo nädala kaupa või kalendrina, nii et saate vaadata tagasi ja täita mis tahes päeva.
+guide_overview_grid|Iga ring on päev. Puudutage seda, et vaadata puhkepäeva või lugeda, vastata küsimustele või alustada ja lõpetada ajavahemik. Puudutage harjumust, et näha lisateavet, või lohistage see ümber järjestamiseks või teisaldage see olekusse Passiivne.
+guide_overview_progress|Siin ma loen üle tänased harjumused ja kui palju olete teinud. Vaadake, kuidas baar täitub!
+inactive_section|Mitteaktiivsed harjumused (%d)
+shop_button|Kauplus
+today|Täna
+no_sessions|Istungeid ei toimu
+practice_home_repetitions|%d reps
+profile_progress_title|Tegevus
+results_metric_seconds|%ds
+results_rounds|%d vooru
+review_count|Count
+reward_icon_bubble_tea|Mullitee
+reward_icon_candle|Spa küünal
+reward_icon_chocolate|Šokolaaditahvel
+stats_hourly_title|Tegevus tundide kaupa
+stats_hourly_empty|Viimase 30 päeva jooksul pole kohalikke aegu registreeritud.
+reward_icon_coffee|Kohv / kofeiin
+reward_icon_energy_drink|Energiajook
+reward_icon_soda|Sooda
+round_number_label|voor %d
+save_button|Salvesta
+session_count_plural|%d seanssi
+session_count_singular|%d istungil
+session_resize_button|Suuruse muutmine
+skip_button|Jäta vahele
+statistics_day_offset_label|%dd
+statistics_now_label|Nüüd
+sun_salutation_seconds_per_breath|%d s / hingetõmme
+tab_habits|Harjumused
+toggle_off|VÄLJAS
+toggle_on|ON
+results_write_failed|Muudatusi ei saanud salvestada. Palun proovi uuesti.
+links_unavailable|Seotud tegevused pole saadaval
+records_unavailable|Harjumuste kirjed pole saadaval
+practice_start_button|Alustage praktikat
+tutorial_step_progress|Samm %d/%d
+entity_profile|Üksuse profiil
+entity_unavailable|Üksus pole saadaval.
+entity_open_failed|Olemi profiili ei õnnestunud avada.
+sync_unavailable|Harjumuste sünkroonimine pole saadaval
+start_failed|Ei saanud harjumusi käivitada.
+stats_trend_keyboard|Kasutage punktide jaoks ←/→ ja mõõtmiseks ↑/↓.
+default_reading_name|Loe
+default_walking_name|Jalutage
+default_water_name|Joo vett
+default_stretching_name|Venitada
+resize_habit_column|Muuda harjumuse veergu suurust

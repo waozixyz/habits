@@ -1,0 +1,314 @@
+guide_title|iDusidusi
+back_button|Lesu tale
+next_button|Tarava
+done_button|Sa oti
+overview_title|Railesuvi
+today_label|Nikua
+shop_title|Sitoa
+add_habit|Vakacuruma na itovo .
+name_label|Yaca
+diff_easy|Rawarawa
+diff_medium|Veimama
+diff_hard|Dredre
+diff_very_hard|Sa rui dredre
+kind_count|Wilika
+kind_yes_no|Io se sega .
+goal_label|Vinaka ni .
+goal_invalid|Vakacuruma e dua na takete dodonu. Vakayagataka na auwa:miniti me baleta na gauna kei na balavu.
+streak_label|Laini
+last_30_days|Na iotioti ni 30 na siga
+deactivate_button|Vakaoti
+activate_button|Vakayacora
+rewards_title|Na veivakalougatataki
+price_label|Na isau
+buy_button|Volia
+claim_button|Kerekere
+claimed_label|Sa kerei
+kind_label|Yalovinaka
+add_button|Vakacuruma
+language_label|Vosa
+cancel_button|Vakasuka
+clear_button|Matata
+close_button|Voleka
+delete_button|Bokoca
+discard_button|Biuta laivi
+exercise_astral_projection|Vakaraitaka na kalokalo
+exercise_meditation|Vakasama
+exercise_patterns|Na ivakarau ni cegu .
+exercise_sun_salutation|Veikidavaki ni Matanisiga
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Na cegu ni Wim Hof
+exercise_workout|Vakatovotovo ni 7 na Miniti
+answer_as|Sauma me vaka .
+answer_no|Sega
+answer_number|Naba 1 .
+answer_text|iVola
+answer_time|Gauna
+answer_yes|Io
+answer_yes_no|Io se sega .
+change_coins|Na ilavo: %s » %s
+change_color|Veisau na roka
+change_created|Vakatuburi
+change_deleted|Sa bokoci
+change_description|Sa veisau na ivakamacala .
+change_difficulty|Dredre: %s » %s
+change_icon|Sa veisau na ivakatakilakila
+change_name|Vakayacani vou: %s » %s
+change_paused|Vakacegu
+change_practices|Veisau na ivalavala ni veiwekani .
+change_question_added|Taro vakaikuritaki: %s
+change_question_answer|%s: sauma me vaka %s » %s
+change_question_goal|%s: vinaka ni %s » %s
+change_question_removed|Taro sa kau tani: %s
+change_question_words|Taro vakavoutaki: %s » %s
+change_reminder|Veivakananumi: %s » %s
+change_resumed|Tomani tale
+change_schedule|Veisau na ituvatuva
+change_span_goal|Spans vinaka ni %s » %s
+change_tracking|Vakamuri: %s » %s
+changes_title|Veisau
+coins_per_occurrence|Na ilavo ena dua na gauna
+coins_signed_hint|Na isau ni veivakacacani e vakalailaitaka na ilavo; 0 e sega ni solia e dua.
+color_label|Roka
+counter_mode|Na ivakarau ni wiliwili
+counter_target|Takete ni veisiga
+create_button|Cakava na itovo .
+custom_coins|Na ilavo vakaitaukei
+day_entries|Na veicurumaki
+day_fri|Vakaraubuka
+day_mon|Mon
+day_sat|Vakacegu
+day_sun|Siga
+day_thu|Lotulevu
+day_total_count_suffix| / taucoko %d
+day_tue|Tusiti
+day_wed|Vukelulu
+default_exercise_description|Vakaotia na 7 na Miniti ni Vakatovotovo.
+default_exercise_name|Vakatovotovo
+default_meditation_description|Na gauna ni cegu kei na vakasama.
+default_meditation_name|Vakasama
+default_name_format|itovo %d
+default_yoga_description|Na gauna ni vakatovotovo ni yoga.
+default_yoga_name|Yoga
+delete_habit_button|Bokoca na itovo
+delete_message|Vakaotia na itovo oqo? E sega ni rawa ni vakasukai oqo.
+delete_title|Vakaotia na itovo?
+description_label|Vakamacala (vakatulewa)
+details_title|Na veika matailalai
+difficulty_earns_easy|Rawata e 1⁄2 na ilavo ena veisiga o cakava kina.
+difficulty_earns_hard|Rawata e 2 na ilavo ena veisiga o cakava kina.
+difficulty_earns_medium|Rawata e 1 na ilavo ena veisiga o cakava kina.
+difficulty_earns_very_hard|Rawata e 3 na ilavo ena veisiga o cakava kina.
+difficulty_easy|Rawarawa
+difficulty_hard|Dredre
+difficulty_label|Na dredre .
+difficulty_medium|Veimama
+difficulty_very_hard|Sa rui dredre
+edit_title|Veisautaka na itovo
+empty_title|Sega ni dua na itovo e buli .
+entry_add|Vakacuruma na curu
+every_day|Na veisiga .
+every_month|Na veivula kecega .
+every_n_days|Ena veisiga %d
+every_n_months|Ena veivula %d
+every_n_weeks|Ena veimacawa %d
+every_n_years|Ena veiyabaki %d
+every_week|Ena veimacawa .
+every_year|Ena veiyabaki .
+focus_calendar|Na ivolanivula
+focus_week|Macawa
+formula_hint|Na itovo e tuvanaki ena veisiga e dina kina na fomula. Veisau: days, weeks, months, years (me vaka ni sa vakarautaki na ituvatuva), weekday (Moniti 1 ki na Sigatabu 7), day, month, year, yearday, daysleft (biu ena vula) kei na nth (o koya na siga ni macawa vakaoqo ena vula). Veiqaravi: + - * / %, = != < > <= >=, and, or, not. Kena ivakaraitaki: days % 3 = 0.
+formula_invalid|Na fomula oqo e sega ni rawa ni wiliki.
+goal_above_average|E cake na noqu ivakatautauvata .
+goal_after|Ni oti na
+goal_and|kei na
+goal_any|E dua
+goal_at_least|E lailai duadua .
+goal_at_most|Ena kena levu duadua .
+goal_before|Ni bera na .
+goal_below_average|Ena ruku ni noqu ivakatautauvata .
+goal_between|Ena maliwa ni
+goal_earlier_than_average|E liu mai na noqu ivakarau .
+goal_later_than_average|E muri mai na noqu ivakarau .
+icon_label|na ivakatakilakila
+keep_editing|Tomana tikoga na kena vakadodonutaki .
+habit_link_diary|Na ivola ni veisiga
+link_practices|Veisemati ki na
+link_practices_hint|Digitaka na cava e vakadeitaka na itovo oqo: e dua na ivalavala sa oti, se dua na siga o vola ena Diary.
+linked_practices_title|Na ivalavala ni veiwekani .
+load_more_button|Vakavodoki tale
+mixed_practice_label|Na ivalavala veiwaki .
+month_1|Janueri %d
+month_10|Okotova %d
+month_11|Noveba %d
+month_12|Tiseba %d
+month_2|Feperueri %d
+month_3|Maji %d
+month_4|Epereli %d
+month_5|Me %d
+month_6|Jiune %d
+month_7|Julai %d
+month_8|Okosita %d
+month_9|Seviteba %d
+month_by_day|Ena veisiga .
+month_by_weekday|Ena dua na siga ni macawa .
+month_last_day|iOtioti ni siga ni vula .
+month_name_1|ni Janueri
+month_name_10|Okotova
+month_name_11|Noveba 2019 .
+month_name_12|Tiseba 2019 .
+month_name_2|ni Feperueri
+month_name_3|Maji 2019
+month_name_4|Epereli
+month_name_5|Me
+month_name_6|June
+month_name_7|2019 ni Julai.
+month_name_8|Okosita
+month_name_9|Sepiteba
+name_duplicate|Na yaca oqo sa vakayagataki tiko.
+name_required|Vakacuruma e dua na yaca ni itovo.
+new_button|+ iTovo Vou
+new_title|iTovo Vou .
+question_add|Vakacuruma na taro .
+question_placeholder|E dua na taro, me vaka na. Na gauna cava au sa tekivu kana kina?
+questions_label|Taroga ni sa oti .
+reminder_label|Vakananumi au ena .
+reminder_off|Sa oti
+reminder_title|Gauna ni dua na itovo .
+repeat_formula|Na ivakarau
+repeat_none|Sega ni vakarautaki na siga .
+routine_title|Tuvatuva & veivakananumi
+schedule_custom|itovo vakavanua
+session_total_count|Na wiliwili taucoko %d
+shop_add_button|Vakacuruma
+shop_add_title|Vakacuruma e dua na isau .
+shop_balance_label|ilavo me vakayagataki .
+shop_borrow_label|Dinau me yacova na 100.000.
+shop_buy_button|Volia
+shop_buy_left|Na ilavo e biu tu ni oti: %s
+shop_buy_title|Vakacava na isau oqo?
+shop_daily_claim|Kerekere +%s
+shop_daily_claimed|E vakayagataki nikua. Mo lesu tale mai ni mataka.
+shop_daily_title|Na isau ni veisiga .
+shop_edit_title|Veisau ni isau .
+shop_empty|Sega ni dua na isau. Kuria e dua na ka o taleitaka ka solia e dua na kena isau.
+shop_name_placeholder|E dua na ka o taleitaka .
+shop_price_label|Na isau
+shop_rewards_title|Na nomu isau .
+shop_stats_empty|Volia e dua na isau me tekivu kina na nomu itukutuku ni volivoli.
+shop_stats_last|iOtioti ni voli: %s
+shop_stats_month|Na iotioti ni 30 na siga
+shop_stats_purchases|Veivoli
+shop_stats_spent|Na ilavo e vakayagataki .
+shop_stats_title|Na iwiliwili ni volivoli .
+shop_stats_week|iOtioti ni 7 na siga
+shop_subtitle|Vakayacori iko ena ilavo e rawata na nomu itovo .
+span_end|Itinitini
+span_end_now|Sa oti oqo .
+span_goal_any|Na balavu cava ga .
+span_goal_longer|Balavu cake mai na noqu ivakarau .
+span_goal_shorter|Lekaleka cake mai na noqu ivakarau .
+span_mode|Vakarautaka na itekitekivu ki na icavacava .
+span_running|cici
+span_start|Tekivu
+statistics_title|iwiliwili
+stats_all_habits|Na itovo kece .
+stats_answered|Saumi
+stats_answers_title|Na isau, iotioti ni 30 na siga .
+stats_average|ivakarau
+stats_best_hold|Taura vinaka duadua
+stats_best_streak|Na sala vinaka duadua
+stats_current_streak|Na veitarataravi ni gauna oqo
+stats_daily_completions|Na veivakaoti ena veisiga .
+stats_day_plural|%d siga
+stats_day_singular|%d siga
+stats_ended|Sa oti
+stats_last_30_days|Na iotioti ni 30 na siga
+stats_longest|Balavu duadua
+stats_metric_trends|Na veivakarautaki, iotioti ni 30 na siga .
+stats_mood_average|Na ivakarau ni yalo
+stats_mood_checkins|Na veivakadeitaki
+stats_mood_title|Na yalo ni oti na vakatovotovo
+stats_no_rounds_month|Sega ni dua na rauni ena iotioti ni vula .
+stats_no_rounds_week|Sega ni dua na rauni ena macawa sa oti .
+stats_on_target|Ena takete
+stats_point_off_target|mai na takete: %s
+stats_point_on_target|ena takete: %s
+stats_practice_time|Gauna ni vakatovotovo .
+stats_spans_title|Na balavu, iotioti ni 30 na siga
+stats_started|Tekivu
+stats_time_range|Taumada - iotioti
+stats_total|Taucoko
+stats_total_hold|Taucoko taucoko
+stats_weekday_pattern|Na ivakarau ni siga ni macawa
+stats_wim_hof_hold_rounds|Wim Hof taura na rauni
+tracking_check|Vakatakilakilataka na siga .
+tracking_count|Wilika ki na %d
+tracking_hint|Na ivalavala ni veiwekani kei na wiliwili .
+tracking_span|Tekivu me cava .
+tracking_title|Digidigi ni vakamuri
+unit_hours|h
+unit_minutes|m
+unsaved_message|Maroroya na nomu veisau ki na itovo oqo ni bera ni o biubiu?
+unsaved_title|Veisau sega ni vakabulai .
+week_fifth|iKalima
+week_first|iMatai
+week_fourth|iKava
+week_last|iOtioti
+week_of_month_label|Macawa ni vula .
+week_second|iKarua
+week_third|iKatolu
+deactivated_hint|Dredra e dua na itovo eke me sega ni cakacaka, se cake ki na nomu itovo me cakacaka tale.
+done_count_label|%d / %d itovo e caka
+guide_coins|Na itovo kece o vakacavara e rawata vei iko na ilavo, kei ira era dredre cake era rawata vakalevu cake. Tap na sitoa me vakayagataki ira ena isau o digitaka vakataki iko!
+guide_meditation_edit|Ena Edita, e rawa ni o veisautaka na yaca, ivakatakilakila, roka kei na ituvatuva, ivalavala ni veitaratara, ka digitaka na cava mo vakamuria: e dua na wiliwili, e dua na span mai na itekivu ki na icavacava, se na taro.
+guide_meditation_session_data|Ni o sa vakaotia e dua na ivalavala ni veiwekani, na kena siga e vakasinaiti koya ga. Tap e dua na siga vakasinaiti ena dua na gauna me raica na kena veisoqoni kei na kena isau.
+guide_meditation_statistics|Na iwiliwili e vakaraitaka na sala o sa tubu tiko kina: na nomu streaks, na nomu iotioti ni 30 na siga, kei na cava na nomu isau, spans kei na ivalavala e vakuria ki na.
+guide_meditation_views|Oqo e dolava na itukutuku ni itovo, ena veimacawa se me vaka e dua na ivolanivula, me rawa ni o rai lesu tale ka vakasinaita na siga cava ga.
+guide_overview_grid|Na veitiki yadua e dua na siga. Tap me raica na siga ni vakacegu, se me wiliwili, sauma na taro, se tekivu ka vakaotia e dua na span. Tabaka e dua na itovo me baleta na levu cake, se dreta me vakarautaki tale se toso ki na Inactive.
+guide_overview_progress|Eke au maroroya tiko na wiliwili ni itovo nikua kei na levu ni ka o sa cakava. Raica na kena vakasinaiti na baravi ni o lako!
+inactive_section|Na itovo sega ni cakacaka (%d)
+shop_button|Sitoa
+today|Nikua
+no_sessions|Sega ni dua na soqoni
+practice_home_repetitions|%d tokaruataki
+profile_progress_title|Itavi
+results_metric_seconds|%ds
+results_rounds|%d wavoki
+review_count|Wilika
+reward_icon_bubble_tea|Ti bubului
+reward_icon_candle|na cina ni spa
+reward_icon_chocolate|Na jokeliti
+stats_hourly_title|Cakacaka ena auwa .
+stats_hourly_empty|E sega ni dua na gauna ni vanua e volai ena iotioti ni 30 na siga.
+reward_icon_coffee|Kofi / kafeini
+reward_icon_energy_drink|Gunu kaukauwa
+reward_icon_soda|Soda
+round_number_label|Vakavotukanataki %d
+save_button|Vakabula
+session_count_plural|%d soqoni
+session_count_singular|%d soqoni
+session_resize_button|Veisautaka na kena levu
+skip_button|Lako
+statistics_day_offset_label|%dd
+statistics_now_label|Oqo
+sun_salutation_seconds_per_breath|%d s / icegu
+tab_habits|Na itovo
+toggle_off|BULI
+toggle_on|ENA
+results_write_failed|E sega ni rawa ni vakabulai na veisau. Kerekere mo tovolea tale.
+links_unavailable|Na itaviqaravi veiwekani e sega ni rawa .
+records_unavailable|Na itukutuku ni itovo e sega ni rawa .
+practice_start_button|Tekivu Vakatovotovo .
+tutorial_step_progress|Kalawa %d ni %d
+entity_profile|itukutuku ni kabani
+entity_unavailable|Na kabani e sega ni rawa.
+entity_open_failed|E sega ni rawa ni dolava na itukutuku ni Kabani.
+sync_unavailable|E sega ni rawa na veivakaduavatataki ni itovo
+start_failed|E sega ni rawa ni tekivu na itovo.
+stats_trend_keyboard|Vakayagataka na ←/→ me baleta na veitiki kei na ↑/↓ me baleta na veivakarautaki.
+default_reading_name|Wilika
+default_walking_name|Lako
+default_water_name|Gunu wai .
+default_stretching_name|Toso
+resize_habit_column|Veisautaka na levu ni duru ni itovo

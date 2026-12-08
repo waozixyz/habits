@@ -1,0 +1,314 @@
+guide_title|Guia
+back_button|Enrere
+next_button|A continuació
+done_button|Fet
+overview_title|Visió general
+today_label|Avui
+shop_title|Botiga
+add_habit|Afegir hàbit
+name_label|Nom
+diff_easy|Fàcil
+diff_medium|Mitjà
+diff_hard|Dur
+diff_very_hard|Molt dur
+kind_count|Comte
+kind_yes_no|Sí o no
+goal_label|Bé quan
+goal_invalid|Introduïu un objectiu vàlid. Utilitzeu hores: minuts per a temps i durada.
+streak_label|Ratxa
+last_30_days|Últims 30 dies
+deactivate_button|Desactivar
+activate_button|Activar
+rewards_title|Recompenses
+price_label|Preu
+buy_button|Comprar
+claim_button|Reclamació
+claimed_label|Reclamat
+kind_label|Amable
+add_button|Afegir
+language_label|Llengua
+cancel_button|Cancel·lar
+clear_button|Clar
+close_button|Tancar
+delete_button|Eliminar
+discard_button|Descartar
+exercise_astral_projection|Projecció astral
+exercise_meditation|Meditació
+exercise_patterns|Patrons de respiració
+exercise_sun_salutation|Salutació al Sol
+exercise_tai_chi|Tai-txi
+exercise_wim_hof|Respiració de Wim Hof
+exercise_workout|Entrenament de 7 minuts
+answer_as|Respon com
+answer_no|Núm
+answer_number|Número
+answer_text|Text
+answer_time|Temps
+answer_yes|Sí
+answer_yes_no|Sí o no
+change_coins|Monedes: %s » %s
+change_color|El color ha canviat
+change_created|Creat
+change_deleted|Suprimit
+change_description|La descripció ha canviat
+change_difficulty|Dificultat: %s » %s
+change_icon|La icona ha canviat
+change_name|S'ha canviat de nom: %s » %s
+change_paused|En pausa
+change_practices|Les pràctiques vinculades han canviat
+change_question_added|Pregunta afegida: %s
+change_question_answer|%s: respon com a %s » %s
+change_question_goal|%s: bo quan %s » %s
+change_question_removed|S'ha eliminat la pregunta: %s
+change_question_words|Pregunta reformulada: %s » %s
+change_reminder|Recordatori: %s » %s
+change_resumed|Reprès
+change_schedule|L'horari ha canviat
+change_span_goal|S'estén bé quan %s » %s
+change_tracking|Seguiment: %s » %s
+changes_title|Canvis
+coins_per_occurrence|Monedes per ocurrència
+coins_signed_hint|Els valors negatius dedueixen monedes; 0 no dóna cap.
+color_label|Color
+counter_mode|Mode comptador
+counter_target|Objectiu diari
+create_button|Crear hàbit
+custom_coins|Monedes personalitzades
+day_entries|Inscripcions
+day_fri|Div
+day_mon|Dl
+day_sat|ds
+day_sun|Dg
+day_thu|Dj
+day_total_count_suffix| / total %d
+day_tue|Dit
+day_wed|Dc
+default_exercise_description|Completa l'entrenament de 7 minuts.
+default_exercise_name|Exercici
+default_meditation_description|Sessions de respiració i meditació.
+default_meditation_name|Meditació
+default_name_format|Hàbit %d
+default_yoga_description|Sessions de pràctica de ioga.
+default_yoga_name|Ioga
+delete_habit_button|Eliminar hàbit
+delete_message|Esborrar aquest hàbit? Això no es pot desfer.
+delete_title|Esborrar l'hàbit?
+description_label|Descripció (opcional)
+details_title|Detalls
+difficulty_earns_easy|Guanya ½ moneda cada dia que ho feu.
+difficulty_earns_hard|Guanya 2 monedes cada dia que ho fas.
+difficulty_earns_medium|Guanya 1 moneda cada dia que ho feu.
+difficulty_earns_very_hard|Guanya 3 monedes cada dia que ho fas.
+difficulty_easy|Fàcil
+difficulty_hard|Dur
+difficulty_label|Dificultat
+difficulty_medium|Mitjà
+difficulty_very_hard|Molt dur
+edit_title|Edita Hàbit
+empty_title|No s'han creat hàbits
+entry_add|Afegir entrada
+every_day|Cada dia
+every_month|Cada mes
+every_n_days|Cada %d dies
+every_n_months|Cada %d mesos
+every_n_weeks|Cada %d setmanes
+every_n_years|Cada %d anys
+every_week|Cada setmana
+every_year|Cada any
+focus_calendar|Calendari
+focus_week|Setmana
+formula_hint|L'hàbit es planifica els dies on la fórmula és certa. Variables: days, weeks, months, years (des que es va establir l'horari), weekday (del dilluns 1 al diumenge 7), day, month, year, yearday, daysleft (queda al mes) i nth (que és el dia feiner del mes). Operadors: + - * / %, = != < > <= >=, and, or, not. Exemple: days % 3 = 0.
+formula_invalid|Aquesta fórmula no es pot llegir.
+goal_above_average|Per sobre de la meva mitjana
+goal_after|Després
+goal_and|i
+goal_any|Qualsevol
+goal_at_least|Almenys
+goal_at_most|Com a màxim
+goal_before|Abans
+goal_below_average|Per sota de la meva mitjana
+goal_between|Entre
+goal_earlier_than_average|Abans que la meva mitjana
+goal_later_than_average|Més tard que la meva mitjana
+icon_label|Icona
+keep_editing|Continua editant
+habit_link_diary|Anotació del diari
+link_practices|Enllaç a
+link_practices_hint|Tria què marca aquest hàbit: una pràctica acabada o un dia que escriguis al Diari.
+linked_practices_title|Pràctiques vinculades
+load_more_button|Carrega més
+mixed_practice_label|Pràctica mixta
+month_1|gener %d
+month_10|Octubre %d
+month_11|novembre %d
+month_12|desembre %d
+month_2|febrer %d
+month_3|març %d
+month_4|abril %d
+month_5|maig %d
+month_6|juny %d
+month_7|juliol %d
+month_8|Agost %d
+month_9|setembre %d
+month_by_day|Els dies
+month_by_weekday|Un dia feiner
+month_last_day|Últim dia del mes
+month_name_1|gener
+month_name_10|Octubre
+month_name_11|novembre
+month_name_12|desembre
+month_name_2|febrer
+month_name_3|març
+month_name_4|abril
+month_name_5|maig
+month_name_6|juny
+month_name_7|juliol
+month_name_8|Agost
+month_name_9|setembre
+name_duplicate|Aquest nom ja està en ús.
+name_required|Introduïu un nom d'hàbit.
+new_button|+ Nou hàbit
+new_title|Nou hàbit
+question_add|Afegir una pregunta
+question_placeholder|Una pregunta, p. Quan vaig començar a menjar?
+questions_label|Preguntar quan hagi acabat
+reminder_label|Recorda'm a
+reminder_off|Desactivat
+reminder_title|Temps per un hàbit
+repeat_formula|Fórmula
+repeat_none|Sense dies establerts
+routine_title|Programació i recordatori
+schedule_custom|Personalitzat
+session_total_count|Recompte total %d
+shop_add_button|Afegir
+shop_add_title|Afegeix una recompensa
+shop_balance_label|monedes per gastar
+shop_borrow_label|Demanar en préstec fins a
+shop_buy_button|Comprar
+shop_buy_left|Monedes que queden després: %s
+shop_buy_title|Comprar aquesta recompensa?
+shop_daily_claim|Reclamació +%s
+shop_daily_claimed|Reclamat avui. Torna demà.
+shop_daily_title|Recompensa diària
+shop_edit_title|Canviar la recompensa
+shop_empty|Encara no hi ha cap recompensa. Afegeix alguna cosa que t'agradi i posa-li un preu.
+shop_name_placeholder|Una cosa que gaudeixis
+shop_price_label|Preu
+shop_rewards_title|Les vostres recompenses
+shop_stats_empty|Compra una recompensa per iniciar el teu historial de compres.
+shop_stats_last|Última compra: %s
+shop_stats_month|Últims 30 dies
+shop_stats_purchases|Compres
+shop_stats_spent|Monedes gastades
+shop_stats_title|Estadístiques de compres
+shop_stats_week|7 darrers dies
+shop_subtitle|Regaleu-vos amb les monedes que guanyen els vostres hàbits
+span_end|Final
+span_end_now|Finalitza ara
+span_goal_any|Qualsevol llarg
+span_goal_longer|Més llarg que la meva mitjana
+span_goal_shorter|Més curt que la meva mitjana
+span_mode|Mesura de principi a fi
+span_running|corrent
+span_start|Inici
+statistics_title|Estadístiques
+stats_all_habits|Tots els hàbits
+stats_answered|Resposta
+stats_answers_title|Respostes, darrers 30 dies
+stats_average|Mitjana
+stats_best_hold|Millor retenció
+stats_best_streak|Millor ratxa
+stats_current_streak|Ratxa actual
+stats_daily_completions|Complements diaris
+stats_day_plural|%d dies
+stats_day_singular|%d dia
+stats_ended|Finalitzat
+stats_last_30_days|Últims 30 dies
+stats_longest|Més llarg
+stats_metric_trends|Mesures, darrers 30 dies
+stats_mood_average|Estat d'ànim mitjà
+stats_mood_checkins|Registres d'entrada
+stats_mood_title|Estat d'ànim després de la pràctica
+stats_no_rounds_month|No hi ha rondes durant l'últim mes
+stats_no_rounds_week|No hi ha rondes durant l'última setmana
+stats_on_target|A l'objectiu
+stats_point_off_target|fora de l'objectiu: %s
+stats_point_on_target|a l'objectiu: %s
+stats_practice_time|Temps de pràctica
+stats_spans_title|Termes, darrers 30 dies
+stats_started|Iniciat
+stats_time_range|El més antic - el més recent
+stats_total|Total
+stats_total_hold|Retenció total
+stats_weekday_pattern|Patró de dies laborables
+stats_wim_hof_hold_rounds|Wim Hof manté rondes
+tracking_check|Marca el dia
+tracking_count|Comptar fins a %d
+tracking_hint|Pràctiques vinculades i recomptes
+tracking_span|Del principi al final
+tracking_title|Opcions de seguiment
+unit_hours|h
+unit_minutes|m
+unsaved_message|Deseu els vostres canvis a aquest hàbit abans de marxar?
+unsaved_title|Canvis no desats
+week_fifth|Cinquè
+week_first|Primer
+week_fourth|Quart
+week_last|Darrer
+week_of_month_label|Setmana del mes
+week_second|Segon
+week_third|Tercer
+deactivated_hint|Arrossegueu un hàbit aquí per fer-lo inactiu, o cap als vostres hàbits per tornar-lo a activar.
+done_count_label|%d / %d hàbits fets
+guide_coins|Cada hàbit que assoleixes et guanya monedes, i els més durs guanyen més. Toqueu la botiga per gastar-los en les recompenses que trieu vosaltres mateixos!
+guide_meditation_edit|A Edita, podeu canviar el nom, la icona, el color i la programació, enllaçar les pràctiques i triar què voleu fer el seguiment: un recompte, un interval des del principi fins al final o preguntes.
+guide_meditation_session_data|Quan acabes una pràctica vinculada, el seu dia s'omple per si mateix. Toca un dia ple en qualsevol moment per veure'n les sessions i les respostes.
+guide_meditation_statistics|Les estadístiques mostren com estàs creixent: les teves ratxes, els teus últims 30 dies i el que sumen les teves respostes, abasts i pràctiques.
+guide_meditation_views|S'obre l'historial de l'hàbit, setmana a setmana o com a calendari, per poder mirar enrere i omplir qualsevol dia.
+guide_overview_grid|Cada cercle és un dia. Toqueu-lo per comprovar el dia lliure, per comptar, respondre preguntes o començar i acabar un període. Toqueu un hàbit per obtenir-ne més o arrossegueu-lo per reordenar-lo o moveu-lo a Inactiu.
+guide_overview_progress|Aquí faig el compte dels hàbits d'avui i de quants n'heu fet. Mireu com s'omple el bar a mesura que aneu!
+inactive_section|Hàbits inactius (%d)
+shop_button|Botiga
+today|Avui
+no_sessions|Sense sessions
+practice_home_repetitions|%d repeticions
+profile_progress_title|Activitat
+results_metric_seconds|%ds
+results_rounds|%d rondes
+review_count|Comte
+reward_icon_bubble_tea|Té de bombolles
+reward_icon_candle|Espelma de balneari
+reward_icon_chocolate|Barra de xocolata
+stats_hourly_title|Activitat per hora
+stats_hourly_empty|No s'han registrat hores locals en els darrers 30 dies.
+reward_icon_coffee|Cafè / cafeïna
+reward_icon_energy_drink|Beguda energètica
+reward_icon_soda|Refresc
+round_number_label|Ronda %d
+save_button|Guardar
+session_count_plural|%d sessions
+session_count_singular|%d sessió
+session_resize_button|Canviar la mida
+skip_button|Saltar
+statistics_day_offset_label|%dd
+statistics_now_label|Ara
+sun_salutation_seconds_per_breath|%d s / respiració
+tab_habits|Hàbits
+toggle_off|DESACTIVAT
+toggle_on|ON
+results_write_failed|No s'han pogut desar els canvis. Si us plau, torna-ho a provar.
+links_unavailable|Les activitats enllaçades no estan disponibles
+records_unavailable|Els registres d'hàbits no estan disponibles
+practice_start_button|Iniciar la pràctica
+tutorial_step_progress|Pas %d de %d
+entity_profile|Perfil de l'entitat
+entity_unavailable|L'entitat no està disponible.
+entity_open_failed|No s'ha pogut obrir el perfil de l'entitat.
+sync_unavailable|La sincronització d'hàbits no està disponible
+start_failed|No s'ha pogut iniciar Habits.
+stats_trend_keyboard|Utilitzeu ←/→ per als punts i ↑/↓ per a les mesures.
+default_reading_name|Llegir
+default_walking_name|Caminar
+default_water_name|Beure aigua
+default_stretching_name|Estirament
+resize_habit_column|Canviar la mida de la columna d'hàbits

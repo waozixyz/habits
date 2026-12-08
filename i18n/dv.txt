@@ -1,0 +1,314 @@
+guide_title|ގައިޑް
+back_button|ފަހަތަށް
+next_button|ދެން
+done_button|ކުރެވިއްޖެއެވެ
+overview_title|އޯވަރވިއު
+today_label|މިއަދު
+shop_title|ފިހާރަ
+add_habit|އާދަ އިތުރުކުރުން
+name_label|ނަން
+diff_easy|ފަސޭހައެވެ
+diff_medium|މީޑިއަމް
+diff_hard|ހަރުކަށި
+diff_very_hard|ވަރަށް ބުރަ
+kind_count|ގުނާ
+kind_yes_no|އާދެ ނުވަތަ ނޫން
+goal_label|ރަނގަޅު ކޮން އިރަކު
+goal_invalid|ޞައްޙަ ލަނޑެއް ވަނުން. ވަގުތުތަކާއި ދިގުމިނަށް ގަޑި:މިނެޓް ބޭނުންކުރުން.
+streak_label|ސްޓްރީކް
+last_30_days|ފާއިތުވި 30 ދުވަސް
+deactivate_button|ޑިއެކްޓިވޭޓް ކުރުން
+activate_button|އެކްޓިވޭޓް ކުރުން
+rewards_title|އިނާމުތައް
+price_label|އަގު
+buy_button|ގަންނަން
+claim_button|ދައުވާކުރުން
+claimed_label|ދައުވާ ކުރެވޭ
+kind_label|ބާވަތުގެ
+add_button|އިތުރުކުރުން
+language_label|ބަސް
+cancel_button|ކެންސަލްކުރުން
+clear_button|ސާފުކުރުން
+close_button|ބަންދުކުރުން
+delete_button|ޑިލީޓްކުރުން
+discard_button|އުކާލުން
+exercise_astral_projection|އެސްޓްރަލް ޕްރޮޖެކްޝަން
+exercise_meditation|މެޑިޓޭޝަން
+exercise_patterns|ނޭވާލާ ގޮތް
+exercise_sun_salutation|އިރުގެ ސަލާމް
+exercise_tai_chi|ޓައި ޗީ
+exercise_wim_hof|ވިމް ހޯފް ނޭވާލުން
+exercise_workout|7 މިނެޓްގެ ވޯކްއައުޓް
+answer_as|ޖަވާބު ދޭނީ މިގޮތަށެވެ
+answer_no|ނަންބަރު 10
+answer_number|ނަންބަރު
+answer_text|ލިޔުން
+answer_time|ވަގުތު
+answer_yes|އާދެ
+answer_yes_no|އާދެ ނުވަތަ ނޫން
+change_coins|ފައިސާ ފޮތި: %s » %s
+change_color|ކުލަ ބަދަލުވެއްޖެއެވެ
+change_created|އުފެއްދިއެވެ
+change_deleted|ޑިލީޓްކޮށްފައި
+change_description|ސިފަ ބަދަލުވެއްޖެއެވެ
+change_difficulty|ދަތިކަން: %s » %s
+change_icon|އައިކޮން ބަދަލުވެއްޖެއެވެ
+change_name|ނަން ބަދަލުކޮށްފައިވަނީ: %s » %s
+change_paused|މަޑުޖައްސާލާފައި
+change_practices|ގުޅިފައިވާ އުސޫލުތަކަށް ބަދަލު ގެނައުން
+change_question_added|ސުވާލު އިތުރުކޮށްފައިވަނީ: %s
+change_question_answer|%s: ޖަވާބު ދޭނީ %s » %s ގެ ގޮތުގައެވެ.
+change_question_goal|%s: ރަނގަޅު އިރު %s » %s
+change_question_removed|ސުވާލު ނައްތާލެވިއްޖެ: %s
+change_question_words|ސުވާލު އަލުން ލަފުޒުކޮށްފައި: %s » %s
+change_reminder|ހަނދާންކޮށްދިނުން: %s » %s
+change_resumed|އަލުން ފެށުން
+change_schedule|ޝެޑިއުލް ބަދަލުކުރުން
+change_span_goal|ރަނގަޅު ސްޕަންސް ކުރާއިރު %s » %s
+change_tracking|ޓްރެކިންގ: %s » %s
+changes_title|ބަދަލުތައް
+coins_per_occurrence|ކޮންމެ ހާދިސާއަކަށް ފައިސާ ފޮތި
+coins_signed_hint|ނެގެޓިވް ވެލިއުތަކުން ކޮއިން އުނިކުރުން؛ 0 އިން އެއްވެސް އެއްޗެއް ނުދެއެވެ.
+color_label|ކުލަ
+counter_mode|ކައުންޓަރ މޯޑް
+counter_target|ދުވާލަކު ޓާގެޓް
+create_button|އާދަ އުފެއްދުން
+custom_coins|ކަސްޓަމް ކޮއިންސް
+day_entries|އެންޓްރީތައް
+day_fri|ހުކުރު ދުވަހު
+day_mon|ހޯމަ
+day_sat|ހޮނިހިރު ދުވަހު
+day_sun|ސަން
+day_thu|ބުރާސްފަތި
+day_total_count_suffix| / ޖުމްލަ %d
+day_tue|އަންގާރަ
+day_wed|ބުދަ ދުވަހު
+default_exercise_description|7 މިނެޓްގެ ވޯކްއައުޓް ފުރިހަމަކުރުން.
+default_exercise_name|ކަސްރަތުކުރުން
+default_meditation_description|ނޭވާލުމާއި މެޑިޓޭޝަން ސެޝަންތައް.
+default_meditation_name|މެޑިޓޭޝަން
+default_name_format|އާދަ %d
+default_yoga_description|ޔޯގާ ޕްރެކްޓިސް ސެޝަންތައް.
+default_yoga_name|ޔޯގާ
+delete_habit_button|ޑިލީޓް ހެބިޓް
+delete_message|މި އާދަ ޑިލީޓް ކުރުން؟ މިކަން އަނބުރާ ނުގެންދެވޭނެ.
+delete_title|ޑިލީޓް ކުރުމުގެ އާދަ؟
+description_label|ބަޔާންކުރުން (އިޚްތިޔާރީ)
+details_title|ތަފްސީލް
+difficulty_earns_easy|ކުރާ ކޮންމެ ދުވަހަކު 1⁄2 ކޮއިން ލިބެއެވެ.
+difficulty_earns_hard|ކުރާ ކޮންމެ ދުވަހަކު 2 ކޮއިން ލިބެއެވެ.
+difficulty_earns_medium|ކުރާ ކޮންމެ ދުވަހަކު 1 ކޮއިން ލިބެއެވެ.
+difficulty_earns_very_hard|ކުރާ ކޮންމެ ދުވަހަކު 3 ކޮއިން ލިބެއެވެ.
+difficulty_easy|ފަސޭހައެވެ
+difficulty_hard|ހަރުކަށި
+difficulty_label|ދަތިކަން
+difficulty_medium|މީޑިއަމް
+difficulty_very_hard|ވަރަށް ބުރަ
+edit_title|އެޑިޓް ހެބިޓް
+empty_title|އެއްވެސް އާދައެއް އުފެދިފައެއް ނުވެއެވެ
+entry_add|އެންޓްރީ އިތުރުކުރުން
+every_day|ކޮންމެ ދުވަހަކު
+every_month|ކޮންމެ މަހަކު
+every_n_days|ކޮންމެ %d ދުވަހަކުން
+every_n_months|ކޮންމެ %d މަހަކުން
+every_n_weeks|ކޮންމެ %d ހަފްތާއަކުން
+every_n_years|ކޮންމެ %d އަހަރަކުން
+every_week|ކޮންމެ ހަފްތާއަކު
+every_year|ކޮންމެ އަހަރަކުވެސް
+focus_calendar|ކަލަންޑަރ
+focus_week|ހަފްތާ
+formula_hint|މި އާދަ ރާވާފައިވަނީ ފޯމިއުލާ ތެދުވާ ދުވަސްތަކުގައެވެ. ވެރިއޭބަލްސް: days, weeks, months, years (ޝެޑިއުލް ކަނޑައެޅިފައިވާތީ)، weekday (ހޯމަ 1 އިން ހުކުރު 7 އަށް)، day, month, year, yearday، daysleft (މަހުގައި ބާކީ) އަދި nth (މިއީ މަހުގައި އެފަދަ ހަފްތާ ދުވަހެކެވެ). އޮޕަރޭޓަރުން: + - * / %, = != < > <= >=, and, or, not. މިސާލު: days % 3 = 0.
+formula_invalid|މި ފޯމިއުލާ ކިޔަން ނުކެރޭނެއެވެ.
+goal_above_average|އަހަރެންގެ އެވްރެޖަށްވުރެ މަތީގައެވެ
+goal_after|އޭގެ ފަހުން
+goal_and|އަދި...
+goal_any|އެއްވެސް
+goal_at_least|އެންމެ ކުޑަމިނުން
+goal_at_most|ގިނަވެގެން
+goal_before|ކުރިން
+goal_below_average|އަޅުގަނޑުގެ އެވްރެޖަށްވުރެ ދަށް
+goal_between|ދޭތެރޭގައެވެ
+goal_earlier_than_average|އަޅުގަނޑުގެ އެވްރެޖަށްވުރެ ކުރިން
+goal_later_than_average|އަޅުގަނޑުގެ އެވްރެޖަށްވުރެ ފަހުން
+icon_label|އައިކޮން
+keep_editing|އެޑިޓް ކުރަމުން ގެންދާށެވެ
+habit_link_diary|ޑައިރީ އެންޓްރީ
+link_practices|ލިންކް އަށް
+link_practices_hint|މި އާދަ ޗެކް އޮފް ކުރާ އެއްޗެއް ހޮވާ: ނިމިފައިވާ ޕްރެކްޓިސްއެއް، ނުވަތަ ޑައިރީގައި ލިޔާ ދުވަހެއް.
+linked_practices_title|ގުޅިފައިވާ އުސޫލުތައް
+load_more_button|އިތުރަށް ލޯޑްކުރުން
+mixed_practice_label|މިކްސްޑް ޕްރެކްޓިސް
+month_1|ޖެނުއަރީ %d
+month_10|އޮކްޓޯބަރ %d
+month_11|ނޮވެމްބަރު %d
+month_12|ޑިސެމްބަރު %d
+month_2|ފެބްރުއަރީ %d
+month_3|މާރޗް %d
+month_4|އޭޕްރީލް %d
+month_5|މެއި %d
+month_6|ޖޫން %d
+month_7|ޖުލައި %d
+month_8|އޮގަސްޓް %d
+month_9|ސެޕްޓެމްބަރ %d
+month_by_day|ދުވަސްތަކުގައި
+month_by_weekday|ހަފްތާ ބަންދު ދުވަހެއްގައެވެ
+month_last_day|މަހުގެ ފަހު ދުވަސް
+month_name_1|ޖެނުއަރީ
+month_name_10|އޮކްޓޯބަރ
+month_name_11|ނޮވެމްބަރ
+month_name_12|ޑިސެމްބަރ
+month_name_2|ފެބްރުއަރީ
+month_name_3|މާރޗް
+month_name_4|އޭޕްރީލް މަހުގެ ތެރޭގައެވެ
+month_name_5|މެއި
+month_name_6|ޖޫން
+month_name_7|ޖުލައި
+month_name_8|އޮގަސްޓް
+month_name_9|ސެޕްޓެމްބަރ
+name_duplicate|މި ނަން މިހާރުވެސް ބޭނުން ކުރަމުންދެއެވެ.
+name_required|އާދަ ނަމެއް ލިޔެލާށެވެ.
+new_button|+ އާ އާދަ
+new_title|އާ އާދަ
+question_add|ސުވާލު އިތުރުކުރުން
+question_placeholder|ސުވާލެއް، މ. އަހަރެން ކާން ފެށީ ކޮން އިރަކުން ހެއްޔެވެ؟
+questions_label|ނިމުމުން އަހާށެވެ
+reminder_label|އަޅުގަނޑަށް ހަނދާންކޮށްދެއްވާށެވެ
+reminder_off|އޮފް
+reminder_title|އާދައަކަށް ވަގުތު
+repeat_formula|ފޯމިއުލާ
+repeat_none|ކަނޑައެޅިފައިވާ ދުވަހެއް ނެތެވެ
+routine_title|ޝެޑިއުލް & ހަނދާންކޮށްދިނުން
+schedule_custom|ކަސްޓަމް
+session_total_count|ޖުމްލަ ގުނާ %d
+shop_add_button|އިތުރުކުރުން
+shop_add_title|އިނާމެއް އިތުރުކުރުން
+shop_balance_label|ޚަރަދުކުރަންޖެހޭ ފައިސާ ފޮތި
+shop_borrow_label|ލޯނު ނަގާ ގޮތަށް
+shop_buy_button|ގަންނަން
+shop_buy_left|އޭގެ ފަހުން ދޫކޮށްލާފައިވާ ފައިސާ ފޮތިތައް: %s
+shop_buy_title|މި އިނާމު ގަންނަން ހެއްޔެވެ؟
+shop_daily_claim|ދައުވާކުރުން +%s
+shop_daily_claimed|މިއަދު ކްލޭމް ކުރިއެވެ. މާދަމާ އާދޭ.
+shop_daily_title|ދުވަހުން ދުވަހަށް އިނާމު ދިނުން
+shop_edit_title|ބަދަލު އިނާމު
+shop_empty|އަދި އިނާމެއް ނުލިބެއެވެ. ކަމުދާ އެއްޗެއް އިތުރުކޮށް އަގެއް ދޭށެވެ.
+shop_name_placeholder|ތިމާއަށް ކަމުދާ އެއްޗެކެވެ
+shop_price_label|އަގު
+shop_rewards_title|ތިބާގެ ޘަވާބު
+shop_stats_empty|ގަތުމުގެ ތާރީޚު ފެށުމަށް އިނާމެއް ގަންނަވާށެވެ.
+shop_stats_last|އެންމެ ފަހުން ގަތް: %s
+shop_stats_month|ފާއިތުވި 30 ދުވަސް
+shop_stats_purchases|ގަތުން
+shop_stats_spent|ޚަރަދުކޮށްފައިވާ ފައިސާ ފޮތި
+shop_stats_title|ގަތުމުގެ ތަފާސްހިސާބު
+shop_stats_week|ފާއިތުވި 7 ދުވަސް
+shop_subtitle|ތިމާގެ އާދަތަކުން ލިބޭ ފައިސާ ފޮތިތަކުން އަމިއްލަ ނަފްސަށް ފަރުވާ ދޭށެވެ
+span_end|ނިމުނީ
+span_end_now|މިހާރު ނިމޭނެއެވެ
+span_goal_any|އެއްވެސް ދިގުމިނެއް
+span_goal_longer|އަހަރެންގެ އެވްރެޖަށްވުރެ ދިގު
+span_goal_shorter|އަޅުގަނޑުގެ އެވްރެޖަށްވުރެ ކުރު
+span_mode|މިންކުރުން ފެށުމުން ނިމުމާއި ހަމައަށް
+span_running|ދުއްވުން
+span_start|ފެށުން
+statistics_title|ތަފާސްހިސާބު
+stats_all_habits|ހުރިހާ އާދަތަކެއް
+stats_answered|ޖަވާބު ލިބިއްޖެއެވެ
+stats_answers_title|ޖަވާބުތައް، ފާއިތުވި 30 ދުވަސް
+stats_average|އެވްރެޖް
+stats_best_hold|އެންމެ ރަނގަޅު ހިފެހެއްޓުން
+stats_best_streak|އެންމެ މޮޅު ސްޓްރީކް
+stats_current_streak|މިހާރުގެ ސްޓްރީކް
+stats_daily_completions|ކޮންމެ ދުވަހަކު ނިންމާ ކަންތައްތައް
+stats_day_plural|%d ދުވަސް
+stats_day_singular|%d ދުވަސް
+stats_ended|ނިމިއްޖެއެވެ
+stats_last_30_days|ފާއިތުވި 30 ދުވަސް
+stats_longest|އެންމެ ދިގު
+stats_metric_trends|މިންކުރުންތައް، ދިގުދެމިގެންދާ 30 ދުވަސް
+stats_mood_average|އެވްރެޖް މޫޑް
+stats_mood_checkins|ޗެކް-އިން ކުރުން
+stats_mood_title|ޕްރެކްޓިސް ކުރުމަށްފަހު މޫޑް
+stats_no_rounds_month|މިދިޔަ މަހު އެއްވެސް ބުރެއް ނުފެނެއެވެ
+stats_no_rounds_week|މިދިޔަ ހަފްތާގައި އެއްވެސް ބުރެއް ނުފެނެއެވެ
+stats_on_target|އަމާޒުގައި
+stats_point_off_target|އޮފް ޓާގެޓް: %s
+stats_point_on_target|ޓާގެޓްގައި: %s
+stats_practice_time|ޕްރެކްޓިސް ކުރާ ވަގުތު
+stats_spans_title|ސްޕަންސް، ދިގުދެމިގެންދާނީ 30 ދުވަހެވެ
+stats_started|ފެށިއްޖެއެވެ
+stats_time_range|އެންމެ ކުރީގެ - އެންމެ ފަހުގެ
+stats_total|ޖުމްލަ
+stats_total_hold|ޖުމްލަ ހޯލްޑް
+stats_weekday_pattern|ހަފްތާ ބަންދުގެ އުސޫލު
+stats_wim_hof_hold_rounds|ވިމް ހޯފް ހޯލްޑް ބުރުތައް
+tracking_check|ދުވަސް ފާހަގަކުރުން
+tracking_count|%d އަށް ގުނާށެވެ.
+tracking_hint|ގުޅިފައިވާ އުސޫލުތަކާއި ގުނަވުންތައް
+tracking_span|ފެށުމުން ނިމުމާއި ހަމައަށް
+tracking_title|ޓްރެކިންގ އޮޕްޝަންސް
+unit_hours|ހ
+unit_minutes|މ
+unsaved_message|ފުރުމުގެ ކުރިން މި އާދައަށް ގެންނަ ބަދަލުތައް ސޭވް ކުރުން؟
+unsaved_title|ސޭވް ނުކުރެވި ހުރި ބަދަލުތައް
+week_fifth|ފަސްވަނަ
+week_first|ފުރަތަމަ
+week_fourth|ހަތަރުވަނަ
+week_last|އެންމެ ފަހުން
+week_of_month_label|މަހުގެ ހަފްތާ
+week_second|ދެވަނަ
+week_third|ތިންވަނަ
+deactivated_hint|އާދައެއް މިތަނަށް ދަމާލާފައި އެ އާދައެއް އިންއެކްޓިވް ކޮށް، ނުވަތަ އަލުން އެކްޓިވް ކޮށްލުމަށް ތިމާގެ އާދަތަކުގެ ތެރެއަށް މައްޗަށް ދާށެވެ.
+done_count_label|%d / %d އާދަތައް ކޮށްފައިވުން
+guide_coins|ފުރިހަމަ ކުރާ ކޮންމެ އާދައަކުން ތިބާއަށް ފައިސާ ފޮތި ލިބޭއިރު، ބުރަ އާދަތަކަށް އިތުރު އާމްދަނީއެއް ލިބެއެވެ. އަމިއްލައަށް ހޮވާ އިނާމުތަކަށް އެމީހުން ޚަރަދު ކުރުމަށް ފިހާރައަށް ޓަޕް ކޮށްލާށެވެ!
+guide_meditation_edit|އެޑިޓްގައި، ނަން، އައިކޮން، ކުލަ އަދި ޝެޑިއުލް ބަދަލުކޮށް، ލިންކް ޕްރެކްޓިސްތައް، އަދި ޓްރެކް ކުރާނެ ކަންތައްތައް ހޮވޭނެ: ގުނާއެއް، ފެށުނީއްސުރެ ނިމުމާއި ހަމައަށް ސްޕަންއެއް، ނުވަތަ ސުވާލުތައް.
+guide_meditation_session_data|ލިންކްޑް ޕްރެކްޓިސްއެއް ނިންމާލުމުން، އޭގެ ދުވަސް އަމިއްލައަށް ފުރިހަމަވެގެންދެއެވެ. ކޮންމެ ވަގުތަކުވެސް ފުރިފައިވާ ދުވަހެއް ޓެޕް ކޮށްލުމުން އޭގެ ސެޝަންތަކާއި ޖަވާބުތައް ފެންނާނެއެވެ.
+guide_meditation_statistics|ތަފާސްހިސާބުތަކުން ދައްކާ ގޮތުގައި ތިބާ ކުރިއަރަމުންދާ ގޮތް: ތިބާގެ ސްޓްރީކްސް، ތިބާގެ ފަހު 30 ދުވަސް، އަދި ތިބާގެ ޖަވާބުތަކާއި، ސްޕަންސް އަދި ޕްރެކްޓިސްތައް އެއްކޮށްލުމުން ކޮން އެއްޗެއްކަން.
+guide_meditation_views|މިއީ އާދަގެ ތާރީޚު، ހަފްތާއަކުން ހަފްތާއަކަށް ނުވަތަ ކަލަންޑަރެއްގެ ގޮތުގައި ހުޅުވާލާ ކަމަކަށް ވާތީ، ފަހަތަށް ބަލާލާފައި ކޮންމެ ދުވަހަކުވެސް ފުރިހަމަ ކުރެވޭނެއެވެ.
+guide_overview_grid|ކޮންމެ ވަށައިގަނޑަކީ ދުވަހެކެވެ. ޗުއްޓީ ދުވަސް ޗެކް ކުރުމަށް، ނުވަތަ ގުނަން، ސުވާލުތަކަށް ޖަވާބު ދިނުމަށް ނުވަތަ ސްޕަން އެއް ފެށުމާއި ނިންމާލުމަށް އެއަށް ޓެޕް ކުރާށެވެ. އިތުރަށް ހޯދުމަށް އާދައަކަށް ޓެޕް ކުރާށެވެ، ނުވަތަ ރީއޯޑަރ ކުރުމަށް ނުވަތަ އިންއެކްޓިވް އަށް ބަދަލު ކުރުމަށް ދަމާލާށެވެ.
+guide_overview_progress|މިތަނުގައި އަޅުގަނޑު ގުނާލަނީ މިއަދުގެ އާދަތަކާއި ތިޔަބޭފުޅުން ކުރި ކިތައް ކަންތައްތަކެވެ. ދާ ވަރަކަށް ބާ ފުރިގެންދާތަން ބަލަން!
+inactive_section|އިންއެކްޓިވް އާދަތައް (%d)
+shop_button|ފިހާރަ
+today|މިއަދު
+no_sessions|ޖަލްސާއެއް ނުބާއްވައެވެ
+practice_home_repetitions|%d ރިޕްސް
+profile_progress_title|ހަރަކާތް
+results_metric_seconds|%dސ
+results_rounds|%d ބުރުތައް
+review_count|ގުނާ
+reward_icon_bubble_tea|ބަބުލް ޓީ
+reward_icon_candle|ސްޕާ ކެންޑެލް
+reward_icon_chocolate|ޗޮކްލެޓް ބާރ
+stats_hourly_title|ގަޑިއަށް ބަލާފައި ހަރަކާތް
+stats_hourly_empty|ފާއިތުވި 30 ދުވަހުގެ ތެރޭގައި ރެކޯޑްކުރެވިފައިވާ އެއްވެސް ލޯކަލް ގަޑިއެއް.
+reward_icon_coffee|ކޮފީ / ކެފެއިން
+reward_icon_energy_drink|ހަކަތަ ބުއިން
+reward_icon_soda|ސޯޑާ
+round_number_label|ބުރު %d
+save_button|ސަލާމަތްކުރުން
+session_count_plural|%d ސެޝަންތައް
+session_count_singular|%d ސެޝަން
+session_resize_button|ސައިޒު ބަދަލުކުރުން
+skip_button|ދޫކޮށްލާށެވެ
+statistics_day_offset_label|%dދ
+statistics_now_label|މިހާރު
+sun_salutation_seconds_per_breath|%d ސ / ނޭވާ
+tab_habits|އާދަތައް
+toggle_off|އޮފް
+toggle_on|އޮން
+results_write_failed|ބަދަލުތައް ސޭވް ނުކުރެވުނެވެ. އަނެއްކާވެސް މަސައްކަތް ކުރައްވާށެވެ.
+links_unavailable|ލިންކްޑް އެކްޓިވިޓީސް އެއް ނުލިބޭނެއެވެ
+records_unavailable|އާދަ ރެކޯޑްތައް ލިބެން ނެތެވެ
+practice_start_button|ޕްރެކްޓިސް ފެށުން
+tutorial_step_progress|%d ގެ %d ފިޔަވަޅު
+entity_profile|އެންޓިޓީ ޕްރޮފައިލް
+entity_unavailable|އެންޓިޓީ ނުލިބޭނެއެވެ.
+entity_open_failed|އެންޓިޓީ ޕްރޮފައިލް ހުޅުވޭ ގޮތެއް ނުވިއެވެ.
+sync_unavailable|ހެބިޓް ސިންކް ނުލިބޭ
+start_failed|އާދަތައް ފަށަން ނުކެރުނެވެ.
+stats_trend_keyboard|ޕޮއިންޓްތަކަށް ←/→ އަދި މިންކުރުމަށް ↑/↓ ބޭނުންކުރުން.
+default_reading_name|ކިޔުން
+default_walking_name|ހިނގާލުން
+default_water_name|ފެން ބޯށެވެ
+default_stretching_name|ސްޓްރެޗް
+resize_habit_column|އާދަ ކޮލަމްގެ ސައިޒު ބަދަލުކުރުން

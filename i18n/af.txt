@@ -1,0 +1,314 @@
+guide_title|Gids
+back_button|Terug
+next_button|Volgende
+done_button|Klaar
+overview_title|Oorsig
+today_label|Vandag
+shop_title|Winkel
+add_habit|Voeg gewoonte by
+name_label|Naam
+diff_easy|Maklik
+diff_medium|Medium
+diff_hard|Hard
+diff_very_hard|Baie moeilik
+kind_count|Tel
+kind_yes_no|Ja of nee
+goal_label|Goeie wanneer
+goal_invalid|Voer 'n geldige doelwit in. Gebruik ure:minute vir tye en lengtes.
+streak_label|Streep
+last_30_days|Laaste 30 dae
+deactivate_button|Deaktiveer
+activate_button|Aktiveer
+rewards_title|Belonings
+price_label|Prys
+buy_button|Koop
+claim_button|Eis
+claimed_label|Geëis
+kind_label|Soort
+add_button|Voeg by
+language_label|Taal
+cancel_button|Kanselleer
+clear_button|Duidelik
+close_button|Sluit
+delete_button|Skrap
+discard_button|Gooi weg
+exercise_astral_projection|Astrale projeksie
+exercise_meditation|Meditasie
+exercise_patterns|Asemhalingspatrone
+exercise_sun_salutation|Songroet
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof Asemhaling
+exercise_workout|7-minute oefensessie
+answer_as|Antwoord as
+answer_no|No
+answer_number|Nommer
+answer_text|Teks
+answer_time|Tyd
+answer_yes|Ja
+answer_yes_no|Ja of nee
+change_coins|Munte: %s » %s
+change_color|Kleur verander
+change_created|Geskep
+change_deleted|Geskrap
+change_description|Beskrywing verander
+change_difficulty|Moeilikheidsgraad: %s » %s
+change_icon|Ikoon verander
+change_name|Hernoem: %s » %s
+change_paused|Onderbreek
+change_practices|Gekoppelde praktyke verander
+change_question_added|Vraag bygevoeg: %s
+change_question_answer|%s: antwoord as %s » %s
+change_question_goal|%s: goed wanneer %s » %s
+change_question_removed|Vraag verwyder: %s
+change_question_words|Vraag herbewoord: %s » %s
+change_reminder|Herinnering: %s » %s
+change_resumed|Hervat
+change_schedule|Bylae verander
+change_span_goal|Dek goed wanneer %s » %s
+change_tracking|Nasporing: %s » %s
+changes_title|Veranderinge
+coins_per_occurrence|Munte per gebeurtenis
+coins_signed_hint|Negatiewe waardes trek munte af; 0 gee geen.
+color_label|Kleur
+counter_mode|Tellermodus
+counter_target|Daaglikse teiken
+create_button|Skep gewoonte
+custom_coins|Gepasmaakte munte
+day_entries|Inskrywings
+day_fri|Vr
+day_mon|Ma
+day_sat|Sa
+day_sun|So
+day_thu|Do
+day_total_count_suffix| / totaal %d
+day_tue|Di
+day_wed|Wo
+default_exercise_description|Voltooi die 7 minute oefensessie.
+default_exercise_name|Oefening
+default_meditation_description|Asemhaling en meditasie sessies.
+default_meditation_name|Meditasie
+default_name_format|Gewoonte %d
+default_yoga_description|Joga oefensessies.
+default_yoga_name|Joga
+delete_habit_button|Verwyder gewoonte
+delete_message|Vee hierdie gewoonte uit? Dit kan nie ongedaan gemaak word nie.
+delete_title|Verwyder gewoonte?
+description_label|Beskrywing (opsioneel)
+details_title|Besonderhede
+difficulty_earns_easy|Verdien ½ muntstuk elke dag wat jy dit doen.
+difficulty_earns_hard|Verdien 2 munte elke dag wat jy dit doen.
+difficulty_earns_medium|Verdien 1 muntstuk elke dag wat jy dit doen.
+difficulty_earns_very_hard|Verdien 3 munte elke dag wat jy dit doen.
+difficulty_easy|Maklik
+difficulty_hard|Hard
+difficulty_label|Moeilikheidsgraad
+difficulty_medium|Medium
+difficulty_very_hard|Baie moeilik
+edit_title|Wysig Gewoonte
+empty_title|Geen gewoontes geskep nie
+entry_add|Voeg inskrywing by
+every_day|Elke dag
+every_month|Elke maand
+every_n_days|Elke %d dae
+every_n_months|Elke %d maande
+every_n_weeks|Elke %d weke
+every_n_years|Elke %d jaar
+every_week|Elke week
+every_year|Elke jaar
+focus_calendar|Kalender
+focus_week|Week
+formula_hint|Die gewoonte word beplan op dae waar die formule waar is. Veranderlikes: days, weeks, months, years (sedert die skedule opgestel is), weekday (Maandag 1 tot Sondag 7), day, month, year, yearday, daysleft (oorgebly in die maand) en nth (wat so weeksdag in die maand). Operateurs: + - * / %, = != < > <= >=, and, or, not. Voorbeeld: days % 3 = 0.
+formula_invalid|Hierdie formule kan nie gelees word nie.
+goal_above_average|Bo my gemiddelde
+goal_after|Na
+goal_and|en
+goal_any|Enige
+goal_at_least|Ten minste
+goal_at_most|Hoogstens
+goal_before|Voorheen
+goal_below_average|Onder my gemiddelde
+goal_between|Tussen
+goal_earlier_than_average|Vroeër as my gemiddelde
+goal_later_than_average|Later as my gemiddelde
+icon_label|Ikoon
+keep_editing|Hou aan redigeer
+habit_link_diary|Dagboekinskrywing
+link_practices|Skakel na
+link_practices_hint|Kies wat hierdie gewoonte afmerk: 'n voltooide oefening, of 'n dag wat jy in Dagboek skryf.
+linked_practices_title|Gekoppelde praktyke
+load_more_button|Laai meer
+mixed_practice_label|Gemengde praktyk
+month_1|Januarie %d
+month_10|Oktober %d
+month_11|November %d
+month_12|Desember %d
+month_2|Februarie %d
+month_3|Maart %d
+month_4|April %d
+month_5|Mei %d
+month_6|Junie %d
+month_7|Julie %d
+month_8|Augustus %d
+month_9|September %d
+month_by_day|Op dae
+month_by_weekday|Op 'n weeksdag
+month_last_day|Laaste dag van die maand
+month_name_1|Januarie
+month_name_10|Oktober
+month_name_11|November
+month_name_12|Desember
+month_name_2|Februarie
+month_name_3|Maart
+month_name_4|April
+month_name_5|Mei
+month_name_6|Junie
+month_name_7|Julie
+month_name_8|Augustus
+month_name_9|September
+name_duplicate|Hierdie naam is reeds in gebruik.
+name_required|Voer 'n gewoontenaam in.
+new_button|+ Nuwe Gewoonte
+new_title|Nuwe Gewoonte
+question_add|Voeg vraag by
+question_placeholder|'n Vraag, bv. Wanneer het ek begin eet?
+questions_label|Vra wanneer klaar
+reminder_label|Herinner my by
+reminder_off|Af
+reminder_title|Tyd vir 'n gewoonte
+repeat_formula|Formule
+repeat_none|Geen vasgestelde dae nie
+routine_title|Skedule en herinnering
+schedule_custom|Gepasmaak
+session_total_count|Totale telling %d
+shop_add_button|Voeg by
+shop_add_title|Voeg 'n beloning by
+shop_balance_label|munte om te spandeer
+shop_borrow_label|Leen tot
+shop_buy_button|Koop
+shop_buy_left|Munte wat daarna oorgebly het: %s
+shop_buy_title|Koop hierdie beloning?
+shop_daily_claim|Eis +%s
+shop_daily_claimed|Vandag geëis. Kom môre terug.
+shop_daily_title|Daaglikse beloning
+shop_edit_title|Verander beloning
+shop_empty|Nog geen belonings nie. Voeg iets by wat jy geniet en gee dit 'n prys.
+shop_name_placeholder|Iets wat jy geniet
+shop_price_label|Prys
+shop_rewards_title|Jou belonings
+shop_stats_empty|Koop 'n beloning om jou aankoopgeskiedenis te begin.
+shop_stats_last|Laas gekoop: %s
+shop_stats_month|Laaste 30 dae
+shop_stats_purchases|Aankope
+shop_stats_spent|Munte spandeer
+shop_stats_title|Aankoopstatistiek
+shop_stats_week|Laaste 7 dae
+shop_subtitle|Bederf jouself met die munte wat jou gewoontes verdien
+span_end|Einde
+span_end_now|Eindig nou
+span_goal_any|Enige lengte
+span_goal_longer|Langer as my gemiddelde
+span_goal_shorter|Korter as my gemiddelde
+span_mode|Meet begin tot einde
+span_running|loop
+span_start|Begin
+statistics_title|Statistiek
+stats_all_habits|Alle gewoontes
+stats_answered|Beantwoord
+stats_answers_title|Antwoorde, laaste 30 dae
+stats_average|Gemiddeld
+stats_best_hold|Beste hou
+stats_best_streak|Beste streep
+stats_current_streak|Huidige streep
+stats_daily_completions|Daaglikse voltooiings
+stats_day_plural|%d dae
+stats_day_singular|%d dag
+stats_ended|Geëindig
+stats_last_30_days|Laaste 30 dae
+stats_longest|Langste
+stats_metric_trends|Metings, laaste 30 dae
+stats_mood_average|Gemiddelde bui
+stats_mood_checkins|Aanmeldings
+stats_mood_title|Stemming na oefening
+stats_no_rounds_month|Geen rondtes in die afgelope maand nie
+stats_no_rounds_week|Geen rondtes in die afgelope week nie
+stats_on_target|Teiken
+stats_point_off_target|van teiken af: %s
+stats_point_on_target|op teiken: %s
+stats_practice_time|Oefentyd
+stats_spans_title|Omstreke, laaste 30 dae
+stats_started|Begin
+stats_time_range|Vroegste - nuutste
+stats_total|Totaal
+stats_total_hold|Totale houvas
+stats_weekday_pattern|Weekdagpatroon
+stats_wim_hof_hold_rounds|Wim Hof hou rondtes
+tracking_check|Merk die dag
+tracking_count|Tel tot %d
+tracking_hint|Gekoppelde praktyke en tellings
+tracking_span|Begin tot einde
+tracking_title|Opsporing opsies
+unit_hours|h
+unit_minutes|m
+unsaved_message|Stoor jou veranderinge aan hierdie gewoonte voor jy vertrek?
+unsaved_title|Ongestoorde veranderinge
+week_fifth|Vyfde
+week_first|Eerstens
+week_fourth|Vierde
+week_last|Laaste
+week_of_month_label|Week van die maand
+week_second|Tweede
+week_third|Derde
+deactivated_hint|Sleep 'n gewoonte hierheen om dit onaktief te maak, of na jou gewoontes om dit weer aktief te maak.
+done_count_label|%d / %d gewoontes gedoen
+guide_coins|Elke gewoonte wat jy voltooi, verdien jou munte, en moeiliker mense verdien meer. Tik die winkel om dit te spandeer op belonings wat jy self kies!
+guide_meditation_edit|In Redigeer kan jy die naam, ikoon, kleur en skedule verander, skakelpraktyke en kies wat om na te spoor: 'n telling, 'n span van begin tot einde, of vrae.
+guide_meditation_session_data|Wanneer jy 'n gekoppelde praktyk voltooi, vul sy dag vanself in. Tik enige tyd op 'n vol dag om sy sessies en antwoorde te sien.
+guide_meditation_statistics|Statistieke wys hoe jy groei: jou strepe, jou laaste 30 dae, en waartoe jou antwoorde, strekke en praktyke optel.
+guide_meditation_views|Dit maak die gewoonte se geskiedenis oop, week vir week of as 'n kalender, sodat jy enige dag kan terugkyk en invul.
+guide_overview_grid|Elke sirkel is 'n dag. Tik daarop om die afdag na te gaan, of om te tel, vrae te beantwoord of 'n span te begin en te beëindig. Tik 'n gewoonte vir meer, of sleep dit om dit te herrangskik of skuif dit na Onaktief.
+guide_overview_progress|Hier hou ek tel van vandag se gewoontes en hoeveel jy al gedoen het. Kyk hoe die kroeg vol raak terwyl jy gaan!
+inactive_section|Onaktiewe gewoontes (%d)
+shop_button|Winkel
+today|Vandag
+no_sessions|Geen sessies nie
+practice_home_repetitions|%d herhalings
+profile_progress_title|Aktiwiteit
+results_metric_seconds|%ds
+results_rounds|%d rondtes
+review_count|Tel
+reward_icon_bubble_tea|Borreltee
+reward_icon_candle|Spa kers
+reward_icon_chocolate|Sjokoladestafie
+stats_hourly_title|Aktiwiteit per uur
+stats_hourly_empty|Geen plaaslike tye aangeteken in die afgelope 30 dae nie.
+reward_icon_coffee|Koffie / kafeïen
+reward_icon_energy_drink|Energiedrankie
+reward_icon_soda|Soda
+round_number_label|Rondte %d
+save_button|Stoor
+session_count_plural|%d sessies
+session_count_singular|%d sessie
+session_resize_button|Verander grootte
+skip_button|Slaan oor
+statistics_day_offset_label|%dd
+statistics_now_label|Nou
+sun_salutation_seconds_per_breath|%d s / asem
+tab_habits|Gewoontes
+toggle_off|AF
+toggle_on|AAN
+results_write_failed|Kon nie veranderinge stoor nie. Probeer asseblief weer.
+links_unavailable|Gekoppelde aktiwiteite is nie beskikbaar nie
+records_unavailable|Gewoonte-rekords is nie beskikbaar nie
+practice_start_button|Begin Oefening
+tutorial_step_progress|Stap %d van %d
+entity_profile|Entiteitsprofiel
+entity_unavailable|Entiteit is nie beskikbaar nie.
+entity_open_failed|Kon nie die Entiteitsprofiel oopmaak nie.
+sync_unavailable|Gewoontesinkronisering nie beskikbaar nie
+start_failed|Kon nie Gewoontes begin nie.
+stats_trend_keyboard|Gebruik ←/→ vir punte en ↑/↓ vir metings.
+default_reading_name|Lees
+default_walking_name|Stap
+default_water_name|Drink water
+default_stretching_name|Strek
+resize_habit_column|Verander grootte van gewoontekolom

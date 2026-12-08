@@ -1,0 +1,314 @@
+guide_title|Bələdçi
+back_button|Geri
+next_button|Sonrakı
+done_button|Hazırdır
+overview_title|İcmal
+today_label|Bu gün
+shop_title|Mağaza
+add_habit|Vərdiş əlavə edin
+name_label|Adı
+diff_easy|Asan
+diff_medium|Orta
+diff_hard|Sərt
+diff_very_hard|Çox çətin
+kind_count|Saymaq
+kind_yes_no|Bəli və ya yox
+goal_label|Yaxşı olanda
+goal_invalid|Etibarlı məqsəd daxil edin. Saatlardan istifadə edin: vaxt və uzunluq üçün dəqiqə.
+streak_label|Zolaq
+last_30_days|Son 30 gün
+deactivate_button|Deaktiv edin
+activate_button|Aktivləşdirin
+rewards_title|Mükafatlar
+price_label|Qiymət
+buy_button|Alın
+claim_button|İddia
+claimed_label|İddia edilmişdir
+kind_label|Növ
+add_button|Əlavə et
+language_label|Dil
+cancel_button|Ləğv et
+clear_button|Təmiz
+close_button|Bağlayın
+delete_button|Sil
+discard_button|Silin
+exercise_astral_projection|Astral proyeksiya
+exercise_meditation|Meditasiya
+exercise_patterns|Nəfəs alma nümunələri
+exercise_sun_salutation|Günəşə salam
+exercise_tai_chi|Tai Çi
+exercise_wim_hof|Wim Hof Nəfəs alması
+exercise_workout|7 dəqiqəlik məşq
+answer_as|kimi cavablandırın
+answer_no|№
+answer_number|Nömrə
+answer_text|Mətn
+answer_time|Vaxt
+answer_yes|Bəli
+answer_yes_no|Bəli və ya yox
+change_coins|Sikkələr: %s » %s
+change_color|Rəng dəyişdi
+change_created|yaradılmışdır
+change_deleted|Silinmişdir
+change_description|Təsvir dəyişdirildi
+change_difficulty|Çətinlik: %s » %s
+change_icon|İşarə dəyişdirildi
+change_name|Adı dəyişdirildi: %s » %s
+change_paused|Dayandırıldı
+change_practices|Əlaqədar təcrübələr dəyişdirildi
+change_question_added|Sual əlavə edildi: %s
+change_question_answer|%s: %s kimi cavab verin » %s
+change_question_goal|%s: %s » %s olduqda yaxşıdır
+change_question_removed|Sual silindi: %s
+change_question_words|Sualın redaktəsi: %s » %s
+change_reminder|Xatırlatma: %s » %s
+change_resumed|Davam etdi
+change_schedule|İş qrafiki dəyişdirildi
+change_span_goal|%s » %s olduqda yaxşı yayılır
+change_tracking|İzləmə: %s » %s
+changes_title|Dəyişikliklər
+coins_per_occurrence|Hər hadisəyə görə sikkələr
+coins_signed_hint|Mənfi dəyərlər sikkələri çıxarır; 0 heç birini vermir.
+color_label|Rəng
+counter_mode|Sayğac rejimi
+counter_target|Gündəlik hədəf
+create_button|Vərdiş yaratmaq
+custom_coins|Xüsusi sikkələr
+day_entries|Yazılar
+day_fri|Cümə
+day_mon|Bazar ertəsi
+day_sat|Şənbə
+day_sun|Günəş
+day_thu|Cr
+day_total_count_suffix| / cəmi %d
+day_tue|Çərşənbə axşamı
+day_wed|Çərşənbə
+default_exercise_description|7 dəqiqəlik məşqi tamamlayın.
+default_exercise_name|Məşq
+default_meditation_description|Nəfəs alma və meditasiya seansları.
+default_meditation_name|Meditasiya
+default_name_format|Vərdiş %d
+default_yoga_description|Yoqa məşğələləri.
+default_yoga_name|Yoqa
+delete_habit_button|Vərdişi Sil
+delete_message|Bu vərdiş silinsin? Bu geri qaytarıla bilməz.
+delete_title|Vərdiş silinsin?
+description_label|Təsvir (isteğe bağlı)
+details_title|Təfərrüatlar
+difficulty_earns_easy|Bunu etdiyiniz hər gün ½ sikkə qazanır.
+difficulty_earns_hard|Bunu etdiyiniz hər gün 2 sikkə qazanır.
+difficulty_earns_medium|Bunu etdiyiniz hər gün 1 sikkə qazanır.
+difficulty_earns_very_hard|Bunu etdiyiniz hər gün 3 sikkə qazanır.
+difficulty_easy|Asan
+difficulty_hard|Sərt
+difficulty_label|Çətinlik
+difficulty_medium|Orta
+difficulty_very_hard|Çox çətin
+edit_title|Vərdişi redaktə etmək
+empty_title|Heç bir vərdiş yaranmayıb
+entry_add|Giriş əlavə edin
+every_day|Hər gün
+every_month|Hər ay
+every_n_days|Hər %d gündə
+every_n_months|Hər %d aydan bir
+every_n_weeks|Hər %d həftədən bir
+every_n_years|Hər %d ildən bir
+every_week|Hər həftə
+every_year|Hər il
+focus_calendar|Təqvim
+focus_week|Həftə
+formula_hint|Vərdiş düsturun doğru olduğu günlərdə planlaşdırılır. Dəyişənlər: days, weeks, months, years (cədvəl təyin olunduğu üçün), weekday (1 bazar ertəsindən 7 bazar gününə qədər), day, month, year, yearday, daysleft (ayda qalır) və nth (hansı ayın belə iş günüdür). Operatorlar: + - * / %, = != < > <= >=, and, or, not. Misal: days % 3 = 0.
+formula_invalid|Bu düstur oxunmur.
+goal_above_average|Mənim ortadan yuxarı
+goal_after|Sonra
+goal_and|və
+goal_any|İstənilən
+goal_at_least|Ən azı
+goal_at_most|Ən çox
+goal_before|Əvvəl
+goal_below_average|Mənim ortadan aşağı
+goal_between|Arasında
+goal_earlier_than_average|Mənim orta göstəricimdən tezdir
+goal_later_than_average|Mənim orta göstəricimdən gec
+icon_label|İşarə
+keep_editing|Redaktə etməyə davam edin
+habit_link_diary|Gündəlik qeydi
+link_practices|keçid
+link_practices_hint|Bu vərdişdən nəyin çıxacağını seçin: bitmiş məşq və ya Gündəlikdə yazdığınız bir gün.
+linked_practices_title|Əlaqədar təcrübələr
+load_more_button|Daha çox yükləyin
+mixed_practice_label|Qarışıq təcrübə
+month_1|Yanvar %d
+month_10|oktyabr %d
+month_11|Noyabr %d
+month_12|dekabr %d
+month_2|Fevral %d
+month_3|mart %d
+month_4|aprel %d
+month_5|May %d
+month_6|İyun %d
+month_7|iyul %d
+month_8|Avqust %d
+month_9|Sentyabr %d
+month_by_day|Günlərdə
+month_by_weekday|Həftə içi
+month_last_day|Ayın son günü
+month_name_1|yanvar
+month_name_10|oktyabr
+month_name_11|noyabr
+month_name_12|dekabr
+month_name_2|fevral
+month_name_3|mart
+month_name_4|aprel
+month_name_5|May
+month_name_6|iyun
+month_name_7|iyul
+month_name_8|avqust
+month_name_9|sentyabr
+name_duplicate|Bu ad artıq istifadə olunur.
+name_required|Vərdiş adını daxil edin.
+new_button|+ Yeni Vərdiş
+new_title|Yeni vərdiş
+question_add|Sual əlavə edin
+question_placeholder|Sual, məs. Mən nə vaxt yeməyə başladım?
+questions_label|Bitirdikdən sonra soruşun
+reminder_label|Mənə xatırlat
+reminder_off|Söndür
+reminder_title|Vərdiş üçün vaxt
+repeat_formula|Düstur
+repeat_none|Təyin edilmiş günlər yoxdur
+routine_title|Cədvəl və xatırlatma
+schedule_custom|Xüsusi
+session_total_count|Ümumi say %d
+shop_add_button|Əlavə et
+shop_add_title|Mükafat əlavə edin
+shop_balance_label|xərcləmək üçün sikkələr
+shop_borrow_label|Borc alın
+shop_buy_button|Alın
+shop_buy_left|Bundan sonra qalan sikkələr: %s
+shop_buy_title|Bu mükafatı alırsınız?
+shop_daily_claim|İddia +%s
+shop_daily_claimed|Bu gün iddia edildi. Sabah qayıt.
+shop_daily_title|Gündəlik mükafat
+shop_edit_title|Mükafatı dəyişdirin
+shop_empty|Hələ mükafat yoxdur. Sevdiyiniz bir şeyi əlavə edin və ona qiymət verin.
+shop_name_placeholder|Zövq aldığınız bir şey
+shop_price_label|Qiymət
+shop_rewards_title|Mükafatlarınız
+shop_stats_empty|Alış tarixçənizə başlamaq üçün mükafat alın.
+shop_stats_last|Sonuncu alış: %s
+shop_stats_month|Son 30 gün
+shop_stats_purchases|Satınalmalar
+shop_stats_spent|Xərclənmiş sikkələr
+shop_stats_title|Satınalma statistikası
+shop_stats_week|Son 7 gün
+shop_subtitle|Vərdişlərinizlə qazandığınız sikkələrlə özünüzü müalicə edin
+span_end|Son
+span_end_now|İndi bitir
+span_goal_any|İstənilən uzunluq
+span_goal_longer|Mənim orta göstəricimdən uzundur
+span_goal_shorter|Mənim ortalamadan qısa
+span_mode|Başlanğıcdan sona ölçün
+span_running|qaçış
+span_start|Başlayın
+statistics_title|Statistika
+stats_all_habits|Bütün vərdişlər
+stats_answered|Cavab verdi
+stats_answers_title|Cavablar, son 30 gün
+stats_average|Orta
+stats_best_hold|Ən yaxşı tutma
+stats_best_streak|Ən yaxşı zolaq
+stats_current_streak|Cari ardıcıllıq
+stats_daily_completions|Gündəlik tamamlamalar
+stats_day_plural|%d gün
+stats_day_singular|%d gün
+stats_ended|Bitdi
+stats_last_30_days|Son 30 gün
+stats_longest|Ən uzun
+stats_metric_trends|Ölçmələr, son 30 gün
+stats_mood_average|Orta əhval-ruhiyyə
+stats_mood_checkins|Qeydiyyat
+stats_mood_title|Məşqdən sonrakı əhval-ruhiyyə
+stats_no_rounds_month|Son bir ayda tur yoxdur
+stats_no_rounds_week|Son həftədə tur yoxdur
+stats_on_target|Hədəfdə
+stats_point_off_target|hədəfdən kənar: %s
+stats_point_on_target|hədəfdə: %s
+stats_practice_time|Məşq vaxtı
+stats_spans_title|Aralıqlar, son 30 gün
+stats_started|Başladı
+stats_time_range|Ən erkən - ən son
+stats_total|Cəmi
+stats_total_hold|Ümumi saxlama
+stats_weekday_pattern|Həftə içi nümunəsi
+stats_wim_hof_hold_rounds|Wim Hof raundları tutur
+tracking_check|Günü qeyd edin
+tracking_count|%d qədər sayın
+tracking_hint|Əlaqəli təcrübələr və hesablamalar
+tracking_span|Başdan sona
+tracking_title|İzləmə seçimləri
+unit_hours|h
+unit_minutes|m
+unsaved_message|Getməzdən əvvəl bu vərdişdə etdiyiniz dəyişiklikləri yadda saxlayın?
+unsaved_title|Saxlanmamış dəyişikliklər
+week_fifth|Beşinci
+week_first|Birinci
+week_fourth|Dördüncü
+week_last|Sonuncu
+week_of_month_label|Ayın həftəsi
+week_second|İkinci
+week_third|Üçüncü
+deactivated_hint|Bir vərdişi qeyri-aktiv etmək üçün bura, ya da yenidən aktiv etmək üçün vərdişlərinizə çəkin.
+done_count_label|%d / %d vərdişlər yerinə yetirildi
+guide_coins|Tamamladığınız hər bir vərdiş sizə sikkələr qazandırır, daha çətin olanlar isə daha çox qazanır. Onları özünüz seçdiyiniz mükafatlara xərcləmək üçün mağazaya toxunun!
+guide_meditation_edit|Redaktə etməkdə siz adı, işarəni, rəngi və cədvəli, keçid təcrübələrini dəyişə və nə izləyəcəyinizi seçə bilərsiniz: say, əvvəldən sona qədər olan interval və ya suallar.
+guide_meditation_session_data|Əlaqədar məşqi bitirdikdə onun günü öz-özünə doldurulur. Seanslarına və cavablarına baxmaq üçün istənilən vaxt dolu günə toxunun.
+guide_meditation_statistics|Statistika sizin necə böyüdüyünüzü göstərir: zolaqlarınız, son 30 gününüz və cavablarınız, aralıqlarınız və təcrübələriniz nə ilə nəticələnir.
+guide_meditation_views|Bu, vərdişin tarixini həftə-həftə və ya təqvim kimi açır, beləliklə, siz geriyə baxıb istənilən günü doldura bilərsiniz.
+guide_overview_grid|Hər dairə bir gündür. İstirahət gününü yoxlamaq və ya saymaq, suallara cavab vermək və ya fasiləyə başlamaq və bitirmək üçün ona toxunun. Daha çoxu üçün vərdişə toxunun və ya onu yenidən sıralamaq və ya qeyri-aktiv vəziyyətə keçirmək üçün onu dartın.
+guide_overview_progress|Mən bugünkü vərdişlərinizi və nə qədər etdiyinizi hesablayıram. Getdiyiniz zaman barın dolmasına baxın!
+inactive_section|Qeyri-aktiv vərdişlər (%d)
+shop_button|Mağaza
+today|Bu gün
+no_sessions|Sessiya yoxdur
+practice_home_repetitions|%d təkrar
+profile_progress_title|Fəaliyyət
+results_metric_seconds|%ds
+results_rounds|%d raund
+review_count|Saymaq
+reward_icon_bubble_tea|Bubble çay
+reward_icon_candle|Spa şamı
+reward_icon_chocolate|Şokolad çubuğu
+stats_hourly_title|Saat üzrə fəaliyyət
+stats_hourly_empty|Son 30 gündə yerli vaxt qeydə alınmayıb.
+reward_icon_coffee|Qəhvə / kofein
+reward_icon_energy_drink|Enerji içkisi
+reward_icon_soda|Soda
+round_number_label|Raund %d
+save_button|Saxla
+session_count_plural|%d seans
+session_count_singular|%d sessiya
+session_resize_button|Ölçü dəyişdirin
+skip_button|Keçin
+statistics_day_offset_label|%dd
+statistics_now_label|İndi
+sun_salutation_seconds_per_breath|%d s / nəfəs
+tab_habits|Vərdişlər
+toggle_off|OFF
+toggle_on|ON
+results_write_failed|Dəyişiklikləri saxlamaq mümkün olmadı. Yenidən cəhd edin.
+links_unavailable|Əlaqədar fəaliyyətlər əlçatan deyil
+records_unavailable|Vərdiş qeydləri mövcud deyil
+practice_start_button|Təcrübəyə başlayın
+tutorial_step_progress|%d addımdan %d addım
+entity_profile|Müəssisə profili
+entity_unavailable|Müəssisə əlçatan deyil.
+entity_open_failed|Müəssisə profilini açmaq mümkün olmadı.
+sync_unavailable|Vərdiş sinxronizasiyası mümkün deyil
+start_failed|Vərdişlərə başlamaq mümkün olmadı.
+stats_trend_keyboard|Nöqtələr üçün ←/→, ölçmələr üçün isə ↑/↓ istifadə edin.
+default_reading_name|Oxuyun
+default_walking_name|Gəzinti
+default_water_name|Su içmək
+default_stretching_name|Uzatma
+resize_habit_column|Vərdiş sütununun ölçüsünü dəyişdirin

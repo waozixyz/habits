@@ -1,0 +1,314 @@
+guide_title|ལམ་སྟོན།
+back_button|རྒྱབ་ལོག།
+next_button|རྗེས་མ།
+done_button|གྲུབ་ཡོད།
+overview_title|སྤྱི་བསྡོམས།
+today_label|དེ་རིང་།
+shop_title|ཚོང་ཁང་།
+add_habit|གོམས་གཤིས་ཁ་སྣོན།
+name_label|མིང་།
+diff_easy|འཇམ་པོ།
+diff_medium|བར་མ།
+diff_hard|དཀའ་ངལ།
+diff_very_hard|ཧ་ཅང་ཁག་པོ།
+kind_count|གྲངས།
+kind_yes_no|ཡིན་ནམ་མིན།
+goal_label|ལེགས་དུས།
+goal_invalid|ནུས་ཅན་གྱི་དམིགས་ཡུལ་བཙུགས། དུས་ཚོད་དང་རིང་ཚད་ཚུ་གི་དོན་ལུ་ ཆུ་ཚོད་:སྐར་མ་ཚུ་ལག་ལེན་འཐབ།
+streak_label|ཐིག་ལེ།
+last_30_days|མཐའ་མའི་ཉིན་ ༣༠ རིང་།
+deactivate_button|ཤུགས་མེད་བཟོ།
+activate_button|ཤུགས་ལྡན་བཟོ།
+rewards_title|བྱ་དགའ།
+price_label|རིན་གོང་།
+buy_button|ཉོ།
+claim_button|ཐོབ་ཐོ།
+claimed_label|ཐོབ་བརྗོད་བཀོད་ཡོད།
+kind_label|རིགས།
+add_button|ཁ་སྣོན།
+language_label|སྐད་ཡིག།
+cancel_button|ཆ་མེད་གཏང་།
+clear_button|གསལ་བ།
+close_button|ཁ་བསྡམས།
+delete_button|བཏོན་གཏང་།
+discard_button|བཀོག་བཞག་པ།
+exercise_astral_projection|སྐར་མའི་པར་བརྙན།
+exercise_meditation|སྒོམ།
+exercise_patterns|དབུགས་གཏོང་ལེན་གྱི་དཔེ་རིས།
+exercise_sun_salutation|ཉི་མ་གུས་འདུད།
+exercise_tai_chi|ཐའེ་ཆི།
+exercise_wim_hof|ཝིམ་ཧོཕ་དབུགས་གཏོང་ལེན།
+exercise_workout|སྐར་མ་ ༧ གྱི་ལུས་སྦྱོང་།
+answer_as|ལན་བཞིན།
+answer_no|མེད།
+answer_number|ཨང་།
+answer_text|ཚིག་ཡིག།
+answer_time|དུས་ཚོད།
+answer_yes|ཡིན།
+answer_yes_no|ཡིན་ནམ་མིན།
+change_coins|དངུལ་ཆས་: %s » %s
+change_color|ཚོས་གཞི་བསྒྱུར།
+change_created|གསར་བསྐྲུན་བྱས།
+change_deleted|བསུབས་ཡོད།
+change_description|འགྲེལ་བཤད་བསྒྱུར་ཡོད།
+change_difficulty|དཀའ་ངལ།: %s » %s
+change_icon|ངོས་དཔར་བསྒྱུར་བཅོས་འབད་ཡོདཔ།
+change_name|མིང་བསྒྱུར་: %s » %s
+change_paused|མཚམས་འཇོག་བྱས།
+change_practices|འབྲེལ་མཐུད་འབད་ཡོད་པའི་ལག་ལེན་ཚུ་བསྒྱུར་བཅོས་འབད་ཡོདཔ།
+change_question_added|དྲི་བ་ཁ་སྣོན་བྱས། %s
+change_question_answer|%s: ལན་དེ་ %s » %s ཡིན།
+change_question_goal|%s: ལེགས་པའི་སྐབས་ %s » %s
+change_question_removed|དྲི་བ་བཏོན་ཡོདཔ།: %s
+change_question_words|དྲི་བ་བསྐྱར་སྒྲིག: %s » %s
+change_reminder|དྲན་སྐུལ།%s » %s
+change_resumed|བསྐྱར་འགོ་བཙུགས།
+change_schedule|ལས་འཆར་བསྒྱུར་བཅོས།
+change_span_goal|ཁྱབ་ཚད་ལེགས་ཤོམ་ཡོད་པའི་སྐབས་ %s » %s
+change_tracking|རྗེས་འདེད།: %s » %s
+changes_title|བསྒྱུར་བཅོས།
+coins_per_occurrence|བྱུང་རིམ་རེ་ལ་དངུལ་ཆུ།
+coins_signed_hint|ལོག་པའི་གནས་གོང་ཚུ་གིས་ ཏི་རུ་ཕབ་ལེན་འབདཝ་ཨིན། ༠ གིས་ གཅིག་ཡང་མི་བྱིནམ་ཨིན།
+color_label|ཁ་དོག།
+counter_mode|གྱངས་ཁ་ཐབས་ལམ།
+counter_target|ཉིན་རེའི་དམིགས་ཚད།
+create_button|གོམས་གཤིས་བསྐྲུན་པ།
+custom_coins|རང་མོས་དངུལ་ལོར།
+day_entries|ཐོ་འགོད།
+day_fri|གཟའ་སྤེན།
+day_mon|མོན།
+day_sat|གཟའ་སྤེན།
+day_sun|ཉི་མ།
+day_thu|ཐུ།
+day_total_count_suffix| / བསྡོམས་ %d
+day_tue|གཟའ་ལྷག་པ།
+day_wed|གཟའ་ལྷག་པ།
+default_exercise_description|སྐར་མ་ ༧ གྱི་ལུས་སྦྱོང་འདི་མཇུག་བསྡུ།
+default_exercise_name|ལག་ལེན།
+default_meditation_description|དབུགས་གཏོང་ལེན་དང་སྒོམ་རྒྱག་པའི་དུས་ཚོད།
+default_meditation_name|སྒོམ།
+default_name_format|གོམས་གཤིས་ %d །
+default_yoga_description|ཡོ་ག་སྦྱོང་བརྡར་གྱི་དུས་ཚོད།
+default_yoga_name|ཡོ་ག།
+delete_habit_button|གོམས་གཤིས་བཏོན་གཏང་།
+delete_message|གོམས་གཤིས་འདི་བཏོན་གཏང་གམ། འདི་བཤོལ་མི་བཏུབ།
+delete_title|གོམས་གཤིས་བཏོན་གཏང་ནི་ཨིན་ན?
+description_label|འགྲེལ་བཤད་ (གདམ་ཁ་ཅན་)
+details_title|ཞིབ་ཕྲ།
+difficulty_earns_easy|ཁྱོད་ཀྱིས་འབད་མི་ཉིནམ་རེ་ལུ་ ཏི་རུ་ ༡⁄༢ ཐོབ་ཨིན།
+difficulty_earns_hard|ཁྱོད་ཀྱིས་འབད་མི་ཉིནམ་རེ་ལུ་ ཏི་རུ་༢ ཐོབ་ཨིན།
+difficulty_earns_medium|ཁྱོད་ཀྱིས་འབད་མི་ཉིནམ་རེ་ལུ་ ཏི་རུ་༡ ཐོབ་ཨིན།
+difficulty_earns_very_hard|ཁྱོད་ཀྱིས་འབད་མི་ཉིནམ་རེ་ལུ་ ཏི་རུ་༣ ཐོབ་ཨིན།
+difficulty_easy|འཇམ་པོ།
+difficulty_hard|དཀའ་ངལ།
+difficulty_label|དཀའ་ངལ།
+difficulty_medium|བར་མ།
+difficulty_very_hard|ཧ་ཅང་ཁག་པོ།
+edit_title|གོམས་གཤིས་ཞུན་དག།
+empty_title|གོམས་གཤིས་བསྐྲུན་མེད།
+entry_add|ཐོ་བཀོད་ཁ་སྐོང་འབད།
+every_day|ཉིན་རེར།
+every_month|ཟླ་བ་རེར།
+every_n_days|%dཉིན་རེར།
+every_n_months|ཟླ་བ་%dརེ་རེར།
+every_n_weeks|%d བདུན་ཕྲག་རེ་རེར།
+every_n_years|%d ལོ་རེར།
+every_week|བདུན་ཕྲག་རེར།
+every_year|ལོ་རེར།
+focus_calendar|ཟླ་ཐོ།
+focus_week|བདུན་ཕྲག།
+formula_hint|གོམས་གཤིས་འདི་ ཐབས་གཞི་བདེན་པ་ཡོད་པའི་ཉིནམ་ཚུ་ནང་ འཆར་གཞི་བརྩམ་ཡོདཔ་ཨིན། འགྱུར་ཅན་ཚུ་: days, weeks, months, years (ལས་རིམ་གཞི་སྒྲིག་འབད་ཡོདཔ་ལས་) weekday (གཟའ་ཟླཝ་༡ ལས་གཟའ་ཟླཝ་༧ ཚུན་), day, month, year, yearday, daysleft (ཟླཝ་ནང་ལྷག་ཡོདཔ་ཨིན་) དང་ nth (ཟླཝ་ནང་དེ་བཟུམ་གྱི་བདུན་ཕྲག་ཉིནམ་ག་ཅི་ཨིན་ན།)། བཀོལ་སྤྱོད་པ་ཚུ་: + - * / %, = != < > <= >=, and, or, not. དཔེར་ན: days % 3 = 0.
+formula_invalid|ཐབས་གཞི་འདི་ལྷག་མི་ཐུབ།
+goal_above_average|ངའི་ཆ་སྙོམས་ལས་བརྒལ་བ།
+goal_after|རྗེས།
+goal_and|དང་།
+goal_any|གང་རུང་།
+goal_at_least|ཉུང་མཐར་ཡང་།
+goal_at_most|མང་ཤོས།
+goal_before|སྔོན་ལོ།
+goal_below_average|ངའི་ཆ་སྙོམས་ལས་འོག་ལ།
+goal_between|བར།
+goal_earlier_than_average|ངའི་ཆ་སྙོམས་ལས་སྔ་བ།
+goal_later_than_average|ངའི་ཆ་སྙོམས་ལས་ཕྱི་བ།
+icon_label|ངོས་དཔར།
+keep_editing|ཞུན་དག་འབད་བཞག།
+habit_link_diary|ཉིན་ཐོའི་ཐོ་འགོད།
+link_practices|འབྲེལ་མཐུད།
+link_practices_hint|གོམས་གཤིས་འདི་ག་ཅི་གིས་བརྟག་དཔྱད་འབདཝ་ཨིན་ན་ གདམ་ཁ་རྐྱབས།
+linked_practices_title|འབྲེལ་མཐུད་ལག་ལེན།
+load_more_button|མང་སུ་མངགས།
+mixed_practice_label|སྲེ་སྦྱོར།
+month_1|ཟླ་དང་པོ།%d
+month_10|ཟླ་བཅུ་པ %d
+month_11|ཟླ་ ༡༡ ཚེས་ %d
+month_12|ཟླ་བཅུ་གཉིས་པ %d
+month_2|ཟླ་གཉིས་པ།%d
+month_3|ཟླ་གསུམ་པ %d
+month_4|ཟླ་བཞི་བ།%d
+month_5|ཟླ་བ་ལྔ་པ་ %d
+month_6|ཟླ་དྲུག་པ %d
+month_7|ཟླ་བདུན་པ %d
+month_8|ཟླ་བརྒྱད་པ %d
+month_9|ཟླ་དགུ་པ %d
+month_by_day|ཉིན་གྲངས་ལུ།
+month_by_weekday|བདུན་ཕྲག་གཅིག་གི་ཉིན་མོ།
+month_last_day|ཟླ་བའི་ཉིན་མཐའ་མ།
+month_name_1|ཟླ་དང་པོ།
+month_name_10|ཟླ་བཅུ་བ།
+month_name_11|ཟླ་བ་བཅུ་གཅིག་པ།
+month_name_12|ཟླ་བཅུ་གཉིས་པ།
+month_name_2|ཟླ་གཉིས་པ།
+month_name_3|ཟླ་གསུམ་པ།
+month_name_4|ཟླ་བ་བཞི་བ།
+month_name_5|ཟླ་ལྔ་བ།
+month_name_6|ཟླ་དྲུག་པ།
+month_name_7|ཟླ་བདུན་པ།
+month_name_8|ཟླ་བརྒྱད་པ།
+month_name_9|ཟླ་དགུ་པ།
+name_duplicate|མིང་འདི་སྔོན་ནས་བེད་སྤྱོད་བྱས་ཡོད།
+name_required|གོམས་གཤིས་མིང་ཅིག་བཙུགས།
+new_button|+ གོམས་གཤིས་གསར་པ།
+new_title|གོམས་གཤིས་གསར་པ།
+question_add|དྲི་བ་ཁ་སྣོན།
+question_placeholder|དྲི་བ་ཅིག དཔེར་ན། ང་གིས་ཟ་ནི་ནམ་ལས་འགོ་བཙུགས་ཡི་ག་?
+questions_label|ཚར་དུས་དྲིས།
+reminder_label|ང་ལ་དྲན་སྐུལ་བྱོས།
+reminder_off|བསྡམས།
+reminder_title|གོམས་གཤིས་ཤིག་གི་དུས་ཚོད།
+repeat_formula|ཐབས་གཞི།
+repeat_none|ཉིན་གྲངས་གཏན་འཁེལ་མེད།
+routine_title|ལས་རིམ་དང་དྲན་སྐུལ།
+schedule_custom|ལུགས་སྲོལ།
+session_total_count|བསྡོམས་གྲངས་ %d།
+shop_add_button|ཁ་སྣོན།
+shop_add_title|བྱ་དགའ་ཁ་སྣོན།
+shop_balance_label|དངུལ་ལོར་སྤྱོད་པ།
+shop_borrow_label|བར་བསྐྱི་བ།
+shop_buy_button|ཉོ།
+shop_buy_left|ཤུལ་ལས་ལྷག་པའི་དངུལ་ཆང: %s
+shop_buy_title|བྱ་དགའ་འདི་ཉོ་དགོས་སམ།
+shop_daily_claim|ཐོབ་བརྗོད་ +%s
+shop_daily_claimed|ད་རིས་ཐོབ་བརྗོད་བཀོད་ཡོདཔ། ནངས་པར་ལོག་ཤོག།
+shop_daily_title|ཉིན་རེའི་བྱ་དགའ།
+shop_edit_title|བྱ་དགའ་བསྒྱུར་བཅོས།
+shop_empty|ད་དུང་བྱ་དགའ་མེད། ཁྱོད་ཀྱིས་སྤྲོ་བ་ཡོད་པའི་དངོས་པོ་ཅིག་ཁ་སྐོང་འབད་དེ་ གོང་ཚད་ཅིག་བྱིན།
+shop_name_placeholder|ཁྱོད་ཀྱིས་སྤྲོ་བའི་དངོས་པོ་ཞིག།
+shop_price_label|རིན་གོང་།
+shop_rewards_title|ཁྱོད་ཀྱི་བྱ་དགའ།
+shop_stats_empty|ཁྱོད་རའི་ཉོ་སྒྲུབ་བྱུང་རབས་འགོ་བཙུགས་ནིའི་དོན་ལུ་ བྱ་དགའ་ཉོ།
+shop_stats_last|མཐའ་མ་ཉོས་པ: %s
+shop_stats_month|མཐའ་མའི་ཉིན་ ༣༠ རིང་།
+shop_stats_purchases|ཉོ་སྒྲུབ།
+shop_stats_spent|དངུལ་ལོར་སྤྱོད་པ།
+shop_stats_title|ཉོ་སྒྲུབ་གྲངས་གཞི།
+shop_stats_week|མཐའ་མའི་ཉིན7།
+shop_subtitle|ཁྱོད་ཀྱི་གོམས་གཤིས་ཐོབ་པའི་ཏི་རུ་གིས་ཁྱོད་རང་ལ་སྨན་བཅོས་འབད།
+span_end|མཇུག་བསྡུ།
+span_end_now|ད་ལྟ་མཇུག་བསྡུ།
+span_goal_any|རིང་ཚད་གང་རུང་།
+span_goal_longer|ངའི་ཆ་སྙོམས་ལས་རིང་བ།
+span_goal_shorter|ངའི་ཆ་སྙོམས་ལས་ཐུང་བ།
+span_mode|ཚད་འཇལ་འགོ་ནས་མཇུག་བར།
+span_running|རྒྱུག་བཞིན་པ།
+span_start|འགོ་བཙུགས།
+statistics_title|རྩིས་དཔྱད།
+stats_all_habits|གོམས་གཤིས་ཚང་མ།
+stats_answered|ལན་བཏབ།
+stats_answers_title|ལན་ཚུ།, མཐའ་མའི་ཉིན་ ༣༠
+stats_average|ཆ་སྙོམས།
+stats_best_hold|འཛིན་བཟུང་ཡག་ཤོས།
+stats_best_streak|དྲག་ཤོས།
+stats_current_streak|ད་ལྟའི་ཐིག་རིས།
+stats_daily_completions|ཉིན་ལྟར་མཇུག་སྒྲིལ།
+stats_day_plural|%dཉིན།
+stats_day_singular|%dཉིན།
+stats_ended|མཇུག་བསྡུ།
+stats_last_30_days|མཐའ་མའི་ཉིན་ ༣༠ རིང་།
+stats_longest|རིང་ཤོས།
+stats_metric_trends|ཚད་གཞི།, མཐའ་མའི་ཉིན་ ༣༠
+stats_mood_average|ཆ་སྙོམས་ཀྱི་སེམས་ཁམས།
+stats_mood_checkins|བརྟག་དཔྱད་ཚུ།
+stats_mood_title|སྦྱོང་བརྡར་རྗེས་ཀྱི་སེམས་ཁམས།
+stats_no_rounds_month|འདས་པའི་ཟླ་བ་ནང་སྐོར་ར་མེད།
+stats_no_rounds_week|འདས་པའི་བདུན་ཕྲག་ནང་སྐོར་ར་མེད།
+stats_on_target|དམིགས་འབེན་སྟེང་།
+stats_point_off_target|དམིགས་ཚད་ལས་ཕྱིར་ཐོན་: %s དམིགས་གཏད་གུ་
+stats_point_on_target|: %s
+stats_practice_time|ལག་ལེན་དུས་ཚོད།
+stats_spans_title|ཁྱབ་ཚད། མཐའ་མའི་ཉིན་གྲངས་ ༣༠
+stats_started|འགོ་བཙུགས་ཡོད།
+stats_time_range|སྔ་ཤོས་ - གསར་ཤོས།
+stats_total|བསྡོམས་འབོར།
+stats_total_hold|བསྡོམས་འཛིན་འཛིན།
+stats_weekday_pattern|བདུན་ཕྲག་ཉིན་མོའི་དཔེ་རིས།
+stats_wim_hof_hold_rounds|ཝིམ་ཧོཕ་གིས་སྐོར་ཐེངས་འཛིན་པ།
+tracking_check|ཉིན་རྟགས་བཀོད།
+tracking_count|%d ལུ་གྱངས་ཁ་བརྐྱབ་ནི།
+tracking_hint|འབྲེལ་མཐུད་ཀྱི་ལག་ལེན་དང་གྲངས།
+tracking_span|འགོ་ནས་མཇུག་བསྡུ།
+tracking_title|རྗེས་འདེད་གདམ་ཁ།
+unit_hours|ཧ།
+unit_minutes|མ།
+unsaved_message|ཁྱོད་ཀྱིས་གོམས་གཤིས་འདི་ལུ་བསྒྱུར་བཅོས་འབད་མི་ཚུ་ མ་འགྱོ་བའི་ཧེ་མ་ སྲུང་བཞག་འབད་ག?
+unsaved_title|སྲུང་བཞག་མ་འབད་བའི་བསྒྱུར་བཅོས་ཚུ།
+week_fifth|ལྔ་པ།
+week_first|དང་པོ།
+week_fourth|བཞི་པ།
+week_last|མཐའ་མ།
+week_of_month_label|ཟླ་བའི་བདུན་ཕྲག།
+week_second|གཉིས་པ།
+week_third|གསུམ་པ།
+deactivated_hint|ནཱ་ལུ་ གོམས་གཤིས་ཅིག་ ཤུགས་མེད་བཟོ་ནི་ལུ་ ཡང་ན་ ལོག་སྟེ་ཤུགས་ལྡན་བཟོ་ནི་ལུ་ ཁྱོད་རའི་གོམས་གཤིས་ནང་ལུ་ ཡར་འདྲུད།
+done_count_label|%d / %dགོམས་གཤིས་བྱས་པ།
+guide_coins|ཁྱོད་ཀྱིས་མཇུག་བསྡུ་བའི་གོམས་གཤིས་ག་ར་གིས་ ཁྱོད་ལུ་ཏི་རུ་ཐོབ་དོ་ཡོདཔ་ད་ ལཱ་ཁག་བཏང་མི་ཚུ་གིས་ མངམ་ཐོབ་དོ་ཡོདཔ་ཨིན། ཁྱོད་ར་གིས་ གདམ་ཁ་རྐྱབ་མི་ གསོལ་རས་ཚུ་ལུ་ ཟད་འགྲོ་བཏང་ནིའི་དོན་ལུ་ ཚོང་ཁང་འདི་ཨེབ།
+guide_meditation_edit|ཞུན་དག་ནང་ ཁྱོད་ཀྱིས་ མིང་དང་ངོས་དཔར་ ཚོས་གཞི་དང་དུས་ཚོད་ འབྲེལ་མཐུད་སྦྱོང་བརྡར་ཚུ་བསྒྱུར་བཅོས་འབད་ཚུགས། དེ་ལས་ ག་ཅི་བརྟག་ཞིབ་འབད་ནི་ཨིན་ན་ གདམ་ཁ་རྐྱབ་ཚུགས།
+guide_meditation_session_data|ཁྱོད་ཀྱིས་འབྲེལ་མཐུད་འབད་ཡོད་པའི་སྦྱོང་བརྡར་ཅིག་མཇུག་བསྡུ་བའི་སྐབས་ དེ་གི་ཉིནམ་འདི་ རང་གིས་སྦེ་བཀངམ་ཨིན། དེ་གི་ལཱ་ཡུན་དང་ལན་ཚུ་བལྟ་ནི་ལུ་ དུས་ནམ་ར་འབད་རུང་ བཀང་ཡོད་པའི་ཉིནམ་ཅིག་ཨེབ་གཏང་།
+guide_meditation_statistics|རྩིས་དཔྱད་འདི་གིས་ ཁྱོད་ག་དེ་སྦེ་ཡར་འཕར་འགྱོ་དོ་ག་སྟོནམ་ཨིན། ཁྱོད་ཀྱི་ཐིག་ཁྲམ་དང་ ཁྱོད་ཀྱི་མཇུག་གི་ཉིནམ་༣༠ དེ་ལས་ ཁྱོད་ཀྱི་ལན་དང་ ཁྱབ་ཚད་ དེ་ལས་ ལག་ལེན་ཚུ་ ག་ཅི་ལུ་བསྡོམས་དོ་ག་ཚུ་ཨིན།
+guide_meditation_views|འདི་གིས་ གོམས་གཤིས་ཀྱི་ལོ་རྒྱུས་ བདུན་ཕྲག་ལས་བདུན་ཕྲག་ ཡང་ན་ ཟླ་ཐོ་སྦེ་ ཁ་ཕྱེ་སྟེ་ ཁྱོད་ཀྱིས་ ལོག་བལྟ་སྟེ་ ཉིནམ་ག་ཅི་རང་འབད་རུང་ བཀང་ཚུགས།
+guide_overview_grid|དཀྱིལ་འཁོར་རེ་རེ་ལ་ཉིན་ཞག་རེ་ཡོད། ཉིནམ་ངལ་གསོ་བརྟག་ཞིབ་འབད་ནི་དང་ ཡང་ན་ རྩིས་རྐྱབ་ནི་དང་ དྲི་བ་ཚུ་ལུ་ལན་རྐྱབ་ནི་ ཡང་ན་ དུས་ཡུན་འགོ་བཙུགས་ནི་དང་མཇུག་བསྡུ་ནི་ལུ་ ཨེབ་གཏང་འབད། མངམ་གྱི་དོན་ལུ་ གོམས་གཤིས་ཅིག་ཨེབ་གཏང་འབད་ ཡང་ན་ ལོག་སྟེ་གོ་རིམ་སྒྲིག་ནི་ལུ་འདྲུད། ཡང་ན་ ཤུགས་མེད་ལུ་སྤོ་བཤུད་འབད།
+guide_overview_progress|འདིར་ངས་དེ་རིང་གི་གོམས་གཤིས་དང་ཁྱོད་ཀྱིས་ག་ཚོད་བྱས་ཡོད་མེད་རྩིས་རྒྱག་བཞིན་ཡོད། ཁྱོད་འགྱོ་བའི་སྐབས་ ཕྲ་རིང་བཀང་མི་འདི་བལྟ།
+inactive_section|ནུས་མེད་གོམས་གཤིས་ (%d)
+shop_button|ཚོང་ཁང་།
+today|དེ་རིང་།
+no_sessions|ཚོགས་ཐུན་མེད།
+practice_home_repetitions|%d བསྐྱར་ལོག།
+profile_progress_title|བྱ་བ།
+results_metric_seconds|%dས །
+results_rounds|%d བསྐོར།
+review_count|གྲངས།
+reward_icon_bubble_tea|ཇ་བུམ་པ།
+reward_icon_candle|སྤ་རོ་མར་མེ།
+reward_icon_chocolate|ཅོག་ལེ་ཊི།
+stats_hourly_title|ཆུ་ཚོད་ལྟར་བྱ་བ།
+stats_hourly_empty|འདས་པའི་ཉིན་གྲངས་ ༣༠ ནང་ས་གནས་ཀྱི་དུས་ཚོད་ཐོ་བཀོད་མེད།
+reward_icon_coffee|ཀོ་ཕི་ / ཀ་ཕིན།
+reward_icon_energy_drink|ནུས་ཤུགས་འཐུང་ཆུ།
+reward_icon_soda|སོ་ཌ།
+round_number_label|སྐོར་ཐེངས་ %d །
+save_button|སྲུང་བ།
+session_count_plural|%d ལཱ་ཡུན་ཚུ།
+session_count_singular|%d དུས་ཚོད།
+session_resize_button|ཚད་བསྐྱར་བཟོ།
+skip_button|མཆོང་།
+statistics_day_offset_label|%dད །
+statistics_now_label|ད་ལྟ།
+sun_salutation_seconds_per_breath|%d ས་ / དབུགས།
+tab_habits|གོམས་གཤིས།
+toggle_off|ཁ་བསྡམས།
+toggle_on|ཨོན།
+results_write_failed|བསྒྱུར་བཅོས་ཚུ་སྲུང་བཞག་འབད་མ་ཚུགས། ལོག་སྟེ་འབད་རྩོལ་བསྐྱེད་གནང་།
+links_unavailable|འབྲེལ་མཐུད་ཡོད་པའི་ལས་སྣ་ཚུ་འཐོབ་མི་ཚུགས།
+records_unavailable|གོམས་གཤིས་དྲན་ཐོ་མེད།
+practice_start_button|ལག་ལེན་འགོ་བཙུགས།
+tutorial_step_progress|%d ཡི་རིམ་པ་ %d །
+entity_profile|ངོ་བོའི་གསལ་སྡུད།
+entity_unavailable|ངོ་བོ་འདི་འཐོབ་མི་ཚུགས།
+entity_open_failed|ངོ་བོའི་གསལ་སྡུད་ཁ་ཕྱེ་མ་ཚུགས།
+sync_unavailable|གོམས་གཤིས་མཉམ་འབྱུང་འཐོབ་མི་ཚུགས།
+start_failed|གོམས་གཤིས་ཚུ་འགོ་བཙུགས་མ་ཚུགས།
+stats_trend_keyboard|ས་ཚིགས་ཚུ་གི་དོན་ལུ་ ←/→ དང་ ཚད་འཇལ་གྱི་དོན་ལུ་ ↑/↓ ལག་ལེན་འཐབ།
+default_reading_name|ལྷག།
+default_walking_name|འགྲོ་འགྲོ།
+default_water_name|ཆུ་འཐུང་།
+default_stretching_name|བསྣར་བ།
+resize_habit_column|གོམས་གཤིས་ཀེར་ཐིག་ཚད་བསྐྱར་བཟོ།

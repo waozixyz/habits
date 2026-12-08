@@ -1,0 +1,314 @@
+guide_title|Rêber
+back_button|Vegere
+next_button|Piştre
+done_button|Kirin
+overview_title|Serpêhatî
+today_label|Îro
+shop_title|Dikan
+add_habit|Adet lê zêde bike
+name_label|Nav
+diff_easy|Hêsan
+diff_medium|Navîn
+diff_hard|Zehmet
+diff_very_hard|Pir zor
+kind_count|Hejmar
+kind_yes_no|Erê an na
+goal_label|Dema ku baş e
+goal_invalid|Armancek derbasdar binivîse. Demjimêr bikar bînin: deqîqeyan ji bo dem û dirêjan.
+streak_label|Streak
+last_30_days|30 rojên dawî
+deactivate_button|Deaktîv bike
+activate_button|Çalak bike
+rewards_title|Xelat
+price_label|Biha
+buy_button|Bikirin
+claim_button|Îdîa
+claimed_label|Îdia kirin
+kind_label|Xweş
+add_button|Zêde bike
+language_label|Ziman
+cancel_button|Betal bike
+clear_button|Zelal
+close_button|Girtin
+delete_button|Jêbirin
+discard_button|Davêjin
+exercise_astral_projection|Astral Projection
+exercise_meditation|Meditation
+exercise_patterns|Nimûneyên nefesê
+exercise_sun_salutation|Silava Rojê
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof Bêhnkirin
+exercise_workout|Xebata 7-Deqîqe
+answer_as|Bersiv wek
+answer_no|No
+answer_number|Hejmar
+answer_text|Nivîs
+answer_time|Dem
+answer_yes|Erê
+answer_yes_no|Erê an na
+change_coins|Coins: %s » %s
+change_color|Reng guhert
+change_created|Afirandin
+change_deleted|jêbirin
+change_description|Danasîn guherî
+change_difficulty|Zehmetî: %s » %s
+change_icon|Îkon guherî
+change_name|Guherandin: %s » %s
+change_paused|Rawestiya
+change_practices|Pratîkên girêdayî guhertin
+change_question_added|Pirs lê zêde kir: %s
+change_question_answer|%s: bersiva wekî %s » %s
+change_question_goal|%s: baş e dema %s » %s
+change_question_removed|Pirs rakirin: %s
+change_question_words|Pirs ji nû ve hate gotin: %s » %s
+change_reminder|Bîranîn: %s » %s
+change_resumed|Ji nû ve dest pê kir
+change_schedule|Bername guherî
+change_span_goal|Dema ku %s » %s
+change_tracking|Şopandin: %s » %s
+changes_title|Guhertin
+coins_per_occurrence|Coins per qewimîna
+coins_signed_hint|Nirxên negatîf diravan derdixin; 0 nade.
+color_label|Reng
+counter_mode|Moda Counter
+counter_target|Armanca rojane
+create_button|Adet biafirîne
+custom_coins|zîv Custom
+day_entries|Entries
+day_fri|În
+day_mon|Mon
+day_sat|Sat
+day_sun|Roj
+day_thu|Thu
+day_total_count_suffix| / gişt %d
+day_tue|Sê
+day_wed|Çar
+default_exercise_description|Xebata 7 Deqeyan Biqedînin.
+default_exercise_name|Exercise
+default_meditation_description|Danişînên nefes û medîtasyonê.
+default_meditation_name|Meditation
+default_name_format|Habit %d
+default_yoga_description|danişînên pratîkê yên Yoga.
+default_yoga_name|Yoga
+delete_habit_button|Delete Habit
+delete_message|Vê adetê jê bibe? Ev nayê betalkirin.
+delete_title|Adet jê bibe?
+description_label|Danasîn (vebijarkî)
+details_title|Details
+difficulty_earns_easy|Her roja ku hûn dikin ½ coin qezenç dike.
+difficulty_earns_hard|Her roja ku hûn wiya dikin 2 coin qezenç dike.
+difficulty_earns_medium|Her roja ku hûn wiya dikin 1 coin qezenç dike.
+difficulty_earns_very_hard|Her roja ku hûn wiya dikin 3 coin qezenc dike.
+difficulty_easy|Hêsan
+difficulty_hard|Zehmet
+difficulty_label|Zehmetî
+difficulty_medium|Navîn
+difficulty_very_hard|Pir zor
+edit_title|Edit Habit
+empty_title|Tu adet nehatine afirandin
+entry_add|Têketinê lê zêde bike
+every_day|Her roj
+every_month|Her meh
+every_n_days|Her %d rojan
+every_n_months|Her %d meh
+every_n_weeks|Her %d hefte
+every_n_years|Her %d sal
+every_week|Her hefte
+every_year|Her sal
+focus_calendar|Salname
+focus_week|Heft
+formula_hint|Adet di rojên ku formula rast e de tê plan kirin. Guherbar: days, weeks, months, years (ji ber ku bername hatiye danîn), weekday (Duşem 1 heta Yekşem 7), day, month, year, yearday, daysleft (di mehê de hişt) û nth (ku di mehê de roja heftiyê ye). Operator: + - * / %, = != < > <= >=, and, or, not. Mînak: days % 3 = 0.
+formula_invalid|Ev formula nayê xwendin.
+goal_above_average|Li ser navîna min
+goal_after|Piştî
+goal_and|û
+goal_any|Her kes
+goal_at_least|Bi kêmanî
+goal_at_most|Herî zêde
+goal_before|Berî
+goal_below_average|Li jêr navîniya min
+goal_between|Di navbera
+goal_earlier_than_average|Berê ji navîniya min
+goal_later_than_average|Ji navîna min derengtir
+icon_label|Îkon
+keep_editing|Berdewam guherandinê
+habit_link_diary|Têketina rojnivîskê
+link_practices|Girêdana bi
+link_practices_hint|Tiştê ku vê adetê ji holê radike hilbijêrin: pratîkek qedandî, an rojek ku hûn di Rojnivîskê de binivîsin.
+linked_practices_title|Pratîkên girêdayî
+load_more_button|Zêdetir bar bike
+mixed_practice_label|Pratîka tevlihev
+month_1|Çile %d
+month_10|Cotmeh %d
+month_11|Mijdar %d
+month_12|Kanûn %d
+month_2|Sibat %d
+month_3|Adar %d
+month_4|Avrêl %d
+month_5|Gulan %d
+month_6|Hezîran %d
+month_7|Tîrmeh %d
+month_8|Tebax %d
+month_9|Îlon %d
+month_by_day|Di rojan de
+month_by_weekday|Di rojekê de
+month_last_day|Roja dawî ya mehê
+month_name_1|Çile
+month_name_10|Cotmeh
+month_name_11|Mijdar
+month_name_12|Kanûn
+month_name_2|Sibat
+month_name_3|Adar
+month_name_4|Avrêl
+month_name_5|Gulan
+month_name_6|Hezîran
+month_name_7|Tîrmeh
+month_name_8|Tebax
+month_name_9|Îlon
+name_duplicate|Ev nav jixwe tê bikaranîn.
+name_required|Navekî adetê binivîse.
+new_button|+ Adetên Nû
+new_title|New Habit
+question_add|Pirs lê zêde bike
+question_placeholder|Pirsek, wek mînak. Min kengî dest bi xwarinê kir?
+questions_label|Dema ku kirin bipirsin
+reminder_label|Bîra min li
+reminder_off|Off
+reminder_title|Dem ji bo adetê
+repeat_formula|Formula
+repeat_none|No rojên diyarkirî
+routine_title|Bername & bîranîn
+schedule_custom|Custom
+session_total_count|Hejmara tevahî %d
+shop_add_button|Zêde bike
+shop_add_title|Xelatek lê zêde bike
+shop_balance_label|pereyên ku xerc bikin
+shop_borrow_label|Deyn bikin
+shop_buy_button|Bikirin
+shop_buy_left|Pereyên paşî hiştin: %s
+shop_buy_title|Vê xelatê bikirin?
+shop_daily_claim|Dadkirin +%s
+shop_daily_claimed|îro îdia kir. Sibe vegere.
+shop_daily_title|Xelata rojane
+shop_edit_title|Xelat biguherînin
+shop_empty|Hîn xelat tune. Tiştek ku hûn jê hez dikin lê zêde bikin û bihayek bidin.
+shop_name_placeholder|Tiştekî ku hûn kêfê dikin
+shop_price_label|Biha
+shop_rewards_title|Xelatên we
+shop_stats_empty|Ji bo destpêkirina dîroka kirîna xwe xelatek bikirin.
+shop_stats_last|Dawîn kirî: %s
+shop_stats_month|30 rojên dawî
+shop_stats_purchases|Kirîn
+shop_stats_spent|Dirav xerc kirin
+shop_stats_title|Statîstîkên kirînê
+shop_stats_week|7 rojên dawî
+shop_subtitle|Bi pereyên ku adetên xwe qezenç dikin, xwe derman bikin
+span_end|Dawî
+span_end_now|Niha biqede
+span_goal_any|Her dirêjî
+span_goal_longer|Ji navîniya min dirêjtir
+span_goal_shorter|Ji navîniya min kurttir
+span_mode|Pîvan dest pê dike heta bi dawî bibe
+span_running|diherike
+span_start|Destpêk
+statistics_title|Statîstîk
+stats_all_habits|Hemû adet
+stats_answered|Bersiv da
+stats_answers_title|Bersiv, 30 rojên dawî
+stats_average|Average
+stats_best_hold|Best hold
+stats_best_streak|Xêra herî baş
+stats_current_streak|Xeta niha
+stats_daily_completions|Temamên rojane
+stats_day_plural|%d roj
+stats_day_singular|%d roj
+stats_ended|Bi dawî bû
+stats_last_30_days|30 rojên dawî
+stats_longest|Dirêjtirîn
+stats_metric_trends|Pîvandin, 30 rojên dawî
+stats_mood_average|Average mood
+stats_mood_checkins|Check-in
+stats_mood_title|Mood piştî pratîkê
+stats_no_rounds_month|Di meha dawî de tu geryan tune
+stats_no_rounds_week|Di hefteya dawî de tu geryan tune
+stats_on_target|Li ser armancê
+stats_point_off_target|ji armancê ne: %s
+stats_point_on_target|li ser armancê: %s
+stats_practice_time|Wextê pratîkê
+stats_spans_title|Spans, 30 rojên dawî
+stats_started|Dest pê kir
+stats_time_range|Earliest - herî dawî
+stats_total|Bi tevahî
+stats_total_hold|Tevahî ragirtin
+stats_weekday_pattern|Modela roja hefteyê
+stats_wim_hof_hold_rounds|Wim Hof geryanên xwe bigire
+tracking_check|Roja nîşan bikin
+tracking_count|Ji bo %d jimartin
+tracking_hint|Pratîk û hejmartinên girêdayî
+tracking_span|Dest bi dawî bibe
+tracking_title|Vebijarkên şopandinê
+unit_hours|h
+unit_minutes|m
+unsaved_message|Beriya derketinê guhertinên xwe li ser vê adetê hilînin?
+unsaved_title|Guhertinên ne tomarkirî
+week_fifth|Pêncemîn
+week_first|Yekem
+week_fourth|Çarem
+week_last|Dawî
+week_of_month_label|Hefteya mehê
+week_second|Duyem
+week_third|Sêyem
+deactivated_hint|Adetek li vir kaş bikin da ku wê neçalak bikin, an jî di nav adetên xwe de ji nû ve çalak bikin.
+done_count_label|%d / %d adet hatine kirin
+guide_coins|Her adeteke ku hûn pêk tînin ji we re peran distînin û yên dijwar jî bêtir qezenc dikin. Li dikanê bikirtînin da ku wan li ser xelatên ku hûn xwe hildibijêrin xerc bikin!
+guide_meditation_edit|Di Verastkirinê de, hûn dikarin nav, îkon, reng û bername, pratîkên girêdanê biguhezînin, û tiştê ku hûn bişopînin hilbijêrin: jimarek, navberek ji destpêkê heya dawiyê, an pirs.
+guide_meditation_session_data|Gava ku hûn pratîkek girêdayî biqedînin, roja wê bi xwe tije dibe. Her dem rojek tije bikirtînin da ku danişîn û bersivên wê bibînin.
+guide_meditation_statistics|Statîstîk nîşan dide ku hûn çawa mezin dibin: xêzên we, 30 rojên we yên paşîn, û bersiv, deman û pratîkên we çi zêde dikin.
+guide_meditation_views|Ev dîroka adetê, hefte bi hefte an jî wekî salname vedike, ji ber vê yekê hûn dikarin her roj li paş xwe binêrin û tijî bikin.
+guide_overview_grid|Her dor rojek e. Wê bikirtînin da ku roja betlaneyê kontrol bikin, an jî hejmartin, bersiva pirsan bidin, an jî dest pê bikin û demek dirêj bikin. Ji bo bêtir adetek bikirtînin, an wê kaş bikin da ku wê ji nû ve rêz bikin an jî veguherînin neçalak.
+guide_overview_progress|Li vir ez adetên îroyîn û çendîn ku we kirine bihejmêrim. Dema ku hûn diçin, bar tije temaşe bikin!
+inactive_section|Adetên neçalak (%d)
+shop_button|Dikan
+today|Îro
+no_sessions|No danişînan
+practice_home_repetitions|%d dubare
+profile_progress_title|Çalakî
+results_metric_seconds|%ds
+results_rounds|%d geryan
+review_count|Hejmar
+reward_icon_bubble_tea|Çaya kulîlk
+reward_icon_candle|qendîlê Spa
+reward_icon_chocolate|Barê çikolata
+stats_hourly_title|Çalakî bi saet
+stats_hourly_empty|Di 30 rojên dawî de demên herêmî nehatine tomarkirin.
+reward_icon_coffee|Qehwe / kafeîn
+reward_icon_energy_drink|Vexwarina enerjiyê
+reward_icon_soda|Soda
+round_number_label|Round %d
+save_button|Save
+session_count_plural|%d danişîn
+session_count_singular|%d danişîn
+session_resize_button|Biguherîne
+skip_button|Skip
+statistics_day_offset_label|%dd
+statistics_now_label|Niha
+sun_salutation_seconds_per_breath|%d s / hilm
+tab_habits|Habits
+toggle_off|OFF
+toggle_on|ON
+results_write_failed|Guhertin nehat tomarkirin. Ji kerema xwe dîsa biceribîne.
+links_unavailable|Çalakiyên girêdayî ne berdest in
+records_unavailable|Qeydên adetê ne berdest in
+practice_start_button|Pratîkê bidin destpêkirin
+tutorial_step_progress|Gav %d ji %d
+entity_profile|Profîla Entity
+entity_unavailable|Entity ne berdest e.
+entity_open_failed|Nekarî profîla Entity veke.
+sync_unavailable|Hevdemkirina adetê ne berdest e
+start_failed|Nikaribû Habits dest pê bike.
+stats_trend_keyboard|Ji bo xalan ←/→ û ji bo pîvandinê ↑/↓ bikar bînin.
+default_reading_name|Bixwîne
+default_walking_name|Bimeşe
+default_water_name|Av vexwe
+default_stretching_name|Dirêjkirin
+resize_habit_column|Mezinahiya stûna adetê

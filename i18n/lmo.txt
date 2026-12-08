@@ -1,0 +1,314 @@
+guide_title|Guida
+back_button|Indrée
+next_button|Avanti
+done_button|Fat
+overview_title|Panoramica
+today_label|Incœu
+shop_title|Negozi
+add_habit|Aggiungi abitudin
+name_label|Nom
+diff_easy|Facil
+diff_medium|Medi
+diff_hard|Duro
+diff_very_hard|Duro tant
+kind_count|Cunt
+kind_yes_no|Sì o no
+goal_label|Bon quand
+goal_invalid|Inserir un obietif valid. Dupera ur: minut per i temp e i luungheza.
+streak_label|Striscia
+last_30_days|Ultim 30 dì
+deactivate_button|Disattiva
+activate_button|Ativa
+rewards_title|Ricompens
+price_label|Prez
+buy_button|Cumpra
+claim_button|Rivendicaziun
+claimed_label|Rivendicà
+kind_label|Tipo
+add_button|Aggiungi
+language_label|Lengua
+cancel_button|Annulla
+clear_button|Cancelar
+close_button|Serra
+delete_button|Eliminar
+discard_button|Scartà
+exercise_astral_projection|Proieziun astral
+exercise_meditation|Meditaziun
+exercise_patterns|Mudei de respiraziun
+exercise_sun_salutation|Salud del Sul
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Respiraziun de Wim Hof
+exercise_workout|Allenament de 7 minut
+answer_as|Rispond cuma
+answer_no|Nœ
+answer_number|Numer
+answer_text|Test
+answer_time|Temp
+answer_yes|Sì
+answer_yes_no|Sì o no
+change_coins|Munée: %s » %s
+change_color|Culur cambià
+change_created|Creà
+change_deleted|Eliminà
+change_description|Descriziun cambiada
+change_difficulty|Dificultà: %s » %s
+change_icon|Icona cambiada
+change_name|Rinominà: %s » %s
+change_paused|En pausa
+change_practices|Pratich culegà mudificà
+change_question_added|Dumanda agiunta: %s
+change_question_answer|%s: rispunt cuma %s » %s
+change_question_goal|%s: bon quand %s » %s
+change_question_removed|Dumanda scancelada: %s
+change_question_words|Dumanda riformulada: %s » %s
+change_reminder|Ricordo: %s » %s
+change_resumed|Ripres
+change_schedule|Orari mudificà
+change_span_goal|Se spantega ben quand %s » %s
+change_tracking|Inseguiment: %s » %s
+changes_title|Modifich
+coins_per_occurrence|Munede per occurrenza
+coins_signed_hint|I valur negatif dedusen i muned; 0 ne dà nissun.
+color_label|Culur
+counter_mode|Modalità cuntador
+counter_target|Obietif quotidian
+create_button|Crea abitudin
+custom_coins|Munede su misura
+day_entries|Votaziun
+day_fri|ven
+day_mon|Lun
+day_sat|Sab
+day_sun|Sol
+day_thu|Gio
+day_total_count_suffix| / total %d
+day_tue|Mar
+day_wed|Merc
+default_exercise_description|Cumpleta l’allenament de 7 minut.
+default_exercise_name|Esercizi
+default_meditation_description|Session de respirazion e de meditazion.
+default_meditation_name|Meditaziun
+default_name_format|Abitudin %d
+default_yoga_description|Sesiun de prategh del yoga.
+default_yoga_name|Yoga
+delete_habit_button|Eliminar l'abitudin
+delete_message|Eliminar chesta abitudin? Chestu pœu no vèss disfà.
+delete_title|Eliminar l’abitudin?
+description_label|Descriziun (facultatif)
+details_title|Detai
+difficulty_earns_easy|Guadagna 1⁄2 moneda ogni dì che el fa.
+difficulty_earns_hard|Guadagna 2 muned ogni dì che el fa.
+difficulty_earns_medium|Guadagna 1 moneda ogni dì che la fa.
+difficulty_earns_very_hard|Guadagna 3 muned ogni dì che el fa.
+difficulty_easy|Facil
+difficulty_hard|Duro
+difficulty_label|Dificultà
+difficulty_medium|Medi
+difficulty_very_hard|Duro tant
+edit_title|Modifica l’abitudin
+empty_title|Nissun abitudin creà
+entry_add|Aggiungi votazion
+every_day|Tuti i dì
+every_month|Ogni mes
+every_n_days|Ogni %d dì
+every_n_months|Ogni %d mes
+every_n_weeks|Ogni %d setemana
+every_n_years|Ogni %d an
+every_week|Ogni settimana
+every_year|Ogni an
+focus_calendar|Lunari
+focus_week|Settimana
+formula_hint|L’abitudin l’è pianificada in di dì indué la furmula l’è vera. Variabil: days, weeks, months, years (cuma l’orari l’è stà fissà), weekday (del lunedì 1 a la dumenica 7), day, month, year, yearday, daysleft (lassà in del mes) e nth (che sun tal dì de la semana in del mes). Uperatur: + - * / %, = != < > <= >=, and, or, not. Esempi: days % 3 = 0.
+formula_invalid|Chesta furmula la pœu no vèss letta.
+goal_above_average|Sora la mia media
+goal_after|Dopu
+goal_and|e
+goal_any|Qual-sa-vöör
+goal_at_least|Almen
+goal_at_most|Al massim
+goal_before|Prima
+goal_below_average|Sotta la mia media
+goal_between|Intra
+goal_earlier_than_average|Prima de la mia media
+goal_later_than_average|Dopu de la mia media
+icon_label|Icona
+keep_editing|Continua a modificar
+habit_link_diary|Votaziun del diari
+link_practices|Collegament a
+link_practices_hint|Scegli quel che cuntrola chesta abitudin: una prategh finida, o un dì che scrivet in del Diario.
+linked_practices_title|Pratich culegà
+load_more_button|Carica püsee
+mixed_practice_label|Pratica mista
+month_1|genar %d
+month_10|Ottober %d
+month_11|nuvember %d
+month_12|Dicember %d
+month_2|Febrari %d
+month_3|Marz %d
+month_4|april %d
+month_5|Magg %d
+month_6|Giugn %d
+month_7|Lugl %d
+month_8|agost %d
+month_9|Setember %d
+month_by_day|In di dì
+month_by_weekday|Ind un dì de la semana
+month_last_day|Ultim dì del mes
+month_name_1|genar
+month_name_10|ottober
+month_name_11|nuvember
+month_name_12|dicember
+month_name_2|febrari
+month_name_3|marz
+month_name_4|april
+month_name_5|magg
+month_name_6|giugn
+month_name_7|lugl
+month_name_8|agost
+month_name_9|setember
+name_duplicate|Chestu nomm l’è giamò duperà.
+name_required|Inserir un nomm de abitudin.
+new_button|+ Nœuva abitudin
+new_title|Nœuva abitudin
+question_add|Aggiungi domanda
+question_placeholder|Una dumanda, par esempi Quand g’ho cumincià a mangà?
+questions_label|Dumanda quand l’è fatt
+reminder_label|Regordami a
+reminder_off|Spent
+reminder_title|Temp per un’abitudin
+repeat_formula|Fòrmula
+repeat_none|Nissun dì fissà
+routine_title|Programma e ricord
+schedule_custom|Personal
+session_total_count|Cuntegg total %d
+shop_add_button|Aggiungi
+shop_add_title|Aggiungi una ricompensa
+shop_balance_label|muned da spendar
+shop_borrow_label|Prestar fin a
+shop_buy_button|Cumpra
+shop_buy_left|Muné lassà dopu: %s
+shop_buy_title|Cumprar chesta ricumpensa?
+shop_daily_claim|Rivendicaziun +%s
+shop_daily_claimed|Rivendicà incœu. Torna dumanì.
+shop_daily_title|Recompensa quotidiana
+shop_edit_title|Recompensa del cambiament
+shop_empty|Ancamò nissun ricumpens. Aggiungi quaicoss che te pias e dàgh un prezi.
+shop_name_placeholder|Qualcoss che te pias
+shop_price_label|Prez
+shop_rewards_title|I tò ricumpens
+shop_stats_empty|Cumpra una ricumpensa per cumincià la tò stòria de acquisto.
+shop_stats_last|Ultem cumprà: %s
+shop_stats_month|Ultim 30 dì
+shop_stats_purchases|Acquisti
+shop_stats_spent|Muned spendü
+shop_stats_title|Statistich de acquisto
+shop_stats_week|Ultim 7 dì
+shop_subtitle|Curata-t cunt i muned che guadagnan i tò abitudin
+span_end|Fin
+span_end_now|Finì adess
+span_goal_any|Qual-sa-vöör luungheza
+span_goal_longer|Püsee luungh de la mia media
+span_goal_shorter|Püsee curt de la mia media
+span_mode|Misura dal principi a la fin
+span_running|en corsa
+span_start|Inizi
+statistics_title|Statistich
+stats_all_habits|Tüt i abitudin
+stats_answered|Rispost
+stats_answers_title|Rispost, ultimi 30 dì
+stats_average|Media
+stats_best_hold|Mejior tenuta
+stats_best_streak|La striscia püsee bòn
+stats_current_streak|Striscia atual
+stats_daily_completions|Cumpletament quotidiani
+stats_day_plural|%d dì
+stats_day_singular|%d dì
+stats_ended|Finì
+stats_last_30_days|Ultim 30 dì
+stats_longest|Püsee luungh
+stats_metric_trends|Misuraziun, duran 30 dì
+stats_mood_average|Stato d’animo medio
+stats_mood_checkins|Check-in
+stats_mood_title|Umor dopu la prategh
+stats_no_rounds_month|Nissun gir in del ültem mes
+stats_no_rounds_week|Nissun gir in del ültima setimana
+stats_on_target|Sül obietif
+stats_point_off_target|fœura obietif: %s
+stats_point_on_target|sül obietif: %s
+stats_practice_time|Temp de prategh
+stats_spans_title|Durà, ültem 30 dì
+stats_started|Cumensà
+stats_time_range|Prim - ultem
+stats_total|Total
+stats_total_hold|Tenuta total
+stats_weekday_pattern|Model di dì de la semana
+stats_wim_hof_hold_rounds|Wim Hof tegn i gir
+tracking_check|Segna el dì
+tracking_count|Cuntà fin a %d
+tracking_hint|Pratich e cunt culegà
+tracking_span|Inizi a fin
+tracking_title|Opziun de tracciament
+unit_hours|h
+unit_minutes|m
+unsaved_message|Salva i cambiament a chesta abitudin prima de partir?
+unsaved_title|Modifich minga salvà
+week_fifth|Quint
+week_first|Prim
+week_fourth|Quart
+week_last|Ultem
+week_of_month_label|Settimana del mes
+week_second|Segond
+week_third|Terz
+deactivated_hint|Trascina un’abitudin chi per renderla inatif, o in di tò abitudin per renderla ancamò atif.
+done_count_label|%d / %d abitudin fatt
+guide_coins|Ogni abitudin che cumpleti te guadagna muned, e quei püsee dificil guadagnan püsee. Tocca la buttega per spenderli per i ricumpens che te scegliet!
+guide_meditation_edit|En Modifica, pœu cambiar el nomm, l’icona, el culur e l’orari, i pratich de culegament e sceglier chel che g’he de seguir: un cunt, un interval del principi a la fin o dumandi.
+guide_meditation_session_data|Quand che finis una prategh culegada, la sò giurnada se riempi de par luu. Tocca un dì cumplet en qual-sa-vöör mument per vedè i sò sesiun e i sò rispost.
+guide_meditation_statistics|I statistich mustran cuma stee cressend: i vòster strisce, i vòster ültem 30 dì e a chel che se suman i vòster rispost, span e prategh.
+guide_meditation_views|Chestu derva la stòria del abitudin, setimana per setimana o cuma calendari, inscì che pœdet vardar indrée e riempir qual-sa-vöör dì.
+guide_overview_grid|Ogni sèrcc l’è un dì. Tocca-l per cuntrular el dì liber, o per cuntà, rispund a di dumand o cumencià e finì un periud. Tocca un'abitudin per olter, o trascinala per riurdinala o spustala a Inattiva.
+guide_overview_progress|Chichinscì cunto i abitudin de incœu e quant che g’he l’è fatt. Varda che el bar se impien menter te va!
+inactive_section|Abitudin inatif (%d)
+shop_button|Negozi
+today|Incœu
+no_sessions|Nissun sesiun
+practice_home_repetitions|%d ripetiziun
+profile_progress_title|Ativitaa
+results_metric_seconds|%ds
+results_rounds|%d gir
+review_count|Cunt
+reward_icon_bubble_tea|Tè a bolla
+reward_icon_candle|Candela de spa
+reward_icon_chocolate|Barra de cicolata
+stats_hourly_title|Atività per ura
+stats_hourly_empty|Nissun orari local registrà in di ültem 30 dì.
+reward_icon_coffee|Caffè / cafeina
+reward_icon_energy_drink|Bevanda energètica
+reward_icon_soda|Soda
+round_number_label|Rond %d
+save_button|Salvar
+session_count_plural|sesiun %d
+session_count_singular|sesiun %d
+session_resize_button|Ridimensiunà
+skip_button|Saltar
+statistics_day_offset_label|%dd
+statistics_now_label|Adess
+sun_salutation_seconds_per_breath|%d s / respir
+tab_habits|Abitudin
+toggle_off|SPENT
+toggle_on|SU
+results_write_failed|Pudeva minga salvà i modifich. Per piasé pruva ancamò.
+links_unavailable|I attività culegà sun minga dispunibel
+records_unavailable|I registr di abitudin sun minga dispunibel
+practice_start_button|Inizia la pratica
+tutorial_step_progress|Pass %d de %d
+entity_profile|Profil del entità
+entity_unavailable|L’entità l’è minga dispunibel.
+entity_open_failed|Pudeva minga dervir el profil del Entità.
+sync_unavailable|La sincronizaziun di abitudin minga dispunibel
+start_failed|Pudeva minga cumincià Abitudin.
+stats_trend_keyboard|Duperà ←/→ per i punt e ↑/↓ per i misuraziun.
+default_reading_name|Legg
+default_walking_name|Caminar
+default_water_name|Bef aqua
+default_stretching_name|Slungament
+resize_habit_column|Ridimensiunar la culona di abitudin

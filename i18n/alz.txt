@@ -1,0 +1,314 @@
+guide_title|Jatel wi lembe
+back_button|Dok cen
+next_button|Ma lubo
+done_button|Uthum
+overview_title|Neno wi lembe
+today_label|tin
+shop_title|Dul
+add_habit|Med kura
+name_label|Nying
+diff_easy|Yot
+diff_medium|Ikind
+diff_hard|Tek
+diff_very_hard|Tek mandha
+kind_count|Kwan
+kind_yes_no|Eyo nyo ungo
+goal_label|Ber ka
+goal_invalid|Keth lembakeca maber. Ti ku sawa: dakika pi sawa man bor.
+streak_label|Streak
+last_30_days|Nindo 30 mukadho
+deactivate_button|Wek tic
+activate_button|Tiyu
+rewards_title|Mic
+price_label|Bei
+buy_button|Wil
+claim_button|Kwayo
+claimed_label|Juyero
+kind_label|Ber
+add_button|Med
+language_label|Dho
+cancel_button|Wek
+clear_button|Leng
+close_button|Cego
+delete_button|Thum
+discard_button|Wek
+exercise_astral_projection|Astral Projection
+exercise_meditation|Paru
+exercise_patterns|Kite mi yweyo
+exercise_sun_salutation|Foc pa ceng
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof yweyo
+exercise_workout|Tic mi Dakika 7
+answer_as|Gamu calu
+answer_no|Ungo
+answer_number|Namba
+answer_text|Lembe
+answer_time|Saa
+answer_yes|Eyo
+answer_yes_no|Eyo nyo ungo
+change_coins|Coins: %s » %s
+change_color|Rangi uloko
+change_created|Juyike
+change_deleted|Juwodho
+change_description|Lembe ma juloko
+change_difficulty|Peko: %s » %s
+change_icon|Cal ma juloko
+change_name|Renamed: %s » %s
+change_paused|Jujuko
+change_practices|Timu ma rwate lokore
+change_question_added|Penji ma ju medo: %s
+change_question_answer|%s: dwoko calu %s » %s
+change_question_goal|%s: ber ka %s » %s
+change_question_removed|Penji juwodho: %s
+change_question_words|Penji ma juloko: %s » %s
+change_reminder|Poyo wic: %s » %s
+change_resumed|Udok kendu
+change_schedule|Jam tic lokore
+change_span_goal|Spans maber ka %s » %s
+change_tracking|Lubu: %s » %s
+changes_title|Aloka loka
+coins_per_occurrence|Coins per occurrence
+coins_signed_hint|Piny ma rac kwanyu sente; 0 miyo ngo.
+color_label|Rangi
+counter_mode|Kit mi kwano
+counter_target|Lembe ma jutimo kubang ceng
+create_button|Keth kura
+custom_coins|Custom coins
+day_entries|Entries
+day_fri|Ceng abic
+day_mon|Mon
+day_sat|Sat
+day_sun|Ceng
+day_thu|Ceng abic
+day_total_count_suffix| / wel %d
+day_tue|Ceng kasi acel
+day_wed|Wed
+default_exercise_description|Daru tic mi dakika 7.
+default_exercise_name|Tic
+default_meditation_description|Yuyu man paru paru.
+default_meditation_name|Paru
+default_name_format|Tim %d
+default_yoga_description|Kare mi timo yoga.
+default_yoga_name|Yoga
+delete_habit_button|Kwany kura peri
+delete_message|Wek timo eni? Eni copo bedu ngo.
+delete_title|Woth kura peri?
+description_label|Lembe ma jukoro (ma imito)
+details_title|Lembe ma iye
+difficulty_earns_easy|Nwangu 1⁄2 coin kubang ceng ma itimo.
+difficulty_earns_hard|Nwangu 2 coins kubang ceng ma itimo.
+difficulty_earns_medium|Nwangu 1 coin kubang ceng ma itimo.
+difficulty_earns_very_hard|Nwangu 3 coins kubang ceng ma itimo.
+difficulty_easy|Yot
+difficulty_hard|Tek
+difficulty_label|Peko
+difficulty_medium|Ikind
+difficulty_very_hard|Tek mandha
+edit_title|Lok kura peri
+empty_title|Kura moko ope ma juyubu
+entry_add|Medu lembe
+every_day|Kubang ceng
+every_month|Dwi ku dwi
+every_n_days|kubang ceng %d
+every_n_months|Kubang dwi %d
+every_n_weeks|Kubang %d yenga
+every_n_years|Kubang oro %d
+every_week|Kubang yenga
+every_year|Kubang oro
+focus_calendar|Calendar
+focus_week|Yub
+formula_hint|Kit timo ne juyike i nindu ma formula ne utiye lemandha. Lembe ma tung tung: days, weeks, months, years (nicaku ma juketho), weekday (Ceng kasi acel nitundo ceng kasi acel 7), day, month, year, yearday, daysleft (madong i dwi) man nth (ma calu ceng yenga i dwi). Jutic: + - * / %, = != < > <= >=, and, or, not. Lapor: days % 3 = 0.
+formula_invalid|Formula eni jucopu kwanu ngo.
+goal_above_average|Malu pa rwom para
+goal_after|I ngei
+goal_and|man
+goal_any|Any
+goal_at_least|Ma nok
+goal_at_most|Ma kadhu
+goal_before|Mapodi
+goal_below_average|piny pa rwom para
+goal_between|Kind
+goal_earlier_than_average|Mapodi rwom para
+goal_later_than_average|I ngeye pa rwom para
+icon_label|Icon
+keep_editing|Med loko
+habit_link_diary|Diary entry
+link_practices|Link to
+link_practices_hint|Yer ango ma jwigo kura eni: timo ma judaru timo, nyo ceng moko ma igoro i Diary.
+linked_practices_title|Timu ma rwate
+load_more_button|Med mukende
+mixed_practice_label|Tic matung tung
+month_1|Dwi mir acel %d
+month_10|Dwi mir apar %d
+month_11|Dwi mir apar wi acel %d
+month_12|Dwi mir apar wi aryo %d
+month_2|Dwi mir aryo %d
+month_3|Dwi mir adek %d
+month_4|Dwi mir angwen %d
+month_5|May %d
+month_6|Dwi mir abusiel %d
+month_7|Dwi mir abiro %d
+month_8|Dwi mir abora %d
+month_9|Dwi mir abongwen %d
+month_by_day|I ceng
+month_by_weekday|I ceng yenga
+month_last_day|Nindu mir ajiki pa dwi
+month_name_1|Dwi mir acel
+month_name_10|Dwi mir apar
+month_name_11|Dwi mir Aparacel
+month_name_12|Dwi mir apar wi aryo
+month_name_2|Dwi mir aryo
+month_name_3|Dwi mir adek
+month_name_4|Dwi mir angwen
+month_name_5|Dwi mir Abic
+month_name_6|Dwi mir abusiel
+month_name_7|Dwi mir Abiru
+month_name_8|Dwi mir abora
+month_name_9|Dwi mir abongwen
+name_duplicate|Nying eni dong jutiyo kudu.
+name_required|Keth nying peri.
+new_button|+ Tim manyen
+new_title|Tim manyen
+question_add|Med penji
+question_placeholder|Penji, e.g. Acaku camu awene?
+questions_label|Penj ka dong itimo
+reminder_label|Poi ira i
+reminder_off|Off
+reminder_title|Saa mi timo lembe
+repeat_formula|Formula
+repeat_none|Nindo moko epe
+routine_title|Yub & poyo wic
+schedule_custom|Custom
+session_total_count|Wel ma romo %d
+shop_add_button|Med
+shop_add_title|Med adwogi maber
+shop_balance_label|sente mi tiyo kudu
+shop_borrow_label|Kwanyo nitundu
+shop_buy_button|Wil
+shop_buy_left|Cente ma juweko ingeye: %s
+shop_buy_title|Wil mic eni?
+shop_daily_claim|Kwayo +%s
+shop_daily_claimed|Juyero tin. Dwok cen urwo.
+shop_daily_title|Adwogi ma kubang ceng
+shop_edit_title|Lok cul
+shop_empty|Podi cul epe. Med piny moko ma imaru man imiye bei.
+shop_name_placeholder|Piny moko ma imaru
+shop_price_label|Bei
+shop_rewards_title|Adwogi peri
+shop_stats_empty|Wil piny maber pi caku wil peri.
+shop_stats_last|Wil ma tok cen: %s
+shop_stats_month|Nindo 30 mukadho
+shop_stats_purchases|Wil
+shop_stats_spent|Cente ma jutiyo kudu
+shop_stats_title|wel mi wil
+shop_stats_week|Nindo 7 ma ukadhu
+shop_subtitle|Bed maber ku sente ma kura peri kelo
+span_end|Giko
+span_end_now|Daru kawoni
+span_goal_any|Bor moku ci
+span_goal_longer|Bor uloyu ma sagu para
+span_goal_shorter|Manok ni rwom para
+span_mode|Pimu acaki nituc i ajiki
+span_running|ngwec
+span_start|Caku
+statistics_title|Kwan
+stats_all_habits|Tim ceke
+stats_answered|Judwoko
+stats_answers_title|Lagam, nindo 30 mukadho
+stats_average|Average
+stats_best_hold|Best hold
+stats_best_streak|Best streak
+stats_current_streak|Current streak
+stats_daily_completions|Tic ma jutimo kubang ceng
+stats_day_plural|%d nindu
+stats_day_singular|%d ceng
+stats_ended|Uthum
+stats_last_30_days|Nindo 30 mukadho
+stats_longest|Mabor uloyu
+stats_metric_trends|Pim, nindo 30 mukadho
+stats_mood_average|Kit ma dhanu nen kudu
+stats_mood_checkins|Check-ins
+stats_mood_title|Kite ma ibewinjere kudu ingey timo
+stats_no_rounds_month|Pe round i dwi mukadho
+stats_no_rounds_week|Pe round i yenga mukadho
+stats_on_target|I kum lembe
+stats_point_off_target|off target: %s
+stats_point_on_target|on target: %s
+stats_practice_time|Saa mi timo
+stats_spans_title|Spans, last 30 days
+stats_started|Ucaku
+stats_time_range|Macon - ma kawoni
+stats_total|Wel
+stats_total_hold|Total hold
+stats_weekday_pattern|Kit ma ceng yenga
+stats_wim_hof_hold_rounds|Wim Hof mako rounds
+tracking_check|Keth ceng
+tracking_count|Kwan ni %d
+tracking_hint|Timu ma rwate man wel
+tracking_span|Caku nitundo i ajik
+tracking_title|Yore mi lubo tok lembe
+unit_hours|h
+unit_minutes|m
+unsaved_message|Gwoko aloka loka peri ikum kura eni mapodi iwok ungo?
+unsaved_title|Aloka loka ma jugwoko ngo
+week_fifth|Mir abic
+week_first|Mir acel
+week_fourth|Mir angwen
+week_last|Mir ajiki
+week_of_month_label|Yub mi dwi
+week_second|Mir aryo
+week_third|Mir adek
+deactivated_hint|Keth kura peri kany kara ebed ma timo ngo tic, nyo med i kura peri kara edok etim tic kendu.
+done_count_label|%d / %d timo ma jutimo
+guide_coins|Tim moko ci ma itimo kelo iri sente, man ma tek kelo iri sente madwong. Di wi duka ni tiyo kudu pi cul ma iyero giri!
+guide_meditation_edit|I Edit, icopo loko nying, lanyuth, rangi man yik, timo lembe, man yero ango ma umitu ilub: wel, kare nicaku acaki nituc i ajiki, nyo penji.
+guide_meditation_session_data|Ka idaru timo tic moko, ceng pare pong kende kende. Di wi ceng ma upong saa moko ci mi neno lembe man lagam pare.
+guide_meditation_statistics|Kwan nyuthu kite ma idongu kudu: lembe peri, nindu peri 30 mukadho, man adwogi peri, kare peri man timo peri.
+guide_meditation_views|Eni yabo lembe mukadho pa kura, yenga ku yenga nyo calu calendar, kara ibed ineno ngeye man ipong ceng moko ci.
+guide_overview_grid|Circle acel acel utiye ceng acel. Dii iwie pi nineno ceng mi yom, nyo pi kwanu, gamu penji, nyo caku man daru span. Dii ikum kura moko pi medo, nyo ywaye pi dwoko rwom pare nyoke idok i Inactive.
+guide_overview_progress|Kae agwoko kwan pa kura mi tin man adi ma itimo. Nen ka bar upong ka ibecidho!
+inactive_section|Tim ma timo ngo tic (%d)
+shop_button|Dul
+today|tin
+no_sessions|Lembe moko epe
+practice_home_repetitions|%d reps
+profile_progress_title|Tic
+results_metric_seconds|%ds
+results_rounds|%d rounds
+review_count|Kwan
+reward_icon_bubble_tea|Bubble tea
+reward_icon_candle|Spa candle
+reward_icon_chocolate|Chocolate bar
+stats_hourly_title|Tic ku sawa
+stats_hourly_empty|Saa mi kabedu moko ope ma jugoro ikind nindu 30 mukadho.
+reward_icon_coffee|Kawa / kawa
+reward_icon_energy_drink|Kongo ma miyo teko
+reward_icon_soda|Soda
+round_number_label|Round %d
+save_button|Gwok
+session_count_plural|%d sessions
+session_count_singular|%d session
+session_resize_button|Lok dit
+skip_button|Wek
+statistics_day_offset_label|%dd
+statistics_now_label|Kawoni
+sun_salutation_seconds_per_breath|%d s / yweyo
+tab_habits|Tim
+toggle_off|OFF
+toggle_on|ON
+results_write_failed|Ecopu ngo gwoko aloka loka. Tem kendu.
+links_unavailable|Tic ma juporo epe
+records_unavailable|Rekodi mi kura timo epe
+practice_start_button|Caku timo
+tutorial_step_progress|Thenge %d pa %d
+entity_profile|Kite pa piny
+entity_unavailable|Piny moko epe.
+entity_open_failed|Ecopu yabo ngo nen pa piny.
+sync_unavailable|Habit sync unavailable
+start_failed|Acopo caku timo ngo.
+stats_trend_keyboard|Ti ku ←/→ pi lembe man ↑/↓ pi pimo.
+default_reading_name|Kwan
+default_walking_name|Woth
+default_water_name|Madh pii
+default_stretching_name|Medu
+resize_habit_column|Lok dit pa dul pa kura

@@ -1,0 +1,314 @@
+guide_title|Panuntun
+back_button|Mbalik
+next_button|Salajengipun
+done_button|Rampung
+overview_title|Ringkesan
+today_label|Dina iki
+shop_title|Toko
+add_habit|Tambah pakulinan
+name_label|Asma
+diff_easy|Gampang
+diff_medium|Sedheng
+diff_hard|Atos
+diff_very_hard|Atos sanget
+kind_count|Cacah
+kind_yes_no|Ya utawa ora
+goal_label|Apik nalika
+goal_invalid|Ketik gol sing bener. Gunakake jam: menit kanggo wektu lan dawa.
+streak_label|Sêrat
+last_30_days|30 dina pungkasan
+deactivate_button|Pateni
+activate_button|Aktifake
+rewards_title|Ganjaran
+price_label|Rega
+buy_button|Tuku
+claim_button|Pratelan
+claimed_label|Diklaim
+kind_label|Jinis
+add_button|Nambah
+language_label|Basa
+cancel_button|Batal
+clear_button|Cetha
+close_button|Nutup
+delete_button|Busak
+discard_button|Bucal
+exercise_astral_projection|Proyeksi Astral
+exercise_meditation|Semedi
+exercise_patterns|Pola ambegan
+exercise_sun_salutation|Salam Srengenge
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof Ambegan
+exercise_workout|7-Latihan Menit
+answer_as|Wangsulana minangka
+answer_no|No
+answer_number|Nomer
+answer_text|Tèks
+answer_time|Wektu
+answer_yes|inggih
+answer_yes_no|Ya utawa ora
+change_coins|Dhuwit recehan: %s » %s
+change_color|Werna diganti
+change_created|Titah
+change_deleted|Dibusak
+change_description|Katrangan diganti
+change_difficulty|Kesulitan: %s » %s
+change_icon|Lambang diganti
+change_name|Ganti jeneng: %s » %s
+change_paused|Ngaso
+change_practices|Praktek sing digandhengake diganti
+change_question_added|Pitakonan ditambahake: %s
+change_question_answer|%s: jawab minangka %s » %s
+change_question_goal|%s: apik nalika %s » %s
+change_question_removed|Pitakonan dibusak: %s
+change_question_words|Pitakonan diganti: %s » %s
+change_reminder|Pangeling: %s » %s
+change_resumed|Diterusake
+change_schedule|Jadwal diganti
+change_span_goal|Rentang apik nalika %s » %s
+change_tracking|Nelusuri: %s » %s
+changes_title|Ewah-ewahan
+coins_per_occurrence|Dhuwit recehan saben kedadeyan
+coins_signed_hint|Nilai negatif nyuda dhuwit recehan; 0 ora menehi.
+color_label|Werna
+counter_mode|Mode kontra
+counter_target|Target saben dina
+create_button|Nggawe pakulinan
+custom_coins|dhuwit recehan adat
+day_entries|Entri
+day_fri|Jum
+day_mon|Mon
+day_sat|Sab
+day_sun|Srengenge
+day_thu|Kam
+day_total_count_suffix| / total %d
+day_tue|Sel
+day_wed|Rebo
+default_exercise_description|Rampungake Latihan 7 Menit.
+default_exercise_name|Latih
+default_meditation_description|Sesi ambegan lan semedi.
+default_meditation_name|Semedi
+default_name_format|Kebiasaan %d
+default_yoga_description|Sesi latihan Yoga.
+default_yoga_name|Yoga
+delete_habit_button|Mbusak Watek
+delete_message|Mbusak pakulinan iki? Iki ora bisa dibatalake.
+delete_title|Mbusak pakulinan?
+description_label|Katrangan (opsional)
+details_title|Rincian
+difficulty_earns_easy|Entuk setengah duwit receh saben dina sampeyan nindakake.
+difficulty_earns_hard|Entuk 2 dhuwit recehan saben dina sampeyan nindakake.
+difficulty_earns_medium|Entuk 1 duwit receh saben dina sampeyan nindakake.
+difficulty_earns_very_hard|Entuk 3 dhuwit recehan saben dina sampeyan nindakake.
+difficulty_easy|Gampang
+difficulty_hard|Atos
+difficulty_label|Kangèlan
+difficulty_medium|Sedheng
+difficulty_very_hard|Atos sanget
+edit_title|Sunting Watek
+empty_title|Ora ana pakulinan sing digawe
+entry_add|Tambah entri
+every_day|Saben dina
+every_month|Saben wulan
+every_n_days|Saben %d dina
+every_n_months|Saben %d sasi
+every_n_weeks|Saben %d minggu
+every_n_years|Saben %d taun
+every_week|Saben minggu
+every_year|Saben taun
+focus_calendar|Tanggalan
+focus_week|Minggu
+formula_hint|Kebiasaan direncanakake ing dina-dina sing rumus kasebut bener. Variabel: days, weeks, months, years (wiwit jadwal wis disetel), weekday (Senin 1 nganti Minggu 7), day, month, year, yearday, daysleft (kiwa ing sasi) lan nth (kang dina minggu ing sasi). Operator: + - * / %, = != < > <= >=, and, or, not. Tuladha: days % 3 = 0.
+formula_invalid|Rumus iki ora bisa diwaca.
+goal_above_average|Luwih saka rata-rataku
+goal_after|Sasampunipun
+goal_and|lan
+goal_any|Sembarang
+goal_at_least|Saora-orane
+goal_at_most|Paling-paling
+goal_before|Sadèrèngipun
+goal_below_average|Ing ngisor rata-rataku
+goal_between|Antarane
+goal_earlier_than_average|Luwih dhisik tinimbang rata-rataku
+goal_later_than_average|Luwih saka rata-rataku
+icon_label|Lambang
+keep_editing|Tansah nyunting
+habit_link_diary|Entri buku harian
+link_practices|Pranala menyang
+link_practices_hint|Pilih sing mriksa pakulinan iki: laku rampung, utawa dina sampeyan nulis ing Diary.
+linked_practices_title|Praktek sing digandhengake
+load_more_button|Muat liyane
+mixed_practice_label|Laku campur
+month_1|Januari %d
+month_10|Oktober %d
+month_11|Nopember %d
+month_12|Desember %d
+month_2|Februari %d
+month_3|Maret %d
+month_4|April %d
+month_5|Mei %d
+month_6|Juni %d
+month_7|Juli %d
+month_8|Agustus %d
+month_9|September %d
+month_by_day|Ing dina
+month_by_weekday|Ing dina minggu
+month_last_day|Dina pungkasan ing sasi
+month_name_1|Januari
+month_name_10|Oktober
+month_name_11|Nopember
+month_name_12|Desember
+month_name_2|Februari
+month_name_3|Maret
+month_name_4|April
+month_name_5|Mei
+month_name_6|Juni
+month_name_7|Juli
+month_name_8|Agustus
+month_name_9|September
+name_duplicate|Jeneng iki wis dienggo.
+name_required|Ketik jeneng pakulinan.
+new_button|+ Watek Anyar
+new_title|Watek anyar
+question_add|Tambah pitakonan
+question_placeholder|Pitakonan, contone. Nalika aku miwiti mangan?
+questions_label|Takon yèn wis rampung
+reminder_label|Elinga ing
+reminder_off|Mati
+reminder_title|Wektu kanggo pakulinan
+repeat_formula|Rumus
+repeat_none|Ora ditetepake dina
+routine_title|Jadwal & pangeling
+schedule_custom|Adat
+session_total_count|Jumlah total %d
+shop_add_button|Nambah
+shop_add_title|Nambah ganjaran
+shop_balance_label|dhuwit recehan kanggo nglampahi
+shop_borrow_label|Nyilih nganti
+shop_buy_button|Tuku
+shop_buy_left|Sisa dhuwit recehan: %s
+shop_buy_title|Tuku ganjaran iki?
+shop_daily_claim|Pratelan +%s
+shop_daily_claimed|Diklaim dina iki. Bali sesuk.
+shop_daily_title|Ganjaran saben dina
+shop_edit_title|Ganti ganjaran
+shop_empty|Durung ana ganjaran. Tambah soko sampeyan seneng lan menehi rega.
+shop_name_placeholder|Soko sing disenengi
+shop_price_label|Rega
+shop_rewards_title|Ganjaranira
+shop_stats_empty|Tuku ganjaran kanggo miwiti riwayat tuku.
+shop_stats_last|Terakhir dituku: %s
+shop_stats_month|30 dina pungkasan
+shop_stats_purchases|Tuku
+shop_stats_spent|Dhuwit recehan
+shop_stats_title|Statistik tuku
+shop_stats_week|7 dina pungkasan
+shop_subtitle|Nambani awak dhewe nganggo dhuwit recehan sing sampeyan entuk
+span_end|Pungkasan
+span_end_now|Mungkasi saiki
+span_goal_any|Dawane apa wae
+span_goal_longer|Luwih dawa tinimbang rata-rataku
+span_goal_shorter|Luwih cendhak tinimbang rata-rataku
+span_mode|Ukur wiwitan nganti pungkasan
+span_running|mlaku
+span_start|Wiwit
+statistics_title|Statistik
+stats_all_habits|Kabèh pakulinan
+stats_answered|Wangsulanipun
+stats_answers_title|Jawaban, suwene 30 dina
+stats_average|Rata-rata
+stats_best_hold|ditahan paling apik
+stats_best_streak|streak paling apik
+stats_current_streak|streak saiki
+stats_daily_completions|Rampung saben dina
+stats_day_plural|%d dina
+stats_day_singular|%d dina
+stats_ended|Rampung
+stats_last_30_days|30 dina pungkasan
+stats_longest|Paling dawa
+stats_metric_trends|Pangukuran, suwene 30 dina
+stats_mood_average|Swasana rata-rata
+stats_mood_checkins|Priksa-in
+stats_mood_title|Swasana sawise laku
+stats_no_rounds_month|Ora ana babak ing sasi pungkasan
+stats_no_rounds_week|Ora ana babak ing minggu kepungkur
+stats_on_target|Sasaran
+stats_point_off_target|ora target: %s
+stats_point_on_target|ing target: %s
+stats_practice_time|Wektu latihan
+stats_spans_title|Rentang, suwene 30 dina
+stats_started|Diwiwiti
+stats_time_range|Paling wiwitan - paling anyar
+stats_total|Gunggung
+stats_total_hold|Gunggunge ditahan
+stats_weekday_pattern|Pola dina minggu
+stats_wim_hof_hold_rounds|Wim Hof nyekel babak
+tracking_check|Tandhani dina
+tracking_count|Etang nganti %d
+tracking_hint|Praktek sing digandhengake lan cacahe
+tracking_span|Wiwitan nganti pungkasan
+tracking_title|Pilihan nelusuri
+unit_hours|h
+unit_minutes|m
+unsaved_message|Simpen owah-owahan ing pakulinan iki sadurunge ninggalake?
+unsaved_title|Owah-owahan sing ora disimpen
+week_fifth|Kaping lima
+week_first|Kapisan
+week_fourth|Kaping pat
+week_last|Pungkasan
+week_of_month_label|Minggu sasi
+week_second|Kapindho
+week_third|Katelu
+deactivated_hint|Seret pakulinan ing kene supaya ora aktif, utawa munggah menyang pakulinan supaya aktif maneh.
+done_count_label|%d / %d pakulinan rampung
+guide_coins|Saben pakulinan sing ditindakake sampeyan bakal entuk dhuwit recehan, lan sing luwih angel entuk luwih akeh. Tutul toko kanggo mbuwang hadiah sing sampeyan pilih dhewe!
+guide_meditation_edit|Ing Sunting, sampeyan bisa ngganti jeneng, lambang, werna lan jadwal, praktik link, lan milih apa sing kudu dilacak: count, span saka wiwitan nganti pungkasan, utawa pitakonan.
+guide_meditation_session_data|Nalika rampung latihan sing disambung, dinane bakal diisi dhewe. Tutul dina sing kebak kapan wae kanggo ndeleng sesi lan jawabane.
+guide_meditation_statistics|Statistik nuduhake carane sampeyan lagi tuwuh: garis-garis, 30 dina pungkasan, lan apa jawaban, span lan laku sampeyan nambah nganti.
+guide_meditation_views|Iki mbukak riwayat pakulinan, saben minggu utawa minangka tanggalan, supaya sampeyan bisa ndeleng maneh lan ngisi dina apa wae.
+guide_overview_grid|Saben bunderan iku sadina. Tutul kanggo mriksa dina libur, utawa kanggo ngetung, njawab pitakonan, utawa miwiti lan mungkasi span. Tutul pakulinan kanggo luwih akeh, utawa seret kanggo ngatur maneh utawa pindhah menyang Ora Aktif.
+guide_overview_progress|Ing ngriki kula ngetang pakulinan ing jaman samangke tuwin pira ingkang sampun panjenengan tindakaken. Nonton bar diisi nalika sampeyan lunga!
+inactive_section|Kebiasaan ora aktif (%d)
+shop_button|Toko
+today|Dina iki
+no_sessions|Ora ana sesi
+practice_home_repetitions|%d reps
+profile_progress_title|Kagiyatan
+results_metric_seconds|%ds
+results_rounds|%d babak
+review_count|Cacah
+reward_icon_bubble_tea|Tèh umpluk
+reward_icon_candle|Lilin Spa
+reward_icon_chocolate|Coklat bar
+stats_hourly_title|Kegiatan miturut jam
+stats_hourly_empty|Ora ana wektu lokal sing kacathet sajrone 30 dina pungkasan.
+reward_icon_coffee|Kopi / kafein
+reward_icon_energy_drink|Minuman energi
+reward_icon_soda|Soda
+round_number_label|Babak %d
+save_button|Nyimpen
+session_count_plural|%d sesi
+session_count_singular|%d sesi
+session_resize_button|Ganti ukuran
+skip_button|Skip
+statistics_day_offset_label|%dd
+statistics_now_label|Saiki
+sun_salutation_seconds_per_breath|%d s / ambegan
+tab_habits|Watek
+toggle_off|MATI
+toggle_on|ON
+results_write_failed|Ora bisa nyimpen owah-owahan. Coba maneh.
+links_unavailable|Aktivitas sing gegandhengan ora kasedhiya
+records_unavailable|Cathetan pakulinan ora kasedhiya
+practice_start_button|Mulai Laku
+tutorial_step_progress|Langkah %d saka %d
+entity_profile|Profil entitas
+entity_unavailable|Entitas ora kasedhiya.
+entity_open_failed|Ora bisa mbukak profil Entitas.
+sync_unavailable|Sinkronisasi kebiasaan ora kasedhiya
+start_failed|Ora bisa miwiti Kabiasaan.
+stats_trend_keyboard|Gunakake ←/→ kanggo titik lan ↑/↓ kanggo pangukuran.
+default_reading_name|Wacan
+default_walking_name|Mlaku
+default_water_name|Banyu ngombe
+default_stretching_name|Mênggah
+resize_habit_column|Ngowahi ukuran kolom pakulinan

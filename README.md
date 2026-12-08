@@ -19,7 +19,9 @@ then set `ANDROID_SERIAL` and run the same script with `run`.
 `app.tsx` initializes standalone storage; `app-view.tsx` composes the shell
 and screens. `embedded.tsx` connects a host without opening standalone storage.
 Screens live in `screens/`; habit, reward and statistics logic lives in the corresponding
-feature directories. Translation catalogs live in `i18n/`. Shared modules such as
+feature directories. Translation catalogs live in `i18n/`. Entity and Habits
+currently expose the same 109 complete catalogs. The 194-language inventory
+remains incomplete: 85 catalogs await translation. Shared modules such as
 `i18n` and `records` belong to Ziran's `modules/` and can be imported by any app.
 
 ## Parity required before benchmarking
@@ -27,7 +29,7 @@ feature directories. Translation catalogs live in `i18n/`. Shared modules such a
 The current port is incomplete. A working overview is not full app parity.
 The baseline is [original Habits commit `546abd2`](https://git.waozi.xyz/waozi/habits/commit/546abd2e4f7fa6889cceedcc75d09bed83285d04), including its retained behavior
 and account-storage tests. Preserve the original data keys, record formats, action
-semantics, ten languages, public host endpoints and account isolation.
+semantics, the original ten languages, public host endpoints and account isolation.
 
 | Area | Required behavior | Port status |
 | --- | --- | --- |
@@ -40,7 +42,7 @@ semantics, ten languages, public host endpoints and account isolation.
 | Rewards | Full reward management/icons, borrow limit, half-coin accounting, daily claim, purchase history/statistics | Modular reward editor with all 89 original icons, original name/price/count limits, step controls, historical half-coin accounting, daily claim, ten latest earned/spent activities, separate global/per-reward purchase statistics and a shared native/browser purchase dialog; remaining visual parity pending |
 | Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Profile editing, local account creation and sign-out use `../entity`; standalone records follow the selected owner/server, with separate guest records; durable outbox, original six-collection encoding and encryption, complete-download staging and atomic incoming reconciliation implemented; optional records/account/events/links/sync host adapters with owner-scoped drafts; encrypted recovery, network login, authenticated transport and database migration pending |
 | UI platform | Full text editing, input attributes and types, clipboard/IME, scrolling, dialogs, icons, accessibility | Partial; host work in progress |
-| Locales | All original strings in English, German, Spanish, Czech, French, Portuguese, Russian, Japanese, Korean and Chinese | All 285 original catalog keys restored verbatim in ten languages, alongside current screen strings; original achievement catalogs retained |
+| Locales | All original strings in English, German, Spanish, Czech, French, Portuguese, Russian, Japanese, Korean and Chinese | All 285 original catalog keys restored verbatim in ten languages, alongside current screen strings; additional complete machine-translated catalogs use the same shared language registry as Entity; original achievement catalogs retained |
 | Embedding | Existing host endpoint contracts, standalone and embedded operation with identical records | Explicit standalone/embedded entries, typed records/account/events/links/sync providers, original endpoint adapters and lifecycle request/reply handling implemented; integration with authenticated embedding hosts pending |
 
 Equivalent legacy comparisons start after the same behavior and data workloads pass on both apps.

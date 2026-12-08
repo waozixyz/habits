@@ -1,0 +1,314 @@
+guide_title|Кіраўніцтва
+back_button|Назад
+next_button|Далей
+done_button|Гатова
+overview_title|Агульны агляд
+today_label|Сёння
+shop_title|Крама
+add_habit|Дабавіць звычку
+name_label|Назва
+diff_easy|Лёгка
+diff_medium|Сярэдні
+diff_hard|Цяжкі
+diff_very_hard|Вельмі цяжка
+kind_count|Граф
+kind_yes_no|Так ці не
+goal_label|Добра, калі
+goal_invalid|Увядзіце сапраўдную мэту. Выкарыстоўвайце гадзіны:хвіліны для часу і працягласці.
+streak_label|Зацяжка
+last_30_days|Апошнія 30 дзён
+deactivate_button|Дэактываваць
+activate_button|Актываваць
+rewards_title|Узнагароды
+price_label|Кошт
+buy_button|Купіць
+claim_button|Прэтэнзія
+claimed_label|Заяўлены
+kind_label|Від
+add_button|Дап
+language_label|Мова
+cancel_button|Адмяніць
+clear_button|Ясна
+close_button|Зачыніць
+delete_button|Выдаліць
+discard_button|Адкінуць
+exercise_astral_projection|Астральная праекцыя
+exercise_meditation|Медытацыя
+exercise_patterns|Характары дыхання
+exercise_sun_salutation|Прывітанне Сонцу
+exercise_tai_chi|Тай-чы
+exercise_wim_hof|Дыханне Вім Хофа
+exercise_workout|7-хвілінная трэніроўка
+answer_as|Адкажыце як
+answer_no|№
+answer_number|Нумар
+answer_text|Тэкст
+answer_time|Час
+answer_yes|Так
+answer_yes_no|Так ці не
+change_coins|Манеты: %s » %s
+change_color|Колер зменены
+change_created|Створана
+change_deleted|Выдалены
+change_description|Апісанне зменена
+change_difficulty|Складанасць: %s » %s
+change_icon|Значок зменены
+change_name|Перайменаваны: %s » %s
+change_paused|Паўза
+change_practices|Звязаныя практыкі зменены
+change_question_added|Пытанне дададзена: %s
+change_question_answer|%s: адказ як %s » %s
+change_question_goal|%s: добра, калі %s » %s
+change_question_removed|Пытанне выдалена: %s
+change_question_words|Пытанне перафармулявана: %s » %s
+change_reminder|Напамін: %s » %s
+change_resumed|Адноўлена
+change_schedule|Расклад зменены
+change_span_goal|Добрыя ахопы, калі %s » %s
+change_tracking|Адсочванне: %s » %s
+changes_title|Змены
+coins_per_occurrence|Манеты за адзін выпадак
+coins_signed_hint|Адмоўныя значэнні вылічваюць манеты; 0 не дае нічога.
+color_label|Колер
+counter_mode|Рэжым лічыльніка
+counter_target|Штодзённая мэта
+create_button|Стварыце звычку
+custom_coins|Карыстальніцкія манеты
+day_entries|Запісы
+day_fri|пт
+day_mon|пн
+day_sat|сб
+day_sun|нд
+day_thu|чц
+day_total_count_suffix| / усяго %d
+day_tue|Аўт
+day_wed|сярэд
+default_exercise_description|Выканайце 7-хвілінную трэніроўку.
+default_exercise_name|Практыкаванне
+default_meditation_description|Сеансы дыхання і медытацыі.
+default_meditation_name|Медытацыя
+default_name_format|Звычка %d
+default_yoga_description|Заняткі ёгай.
+default_yoga_name|Ёга
+delete_habit_button|Выдаліць звычку
+delete_message|Выдаліць гэтую звычку? Гэта нельга адмяніць.
+delete_title|Выдаліць звычку?
+description_label|Апісанне (неабавязкова)
+details_title|Дэталі
+difficulty_earns_easy|Зарабляе ½ манеты кожны дзень, калі вы гэта робіце.
+difficulty_earns_hard|Зарабляе 2 манеты кожны дзень, калі вы гэта робіце.
+difficulty_earns_medium|Зарабляе 1 манету кожны дзень, калі вы гэта робіце.
+difficulty_earns_very_hard|Зарабляе 3 манеты кожны дзень, калі вы гэта робіце.
+difficulty_easy|Лёгка
+difficulty_hard|Цяжкі
+difficulty_label|Цяжкасць
+difficulty_medium|Сярэдні
+difficulty_very_hard|Вельмі цяжка
+edit_title|Рэдагаваць звычку
+empty_title|Няма звычак
+entry_add|Дапоўніць запіс
+every_day|Кожны дзень
+every_month|Кожны месяц
+every_n_days|Кожныя %d дзён
+every_n_months|Кожныя %d месяцаў
+every_n_weeks|Кожныя %d тыдняў
+every_n_years|Кожныя %d гадоў
+every_week|Кожны тыдзень
+every_year|Кожны год
+focus_calendar|Каляндар
+focus_week|Тыдзень
+formula_hint|Звычка плануецца ў дні, калі формула праўдзівая. Зменныя: days, weeks, months, years (паколькі расклад быў усталяваны), weekday (з 1 панядзелка па нядзелю 7), day, month, year, yearday, daysleft (засталося ў месяцы) і nth (якія буднія дні месяца). Аператары: + - * / %, = != < > <= >=, and, or, not. Прыклад: days % 3 = 0.
+formula_invalid|Гэтую формулу нельга прачытаць.
+goal_above_average|Вышэй майго сярэдняга
+goal_after|Пасля
+goal_and|і
+goal_any|Любы
+goal_at_least|Прынамсі
+goal_at_most|Максімум
+goal_before|Перад
+goal_below_average|Ніжэй майго сярэдняга
+goal_between|Паміж
+goal_earlier_than_average|Раней, чым мой сярэдні
+goal_later_than_average|Пазней, чым мой сярэдні
+icon_label|Абраз
+keep_editing|Працягнуць рэдагаванне
+habit_link_diary|Дзённікавы запіс
+link_practices|Спасылка на
+link_practices_hint|Абярыце, што пазначае гэтую звычку: скончаная практыка або дзень, які вы запісваеце ў дзённіку.
+linked_practices_title|Звязаныя практыкі
+load_more_button|Загрузіць больш
+mixed_practice_label|Змешаная практыка
+month_1|студзеня %d
+month_10|кастрычнік %d
+month_11|лістапада %d
+month_12|снежня %d
+month_2|лютага %d
+month_3|сакавік %d
+month_4|красавіка %d
+month_5|мая %d
+month_6|чэрвеня %d
+month_7|ліпеня %d
+month_8|жніўня %d
+month_9|верасня %d
+month_by_day|Па днях
+month_by_weekday|У будні дзень
+month_last_day|Апошні дзень месяца
+month_name_1|студзеня
+month_name_10|Кастрычнік
+month_name_11|лістапада
+month_name_12|снежня
+month_name_2|лютага
+month_name_3|сакавік
+month_name_4|красавіка
+month_name_5|мая
+month_name_6|чэрвеня
+month_name_7|ліпеня
+month_name_8|жніўня
+month_name_9|верасня
+name_duplicate|Гэта назва ўжо выкарыстоўваецца.
+name_required|Увядзіце назву звычкі.
+new_button|+ Новая звычка
+new_title|Новая звычка
+question_add|Дадаць пытанне
+question_placeholder|Пытанне, напр. Калі я пачаў есці?
+questions_label|Спытайце, калі скончыце
+reminder_label|Нагадаць мне ў
+reminder_off|Выкл
+reminder_title|Час для звычкі
+repeat_formula|Формула
+repeat_none|Без устаноўленых дзён
+routine_title|Расклад і напамін
+schedule_custom|Звычай
+session_total_count|Агульная колькасць %d
+shop_add_button|Дап
+shop_add_title|Дадаць узнагароду
+shop_balance_label|манеты марнаваць
+shop_borrow_label|Пазычаць да
+shop_buy_button|Купіць
+shop_buy_left|Манеты, якія засталіся пасля: %s
+shop_buy_title|Купіць гэтую ўзнагароду?
+shop_daily_claim|Прэтэнзія +%s
+shop_daily_claimed|Заяўлены сёння. Прыходзьце заўтра.
+shop_daily_title|Штодзённая ўзнагарода
+shop_edit_title|Змяніць узнагароду
+shop_empty|Узнагарод пакуль няма. Дадайце тое, што вам падабаецца, і дайце гэтаму цану.
+shop_name_placeholder|Тое, што вам падабаецца
+shop_price_label|Кошт
+shop_rewards_title|Вашы ўзнагароды
+shop_stats_empty|Купіце ўзнагароду, каб пачаць сваю гісторыю пакупак.
+shop_stats_last|Апошняя купля: %s
+shop_stats_month|Апошнія 30 дзён
+shop_stats_purchases|Закупкі
+shop_stats_spent|Вытрачаныя манеты
+shop_stats_title|Статыстыка пакупак
+shop_stats_week|Апошнія 7 дзён
+shop_subtitle|Пацешце сябе манетамі, заробленымі вашымі звычкамі
+span_end|Канец
+span_end_now|Скончыць
+span_goal_any|Любая даўжыня
+span_goal_longer|Даўжэй, чым мой сярэдні
+span_goal_shorter|Карацей, чым мой сярэдні
+span_mode|Адмерайце пачатак да канца
+span_running|бег
+span_start|Пачатак
+statistics_title|Статыстыка
+stats_all_habits|Усе звычкі
+stats_answered|Адказана
+stats_answers_title|Адказы, апошнія 30 дзён
+stats_average|Сярэдні
+stats_best_hold|Лепшае ўтрыманне
+stats_best_streak|Лепшая серыя
+stats_current_streak|Бягучая паласа
+stats_daily_completions|Штодзённыя дапрацоўкі
+stats_day_plural|%d дзён
+stats_day_singular|%d дзень
+stats_ended|Скончаны
+stats_last_30_days|Апошнія 30 дзён
+stats_longest|Самы доўгі
+stats_metric_trends|Вымярэнні за апошнія 30 дзён
+stats_mood_average|Сярэдні настрой
+stats_mood_checkins|Заезды
+stats_mood_title|Настрой пасля практыкі
+stats_no_rounds_month|Няма тураў за апошні месяц
+stats_no_rounds_week|Не было раундаў на мінулым тыдні
+stats_on_target|У мэта
+stats_point_off_target|ад мэты: %s
+stats_point_on_target|на мэты: %s
+stats_practice_time|Практычны час
+stats_spans_title|Працягвае апошнія 30 дзён
+stats_started|Пачатак
+stats_time_range|Самы ранні - самы позні
+stats_total|Разам
+stats_total_hold|Агульны ўтрыманне
+stats_weekday_pattern|Узор будняга дня
+stats_wim_hof_hold_rounds|Вім Хоф праводзіць раунды
+tracking_check|Адзначце дзень
+tracking_count|Лічыць да %d
+tracking_hint|Звязаныя практыкі і падлікі
+tracking_span|Ад пачатку да канца
+tracking_title|Параметры сачэння
+unit_hours|ч
+unit_minutes|м
+unsaved_message|Захаваць змены гэтай звычкі перад выхадам?
+unsaved_title|Незахаваныя змены
+week_fifth|Пяты
+week_first|Першы
+week_fourth|чацвёрты
+week_last|Апошні
+week_of_month_label|Тыдзень месяца
+week_second|Другі
+week_third|Трэці
+deactivated_hint|Перацягніце звычку сюды, каб зрабіць яе неактыўнай, або ўверх у свае звычкі, каб зноў зрабіць яе актыўнай.
+done_count_label|%d / %d звычкі выкананы
+guide_coins|Кожная звычка, якую вы выконваеце, прыносіць вам манеты, а больш цяжкія зарабляюць больш. Націсніце на краму, каб выдаткаваць іх на ўзнагароды, якія вы выбіраеце самі!
+guide_meditation_edit|У Рэдагаванні вы можаце змяніць імя, значок, колер і расклад, практыку спасылак і выбраць, што адсочваць: колькасць, прамежак ад пачатку да канца або пытанні.
+guide_meditation_session_data|Калі вы скончыце звязаную практыку, яе дзень запаўняецца сам па сабе. Дакраніцеся да запоўненага дня ў любы час, каб убачыць яго сеансы і адказы.
+guide_meditation_statistics|Статыстыка паказвае, як вы расце: вашы серыі, вашы апошнія 30 дзён, а таксама тое, што дадаюць вашыя адказы, дыяпазоны і практыкі.
+guide_meditation_views|Гэта адкрывае гісторыю звычкі, тыдзень за тыднем або ў выглядзе календара, так што вы можаце азірнуцца назад і запоўніць любы дзень.
+guide_overview_grid|Кожны круг — суткі. Націсніце яго, каб праверыць выходны дзень, падлічыць, адказаць на пытанні або пачаць і скончыць перыяд. Дакраніцеся да звычкі, каб даведацца больш, або перацягніце яе, каб змяніць парадак або перамясціць у неактыўны.
+guide_overview_progress|Тут я падлічваю сённяшнія звычкі і колькі вы зрабілі. Глядзіце, як бар запаўняецца!
+inactive_section|Неактыўныя звычкі (%d)
+shop_button|Крама
+today|Сёння
+no_sessions|Няма сесій
+practice_home_repetitions|%d паўт
+profile_progress_title|Дзейнасць
+results_metric_seconds|%ds
+results_rounds|%d раундаў
+review_count|Граф
+reward_icon_bubble_tea|Пузырьковый чай
+reward_icon_candle|Курортная свечка
+reward_icon_chocolate|Шакаладная плітка
+stats_hourly_title|Дзейнасць па гадзінах
+stats_hourly_empty|За апошнія 30 дзён мясцовы час не зафіксаваны.
+reward_icon_coffee|Кава / кафеін
+reward_icon_energy_drink|Энергетычны напой
+reward_icon_soda|Сода
+round_number_label|Круглы %d
+save_button|Захаваць
+session_count_plural|%d сеансаў
+session_count_singular|%d сесія
+session_resize_button|Змяніць памер
+skip_button|Прапусціць
+statistics_day_offset_label|%dd
+statistics_now_label|Зараз
+sun_salutation_seconds_per_breath|%d с / дыханне
+tab_habits|Звычкі
+toggle_off|ВЫКЛ
+toggle_on|ON
+results_write_failed|Не атрымалася захаваць змены. Калі ласка, паспрабуйце яшчэ раз.
+links_unavailable|Звязаныя дзеянні недаступныя
+records_unavailable|Запісы звычак недаступныя
+practice_start_button|Пачаць практыку
+tutorial_step_progress|Крок %d з %d
+entity_profile|Профіль суб'екта
+entity_unavailable|Аб'ект недаступны.
+entity_open_failed|Немагчыма адкрыць профіль Entity.
+sync_unavailable|Сінхранізацыя звычак недаступная
+start_failed|Немагчыма запусціць Звычкі.
+stats_trend_keyboard|Выкарыстоўвайце ←/→ для пунктаў і ↑/↓ для вымярэнняў.
+default_reading_name|Прачытайце
+default_walking_name|Прагулка
+default_water_name|Піць ваду
+default_stretching_name|Расцяжка
+resize_habit_column|Змяніць памер слупка звычкі

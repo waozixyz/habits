@@ -1,0 +1,314 @@
+guide_title|دليل
+back_button|العودة
+next_button|التالي
+done_button|تم
+overview_title|نظرة عامة
+today_label|اليوم
+shop_title|متجر
+add_habit|أضف عادة
+name_label|الاسم
+diff_easy|سهل
+diff_medium|متوسط
+diff_hard|صعب
+diff_very_hard|صعب جدًا
+kind_count|العد
+kind_yes_no|نعم أم لا
+goal_label|جيد متى
+goal_invalid|أدخل هدفًا صالحًا. استخدام الساعات: الدقائق للأوقات والأطوال.
+streak_label|خط
+last_30_days|آخر 30 يومًا
+deactivate_button|إلغاء التنشيط
+activate_button|تفعيل
+rewards_title|المكافآت
+price_label|السعر
+buy_button|شراء
+claim_button|المطالبة
+claimed_label|ادعى
+kind_label|نوع
+add_button|إضافة
+language_label|اللغة
+cancel_button|إلغاء
+clear_button|واضح
+close_button|إغلاق
+delete_button|حذف
+discard_button|تجاهل
+exercise_astral_projection|الإسقاط النجمي
+exercise_meditation|التأمل
+exercise_patterns|أنماط التنفس
+exercise_sun_salutation|تحية الشمس
+exercise_tai_chi|تاي تشي
+exercise_wim_hof|تنفس ويم هوف
+exercise_workout|تمرين لمدة 7 دقائق
+answer_as|أجب كـ
+answer_no|رقم
+answer_number|رقم
+answer_text|النص
+answer_time|الوقت
+answer_yes|نعم
+answer_yes_no|نعم أم لا
+change_coins|العملات المعدنية: %s » %s
+change_color|تغير اللون
+change_created|تم إنشاؤه
+change_deleted|محذوفة
+change_description|تم تغيير الوصف
+change_difficulty|الصعوبة: %s » %s
+change_icon|تم تغيير الأيقونة
+change_name|أعيدت تسميتها: %s » %s
+change_paused|متوقف مؤقتًا
+change_practices|تغيرت الممارسات المرتبطة
+change_question_added|تمت إضافة السؤال: %s
+change_question_answer|%s: الإجابة كـ %s » %s
+change_question_goal|%s: جيد عندما %s » %s
+change_question_removed|تمت إزالة السؤال: %s
+change_question_words|تمت إعادة صياغة السؤال: %s » %s
+change_reminder|تذكير: %s » %s
+change_resumed|مستأنفة
+change_schedule|تم تغيير الجدول الزمني
+change_span_goal|يمتد بشكل جيد عندما %s » %s
+change_tracking|التتبع: %s » %s
+changes_title|التغييرات
+coins_per_occurrence|العملات المعدنية لكل حدث
+coins_signed_hint|القيم السلبية تخصم العملات المعدنية؛ 0 لا يعطي شيئا.
+color_label|اللون
+counter_mode|وضع العداد
+counter_target|الهدف اليومي
+create_button|خلق العادة
+custom_coins|العملات المعدنية المخصصة
+day_entries|الإدخالات
+day_fri|الجمعة
+day_mon|الإثنين
+day_sat|السبت
+day_sun|الشمس
+day_thu|الخميس
+day_total_count_suffix| / الإجمالي %d
+day_tue|الثلاثاء
+day_wed|الأربعاء
+default_exercise_description|أكمل تمرين الـ 7 دقائق.
+default_exercise_name|تمرين
+default_meditation_description|جلسات التنفس والتأمل.
+default_meditation_name|التأمل
+default_name_format|العادة %d
+default_yoga_description|جلسات ممارسة اليوغا.
+default_yoga_name|اليوغا
+delete_habit_button|حذف العادة
+delete_message|حذف هذه العادة؟ لا يمكن التراجع عن هذا.
+delete_title|حذف العادة؟
+description_label|الوصف (اختياري)
+details_title|التفاصيل
+difficulty_earns_easy|تكسب ½ عملة معدنية كل يوم تقوم فيه بذلك.
+difficulty_earns_hard|تكسب عملتين معدنيتين كل يوم تقوم فيه بذلك.
+difficulty_earns_medium|تكسب عملة معدنية واحدة كل يوم تقوم فيه بذلك.
+difficulty_earns_very_hard|اربح 3 عملات معدنية كل يوم تقوم فيه بذلك.
+difficulty_easy|سهل
+difficulty_hard|صعب
+difficulty_label|الصعوبة
+difficulty_medium|متوسط
+difficulty_very_hard|صعب جدًا
+edit_title|تحرير العادة
+empty_title|لم يتم إنشاء عادات
+entry_add|إضافة إدخال
+every_day|كل يوم
+every_month|كل شهر
+every_n_days|كل %d يوم
+every_n_months|كل %d شهر
+every_n_weeks|كل %d أسبوع
+every_n_years|كل %d سنة
+every_week|كل أسبوع
+every_year|كل عام
+focus_calendar|التقويم
+focus_week|الأسبوع
+formula_hint|يتم التخطيط للعادة في الأيام التي تكون فيها الصيغة صحيحة. المتغيرات: days, weeks, months, years (منذ أن تم ضبط الجدول)، weekday (من الاثنين 1 إلى الأحد 7)، day, month, year, yearday، daysleft (يسار في الشهر) وnth (أي يوم من أيام الأسبوع في الشهر). عوامل التشغيل: + - * / %, = != < > <= >=, and, or, not. مثال: days % 3 = 0.
+formula_invalid|لا يمكن قراءة هذه الصيغة.
+goal_above_average|فوق المتوسط
+goal_after|بعد
+goal_and|و
+goal_any|أي
+goal_at_least|على الأقل
+goal_at_most|على الأكثر
+goal_before|قبل
+goal_below_average|أقل من المتوسط
+goal_between|بين
+goal_earlier_than_average|في وقت أبكر من المتوسط
+goal_later_than_average|في وقت لاحق من المتوسط
+icon_label|أيقونة
+keep_editing|استمر في التحرير
+habit_link_diary|إدخال اليوميات
+link_practices|رابط ل
+link_practices_hint|اختر ما يزيل هذه العادة: ممارسة مكتملة، أو يوم تكتبه في اليوميات.
+linked_practices_title|الممارسات المرتبطة
+load_more_button|تحميل المزيد
+mixed_practice_label|الممارسة المختلطة
+month_1|يناير %d
+month_10|أكتوبر %d
+month_11|نوفمبر %d
+month_12|ديسمبر %d
+month_2|فبراير %d
+month_3|مارس %d
+month_4|أبريل %d
+month_5|مايو %d
+month_6|يونيو %d
+month_7|يوليو %d
+month_8|أغسطس %d
+month_9|سبتمبر %d
+month_by_day|في الأيام
+month_by_weekday|في أحد أيام الأسبوع
+month_last_day|آخر يوم من الشهر
+month_name_1|يناير
+month_name_10|أكتوبر
+month_name_11|نوفمبر
+month_name_12|ديسمبر
+month_name_2|فبراير
+month_name_3|مارس
+month_name_4|أبريل
+month_name_5|مايو
+month_name_6|يونيو
+month_name_7|يوليو
+month_name_8|أغسطس
+month_name_9|سبتمبر
+name_duplicate|هذا الاسم قيد الاستخدام بالفعل.
+name_required|أدخل اسم العادة.
+new_button|+ عادة جديدة
+new_title|عادة جديدة
+question_add|أضف سؤالا
+question_placeholder|سؤال، على سبيل المثال. متى بدأت الأكل؟
+questions_label|اسأل عند الانتهاء
+reminder_label|ذكرني في
+reminder_off|إيقاف
+reminder_title|وقت العادة
+repeat_formula|الصيغة
+repeat_none|لا توجد أيام محددة
+routine_title|الجدول الزمني والتذكير
+schedule_custom|مخصص
+session_total_count|العدد الإجمالي %d
+shop_add_button|إضافة
+shop_add_title|إضافة مكافأة
+shop_balance_label|عملات معدنية للإنفاق
+shop_borrow_label|استعارة ما يصل إلى
+shop_buy_button|شراء
+shop_buy_left|العملات المعدنية المتبقية بعد ذلك: %s
+shop_buy_title|شراء هذه المكافأة؟
+shop_daily_claim|المطالبة +%s
+shop_daily_claimed|تمت المطالبة به اليوم. أعود غدا.
+shop_daily_title|المكافأة اليومية
+shop_edit_title|تغيير المكافأة
+shop_empty|لا توجد مكافآت حتى الآن. أضف شيئًا تستمتع به وأعطه سعرًا.
+shop_name_placeholder|شيء تستمتع به
+shop_price_label|السعر
+shop_rewards_title|مكافآتك
+shop_stats_empty|اشتر مكافأة لبدء سجل الشراء الخاص بك.
+shop_stats_last|آخر عملية شراء: %s
+shop_stats_month|آخر 30 يومًا
+shop_stats_purchases|المشتريات
+shop_stats_spent|العملات المعدنية المنفقة
+shop_stats_title|إحصائيات الشراء
+shop_stats_week|آخر 7 أيام
+shop_subtitle|كافئ نفسك بالعملات المعدنية التي تكسبها عاداتك
+span_end|النهاية
+span_end_now|انتهى الآن
+span_goal_any|أي طول
+span_goal_longer|أطول من المتوسط
+span_goal_shorter|أقصر من المتوسط
+span_mode|التدبير من البداية إلى النهاية
+span_running|تشغيل
+span_start|ابدأ
+statistics_title|الإحصائيات
+stats_all_habits|جميع العادات
+stats_answered|أجاب
+stats_answers_title|الإجابات، آخر 30 يومًا
+stats_average|المتوسط
+stats_best_hold|أفضل عقد
+stats_best_streak|أفضل خط
+stats_current_streak|الخط الحالي
+stats_daily_completions|الإكمال اليومي
+stats_day_plural|%d يوم
+stats_day_singular|%d يوم
+stats_ended|انتهى
+stats_last_30_days|آخر 30 يومًا
+stats_longest|الأطول
+stats_metric_trends|القياسات، آخر 30 يومًا
+stats_mood_average|مزاج متوسط
+stats_mood_checkins|تسجيلات الوصول
+stats_mood_title|المزاج بعد الممارسة
+stats_no_rounds_month|لا توجد جولات في الشهر الماضي
+stats_no_rounds_week|لا توجد جولات في الأسبوع الماضي
+stats_on_target|على الهدف
+stats_point_off_target|خارج الهدف: %s
+stats_point_on_target|على الهدف: %s
+stats_practice_time|وقت التدريب
+stats_spans_title|الامتدادات، آخر 30 يومًا
+stats_started|بدأ
+stats_time_range|الأقدم – الأحدث
+stats_total|المجموع
+stats_total_hold|إجمالي الحجز
+stats_weekday_pattern|نمط أيام الأسبوع
+stats_wim_hof_hold_rounds|ويم هوف يعقد جولات
+tracking_check|بمناسبة اليوم
+tracking_count|العد إلى %d
+tracking_hint|الممارسات والتهم المرتبطة
+tracking_span|البداية إلى النهاية
+tracking_title|خيارات التتبع
+unit_hours|ح
+unit_minutes|م
+unsaved_message|احفظ تغييراتك على هذه العادة قبل المغادرة؟
+unsaved_title|التغييرات غير المحفوظة
+week_fifth|الخامس
+week_first|أولا
+week_fourth|الرابع
+week_last|الأخير
+week_of_month_label|أسبوع الشهر
+week_second|ثانيا
+week_third|ثالثا
+deactivated_hint|اسحب العادة إلى هنا لجعلها غير نشطة، أو إلى عاداتك لجعلها نشطة مرة أخرى.
+done_count_label|%d / %d عادات تمت
+guide_coins|كل عادة تكملها تكسبك عملات معدنية، والعادات الأصعب تكسب المزيد. اضغط على المتجر لإنفاقها على المكافآت التي تختارها بنفسك!
+guide_meditation_edit|في التحرير، يمكنك تغيير الاسم والأيقونة واللون والجدول الزمني وممارسات الارتباط واختيار ما تريد تتبعه: العد أو الامتداد من البداية إلى النهاية أو الأسئلة.
+guide_meditation_session_data|عندما تنتهي من ممارسة مرتبطة، فإن يومها يملأ من تلقاء نفسه. انقر على يوم مليء بالأحداث في أي وقت لرؤية جلساته وإجاباته.
+guide_meditation_statistics|تُظهر الإحصائيات مدى نموك: خطوطك وآخر 30 يومًا وما تضيفه إجاباتك ومسافاتك وممارساتك.
+guide_meditation_views|يفتح هذا تاريخ العادة، أسبوعًا بعد أسبوع أو كتقويم، حتى تتمكن من الرجوع إلى الوراء وملء المعلومات في أي يوم.
+guide_overview_grid|كل دائرة هي يوم. اضغط عليه للتحقق من يوم العطلة، أو العد، أو الإجابة على الأسئلة، أو بدء فترة وإنهائها. اضغط على عادة للمزيد، أو اسحبها لإعادة ترتيبها أو انقلها إلى غير نشط.
+guide_overview_progress|هنا أقوم بإحصاء عادات اليوم وعدد العادات التي قمت بها. شاهد الشريط يمتلئ كما تذهب!
+inactive_section|العادات غير النشطة (%d)
+shop_button|متجر
+today|اليوم
+no_sessions|لا جلسات
+practice_home_repetitions|%d ممثلين
+profile_progress_title|النشاط
+results_metric_seconds|%dس
+results_rounds|%d جولات
+review_count|العد
+reward_icon_bubble_tea|شاي الفقاعات
+reward_icon_candle|شمعة سبا
+reward_icon_chocolate|لوح الشوكولاتة
+stats_hourly_title|النشاط بالساعة
+stats_hourly_empty|لم يتم تسجيل الأوقات المحلية في آخر 30 يومًا.
+reward_icon_coffee|القهوة / الكافيين
+reward_icon_energy_drink|مشروبات الطاقة
+reward_icon_soda|الصودا
+round_number_label|الجولة %d
+save_button|حفظ
+session_count_plural|%d جلسات
+session_count_singular|%d جلسة
+session_resize_button|تغيير الحجم
+skip_button|تخطي
+statistics_day_offset_label|%dد
+statistics_now_label|الآن
+sun_salutation_seconds_per_breath|%d ق/ نفس
+tab_habits|العادات
+toggle_off|إيقاف
+toggle_on|ON
+results_write_failed|لا يمكن حفظ التغييرات. يرجى المحاولة مرة أخرى.
+links_unavailable|الأنشطة المرتبطة غير متوفرة
+records_unavailable|سجلات العادة غير متوفرة
+practice_start_button|ابدأ الممارسة
+tutorial_step_progress|الخطوة %d من %d
+entity_profile|ملف تعريف الكيان
+entity_unavailable|الكيان غير متاح.
+entity_open_failed|لا يمكن فتح ملف تعريف الكيان.
+sync_unavailable|مزامنة العادة غير متاحة
+start_failed|لا يمكن بدء العادات.
+stats_trend_keyboard|استخدم ←/→ للنقاط و↑/↓ للقياسات.
+default_reading_name|اقرأ
+default_walking_name|المشي
+default_water_name|شرب الماء
+default_stretching_name|تمتد
+resize_habit_column|تغيير حجم عمود العادة

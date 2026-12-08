@@ -1,0 +1,314 @@
+guide_title|Cyfarwydd
+back_button|Yn ol
+next_button|Nesaf
+done_button|Wedi'i wneud
+overview_title|Golwg
+today_label|Heddiw
+shop_title|Siop
+add_habit|Ychwanegu arferiad
+name_label|Enw
+diff_easy|Hawdd
+diff_medium|Canolig
+diff_hard|Caled
+diff_very_hard|Caled iawn
+kind_count|Cyfrif
+kind_yes_no|Ydynt neu nac ydynt
+goal_label|Da pan
+goal_invalid|Rhowch nod dilys. Defnyddiwch oriau: munudau ar gyfer amseroedd a hyd.
+streak_label|Rhediad
+last_30_days|30 diwrnod diwethaf
+deactivate_button|Dadgyssylltu
+activate_button|Ysgogi
+rewards_title|Gwobrau
+price_label|Pris
+buy_button|Prynwch
+claim_button|Cais
+claimed_label|Honedig
+kind_label|Caredig
+add_button|Add
+language_label|Iaith
+cancel_button|Diddymu
+clear_button|Eglur
+close_button|Cau
+delete_button|Dileu
+discard_button|Gwared
+exercise_astral_projection|Tafluniad Astral
+exercise_meditation|Myfyrdod
+exercise_patterns|Patrymau Anadlu
+exercise_sun_salutation|Cyfarch Haul
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Anadlu Wim Hof
+exercise_workout|Ymarfer 7-Munud
+answer_as|Ateber fel
+answer_no|Nac oes
+answer_number|Rhif
+answer_text|Testun
+answer_time|Amser
+answer_yes|Bydd
+answer_yes_no|Ydynt neu nac ydynt
+change_coins|Darnau arian: %s » %s
+change_color|Lliw wedi ei newid
+change_created|Crewyd
+change_deleted|Wedi ei ddileu
+change_description|Disgrifiad wedi'i newid
+change_difficulty|Anhawster: %s » %s
+change_icon|Newidiwyd yr eicon
+change_name|Wedi'i ailenwi: %s » %s
+change_paused|Wedi seibio
+change_practices|Newidiwyd arferion cysylltiedig
+change_question_added|Cwestiwn wedi'i ychwanegu: %s
+change_question_answer|%s: atebwch fel %s » %s
+change_question_goal|%s: da pan %s » %s
+change_question_removed|Cwestiwn wedi'i dynnu: %s
+change_question_words|Cwestiwn wedi'i aralleirio: %s » %s
+change_reminder|Nodyn atgoffa: %s » %s
+change_resumed|Ailddechreu
+change_schedule|Atodlen wedi ei newid
+change_span_goal|Rhychwantu yn dda pan %s » %s
+change_tracking|Olrhain: %s » %s
+changes_title|Newidiadau
+coins_per_occurrence|Darnau arian fesul digwyddiad
+coins_signed_hint|Mae gwerthoedd negyddol yn didynnu darnau arian; Nid yw 0 yn rhoi dim.
+color_label|Lliw
+counter_mode|Modd cownter
+counter_target|Targed dyddiol
+create_button|Creu arferiad
+custom_coins|Darnau arian personol
+day_entries|Cofnodion
+day_fri|Gwe
+day_mon|Mon
+day_sat|Sad
+day_sun|Haul
+day_thu|Iau
+day_total_count_suffix| / cyfanswm %d
+day_tue|Maw
+day_wed|Merch
+default_exercise_description|Cwblhewch yr Ymarfer 7 Munud.
+default_exercise_name|Ymarferiad
+default_meditation_description|Sesiynau anadlu a myfyrdod.
+default_meditation_name|Myfyrdod
+default_name_format|Arfer %d
+default_yoga_description|Sesiynau ymarfer yoga.
+default_yoga_name|Ioga
+delete_habit_button|Dileu Arfer
+delete_message|Dileu yr arferiad hwn? Ni ellir dadwneud hyn.
+delete_title|Dileu arferiad?
+description_label|Disgrifiad (dewisol)
+details_title|Manylion
+difficulty_earns_easy|Yn ennill ½ darn arian bob dydd y byddwch yn ei wneud.
+difficulty_earns_hard|Yn ennill 2 ddarn arian bob dydd y byddwch yn ei wneud.
+difficulty_earns_medium|Yn ennill 1 darn arian bob dydd y byddwch yn ei wneud.
+difficulty_earns_very_hard|Yn ennill 3 darn arian bob dydd y byddwch yn ei wneud.
+difficulty_easy|Hawdd
+difficulty_hard|Caled
+difficulty_label|Anhawsder
+difficulty_medium|Canolig
+difficulty_very_hard|Caled iawn
+edit_title|Arfer Golygu
+empty_title|Ni chrëwyd arferion
+entry_add|Ychwanegu cofnod
+every_day|Bob dydd
+every_month|Bob mis
+every_n_days|Bob %d diwrnod
+every_n_months|Bob %d mis
+every_n_weeks|Bob %d wythnos
+every_n_years|Bob %d mlynedd
+every_week|Bob wythnos
+every_year|Bob blwyddyn
+focus_calendar|Calendar
+focus_week|Wythnos
+formula_hint|Mae'r arferiad wedi'i gynllunio ar ddiwrnodau lle mae'r fformiwla yn wir. Newidynnau: days, weeks, months, years (ers gosod yr amserlen), weekday (Llun 1 i Sul 7), day, month, year, yearday, daysleft (ar ôl yn y mis) a nth (sef diwrnod o'r wythnos yn y mis). Gweithredwyr: + - * / %, = != < > <= >=, and, or, not. Enghraifft: days % 3 = 0.
+formula_invalid|Nid oes modd darllen y fformiwla hon.
+goal_above_average|Uwch fy nghyfartaledd
+goal_after|Wedi
+goal_and|a
+goal_any|Unrhyw
+goal_at_least|O leiaf
+goal_at_most|Ar y mwyaf
+goal_before|Cyn
+goal_below_average|Islaw fy nghyfartaledd
+goal_between|Rhwng
+goal_earlier_than_average|Yn gynt na'm cyfartaledd
+goal_later_than_average|Hwyrach na'm cyfartaledd
+icon_label|Eicon
+keep_editing|Dal i olygu
+habit_link_diary|Cofnod dyddiadur
+link_practices|Cysylltiad i
+link_practices_hint|Dewiswch beth sy'n atal yr arferiad hwn: arfer gorffenedig, neu ddiwrnod rydych chi'n ei ysgrifennu yn Dyddiadur.
+linked_practices_title|Arferion cyssylltiedig
+load_more_button|Llwyth ychwaneg
+mixed_practice_label|Arfer gymysg
+month_1|Ionawr %d
+month_10|Hydref %d
+month_11|Tachwedd %d
+month_12|Rhagfyr %d
+month_2|Chwefror %d
+month_3|Mawrth %d
+month_4|Ebrill %d
+month_5|Mai %d
+month_6|Mehefin %d
+month_7|Gorffennaf %d
+month_8|Awst %d
+month_9|Medi %d
+month_by_day|Ar ddyddiau
+month_by_weekday|Ar ddiwrnod wythnos
+month_last_day|Dydd olaf y mis
+month_name_1|Ionawr
+month_name_10|Hydref
+month_name_11|Tachwedd
+month_name_12|Rhagfyr
+month_name_2|Chwefror
+month_name_3|Mawrth
+month_name_4|Ebrill
+month_name_5|Mai
+month_name_6|Mehefin
+month_name_7|Gorphenaf
+month_name_8|Awst
+month_name_9|Medi
+name_duplicate|Mae'r enw hwn eisoes yn cael ei ddefnyddio.
+name_required|Rhowch enw arferiad.
+new_button|+ Arfer Newydd
+new_title|Arfer Newydd
+question_add|Ychwanegu cwestiwn
+question_placeholder|Cwestiwn, e.e. Pryd ddechreuais i fwyta?
+questions_label|Gofyn pa bryd y gwneir
+reminder_label|Atgoffa fi yn
+reminder_off|Off
+reminder_title|Amser i arferiad
+repeat_formula|Fformiwla
+repeat_none|Dim dyddiau gosodedig
+routine_title|Atodlen a nodyn atgoffa
+schedule_custom|Arfer
+session_total_count|Cyfanswm cyfrif %d
+shop_add_button|Add
+shop_add_title|Ychwanegu gwobr
+shop_balance_label|darnau arian i'w gwario
+shop_borrow_label|Benthyg hyd at
+shop_buy_button|Prynwch
+shop_buy_left|Darnau arian yn weddill wedyn: %s
+shop_buy_title|Prynwch y wobr hon?
+shop_daily_claim|Hawliad +%s
+shop_daily_claimed|Hawlir heddiw. Dewch yn ôl yfory.
+shop_daily_title|Gwobr dyddiol
+shop_edit_title|Newid gwobr
+shop_empty|Dim gwobrau eto. Ychwanegwch rywbeth rydych chi'n ei fwynhau a rhowch bris iddo.
+shop_name_placeholder|Rhywbeth rwyt ti'n ei fwynhau
+shop_price_label|Pris
+shop_rewards_title|Eich gwobrau
+shop_stats_empty|Prynwch wobr i gychwyn eich hanes prynu.
+shop_stats_last|Prynwyd ddiwethaf: %s
+shop_stats_month|30 diwrnod diwethaf
+shop_stats_purchases|Prynedigaethau
+shop_stats_spent|Darnau arian wedi eu gwario
+shop_stats_title|Ystadegau pryniant
+shop_stats_week|7 diwrnod diweddaf
+shop_subtitle|Triniwch eich hun gyda'r darnau arian y mae eich arferion yn eu hennill
+span_end|Diwedd
+span_end_now|Gorffen yn awr
+span_goal_any|Unrhyw hyd
+span_goal_longer|Hwy na'm cyfartaledd
+span_goal_shorter|Byrrach na'm cyfartaledd
+span_mode|Mesur o'r dechrau i'r diwedd
+span_running|rhedeg
+span_start|Cychwyn
+statistics_title|Ystadegau
+stats_all_habits|Pob arferion
+stats_answered|Atteb
+stats_answers_title|Atebion, 30 diwrnod diweddaf
+stats_average|Cyfartaledd
+stats_best_hold|Gorau dal
+stats_best_streak|Rhediad gorau
+stats_current_streak|Rhediad presennol
+stats_daily_completions|Cwblhau dyddiol
+stats_day_plural|%d diwrnod
+stats_day_singular|%d diwrnod
+stats_ended|Diwedd
+stats_last_30_days|30 diwrnod diwethaf
+stats_longest|Hiraf
+stats_metric_trends|Mesuriadau, 30 diwrnod diwethaf
+stats_mood_average|Cyfartaledd naws
+stats_mood_checkins|Gwiriadau
+stats_mood_title|Hwyl ar ol ymarfer
+stats_no_rounds_month|Dim rownd yn y mis diweddaf
+stats_no_rounds_week|Dim rowndiau yn yr wythnos ddiweddaf
+stats_on_target|Ar darged
+stats_point_off_target|oddi ar y targed: %s
+stats_point_on_target|ar y targed: %s
+stats_practice_time|Amser ymarfer
+stats_spans_title|Spas, 30 diwrnod diweddaf
+stats_started|Dechreu
+stats_time_range|Cynharaf - diweddaraf
+stats_total|Cyfanswm
+stats_total_hold|Cyfanswm dal
+stats_weekday_pattern|Patrwm yn ystod yr wythnos
+stats_wim_hof_hold_rounds|Wim Hof dal rowndiau
+tracking_check|Marc y dydd
+tracking_count|Cyfrif i %d
+tracking_hint|Arferion a chyfrifon cyssylltiedig
+tracking_span|Dechrau i'r diwedd
+tracking_title|Opsiynau olrhain
+unit_hours|h
+unit_minutes|m
+unsaved_message|Cadw'ch newidiadau i'r arferiad hwn cyn gadael?
+unsaved_title|Newidiadau heb eu cadw
+week_fifth|Pumed
+week_first|Yn gyntaf
+week_fourth|Pedwerydd
+week_last|Diweddaf
+week_of_month_label|Wythnos y mis
+week_second|Ail
+week_third|Trydydd
+deactivated_hint|Llusgwch yma arferiad i'w wneud yn anweithredol, neu i fyny i'ch arferion i'w wneud yn actif eto.
+done_count_label|%d / %d arferion wedi'u gwneud
+guide_coins|Y mae pob arferiad a gyflawnwch yn ennill darnau arian i chwi, ac y mae rhai caletach yn ennill mwy. Tapiwch y siop i'w gwario ar wobrau rydych chi'n eu dewis eich hun!
+guide_meditation_edit|Yn Golygu, gallwch newid yr enw, eicon, lliw ac amserlen, cysylltu arferion, a dewis beth i'w olrhain: cyfrif, rhychwant o'r dechrau i'r diwedd, neu gwestiynau.
+guide_meditation_session_data|Pan fyddwch yn gorffen arferiad cysylltiedig, mae ei ddiwrnod yn llenwi ynddo'i hun. Tapiwch ddiwrnod llawn unrhyw bryd i weld ei sesiynau a'i atebion.
+guide_meditation_statistics|Mae ystadegau'n dangos sut rydych chi'n tyfu: eich rhediadau, eich 30 diwrnod diwethaf, a beth mae'ch atebion, rhychwantau ac arferion yn ei wneud.
+guide_meditation_views|Mae hwn yn agor hanes yr arferiad, o wythnos i wythnos neu fel calendr, fel y gallwch edrych yn ôl a llenwi unrhyw ddiwrnod.
+guide_overview_grid|Dydd yw pob cylch. Tapiwch ef i wirio'r diwrnod i ffwrdd, neu i gyfrif, ateb cwestiynau, neu ddechrau a gorffen rhychwant. Tapiwch arfer am fwy, neu llusgwch ef i'w ail-archebu neu ei symud i Anactif.
+guide_overview_progress|Yma rwy'n cadw cyfrif o arferion heddiw a faint rydych chi wedi'i wneud. Gwyliwch y bar yn llenwi wrth fynd!
+inactive_section|Arferion anactif (%d)
+shop_button|Siop
+today|Heddiw
+no_sessions|Dim sesiynau
+practice_home_repetitions|%d cynrychiolwyr
+profile_progress_title|Gweithgaredd
+results_metric_seconds|%ds
+results_rounds|%d rownd
+review_count|Cyfrif
+reward_icon_bubble_tea|Te swigen
+reward_icon_candle|Canwyll ysba
+reward_icon_chocolate|Bar siocled
+stats_hourly_title|Gweithgaredd fesul awr
+stats_hourly_empty|Ni chofnodwyd unrhyw amseroedd lleol yn ystod y 30 diwrnod diwethaf.
+reward_icon_coffee|Coffi / caffein
+reward_icon_energy_drink|Diod egni
+reward_icon_soda|Soda
+round_number_label|Rownd %d
+save_button|Achub
+session_count_plural|%d sesiwn
+session_count_singular|%d sesiwn
+session_resize_button|Ailfeintio
+skip_button|Sgip
+statistics_day_offset_label|%dd
+statistics_now_label|Yn awr
+sun_salutation_seconds_per_breath|%d s / anadl
+tab_habits|Arferion
+toggle_off|OFF
+toggle_on|AR
+results_write_failed|Methu cadw'r newidiadau. Ceisiwch eto.
+links_unavailable|Nid yw gweithgareddau cysylltiedig ar gael
+records_unavailable|Nid yw cofnodion arferion ar gael
+practice_start_button|Dechreu Arfer
+tutorial_step_progress|Cam %d o %d
+entity_profile|Proffil endid
+entity_unavailable|Nid yw endid ar gael.
+entity_open_failed|Methu agor y proffil Endid.
+sync_unavailable|Nid yw cysoni arfer ar gael
+start_failed|Methu cychwyn Arferion.
+stats_trend_keyboard|Defnyddiwch ←/→ ar gyfer pwyntiau a ↑/↓ ar gyfer mesuriadau.
+default_reading_name|Darllen
+default_walking_name|Cerdded
+default_water_name|Yfwch ddwfr
+default_stretching_name|Ymestyn
+resize_habit_column|Ailfeintio colofn arfer

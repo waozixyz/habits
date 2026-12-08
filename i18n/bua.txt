@@ -1,0 +1,314 @@
+guide_title|Заабари
+back_button|Хойто
+next_button|Удаадахи
+done_button|Хэгдэһэн
+overview_title|Тобшолол
+today_label|Мүнөөдэр
+shop_title|Дэлгүүр
+add_habit|Дадал нэмэхэ
+name_label|Нэрэ
+diff_easy|Хүнгэн
+diff_medium|Дунда зэргын
+diff_hard|Хатуу
+diff_very_hard|Ехэ хатуу
+kind_count|Тоолол
+kind_yes_no|Тиимэ гү, али үгы
+goal_label|Һайн байхада
+goal_invalid|Зүб зорилго оруулха. Саг ба утада час:минут хэрэглэхэ.
+streak_label|Зурлаа
+last_30_days|Һүүлшын 30 хоног
+deactivate_button|Унтарааха
+activate_button|Идэбхижүүлхэ
+rewards_title|Шагналнууд
+price_label|Үнэ
+buy_button|Худалдан абаха
+claim_button|Нэхэмжэлэл
+claimed_label|Нэхэмжэлһэн
+kind_label|Һайхан
+add_button|Нэмэхэ
+language_label|Хэлэ
+cancel_button|Болюулха
+clear_button|Тодорхой
+close_button|Хааха
+delete_button|Усадхаха
+discard_button|Хаяха
+exercise_astral_projection|Астральна проекци
+exercise_meditation|Бясалгал
+exercise_patterns|Амисхалай дүримүүд
+exercise_sun_salutation|Наранай мэндэшэлгэ
+exercise_tai_chi|Тай Чи
+exercise_wim_hof|Вим Хоф Амисхал
+exercise_workout|7-минутын һорилго
+answer_as|Харюу
+answer_no|Үгы
+answer_number|Тоо
+answer_text|Текст
+answer_time|Саг
+answer_yes|Тиимэ
+answer_yes_no|Тиимэ гү, али үгы
+change_coins|Монетанууд: %s » %s
+change_color|Үнгэ хубилба
+change_created|Бүтээгдэһэн
+change_deleted|Усадхагдаһан
+change_description|Тодорхойлолто хубилагдаа
+change_difficulty|Хүшэр байдал: %s » %s
+change_icon|Дүрсэ хубилагдаа
+change_name|Нэрэеэ һэлгэбэ: %s » %s
+change_paused|Зогсооһон
+change_practices|Холбоотой дүримүүд хубилагдаа
+change_question_added|Асуудал нэмэгдэбэ: %s
+change_question_answer|%s: %s » %s гэжэ харюуса
+change_question_goal|%s: һайн байхада %s » %s
+change_question_removed|Асуудал усадхагдаһан: %s
+change_question_words|Асуудал һэлгэгдэбэ: %s » %s
+change_reminder|Һануулга: %s » %s
+change_resumed|Дахин үргэлжэлүүлэгдэбэ
+change_schedule|График хубилагдаа
+change_span_goal|%s » %s байхада һайн үргэлжэлнэ
+change_tracking|Мүрдэлгэ: %s » %s
+changes_title|Хубилалтанууд
+coins_per_occurrence|Нэгэ ушарта монетанууд
+coins_signed_hint|Сүлөөтэ сэнгүүд монетануудые хаһадаг; 0 юушье үгэнэгүй.
+color_label|Үнгэ
+counter_mode|Тоолуур горим
+counter_target|Үдэрэй зорилго
+create_button|Дадал бии болгохо
+custom_coins|Захиалгаар хэһэн монетанууд
+day_entries|Оролтонууд
+day_fri|Баасан
+day_mon|понедельник
+day_sat|Сб
+day_sun|Наран
+day_thu|Пүрбэ
+day_total_count_suffix| / ниитэ %d
+day_tue|Мягмар
+day_wed|Лхаба
+default_exercise_description|7 минутын һорилго дүүргэхэ.
+default_exercise_name|Даабари
+default_meditation_description|Амисхал ба бисалгалай хэшээлнүүд.
+default_meditation_name|Бясалгал
+default_name_format|Дадал %d
+default_yoga_description|Йогын дасхалнууд.
+default_yoga_name|Йога
+delete_habit_button|Дадал усадхаха
+delete_message|Энэ заншалые усадхаха гү? Энээниие һэргээжэ болохогүй.
+delete_title|Дадал усадхаха?
+description_label|Тодорхойлолто (заабол)
+details_title|Дэлгэрэнгы
+difficulty_earns_easy|Үдэр бүри 1⁄2 монета олохо.
+difficulty_earns_hard|Үдэр бүри 2 монета олохо.
+difficulty_earns_medium|Үдэр бүри 1 монета олохо.
+difficulty_earns_very_hard|Үдэр бүри 3 монета олохо.
+difficulty_easy|Хүнгэн
+difficulty_hard|Хатуу
+difficulty_label|Бэрхэшээл
+difficulty_medium|Дунда зэргын
+difficulty_very_hard|Ехэ хатуу
+edit_title|Заһабарилха заншал
+empty_title|Ямаршье заншал бии болоогүй
+entry_add|Оролто нэмэхэ
+every_day|Үдэр бүри
+every_month|Һара бүхэндэ
+every_n_days|%d үдэр бүхэндэ
+every_n_months|%d һара бүхэндэ
+every_n_weeks|%d долоон хоног бүхэндэ
+every_n_years|%d жэл бүхэндэ
+every_week|Долоон хоног бүхэндэ
+every_year|Жэл бүри
+focus_calendar|Календарь
+focus_week|Долоон хоног
+formula_hint|Энэ заншал томьёогой үнэн байһан үдэрнүүдтэ түсэблэгдэнэ. Хубилагшад: days, weeks, months, years (график табигдаһанһаа хойшо), weekday (1-һээ 7-дохи понедельник хүрэтэр), day, month, year, yearday, daysleft (һарада үлэһэн) ба nth (энэнь һарын ажалай үдэр). Операторнууд: + - * / %, = != < > <= >=, and, or, not. Жэшээнь: days % 3 = 0.
+formula_invalid|Энэ томьёо уншаха аргагүй.
+goal_above_average|Минии дундаһаа дээшэ
+goal_after|Һүүлдэ
+goal_and|ба
+goal_any|Ямаршье
+goal_at_least|Ядахадаа
+goal_at_most|Эгээл ехэ
+goal_before|Урдань
+goal_below_average|Минии дунда зэргын хэмжээнһээ доошоо
+goal_between|хоорондо
+goal_earlier_than_average|Минии дунда зэргын хэмжээнһээ эртэ
+goal_later_than_average|Минии дунда зэргынхиһээ хожом
+icon_label|Дүрсэ
+keep_editing|Заһабарилжа бай
+habit_link_diary|Дневникэй тэмдэглэл
+link_practices|Холбоо
+link_practices_hint|Энэ заншалые шалгадаг юумые шэлэхэ: дүүргэгдэһэн дасхал гү, али Дневник соо бэшэһэн үдэр.
+linked_practices_title|Холбоотой дүримүүд
+load_more_button|Дэлгэрэнгыгээр ашаглаха
+mixed_practice_label|Холимог практика
+month_1|Январиин %d
+month_10|Октябриин %d
+month_11|Ноябрь һара %d
+month_12|декабрь %d
+month_2|Февраль %d
+month_3|Март %d
+month_4|Дүрбэн һара %d
+month_5|Май һара %d
+month_6|Июнь %d
+month_7|Июль %d
+month_8|Август %d
+month_9|Сентябрь %d
+month_by_day|Үдэрнүүдтэ
+month_by_weekday|Ажалай үдэр
+month_last_day|Һарын һүүлшын үдэр
+month_name_1|Январиин
+month_name_10|Октябриин
+month_name_11|11 һарын
+month_name_12|декабрь
+month_name_2|февраль
+month_name_3|Мартын
+month_name_4|Апрель
+month_name_5|Май
+month_name_6|Июнь
+month_name_7|Июль
+month_name_8|Август
+month_name_9|Сентябрь
+name_duplicate|Энэ нэрэ хэрэглэгдэжэ байна.
+name_required|Дадал нэрэ оруулха.
+new_button|+ Шэнэ заншал
+new_title|Шэнэ заншал
+question_add|Асуудал нэмэхэ
+question_placeholder|Асуудал, жэшээнь Би хэзээ эдеэлжэ эхилээб?
+questions_label|Хэзээ дүүргэгдэбэб гэжэ асууха
+reminder_label|Намда һануулыт
+reminder_off|Унтарһан
+reminder_title|Дадалтай болохо саг
+repeat_formula|Томьёо
+repeat_none|Тодорхойлогдоһон үдэрнүүд үгы
+routine_title|График ба һануулга
+schedule_custom|Захиалгаар
+session_total_count|Ниитэ тоо %d
+shop_add_button|Нэмэхэ
+shop_add_title|Шагнал нэмэхэ
+shop_balance_label|мүнгэ гаргашалха
+shop_borrow_label|хүрэтэр урьһаламжа
+shop_buy_button|Худалдан абаха
+shop_buy_left|Һүүлдэ үлэһэн мүнгэн: %s
+shop_buy_title|Энэ шагнал худалдажа абаха гү?
+shop_daily_claim|Нэхэмжэлэл +%s
+shop_daily_claimed|Мүнөөдэр нэхэмжэлэгдэбэ. Үглөөдэр бусажа ерэгты.
+shop_daily_title|Үдэр бүриин шагнал
+shop_edit_title|Шагнал хубилгаха
+shop_empty|Үшөө шагналнууд үгы. Тааламжатай юумэеэ нэмэжэ, сэн табигты.
+shop_name_placeholder|Танай һайшаагдадаг юумэн
+shop_price_label|Үнэ
+shop_rewards_title|Танай шагналнууд
+shop_stats_empty|Худалдан абаха түүхэеэ эхилхын тулада шагнал худалдажа абагты.
+shop_stats_last|Һүүлшынхиеэ худалдажа абаһан: %s
+shop_stats_month|Һүүлшын 30 хоног
+shop_stats_purchases|Худалдан абаха
+shop_stats_spent|Зарлагдаһан мүнгэн
+shop_stats_title|Худалдан абаха статистика
+shop_stats_week|Һүүлшын 7 үдэр
+shop_subtitle|Өөрынгөө заншалнуудаар олзоборилһон монетануудаар өөрыгөө амаруул
+span_end|Түгэсхэл
+span_end_now|Мүнөө түгэсэхэ
+span_goal_any|Ямаршье ута
+span_goal_longer|Минии дунда зэргынхиһээ ута
+span_goal_shorter|Минии дунда зэргын хэмжээнһээ богони
+span_mode|Эхинһээ эсэс хүрэтэр хэмжүүр
+span_running|гүйжэ байна
+span_start|Эхилхэ
+statistics_title|Статистика
+stats_all_habits|Бүхы заншалнууд
+stats_answered|Харюу үгтэбэ
+stats_answers_title|Харюунууд, һүүлшын 30 хоног
+stats_average|Дунда
+stats_best_hold|Эгээл һайн бариха
+stats_best_streak|Эрхим зурлаа
+stats_current_streak|Мүнөөнэй зурлаа
+stats_daily_completions|Үдэр бүриин дүүргэлтэнүүд
+stats_day_plural|%d үдэр
+stats_day_singular|%d үдэр
+stats_ended|Дүүргэбэ
+stats_last_30_days|Һүүлшын 30 хоног
+stats_longest|Эгээл ута
+stats_metric_trends|Хэмжээнүүд, һүүлшын 30 хоног
+stats_mood_average|Дунда зэргын һанаа сэдьхэл
+stats_mood_checkins|Бүридхэл
+stats_mood_title|Дадалга хэһэнэй һүүлдэ сэдьхэлэй байдал
+stats_no_rounds_month|Һүүлшын һарада ямаршье тойрог үгы
+stats_no_rounds_week|Һүүлшын долоон хоногто ямаршье раунд үгы
+stats_on_target|Зорилго дээрэ
+stats_point_off_target|зорилгоһоо холо: %s
+stats_point_on_target|зорилго дээрэ: %s
+stats_practice_time|Һуралсалай саг
+stats_spans_title|Һүүлшын 30 хоног
+stats_started|Эхилһэн
+stats_time_range|Эгээл эртэ - һүүлшын
+stats_total|Ниитэ
+stats_total_hold|Ниитэ бариха
+stats_weekday_pattern|Ажалай үдэрэй хэб маяг
+stats_wim_hof_hold_rounds|Вим Хоф дүхэригүүдые барижа байна
+tracking_check|Үдэр тэмдэглэхэ
+tracking_count|%d хүрэтэр тоолохо
+tracking_hint|Холбоотой дүримүүд ба тоо
+tracking_span|Эхинһээ эсэс хүрэтэр
+tracking_title|Мүрдэлгын арганууд
+unit_hours|h
+unit_minutes|м
+unsaved_message|Ябахынгаа урда тээ энэ заншалдаа хэһэн хубилалтануудаа хадагалха гү?
+unsaved_title|Хадгалагдаагүй хубилалтанууд
+week_fifth|Табадахи
+week_first|Нэгэдэхи
+week_fourth|Дүрбэдэхи
+week_last|Һүүлшын
+week_of_month_label|Һарын долоон хоног
+week_second|Хоёрдохи
+week_third|Гурбадахи
+deactivated_hint|Эндэ заншал татажа, эдэбхигүй болго, али дахин эдэбхитэй болгохын тулада заншалнуудтаа оруулха.
+done_count_label|%d / %d заншалнууд хэгдээ
+guide_coins|Танай дүүргэһэн заншал бүхэн шамда мүнгэ олохо, харин хатуу заншалнууд үлүү ехэ мүнгэ олохо. Өөрөө шэлэһэн шагналнуудтаа гаргашалхын тула дэлгүүрые дараха хэрэгтэй!
+guide_meditation_edit|Заһабарилгада нэрэ, дүрсэ, үнгэ ба график хубилгаха, дүримүүдые холбохо, юу шалгахаяа шэлэхэ аргатайт: тоо, эхинһээ эсэс хүрэтэрхи хугасаа гү, али асуудалнууд.
+guide_meditation_session_data|Холбоотой дасхал дүүргэхэдээ, тэрэнэй үдэр өөрөө дүүрэхэ. Дүүрэн үдэрые хэзээшье даража, тэрэнэй хэшээлнүүдые болон харюунуудые харагты.
+guide_meditation_statistics|Статистика танай ургажа байһые харуулна: танай зурлаанууд, һүүлшын 30 хоногууд, харюунуудтнай, үргэлжэлэлнүүдтнай ба дадалгануудтнай юундэ нэмэгдэнэб.
+guide_meditation_views|Энэнь заншалта түүхэеэ долоон хоногһоо долоон хоногто гү, али литэ болгон нээнэ, тиимэһээ һөөргөө хаража, ямаршье үдэрые дүүргэжэ болоно.
+guide_overview_grid|Дүхэриг бүхэн үдэр. Амаралтын үдэрые шалгаха гү, али тоолохо, асуудалнуудта харюусахын тула, гү, али саг эхилхэ ба түгэсхэхэ гэбэл энэниие дараха хэрэгтэй. Дэлгэрэнгыгээр абахын тулада заншалые дараха, али дахин ээлжэлүүлхэ гү, али Идэбхигүй руу шэлжүүлхын тулада татаха.
+guide_overview_progress|Эндэ би мүнөөдэрэй заншалнуудые ба хэдыень хэһэнээ тоолоноб. Ябахадаа бар дүүрэжэ байхые харагты!
+inactive_section|Эдэбхигүй заншалнууд (%d)
+shop_button|Дэлгүүр
+today|Мүнөөдэр
+no_sessions|Сессинүүд үгы
+practice_home_repetitions|%d дабталга
+profile_progress_title|Үйлэдэл
+results_metric_seconds|%ds
+results_rounds|%d дүхэригүүд
+review_count|Тоолол
+reward_icon_bubble_tea|Хөөһэтэй сай
+reward_icon_candle|Спа лаа
+reward_icon_chocolate|Шоколад
+stats_hourly_title|Үйлэдэл сагаар
+stats_hourly_empty|Һүүлшын 30 хоногто нютагай саг тэмдэглэгдээгүй.
+reward_icon_coffee|Кофе / кофеин
+reward_icon_energy_drink|Эршэм хүсэнэй унда
+reward_icon_soda|Сода
+round_number_label|Түхэреэн %d
+save_button|Хадагалха
+session_count_plural|%d сессинүүд
+session_count_singular|%d сесси
+session_resize_button|Хэмжээ хубилгаха
+skip_button|Алхаха
+statistics_day_offset_label|%dd
+statistics_now_label|Мүнөө
+sun_salutation_seconds_per_breath|%d s / амисхал
+tab_habits|Дадалнууд
+toggle_off|унтараа
+toggle_on|ON
+results_write_failed|Хубилалтануудые хадагалжа шадаагүй. Дахин туршагты.
+links_unavailable|Холбоотой үйлэ хэрэгүүд үгы
+records_unavailable|Дадал тухай тэмдэглэлнүүд үгы
+practice_start_button|Дадалга эхилхэ
+tutorial_step_progress|%d-эй %d алхам
+entity_profile|Юрэнхылэгшын профиль
+entity_unavailable|Байгуулга үгы.
+entity_open_failed|Үндэһэтэнэй профиль нээжэ шадаагүй.
+sync_unavailable|Дадал синхронизаци үгы
+start_failed|Дадалнуудые эхилүүлжэ шадаагүй.
+stats_trend_keyboard|Точконуудта ←/→, хэмжүүрнүүдтэ ↑/↓ хэрэглэхэ.
+default_reading_name|Уншаха
+default_walking_name|Ябаха
+default_water_name|Уһа ууха
+default_stretching_name|Сунгаха
+resize_habit_column|Дадал баганын хэмжээе хубилгаха

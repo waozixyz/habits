@@ -1,0 +1,314 @@
+guide_title|Treoir
+back_button|Ar ais
+next_button|Ar Aghaidh
+done_button|Déanta
+overview_title|Forbhreathnú
+today_label|Inniu
+shop_title|Siopa
+add_habit|Cuir nós leis
+name_label|Ainm
+diff_easy|Éasca
+diff_medium|Meánach
+diff_hard|Crua
+diff_very_hard|An-deacair
+kind_count|Comhaireamh
+kind_yes_no|Tá nó níl
+goal_label|Maith nuair
+goal_invalid|Cuir isteach sprioc bhailí. Úsáid uaireanta: nóiméid le haghaidh amanna agus faid.
+streak_label|Streak
+last_30_days|30 lá anuas
+deactivate_button|Díghníomhachtaigh
+activate_button|Gníomhachtaigh
+rewards_title|Luaíochtaí
+price_label|Praghas
+buy_button|Ceannaigh
+claim_button|Éileamh
+claimed_label|Éilithe
+kind_label|Cineál
+add_button|Cuir
+language_label|Teanga
+cancel_button|Cealaigh
+clear_button|Geal
+close_button|Dún
+delete_button|Scrios
+discard_button|Caith amach
+exercise_astral_projection|Teilgean Astral
+exercise_meditation|Machnamh
+exercise_patterns|Patrúin Análaithe
+exercise_sun_salutation|Beannacht na gréine
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof Análaithe
+exercise_workout|Workout 7-Nóiméad
+answer_as|Freagair mar
+answer_no|Uimh
+answer_number|Uimhir
+answer_text|Téacs
+answer_time|Am
+answer_yes|Tá
+answer_yes_no|Tá nó níl
+change_coins|Boinn: %s » %s
+change_color|Athraíodh an dath
+change_created|Cruthaithe
+change_deleted|Scriosta
+change_description|Cur síos athraithe
+change_difficulty|Deacracht: %s » %s
+change_icon|Athraíodh an deilbhín
+change_name|Athainmnithe: %s » %s
+change_paused|ar sos
+change_practices|Athraíodh cleachtais nasctha
+change_question_added|Ceist curtha leis: %s
+change_question_answer|%s: freagair mar %s » %s
+change_question_goal|%s: maith nuair a %s » %s
+change_question_removed|Baineadh an cheist: %s
+change_question_words|Ceist athfhocraithe: %s » %s
+change_reminder|Meabhrúchán: %s » %s
+change_resumed|Atosaithe
+change_schedule|Sceideal athraithe
+change_span_goal|Téann sé go maith nuair a %s » %s
+change_tracking|Rianú: %s » %s
+changes_title|Athruithe
+coins_per_occurrence|Boinn in aghaidh an teagmhais
+coins_signed_hint|Asbhaineann luachanna diúltacha boinn; Ní thugann 0 aon cheann.
+color_label|Dath
+counter_mode|Mód cuntair
+counter_target|Sprioc laethúil
+create_button|Cruthaigh nós
+custom_coins|Boinn saincheaptha
+day_entries|Iontrálacha
+day_fri|Fri
+day_mon|Mon
+day_sat|Sath
+day_sun|Grian
+day_thu|Thu
+day_total_count_suffix| / iomlán %d
+day_tue|Máirt
+day_wed|C
+default_exercise_description|Críochnaigh an Workout 7 Nóiméad.
+default_exercise_name|Cleachtadh
+default_meditation_description|Seisiúin análaithe agus machnaimh.
+default_meditation_name|Machnamh
+default_name_format|Nós %d
+default_yoga_description|Seisiúin chleachtaidh Yoga.
+default_yoga_name|Yoga
+delete_habit_button|Scrios Nós
+delete_message|Scrios an nós seo? Ní féidir é seo a chealú.
+delete_title|Scrios nós?
+description_label|Cur síos (roghnach)
+details_title|Sonraí
+difficulty_earns_easy|Tuilleann sé ½ bonn gach lá a dhéanann tú é.
+difficulty_earns_hard|Tuilleann sé 2 bhonn gach lá a dhéanann tú é.
+difficulty_earns_medium|Tuilleann sé bonn 1 gach lá a dhéanann tú é.
+difficulty_earns_very_hard|Tuilleann sé 3 bhonn gach lá a dhéanann tú é.
+difficulty_easy|Éasca
+difficulty_hard|Crua
+difficulty_label|Deacracht
+difficulty_medium|Meánach
+difficulty_very_hard|An-deacair
+edit_title|Cuir Nós in Eagar
+empty_title|Níor cruthaíodh nósanna ar bith
+entry_add|Cuir iontráil
+every_day|Gach lá
+every_month|Gach mí
+every_n_days|Gach %d lá
+every_n_months|Gach %d mí
+every_n_weeks|Gach %d seachtain
+every_n_years|Gach %d bliain
+every_week|Gach seachtain
+every_year|Gach bliain
+focus_calendar|Féilire
+focus_week|Seachtain
+formula_hint|Tá an nós pleanáilte ar laethanta ina bhfuil an fhoirmle fíor. Athróga: days, weeks, months, years (ó socraíodh an sceideal), weekday (Luan 1 go Domhnach 7), day, month, year, yearday, daysleft (fágtha sa mhí) agus nth (lena leithéid de lá seachtaine sa mhí). Oibreoirí: + - * / %, = != < > <= >=, and, or, not. Sampla: days % 3 = 0.
+formula_invalid|Ní féidir an fhoirmle seo a léamh.
+goal_above_average|Os cionn mo mheáin
+goal_after|Tar éis
+goal_and|agus
+goal_any|Aon
+goal_at_least|Ar a laghad
+goal_at_most|Ar a mhéad
+goal_before|Roimh
+goal_below_average|Faoi bhun mo mheáin
+goal_between|Idir
+goal_earlier_than_average|Níos luaithe ná mo mheán
+goal_later_than_average|Níos déanaí ná mo mheán
+icon_label|Deilbhín
+keep_editing|Coinnigh eagarthóireacht
+habit_link_diary|Iontráil dialainne
+link_practices|Nasc le
+link_practices_hint|Roghnaigh cad a sheiceálann an nós seo: cleachtas críochnaithe, nó lá a scríobhann tú sa Dialann.
+linked_practices_title|Cleachtais nasctha
+load_more_button|Luchtaigh níos mó
+mixed_practice_label|Cleachtadh measctha
+month_1|Eanáir %d
+month_10|Deireadh Fómhair %d
+month_11|Samhain %d
+month_12|Nollaig %d
+month_2|Feabhra %d
+month_3|Márta %d
+month_4|Aibreán %d
+month_5|Bealtaine %d
+month_6|Meitheamh %d
+month_7|Iúil %d
+month_8|Lúnasa %d
+month_9|Meán Fómhair %d
+month_by_day|Ar laethanta
+month_by_weekday|Ar lá seachtaine
+month_last_day|An lá deiridh den mhí
+month_name_1|Eanáir
+month_name_10|Deireadh Fómhair
+month_name_11|Samhain
+month_name_12|Nollaig
+month_name_2|Feabhra
+month_name_3|Márta
+month_name_4|Aibreán
+month_name_5|Bealtaine
+month_name_6|Meitheamh
+month_name_7|Iúil
+month_name_8|Lúnasa
+month_name_9|Meán Fómhair
+name_duplicate|Tá an t-ainm seo in úsáid cheana féin.
+name_required|Cuir isteach ainm nós.
+new_button|+ Nós Nua
+new_title|Nós Nua
+question_add|Cuir ceist
+question_placeholder|Ceist, e.g. Cathain a thosaigh mé ag ithe?
+questions_label|Fiafraigh cathain a dhéantar é
+reminder_label|Cuir i gcuimhne dom ag
+reminder_off|Off
+reminder_title|Am don nós
+repeat_formula|Foirmle
+repeat_none|Gan laethanta socraithe
+routine_title|Sceideal & meabhrúchán
+schedule_custom|Saincheaptha
+session_total_count|Comhaireamh iomlán %d
+shop_add_button|Cuir
+shop_add_title|Cuir luach saothair leis
+shop_balance_label|boinn le caitheamh
+shop_borrow_label|Faigh iasacht suas go dtí
+shop_buy_button|Ceannaigh
+shop_buy_left|Boinn fágtha ina dhiaidh: %s
+shop_buy_title|Ceannaigh an luach saothair seo?
+shop_daily_claim|Éileamh +%s
+shop_daily_claimed|Éilithe inniu. Tar ar ais amárach.
+shop_daily_title|Luaíocht laethúil
+shop_edit_title|Athraigh luach saothair
+shop_empty|Níl luach saothair ar bith fós. Cuir rud éigin a mbaineann tú taitneamh as agus tabhair praghas air.
+shop_name_placeholder|Rud a mbaineann tú taitneamh as
+shop_price_label|Praghas
+shop_rewards_title|Do luach saothair
+shop_stats_empty|Ceannaigh luach saothair chun tús a chur le do stair cheannaigh.
+shop_stats_last|Ceannaíodh an uair dheireanach: %s
+shop_stats_month|30 lá anuas
+shop_stats_purchases|Ceannacháin
+shop_stats_spent|Boinn caite
+shop_stats_title|Staitisticí ceannaigh
+shop_stats_week|7 lá deiridh
+shop_subtitle|Caitheamh duit féin leis na boinn a thuilleann do nósanna
+span_end|Críoch
+span_end_now|Críoch anois
+span_goal_any|Aon fhad
+span_goal_longer|Níos faide ná mo mheán
+span_goal_shorter|Níos giorra ná mo mheán
+span_mode|Tomhais tús go deireadh
+span_running|ag rith
+span_start|Tosaigh
+statistics_title|Staitisticí
+stats_all_habits|Gach nós
+stats_answered|Freagraíodh
+stats_answers_title|Freagraí, 30 lá
+stats_average|Meán
+stats_best_hold|An shealbhú is fearr
+stats_best_streak|An stríoc is fearr
+stats_current_streak|Stráice reatha
+stats_daily_completions|Críochnú laethúil
+stats_day_plural|%d lá
+stats_day_singular|%d lá
+stats_ended|dar críoch
+stats_last_30_days|30 lá anuas
+stats_longest|Is faide
+stats_metric_trends|Tomhais, 30 lá caite
+stats_mood_average|Meán-giúmar
+stats_mood_checkins|Seiceáil isteach
+stats_mood_title|Meon tar éis cleachtadh
+stats_no_rounds_month|Ní raibh aon bhabhta sa mhí seo caite
+stats_no_rounds_week|Ní raibh aon bhabhta sa tseachtain seo caite
+stats_on_target|Ar an sprioc
+stats_point_off_target|as sprice: %s
+stats_point_on_target|ar sprice: %s
+stats_practice_time|Am cleachtaidh
+stats_spans_title|Réise, 30 lá
+stats_started|Thosaigh
+stats_time_range|Is luaithe - is déanaí
+stats_total|Iomlán
+stats_total_hold|Sealbhú iomlán
+stats_weekday_pattern|Patrún i rith na seachtaine
+stats_wim_hof_hold_rounds|Babhtaí shealbhú Wim Hof
+tracking_check|Marcáil an lá
+tracking_count|Áireamh go %d
+tracking_hint|Cleachtais agus comhaireamh nasctha
+tracking_span|Tús go deireadh
+tracking_title|Roghanna rianaithe
+unit_hours|h
+unit_minutes|m
+unsaved_message|Sábháil do chuid athruithe ar an nós seo sula bhfágann tú?
+unsaved_title|Athruithe gan sábháil
+week_fifth|An cúigiú
+week_first|Ar dtús
+week_fourth|Ceathrú
+week_last|Deiridh
+week_of_month_label|Seachtain na míosa
+week_second|Dara
+week_third|Tríú
+deactivated_hint|Tarraing nós anseo chun é a dhéanamh neamhghníomhach, nó cuir isteach do nósanna le go mbeidh sé gníomhach arís.
+done_count_label|%d / %d nósanna déanta
+guide_coins|Tuilleann gach nós a chomhlánaíonn tú boinn duit, agus tuilleann cinn níos deacra níos mó. Tapáil an siopa chun iad a chaitheamh ar luaíochtaí a roghnaíonn tú féin!
+guide_meditation_edit|In Eagar, is féidir leat an t-ainm, an deilbhín, an dath agus an sceideal a athrú, cleachtais a nascadh, agus cad ba cheart a rianú a roghnú: comhaireamh, réise ó thús go deireadh, nó ceisteanna.
+guide_meditation_session_data|Nuair a chríochnaíonn tú cleachtas nasctha, líonann a lá isteach leis féin. Tapáil lá líonta am ar bith chun a sheisiúin agus a fhreagraí a fheiceáil.
+guide_meditation_statistics|Léiríonn staitisticí conas atá tú ag fás: do stríoca, do 30 lá deiridh, agus cad a sheasann do fhreagraí, raonta agus cleachtais.
+guide_meditation_views|Osclaíonn sé seo stair an nós, seachtain i ndiaidh seachtaine nó mar fhéilire, ionas gur féidir leat breathnú siar agus a líonadh isteach lá ar bith.
+guide_overview_grid|Is lá gach ciorcal. Tapáil é chun an lá saoire a sheiceáil, nó chun ceisteanna a fhreagairt, nó chun tús a chur agus deireadh a chur le réise. Tapáil nós le haghaidh tuilleadh, nó tarraing é chun é a athordú nó é a bhogadh go Neamhghníomhach.
+guide_overview_progress|Coimeádaim nósanna an lae inniu san áireamh agus cé mhéad atá déanta agat. Féach ar an mbarra líonadh suas mar a théann tú!
+inactive_section|Nósanna neamhghníomhacha (%d)
+shop_button|Siopa
+today|Inniu
+no_sessions|Gan seisiúin
+practice_home_repetitions|%d ionadaí
+profile_progress_title|Gníomhaíocht
+results_metric_seconds|%ds
+results_rounds|%d bhabhta
+review_count|Comhaireamh
+reward_icon_bubble_tea|Tae mboilgeog
+reward_icon_candle|Coinneal spá
+reward_icon_chocolate|Barra seacláide
+stats_hourly_title|Gníomhaíocht in aghaidh na huaire
+stats_hourly_empty|Níor taifeadadh aon amanna áitiúla le 30 lá anuas.
+reward_icon_coffee|Caife / caiféin
+reward_icon_energy_drink|Deoch fuinnimh
+reward_icon_soda|Sóid
+round_number_label|Babhta %d
+save_button|Sábháil
+session_count_plural|%d seisiún
+session_count_singular|%d seisiún
+session_resize_button|Athraigh méid
+skip_button|Léim
+statistics_day_offset_label|%dd
+statistics_now_label|Anois
+sun_salutation_seconds_per_breath|%d s / anáil
+tab_habits|Nósanna
+toggle_off|Off
+toggle_on|AR
+results_write_failed|Níorbh fhéidir na hathruithe a shábháil. Bain triail eile as.
+links_unavailable|Níl gníomhaíochtaí nasctha ar fáil
+records_unavailable|Níl taifid nósanna ar fáil
+practice_start_button|Cleachtadh Tosaigh
+tutorial_step_progress|Céim %d de %d
+entity_profile|Próifíl aonáin
+entity_unavailable|Níl aonán ar fáil.
+entity_open_failed|Níorbh fhéidir próifíl an Aonáin a oscailt.
+sync_unavailable|Níl fáil ar shioncronú gnáthaimh
+start_failed|Níorbh fhéidir tús a chur le Nósanna.
+stats_trend_keyboard|Úsáid ←/→ le haghaidh pointí agus ↑/↓ le haghaidh tomhais.
+default_reading_name|Léigh
+default_walking_name|Siúl
+default_water_name|Ól uisce
+default_stretching_name|Sín
+resize_habit_column|Athraigh colún nós

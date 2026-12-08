@@ -1,0 +1,314 @@
+guide_title|Lamhruainak
+back_button|Hnulei
+next_button|A hnu
+done_button|A dih cang
+overview_title|A tlangpi in
+today_label|Nihin
+shop_title|Dawr
+add_habit|ziaza chap
+name_label|Min
+diff_easy|A fawimi
+diff_medium|A karlak
+diff_hard|Har
+diff_very_hard|A har tuk
+kind_count|rel
+kind_yes_no|A si maw si lo
+goal_label|A ttha tikah
+goal_invalid|A hmaanmi tinhmi khumh. Caan le sauhnak caah suimilam:minute hmang.
+streak_label|Streak
+last_30_days|A donghnak ni 30
+deactivate_button|Rian phih
+activate_button|Hman
+rewards_title|Laksawng
+price_label|Man
+buy_button|Cawk
+claim_button|Nawlnak
+claimed_label|A halmi
+kind_label|Zaangfahnak
+add_button|Chap
+language_label|Holh
+cancel_button|Cancel
+clear_button|Fiang
+close_button|Khar
+delete_button|Hloh
+discard_button|Hlonh
+exercise_astral_projection|Astral Projection
+exercise_meditation|Thlacamnak
+exercise_patterns|Thluak Hmanning
+exercise_sun_salutation|Ni upatnak
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof thawchuah
+exercise_workout|7-Minute Cawlcanghnak
+answer_as|Hitin leh
+answer_no|No
+answer_number|Nambar
+answer_text|Cafang
+answer_time|Caan
+answer_yes|A si
+answer_yes_no|A si maw si lo
+change_coins|Phaisa: %s » %s
+change_color|Ron aa thleng
+change_created|Sermi
+change_deleted|Hloh a si cang
+change_description|A fianternak thlen a si
+change_difficulty|Harnak: %s » %s
+change_icon|Hmanthlak thlen a si
+change_name|Min thlen: %s » %s
+change_paused|A dinhter
+change_practices|Pehtlaimi tuahsernak hna cu thlen an si
+change_question_added|Biahalnak chap: %s
+change_question_answer|%s: %s » %s tiah leh
+change_question_goal|%s: a ttha tikah %s » %s
+change_question_removed|Biahalnak hloh: %s
+change_question_words|Biahalnak biafang thlen: %s » %s
+change_reminder|Theihternak: %s » %s
+change_resumed|thawk tthan
+change_schedule|Caan suaimi thlen a si
+change_span_goal|%s » %s tikah a ttha
+change_tracking|Zulh: %s » %s
+changes_title|Thlennak
+coins_per_occurrence|A cangmi pakhat ah tangka
+coins_signed_hint|A ttha lomi man nih tangka a lak; 0 nih zeihmanh a pek lo.
+color_label|Ron
+counter_mode|Counter mode
+counter_target|Nifatin tinhmi
+create_button|ziaza ser
+custom_coins|Custom tangka
+day_entries|Luhnak
+day_fri|Fri
+day_mon|Mon
+day_sat|Sat
+day_sun|Ni
+day_thu|Nirukni
+day_total_count_suffix| / dihlak %d
+day_tue|Nithumni
+day_wed|Wed
+default_exercise_description|Minute 7 chung cawlcanghnak kha lim.
+default_exercise_name|Exercise
+default_meditation_description|Thluak le thlacamnak caan.
+default_meditation_name|Thlacamnak
+default_name_format|Ziaza %d
+default_yoga_description|Yoga cawnnak caan.
+default_yoga_name|Yoga
+delete_habit_button|Hmanthlak hloh
+delete_message|Hi ziaza hi hloh? Hihi remh khawh a si ti lo.
+delete_title|Hmanthlak hloh?
+description_label|A fianternak (duhthimnak)
+details_title|A tawinak
+difficulty_earns_easy|Na tuah ni fatin tangka 1⁄2 na hmuh.
+difficulty_earns_hard|Na tuah nikhat ah tangka 2 na hmuh.
+difficulty_earns_medium|Na tuah nikhat ah tangka 1 na hmuh.
+difficulty_earns_very_hard|Na tuah nikhat ah tangka 3 na hmuh.
+difficulty_easy|A fawimi
+difficulty_hard|Har
+difficulty_label|Harnak
+difficulty_medium|A karlak
+difficulty_very_hard|A har tuk
+edit_title|Edit Habit
+empty_title|Ziaza ser a si lo
+entry_add|Luhnak chap
+every_day|Nifatin
+every_month|Thla fatin
+every_n_days|%d ni fatin
+every_n_months|Thla %d fatin
+every_n_weeks|%d zarh fatin
+every_n_years|%d kum fatin
+every_week|Zarh fatin
+every_year|Kum fatin
+focus_calendar|Calendar
+focus_week|Zarh
+formula_hint|Phunglam cu a hmaanmi ni hna ah timhtuahnak a um. Aa thleng khomi: days, weeks, months, years (caan suaimi a si caah), weekday (Zarhpi ni 1 in Zarhpi ni 7 tiang), day, month, year, yearday, daysleft (thla chung ah a tangmi) le nth (thla chung ah cu bantuk zarhpi ni). Riantuantu: + - * / %, = != < > <= >=, and, or, not. Tahchunhnak: days % 3 = 0.
+formula_invalid|Hi formula hi rel khawh a si lo.
+goal_above_average|Ka tlangpi nakin a sang deuh
+goal_after|hnu ah
+goal_and|le
+goal_any|Zeibantuk
+goal_at_least|A tlawmbik
+goal_at_most|A tam bik
+goal_before|Hlan ah
+goal_below_average|Ka tlawm deuh
+goal_between|karlak ah
+goal_earlier_than_average|Ka tlangpi nakin a hlan deuh
+goal_later_than_average|Ka tlangpi nakin a hnu deuh
+icon_label|Icon
+keep_editing|Remh peng
+habit_link_diary|Cauk cazin
+link_practices|Link to
+link_practices_hint|Hi ziaza a khamtu kha thim: a dih cangmi tuahsernak, asiloah Diary ah na ṭialmi ni.
+linked_practices_title|Pehtlaimi tuahsernak
+load_more_button|Tam deuh in lak
+mixed_practice_label|Cawhmi tuahsernak
+month_1|January %d
+month_10|October %d
+month_11|November %d
+month_12|December %d
+month_2|February %d
+month_3|March %d
+month_4|April %d
+month_5|May %d
+month_6|June %d
+month_7|July %d
+month_8|August %d
+month_9|September %d
+month_by_day|Ni hna ah
+month_by_weekday|Zarhpi ni ah
+month_last_day|Thla chung ni hmanung bik
+month_name_1|January
+month_name_10|October
+month_name_11|November
+month_name_12|December
+month_name_2|February
+month_name_3|March
+month_name_4|April
+month_name_5|May
+month_name_6|June
+month_name_7|July
+month_name_8|August
+month_name_9|September
+name_duplicate|Hi min hi hman a si cang.
+name_required|Zulhphung min pakhat khumh.
+new_button|+ Nunphung Thar
+new_title|Nunphung Thar
+question_add|Biahalnak chap
+question_placeholder|Biahalnak, e.g. Zeitikah dah rawl ka ei hram ka thawk?
+questions_label|A dih tik ah hal
+reminder_label|Ka hngalhter ṭhan
+reminder_off|Off
+reminder_title|Ziahnak caah caan
+repeat_formula|Formula
+repeat_none|Ni khiahmi a um lo
+routine_title|Caan suai & theihternak
+schedule_custom|Custom
+session_total_count|A dihlak relmi %d
+shop_add_button|Chap
+shop_add_title|Laksawng chap
+shop_balance_label|tangka hman ding
+shop_borrow_label|tiang cawi
+shop_buy_button|Cawk
+shop_buy_left|A hnu ah a tangmi tangka: %s
+shop_buy_title|Hi laksawng hi na cawk lai maw?
+shop_daily_claim|Claim +%s
+shop_daily_claimed|Nihin ah halmi a si. Thaizing ah ra ṭhan.
+shop_daily_title|Nifatin laksawng
+shop_edit_title|Laksawng thlennak
+shop_empty|Laksawng a um rih lo. Na duhmi thil pakhatkhat kha chap law man pe.
+shop_name_placeholder|Na duhmi thil pakhatkhat
+shop_price_label|Man
+shop_rewards_title|Na laksawng
+shop_stats_empty|Na thil cawknak tuanbia thawk awkah laksawng cawk.
+shop_stats_last|A donghnak bik cawkmi: %s
+shop_stats_month|A donghnak ni 30
+shop_stats_purchases|Cawkmi
+shop_stats_spent|Phaisa hmanmi
+shop_stats_title|Cawknak cazin
+shop_stats_week|A donghnak ni 7
+shop_subtitle|Na ziaza nih a hmuhmi tangka in nangmah le nangmah i zohkhenh
+span_end|Donghnak
+span_end_now|Atu ah donghter
+span_goal_any|Zeibantuk saunak paoh
+span_goal_longer|Ka tlangpi nakin a sau deuh
+span_goal_shorter|Ka tlangpi nakin a tawi deuh
+span_mode|A hramthawk in a dongh tiang tah
+span_running|a tlik
+span_start|thawk
+statistics_title|Statistics
+stats_all_habits|Ziaza vialte
+stats_answered|A phi pekmi
+stats_answers_title|Lehnak, a donghnak ni 30
+stats_average|A tlangpi
+stats_best_hold|A ttha bikmi tlaih
+stats_best_streak|A ttha bikmi tlikzuamnak
+stats_current_streak|A tu lio a tlarimi
+stats_daily_completions|Nifatin dihmi
+stats_day_plural|%d ni
+stats_day_singular|%d ni
+stats_ended|A dih
+stats_last_30_days|A donghnak ni 30
+stats_longest|A sau bik
+stats_metric_trends|Tahnak, a donghnak ni 30
+stats_mood_average|A tlangpi lungput
+stats_mood_checkins|Check-ins
+stats_mood_title|Cawnnak hnu lungput
+stats_no_rounds_month|A luan ciami thla chung ah round a um lo
+stats_no_rounds_week|A luan ciami zarh chung ah round a um lo
+stats_on_target|Tinhmi cung ah
+stats_point_off_target|off target: %s
+stats_point_on_target|on target: %s
+stats_practice_time|Cawnnak caan
+stats_spans_title|A sau, a donghnak ni 30
+stats_started|A thawk cang
+stats_time_range|A hmasa bik - a hnu bik
+stats_total|A dihlak
+stats_total_hold|A dihlak tlaih
+stats_weekday_pattern|Zarhpi ni ningcang
+stats_wim_hof_hold_rounds|Wim Hof nih round a tlaih
+tracking_check|Ni kha hmet
+tracking_count|%d tiang rel
+tracking_hint|Pehtlaimi tuahsernak le relnak
+tracking_span|A hramthawk in a dongh tiang
+tracking_title|Zulh khawhnak thimnak
+unit_hours|h
+unit_minutes|m
+unsaved_message|Na chuah hlanah hi ziaza ah na thlennak kha chiah?
+unsaved_title|Chim lomi thlennak
+week_fifth|Panganak
+week_first|Pakhatnak
+week_fourth|Palinak
+week_last|A donghnak
+week_of_month_label|Thla zarh
+week_second|Pahnihnak
+week_third|Pathumnak
+deactivated_hint|A cawlcang lomi siter awkah ziaza pakhat kha hika ah hnuh, asiloah a cawlcang ṭhan nakhnga na ziaza ah luhter.
+done_count_label|%d / %d ziaza tuahmi
+guide_coins|Na tuahmi ziaza paoh nih tangka an hmuhter, cun a har deuhmi nih tam deuh an hmuhter. Nangmah tein na thimmi laksawng ah hman awkah dawr kha hmet!
+guide_meditation_edit|Edit ah, min, hmelchunhnak, rong le caan suaimi, pehtlaihnak tuahsernak hna kha na thlen khawh, cun zeidah na zulh lai ti kha na thim khawh: relnak, a hramthawk in a dongh tiang a kauhnak, asiloah biahalnak hna.
+guide_meditation_session_data|Pehtlaimi cawnnak na dih tikah, a ni cu amah tein a khat. A caan le a phi hmuh awkah zeitik caan paoh ah a tlingmi ni kha hmet.
+guide_meditation_statistics|Statistics nih zeitindah na tthancho ti a langhter: na tthanchonak, na ni 30 hnu bik, le na lehnak, caan sauhnak le tuahsernak hna nih zeidah an fonh.
+guide_meditation_views|Mah nih hin ziaza tuanbia kha a hun, zarhkhat hnu zarhkhat asiloah calendar bantuk in, cucaah na hnulei kha na zoh khawh i zei ni paoh kha na tlingter khawh.
+guide_overview_grid|Circle pakhat cio cu nikhat a si. Ni dinh ni zoh awk, asiloah rel awk, biahalnak leh awkah, asiloah caan thawk le donghter awkah hmet. Tam deuh caah ziaza pakhat kha hmet, asiloah a ttha tein chiah ṭhan awkah hnuh asiloah Inactive ah ṭhial.
+guide_overview_progress|Hika ah nihin ziaza le zeizat dah na tuah cang ti kha ka rel. Na kal pah in zu dawr a khatmi kha zoh!
+inactive_section|A cawlcang lomi ziaza (%d)
+shop_button|Dawr
+today|Nihin
+no_sessions|Caan hmannak um lo
+practice_home_repetitions|%d reps
+profile_progress_title|Cawlcanghnak
+results_metric_seconds|%ds
+results_rounds|%d rounds
+review_count|rel
+reward_icon_bubble_tea|Bubble tea
+reward_icon_candle|Spa meiinn
+reward_icon_chocolate|Chocolate bar
+stats_hourly_title|Suimilam in cawlcanghnak
+stats_hourly_empty|A luan ciami ni 30 chungah khuachung caan ttialmi a um lo.
+reward_icon_coffee|Coffee / caffeine
+reward_icon_energy_drink|Thazaang petu dinmi
+reward_icon_soda|Soda
+round_number_label|Round %d
+save_button|Khumh
+session_count_plural|%d sessions
+session_count_singular|%d session
+session_resize_button|A ngan le a hme thlen
+skip_button|Hlawt
+statistics_day_offset_label|%dd
+statistics_now_label|Atu
+sun_salutation_seconds_per_breath|%d s / thaw
+tab_habits|ziaza
+toggle_off|OFF
+toggle_on|ON
+results_write_failed|Thlennak pawl kha chiah khawh a si lo. Zaangfahnak tein rak i zuam tthan.
+links_unavailable|Pehtlaimi cawlcanghnak hna cu hmuh khawh an si lo
+records_unavailable|Ziaza cazin cu hmuh khawh a si lo
+practice_start_button|Cawnnak thawk
+tutorial_step_progress|%d chungin %d step
+entity_profile|Bupi sining
+entity_unavailable|Entity cu a um lo.
+entity_open_failed|Entity profile cu on khawh a si lo.
+sync_unavailable|Hmanthlak tlukruannak a um lo
+start_failed|Habits thawk khawh a si lo.
+stats_trend_keyboard|Point caah ←/→ hmang law tahnak caah ↑/↓ hmang.
+default_reading_name|rel
+default_walking_name|Lam
+default_water_name|Ti din
+default_stretching_name|Hler
+resize_habit_column|Hmanthlak tthen kha a ngan le a hme thlen

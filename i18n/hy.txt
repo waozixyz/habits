@@ -1,0 +1,314 @@
+guide_title|ուղեցույց
+back_button|Ետ
+next_button|Հաջորդ
+done_button|Կատարված է
+overview_title|Տեսություն
+today_label|Այսօր
+shop_title|Խանութ
+add_habit|Ավելացնել սովորություն
+name_label|Անուն
+diff_easy|Հեշտ
+diff_medium|Միջին
+diff_hard|Դժվար
+diff_very_hard|Շատ դժվար
+kind_count|Հաշվ
+kind_yes_no|Այո կամ ոչ
+goal_label|Լավ է, երբ
+goal_invalid|Մուտքագրեք վավեր նպատակ: Օգտագործեք ժամերը՝ րոպեները ժամանակների և երկարությունների համար:
+streak_label|Շերտ
+last_30_days|Վերջին 30 օրը
+deactivate_button|Ապաակտիվացնել
+activate_button|Ակտիվացնել
+rewards_title|Պարգևներ
+price_label|Գին
+buy_button|Գնել
+claim_button|Հայց
+claimed_label|Հայց
+kind_label|Բարի
+add_button|Ավելացնել
+language_label|Լեզու
+cancel_button|Չեղարկել
+clear_button|Պարզ
+close_button|Փակել
+delete_button|Ջնջել
+discard_button|Վերացնել
+exercise_astral_projection|Աստղային պրոյեկցիա
+exercise_meditation|Մեդիտացիա
+exercise_patterns|Շնչառական նախշեր
+exercise_sun_salutation|Արևի ողջույն
+exercise_tai_chi|Թայ Չի
+exercise_wim_hof|Վիմ Հոֆ Շնչառություն
+exercise_workout|7 րոպեանոց մարզում
+answer_as|Պատասխանել որպես
+answer_no|No
+answer_number|Համար
+answer_text|Տեքստ
+answer_time|Ժամանակ
+answer_yes|Այո
+answer_yes_no|Այո կամ ոչ
+change_coins|Մետաղադրամներ՝ %s » %s
+change_color|Գույնը փոխված է
+change_created|Ստեղծվել է
+change_deleted|Ջնջված է
+change_description|Նկարագրությունը փոխված է
+change_difficulty|Դժվարություն՝ %s » %s
+change_icon|Պատկերակը փոխվել է
+change_name|Վերանվանվել է՝ %s » %s
+change_paused|Դադարեցված
+change_practices|Փոխվել են փոխկապակցված գործելակերպերը
+change_question_added|Հարցն ավելացված է՝ %s
+change_question_answer|%s. պատասխանեք որպես %s » %s
+change_question_goal|%s. լավ է, երբ %s » %s
+change_question_removed|Հարցը հեռացվել է՝ %s
+change_question_words|Հարցը վերափոխված է՝ %s » %s
+change_reminder|Հիշեցում. %s » %s
+change_resumed|Վերսկսվել է
+change_schedule|Ժամանակացույցը փոխվել է
+change_span_goal|Լավ է, երբ %s » %s
+change_tracking|Հետևում. %s » %s
+changes_title|Փոփոխություններ
+coins_per_occurrence|Մետաղադրամներ մեկ առաջացման համար
+coins_signed_hint|Բացասական արժեքները հանում են մետաղադրամները; 0-ը ոչ մեկ չի տալիս:
+color_label|Գույն
+counter_mode|Հաշվիչ ռեժիմ
+counter_target|Ամենօրյա թիրախ
+create_button|Ստեղծել սովորություն
+custom_coins|Պատվերով մետաղադրամներ
+day_entries|Գրառումներ
+day_fri|Ուրբ
+day_mon|Երկ
+day_sat|Շաբ
+day_sun|Կիր
+day_thu|Հինգ
+day_total_count_suffix| / ընդհանուր %d
+day_tue|Երք
+day_wed|Չրք
+default_exercise_description|Ավարտեք 7 րոպեանոց մարզումը:
+default_exercise_name|Վարժություն
+default_meditation_description|Շնչառության և մեդիտացիայի սեանսներ.
+default_meditation_name|Մեդիտացիա
+default_name_format|Սովորություն %d
+default_yoga_description|Յոգայի պարապմունքներ.
+default_yoga_name|Յոգա
+delete_habit_button|Ջնջել սովորությունը
+delete_message|Ջնջե՞լ այս սովորությունը: Սա հնարավոր չէ հետարկել:
+delete_title|Ջնջե՞լ սովորությունը:
+description_label|Նկարագրություն (ըստ ցանկության)
+details_title|Մանրամասն
+difficulty_earns_easy|Վաստակում եք ½ մետաղադրամ ամեն օր, երբ դա անում եք:
+difficulty_earns_hard|Ամեն օր դա անում եք 2 մետաղադրամ:
+difficulty_earns_medium|Ամեն օր դա անում եք 1 մետաղադրամ:
+difficulty_earns_very_hard|Ամեն օր դա անում եք 3 մետաղադրամ:
+difficulty_easy|Հեշտ
+difficulty_hard|Դժվար
+difficulty_label|Դժվարություն
+difficulty_medium|Միջին
+difficulty_very_hard|Շատ դժվար
+edit_title|Խմբագրել սովորությունը
+empty_title|Ոչ մի սովորություն չի ստեղծվել
+entry_add|Ավելացնել գրառում
+every_day|Ամեն օր
+every_month|Ամեն ամիս
+every_n_days|%d օրը մեկ
+every_n_months|%d ամիսը մեկ
+every_n_weeks|%d շաբաթը մեկ
+every_n_years|%d տարին մեկ
+every_week|Ամեն շաբաթ
+every_year|Ամեն տարի
+focus_calendar|Օրացույց
+focus_week|Շաբաթ
+formula_hint|Սովորությունը նախատեսվում է այն օրերին, երբ բանաձևը ճիշտ է: Փոփոխականներ՝ days, weeks, months, years (քանի որ ժամանակացույցը սահմանվել է), weekday (երկուշաբթի 1-ից մինչև կիրակի 7), day, month, year, yearday, daysleft (ամսվա մնացած մասը) և nth (որոնք են ամսվա աշխատանքային օրը): Օպերատորներ՝ + - * / %, = != < > <= >=, and, or, not: Օրինակ՝ days % 3 = 0:
+formula_invalid|Այս բանաձևը չի կարող կարդալ:
+goal_above_average|Իմ միջինից բարձր
+goal_after|Հետո
+goal_and|և
+goal_any|Ցանկացած
+goal_at_least|Առնվազն
+goal_at_most|Առավելագույնը
+goal_before|Նախքան
+goal_below_average|Իմ միջինից ցածր
+goal_between|Միջև
+goal_earlier_than_average|Իմ միջինից ավելի վաղ
+goal_later_than_average|Իմ միջինից ուշ
+icon_label|Սրբապատկեր
+keep_editing|Շարունակեք խմբագրել
+habit_link_diary|Օրագրի գրառում
+link_practices|Հղում դեպի
+link_practices_hint|Ընտրեք, թե ինչն է ազատում այս սովորությունից՝ ավարտված պրակտիկա կամ օր, երբ գրում եք Օրագրում:
+linked_practices_title|Կապակցված պրակտիկա
+load_more_button|Բեռնել ավելին
+mixed_practice_label|Խառը պրակտիկա
+month_1|հունվար %d
+month_10|հոկտեմբեր %d
+month_11|նոյեմբեր %d
+month_12|դեկտեմբեր %d
+month_2|փետրվար %d
+month_3|Մարտ %d
+month_4|ապրիլ %d
+month_5|մայիս %d
+month_6|հունիս %d
+month_7|հուլիս %d
+month_8|օգոստոս %d
+month_9|սեպտեմբեր %d
+month_by_day|Օրերով
+month_by_weekday|Աշխատանքային օրը
+month_last_day|Ամսվա վերջին օրը
+month_name_1|հունվար
+month_name_10|հոկտեմբեր
+month_name_11|նոյեմբեր
+month_name_12|դեկտեմբեր
+month_name_2|փետրվար
+month_name_3|մարտ
+month_name_4|ապրիլ
+month_name_5|Մայիս
+month_name_6|հունիս
+month_name_7|հուլիս
+month_name_8|օգոստոս
+month_name_9|սեպտեմբեր
+name_duplicate|Այս անունը արդեն օգտագործվում է:
+name_required|Մուտքագրեք սովորության անունը:
+new_button|+ Նոր սովորություն
+new_title|Նոր սովորություն
+question_add|Ավելացնել հարց
+question_placeholder|Հարց, օրինակ. Ե՞րբ սկսեցի ուտել:
+questions_label|Հարցրեք, երբ ավարտվեց
+reminder_label|Հիշեցրեք ինձ ժամը
+reminder_off|Անջատված
+reminder_title|Սովորության ժամանակը
+repeat_formula|Բանաձև
+repeat_none|Սահմանված օրեր չկան
+routine_title|Ժամանակացույց և հիշեցում
+schedule_custom|Մաքսային
+session_total_count|Ընդհանուր թիվը %d
+shop_add_button|Ավելացնել
+shop_add_title|Ավելացրեք պարգև
+shop_balance_label|մետաղադրամներ ծախսելու համար
+shop_borrow_label|Փոխառել մինչև
+shop_buy_button|Գնել
+shop_buy_left|Դրանից հետո մնացած մետաղադրամներ՝ %s
+shop_buy_title|Գնե՞լ այս պարգևը:
+shop_daily_claim|Հայցադիմում +%s
+shop_daily_claimed|Պահանջվում է այսօր: Վերադարձիր վաղը։
+shop_daily_title|Օրական պարգև
+shop_edit_title|Փոխել պարգևը
+shop_empty|Դեռևս պարգևներ չկան: Ավելացրե՛ք այն, ինչ ձեզ դուր է գալիս, և դրա գինը տվեք:
+shop_name_placeholder|Ինչ-որ բան, որը դուք վայելում եք
+shop_price_label|Գին
+shop_rewards_title|Ձեր պարգևները
+shop_stats_empty|Գնեք պարգև՝ ձեր գնումների պատմությունը սկսելու համար:
+shop_stats_last|Վերջին գնված՝ %s
+shop_stats_month|Վերջին 30 օրը
+shop_stats_purchases|Գնումներ
+shop_stats_spent|Ծախսված մետաղադրամներ
+shop_stats_title|Գնումների վիճակագրություն
+shop_stats_week|Վերջին 7 օրը
+shop_subtitle|Վերաբերվեք ձեզ ձեր սովորությունների վաստակած մետաղադրամներով
+span_end|Վերջ
+span_end_now|Վերջ հիմա
+span_goal_any|Ցանկացած երկարություն
+span_goal_longer|Իմ միջինից ավելի երկար
+span_goal_shorter|Իմ միջինից կարճ
+span_mode|Չափել սկիզբը մինչև վերջ
+span_running|վազում
+span_start|Սկիզբ
+statistics_title|Վիճակագրություն
+stats_all_habits|Բոլոր սովորությունները
+stats_answered|Պատասխան
+stats_answers_title|Պատասխաններ, վերջին 30 օր
+stats_average|Միջին
+stats_best_hold|Լավագույն պահումը
+stats_best_streak|Լավագույն շարք
+stats_current_streak|Ընթացիկ շարանը
+stats_daily_completions|Ամենօրյա լրացումներ
+stats_day_plural|%d օր
+stats_day_singular|%d օր
+stats_ended|Ավարտված
+stats_last_30_days|Վերջին 30 օրը
+stats_longest|Ամենաերկար
+stats_metric_trends|Չափումներ, վերջին 30 օր
+stats_mood_average|Միջին տրամադրություն
+stats_mood_checkins|Ստուգումներ
+stats_mood_title|Տրամադրություն վարժությունից հետո
+stats_no_rounds_month|Վերջին ամսվա ընթացքում տուրեր չկան
+stats_no_rounds_week|Վերջին շաբաթվա ընթացքում տուրեր չկան
+stats_on_target|Նպատակին
+stats_point_off_target|թիրախից դուրս՝ %s
+stats_point_on_target|թիրախում. %s
+stats_practice_time|Պրակտիկայի ժամանակը
+stats_spans_title|Ընդգրկում է, վերջին 30 օր
+stats_started|Սկսվեց
+stats_time_range|Ամենավաղ - ամենավերջին
+stats_total|Ընդամենը
+stats_total_hold|Ընդհանուր պահում
+stats_weekday_pattern|Շաբաթվա օրվա օրինակ
+stats_wim_hof_hold_rounds|Վիմ Հոֆը ռաունդներ է անցկացնում
+tracking_check|Նշեք օրը
+tracking_count|Հաշվել մինչև %d
+tracking_hint|Կապված պրակտիկաներ և հաշվարկներ
+tracking_span|Սկիզբ մինչև վերջ
+tracking_title|Հետևման ընտրանքներ
+unit_hours|հ
+unit_minutes|մ
+unsaved_message|Պահպանե՞լ ձեր փոփոխություններն այս սովորության մեջ մեկնելուց առաջ:
+unsaved_title|Չպահված փոփոխություններ
+week_fifth|Հինգերորդ
+week_first|Առաջին
+week_fourth|Չորրորդ
+week_last|Վերջին
+week_of_month_label|Ամսվա շաբաթ
+week_second|Երկրորդ
+week_third|Երրորդ
+deactivated_hint|Քաշեք սովորությունն այստեղ՝ այն անգործուն դարձնելու համար, կամ ձեր սովորությունների մեջ՝ նորից ակտիվացնելու համար:
+done_count_label|%d / %d սովորություններ կատարված
+guide_coins|Յուրաքանչյուր սովորություն, որը դուք լրացնում եք, ձեզ մետաղադրամներ է վաստակում, իսկ ավելի դժվարները՝ ավելի շատ: Հպեք խանութին, որպեսզի դրանք ծախսեք ձեր ընտրած պարգևների վրա:
+guide_meditation_edit|Խմբագրել, դուք կարող եք փոխել անունը, պատկերակը, գույնը և ժամանակացույցը, հղման գործելակերպը և ընտրել, թե ինչին հետևել՝ հաշվարկ, սկզբից մինչև վերջ տևողություն կամ հարցեր:
+guide_meditation_session_data|Երբ դուք ավարտում եք կապակցված պրակտիկան, դրա օրն ինքնին լրացվում է: Հպեք լրացված օրվան ցանկացած ժամանակ՝ դրա նիստերն ու պատասխանները տեսնելու համար:
+guide_meditation_statistics|Վիճակագրությունը ցույց է տալիս, թե ինչպես եք դուք աճում. ձեր շողերը, ձեր վերջին 30 օրերը և ձեր պատասխանները, ընդմիջումները և պրակտիկաները:
+guide_meditation_views|Սա բացում է սովորության պատմությունը շաբաթ առ շաբաթ կամ որպես օրացույց, այնպես որ կարող եք հետ նայել և լրացնել ցանկացած օր:
+guide_overview_grid|Յուրաքանչյուր շրջան մեկ օր է: Հպեք դրան՝ հանգստյան օրը ստուգելու կամ հաշվելու, հարցերին պատասխանելու կամ ժամանակահատվածը սկսելու և ավարտելու համար: Հպեք սովորույթին՝ ավելին իմանալու համար, կամ քաշեք այն՝ վերադասավորելու կամ տեղափոխելու համար «Անգործուն» ռեժիմ:
+guide_overview_progress|Այստեղ ես շարունակում եմ հաշվել այսօրվա սովորությունները և քանիսն եք արել: Դիտեք, թե ինչպես է բարը լցվում:
+inactive_section|Ոչ ակտիվ սովորություններ (%d)
+shop_button|Խանութ
+today|Այսօր
+no_sessions|Նիստեր չկան
+practice_home_repetitions|%d կրկն
+profile_progress_title|Գործունեություն
+results_metric_seconds|%dներ
+results_rounds|%d տուր
+review_count|Հաշվ
+reward_icon_bubble_tea|Պղպջակով թեյ
+reward_icon_candle|Սպա մոմ
+reward_icon_chocolate|Շոկոլադե սալիկ
+stats_hourly_title|Գործունեություն ըստ ժամի
+stats_hourly_empty|Վերջին 30 օրվա ընթացքում տեղական ժամանակներ չեն գրանցվել:
+reward_icon_coffee|Սուրճ / կոֆեին
+reward_icon_energy_drink|Էներգետիկ ըմպելիք
+reward_icon_soda|Սոդա
+round_number_label|Տուր %d
+save_button|Պահպանել
+session_count_plural|%d նիստեր
+session_count_singular|%d նիստ
+session_resize_button|Չափափոխել
+skip_button|Բաց թողնել
+statistics_day_offset_label|%dդ
+statistics_now_label|Հիմա
+sun_salutation_seconds_per_breath|%d վ / շնչառություն
+tab_habits|Սովորություններ
+toggle_off|OFF
+toggle_on|ON
+results_write_failed|Չհաջողվեց պահպանել փոփոխությունները: Խնդրում ենք կրկին փորձել:
+links_unavailable|Կապակցված գործունեությունն անհասանելի է
+records_unavailable|Սովորությունների գրառումներն անհասանելի են
+practice_start_button|Սկսել պրակտիկան
+tutorial_step_progress|Քայլ %d %d-ից
+entity_profile|Կազմակերպության պրոֆիլը
+entity_unavailable|Կազմակերպությունն անհասանելի է:
+entity_open_failed|Չհաջողվեց բացել Կազմակերպության պրոֆիլը:
+sync_unavailable|Սովորությունների համաժամացումը անհասանելի է
+start_failed|Չհաջողվեց սկսել սովորությունները:
+stats_trend_keyboard|Օգտագործեք ←/→ կետերի համար և ↑/↓ չափումների համար:
+default_reading_name|Կարդացեք
+default_walking_name|Քայլել
+default_water_name|Ջուր խմել
+default_stretching_name|Ձգվել
+resize_habit_column|Չափափոխել սովորության սյունակը

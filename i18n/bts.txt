@@ -1,0 +1,314 @@
+guide_title|Panduan
+back_button|Mulak
+next_button|Selanjutni
+done_button|Domma salosei
+overview_title|Gambaran Umum
+today_label|Sadari on
+shop_title|Toko
+add_habit|Tambahkon hasomalan
+name_label|Goran
+diff_easy|Urah
+diff_medium|Sedang
+diff_hard|Borat
+diff_very_hard|Borat tumang
+kind_count|Hitung
+kind_yes_no|Boi atap lang
+goal_label|Dear anggo
+goal_invalid|Masukkon sada tujuan na sah. Pakei ma jam:menit bani panorang pakon ganjangni.
+streak_label|Streak
+last_30_days|30 ari na parpudi
+deactivate_button|Nonaktifkon
+activate_button|Aktifkon
+rewards_title|Upah
+price_label|Harga
+buy_button|Tuhor
+claim_button|Klaim
+claimed_label|Iklaim
+kind_label|Bujur
+add_button|Tambahkon
+language_label|Sahap
+cancel_button|Batalhon
+clear_button|Tangkas
+close_button|Tutup
+delete_button|Hapus
+discard_button|Buang
+exercise_astral_projection|Proyeksi Astral
+exercise_meditation|Meditasi
+exercise_patterns|Pola Marhosah
+exercise_sun_salutation|Tabi Mataniari
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof Marhosah
+exercise_workout|Latihan 7 Menit
+answer_as|Balos songon
+answer_no|Lang
+answer_number|Nomor
+answer_text|Teks
+answer_time|Panorang
+answer_yes|Tongon
+answer_yes_no|Boi atap lang
+change_coins|Koin: %s » %s
+change_color|Marubah warna
+change_created|Ibahen
+change_deleted|Domma ihapus
+change_description|Hatorangan domma iubah
+change_difficulty|Kesulitan: %s » %s
+change_icon|Ikon iubah
+change_name|Igantih goranni: %s » %s
+change_paused|Iparontihon
+change_practices|Praktek na mardomu domma mubah
+change_question_added|Sungkun-sungkun na itambahkon: %s
+change_question_answer|%s: balosi songon %s » %s
+change_question_goal|%s: dear anggo %s » %s
+change_question_removed|Sungkun-sungkun ipadaoh: %s
+change_question_words|Sungkun-sungkun iubah: %s » %s
+change_reminder|Pardingatan: %s » %s
+change_resumed|Ilanjutkon
+change_schedule|Jadwal domma iubah
+change_span_goal|Dear do anggo %s » %s
+change_tracking|Pelacakan: %s » %s
+changes_title|Parubahan
+coins_per_occurrence|Koin per kejadian
+coins_signed_hint|Nilai negatif mangurangi koin; 0 mambere lang dong.
+color_label|Warna
+counter_mode|Mode counter
+counter_target|Target arian
+create_button|Mambahen hasomalan
+custom_coins|Koin khusus
+day_entries|Entri
+day_fri|Jumat
+day_mon|Sen
+day_sat|Sabtu
+day_sun|Mataniari
+day_thu|Kamis
+day_total_count_suffix| / total %d
+day_tue|Selasa
+day_wed|Rabu
+default_exercise_description|Selesaihon Latihan 7 Menit.
+default_exercise_name|Latihan
+default_meditation_description|Sesi marhosah pakon marmeditasi.
+default_meditation_name|Meditasi
+default_name_format|Hasomalan %d
+default_yoga_description|Sesi latihan yoga.
+default_yoga_name|Yoga
+delete_habit_button|Hapus Hasomalan
+delete_message|Hapus hasomalan on? On lang boi iulakkon.
+delete_title|Hapus hasomalan?
+description_label|Hatorangan (lang pala)
+details_title|Rincian
+difficulty_earns_easy|Dapot 1⁄2 koin tiap ari anggo ihorjahon ham ai.
+difficulty_earns_hard|Dapot 2 koin tiap ari anggo ibahen ham ai.
+difficulty_earns_medium|Dapot 1 koin tiap ari anggo ibahen ham ai.
+difficulty_earns_very_hard|Dapot 3 koin tiap ari anggo ibahen ham ai.
+difficulty_easy|Urah
+difficulty_hard|Borat
+difficulty_label|Hasunsahan
+difficulty_medium|Sedang
+difficulty_very_hard|Borat tumang
+edit_title|Sunting Hasomalan
+empty_title|Lang dong hasomalan na ibahen
+entry_add|Tambahkon entri
+every_day|Ganup ari
+every_month|Ganup bulan
+every_n_days|Ganup %d ari
+every_n_months|Ganup %d bulan
+every_n_weeks|Ganup %d minggu
+every_n_years|Ganup %d tahun
+every_week|Ganup minggu
+every_year|Ganup tahun
+focus_calendar|Kalender
+focus_week|Minggu
+formula_hint|Hasomalan ai irencanahon bani ari-ari na sintong rumus ai. Variabel: days, weeks, months, years (halani domma itontuhon jadwal), weekday (Senin 1 das hubani Minggu 7), day, month, year, yearday, daysleft (tading bani bulan) pakon nth (na songon ari minggu bani bulan). Operator: + - * / %, = != < > <= >=, and, or, not. Contoh: days % 3 = 0.
+formula_invalid|Rumus on lang boi ibasa.
+goal_above_average|I atas rata-rataku
+goal_after|Dob
+goal_and|pakon
+goal_any|Sagala
+goal_at_least|Paling lang
+goal_at_most|Paling bahat
+goal_before|Paima
+goal_below_average|Itoruh ni rata-rataku
+goal_between|Antara
+goal_earlier_than_average|Legan humbani rata-rataku
+goal_later_than_average|Tarlambat humbani rata-rataku
+icon_label|Ikon
+keep_editing|Totap ma manyunting
+habit_link_diary|Entri buku harian
+link_practices|Tautan hubani
+link_practices_hint|Pilih ma aha na manlanglangi hasomalan on: sada latihan na dob salosei, atap sada ari na isuratkon ham bani Buku Harian.
+linked_practices_title|Praktek na mardomu
+load_more_button|Muat lobih
+mixed_practice_label|Praktek na marcampur
+month_1|Januari %d
+month_10|Oktober %d
+month_11|Nopember %d
+month_12|Desember %d
+month_2|Pebruari %d
+month_3|Maret %d
+month_4|April %d
+month_5|Mei %d
+month_6|Juni %d
+month_7|Juli %d
+month_8|Agustus %d
+month_9|September %d
+month_by_day|Bani ari
+month_by_weekday|Bani ari minggu
+month_last_day|Ari parpudi bani bulan
+month_name_1|Januari
+month_name_10|Oktober
+month_name_11|Nopember
+month_name_12|Desember
+month_name_2|Pebruari
+month_name_3|Maret
+month_name_4|April
+month_name_5|Mei
+month_name_6|Juni
+month_name_7|Juli
+month_name_8|Agustus
+month_name_9|September
+name_duplicate|Goran on domma ipakei.
+name_required|Masukkon sada goran hasomalan.
+new_button|+ Hasomalan na Baru
+new_title|Hasomalan na Baru
+question_add|Tambahkon sungkun-sungkun
+question_placeholder|Sada sungkun-sungkun, misalni Sadihari do ahu mamungkah mangan?
+questions_label|Sungkun ma anggo domma salosei
+reminder_label|Paingat ham ma ahu bani
+reminder_off|Matei
+reminder_title|Panorang bani sada hasomalan
+repeat_formula|Rumus
+repeat_none|Lang dong ari na dob itontuhon
+routine_title|Jadwal & pardingatan
+schedule_custom|Adat
+session_total_count|Total bilangan %d
+shop_add_button|Tambahkon
+shop_add_title|Tambahkon upah
+shop_balance_label|koin na laho igunahon
+shop_borrow_label|Pinjam das hubani
+shop_buy_button|Tuhor
+shop_buy_left|Koin na tading dob ai: %s
+shop_buy_title|Mamboli upah on?
+shop_daily_claim|Klaim +%s
+shop_daily_claimed|Iklaim sadari on. Mulak ma ham patar.
+shop_daily_title|Upah ari-ari
+shop_edit_title|Mangubah upah
+shop_empty|Lang dong ope upah. Tambahkon ma na iharosuhkon ham janah bere ma hargani.
+shop_name_placeholder|Sada na iharosuhkon ham
+shop_price_label|Harga
+shop_rewards_title|Upah nasiam
+shop_stats_empty|Tuhor ma sada upah laho mamungkah sejarah pembelianmu.
+shop_stats_last|Parpudi iboli: %s
+shop_stats_month|30 ari na parpudi
+shop_stats_purchases|Pembelian
+shop_stats_spent|Koin na dob igunahon
+shop_stats_title|Statistik pembelian
+shop_stats_week|7 ari na parpudi
+shop_subtitle|Perlakuhon ma dirimu marhitei duit logam na idapot humbani hasomalanmu
+span_end|Ujungni
+span_end_now|Ujungni sonari
+span_goal_any|Ganjang aha pe
+span_goal_longer|Lebih dokah humbani rata-rataku
+span_goal_shorter|Lambin pondok humbani rata-rataku
+span_mode|Ukur humbani mungkahni das hubani ujungni
+span_running|marlintun
+span_start|Mulai
+statistics_title|Statistik
+stats_all_habits|Haganup hasomalan
+stats_answered|Ibalosi
+stats_answers_title|Balos, 30 ari na parpudi
+stats_average|Rata-rata
+stats_best_hold|Pegangan na sidearan
+stats_best_streak|Garis terbaik
+stats_current_streak|Garis sonari
+stats_daily_completions|Parsimpulan ari-ari
+stats_day_plural|%d ari
+stats_day_singular|%d ari
+stats_ended|Domma salosei
+stats_last_30_days|30 ari na parpudi
+stats_longest|Paling ganjang
+stats_metric_trends|Pangukuran, 30 ari na parpudi
+stats_mood_average|Suasana hati rata-rata
+stats_mood_checkins|Masuk-masuk
+stats_mood_title|Suasana dobkonsi marlatih
+stats_no_rounds_month|Lang dong putaran bani bulan na parpudi
+stats_no_rounds_week|Lang dong putaran bani minggu na salpu
+stats_on_target|Bani target
+stats_point_off_target|off target: %s
+stats_point_on_target|on target: %s
+stats_practice_time|Panorang latihan
+stats_spans_title|Rentang, 30 ari na parpudi
+stats_started|Ipungkah
+stats_time_range|Na parlobei - na baru
+stats_total|Total
+stats_total_hold|Total hold
+stats_weekday_pattern|Pola ari minggu
+stats_wim_hof_hold_rounds|Wim Hof manjolom putaran
+tracking_check|Tandai ma ari ai
+tracking_count|Hitung das hubani %d
+tracking_hint|Praktek pakon bilangan na mardomu
+tracking_span|Mulai das hubani ujungni
+tracking_title|Pilihan pelacakan
+unit_hours|h
+unit_minutes|m
+unsaved_message|Simpan ham ma parubahanmu bani hasomalan on paima laho ham?
+unsaved_title|Parubahan na lape isimpan
+week_fifth|Palimahon
+week_first|Parlobei
+week_fourth|Paompathon
+week_last|Parpudi
+week_of_month_label|Minggu bulan
+week_second|Paduahon
+week_third|Patoluhon
+deactivated_hint|Seret ma sada hasomalan ijon ase lang aktif, atap masuk hu hasomalanmu ase aktif use.
+done_count_label|%d / %d hasomalan na dob salosei
+guide_coins|Ganup hasomalan na dob salosei mambahen ham dapotan duit logam, anjaha na borat dapotan lobih bahat. Ketuk ma toko ai laho manghaluarhon ai bani upah na ipilih nasiam sandiri!
+guide_meditation_edit|Bani Edit, boi do iubah nasiam goran, ikon, warna pakon jadwal, praktek link, pakon mamilih aha na laho ilacak: bilangan, rentang humbani mungkah das hubani ujung, atap sungkun-sungkun.
+guide_meditation_session_data|Anggo domma salosei ham marlatih na mardomu, arini ai gok sandiri. Ketuk ma sada ari na gok atap sadihari pe laho mangidah sesi pakon balosni.
+guide_meditation_statistics|Statistik pataridahkon sonaha ham martumbuh: garis-garismu, 30 ari terakhirmu, pakon aha do balosmu, rentang pakon praktekmu.
+guide_meditation_views|On mambuka sejarah ni hasomalan ai, minggu demi minggu atap songon kalender, ase boi ham mangidah hu pudi janah mangisi ari aha pe.
+guide_overview_grid|Ganup lingkaran aima sada ari. Ketuk ma ai laho mamareksa ari libur, atap laho mangitong, mambalosi sungkun-sungkun, atap mamungkah pakon mandobkon sada rentang. Ketuk ma sada hasomalan ase lambin bahat, atap seret ma ai laho mangatur use atap pindahkon ma ai hu Inaktif.
+guide_overview_progress|Ijon huparetongkon do bilangan ni hasomalan sadari on pakon piga na dob ibahen ham. Tonggor ma bar ai gok sanggah ham laho!
+inactive_section|Hasomalan na lang aktif (%d)
+shop_button|Toko
+today|Sadari on
+no_sessions|Lang dong sesi
+practice_home_repetitions|%d ulangan
+profile_progress_title|Kegiatan
+results_metric_seconds|%ds
+results_rounds|%d putaran
+review_count|Hitung
+reward_icon_bubble_tea|Teh gelembung
+reward_icon_candle|Lilin spa
+reward_icon_chocolate|Coklat batang
+stats_hourly_title|Kegiatan mangihutkon jam
+stats_hourly_empty|Lang dong panorang lokal na isuratkon bani 30 ari na parpudi.
+reward_icon_coffee|Kopi / kafein
+reward_icon_energy_drink|Minuman bertenaga
+reward_icon_soda|Soda
+round_number_label|Bulat %d
+save_button|Simpan
+session_count_plural|%d sesi
+session_count_singular|%d sesi
+session_resize_button|Mangubah ukuran
+skip_button|Lewati
+statistics_day_offset_label|%dd
+statistics_now_label|Sonari
+sun_salutation_seconds_per_breath|%d s / hosah
+tab_habits|Hasomalan
+toggle_off|OFF
+toggle_on|ON
+results_write_failed|Lang boi isimpan parubahan. Uji ma use.
+links_unavailable|Kegiatan na mardomu lang tersedia
+records_unavailable|Catatan hasomalan lang tersedia
+practice_start_button|Pungkah Latihan
+tutorial_step_progress|Langkah %d humbani %d
+entity_profile|Profil badan
+entity_unavailable|Entitas lang tersedia.
+entity_open_failed|Lang boi ibuka profil Entitas.
+sync_unavailable|Sinkronisasi hasomalan lang tersedia
+start_failed|Lang boi mamungkah hasomalan.
+stats_trend_keyboard|Manggunahon ←/→ bani titik pakon ↑/↓ bani pangukuran.
+default_reading_name|Basa
+default_walking_name|Mardalan
+default_water_name|Minum bah
+default_stretching_name|Regang
+resize_habit_column|Mangubah ukuran kolom hasomalan

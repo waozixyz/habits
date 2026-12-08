@@ -1,0 +1,314 @@
+guide_title|Panduan .
+back_button|Mulihken
+next_button|Selanjutna
+done_button|Enggo dung .
+overview_title|Keterangen .
+today_label|Sendah .
+shop_title|Toko .
+add_habit|Tambahken kebiasan .
+name_label|Gelar .
+diff_easy|Gampang .
+diff_medium|Sedang .
+diff_hard|Keras .
+diff_very_hard|Memang seh kal beratna .
+kind_count|Hitungen .
+kind_yes_no|Enggo ntah lang .
+goal_label|Mehuli adi .
+goal_invalid|Masukken sada tujun si sah. Gunaken jam:menit guna waktu ras gedangna.
+streak_label|Garis
+last_30_days|30 wari si terakhir .
+deactivate_button|Nonaktifken .
+activate_button|Aktifken .
+rewards_title|Upah .
+price_label|Erga .
+buy_button|Tukur .
+claim_button|Klaim .
+claimed_label|Iklaim .
+kind_label|Mehuli
+add_button|Tambahken .
+language_label|Bahasa .
+cancel_button|Batalken .
+clear_button|Jelas .
+close_button|Tutup .
+delete_button|Hapus .
+discard_button|Buanglah .
+exercise_astral_projection|Proyeksi Bintang .
+exercise_meditation|Renungken .
+exercise_patterns|Pola Pernafasen .
+exercise_sun_salutation|Salam Matahari
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof ​​Ernafas .
+exercise_workout|Latihen 7 Menit .
+answer_as|Jabap bagi .
+answer_no|Labo .
+answer_number|Angka 1.1.
+answer_text|Teks .
+answer_time|Waktu .
+answer_yes|Enggo .
+answer_yes_no|Enggo ntah lang .
+change_coins|Koin: %s » %s
+change_color|Warna si enggo berubah .
+change_created|Ijadiken .
+change_deleted|Ihapus .
+change_description|Keterangan si enggo iubah .
+change_difficulty|Kesuliten: %s » %s .
+change_icon|Ikon si enggo iubah .
+change_name|Iganti gelarna: %s » %s
+change_paused|Ijedaken .
+change_practices|Praktek si erkaiten iubah .
+change_question_added|Penungkunen si itambahken: %s
+change_question_answer|%s: jabap bagi %s » %s
+change_question_goal|%s: mehuli adi %s » %s
+change_question_removed|Penungkunen si itangtangi: %s
+change_question_words|Penungkunen si ibahan mulihi: %s » %s
+change_reminder|Persinget: %s » %s
+change_resumed|Ilanjutken .
+change_schedule|Jadwal si enggo iubah .
+change_span_goal|Rentang si mehuli sanga %s » %s .
+change_tracking|Pelacaken: %s » %s
+changes_title|Perubahen .
+coins_per_occurrence|Koin per kejadin .
+coins_signed_hint|Nilai negatif ngkurangi koin; 0 mereken sada pe.
+color_label|Warna .
+counter_mode|Modus penghitung .
+counter_target|Target tep-tep wari .
+create_button|Erbahan kebiasan .
+custom_coins|Koin adat .
+day_entries|Entri .
+day_fri|Jum.
+day_mon|Sen
+day_sat|Sabtu
+day_sun|Matawari .
+day_thu|Kamis .
+day_total_count_suffix| / kerinana %d
+day_tue|Selasa .
+day_wed|Rabu 1.1.
+default_exercise_description|Selesaiken Latihen 7 Menit.
+default_exercise_name|Latihen 1.1.
+default_meditation_description|Sesi pernafasen ras meditasi.
+default_meditation_name|Renungken .
+default_name_format|Kebiasan %d
+default_yoga_description|Sesi latihen yoga.
+default_yoga_name|Yoga
+delete_habit_button|Hapus Kebiasan .
+delete_message|Hapusken nge kebiasan enda? Enda la banci ibalikken.
+delete_title|Hapus kebiasanndu?
+description_label|Keterangan (la perlu) .
+details_title|Rincian .
+difficulty_earns_easy|Ndatken 1⁄2 koin tep-tep wari kam ngelakokenca.
+difficulty_earns_hard|Ndatken 2 koin tep-tep wari kam ngelakokenca.
+difficulty_earns_medium|Ndatken 1 koin tep-tep wari kam ngelakokenca.
+difficulty_earns_very_hard|Ndatken 3 koin tep-tep wari kam ngelakokenca.
+difficulty_easy|Gampang .
+difficulty_hard|Keras .
+difficulty_label|Kesuliten .
+difficulty_medium|Sedang .
+difficulty_very_hard|Memang seh kal beratna .
+edit_title|Sunting Kebiasan .
+empty_title|La lit kebiasan si itepa .
+entry_add|Tambahken entri .
+every_day|Tep-tep wari .
+every_month|Tiap bulan .
+every_n_days|Tiap %d wari .
+every_n_months|Tiap %d bulan .
+every_n_weeks|Tiap %d minggu .
+every_n_years|Tiap %d tahun .
+every_week|Tiap minggu .
+every_year|Tiap tahun .
+focus_calendar|Kalender .
+focus_week|Minggu 1.1.
+formula_hint|Kebiasan e irencanaken i bas wari-wari si rumusna tuhu. Variabel : days, weeks, months, years (sejak jadwal enggo itetapken), weekday (Senin 1 seh Minggu 7), day, month, year, yearday, daysleft (tading ibas bulan) ras nth (si bage wari minggu ibas bulan). Si erdahin: + - * / %, = != < > <= >=, and, or, not. Contohna: days % 3 = 0.
+formula_invalid|Rumus enda la banci ioge.
+goal_above_average|I datas rata-rataku .
+goal_after|Kenca .
+goal_and|ras .
+goal_any|Kai pe .
+goal_at_least|Sitikna .
+goal_at_most|Paling lambat .
+goal_before|Ope denga .
+goal_below_average|I teruh rata-rataku .
+goal_between|Antara .
+goal_earlier_than_average|Lebih awal asangken rata-rataku .
+goal_later_than_average|Lambat asangken rata-rataku .
+icon_label|Ikon .
+keep_editing|Tetaplah isunting .
+habit_link_diary|Cataten i bas buku harian .
+link_practices|Tauten ku .
+link_practices_hint|Pilihlah kai si ncedai kebiasan enda: sada latihen si enggo dung, ntah sada wari si itulisndu i bas Buku Harian.
+linked_practices_title|Perbahanen si erkaiten .
+load_more_button|Muat si debanna .
+mixed_practice_label|Praktek si campuren .
+month_1|Januari %d
+month_10|Bulan Oktober %d
+month_11|Nopember %d
+month_12|Desember %d
+month_2|Bulan Pebruari %d
+month_3|Bulan Maret %d
+month_4|April %d
+month_5|Mei %d
+month_6|Bulan Juni %d
+month_7|Juli %d
+month_8|Agustus %d
+month_9|Buku September %d
+month_by_day|Ibas wari-wari .
+month_by_weekday|Ibas sada wari minggu .
+month_last_day|Wari terakhir bulan enda .
+month_name_1|januari
+month_name_10|2019 Oktober.
+month_name_11|Tanggal Nopember 2019.
+month_name_12|1 Desember 2019.
+month_name_2|Pebruari 2019.
+month_name_3|Maret
+month_name_4|April
+month_name_5|Mei 2019.
+month_name_6|Juni 2019.
+month_name_7|Juli
+month_name_8|Agustus
+month_name_9|September
+name_duplicate|Gelar enda enggo ipake.
+name_required|Masukken sada gelar kebiasan.
+new_button|+ Kebiasan si Mbaru .
+new_title|Kebiasan si Mbaru .
+question_add|Tambahken penungkunen .
+question_placeholder|Sada penungkunen, umpamana. Ndigan nge mulai aku man?
+questions_label|Nungkun adi enggo dung .
+reminder_label|Ingetken aku i bas .
+reminder_off|Lanai lit
+reminder_title|Waktu guna sada kebiasan .
+repeat_formula|Rumus 1.1.
+repeat_none|La lit wari si itetapken .
+routine_title|Jadwal & peringet-ingeten .
+schedule_custom|Adat .
+session_total_count|Jumlah si lit %d
+shop_add_button|Tambahken .
+shop_add_title|Tambahken upah .
+shop_balance_label|koin si man belanjaken .
+shop_borrow_label|Pinjam seh ku .
+shop_buy_button|Tukur .
+shop_buy_left|Koin si tading kenca si e: %s
+shop_buy_title|Tukur upah enda?
+shop_daily_claim|Klaim +%s
+shop_daily_claimed|Iklaim i bas wari enda. Rehlah pagi mulihken.
+shop_daily_title|Upah tep-tep wari .
+shop_edit_title|Perubahen upah .
+shop_empty|La lit upah si lit. Tambahkenlah kai si ngena atendu janah berekenlah ergana.
+shop_name_placeholder|Sada hal si ngena atendu .
+shop_price_label|Erga .
+shop_rewards_title|Upahndu .
+shop_stats_empty|Tukurlah upah guna mulai sejarah pembelianndu.
+shop_stats_last|Si terakhir itukur: %s
+shop_stats_month|30 wari si terakhir .
+shop_stats_purchases|Pembelian .
+shop_stats_spent|Koin si enggo ibelanjaken .
+shop_stats_title|Statistik pembelian .
+shop_stats_week|7 wari si terakhir .
+shop_subtitle|Perlakukenlah dirindu alu sen logam si idatken kebiasanndu .
+span_end|Dungna .
+span_end_now|Dungna genduari .
+span_goal_any|Gedangna kai pe .
+span_goal_longer|Lebih ndekah asangken rata-rataku .
+span_goal_shorter|Singkatna asangken rata-rataku .
+span_mode|Ukuren mulai seh ku ujung .
+span_running|erdalan .
+span_start|Mulai .
+statistics_title|Statistik si lit i bas .
+stats_all_habits|Kerina kebiasan .
+stats_answered|Ijabap .
+stats_answers_title|Jabap, terakhir 30 wari .
+stats_average|Rata-rata .
+stats_best_hold|Pegang si mehulina .
+stats_best_streak|Garis si mehulina .
+stats_current_streak|Garis si genduari .
+stats_daily_completions|Penyelesaian tep-tep wari .
+stats_day_plural|%d wari
+stats_day_singular|%d wari
+stats_ended|Enggo dung .
+stats_last_30_days|30 wari si terakhir .
+stats_longest|Si gedangna .
+stats_metric_trends|Ukuren, tahan 30 wari .
+stats_mood_average|Rata-rata suasana hati .
+stats_mood_checkins|Si enggo ibahan .
+stats_mood_title|Suasana hati kenca latihen .
+stats_no_rounds_month|La lit putaren i bas bulan si terakhir .
+stats_no_rounds_week|La lit putaren i bas minggu si terakhir .
+stats_on_target|I bas sasaran .
+stats_point_off_target|la lit sasaranna: %s
+stats_point_on_target|i bas sasaran: %s
+stats_practice_time|Waktu latihen .
+stats_spans_title|Rentang, terakhir 30 wari .
+stats_started|Ibenaken .
+stats_time_range|Si pemena - si terbaru .
+stats_total|Kerina
+stats_total_hold|Total si ipegang .
+stats_weekday_pattern|Pola wari minggu .
+stats_wim_hof_hold_rounds|Wim Hof erbahan putaren .
+tracking_check|Tandai wari .
+tracking_count|Hitunglah seh ku %d
+tracking_hint|Praktek ras hitungen si erkaiten .
+tracking_span|Mulai seh ku ujung .
+tracking_title|Pilihen pelacaken
+unit_hours|h
+unit_minutes|m
+unsaved_message|Simpan perubahenndu ku kebiasan enda ope denga lawes?
+unsaved_title|Perubahen si la isimpan .
+week_fifth|Si pelimaken .
+week_first|Si pemena .
+week_fourth|Si peempatken .
+week_last|Si terakhir .
+week_of_month_label|Minggu bulan .
+week_second|Si peduaken .
+week_third|Si peteluken .
+deactivated_hint|Seret sada kebiasan ku jenda gelah la aktif, ntah pe ku datas ku bas kebiasanndu gelah aktif mulihi.
+done_count_label|%d / %d kebiasan si ilakoken .
+guide_coins|Tep-tep kebiasan si idungindu ndatken sen logam, janah si mesera ndatken sen si lebih. Ketuk toko e guna nggunakenca guna hadiah si ipilihndu sendiri!
+guide_meditation_edit|I bas Edit, banci iubahndu gelar, ikon, warna ras jadwal, praktek-praktek link, ras milih kai si man lacakken: sada hitungen, rentang i bas awal nari seh ku ujung, ntah pe penungkunen.
+guide_meditation_session_data|Kenca dung sada praktek si erkaiten, warina ngisi alu sendirina. Ketuk sada wari si dem katawari pe guna ngidah sesi ras jabapenna.
+guide_meditation_statistics|Statistik ncidahken kuga kam ertumbuh: garis-garisndu, 30 wari terakhirndu, ras kai si itambahken jawapenndu, rentang ras praktekndu.
+guide_meditation_views|Enda me si mbuka sejarah kebiasan e, minggu ku minggu ntah pe sebage kalender, emaka banci idahndu mulihi ras isindu wari kai pe.
+guide_overview_grid|Tiap lingkaran eme sada wari. Ketuk guna mereksa wari libur, ntah pe guna ngitung, njabap penungkunen, ntah pe mulai ras ndungi sada rentang waktu. Ketuk sada kebiasan guna meteh terbuen, ntah pe seret guna ngurussa mulihi ntah pe pindahken ku La Aktif.
+guide_overview_progress|I jenda kuhitung kebiasan-kebiasan sendah ras piga-piga si enggo ilakokenndu. Tontonlah bar e dem sanga kam lawes!
+inactive_section|Kebiasan si la aktif (%d) .
+shop_button|Toko .
+today|Sendah .
+no_sessions|La lit sesi .
+practice_home_repetitions|%d ulangen
+profile_progress_title|Dahi
+results_metric_seconds|%d
+results_rounds|%d putaren
+review_count|Hitungen .
+reward_icon_bubble_tea|Teh gelembung .
+reward_icon_candle|Lilin spa .
+reward_icon_chocolate|Coklat si lit i bas .
+stats_hourly_title|Kegiaten menurut jam .
+stats_hourly_empty|La lit waktu lokal si icatat i bas 30 wari terakhir.
+reward_icon_coffee|Kopi / kafein .
+reward_icon_energy_drink|Minuman energi
+reward_icon_soda|Soda
+round_number_label|Bulat %d .
+save_button|Simpan .
+session_count_plural|%d sidang
+session_count_singular|%d sesi
+session_resize_button|Ubah ukurenna .
+skip_button|Lewati
+statistics_day_offset_label|%dd
+statistics_now_label|Gundari
+sun_salutation_seconds_per_breath|%d s / napas .
+tab_habits|Kebiasan .
+toggle_off|MATI
+toggle_on|SI LIAT .
+results_write_failed|La banci isimpan perubahen. Tolong cubakenndu mulihi.
+links_unavailable|Kegiaten si erkaiten la lit .
+records_unavailable|Cataten kebiasan la lit .
+practice_start_button|Mulai Latihen .
+tutorial_step_progress|Langkah %d ibas %d nari.
+entity_profile|Profil badan .
+entity_unavailable|Entitas si la lit.
+entity_open_failed|La banci ibuka profil Entitas.
+sync_unavailable|Sinkronisasi kebiasan la lit .
+start_failed|La banci mulai Kebiasan.
+stats_trend_keyboard|Gunaken ←/→ guna titik ras ↑/↓ guna ukuren.
+default_reading_name|Baca .
+default_walking_name|Erdalan .
+default_water_name|Inem lau .
+default_stretching_name|Peregangen .
+resize_habit_column|Ubah ukuren kolom kebiasan .

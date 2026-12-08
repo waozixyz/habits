@@ -1,0 +1,314 @@
+guide_title|Ръководство
+back_button|Назад
+next_button|Напред
+done_button|Готово
+overview_title|Преглед
+today_label|днес
+shop_title|Магазин
+add_habit|Добавете навик
+name_label|Име
+diff_easy|Лесно
+diff_medium|Среден
+diff_hard|Трудно
+diff_very_hard|Много трудно
+kind_count|Граф
+kind_yes_no|Да или не
+goal_label|Добре, когато
+goal_invalid|Въведете валидна цел. Използвайте часове: минути за времена и дължини.
+streak_label|Ивица
+last_30_days|Последните 30 дни
+deactivate_button|Деактивиране
+activate_button|Активиране
+rewards_title|Награди
+price_label|Цена
+buy_button|Купете
+claim_button|Искова молба
+claimed_label|Твърди се
+kind_label|Вид
+add_button|Доп
+language_label|Език
+cancel_button|Отмяна
+clear_button|Ясно
+close_button|Затваряне
+delete_button|Заличаване
+discard_button|Изхвърлете
+exercise_astral_projection|Астрална проекция
+exercise_meditation|Медитация
+exercise_patterns|Модели на дишане
+exercise_sun_salutation|Поздрав към слънцето
+exercise_tai_chi|Тай Чи
+exercise_wim_hof|Дишане на Вим Хоф
+exercise_workout|7-минутна тренировка
+answer_as|Отговор като
+answer_no|бр
+answer_number|Номер
+answer_text|Текст
+answer_time|Време
+answer_yes|Да
+answer_yes_no|Да или не
+change_coins|Монети: %s » %s
+change_color|Цветът е променен
+change_created|Създаден
+change_deleted|Заличен
+change_description|Описанието е променено
+change_difficulty|Трудност: %s » %s
+change_icon|Иконата е променена
+change_name|Преименуван: %s » %s
+change_paused|Пауза
+change_practices|Променени свързани практики
+change_question_added|Добавен въпрос: %s
+change_question_answer|%s: отговорете като %s » %s
+change_question_goal|%s: добре, когато %s » %s
+change_question_removed|Въпросът е премахнат: %s
+change_question_words|Въпросът е преформулиран: %s » %s
+change_reminder|Напомняне: %s » %s
+change_resumed|Възобновен
+change_schedule|Графикът е променен
+change_span_goal|Обхвати са добри, когато %s » %s
+change_tracking|Проследяване: %s » %s
+changes_title|Промени
+coins_per_occurrence|Монети на събитие
+coins_signed_hint|Отрицателните стойности приспадат монети; 0 не дава нищо.
+color_label|Цвят
+counter_mode|Режим на брояча
+counter_target|Дневна цел
+create_button|Създайте навик
+custom_coins|Персонализирани монети
+day_entries|Вписвания
+day_fri|Пет
+day_mon|пн
+day_sat|сб
+day_sun|Нед
+day_thu|чт
+day_total_count_suffix| / общо %d
+day_tue|вт
+day_wed|ср
+default_exercise_description|Завършете 7-минутната тренировка.
+default_exercise_name|Упражнение
+default_meditation_description|Сесии за дишане и медитация.
+default_meditation_name|Медитация
+default_name_format|Навик %d
+default_yoga_description|Йога практики.
+default_yoga_name|Йога
+delete_habit_button|Изтриване на навик
+delete_message|Да се изтрие ли този навик? Това не може да бъде отменено.
+delete_title|Изтриване на навик?
+description_label|Описание (по избор)
+details_title|Подробности
+difficulty_earns_easy|Печели ½ монета всеки ден, в който го правите.
+difficulty_earns_hard|Печели 2 монети всеки ден, когато го направите.
+difficulty_earns_medium|Печели 1 монета всеки ден, в който го правите.
+difficulty_earns_very_hard|Печели 3 монети всеки ден, в който го правите.
+difficulty_easy|Лесно
+difficulty_hard|Трудно
+difficulty_label|Трудност
+difficulty_medium|Среден
+difficulty_very_hard|Много трудно
+edit_title|Редактиране на навик
+empty_title|Няма създадени навици
+entry_add|Добавете запис
+every_day|Всеки ден
+every_month|Всеки месец
+every_n_days|На всеки %d дни
+every_n_months|На всеки %d месеца
+every_n_weeks|На всеки %d седмици
+every_n_years|На всеки %d години
+every_week|Всяка седмица
+every_year|Всяка година
+focus_calendar|Календар
+focus_week|Седмица
+formula_hint|Навикът се планира в дните, в които формулата е вярна. Променливи: days, weeks, months, years (тъй като графикът е зададен), weekday (понеделник 1 до неделя 7), day, month, year, yearday, daysleft (остава в месеца) и nth (който делничен ден от месеца). Оператори: + - * / %, = != < > <= >=, and, or, not. Пример: days % 3 = 0.
+formula_invalid|Тази формула не може да бъде прочетена.
+goal_above_average|Над моето средно ниво
+goal_after|След
+goal_and|и
+goal_any|Всеки
+goal_at_least|Най-малко
+goal_at_most|Най-много
+goal_before|Преди
+goal_below_average|Под средното ми
+goal_between|Между
+goal_earlier_than_average|По-рано от средната ми стойност
+goal_later_than_average|По-късно от моята средна стойност
+icon_label|Икона
+keep_editing|Продължете да редактирате
+habit_link_diary|Запис в дневник
+link_practices|Връзка към
+link_practices_hint|Изберете какво отмята този навик: завършена практика или ден, който записвате в дневника.
+linked_practices_title|Свързани практики
+load_more_button|Заредете още
+mixed_practice_label|Смесена практика
+month_1|януари %d
+month_10|октомври %d
+month_11|ноември %d
+month_12|декември %d
+month_2|февруари %d
+month_3|март %d
+month_4|април %d
+month_5|май %d
+month_6|юни %d
+month_7|юли %d
+month_8|август %d
+month_9|септември %d
+month_by_day|В дните
+month_by_weekday|В делничен ден
+month_last_day|Последен ден от месеца
+month_name_1|януари
+month_name_10|октомври
+month_name_11|ноември
+month_name_12|декември
+month_name_2|февруари
+month_name_3|март
+month_name_4|април
+month_name_5|Май
+month_name_6|юни
+month_name_7|юли
+month_name_8|август
+month_name_9|септември
+name_duplicate|Това име вече се използва.
+name_required|Въведете име на навик.
+new_button|+ Нов навик
+new_title|Нов навик
+question_add|Добавете въпрос
+question_placeholder|Въпрос, напр. Кога започнах да ям?
+questions_label|Попитайте, когато сте готови
+reminder_label|Напомни ми на
+reminder_off|Изкл
+reminder_title|Време за навик
+repeat_formula|Формула
+repeat_none|Без определени дни
+routine_title|График и напомняне
+schedule_custom|Обичай
+session_total_count|Общ брой %d
+shop_add_button|Доп
+shop_add_title|Добавяне на награда
+shop_balance_label|монети за харчене
+shop_borrow_label|Заемете до
+shop_buy_button|Купете
+shop_buy_left|Останали след това монети: %s
+shop_buy_title|Купете тази награда?
+shop_daily_claim|Претенция +%s
+shop_daily_claimed|Заявено днес. Ела пак утре.
+shop_daily_title|Дневна награда
+shop_edit_title|Промяна на наградата
+shop_empty|Все още няма награди. Добавете нещо, което харесвате, и му дайте цена.
+shop_name_placeholder|Нещо, което ви харесва
+shop_price_label|Цена
+shop_rewards_title|Вашите награди
+shop_stats_empty|Купете награда, за да започнете историята на покупките си.
+shop_stats_last|Последно купен: %s
+shop_stats_month|Последните 30 дни
+shop_stats_purchases|Покупки
+shop_stats_spent|Изразходвани монети
+shop_stats_title|Статистика на покупките
+shop_stats_week|Последните 7 дни
+shop_subtitle|Поглезете се с монетите, които вашите навици печелят
+span_end|Край
+span_end_now|Край сега
+span_goal_any|Всякаква дължина
+span_goal_longer|По-дълъг от средния ми
+span_goal_shorter|По-къс от средния ми
+span_mode|Измерете началото до края
+span_running|тече
+span_start|Начало
+statistics_title|Статистика
+stats_all_habits|Всички навици
+stats_answered|Отговорено
+stats_answers_title|Отговори, последните 30 дни
+stats_average|Средно
+stats_best_hold|Най-добро задържане
+stats_best_streak|Най-добра серия
+stats_current_streak|Текуща поредица
+stats_daily_completions|Ежедневни завършвания
+stats_day_plural|%d дни
+stats_day_singular|%d ден
+stats_ended|Приключи
+stats_last_30_days|Последните 30 дни
+stats_longest|Най-дълъг
+stats_metric_trends|Измервания, последните 30 дни
+stats_mood_average|Средно настроение
+stats_mood_checkins|Чекиране
+stats_mood_title|Настроение след тренировка
+stats_no_rounds_month|Няма кръгове през последния месец
+stats_no_rounds_week|Няма кръгове през последната седмица
+stats_on_target|В целта
+stats_point_off_target|извън целта: %s
+stats_point_on_target|към целта: %s
+stats_practice_time|Време за практика
+stats_spans_title|Обхвати, последните 30 дни
+stats_started|Започнато
+stats_time_range|Най-ранен - най-късен
+stats_total|Общо
+stats_total_hold|Общо задържане
+stats_weekday_pattern|Делничен модел
+stats_wim_hof_hold_rounds|Вим Хоф държи рундове
+tracking_check|Маркирайте деня
+tracking_count|Брой до %d
+tracking_hint|Свързани практики и точки
+tracking_span|От началото до края
+tracking_title|Опции за проследяване
+unit_hours|з
+unit_minutes|м
+unsaved_message|Запазване на вашите промени в този навик, преди да напуснете?
+unsaved_title|Незапазени промени
+week_fifth|Пето
+week_first|Първо
+week_fourth|Четвърто
+week_last|Последно
+week_of_month_label|Седмица от месеца
+week_second|Второ
+week_third|Трето
+deactivated_hint|Плъзнете навик тук, за да го направите неактивен, или нагоре във вашите навици, за да го направите отново активен.
+done_count_label|%d / %d готови навици
+guide_coins|Всеки навик, който завършите, ви печели монети, а по-трудните печелят повече. Докоснете магазина, за да ги похарчите за награди, които избирате сами!
+guide_meditation_edit|В Редактиране можете да промените името, иконата, цвета и графика, практиките за връзка и да изберете какво да проследявате: брой, интервал от началото до края или въпроси.
+guide_meditation_session_data|Когато завършите свързана практика, нейният ден се запълва сам. Докоснете попълнен ден по всяко време, за да видите неговите сесии и отговори.
+guide_meditation_statistics|Статистиката показва как растете: вашите поредици, последните ви 30 дни и какво добавят вашите отговори, диапазони и практики.
+guide_meditation_views|Това отваря историята на навика, седмица по седмица или като календар, така че можете да погледнете назад и да попълните всеки ден.
+guide_overview_grid|Всеки кръг е ден. Докоснете го, за да проверите почивния ден или да броите, да отговорите на въпроси или да започнете и завършите период. Докоснете навик за повече или го плъзнете, за да го пренаредите или да го преместите в Неактивен.
+guide_overview_progress|Тук отчитам днешните навици и колко сте направили. Гледайте как барът се пълни, докато вървите!
+inactive_section|Неактивни навици (%d)
+shop_button|Магазин
+today|днес
+no_sessions|Без сесии
+practice_home_repetitions|%d повторения
+profile_progress_title|Дейност
+results_metric_seconds|%ds
+results_rounds|%d кръгове
+review_count|Граф
+reward_icon_bubble_tea|Чай с балончета
+reward_icon_candle|Спа свещ
+reward_icon_chocolate|Шоколадово блокче
+stats_hourly_title|Дейност по часове
+stats_hourly_empty|Няма записани местни времена през последните 30 дни.
+reward_icon_coffee|Кафе / кофеин
+reward_icon_energy_drink|Енергийна напитка
+reward_icon_soda|Сода
+round_number_label|кръг %d
+save_button|Запазване
+session_count_plural|%d сесии
+session_count_singular|%d сесия
+session_resize_button|Преоразмеряване
+skip_button|Пропускане
+statistics_day_offset_label|%dd
+statistics_now_label|Сега
+sun_salutation_seconds_per_breath|%d s / дъх
+tab_habits|Навици
+toggle_off|ИЗКЛ
+toggle_on|НА
+results_write_failed|Не можах да запазя промените. Моля, опитайте отново.
+links_unavailable|Свързаните дейности не са налични
+records_unavailable|Записите на навиците не са достъпни
+practice_start_button|Започнете упражнение
+tutorial_step_progress|Стъпка %d от %d
+entity_profile|Профил на субекта
+entity_unavailable|Обектът не е наличен.
+entity_open_failed|Не може да се отвори профилът на обекта.
+sync_unavailable|Синхронизирането на навиците не е налично
+start_failed|Не можах да стартирам Навици.
+stats_trend_keyboard|Използвайте ←/→ за точки и ↑/↓ за измервания.
+default_reading_name|Прочетете
+default_walking_name|Разходка
+default_water_name|Пийте вода
+default_stretching_name|Разтягане
+resize_habit_column|Преоразмеряване на колона с навици

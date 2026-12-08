@@ -1,0 +1,314 @@
+guide_title|Guida
+back_button|Derê
+next_button|Avanti
+done_button|Fæto
+overview_title|Panoramica
+today_label|Oua
+shop_title|Negoçio
+add_habit|Azzonta l'abitudine
+name_label|Nomme
+diff_easy|Façile .
+diff_medium|Medio
+diff_hard|Duro
+diff_very_hard|Ben ben duro .
+kind_count|Conto
+kind_yes_no|Sì ò no .
+goal_label|Bon quande .
+goal_invalid|Inserî un obiettivo valido. Utilizzâ e oe:menuti pe-i tempi e e duæ.
+streak_label|Striscia
+last_30_days|Urtimi 30 giorni
+deactivate_button|Desattiva
+activate_button|Attiva
+rewards_title|Recompense
+price_label|Prexo
+buy_button|Accattâ
+claim_button|Reclamaçion
+claimed_label|Revendicou
+kind_label|Tipo
+add_button|Azzonta
+language_label|Lengua
+cancel_button|Annulla
+clear_button|Ciæo
+close_button|Serrâ
+delete_button|Cancellâ
+discard_button|Descartâ
+exercise_astral_projection|Proieçion astrale
+exercise_meditation|Meditaçion
+exercise_patterns|Modelli de respiraçion
+exercise_sun_salutation|Saluto do Sô
+exercise_tai_chi|Tai chi
+exercise_wim_hof|Respiaçion de Wim Hof
+exercise_workout|Allenamento de 7 menuti
+answer_as|Responde comme .
+answer_no|No
+answer_number|Numero 1.
+answer_text|Testo
+answer_time|Tempo
+answer_yes|Sì
+answer_yes_no|Sì ò no .
+change_coins|Monæe: %s » %s
+change_color|Colore cangiou
+change_created|Creou
+change_deleted|Cancellou
+change_description|Descriçion cangiâ
+change_difficulty|Difficoltæ: %s » %s
+change_icon|Icòna cangiâ
+change_name|Cangiou de nomme: %s » %s
+change_paused|In pausa
+change_practices|E prattiche ligæ son stæte cangiæ
+change_question_added|Domanda azzonta: %s
+change_question_answer|%s: responde comme %s » %s
+change_question_goal|%s: bon quande %s » %s
+change_question_removed|Domanda remota: %s
+change_question_words|Domanda reformulâ: %s » %s
+change_reminder|Rappello: %s » %s
+change_resumed|Repiggiou
+change_schedule|Orario cangiou
+change_span_goal|Span ben quande %s » %s
+change_tracking|Tracciamento: %s » %s
+changes_title|Cangiamenti
+coins_per_occurrence|Monæe pe occorrensa
+coins_signed_hint|I valoî negativi deduxan e monæe; 0 o no dà nisciun.
+color_label|Colore
+counter_mode|Modo contatô
+counter_target|Obiettivo giornaliero
+create_button|Creâ l'abitudine
+custom_coins|Monæe personalizzæ
+day_entries|Intræ
+day_fri|Ven
+day_mon|Lun
+day_sat|Sab.
+day_sun|Sô
+day_thu|Giovedì
+day_total_count_suffix| / totale %d
+day_tue|Mar
+day_wed|Merc
+default_exercise_description|Completâ l’Allenamento de 7 Menuti.
+default_exercise_name|Exerçiçio
+default_meditation_description|Seçioin de respio e de meditaçion.
+default_meditation_name|Meditaçion
+default_name_format|Abitudine %d
+default_yoga_description|Seçioin de prattica do yoga.
+default_yoga_name|Yoga
+delete_habit_button|Cancellâ l'abitudine
+delete_message|Cancellâ st'abitudine? Sto fæto o no peu ëse desfæto.
+delete_title|Cancellâ l’abitudine?
+description_label|Descriçion (facoltäia)
+details_title|Dettaggi
+difficulty_earns_easy|Guägna 1⁄2 monæa ògni giorno ch'o ô fa.
+difficulty_earns_hard|Guägna 2 monæe ògni giorno che o fa.
+difficulty_earns_medium|Guägna 1 monæa ògni giorno ch'o ô fa.
+difficulty_earns_very_hard|Guägna 3 monæe ògni giorno che o fa.
+difficulty_easy|Façile .
+difficulty_hard|Duro
+difficulty_label|Difficoltæ
+difficulty_medium|Medio
+difficulty_very_hard|Ben ben duro .
+edit_title|Modificâ l'abitudine
+empty_title|Nisciuña abitudini creâ
+entry_add|Azzonta de l'entrâ
+every_day|Tutti i giorni .
+every_month|Ògni meise .
+every_n_days|Ògni %d giorno
+every_n_months|Ògni %d meixi
+every_n_weeks|Ògni %d settemañe
+every_n_years|Ògni %d anni
+every_week|Ògni settemaña .
+every_year|Ògni anno .
+focus_calendar|Lunäio
+focus_week|Settemaña
+formula_hint|L’abitudine a l’é progettâ inti giorni donde a formola a l’é vea. Variabile: days, weeks, months, years (da-o momento che l'oräio o l'é stæto fissou), weekday (da-o lunedi 1 a-a domenega 7), day, month, year, yearday, daysleft (arresto into mê) e nth (che l'é quello giorno da settemaña into mê). Operatoî: + - * / %, = != < > <= >=, and, or, not. Exempio: days % 3 = 0.
+formula_invalid|Sta formola a no peu ëse lezzua.
+goal_above_average|Sorve a mæ media .
+goal_after|Dòppo
+goal_and|e
+goal_any|Quarche
+goal_at_least|Almeno
+goal_at_most|Al mascimo
+goal_before|Avanti de .
+goal_below_average|Sotta a mæ media .
+goal_between|Tra
+goal_earlier_than_average|Primma da mæ media .
+goal_later_than_average|Ciù tardi che a mæ media
+icon_label|Icòna
+keep_editing|Continuâ à modificâ
+habit_link_diary|Entrata do diäio
+link_practices|Collegamento a
+link_practices_hint|Scegli cöse o controlla st'andio: unna prattica finia, ò un giorno che scrive into Diäio.
+linked_practices_title|Prattiche ligæ
+load_more_button|Carregâ de ciù
+mixed_practice_label|Prattica mesccia
+month_1|Zenâ %d
+month_10|Ottobre %d
+month_11|Novembre %d
+month_12|Dexembre %d
+month_2|de frevâ %d
+month_3|Marzo %d
+month_4|d'arvî %d
+month_5|Mazzo %d
+month_6|Zugno %d
+month_7|Luggio %d
+month_8|Agosto %d
+month_9|Settembre %d
+month_by_day|In scî giorni .
+month_by_weekday|In sce un giorno da settemaña
+month_last_day|Urtimo giorno do mê .
+month_name_1|Zenâ
+month_name_10|d'ötovie
+month_name_11|Novembre
+month_name_12|Dexembre
+month_name_2|2019 de frevâ
+month_name_3|Marzo
+month_name_4|d'arvî
+month_name_5|de mazzo
+month_name_6|Zugno
+month_name_7|2019 de luggio.
+month_name_8|d'agosto
+month_name_9|de settembre
+name_duplicate|Sto nomme o l'é za in deuvia.
+name_required|Inserî un nomme d’abitudine.
+new_button|+ Neuva abitudine
+new_title|Neuva abitudine
+question_add|Azzonta domanda
+question_placeholder|Unna domanda, p.e. Quande ò comensou à mangiâ?
+questions_label|Domanda quande l'é fæto
+reminder_label|Regordâme a-o
+reminder_off|Spento
+reminder_title|Tempo pe unn'andio
+repeat_formula|Formola
+repeat_none|Nisciun giorno fissou
+routine_title|Programma & rappòrto
+schedule_custom|Personalizzâ
+session_total_count|Conto totale %d
+shop_add_button|Azzonta
+shop_add_title|Azzonta unna recompensa
+shop_balance_label|monæe da spendi
+shop_borrow_label|Prestiâ fin a-o 100.000.
+shop_buy_button|Accattâ
+shop_buy_left|Monæe lasciæ dòppo: %s
+shop_buy_title|Comprâ sta recompensa?
+shop_daily_claim|Revendicaçion +%s
+shop_daily_claimed|Revendicou ancheu. Torna doman.
+shop_daily_title|Recompensa giornaliera
+shop_edit_title|Recompensa de cangiamento
+shop_empty|Nisciuña recompensa ancon. Azzonta quarcösa che ti piaxe e ghe dai un prexo.
+shop_name_placeholder|Quarcösa che ti piaxe .
+shop_price_label|Prexo
+shop_rewards_title|E vòstre compense .
+shop_stats_empty|Accattâ unna recompensa pe comensâ a vòstra stöia d'accattâ.
+shop_stats_last|Urtimo accattou: %s
+shop_stats_month|Urtimi 30 giorni
+shop_stats_purchases|Acquisti
+shop_stats_spent|Monæe speise
+shop_stats_title|Statistiche d'accattâ
+shop_stats_week|Urtimi 7 giorni
+shop_subtitle|Trattate vosciæ mæximi co-e monæe che e vòstre abitudini guägnan
+span_end|Fin
+span_end_now|Finî oua
+span_goal_any|Quæ se segge longhixe
+span_goal_longer|Ciù longa che a mæ media
+span_goal_shorter|Ciù curto da mæ media
+span_mode|Mesua da-o comenso a-a fin
+span_running|in corsa
+span_start|Commenso
+statistics_title|Statistica
+stats_all_habits|Tutte e abitudini .
+stats_answered|Respòsto
+stats_answers_title|Resposte, urtimi 30 giorni
+stats_average|Media
+stats_best_hold|Megio tegnî
+stats_best_streak|Megio striscia
+stats_current_streak|Striscia de corrente
+stats_daily_completions|Completaçioin giornaliere
+stats_day_plural|%d giorni
+stats_day_singular|%d giorno
+stats_ended|Finio
+stats_last_30_days|Urtimi 30 giorni
+stats_longest|O ciù longo
+stats_metric_trends|Mesue, duâ 30 giorni
+stats_mood_average|Stato d'animo medio
+stats_mood_checkins|Arriveggi
+stats_mood_title|Stato d'anime dòppo a prattica
+stats_no_rounds_month|Nisciun giogo inte l'urtimo mê
+stats_no_rounds_week|Nisciun giogo inte l'urtima settemaña
+stats_on_target|In sciô bersalio
+stats_point_off_target|feua de destinaçion: %s
+stats_point_on_target|in sciô bersalio: %s
+stats_practice_time|Tempo de prattica
+stats_spans_title|Span, urtime 30 giorni
+stats_started|Commensou
+stats_time_range|Ciù antigo - urtimo
+stats_total|Insemme
+stats_total_hold|Detençion totale
+stats_weekday_pattern|Modello pe-i giorni da settemaña
+stats_wim_hof_hold_rounds|O Wim Hof o tegnî i rondi
+tracking_check|Marca o giorno .
+tracking_count|Contâ fin à %d
+tracking_hint|Prattiche e conti ligæ
+tracking_span|Da-o comenso a-a fin
+tracking_title|Opçioin de tracciamento
+unit_hours|h
+unit_minutes|m
+unsaved_message|Salvâ i cangiamenti à st'abitudine avanti de anâsene?
+unsaved_title|Cangiamenti no sarvæ
+week_fifth|Quinto
+week_first|Primma
+week_fourth|Quarto
+week_last|Urtimo
+week_of_month_label|Settemaña do mê .
+week_second|Segondo
+week_third|Terso
+deactivated_hint|Trascinâ unn'andio chì pe rendelo inattivo, ò in çimma inte vòstre abitudini pe rendelo torna attivo.
+done_count_label|%d / %d abitudini fæte
+guide_coins|Ògni abitudine ch’o completa o t’accapita de monæe, e quelle ciù due guägnan de ciù. Tocca a buttega pe spendile in scê compense che ti çerni ti mæximo!
+guide_meditation_edit|Inte Modificâ, peu cangiâ o nomme, l'icoña, o cô e l'oräio, e prattiche de collegamento e çerne cöse tracciâ: un conteggio, unna span da-o comenso a-a fin ò de domande.
+guide_meditation_session_data|Quande se finisce unna prattica ligâ, o seu giorno o s’impie da solo. Tocca un giorno pin quæ se segge momento pe vedde e seu seçioin e e respòste.
+guide_meditation_statistics|E statistiche mostran comme ti cresce: e vòstre strie, i vòstri urtimi 30 giorni, e cöse s'azzonzan e vòstre respòste, e vòstre spanteghe e e vòstre prattiche.
+guide_meditation_views|Sto chì o l'arve a stöia de l'abitudine, settemaña pe settemaña ò comme lunäio, coscì che ti peu ammiâ inderê e impie quæ se segge giorno.
+guide_overview_grid|Ògni çercio o l’é un giorno. Toccalo pe controllâ o giorno de feria, ò pe contâ, responde à de domande ò comensâ e terminâ un periodo. Tocca unn'andio pe de ciù, ò trascinâla pe ordinâla torna ò mesciâla in sce Inattivo.
+guide_overview_progress|Chì tegno o conto de abitudini d'ancheu e de quante n'æ fæto. Guarda che o bar o se impie comme ti va!
+inactive_section|Abitudini inattive (%d)
+shop_button|Negoçio
+today|Oua
+no_sessions|Nisciuña seçion
+practice_home_repetitions|%d repetiçioin
+profile_progress_title|Attivitæ
+results_metric_seconds|%ds
+results_rounds|%d rondi
+review_count|Conto
+reward_icon_bubble_tea|Tè à bolle
+reward_icon_candle|Candeia de spa
+reward_icon_chocolate|Barra de cioccolato
+stats_hourly_title|Attivitæ pe oe
+stats_hourly_empty|Nisciuña ora locale registrâ inti urtimi 30 giorni.
+reward_icon_coffee|Caffè / caffeiña .
+reward_icon_energy_drink|Bevanda energetica
+reward_icon_soda|Soda
+round_number_label|Tondo %d
+save_button|Salvâ
+session_count_plural|seçioin %d
+session_count_singular|sescion %d
+session_resize_button|Redimenscionâ
+skip_button|Saltâ
+statistics_day_offset_label|%dd
+statistics_now_label|Oua
+sun_salutation_seconds_per_breath|%d s / respio
+tab_habits|Abitudini
+toggle_off|SPENSA
+toggle_on|IN SCIÂ
+results_write_failed|No l'é stæto poscibile sarvâ i cangiamenti. Pe favô, provâ torna.
+links_unavailable|E attivitæ ligæ no son disponibile
+records_unavailable|I registri de abitudini no son à dispoxiçion
+practice_start_button|Commensâ a prattica
+tutorial_step_progress|Passo %d de %d
+entity_profile|Profilo de l'entitæ
+entity_unavailable|L'entitæ a no l'é disponibile.
+entity_open_failed|No l'é stæto poscibile arvî o profî de l'Entitæ.
+sync_unavailable|A scincronizzaçion de abitudini no disponibile
+start_failed|No l'é stæto poscibile comensâ Abitudini.
+stats_trend_keyboard|Utilizzâ ←/→ pe-i ponti e ↑/↓ pe-e mesue.
+default_reading_name|Leze
+default_walking_name|Camminâ
+default_water_name|Beive l'ægua .
+default_stretching_name|Stiâ
+resize_habit_column|Redimenscionâ a colònna de abitudini

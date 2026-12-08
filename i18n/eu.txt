@@ -1,0 +1,314 @@
+guide_title|Gida
+back_button|Atzera
+next_button|Hurrengoa
+done_button|Eginda
+overview_title|Ikuspegi orokorra
+today_label|Gaur
+shop_title|Denda
+add_habit|Gehitu ohitura
+name_label|Izena
+diff_easy|Erraza
+diff_medium|Ertaina
+diff_hard|Gogorra
+diff_very_hard|Oso gogorra
+kind_count|Kondea
+kind_yes_no|Bai ala ez
+goal_label|Ona noiz
+goal_invalid|Sartu baliozko helburu bat. Erabili orduak: minutuak denbora eta iraupenetarako.
+streak_label|Marra
+last_30_days|Azken 30 egunak
+deactivate_button|Desaktibatu
+activate_button|Aktibatu
+rewards_title|Sariak
+price_label|Prezioa
+buy_button|Erosi
+claim_button|Erreklamazioa
+claimed_label|Erreklamatua
+kind_label|Mota
+add_button|Gehitu
+language_label|Hizkuntza
+cancel_button|Utzi
+clear_button|Garbitu
+close_button|Itxi
+delete_button|Ezabatu
+discard_button|Baztertu
+exercise_astral_projection|Proiekzio astrala
+exercise_meditation|Meditazioa
+exercise_patterns|Arnasketa-ereduak
+exercise_sun_salutation|Eguzkiaren Agurra
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof Arnasa
+exercise_workout|7 minutuko entrenamendua
+answer_as|Erantzun gisa
+answer_no|Ez
+answer_number|Zenbakia
+answer_text|Testua
+answer_time|Denbora
+answer_yes|Bai
+answer_yes_no|Bai ala ez
+change_coins|Txanponak: %s » %s
+change_color|Kolorea aldatu da
+change_created|Sortua
+change_deleted|Ezabatua
+change_description|Deskribapena aldatu da
+change_difficulty|Zailtasuna: %s » %s
+change_icon|Ikonoa aldatu da
+change_name|Izena aldatua: %s » %s
+change_paused|Pausatuta
+change_practices|Lotutako praktikak aldatu dira
+change_question_added|Gehitutako galdera: %s
+change_question_answer|%s: erantzun %s » %s gisa
+change_question_goal|%s: ona denean %s » %s
+change_question_removed|Galdera kendu da: %s
+change_question_words|Galdera birformulatua: %s » %s
+change_reminder|Oroigarria: %s » %s
+change_resumed|Berrezarri
+change_schedule|Ordutegia aldatu da
+change_span_goal|Ondo zabaltzen da %s » %s denean
+change_tracking|Jarraipena: %s » %s
+changes_title|Aldaketak
+coins_per_occurrence|Txanponak agerraldi bakoitzeko
+coins_signed_hint|Balio negatiboek txanponak kentzen dituzte; 0k ez du ematen.
+color_label|Kolorea
+counter_mode|Kontagailu modua
+counter_target|Eguneko helburua
+create_button|Ohitura sortu
+custom_coins|Txanpon pertsonalizatuak
+day_entries|Sarrerak
+day_fri|ots
+day_mon|astelehena
+day_sat|Lar
+day_sun|Eguzkia
+day_thu|og
+day_total_count_suffix| / guztira %d
+day_tue|mar
+day_wed|az
+default_exercise_description|Osatu 7 minutuko entrenamendua.
+default_exercise_name|Ariketa
+default_meditation_description|Arnasketa eta meditazio saioak.
+default_meditation_name|Meditazioa
+default_name_format|Ohitura %d
+default_yoga_description|Yoga praktika saioak.
+default_yoga_name|Yoga
+delete_habit_button|Ezabatu ohitura
+delete_message|Ohitura hau ezabatu? Hau ezin da desegin.
+delete_title|Ohitura ezabatu?
+description_label|Deskribapena (aukerakoa)
+details_title|Xehetasunak
+difficulty_earns_easy|Txanpon ½ irabazten du egiten duzun egunero.
+difficulty_earns_hard|2 txanpon irabazten ditu egiten duzun egunero.
+difficulty_earns_medium|Txanpon 1 irabazten du egiten duzun egunero.
+difficulty_earns_very_hard|3 txanpon irabazten ditu egiten duzun egunero.
+difficulty_easy|Erraza
+difficulty_hard|Gogorra
+difficulty_label|Zailtasuna
+difficulty_medium|Ertaina
+difficulty_very_hard|Oso gogorra
+edit_title|Editatu ohitura
+empty_title|Ez da ohiturarik sortu
+entry_add|Gehitu sarrera
+every_day|Egunero
+every_month|Hilero
+every_n_days|%d egunez behin
+every_n_months|%d hilabetero
+every_n_weeks|%d astean behin
+every_n_years|%d urtean behin
+every_week|Astero
+every_year|Urtero
+focus_calendar|Egutegia
+focus_week|Astea
+formula_hint|Ohitura formula egia den egunetan planifikatzen da. Aldagaiak: days, weeks, months, years (egutegia ezarri zenetik), weekday (astelehena 1etik 7ra, igandea), day, month, year, yearday, daysleft (hilabetean geratzen da) eta nth (hala nola asteguna hilabetean). Eragileak: + - * / %, = != < > <= >=, and, or, not. Adibidea: days % 3 = 0.
+formula_invalid|Formula hau ezin da irakurri.
+goal_above_average|Nire batez bestekoaren gainetik
+goal_after|Ondoren
+goal_and|eta
+goal_any|Edozein
+goal_at_least|Gutxienez
+goal_at_most|Gehienez
+goal_before|Aurretik
+goal_below_average|Nire batez bestekoaren azpitik
+goal_between|Artean
+goal_earlier_than_average|Nire batez bestekoa baino lehenago
+goal_later_than_average|Nire batez bestekoa baino beranduago
+icon_label|Ikonoa
+keep_editing|Jarraitu editatzen
+habit_link_diary|Egunkariko sarrera
+link_practices|Esteka
+link_practices_hint|Aukeratu ohitura hori egiaztatzen duena: amaitutako praktika edo Egunkarian idazten duzun egun bat.
+linked_practices_title|Lotutako praktikak
+load_more_button|Gehiago kargatu
+mixed_practice_label|Praktika mistoa
+month_1|urtarrila %d
+month_10|Urria %d
+month_11|azaroa %d
+month_12|abendua %d
+month_2|otsaila %d
+month_3|martxoa %d
+month_4|apirila %d
+month_5|maiatza %d
+month_6|ekaina %d
+month_7|uztaila %d
+month_8|abuztua %d
+month_9|iraila %d
+month_by_day|Egunetan
+month_by_weekday|Lanegun batean
+month_last_day|Hileko azken eguna
+month_name_1|urtarrila
+month_name_10|Urria
+month_name_11|azaroa
+month_name_12|abendua
+month_name_2|otsaila
+month_name_3|martxoa
+month_name_4|apirila
+month_name_5|maiatza
+month_name_6|ekaina
+month_name_7|uztaila
+month_name_8|abuztua
+month_name_9|iraila
+name_duplicate|Izen hau dagoeneko erabiltzen da.
+name_required|Sartu ohitura-izen bat.
+new_button|+ Ohitura Berria
+new_title|Ohitura berria
+question_add|Gehitu galdera
+question_placeholder|Galdera bat, adibidez. Noiz hasi nintzen jaten?
+questions_label|Eginda dagoenean galdetu
+reminder_label|Gogoratu at
+reminder_off|Desaktibatuta
+reminder_title|Ohitura baten garaia
+repeat_formula|Formula
+repeat_none|Ez dago egun finkaturik
+routine_title|Ordutegia eta abisua
+schedule_custom|Ohitura
+session_total_count|Zenbaketa osoa %d
+shop_add_button|Gehitu
+shop_add_title|Gehitu sari bat
+shop_balance_label|gastatzeko txanponak
+shop_borrow_label|Maileguan hartu arte
+shop_buy_button|Erosi
+shop_buy_left|Gero utzitako txanponak: %s
+shop_buy_title|Sari hau erosi?
+shop_daily_claim|Erreklamazioa +%s
+shop_daily_claimed|Gaur erreklamatua. Itzuli bihar.
+shop_daily_title|Eguneko saria
+shop_edit_title|Aldatu saria
+shop_empty|Oraindik ez dago saririk. Gehitu gustatzen zaizun zerbait eta eman prezioa.
+shop_name_placeholder|Gozatzen duzun zerbait
+shop_price_label|Prezioa
+shop_rewards_title|Zure sariak
+shop_stats_empty|Erosi sari bat zure erosketa-historia hasteko.
+shop_stats_last|Azken erosia: %s
+shop_stats_month|Azken 30 egunak
+shop_stats_purchases|Erosketak
+shop_stats_spent|Txanponak gastatu
+shop_stats_title|Erosketa-estatistikak
+shop_stats_week|Azken 7 egunak
+shop_subtitle|Tratu zeure burua zure ohiturek irabazten dituzten txanponekin
+span_end|Amaiera
+span_end_now|Amaitu orain
+span_goal_any|Edozein luzera
+span_goal_longer|Nire batez bestekoa baino luzeagoa
+span_goal_shorter|Nire batez bestekoa baino laburragoa
+span_mode|Neurri hasieratik amaierara
+span_running|korrika
+span_start|Hasi
+statistics_title|Estatistika
+stats_all_habits|Ohitura guztiak
+stats_answered|Erantzuna
+stats_answers_title|Erantzunak, azken 30 egun
+stats_average|Batez bestekoa
+stats_best_hold|Euste onena
+stats_best_streak|Marrarik onena
+stats_current_streak|Uneko marra
+stats_daily_completions|Eguneroko osaketak
+stats_day_plural|%d egun
+stats_day_singular|%d eguna
+stats_ended|Amaitu
+stats_last_30_days|Azken 30 egunak
+stats_longest|Luzeena
+stats_metric_trends|Neurketak, azken 30 egun
+stats_mood_average|Batez besteko aldartea
+stats_mood_checkins|Check-in-ak
+stats_mood_title|Praktikaren ondoren aldartea
+stats_no_rounds_month|Azken hilabetean ez dago txandarik
+stats_no_rounds_week|Azken astean ez dago txandarik
+stats_on_target|Helburuan
+stats_point_off_target|helburuz kanpo: %s
+stats_point_on_target|xedean: %s
+stats_practice_time|Praktika-denbora
+stats_spans_title|Tarteak, azken 30 egun
+stats_started|Hasita
+stats_time_range|Lehenago - azkena
+stats_total|Guztira
+stats_total_hold|Erabateko atxikipena
+stats_weekday_pattern|Astegunetako eredua
+stats_wim_hof_hold_rounds|Wim Hof-ek errondak eusten
+tracking_check|Markatu eguna
+tracking_count|%d arte zenbatu
+tracking_hint|Lotutako praktikak eta zenbaketak
+tracking_span|Hasieratik amaierara
+tracking_title|Jarraipen aukerak
+unit_hours|h
+unit_minutes|m
+unsaved_message|Ohitura honetan egindako aldaketak utzi aurretik gorde?
+unsaved_title|Gorde gabeko aldaketak
+week_fifth|Bosgarrena
+week_first|Lehenengoa
+week_fourth|Laugarrena
+week_last|Azkena
+week_of_month_label|Hilabeteko astea
+week_second|Bigarrena
+week_third|Hirugarrena
+deactivated_hint|Arrastatu ohitura bat hona inaktibo bihurtzeko, edo gora zure ohituretara berriro aktibo bihurtzeko.
+done_count_label|%d / %d ohiturak eginda
+guide_coins|Osatzen duzun ohitura bakoitzak txanponak irabazten ditu, eta gogorragoek gehiago irabazten dute. Sakatu denda zuk zeuk aukeratzen dituzun sarietan gastatzeko!
+guide_meditation_edit|Editatu atalean, izena, ikonoa, kolorea eta ordutegia alda ditzakezu, praktikak lotu eta zer jarraitu nahi duzun aukera dezakezu: zenbaketa, hasieratik amaierara arteko tartea edo galderak.
+guide_meditation_session_data|Lotutako praktika bat amaitzen duzunean, bere eguna berez betetzen da. Sakatu betetako egun bat edonoiz bere saioak eta erantzunak ikusteko.
+guide_meditation_statistics|Estatistikek nola hazten ari zaren erakusten dute: zure zaleak, azken 30 egunak eta zure erantzunak, tarteak eta praktikek zer gehitzen duten.
+guide_meditation_views|Honek ohituraren historia irekitzen du, astez aste edo egutegi gisa, atzera begiratu eta edozein egun betetzeko.
+guide_overview_grid|Zirkulu bakoitza egun bat da. Sakatu hori atseden eguna ikusteko, edo zenbatu, galderei erantzuteko edo tarte bat hasteko eta amaitzeko. Sakatu ohitura bat gehiago lortzeko, edo arrastatu hura berrantolatzeko edo mugitu Inaktibora.
+guide_overview_progress|Hemen ekartzen ditut gaurko ohiturak eta zenbat egin dituzun. Ikusi taberna betetzen zoazela!
+inactive_section|Ohitura inaktiboak (%d)
+shop_button|Denda
+today|Gaur
+no_sessions|Saiorik ez
+practice_home_repetitions|%d errepikapen
+profile_progress_title|Jarduera
+results_metric_seconds|%ds
+results_rounds|%d txandak
+review_count|Kondea
+reward_icon_bubble_tea|Burbuila-tea
+reward_icon_candle|Spa kandela
+reward_icon_chocolate|Txokolate-barra
+stats_hourly_title|Ordukako jarduera
+stats_hourly_empty|Ez da tokiko ordurik erregistratu azken 30 egunetan.
+reward_icon_coffee|Kafea / kafeina
+reward_icon_energy_drink|Edari energetikoa
+reward_icon_soda|Sosa
+round_number_label|%d txanda
+save_button|Gorde
+session_count_plural|%d saioak
+session_count_singular|%d saioa
+session_resize_button|Tamaina aldatu
+skip_button|Saltatu
+statistics_day_offset_label|%dd
+statistics_now_label|Orain
+sun_salutation_seconds_per_breath|%d s / arnasa
+tab_habits|Ohiturak
+toggle_off|OFF
+toggle_on|ON
+results_write_failed|Ezin izan dira aldaketak gorde. Mesedez, saiatu berriro.
+links_unavailable|Lotutako jarduerak ez daude erabilgarri
+records_unavailable|Ohitura-erregistroak ez daude erabilgarri
+practice_start_button|Hasi Praktikak
+tutorial_step_progress|%d/%d urratsa
+entity_profile|Entitatearen profila
+entity_unavailable|Entitatea ez dago erabilgarri.
+entity_open_failed|Ezin izan da Entitatearen profila ireki.
+sync_unavailable|Ohitura sinkronizazioa ez dago erabilgarri
+start_failed|Ezin izan da Ohiturak hasi.
+stats_trend_keyboard|Erabili ←/→ puntuetarako eta ↑/↓ neurrietarako.
+default_reading_name|Irakurri
+default_walking_name|Ibili
+default_water_name|Ura edan
+default_stretching_name|Luzapena
+resize_habit_column|Ohituraren zutabearen tamaina aldatu

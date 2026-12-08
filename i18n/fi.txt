@@ -1,0 +1,314 @@
+guide_title|Guide
+back_button|Takaisin
+next_button|Next
+done_button|Valmis
+overview_title|Overview
+today_label|Tänään
+shop_title|Shop
+add_habit|Lisää tapa
+name_label|Nimi
+diff_easy|Easy
+diff_medium|Keskitaso
+diff_hard|Hard
+diff_very_hard|Very hard
+kind_count|Laske
+kind_yes_no|Yes or no
+goal_label|Hyvä kun
+goal_invalid|Enter a valid goal. Use hours:minutes for times and lengths.
+streak_label|Streak
+last_30_days|Viimeiset 30 päivää
+deactivate_button|Deactivate
+activate_button|Activate
+rewards_title|Palkinnot
+price_label|Hinta
+buy_button|Buy
+claim_button|Claim
+claimed_label|Vaadittu
+kind_label|Ystävällinen
+add_button|Add
+language_label|Kieli
+cancel_button|Peruuta
+clear_button|Selkeä
+close_button|Close
+delete_button|Poista
+discard_button|Discard
+exercise_astral_projection|Astraaliprojektio
+exercise_meditation|Meditaatio
+exercise_patterns|Hengitysmallit
+exercise_sun_salutation|Aurinkotervehdys
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof Breathing
+exercise_workout|7 minuutin harjoitus
+answer_as|Vastaa kuin
+answer_no|Ei
+answer_number|Number
+answer_text|Teksti
+answer_time|Aika
+answer_yes|Kyllä
+answer_yes_no|Yes or no
+change_coins|Kolikot: %s » %s
+change_color|Väri muutettu
+change_created|Created
+change_deleted|Poistettu
+change_description|Kuvaus muutettu
+change_difficulty|Vaikeustaso: %s » %s
+change_icon|Kuvake muutettu
+change_name|Renamed: %s » %s
+change_paused|Paused
+change_practices|Liittyvät käytännöt muuttuneet
+change_question_added|Kysymys lisätty: %s
+change_question_answer|%s: vastaa muodossa %s » %s
+change_question_goal|%s: hyvä, kun %s » %s
+change_question_removed|Kysymys poistettu: %s
+change_question_words|Kysymys muotoiltu uudelleen: %s » %s
+change_reminder|Muistutus: %s » %s
+change_resumed|Jatketaan
+change_schedule|Aikataulu muuttunut
+change_span_goal|Kattaa hyvän kun %s » %s
+change_tracking|Seuranta: %s » %s
+changes_title|Changes
+coins_per_occurrence|Kolikot per tapahtuma
+coins_signed_hint|Negatiiviset arvot vähentävät kolikot; 0 ei anna mitään.
+color_label|Väri
+counter_mode|Laskuritila
+counter_target|Päivittäinen tavoite
+create_button|Create habit
+custom_coins|Custom coins
+day_entries|Merkinnät
+day_fri|pe
+day_mon|Mon
+day_sat|Sat
+day_sun|Su
+day_thu|to
+day_total_count_suffix| / total %d
+day_tue|Tue
+day_wed|Wed
+default_exercise_description|Suorita 7 minuutin harjoitus.
+default_exercise_name|Harjoitus
+default_meditation_description|Hengitys- ja meditaatioistunnot.
+default_meditation_name|Meditaatio
+default_name_format|Tapa %d
+default_yoga_description|Joogaharjoitukset.
+default_yoga_name|Yoga
+delete_habit_button|Poista tapa
+delete_message|Poistetaanko tämä tapa? Tätä ei voi kumota.
+delete_title|Delete habit?
+description_label|Kuvaus (valinnainen)
+details_title|Tiedot
+difficulty_earns_easy|Ansaitsee ½ kolikkoa joka päivä, kun teet sen.
+difficulty_earns_hard|Ansaitsee 2 kolikkoa joka päivä, kun teet sen.
+difficulty_earns_medium|Ansaitsee 1 kolikon joka päivä, kun teet sen.
+difficulty_earns_very_hard|Ansaitsee 3 kolikkoa joka päivä, kun teet sen.
+difficulty_easy|Easy
+difficulty_hard|Hard
+difficulty_label|Vaikeus
+difficulty_medium|Keskitaso
+difficulty_very_hard|Very hard
+edit_title|Muokkaa tapaa
+empty_title|Ei luotuja tapoja
+entry_add|Lisää merkintä
+every_day|Joka päivä
+every_month|Joka kuukausi
+every_n_days|Joka %d päivä
+every_n_months|Joka %d kuukausi
+every_n_weeks|Joka %d viikko
+every_n_years|Joka %d vuosi
+every_week|Every week
+every_year|Joka vuosi
+focus_calendar|Kalenteri
+focus_week|Viikko
+formula_hint|Tottumus suunnitellaan päiville, jolloin kaava on totta. Muuttujat: days, weeks, months, years (aikataulun asettamisen jälkeen), weekday (maanantaista 1. sunnuntaihin 7. päivään), day, month, year, yearday, daysleft (jäljellä kuukaudessa) ja nth (joka on kuukauden arkipäivä). Operaattorit: + - * / %, = != < > <= >=, and, or, not. Esimerkki: days % 3 = 0.
+formula_invalid|Tätä kaavaa ei voi lukea.
+goal_above_average|Keskiarvon yläpuolella
+goal_after|Jälkeen
+goal_and|ja
+goal_any|Mikä tahansa
+goal_at_least|Ainakin
+goal_at_most|Enintään
+goal_before|Ennen
+goal_below_average|Alle keskiarvoni
+goal_between|Välillä
+goal_earlier_than_average|Keskiarvoani aikaisemmin
+goal_later_than_average|Keskiarvoani myöhemmin
+icon_label|Kuvake
+keep_editing|Jatka muokkaamista
+habit_link_diary|Päiväkirjamerkintä
+link_practices|Linkki
+link_practices_hint|Valitse, mikä estää tämän tavan: lopetettu harjoitus vai päivä, jonka kirjoitat päiväkirjaan.
+linked_practices_title|Yhdistetyt käytännöt
+load_more_button|Lataa lisää
+mixed_practice_label|Sekakäytäntö
+month_1|tammikuu %d
+month_10|lokakuu %d
+month_11|marraskuu %d
+month_12|joulukuu %d
+month_2|Helmikuu %d
+month_3|maaliskuu %d
+month_4|huhtikuu %d
+month_5|toukokuu %d
+month_6|Kesäkuu %d
+month_7|Heinäkuu %d
+month_8|elokuu %d
+month_9|syyskuu %d
+month_by_day|Päivinä
+month_by_weekday|Arkipäivänä
+month_last_day|Kuukauden viimeinen päivä
+month_name_1|tammikuu
+month_name_10|lokakuuta
+month_name_11|marraskuuta
+month_name_12|joulukuuta
+month_name_2|Helmikuu
+month_name_3|maaliskuuta
+month_name_4|huhtikuu
+month_name_5|toukokuu
+month_name_6|kesäkuuta
+month_name_7|Heinäkuu
+month_name_8|elokuu
+month_name_9|syyskuu
+name_duplicate|Tämä nimi on jo käytössä.
+name_required|Syötä tavan nimi.
+new_button|+ Uusi tapa
+new_title|Uusi tapa
+question_add|Lisää kysymys
+question_placeholder|Kysymys, esim. Milloin aloin syömään?
+questions_label|Kysy kun olet valmis
+reminder_label|Muistuta minua osoitteessa
+reminder_off|Pois
+reminder_title|Tottumuksen aika
+repeat_formula|Kaava
+repeat_none|Ei asetettuja päiviä
+routine_title|Aikataulu ja muistutus
+schedule_custom|Mukautettu
+session_total_count|Kokonaismäärä %d
+shop_add_button|Add
+shop_add_title|Lisää palkinto
+shop_balance_label|kolikoita käytettäväksi
+shop_borrow_label|Lainaa enintään
+shop_buy_button|Buy
+shop_buy_left|Jäljelle jääneet kolikot: %s
+shop_buy_title|Ostatko tämän palkinnon?
+shop_daily_claim|Vaatimus +%s
+shop_daily_claimed|Haettu tänään. Tule takaisin huomenna.
+shop_daily_title|Päivittäinen palkkio
+shop_edit_title|Muuta palkintoa
+shop_empty|Ei vielä palkintoja. Lisää jotain mistä pidät ja anna sille hinta.
+shop_name_placeholder|Jotain mistä nautit
+shop_price_label|Hinta
+shop_rewards_title|Sinun palkintosi
+shop_stats_empty|Osta palkinto aloittaaksesi ostohistoriasi.
+shop_stats_last|Viimeksi ostettu: %s
+shop_stats_month|Viimeiset 30 päivää
+shop_stats_purchases|Ostot
+shop_stats_spent|Kulutetut kolikot
+shop_stats_title|Ostotilastot
+shop_stats_week|Viimeiset 7 päivää
+shop_subtitle|Hemmottele itseäsi tottumuksesi ansaitsemilla kolikoilla
+span_end|Loppu
+span_end_now|Lopeta nyt
+span_goal_any|Mikä tahansa pituus
+span_goal_longer|Keskiarvoani pidempi
+span_goal_shorter|Keskiarvoani lyhyempi
+span_mode|Toimenpide alusta loppuun
+span_running|käynnissä
+span_start|Aloita
+statistics_title|Tilastot
+stats_all_habits|Kaikki tavat
+stats_answered|Vastattu
+stats_answers_title|Vastaukset, viimeiset 30 päivää
+stats_average|Keskiarvo
+stats_best_hold|Paras pito
+stats_best_streak|Paras sarja
+stats_current_streak|Nykyinen sarja
+stats_daily_completions|Päivittäiset täydennykset
+stats_day_plural|%d päivää
+stats_day_singular|%d päivä
+stats_ended|Päätetty
+stats_last_30_days|Viimeiset 30 päivää
+stats_longest|Pisin
+stats_metric_trends|Mittaukset, viimeiset 30 päivää
+stats_mood_average|Keskimääräinen mieliala
+stats_mood_checkins|Sisäänkirjautumiset
+stats_mood_title|Tunnelma harjoituksen jälkeen
+stats_no_rounds_month|Ei kierroksia viimeisen kuukauden aikana
+stats_no_rounds_week|Ei kierroksia viimeisen viikon aikana
+stats_on_target|Tavoitteena
+stats_point_off_target|poissa tavoitteesta: %s
+stats_point_on_target|tavoite: %s
+stats_practice_time|Harjoitusaika
+stats_spans_title|Kattaa, viimeiset 30 päivää
+stats_started|Aloitettu
+stats_time_range|Varhaisin - viimeisin
+stats_total|Yhteensä
+stats_total_hold|Kokonaispito
+stats_weekday_pattern|Viikonpäivämalli
+stats_wim_hof_hold_rounds|Wim Hof pitää kierroksia
+tracking_check|Merkitse päivä
+tracking_count|Laske %d
+tracking_hint|Yhdistetyt käytännöt ja laskelmat
+tracking_span|Alusta loppuun
+tracking_title|Seurantavaihtoehdot
+unit_hours|h
+unit_minutes|m
+unsaved_message|Tallennetaanko tähän tapaan tekemäsi muutokset ennen lähtöä?
+unsaved_title|Tallentamattomat muutokset
+week_fifth|Viides
+week_first|Ensimmäinen
+week_fourth|Neljäs
+week_last|Viimeinen
+week_of_month_label|Kuukauden viikko
+week_second|Toinen
+week_third|Kolmas
+deactivated_hint|Vedä tapa tähän, jos haluat tehdä siitä epäaktiivisen, tai ylös tottumukseesi, jotta se aktivoituu uudelleen.
+done_count_label|%d / %d tottumukset tehty
+guide_coins|Jokainen suorittamasi tapa ansaitsee kolikoita, ja kovemmat ansaitsevat enemmän. Napauta kauppaa käyttääksesi ne itse valitsemiin palkintoihin!
+guide_meditation_edit|Muokkaa-kohdassa voit muuttaa nimeä, kuvaketta, väriä ja aikataulua, linkkikäytäntöjä ja valita, mitä seurataan: lukumäärän, ajanjakson alusta loppuun tai kysymyksiä.
+guide_meditation_session_data|Kun lopetat linkitetyn harjoituksen, sen päivä täyttyy itsestään. Napauta täyttä päivää milloin tahansa nähdäksesi sen istunnot ja vastaukset.
+guide_meditation_statistics|Tilastot osoittavat, kuinka kasvat: sarjasi, viimeiset 30 päivääsi ja mitä vastauksesi, jännevälit ja käytännöt koostuvat.
+guide_meditation_views|Tämä avaa tavan historian viikoittain tai kalenterina, joten voit katsoa taaksepäin ja täyttää minkä tahansa päivän.
+guide_overview_grid|Jokainen ympyrä on päivä. Napauta sitä tarkistaaksesi vapaapäivän tai laskeaksesi, vastataksesi kysymyksiin tai aloittaaksesi ja lopettaaksesi ajanjakson. Napauta tapaa nähdäksesi lisää tai järjestä se uudelleen vetämällä se tai siirrä se Ei-aktiiviseksi.
+guide_overview_progress|Tässä lasken tämän päivän tottumuksista ja kuinka monta olet tehnyt. Katso, kuinka baari täyttyy!
+inactive_section|Ei-aktiiviset tavat (%d)
+shop_button|Shop
+today|Tänään
+no_sessions|Ei istuntoja
+practice_home_repetitions|%d tois
+profile_progress_title|Toiminta
+results_metric_seconds|%ds
+results_rounds|%d kierrosta
+review_count|Laske
+reward_icon_bubble_tea|Kuplatee
+reward_icon_candle|Kylpyläkynttilä
+reward_icon_chocolate|Suklaapatukka
+stats_hourly_title|Toiminta tunneittain
+stats_hourly_empty|Ei tallennettuja paikallisia aikoja viimeisen 30 päivän aikana.
+reward_icon_coffee|Kahvi / kofeiini
+reward_icon_energy_drink|Energiajuoma
+reward_icon_soda|Sooda
+round_number_label|Kierros %d
+save_button|Tallenna
+session_count_plural|%d istuntoa
+session_count_singular|%d istunto
+session_resize_button|Muuta kokoa
+skip_button|Ohita
+statistics_day_offset_label|%dd
+statistics_now_label|Nyt
+sun_salutation_seconds_per_breath|%d s / hengitys
+tab_habits|Tottumukset
+toggle_off|POIS
+toggle_on|PÄÄLLÄ
+results_write_failed|Muutoksia ei voitu tallentaa. Yritä uudelleen.
+links_unavailable|Yhdistetyt toiminnot eivät ole käytettävissä
+records_unavailable|Tottumustiedot eivät ole käytettävissä
+practice_start_button|Aloita harjoitus
+tutorial_step_progress|Vaihe %d/%d
+entity_profile|Kokonaisprofiili
+entity_unavailable|Entiteetti ei ole käytettävissä.
+entity_open_failed|Entiteettiprofiilia ei voitu avata.
+sync_unavailable|Tapaussynkronointi ei ole käytettävissä
+start_failed|Ei voitu käynnistää Habits.
+stats_trend_keyboard|Käytä ←/→ pisteitä ja ↑/↓ mittauksia.
+default_reading_name|Lue
+default_walking_name|Kävele
+default_water_name|Juo vettä
+default_stretching_name|Venytä
+resize_habit_column|Muuta tapasarakkeen kokoa

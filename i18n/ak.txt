@@ -1,0 +1,314 @@
+guide_title|Akwankyerɛ
+back_button|Akyi
+next_button|Nea edi hɔ
+done_button|Wɔayɛ
+overview_title|Nsɛm a wɔaka abom
+today_label|Ɛnnɛ
+shop_title|Adetɔbea
+add_habit|Fa suban ka ho
+name_label|Edin
+diff_easy|Ɛnyɛ den
+diff_medium|Ɔkwankyerɛfoɔ
+diff_hard|Ɛyɛ den
+diff_very_hard|Ɛyɛ den yiye
+kind_count|Nkontaabu
+kind_yes_no|Yiw anaa dabi
+goal_label|Eye bere a
+goal_invalid|Hyehyɛ botae a ɛfata mu. Fa nnɔnhwerew:simma di dwuma ma mmere ne tenten.
+streak_label|Ntrɛwmu
+last_30_days|Nnafua 30 a etwa to
+deactivate_button|Fa wo ho to so
+activate_button|Fa yɛ adwuma
+rewards_title|Akatua a wɔde ma
+price_label|Boɔ a wɔbɔ
+buy_button|Kɔtɔ
+claim_button|Nsɛm a wɔka
+claimed_label|Wɔkyerɛ sɛ
+kind_label|Ɔyamyefo
+add_button|Fa ka ho
+language_label|Kasa a wɔde di dwuma
+cancel_button|Twa mu
+clear_button|Ɛda adi pefee
+close_button|To mu
+delete_button|Popa no
+discard_button|Tow gu
+exercise_astral_projection|Nsoromma mu Nneɛma a Wɔde Hwɛ
+exercise_meditation|Adwendwene
+exercise_patterns|Ahomegyeɛ Nhwɛsoɔ
+exercise_sun_salutation|Owia Nkyia
+exercise_tai_chi|Tai Chi a ɛwɔ hɔ no
+exercise_wim_hof|Wim Hof Ahomegyeɛ
+exercise_workout|Simma 7 Apɔw-mu-teɛteɛ
+answer_as|Mmuae sɛ
+answer_no|Dabi
+answer_number|Nnɔmba
+answer_text|Nsɛm a wɔakyerɛw
+answer_time|Bere
+answer_yes|Yiw
+answer_yes_no|Yiw anaa dabi
+change_coins|Sikakorabea: %s » %s
+change_color|Kɔla a wɔasesa
+change_created|Wɔabɔ
+change_deleted|Wɔapopa
+change_description|Nkyerɛkyerɛmu a wɔasesa
+change_difficulty|Nsɛnnennen: %s » %s
+change_icon|Wɔasesa ahyɛnsode no
+change_name|Wɔasesa din: %s » %s
+change_paused|Wɔagyina hɔ kakra
+change_practices|Nneyɛe a ɛbata ho no sesae
+change_question_added|Asemmisa a wɔde aka ho: %s
+change_question_answer|%s: mmuaeɛ sɛ %s » %s
+change_question_goal|%s: eye bere a %s » %s
+change_question_removed|Asemmisa a wɔayi afi hɔ: %s
+change_question_words|Asemmisa a wɔasan de nsɛmfua foforo: %s » %s
+change_reminder|Nkaebɔ: %s » %s
+change_resumed|Wɔasan afi ase bio
+change_schedule|Wɔasesa nhyehyɛe no
+change_span_goal|Spans pa bere a %s » %s
+change_tracking|Akyidie: %s » %s
+changes_title|Nsakraeɛ a ɛba
+coins_per_occurrence|Sika a wɔde yɛ adwuma wɔ bere biara mu
+coins_signed_hint|Nneɛma a ɛsom bo a enye no yi sika fi mu; 0 mma obiara.
+color_label|Kɔla a wɔde kɔla
+counter_mode|Counter mode
+counter_target|Da biara da botaeɛ
+create_button|Bɔ su
+custom_coins|Amanneɛbɔ sika
+day_entries|Nsɛm a wɔde hyɛ mu
+day_fri|Fida
+day_mon|Mon
+day_sat|Kwasida
+day_sun|Owia
+day_thu|Thu
+day_total_count_suffix| / ne nyinaa %d
+day_tue|Nkyem
+day_wed|Dwoda
+default_exercise_description|Wie Simma 7 Apɔw-mu-teɛteɛ no.
+default_exercise_name|Apɔw-mu-teɛteɛ
+default_meditation_description|Ahomegyeɛ ne adwendwene nhyiamu.
+default_meditation_name|Adwendwene
+default_name_format|Su %d
+default_yoga_description|Yoga adesua ahorow.
+default_yoga_name|Yoga a wɔde di dwuma
+delete_habit_button|Popa Su no
+delete_message|Popa saa su yi? Wɔrentumi nsan nyɛ eyi.
+delete_title|Popa suban?
+description_label|Nkyerɛkyerɛmu (wɔpɛ) .
+details_title|Nsɛm a ɛfa ho
+difficulty_earns_easy|Wonya sika 1⁄2 da biara a wobɛyɛ.
+difficulty_earns_hard|Onya sika 2 da biara a wobɛyɛ.
+difficulty_earns_medium|Wonya sika 1 da biara a wobɛyɛ.
+difficulty_earns_very_hard|Onya sika 3 da biara a wobɛyɛ.
+difficulty_easy|Ɛnyɛ den
+difficulty_hard|Ɛyɛ den
+difficulty_label|Nsɛnnennen
+difficulty_medium|Ɔkwankyerɛfoɔ
+difficulty_very_hard|Ɛyɛ den yiye
+edit_title|Sesa Su
+empty_title|Wɔammɔ suban biara
+entry_add|Fa nsɛm a wɔakyerɛw no ka ho
+every_day|Da biara da
+every_month|Ɔsram biara
+every_n_days|Nna %d biara
+every_n_months|Asram %d biara
+every_n_weeks|Adapɛn %d biara
+every_n_years|Mfeɛ %d biara
+every_week|Dapɛn biara
+every_year|Afe biara
+focus_calendar|Kalenda a wɔde yɛ adwuma
+focus_week|Nnawɔtwe
+formula_hint|Wɔyɛ su no ho nhyehyɛe wɔ nna a formula no yɛ nokware. Nsakraeɛ: days, weeks, months, years (esiane sɛ wɔhyehyɛɛ nhyehyɛeɛ no), weekday (Memeneda 1 kɔsi Kwasida 7), day, month, year, yearday, daysleft (agya wɔ bosome no mu) ne nth (a ɛte saa dapɛn da wɔ bosome no mu). Adwumayɛfoɔ: + - * / %, = != < > <= >=, and, or, not. Nhwɛso: days % 3 = 0.
+formula_invalid|Saa formula yi ntumi nkenkan.
+goal_above_average|Ɛboro me nkyɛmu so
+goal_after|Afei
+goal_and|ne
+goal_any|Biara
+goal_at_least|Anyɛ yiye koraa no
+goal_at_most|Sɛ ɛboro so a
+goal_before|Ansa na ɛreba
+goal_below_average|Ɛba fam sen me nkyɛmu
+goal_between|Ntam
+goal_earlier_than_average|Mfiase sen me nkyɛmu
+goal_later_than_average|Akyiri yi sen me nkyɛmu
+icon_label|Ahyɛnsode
+keep_editing|Kɔ so yɛ nsakrae
+habit_link_diary|Da biara da nsɛm a wɔakyerɛw
+link_practices|Nkitahodi a ɛkɔ
+link_practices_hint|Paw nea ɛkyerɛw saa su yi: adeyɛ bi a wɔawie, anaa da a wobɛkyerɛw wɔ Diary mu.
+linked_practices_title|Nneyɛe a ɛbata ho
+load_more_button|Fa nneɛma pii gu mu
+mixed_practice_label|Adeyɛ a wɔadi afra
+month_1|Ɔpɛpɔn %d
+month_10|Ɔpɛpɔn %d
+month_11|Ɔpɛpɔn %d
+month_12|Ɔpɛpɔn %d
+month_2|Ɔpɛpɔn %d
+month_3|March %d
+month_4|Ayɛwohomumɔ %d
+month_5|May %d
+month_6|June %d
+month_7|Ɔpɛpɔn %d
+month_8|Ɔpɛpɔn %d
+month_9|Ɔpɛpɔn %d
+month_by_day|Wɔ nna mu
+month_by_weekday|Wɔ dapɛn da bi mu
+month_last_day|Ɔsram no da a etwa to
+month_name_1|Ɔpɛpɔn
+month_name_10|Ɔkɔtɔberɛ
+month_name_11|Ɔpɛpɔn
+month_name_12|Ɔpɛpɔn
+month_name_2|Ɔpɛpɔn
+month_name_3|Ɔpɛpɔn
+month_name_4|Ɔpɛpɔn
+month_name_5|May
+month_name_6|Ɔpɛpɔn
+month_name_7|Ɔpɛpɔn
+month_name_8|Ɔpɛpɔn
+month_name_9|Ɔpɛpɔn
+name_duplicate|Wɔde saa din yi redi dwuma dedaw.
+name_required|Hyehyɛ su din.
+new_button|+ Suban Foforo
+new_title|Suban Foforo
+question_add|Fa asɛmmisa ka ho
+question_placeholder|Asɛmmisa bi, s.e. Bere bɛn na mifii ase dii?
+questions_label|Bisa bere a woayɛ
+reminder_label|Kae me wɔ
+reminder_off|Off
+reminder_title|Bere a wɔde yɛ su bi
+repeat_formula|Nkyekyɛm
+repeat_none|Nna biara nni hɔ a wɔahyɛ
+routine_title|Nhyehyɛe & nkaebɔ
+schedule_custom|Amanneɛbɔ
+session_total_count|Nnipa dodow %d
+shop_add_button|Fa ka ho
+shop_add_title|Fa akatua bi ka ho
+shop_balance_label|sika a wɔde di dwuma
+shop_borrow_label|Boa bosea kosi
+shop_buy_button|Kɔtɔ
+shop_buy_left|Sika a wogyaw wɔ akyi: %s
+shop_buy_title|Wotɔ saa akatua yi?
+shop_daily_claim|Nsɛm a wɔka sɛ +%s
+shop_daily_claimed|Wɔka sɛ nnɛ. San bra ɔkyena.
+shop_daily_title|Da biara da akatua
+shop_edit_title|Sesa akatua
+shop_empty|Akatua biara nni hɔ de besi nnɛ. Fa biribi a w’ani gye ho ka ho na fa bo bi ma.
+shop_name_placeholder|Biribi a w’ani gye ho
+shop_price_label|Boɔ a wɔbɔ
+shop_rewards_title|W’akatua
+shop_stats_empty|Kɔtɔ akatua de hyɛ wo adetɔ abakɔsɛm ase.
+shop_stats_last|Nea etwa to a wɔtɔɔ: %s
+shop_stats_month|Nnafua 30 a etwa to
+shop_stats_purchases|Nneɛma a wɔtɔ
+shop_stats_spent|Sika a wɔde di dwuma
+shop_stats_title|Adetɔ ho akontaabu
+shop_stats_week|Nnafua 7 a etwa to
+shop_subtitle|Fa sika a wo suban nya no di wo ho dwuma
+span_end|Awiei
+span_end_now|Awieeɛ seesei
+span_goal_any|Ne tenten biara
+span_goal_longer|Ɛware sen me nkyɛmu
+span_goal_shorter|Ɛyɛ tiaa sen me nkyɛmu
+span_mode|Sua fi ase kosi awiei
+span_running|mmirikatuo
+span_start|Fi ase
+statistics_title|Akontaabu
+stats_all_habits|Suban nyinaa
+stats_answered|Wɔabua
+stats_answers_title|Mmuaeɛ, nnafua aduasa a ɛtwa toɔ
+stats_average|Sɛ wɔkyekyem pɛpɛɛpɛ a
+stats_best_hold|Nea eye sen biara a wɔde kura mu
+stats_best_streak|Ntrɛwmu a eye sen biara
+stats_current_streak|Mprempren streak
+stats_daily_completions|Da biara da awie
+stats_day_plural|%d nna
+stats_day_singular|%d da no
+stats_ended|Wɔawie
+stats_last_30_days|Nnafua 30 a etwa to
+stats_longest|Nea ɛware sen biara
+stats_metric_trends|Nsusuiɛ, ɛkyɛ nnafua 30
+stats_mood_average|Sɛ wɔkyekyem pɛpɛɛpɛ a, adwene a ɛwɔ mu
+stats_mood_checkins|Nhwehwɛmu a wɔyɛ wɔ hɔ
+stats_mood_title|Adwene a ɛwɔ mu wɔ adesua akyi
+stats_no_rounds_month|Wɔannyɛ rounds wɔ bosome a atwam no mu
+stats_no_rounds_week|Wɔannyɛ rounds wɔ dapɛn a etwaam no mu
+stats_on_target|Wɔ botaeɛ so
+stats_point_off_target|off botaeɛ: %s
+stats_point_on_target|wɔ botaeɛ so: %s
+stats_practice_time|Bere a wode sua ade
+stats_spans_title|Spans, ɛkyɛ nnafua 30
+stats_started|Wɔahyɛ aseɛ
+stats_time_range|Nea edi kan - nea etwa to
+stats_total|Ne nyinaa
+stats_total_hold|Nneɛma a wɔde kura mu nyinaa
+stats_weekday_pattern|Nnawɔtwe da nhyehyɛe
+stats_wim_hof_hold_rounds|Wim Hof kura akuturuku
+tracking_check|Hyɛ da no agyirae
+tracking_count|Kan kɔ %d
+tracking_hint|Nneyɛe ne akontaabu a ɛbata ho
+tracking_span|Fi ase kosi awiei
+tracking_title|Akwan a wɔfa so di akyi
+unit_hours|h
+unit_minutes|m
+unsaved_message|Fa wo nsakraeɛ sie wɔ saa su yi mu ansa na woakɔ?
+unsaved_title|Nsakraeɛ a wɔankora so
+week_fifth|Nea ɛto so anum
+week_first|Nea edi kan
+week_fourth|Nea ɛtɔ so nnan
+week_last|Nea etwa to
+week_of_month_label|Nnawɔtwe a ɛwɔ ɔsram no mu
+week_second|Nea ɛto so abien
+week_third|Nea ɛto so abiɛsa
+deactivated_hint|Twe su bi wɔ ha ma ɛnyɛ adwuma, anaa kɔ wo suban mu na ama ayɛ adwuma bio.
+done_count_label|%d / %d suban a wɔayɛ
+guide_coins|Su biara a wowie no ma wonya sika, na wɔn a ɛyɛ den no nya pii. Tap sotɔɔ no na sɛe wɔn wɔ akatua a w’ankasa wopaw!
+guide_meditation_edit|Wɔ Edit mu no, wobɛtumi asesa din, ahyɛnsodeɛ, kɔla ne nhyehyɛeɛ, link nneyɛeɛ, na woapaw deɛ wobɛdi akyi: akontabuo, span firi mfitiaseɛ kɔsi awieeɛ, anaa nsɛmmisa.
+guide_meditation_session_data|Sɛ wowie adeyɛ bi a ɛwɔ abusuabɔ a, ne da no ankasa hyɛ mu ma. Kɔ da a wɔahyɛ no ma so bere biara na woahu ne nhyiam ahorow ne mmuae ahorow.
+guide_meditation_statistics|Akontaabu kyerɛ sɛnea worenyin: wo streaks, wo nnafua 30 a etwa to, ne nea wo mmuae, spans ne nneyɛe bom yɛ.
+guide_meditation_views|Wei bue su no abakɔsɛm, dapɛn biara anaa sɛ kalenda, enti wobɛtumi ahwɛ w’akyi na woahyɛ mu ma da biara.
+guide_overview_grid|Kwansin biara yɛ da koro. Klik so na hwɛ da a wode gye w’ahome, anaasɛ kan, bua nsɛmmisa, anaasɛ fi ase na fa span bi ba awiei. Kɔ su bi so na woanya pii, anaa twe no na san hyehyɛ no bio anaasɛ fa kɔ Inactive.
+guide_overview_progress|Ɛha na mekɔ so kan nnɛyi suban ne dodow a woayɛ. Hwɛ sɛnea bar no bɛhyɛ ma bere a worekɔ no!
+inactive_section|Suban a ɛnyɛ adwuma (%d) .
+shop_button|Adetɔbea
+today|Ɛnnɛ
+no_sessions|Nhyiamu biara nni hɔ
+practice_home_repetitions|%d a wɔde gyina hɔ ma
+profile_progress_title|Dwumadie
+results_metric_seconds|%ds na ɛwɔ hɔ
+results_rounds|%d a ɛyɛ kurukuruwa
+review_count|Nkontaabu
+reward_icon_bubble_tea|Bubble tii a wɔde yɛ
+reward_icon_candle|Spa kyɛnere
+reward_icon_chocolate|Chocolate a wɔde yɛ aduan
+stats_hourly_title|Dwumadie a wɔyɛ no dɔnhwerew biara mu
+stats_hourly_empty|Wɔankyerɛw mpɔtam hɔ mmere biara wɔ nnafua 30 a atwam no mu.
+reward_icon_coffee|Kafe / caffeine a wɔde yɛ adwuma
+reward_icon_energy_drink|Ahoɔden anom
+reward_icon_soda|Soda a wɔde di dwuma
+round_number_label|Kurukuruwa %d
+save_button|Fa sie
+session_count_plural|%d nhyiamu ahodoɔ
+session_count_singular|%d nhyiamu
+session_resize_button|Sesa ne kɛse
+skip_button|Twa so
+statistics_day_offset_label|%dd
+statistics_now_label|Afei
+sun_salutation_seconds_per_breath|%d s / ahomegyeɛ
+tab_habits|Suban ahorow
+toggle_off|NKYERƐKYERƐMU
+toggle_on|NKYERƐKYERƐMU
+results_write_failed|Entumi nkora nsakraeɛ so. Yɛsrɛ sɛ sɔ hwɛ bio.
+links_unavailable|Dwumadie a ɛbata ho no nni hɔ
+records_unavailable|Su ho kyerɛwtohɔ ahorow nni hɔ
+practice_start_button|Fi ase yɛ Adeyɛ
+tutorial_step_progress|Anamɔn %d a ɛwɔ %d mu
+entity_profile|Adwumakuw no ho nsɛm
+entity_unavailable|Entity no ntumi nyɛ adwuma.
+entity_open_failed|Entumi mmue Entity profile no.
+sync_unavailable|Habit sync ntumi nyɛ adwuma
+start_failed|Entumi mfi Suban ase.
+stats_trend_keyboard|Fa ←/→ di dwuma ma nsɛntitiriw ne ↑/↓ ma susudua.
+default_reading_name|Kenkan
+default_walking_name|Nantew nantew
+default_water_name|Nom nsuo
+default_stretching_name|Ntrɛwmu
+resize_habit_column|Sesa suban kɔla no kɛse

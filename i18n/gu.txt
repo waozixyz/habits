@@ -1,0 +1,314 @@
+guide_title|માર્ગદર્શિકા
+back_button|પાછા
+next_button|આગળ
+done_button|થઈ ગયું
+overview_title|વિહંગાવલોકન
+today_label|આજે
+shop_title|દુકાન
+add_habit|ટેવ ઉમેરો
+name_label|નામ
+diff_easy|સરળ
+diff_medium|મધ્યમ
+diff_hard|સખત
+diff_very_hard|ખૂબ જ સખત
+kind_count|ગણતરી
+kind_yes_no|હા કે ના
+goal_label|જ્યારે સારું
+goal_invalid|માન્ય ધ્યેય દાખલ કરો. સમય અને લંબાઈ માટે કલાકો:મિનિટનો ઉપયોગ કરો.
+streak_label|સ્ટ્રીક
+last_30_days|છેલ્લા 30 દિવસ
+deactivate_button|નિષ્ક્રિય કરો
+activate_button|સક્રિય કરો
+rewards_title|પુરસ્કારો
+price_label|કિંમત
+buy_button|ખરીદો
+claim_button|દાવો
+claimed_label|દાવો કર્યો
+kind_label|પ્રકારની
+add_button|ઉમેરો
+language_label|ભાષા
+cancel_button|રદ કરો
+clear_button|સાફ કરો
+close_button|બંધ
+delete_button|કાઢી નાખો
+discard_button|કાઢી નાખો
+exercise_astral_projection|અપાર્થિવ પ્રક્ષેપણ
+exercise_meditation|ધ્યાન
+exercise_patterns|શ્વાસ લેવાની પેટર્ન
+exercise_sun_salutation|સૂર્ય નમસ્કાર
+exercise_tai_chi|તાઈ ચી
+exercise_wim_hof|વિમ હોફ શ્વાસ
+exercise_workout|7-મિનિટ વર્કઆઉટ
+answer_as|આ રીતે જવાબ આપો
+answer_no|નં
+answer_number|નંબર
+answer_text|ટેક્સ્ટ
+answer_time|સમય
+answer_yes|હા
+answer_yes_no|હા કે ના
+change_coins|સિક્કા: %s » %s
+change_color|રંગ બદલાયો
+change_created|બનાવ્યું
+change_deleted|કાઢી નાખ્યું
+change_description|વર્ણન બદલાયું
+change_difficulty|મુશ્કેલી: %s » %s
+change_icon|આયકન બદલાયું
+change_name|નામ બદલ્યું: %s » %s
+change_paused|થોભાવેલ
+change_practices|લિંક્ડ પ્રથાઓ બદલાઈ
+change_question_added|પ્રશ્ન ઉમેર્યો: %s
+change_question_answer|%s: %s તરીકે જવાબ આપો » %s
+change_question_goal|%s: સારું જ્યારે %s » %s
+change_question_removed|પ્રશ્ન દૂર કર્યો: %s
+change_question_words|પ્રશ્ન ફરીથી લખાયો: %s » %s
+change_reminder|રીમાઇન્ડર: %s » %s
+change_resumed|ફરી શરૂ
+change_schedule|શેડ્યૂલ બદલાયું
+change_span_goal|સારી રીતે ફેલાય છે જ્યારે %s » %s
+change_tracking|ટ્રેકિંગ: %s » %s
+changes_title|ફેરફારો ઘટના દીઠ
+coins_per_occurrence|સિક્કા
+coins_signed_hint|નકારાત્મક મૂલ્યો સિક્કાઓ બાદ કરે છે; 0 કોઈ આપતું નથી.
+color_label|રંગ
+counter_mode|કાઉન્ટર મોડ
+counter_target|દૈનિક લક્ષ્ય
+create_button|આદત બનાવો
+custom_coins|કસ્ટમ સિક્કા
+day_entries|એન્ટ્રીઝ
+day_fri|શુક્ર
+day_mon|સોમ
+day_sat|શનિ
+day_sun|સૂર્ય
+day_thu|ગુરૂ
+day_total_count_suffix| / કુલ %d
+day_tue|મંગળ
+day_wed|બુધ
+default_exercise_description|7 મિનિટની વર્કઆઉટ પૂર્ણ કરો.
+default_exercise_name|કસરત
+default_meditation_description|શ્વાસ અને ધ્યાન સત્રો.
+default_meditation_name|ધ્યાન
+default_name_format|આદત %d
+default_yoga_description|યોગા અભ્યાસ સત્રો.
+default_yoga_name|યોગ
+delete_habit_button|આદત કાઢી નાખો
+delete_message|આ આદત કાઢી નાખીએ? આ પૂર્વવત્ કરી શકાતું નથી.
+delete_title|આદત કાઢી નાખીએ?
+description_label|વર્ણન (વૈકલ્પિક)
+details_title|વિગતો
+difficulty_earns_easy|તમે દરરોજ ½ સિક્કાની કમાણી કરો છો.
+difficulty_earns_hard|તમે દરરોજ 2 સિક્કા કમાઓ છો.
+difficulty_earns_medium|તમે દરરોજ 1 સિક્કો મેળવો છો.
+difficulty_earns_very_hard|તમે દરરોજ 3 સિક્કા કમાઓ છો.
+difficulty_easy|સરળ
+difficulty_hard|સખત
+difficulty_label|મુશ્કેલી
+difficulty_medium|મધ્યમ
+difficulty_very_hard|ખૂબ જ સખત
+edit_title|સંપાદિત આદત
+empty_title|કોઈ આદતો બનાવી નથી
+entry_add|એન્ટ્રી ઉમેરો
+every_day|દરરોજ
+every_month|દર મહિને
+every_n_days|દર %d દિવસે
+every_n_months|દર %d મહિને
+every_n_weeks|દર %d અઠવાડિયે
+every_n_years|દર %d વર્ષે
+every_week|દર અઠવાડિયે
+every_year|દર વર્ષે
+focus_calendar|કેલેન્ડર
+focus_week|અઠવાડિયું
+formula_hint|આદતનું આયોજન એવા દિવસોમાં કરવામાં આવે છે જ્યાં સૂત્ર સાચું હોય. ચલ: days, weeks, months, years (શેડ્યુલ સેટ કરવામાં આવ્યું હોવાથી), weekday (સોમવાર 1 થી રવિવાર 7), day, month, year, yearday, daysleft (મહિનામાં બાકી) અને nth (જે મહિનામાં આવા અઠવાડિયાનો દિવસ). ઓપરેટર્સ: + - * / %, = != < > <= >=, and, or, not. ઉદાહરણ: days % 3 = 0.
+formula_invalid|આ સૂત્ર વાંચી શકાતું નથી.
+goal_above_average|મારી સરેરાશથી ઉપર
+goal_after|પછી
+goal_and|અને
+goal_any|કોઈપણ
+goal_at_least|ઓછામાં ઓછું
+goal_at_most|વધુમાં વધુ
+goal_before|પહેલાં
+goal_below_average|મારી સરેરાશથી નીચે
+goal_between|વચ્ચે
+goal_earlier_than_average|મારી સરેરાશ કરતા પહેલા
+goal_later_than_average|મારી સરેરાશ કરતાં પાછળથી
+icon_label|આઇકન
+keep_editing|સંપાદન કરવાનું ચાલુ રાખો
+habit_link_diary|ડાયરી એન્ટ્રી
+link_practices|માટે લિંક
+link_practices_hint|આ આદતને શું ચેક કરે છે તે પસંદ કરો: સમાપ્ત થયેલ પ્રેક્ટિસ, અથવા તમે ડાયરીમાં લખો તે દિવસ.
+linked_practices_title|લિંક્ડ પ્રેક્ટિસ
+load_more_button|વધુ લોડ કરો
+mixed_practice_label|મિશ્ર પ્રથા
+month_1|જાન્યુઆરી %d
+month_10|ઓક્ટોબર %d
+month_11|નવેમ્બર %d
+month_12|ડિસેમ્બર %d
+month_2|ફેબ્રુઆરી %d
+month_3|માર્ચ %d
+month_4|એપ્રિલ %d
+month_5|મે %d
+month_6|જૂન %d
+month_7|જુલાઈ %d
+month_8|ઓગસ્ટ %d
+month_9|સપ્ટેમ્બર %d
+month_by_day|દિવસો પર
+month_by_weekday|અઠવાડિયાના દિવસે
+month_last_day|મહિનાનો છેલ્લો દિવસ
+month_name_1|જાન્યુઆરી
+month_name_10|ઓક્ટોબર
+month_name_11|નવેમ્બર
+month_name_12|ડિસેમ્બર
+month_name_2|ફેબ્રુઆરી
+month_name_3|માર્ચ
+month_name_4|એપ્રિલ
+month_name_5|મે
+month_name_6|જૂન
+month_name_7|જુલાઈ
+month_name_8|ઓગસ્ટ
+month_name_9|સપ્ટેમ્બર
+name_duplicate|આ નામ પહેલેથી ઉપયોગમાં છે.
+name_required|આદતનું નામ દાખલ કરો.
+new_button|+ નવી આદત
+new_title|નવી આદત
+question_add|પ્રશ્ન ઉમેરો
+question_placeholder|એક પ્રશ્ન, દા.ત. મેં ક્યારે ખાવાનું શરૂ કર્યું?
+questions_label|જ્યારે પૂર્ણ થાય ત્યારે પૂછો
+reminder_label|પર મને યાદ કરાવો
+reminder_off|બંધ
+reminder_title|આદત માટેનો સમય
+repeat_formula|ફોર્મ્યુલા
+repeat_none|કોઈ નિર્ધારિત દિવસો નથી
+routine_title|શેડ્યૂલ અને રીમાઇન્ડર
+schedule_custom|કસ્ટમ
+session_total_count|કુલ સંખ્યા %d
+shop_add_button|ઉમેરો
+shop_add_title|પુરસ્કાર ઉમેરો ખર્ચવા માટે
+shop_balance_label|સિક્કા
+shop_borrow_label|સુધી ઉધાર
+shop_buy_button|ખરીદો
+shop_buy_left|સિક્કા બાકી રહ્યા પછી: %s
+shop_buy_title|આ પુરસ્કાર ખરીદો છો?
+shop_daily_claim|દાવો +%s
+shop_daily_claimed|આજે દાવો કર્યો. કાલે પાછા આવજો.
+shop_daily_title|દૈનિક પુરસ્કાર
+shop_edit_title|બદલો પુરસ્કાર
+shop_empty|હજુ સુધી કોઈ પુરસ્કારો નથી. તમને જે ગમે છે તે ઉમેરો અને તેની કિંમત આપો.
+shop_name_placeholder|કંઈક તમને આનંદ આવે છે
+shop_price_label|કિંમત
+shop_rewards_title|તમારા પુરસ્કારો
+shop_stats_empty|તમારો ખરીદી ઇતિહાસ શરૂ કરવા માટે પુરસ્કાર ખરીદો.
+shop_stats_last|છેલ્લે ખરીદેલ: %s
+shop_stats_month|છેલ્લા 30 દિવસ
+shop_stats_purchases|ખરીદીઓ
+shop_stats_spent|સિક્કા ખર્ચ્યા
+shop_stats_title|ખરીદીના આંકડા
+shop_stats_week|છેલ્લા 7 દિવસ
+shop_subtitle|તમારી આદતો દ્વારા કમાતા સિક્કાઓ સાથે તમારી જાતને ટ્રીટ કરો
+span_end|અંત
+span_end_now|હવે સમાપ્ત કરો
+span_goal_any|કોઈપણ લંબાઈ
+span_goal_longer|મારી સરેરાશ કરતા લાંબો
+span_goal_shorter|મારી સરેરાશ કરતા ટૂંકા
+span_mode|શરૂઆતથી અંતને માપો
+span_running|ચાલી રહ્યું છે
+span_start|પ્રારંભ કરો
+statistics_title|આંકડા
+stats_all_habits|બધી આદતો
+stats_answered|જવાબ આપ્યો
+stats_answers_title|જવાબો, છેલ્લા 30 દિવસ
+stats_average|સરેરાશ
+stats_best_hold|શ્રેષ્ઠ હોલ્ડ
+stats_best_streak|શ્રેષ્ઠ દોર
+stats_current_streak|વર્તમાન દોર
+stats_daily_completions|દૈનિક પૂર્ણતાઓ
+stats_day_plural|%d દિવસ
+stats_day_singular|%d દિવસ
+stats_ended|સમાપ્ત
+stats_last_30_days|છેલ્લા 30 દિવસ
+stats_longest|સૌથી લાંબો
+stats_metric_trends|માપ, છેલ્લા 30 દિવસ
+stats_mood_average|સરેરાશ મૂડ
+stats_mood_checkins|ચેક-ઇન્સ
+stats_mood_title|પ્રેક્ટિસ પછી મૂડ
+stats_no_rounds_month|છેલ્લા મહિનામાં કોઈ રાઉન્ડ નથી
+stats_no_rounds_week|છેલ્લા અઠવાડિયામાં કોઈ રાઉન્ડ નથી
+stats_on_target|લક્ષ્ય પર
+stats_point_off_target|બંધ લક્ષ્ય: %s લક્ષ્ય પર
+stats_point_on_target|: %s
+stats_practice_time|પ્રેક્ટિસ સમય
+stats_spans_title|સ્પેન્સ, છેલ્લા 30 દિવસ
+stats_started|શરૂ થયું
+stats_time_range|સૌથી વહેલું - નવીનતમ
+stats_total|કુલ
+stats_total_hold|કુલ હોલ્ડ
+stats_weekday_pattern|અઠવાડિયાના દિવસની પેટર્ન
+stats_wim_hof_hold_rounds|વિમ હોફ રાઉન્ડ પકડી રાખે છે
+tracking_check|દિવસને ચિહ્નિત કરો
+tracking_count|%d સુધીની ગણતરી
+tracking_hint|લિંક્ડ વ્યવહારો અને ગણતરીઓ
+tracking_span|પ્રારંભથી અંત
+tracking_title|ટ્રેકિંગ વિકલ્પો
+unit_hours|ક
+unit_minutes|મી
+unsaved_message|છોડતા પહેલા આ ટેવમાં તમારા ફેરફારો સાચવો?
+unsaved_title|વણસાચવેલા ફેરફારો
+week_fifth|પાંચમી
+week_first|પ્રથમ
+week_fourth|ચોથો
+week_last|છેલ્લું
+week_of_month_label|મહિનાનું અઠવાડિયું
+week_second|સેકન્ડ
+week_third|ત્રીજો
+deactivated_hint|આદતને નિષ્ક્રિય બનાવવા માટે તેને અહીં ખેંચો અથવા તેને ફરીથી સક્રિય બનાવવા માટે તમારી આદતોમાં ખેંચો.
+done_count_label|%d / %d આદતો થઈ
+guide_coins|તમે પૂર્ણ કરેલ દરેક આદત તમને સિક્કા કમાય છે, અને સખત લોકો વધુ કમાય છે. તમે જાતે પસંદ કરેલા પુરસ્કારો પર ખર્ચ કરવા માટે દુકાન પર ટૅપ કરો!
+guide_meditation_edit|સંપાદનમાં, તમે નામ, ચિહ્ન, રંગ અને શેડ્યૂલ, લિંક પ્રેક્ટિસ બદલી શકો છો અને શું ટ્રૅક કરવું તે પસંદ કરી શકો છો: ગણતરી, શરૂઆતથી અંત સુધીનો ગાળો અથવા પ્રશ્નો.
+guide_meditation_session_data|જ્યારે તમે લિંક કરેલી પ્રેક્ટિસ પૂર્ણ કરો છો, ત્યારે તેનો દિવસ પોતે જ ભરાઈ જાય છે. ભરેલા દિવસના સત્રો અને જવાબો જોવા માટે ગમે ત્યારે ટૅપ કરો.
+guide_meditation_statistics|આંકડા બતાવે છે કે તમે કેવી રીતે વિકાસ કરી રહ્યાં છો: તમારી સ્ટ્રીક્સ, તમારા છેલ્લા 30 દિવસ અને તમારા જવાબો, સ્પેન્સ અને પ્રેક્ટિસ શું ઉમેરે છે.
+guide_meditation_views|આ આદતનો ઇતિહાસ, અઠવાડિયા દર અઠવાડિયે અથવા કૅલેન્ડર તરીકે ખોલે છે, જેથી તમે પાછળ જોઈ શકો અને કોઈપણ દિવસ ભરી શકો.
+guide_overview_grid|દરેક વર્તુળ એક દિવસ છે. રજાનો દિવસ તપાસવા અથવા ગણતરી કરવા, પ્રશ્નોના જવાબ આપવા અથવા ગાળા શરૂ કરવા અને સમાપ્ત કરવા માટે તેને ટેપ કરો. વધુ માટે ટેવ પર ટૅપ કરો અથવા તેને ફરીથી ગોઠવવા માટે ખેંચો અથવા તેને નિષ્ક્રિયમાં ખસેડો.
+guide_overview_progress|અહીં હું આજની આદતોની ગણતરી રાખું છું અને તમે કેટલું કર્યું છે. તમે જાઓ તેમ બાર ભરતા જુઓ!
+inactive_section|નિષ્ક્રિય ટેવો (%d)
+shop_button|દુકાન
+today|આજે
+no_sessions|કોઈ સત્રો નથી
+practice_home_repetitions|%d પુનરાવર્તનો
+profile_progress_title|પ્રવૃત્તિ
+results_metric_seconds|%dસે
+results_rounds|%d રાઉન્ડ
+review_count|ગણતરી
+reward_icon_bubble_tea|બબલ ટી
+reward_icon_candle|સ્પા મીણબત્તી
+reward_icon_chocolate|ચોકલેટ બાર
+stats_hourly_title|કલાક દ્વારા પ્રવૃત્તિ
+stats_hourly_empty|છેલ્લા 30 દિવસમાં કોઈ સ્થાનિક સમય નોંધાયો નથી.
+reward_icon_coffee|કોફી / કેફીન
+reward_icon_energy_drink|એનર્જી ડ્રિંક
+reward_icon_soda|સોડા
+round_number_label|રાઉન્ડ %d
+save_button|સાચવો
+session_count_plural|%d સત્રો
+session_count_singular|%d સત્ર
+session_resize_button|માપ બદલો
+skip_button|છોડો
+statistics_day_offset_label|%dડી
+statistics_now_label|હવે
+sun_salutation_seconds_per_breath|%d સે / શ્વાસ
+tab_habits|આદતો
+toggle_off|બંધ
+toggle_on|ચાલુ
+results_write_failed|ફેરફારો સાચવી શક્યા નથી. કૃપા કરીને ફરી પ્રયાસ કરો.
+links_unavailable|લિંક કરેલી પ્રવૃત્તિઓ અનુપલબ્ધ છે
+records_unavailable|આદત રેકોર્ડ્સ અનુપલબ્ધ છે
+practice_start_button|પ્રેક્ટિસ શરૂ કરો
+tutorial_step_progress|પગલું %d માંથી %d
+entity_profile|એન્ટિટી પ્રોફાઇલ
+entity_unavailable|એન્ટિટી અનુપલબ્ધ છે.
+entity_open_failed|એન્ટિટી પ્રોફાઇલ ખોલી શકાઈ નથી.
+sync_unavailable|આદત સમન્વયન અનુપલબ્ધ
+start_failed|આદતો શરૂ કરી શકાઈ નથી.
+stats_trend_keyboard|પોઈન્ટ માટે ←/→ અને માપ માટે ↑/↓ નો ઉપયોગ કરો.
+default_reading_name|વાંચો
+default_walking_name|વોક
+default_water_name|પાણી પીવો
+default_stretching_name|સ્ટ્રેચ
+resize_habit_column|આદત કૉલમનું કદ બદલો

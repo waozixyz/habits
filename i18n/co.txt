@@ -1,0 +1,314 @@
+guide_title|Guida
+back_button|Torna
+next_button|Next
+done_button|Fattu
+overview_title|Panoramica
+today_label|Oghje
+shop_title|Shop
+add_habit|Add abitudine
+name_label|Nome
+diff_easy|Facile
+diff_medium|Medium
+diff_hard|Duru
+diff_very_hard|Assai duru
+kind_count|Conte
+kind_yes_no|Iè o nò
+goal_label|Bonu quandu
+goal_invalid|Entre in un scopu validu. Aduprate ore: minuti per tempi è durata.
+streak_label|Streak
+last_30_days|Ultimi 30 ghjorni
+deactivate_button|Disattivà
+activate_button|Attivà
+rewards_title|Ricompense
+price_label|Prezzu
+buy_button|Cumprà
+claim_button|Reclamazione
+claimed_label|Riclamatu
+kind_label|Gentile
+add_button|Add
+language_label|Lingua
+cancel_button|Cancella
+clear_button|Chjara
+close_button|Close
+delete_button|Sguassà
+discard_button|Scartà
+exercise_astral_projection|Projezzione Astrale
+exercise_meditation|Meditazione
+exercise_patterns|Modelli di respirazione
+exercise_sun_salutation|Salute à u Sun
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof Breathing
+exercise_workout|7-Minute Workout
+answer_as|Rispondi cum'è
+answer_no|No
+answer_number|Number
+answer_text|Testu
+answer_time|Tempu
+answer_yes|Iè
+answer_yes_no|Iè o nò
+change_coins|Muniti: %s » %s
+change_color|U culore cambiatu
+change_created|Criatu
+change_deleted|Sguassatu
+change_description|Description cambiatu
+change_difficulty|Difficultà: %s » %s
+change_icon|Icona cambiata
+change_name|Rinominatu: %s » %s
+change_paused|In pausa
+change_practices|Pratiche ligati cambiatu
+change_question_added|Quistione aghjuntu: %s
+change_question_answer|%s: rispondi cum'è %s » %s
+change_question_goal|%s: bè quandu %s » %s
+change_question_removed|Quistione eliminata: %s
+change_question_words|Quistione riformulata: %s » %s
+change_reminder|Ricordu: %s » %s
+change_resumed|Ripresa
+change_schedule|Schedule cambiatu
+change_span_goal|Spans good when %s » %s
+change_tracking|Tracking: %s » %s
+changes_title|Cambiamenti
+coins_per_occurrence|Coins per occurrence
+coins_signed_hint|I valori negativi deducenu muniti; 0 ùn dà nimu.
+color_label|Culore
+counter_mode|Modu Counter
+counter_target|Mira di ogni ghjornu
+create_button|Crea abitudine
+custom_coins|Muniti persunalizati
+day_entries|Entrate
+day_fri|ven
+day_mon|Mon
+day_sat|Sat
+day_sun|Sun
+day_thu|Gio
+day_total_count_suffix| / totale %d
+day_tue|mar
+day_wed|mer
+default_exercise_description|Complete u 7 Minute Workout.
+default_exercise_name|Eserciziu
+default_meditation_description|Sessioni di respirazione è meditazione.
+default_meditation_name|Meditazione
+default_name_format|Abitudine %d
+default_yoga_description|Sessioni di pratica di Yoga.
+default_yoga_name|Yoga
+delete_habit_button|Delete Habit
+delete_message|Sguassà stu abitudine? Questu ùn pò micca esse annullatu.
+delete_title|Sguassà l'abitudine ?
+description_label|Descrizzione (opcional)
+details_title|Dettagli
+difficulty_earns_easy|Guadagna ½ munita ogni ghjornu chì fate.
+difficulty_earns_hard|Earns 2 muniti ogni ghjornu chì fate.
+difficulty_earns_medium|Earns 1 munita ogni ghjornu chì fate.
+difficulty_earns_very_hard|Earns 3 muniti ogni ghjornu chì fate.
+difficulty_easy|Facile
+difficulty_hard|Duru
+difficulty_label|Difficultà
+difficulty_medium|Medium
+difficulty_very_hard|Assai duru
+edit_title|Edita abitudine
+empty_title|No abitudini creatu
+entry_add|Aggiungi voce
+every_day|Ogni ghjornu
+every_month|Ogni mese
+every_n_days|Ogni %d ghjorni
+every_n_months|Ogni %d mesi
+every_n_weeks|Ogni %d settimane
+every_n_years|Ogni %d anni
+every_week|Ogni settimana
+every_year|Ogni annu
+focus_calendar|Calendar
+focus_week|Settimana
+formula_hint|L'abitudine hè pianificatu in i ghjorni induve a formula hè vera. Variabili: days, weeks, months, years (dapoi u calendariu hè statu stabilitu), weekday (luni 1 à dumenica 7), day, month, year, yearday, daysleft (lasciatu in u mese) è nth (chì tali ghjornu di a settimana in u mese). Operatori: + - * / %, = != < > <= >=, and, or, not. Esempiu: days % 3 = 0.
+formula_invalid|Sta formula ùn pò esse lettu.
+goal_above_average|Sopra u mo mediu
+goal_after|Dopu
+goal_and|è
+goal_any|Qualchese
+goal_at_least|Almenu
+goal_at_most|A più
+goal_before|Prima
+goal_below_average|Sottu u mo mediu
+goal_between|Trà
+goal_earlier_than_average|Prima di a mo media
+goal_later_than_average|Later than my average
+icon_label|Icona
+keep_editing|Mantene a editazione
+habit_link_diary|Ingressu di ghjurnale
+link_practices|Link à
+link_practices_hint|Sceglie ciò chì cuntrolla sta abitudine: una pratica finita, o un ghjornu chì scrive in Diary.
+linked_practices_title|Pratiche ligate
+load_more_button|Carica più
+mixed_practice_label|Pratica mista
+month_1|ghjennaghju %d
+month_10|ottobre %d
+month_11|nuvembre %d
+month_12|dicembre %d
+month_2|ferraghju %d
+month_3|marzu %d
+month_4|aprile %d
+month_5|Maghju %d
+month_6|ghjugnu %d
+month_7|lugliu %d
+month_8|Aostu %d
+month_9|settembre %d
+month_by_day|In i ghjorni
+month_by_weekday|In un ghjornu di settimana
+month_last_day|Ultimu ghjornu di u mese
+month_name_1|ghjennaghju
+month_name_10|ottobre
+month_name_11|nuvembre
+month_name_12|dicembre
+month_name_2|ferraghju
+month_name_3|marzu
+month_name_4|aprile
+month_name_5|maghju
+month_name_6|ghjugnu
+month_name_7|lugliu
+month_name_8|Aostu
+month_name_9|settembre
+name_duplicate|Stu nomu hè digià in usu.
+name_required|Inserite un nome d'abitudine.
+new_button|+ New Habit
+new_title|New Habitu
+question_add|Add question
+question_placeholder|Una quistione, p.e. Quandu aghju cuminciatu à manghjà ?
+questions_label|Ask quannu fattu
+reminder_label|Ricordatemi à
+reminder_off|Off
+reminder_title|Tempu per un abitudine
+repeat_formula|Formula
+repeat_none|Nisun ghjornu stabilitu
+routine_title|Schedule & reminder
+schedule_custom|Custom
+session_total_count|Conte tutale %d
+shop_add_button|Add
+shop_add_title|Aghjunghje una ricumpensa
+shop_balance_label|muniti à gastru
+shop_borrow_label|Prestu finu à
+shop_buy_button|Cumprà
+shop_buy_left|Muniti lasciati dopu: %s
+shop_buy_title|Cumprate sta ricumpensa?
+shop_daily_claim|Reclamazione +%s
+shop_daily_claimed|Riclamatu oghje. Torna dumane.
+shop_daily_title|Ricompensa di ogni ghjornu
+shop_edit_title|Cambia ricumpensa
+shop_empty|Nisuna ricumpensa ancora. Aghjunghjite qualcosa chì vi piace è dà un prezzu.
+shop_name_placeholder|Qualcosa chì ti piace
+shop_price_label|Prezzu
+shop_rewards_title|I vostri ricompense
+shop_stats_empty|Cumprate una ricumpensa per inizià a vostra storia di compra.
+shop_stats_last|Ultimu compru: %s
+shop_stats_month|Ultimi 30 ghjorni
+shop_stats_purchases|Acquisti
+shop_stats_spent|Muniti spesi
+shop_stats_title|Acquistu statistiche
+shop_stats_week|Ultimi 7 ghjorni
+shop_subtitle|Trattate cù e muniti chì i vostri abitudini guadagnanu
+span_end|Fine
+span_end_now|Finisce avà
+span_goal_any|Qualchese longu
+span_goal_longer|Longer than my average
+span_goal_shorter|Shorter cà u mo mediu
+span_mode|Misura principiu à a fine
+span_running|corsa
+span_start|Start
+statistics_title|Statistiche
+stats_all_habits|Tutti l'abitudini
+stats_answered|Risposta
+stats_answers_title|Risposte, l'ultimi 30 ghjorni
+stats_average|Media
+stats_best_hold|Best hold
+stats_best_streak|Best streak
+stats_current_streak|striscia attuale
+stats_daily_completions|Cumplezioni di ogni ghjornu
+stats_day_plural|%d ghjorni
+stats_day_singular|%d ghjornu
+stats_ended|Finitu
+stats_last_30_days|Ultimi 30 ghjorni
+stats_longest|U più longu
+stats_metric_trends|Misurazioni, l'ultimi 30 ghjorni
+stats_mood_average|Umore mediu
+stats_mood_checkins|Check-in
+stats_mood_title|Umore dopu a pratica
+stats_no_rounds_month|No round in l'ultimu mese
+stats_no_rounds_week|Nisuna volta in l'ultima settimana
+stats_on_target|À u mira
+stats_point_off_target|off target: %s
+stats_point_on_target|nantu à u mira: %s
+stats_practice_time|Pratica tempu
+stats_spans_title|Spans, l'ultimi 30 ghjorni
+stats_started|Accuminciatu
+stats_time_range|Primu - l'ultimu
+stats_total|Total
+stats_total_hold|Mantene tutale
+stats_weekday_pattern|mudellu di ghjornu
+stats_wim_hof_hold_rounds|Wim Hof hold rounds
+tracking_check|Marca u ghjornu
+tracking_count|Conti à %d
+tracking_hint|Pratiche ligati è cunti
+tracking_span|Principiu à a fine
+tracking_title|Opzioni Tracking
+unit_hours|h
+unit_minutes|m
+unsaved_message|Salvà i vostri cambiamenti à questu abitudine prima di lascià?
+unsaved_title|Cambiamenti micca salvati
+week_fifth|Quintu
+week_first|Prima
+week_fourth|Quartu
+week_last|Ultimu
+week_of_month_label|Settimana di u mese
+week_second|Siconda
+week_third|Terzu
+deactivated_hint|Arrastate un abitudine quì per fà inattivu, o in i vostri abitudini per fà torna attivu.
+done_count_label|%d / %d abitudini fattu
+guide_coins|Ogni abitudine chì compie vi guadagna muniti, è quelli più duru guadagnanu più. Toccate a buttrega per spende in i premii chì sceglite voi stessu!
+guide_meditation_edit|In Edit, pudete cambià u nome, l'icona, u culore è u calendariu, e pratiche di ligame, è sceglite ciò chì seguite: un conte, un span da u principiu à a fine, o dumande.
+guide_meditation_session_data|Quandu finisci una pratica ligata, u so ghjornu si riempie da ellu stessu. Toccate un ghjornu pienu in ogni mumentu per vede e so sessioni è risposte.
+guide_meditation_statistics|Statistiche mostra cumu cresce: e vostre strisce, i vostri ultimi 30 ghjorni, è ciò chì e vostre risposte, spazii è pratiche aghjunghjenu.
+guide_meditation_views|Questu apre a storia di l'abitudine, settimana per settimana o cum'è un calendariu, cusì pudete guardà in daretu è riempie ogni ghjornu.
+guide_overview_grid|Ogni circhiu hè un ghjornu. Toccate per verificà u ghjornu off, o per cuntà, risponde à e dumande, o principià è finisce un intervallu. Toccate un abitudine per più, o trascinallu per riordinà o move lu in Inattivu.
+guide_overview_progress|Quì aghju cuntu l'abitudini d'oghje è quanti ne avete fattu. Fighjate chì u bar si riempie mentre andate!
+inactive_section|Abitudini inattivi (%d)
+shop_button|Shop
+today|Oghje
+no_sessions|Nisuna sessione
+practice_home_repetitions|%d reps
+profile_progress_title|Attività
+results_metric_seconds|%d s
+results_rounds|%d giru
+review_count|Conte
+reward_icon_bubble_tea|Bubble tea
+reward_icon_candle|Spa candela
+reward_icon_chocolate|Barretta di cioccolata
+stats_hourly_title|Attività per ora
+stats_hourly_empty|Nisun tempu lucale registratu in l'ultimi 30 ghjorni.
+reward_icon_coffee|Cafè / caffeina
+reward_icon_energy_drink|Energy drink
+reward_icon_soda|Soda
+round_number_label|Round %d
+save_button|Salvà
+session_count_plural|%d sessioni
+session_count_singular|%d sessione
+session_resize_button|Resize
+skip_button|Skip
+statistics_day_offset_label|%d d
+statistics_now_label|Avà
+sun_salutation_seconds_per_breath|%d s / respiru
+tab_habits|Abitudini
+toggle_off|OFF
+toggle_on|ON
+results_write_failed|Ùn pudia salvà cambiamenti. Per piacè pruvate di novu.
+links_unavailable|L'attività ligati ùn sò micca dispunibili
+records_unavailable|I registri di l'abitudine ùn sò micca dispunibili
+practice_start_button|Start Practice
+tutorial_step_progress|Passu %d di %d
+entity_profile|Profil d'entità
+entity_unavailable|Entità ùn hè micca dispunibule.
+entity_open_failed|Ùn pudia apre u prufilu Entità.
+sync_unavailable|Sincronizazione di l'abitudine ùn hè micca dispunibule
+start_failed|Ùn pudia principià Habits.
+stats_trend_keyboard|Aduprate ←/→ per i punti è ↑/↓ per e misure.
+default_reading_name|Leghjite
+default_walking_name|Camminate
+default_water_name|Bevi l'acqua
+default_stretching_name|Stretch
+resize_habit_column|Resize colonna abitudine

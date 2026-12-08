@@ -1,0 +1,314 @@
+guide_title|Руководство
+back_button|Пӧртылташ
+next_button|Умбакыже
+done_button|Ыштен
+overview_title|Обзор
+today_label|Таче
+shop_title|Кевыт
+add_habit|Привычкым ешарыза
+name_label|Лӱм
+diff_easy|куштылго
+diff_medium|Кокла
+diff_hard|Неле
+diff_very_hard|Пеш неле
+kind_count|Шот
+kind_yes_no|Да але уке
+goal_label|Сай, кунам
+goal_invalid|Чын цельым пурто. Жап ден кужытлан шагат:минут-влакым кучылтман.
+streak_label|Стрик
+last_30_days|Пытартыш 30 кече
+deactivate_button|Деактивироватлаш
+activate_button|Активироватлаш
+rewards_title|Суаплык
+price_label|Ак
+buy_button|Налаш
+claim_button|Претензий
+claimed_label|Претендоватлаш
+kind_label|Поро
+add_button|Ешартыш
+language_label|Йылме
+cancel_button|Отменить
+clear_button|Раш
+close_button|Петыраш
+delete_button|Кораҥдаш
+discard_button|Кудалташ
+exercise_astral_projection|Астральный проекций
+exercise_meditation|Медитаций
+exercise_patterns|Шӱлыш образец-влак
+exercise_sun_salutation|Кече саламлымаш
+exercise_tai_chi|Тайцзи
+exercise_wim_hof|Вим Хоф Шӱлыш
+exercise_workout|7 минутан тренировко
+answer_as|Вашмут семын
+answer_no|Уке
+answer_number|Номер
+answer_text|Текст
+answer_time|Жап
+answer_yes|Да
+answer_yes_no|Да але уке
+change_coins|Тыйын: %s » %s
+change_color|Тӱс вашталтын
+change_created|ыштыме
+change_deleted|Кораҥдыме
+change_description|Описанийым вашталтыме
+change_difficulty|Нелылык: %s » %s
+change_icon|Иконка вашталтын
+change_name|Лӱмым вашталтен: %s » %s
+change_paused|Паузо
+change_practices|Ушнышо практикым вашталтеныт
+change_question_added|Йодыш ешаралтын: %s
+change_question_answer|%s: вашмут семын %s » %s
+change_question_goal|%s: сай, кунам %s » %s
+change_question_removed|Йодыш кораҥдыме: %s
+change_question_words|Йодыш вашталтыме: %s » %s
+change_reminder|Ушештарена: %s » %s
+change_resumed|Умбакыже
+change_schedule|График вашталтын
+change_span_goal|Спанс сай годым %s » %s
+change_tracking|Отслеживание: %s » %s
+changes_title|Вашталтыш-влак
+coins_per_occurrence|Ик гана лийше тыйын-влак
+coins_signed_hint|Отрицательный значений-влак тыйын-влакым луктыт; 0 нимомат ок пу.
+color_label|Тӱс
+counter_mode|Счетчик режим
+counter_target|Кече цель
+create_button|Привычкым ышташ
+custom_coins|шке ыштыме тыйын
+day_entries|Пуртымаш-влак
+day_fri|Пт
+day_mon|Пн
+day_sat|Сб
+day_sun|Кече
+day_thu|Чт
+day_total_count_suffix| / чумыр %d
+day_tue|Вт
+day_wed|Ср
+default_exercise_description|7 минутан тренировкым ыштен пытарыза.
+default_exercise_name|Упражнений
+default_meditation_description|Шӱлыш да медитаций сессий-влак.
+default_meditation_name|Медитаций
+default_name_format|Привычка %d
+default_yoga_description|Йога практикым эртарыме занятий-влак.
+default_yoga_name|Йога
+delete_habit_button|Привычкым кораҥдаш
+delete_message|Тиде койыш-шоктышым кораҥдаш? Тидым ышташ ок лий.
+delete_title|Привычкым кораҥдаш?
+description_label|Описаний (йӧн деч посна)
+details_title|Подробнее
+difficulty_earns_easy|Кажне кечын 1⁄2 тыйын ыштен налеш.
+difficulty_earns_hard|Кажне кечын 2 тыйын оксам налеш.
+difficulty_earns_medium|Кажне кечын 1 тыйын оксам налеш.
+difficulty_earns_very_hard|Кажне кечын 3 тыйын оксам налеш.
+difficulty_easy|куштылго
+difficulty_hard|Неле
+difficulty_label|Нелылык
+difficulty_medium|Кокла
+difficulty_very_hard|Пеш неле
+edit_title|Тӧрлаташ койыш
+empty_title|Нимогай койыш-шоктышым ыштен огытыл
+entry_add|Пуртымашым ешарыза
+every_day|Кажне кечын
+every_month|Кажне тылзын
+every_n_days|Кажне %d кече
+every_n_months|Кажне %d тылзе
+every_n_weeks|Кажне %d арня
+every_n_years|Кажне %d ий
+every_week|Кажне арнян
+every_year|Кажне ийын
+focus_calendar|Календарь
+focus_week|Арня
+formula_hint|Привычке планироватлыме кечылаште, кушто формулым чын. Вашталтыш-влак: days, weeks, months, years (графикым палемдыме деч вара), weekday (1 гыч 7 марте), day, month, year, yearday, daysleft (тылзыште кодын) да nth (тылзыште тыгай паша кече). Оператор-влак: + - * / %, = != < > <= >=, and, or, not. Пример: days % 3 = 0.
+formula_invalid|Тиде формулым лудаш ок лий.
+goal_above_average|Мыйын кокла деч ӱлнӧ
+goal_after|деч вара
+goal_and|да
+goal_any|Кеч-могай
+goal_at_least|Кеч
+goal_at_most|Эн шуко
+goal_before|Ончыч
+goal_below_average|Мыйын кокла шот дене йымалне
+goal_between|коклаште
+goal_earlier_than_average|Мыйын кокла деч ончычрак
+goal_later_than_average|Мыйын кокла деч варарак
+icon_label|Иконка
+keep_editing|Редактироватлымашым умбакыже шуяш
+habit_link_diary|Дневникыш возымаш
+link_practices|Ссылка
+link_practices_hint|Ойырен налза, мо тиде койыш деч кораҥеш: пытартыш практикым, але Дневникыште возымо кече.
+linked_practices_title|Ушнышо практикым
+load_more_button|Ешартыш пурташ
+mixed_practice_label|Смешанный практикым
+month_1|Январь %d
+month_10|Октябрь %d
+month_11|Ноябрь %d
+month_12|декабрь %d
+month_2|февраль %d
+month_3|Март %d
+month_4|Апрель %d
+month_5|Май %d
+month_6|Июнь %d
+month_7|Июль %d
+month_8|Август %d
+month_9|сентябрь %d
+month_by_day|Кече-влак
+month_by_weekday|Паша кечын
+month_last_day|Тылзын пытартыш кечыже
+month_name_1|январь
+month_name_10|октябрь
+month_name_11|ноябрь
+month_name_12|декабрь
+month_name_2|февраль
+month_name_3|март
+month_name_4|апрель
+month_name_5|май
+month_name_6|июнь
+month_name_7|Июль
+month_name_8|Август
+month_name_9|сентябрь
+name_duplicate|Тиде лӱм уже кучылталтеш.
+name_required|Привычке лӱмым пурто.
+new_button|+ У койыш
+new_title|У койыш
+question_add|Йодышым ешарыза
+question_placeholder|Йодыш, мутлан, Кунам мый кочкаш тӱҥалынам?
+questions_label|Пытартыш жапыште йодса
+reminder_label|Ушештарена
+reminder_off|Офф
+reminder_title|Привычке жап
+repeat_formula|Формула
+repeat_none|Палемдыме кече уке
+routine_title|График да ушештарымаш
+schedule_custom|Йӱла
+session_total_count|Чыла шот %d
+shop_add_button|Ешартыш
+shop_add_title|Суаплыкым ешарен
+shop_balance_label|оксам кучылташ
+shop_borrow_label|марте налаш
+shop_buy_button|Налаш
+shop_buy_left|Варажым кодшо тыйын-влак: %s
+shop_buy_title|Тиде суаплыкым налаш?
+shop_daily_claim|+%s йодмаш
+shop_daily_claimed|Таче йодыныт. Эрла пӧртылза.
+shop_daily_title|Кече еда суаплык
+shop_edit_title|Суаплыкым вашталташ
+shop_empty|Эше суаплык уке. Иктаж-мом йӧратыметым ешарыза да тудлан акым пуыза.
+shop_name_placeholder|Иктаж-мо, кудым тый йӧратет
+shop_price_label|Ак
+shop_rewards_title|Тендан суаплыкда
+shop_stats_empty|Налме историйым тӱҥалаш суаплыкым налын.
+shop_stats_last|Пытартыш гана налме: %s
+shop_stats_month|Пытартыш 30 кече
+shop_stats_purchases|Налме вер
+shop_stats_spent|Тыйын кучылтмо
+shop_stats_title|Налме статистике
+shop_stats_week|Пытартыш 7 кече
+shop_subtitle|Шке койыш-шоктышым ыштен налме окса дене шке койышдам эмлыза
+span_end|Мучаш
+span_end_now|Кызыт мучаш
+span_goal_any|Кеч-могай кужыт
+span_goal_longer|Мыйын кокла деч кужурак
+span_goal_shorter|Мыйын кокла деч кӱчыкрак
+span_mode|Тӱҥалтыш гыч мучаш марте висыме
+span_running|куржталмаш
+span_start|Тӱҥалтыш
+statistics_title|Статистике
+stats_all_habits|Чыла койыш
+stats_answered|Вашмутым пуэн
+stats_answers_title|Вашмут-влак, пытартыш 30 кече
+stats_average|Кокла
+stats_best_hold|Эн сай кучен
+stats_best_streak|Эн сай радам
+stats_current_streak|Кызытсе радам
+stats_daily_completions|Кече еда ыштыме паша-влак
+stats_day_plural|%d кече
+stats_day_singular|%d кече
+stats_ended|Пытартыш
+stats_last_30_days|Пытартыш 30 кече
+stats_longest|Эн кужу
+stats_metric_trends|Висыме, пытартыш 30 кече
+stats_mood_average|Кокла кумыл
+stats_mood_checkins|Регистраций-влак
+stats_mood_title|Практике деч вара кумыл
+stats_no_rounds_month|Пытартыш тылзыште тур уке
+stats_no_rounds_week|Пытартыш арняште тур уке
+stats_on_target|Цельыште
+stats_point_off_target|цель деч ӧрдыжтӧ: %s
+stats_point_on_target|цельыште: %s
+stats_practice_time|Практике жап
+stats_spans_title|Спанс, пытартыш 30 кече
+stats_started|Тӱҥалын
+stats_time_range|Эн ондак - эн пытартыш
+stats_total|Чылаже
+stats_total_hold|Чыла кучен
+stats_weekday_pattern|Арня кече образец
+stats_wim_hof_hold_rounds|Вим Хоф тур-влакым куча
+tracking_check|Кечым палемдыза
+tracking_count|%d марте шотлаш
+tracking_hint|Ушнышо практикым да шотлымо
+tracking_span|Тӱҥалтыш гыч мучаш марте
+tracking_title|Отслеживание вариант-влак
+unit_hours|ч
+unit_minutes|м
+unsaved_message|Тиде койышлан вашталтышым арален кодымо деч ончыч?
+unsaved_title|Арален кодыдымо вашталтыш-влак
+week_fifth|Кандашымше
+week_first|Икымше
+week_fourth|Нылымше
+week_last|Пытартыш
+week_of_month_label|Тылзе арня
+week_second|Кокымшо
+week_third|Кумшо
+deactivated_hint|Тыште койыш-шоктышым шупшыза, тудым пашадыме ышташ манын, але шке койыш-шоктышышкыда угыч чолга ышташ манын.
+done_count_label|%d / %d койыш-шоктышым ыштен
+guide_coins|Кажне ыштыме койыш тыланда оксам конда, а нелырак-влак шукырак оксам конда. Кевытыште нуным шке ойырен налме суаплыклан кучылташ темдал!
+guide_meditation_edit|Тӧрлатымаште лӱмым, значокым, тӱсым да графикым вашталтен кертыда, практикым ушымаш да мом отслеживатлаш ойырен кертыда: шот, тӱҥалтыш гыч мучаш марте жап але йодыш-влак.
+guide_meditation_session_data|Кунам те ушнышо практикым пытареда, тудын кечыже шкеак темын. Тудын сессийже ден вашмутшым ончаш кеч-могай жапыште темше кечым темдал.
+guide_meditation_statistics|Статистике ончыкта, кузе те кушкын: тендан радам, тендан пытартыш 30 кече, да тендан вашмутда, spans да практикым ешарен.
+guide_meditation_views|Тиде почын привычке&#8217;историй, арня гыч арняш але календарь семын, тыге те мӧҥгеш ончалаш да кеч-могай кечын темен кертыда.
+guide_overview_grid|Кажне йыргешке – кече. Каныш кечым тергаш але шотлаш, йодышлан вашмутым пуаш але жапым тӱҥалаш да мучашлаш тудым темдал. Эше утларак пален налашлан койыш-шоктышым темдал, але тудым вашталтен радамлаш але Неактивныйыш кусараш шупшыза.
+guide_overview_progress|Тыште мый тачысе койыш-шоктышым да мыняр ыштыметым шотлем. Ончалза, кузе те каеда, барыште темеш!
+inactive_section|Неактивный койыш-шоктыш (%d)
+shop_button|Кевыт
+today|Таче
+no_sessions|Сессий уке
+practice_home_repetitions|%d повторений
+profile_progress_title|Паша
+results_metric_seconds|%ds
+results_rounds|%d тур
+review_count|Шот
+reward_icon_bubble_tea|Пузырьковый чай
+reward_icon_candle|Спа мом
+reward_icon_chocolate|Шоколад плитке
+stats_hourly_title|Шагат дене паша
+stats_hourly_empty|Пытартыш 30 кечыште верысе жапым возымо огыл.
+reward_icon_coffee|Кофе / кофеин
+reward_icon_energy_drink|Энергетик напитке
+reward_icon_soda|Сода
+round_number_label|Тур %d
+save_button|Аралаш
+session_count_plural|%d сессий-влак
+session_count_singular|%d сессий
+session_resize_button|Кугытшым вашталташ
+skip_button|Ӱшандарен кодаш
+statistics_day_offset_label|%dd
+statistics_now_label|Ынде
+sun_salutation_seconds_per_breath|%d s / шӱлыш
+tab_habits|койыш-шоктыш
+toggle_off|ОФФ
+toggle_on|ОН
+results_write_failed|Вашталтышым аралаш ок лий. Пожалуйста, угыч ыштен ончо.
+links_unavailable|Ушнышо паша-влак огыт лий
+records_unavailable|Привычке нерген записи-влак уке улыт
+practice_start_button|Практикым тӱҥалаш
+tutorial_step_progress|%d гыч %d ошкыл
+entity_profile|Субъект профиль
+entity_unavailable|Субъект доступен огыл.
+entity_open_failed|Entity профильым почаш ок лий.
+sync_unavailable|Привычке синхронизаций доступен огыл
+start_failed|Привычке-влакым тӱҥалын кертын огыл.
+stats_trend_keyboard|Точко-влаклан ←/→ да висымашлан ↑/↓ кучылташ.
+default_reading_name|Лудаш
+default_walking_name|Ошкыл
+default_water_name|Вӱдым йӱаш
+default_stretching_name|Стреч
+resize_habit_column|Привычке столбецын кугытшым вашталташ

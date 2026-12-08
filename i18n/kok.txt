@@ -1,0 +1,314 @@
+guide_title|मार्गदर्शक
+back_button|फाटीं
+next_button|फुडें
+done_button|केल्लें
+overview_title|नियाळ
+today_label|आयज
+shop_title|दुकान
+add_habit|संवय जोडप
+name_label|नांव
+diff_easy|सोंपें
+diff_medium|माध्यम हें
+diff_hard|कठीण
+diff_very_hard|खूप कठीण
+kind_count|काउंट
+kind_yes_no|हो वा ना
+goal_label|बरें केन्ना
+goal_invalid|वैध ध्येय दाखयात. वेळ आनी लांबाय खातीर वरां:मिनिटां वापरात.
+streak_label|स्ट्रीक
+last_30_days|फाटले 30 दीस
+deactivate_button|निश्क्रीय करप
+activate_button|सक्रिय करप
+rewards_title|इनामां
+price_label|किंमत
+buy_button|खरेदी करप
+claim_button|दावो करप
+claimed_label|दावो केला
+kind_label|प्रकारचें
+add_button|जोडप
+language_label|भास
+cancel_button|रद्द करप
+clear_button|स्पश्ट करप
+close_button|बंद करचें
+delete_button|काडून उडोवप
+discard_button|उडोवप
+exercise_astral_projection|सूक्ष्म प्रक्षेपण
+exercise_meditation|ध्यान करप
+exercise_patterns|श्वास घेवपाची पद्दत
+exercise_sun_salutation|सूर्य नमस्कार
+exercise_tai_chi|ताई ची
+exercise_wim_hof|विम होफ श्वास घेवप
+exercise_workout|7 मिनटांचो वर्कआउट
+answer_as|अशी जाप दिवप
+answer_no|क्र
+answer_number|क्रमांक
+answer_text|मजकूर
+answer_time|वेळ
+answer_yes|होय
+answer_yes_no|हो वा ना
+change_coins|नाणीं: %s » %s
+change_color|रंग बदलला
+change_created|तयार केल्लें
+change_deleted|काडून उडयलां
+change_description|वर्णन बदललां
+change_difficulty|अडचण: %s » %s
+change_icon|चिन्न बदललें
+change_name|नांव बदललें: %s » %s
+change_paused|विराम दिल्लें
+change_practices|जोडिल्लीं पद्दतीं बदललीं
+change_question_added|प्रस्न जोडला: %s
+change_question_answer|%s: %s » %s अशी जाप
+change_question_goal|%s: बरें जेन्ना %s » %s
+change_question_removed|प्रस्न काडून उडयलो: %s
+change_question_words|प्रस्न परतून शब्दबद्ध केला: %s » %s
+change_reminder|स्मरणिका: %s » %s
+change_resumed|परतून सुरू जालें
+change_schedule|वेळापत्रक बदललां
+change_span_goal|जेन्ना %s » %s बरो व्यापता.
+change_tracking|ट्रॅकिंग: %s » %s
+changes_title|बदल करप
+coins_per_occurrence|दर घडणुकेक नाणीं
+coins_signed_hint|नकारात्मक मोलां नाणीं कपात करतात; ० कांयच दिना.
+color_label|रंग हें नांव
+counter_mode|काउंटर मोड
+counter_target|दिसपट्टें लक्ष्य
+create_button|संवय तयार करप
+custom_coins|सानुकूल नाणीं
+day_entries|नोंदी
+day_fri|शुक्रार
+day_mon|सोम
+day_sat|शनि
+day_sun|सूर्य
+day_thu|गुरु
+day_total_count_suffix| / एकूण %d
+day_tue|मंगळार
+day_wed|बुधवार 1960 वर्सा
+default_exercise_description|7 मिनटांचो वर्कआउट पुराय करचो.
+default_exercise_name|व्यायाम करप
+default_meditation_description|श्वास आनी ध्यान सत्रां.
+default_meditation_name|ध्यान करप
+default_name_format|संवय %d
+default_yoga_description|योग अभ्यास सत्रां.
+default_yoga_name|योग
+delete_habit_button|संवय काडून उडोवप
+delete_message|ही संवय काडून उडोवप? हें फाटीं घेवंक मेळना.
+delete_title|संवय काडून उडोवप?
+description_label|वर्णन (पर्यायी) 1.1.
+details_title|तपशील
+difficulty_earns_easy|तुमी करतात त्या दर दिसा 1⁄2 नाणें मेळयता.
+difficulty_earns_hard|दर दिसा तुमी तें करतात 2 नाणीं मेळयता.
+difficulty_earns_medium|तुमी करतात त्या दर दिसा 1 नाणें मेळयता.
+difficulty_earns_very_hard|दर दिसा तुमी तें करतात 3 नाणीं मेळयता.
+difficulty_easy|सोंपें
+difficulty_hard|कठीण
+difficulty_label|अडचण
+difficulty_medium|माध्यम हें
+difficulty_very_hard|खूप कठीण
+edit_title|संपादन करपाची संवय
+empty_title|कसलीच संवय निर्माण जावंक ना
+entry_add|नोंद जोडप
+every_day|दर दिसा
+every_month|दर म्हयन्याक
+every_n_days|दर %d दिसांनी
+every_n_months|दर %d म्हयन्यांनी
+every_n_weeks|दर %d सप्तकांनी
+every_n_years|दर %d वर्सांनी
+every_week|दर सप्तकांत
+every_year|दर वर्सा
+focus_calendar|कॅलेंडर
+focus_week|सप्तक
+formula_hint|सूत्र खरे आशिल्ल्या दिसांनी ही संवय नियोजीत केल्ली आसता. चडांत चड: days, weeks, months, years (वेळापत्रक सेट केल्ल्यान), weekday (सोमार 1 ते आयतार 7), day, month, year, yearday, daysleft (म्हयनोांत सोडलो) आनी nth (म्हयनोांतलो असो सप्तकाचो दीस). संचालक: + - * / %, = != < > <= >=, and, or, not. देखीक: days % 3 = 0.
+formula_invalid|हें सूत्र वाचूंक मेळना.
+goal_above_average|म्हज्या सरासरी परस चड
+goal_after|उपरांत
+goal_and|आनी
+goal_any|खंयचोय
+goal_at_least|उण्यांत उणें
+goal_at_most|चडांत चड
+goal_before|आदीं
+goal_below_average|म्हज्या सरासरी परस सकयल
+goal_between|मदीं
+goal_earlier_than_average|म्हज्या सरासरी परस आदीं
+goal_later_than_average|म्हज्या सरासरी परस फुडें
+icon_label|चिन्न
+keep_editing|संपादन करत रावचें
+habit_link_diary|डायरी नोंदणी
+link_practices|दुवो
+link_practices_hint|ही संवय कितें चेक ऑफ करता तें निवडात: एक सोंपिल्ली सराव, वा तुमी डायरींत बरयतात तो दीस.
+linked_practices_title|जोडिल्लीं पद्दतीं
+load_more_button|चड लोड करचें
+mixed_practice_label|मिश्र पद्दत
+month_1|जानेवारी %d
+month_10|ऑक्टोबर %d
+month_11|नोव्हेंबर %d
+month_12|डिसेंबर %d
+month_2|फेब्रुवारी %d
+month_3|मार्च %d 1.1.
+month_4|एप्रिल %d
+month_5|मे %d
+month_6|जून %d 1.1.
+month_7|जुलय %d
+month_8|ऑगस्ट %d
+month_9|सप्टेंबर %d
+month_by_day|दिसांनी
+month_by_weekday|सप्तकाच्या दिसा
+month_last_day|म्हयन्याचो निमाणो दीस
+month_name_1|जानेवारी
+month_name_10|ऑक्टोबर
+month_name_11|नोव्हेंबर
+month_name_12|डिसेंबर
+month_name_2|फेब्रुवारी
+month_name_3|मार्च म्हयन्यांत
+month_name_4|एप्रिल
+month_name_5|मे 178§ मे
+month_name_6|जूनांत
+month_name_7|जुलय
+month_name_8|ऑगस्ट
+month_name_9|सप्टेंबर
+name_duplicate|हें नांव पयलींच वापरांत आसा.
+name_required|संवय नांव दाखयात.
+new_button|+ नवी संवय
+new_title|नवी संवय
+question_add|प्रस्न जोडचो
+question_placeholder|एक प्रस्न, उदा. केन्ना जेवपाक लागलो?
+questions_label|केल्यार विचारप
+reminder_label|म्हाका याद करून दिवप
+reminder_off|बंद
+reminder_title|एके संवयेचो वेळ
+repeat_formula|सूत्र
+repeat_none|थारायिल्ले दीस नात
+routine_title|वेळापत्रक & स्मरणपत्र
+schedule_custom|रितीरिवाज
+session_total_count|एकूण गणना %d
+shop_add_button|जोडप
+shop_add_title|इनाम जोडचें
+shop_balance_label|खर्च करपाक नाणीं
+shop_borrow_label|पर्यंत रीण घेवप
+shop_buy_button|खरेदी करप
+shop_buy_left|उपरांत सोडिल्लीं नाणीं: %s
+shop_buy_title|हें इनाम विकतें घेवप?
+shop_daily_claim|दावो +%s
+shop_daily_claimed|आयज दावो केला. फाल्यां परत येयात.
+shop_daily_title|दर दिसा इनाम
+shop_edit_title|इनाम बदलप
+shop_empty|अजून इनामां नात. तुमकां आवडटा तें कितें तरी घालून ताका मोल दिवचें.
+shop_name_placeholder|तुमकां आवडटा अशें कितें तरी
+shop_price_label|किंमत
+shop_rewards_title|तुमचीं इनामां
+shop_stats_empty|तुमचो खरेदी इतिहास सुरू करपाक इनाम विकतें घेयात.
+shop_stats_last|निमाणें खरेदी केल्लें: %s
+shop_stats_month|फाटले 30 दीस
+shop_stats_purchases|खरेदी करप
+shop_stats_spent|खर्च केल्लीं नाणीं
+shop_stats_title|खरेदीची आंकडेवारी
+shop_stats_week|फाटले 7 दीस
+shop_subtitle|तुमच्या संवयींनी मेळयल्ल्या नाण्यांनी स्वताक वागयात
+span_end|निमाणें
+span_end_now|आतां सोंपता
+span_goal_any|खंयचीय लांबाय
+span_goal_longer|म्हज्या सरासरी परस लांब
+span_goal_shorter|म्हज्या सरासरी परस ल्हान
+span_mode|सुरवाती ते निमाणे मेरेन माप
+span_running|चलता
+span_start|सुरू करप
+statistics_title|आंकडेवारी
+stats_all_habits|सगळ्यो संवयी
+stats_answered|जाप दिली
+stats_answers_title|जापो, फाटले 30 दीस
+stats_average|सरासरी
+stats_best_hold|बेस्ट होल्ड
+stats_best_streak|बेस्ट स्ट्रीक
+stats_current_streak|सद्याची लकीर
+stats_daily_completions|दर दिसा पूर्णताय
+stats_day_plural|%d दीस
+stats_day_singular|%d दीस
+stats_ended|सोंपलें
+stats_last_30_days|फाटले 30 दीस
+stats_longest|सगळ्यांत लांब
+stats_metric_trends|माप, 30 दीस
+stats_mood_average|सरासरी मूड
+stats_mood_checkins|चेक-इन करप
+stats_mood_title|सराव उपरांतचो मूड
+stats_no_rounds_month|फाटल्या म्हयन्यांत फेऱ्यो नात
+stats_no_rounds_week|फाटल्या सप्तकांत फेऱ्यो नात
+stats_on_target|लक्ष्याचेर
+stats_point_off_target|लक्ष्या भायर: %s
+stats_point_on_target|लक्ष्याचेर: %s
+stats_practice_time|सराव वेळ
+stats_spans_title|स्पॅन्स, 30 दीस टिकतात
+stats_started|सुरू जालें
+stats_time_range|सगळ्यांत पयलीं - नवीनतम
+stats_total|एकूण
+stats_total_hold|एकूण होल्ड
+stats_weekday_pattern|सप्तकाच्या दिसाचो नमुनो
+stats_wim_hof_hold_rounds|विम होफ फेऱ्यो धरतात
+tracking_check|दीस चिन्न करात
+tracking_count|%d मेरेन मेजप.
+tracking_hint|जोडिल्लीं पद्दतीं आनी गणना
+tracking_span|सुरवात करून निमाणे मेरेन
+tracking_title|ट्रॅकिंग पर्याय
+unit_hours|ज
+unit_minutes|म
+unsaved_message|वचचे पयलीं हे संवयींत तुमचे बदल जतनाय घेयात?
+unsaved_title|जतनाय नाशिल्ले बदल
+week_fifth|पांचवें
+week_first|पयलें
+week_fourth|चवथो
+week_last|निमाणें
+week_of_month_label|म्हयन्याचो सप्तक
+week_second|दुसरें
+week_third|तिसरें
+deactivated_hint|एक संवय निश्क्रीय करपाक हांगा ओडून घेवची, वा ती परतून सक्रिय करपाक तुमच्या संवयींनी वयर काडची.
+done_count_label|%d / %d सवयीं केलीं
+guide_coins|तुमी पुराय केल्ली दरेक संवय तुमकां नाणीं मेळयता, आनी कठीण संवय चड मेळयतात. तुमी स्वता वेंचून काडिल्ल्या इनामां खातीर त्यो खर्च करपाक दुकानाचेर टॅप करात!
+guide_meditation_edit|संपादनांत, तुमी नांव, चिन्न, रंग आनी वेळापत्रक, दुवो पद्दती बदलूं येतात, आनी कितें मागोवपाचें तें निवडूंक शकतात: एक गणना, सुरवाती सावन निमाणे मेरेनचो स्पॅन, वा प्रस्न.
+guide_meditation_session_data|जेन्ना तुमी लिंक केल्ली सराव सोंपता तेन्ना ताचो दीस स्वता भरता. भरिल्लो दीस खंयच्याय वेळार टॅप करात ताचे सत्र आनी जापो पळोवपाक.
+guide_meditation_statistics|आंकडेवारी तुमी कशे वाडटात तें दाखयता: तुमचे स्ट्रीक, तुमचे निमाणे 30 दीस, आनी तुमचीं जाप, स्पॅन आनी सराव कितें जोडटात.
+guide_meditation_views|हाका लागून संवयचो इतिहास उगडटा, सप्तका प्रमाण वा कॅलेंडर म्हणून, देखून तुमी फाटीं पळोवंक शकतात आनी खंयच्याय दिसा भरूंक शकतात.
+guide_overview_grid|दरेक वर्तुळ एक दीस आसता. सुटीचो दीस तपासपाक, वा मेजपाक, प्रस्नांक जाप दिवपाक वा स्पॅन सुरू करपाक आनी सोंपपाक ताचेर टॅप करात. चड खातीर एक संवय टॅप करात, वा ती परतून क्रमवारीत करपाक वा निश्क्रीय करपाक ती ओडून घेयात.
+guide_overview_progress|हांगा आयच्या सवयींची आनी तुमी कितले केल्यात हाची गणना दवरतां. वतना बार भरता तें पळयात!
+inactive_section|निष्क्रिय संवय (%d) 1.1.
+shop_button|दुकान
+today|आयज
+no_sessions|अधिवेशन ना
+practice_home_repetitions|%d प्रतिनिधी
+profile_progress_title|उपक्रम
+results_metric_seconds|%dस
+results_rounds|%d फेऱ्यो
+review_count|काउंट
+reward_icon_bubble_tea|बबल च्या
+reward_icon_candle|स्पा मेणवात
+reward_icon_chocolate|चॉकलेट बार
+stats_hourly_title|तासा प्रमाण कार्यावळ
+stats_hourly_empty|फाटल्या 30 दिसांत थळावो वेळ नोंद जावंक ना.
+reward_icon_coffee|कॉफी / कॅफीन
+reward_icon_energy_drink|ऊर्जा पेय
+reward_icon_soda|सोडा हें नांव
+round_number_label|गोल %d
+save_button|वाचवप
+session_count_plural|%d सत्रां
+session_count_singular|%d सत्र
+session_resize_button|आकार बदलप
+skip_button|वगडावप
+statistics_day_offset_label|%dघ
+statistics_now_label|आतां
+sun_salutation_seconds_per_breath|%d s / श्वास घेवप
+tab_habits|संवयी
+toggle_off|बंद करप
+toggle_on|चालू आसा
+results_write_failed|बदल जतनाय घेवंक शकले नात. उपकार करून परतून यत्न करात.
+links_unavailable|जोडिल्लीं कार्यावळी उपलब्ध नात
+records_unavailable|संवय नोंदी उपलब्ध नात
+practice_start_button|सराव सुरू करप
+tutorial_step_progress|%d चें पावल %d.
+entity_profile|अस्तित्वाची वळख
+entity_unavailable|अस्तित्व उपलब्ध ना.
+entity_open_failed|अस्तित्व प्रोफायल उगडूंक शकलो ना.
+sync_unavailable|संवय समक्रमण उपलब्ध ना
+start_failed|संवय सुरू करूंक शकली ना.
+stats_trend_keyboard|बिंदूखातीर ←/→ आनी मापनाखातीर ↑/↓ वापरात.
+default_reading_name|वाचात
+default_walking_name|चलप
+default_water_name|उदक पियेवप
+default_stretching_name|ताणून घेवप
+resize_habit_column|सवय स्तंभ आकार बदलप

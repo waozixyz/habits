@@ -1,0 +1,314 @@
+guide_title|መመሪያ
+back_button|ተመለስ
+next_button|ቀጣይ
+done_button|ተከናውኗል
+overview_title|አጠቃላይ እይታ
+today_label|ዛሬ
+shop_title|ሱቅ
+add_habit|ልማድ ጨምር
+name_label|ስም
+diff_easy|ቀላል
+diff_medium|መካከለኛ
+diff_hard|ከባድ
+diff_very_hard|በጣም ከባድ
+kind_count|ቆጠራ
+kind_yes_no|አዎ ወይም አይደለም
+goal_label|ጥሩ ሲሆን
+goal_invalid|ትክክለኛ ግብ አስገባ። ሰዓቶችን ይጠቀሙ፡ደቂቃዎችን ለግዜዎች እና ርዝመቶች።
+streak_label|ጭረት
+last_30_days|ያለፉት 30 ቀናት
+deactivate_button|አቦዝን
+activate_button|አግብር
+rewards_title|ሽልማቶች
+price_label|ዋጋ
+buy_button|ይግዙ
+claim_button|የይገባኛል ጥያቄ
+claimed_label|ይገባኛል
+kind_label|ዓይነት
+add_button|አክል
+language_label|ቋንቋ
+cancel_button|ሰርዝ
+clear_button|አጽዳ
+close_button|ዝጋ
+delete_button|ሰርዝ
+discard_button|አስወግድ
+exercise_astral_projection|የከዋክብት ትንበያ
+exercise_meditation|ማሰላሰል
+exercise_patterns|የመተንፈሻ አካላት
+exercise_sun_salutation|የፀሐይ ሰላምታ
+exercise_tai_chi|ታይ ቺ
+exercise_wim_hof|ዊም ሆፍ መተንፈሻ
+exercise_workout|7-ደቂቃ የአካል ብቃት እንቅስቃሴ
+answer_as|መልስ እንደ
+answer_no|ቁ
+answer_number|ቁጥር
+answer_text|ጽሑፍ
+answer_time|ጊዜ
+answer_yes|አዎ
+answer_yes_no|አዎ ወይም አይደለም
+change_coins|ሳንቲሞች፡ %s » %s
+change_color|ቀለም ተቀይሯል።
+change_created|ተፈጠረ
+change_deleted|ተሰርዟል።
+change_description|መግለጫ ተቀይሯል።
+change_difficulty|አስቸጋሪ፡ %s » %s
+change_icon|አዶ ተለውጧል
+change_name|ተቀይሯል፡ %s » %s
+change_paused|ባለበት ቆሟል
+change_practices|የተገናኙ ልምዶች ተለውጠዋል
+change_question_added|ጥያቄ ታክሏል፡ %s
+change_question_answer|%s፡ መልስ እንደ %s » %s
+change_question_goal|%s፡ ጥሩ %s » %s ነው።
+change_question_removed|ጥያቄ ተወግዷል፡ %s
+change_question_words|ጥያቄ እንደገና ተጽፏል፡ %s » %s
+change_reminder|አስታዋሽ፡ %s » %s
+change_resumed|ከቆመበት ቀጥሏል።
+change_schedule|መርሐግብር ተለውጧል
+change_span_goal|ጥሩ የሚሆነው %s » %s ሲሆን ነው።
+change_tracking|መከታተል፡ %s » %s
+changes_title|ለውጦች
+coins_per_occurrence|ሳንቲም በአንድ ክስተት
+coins_signed_hint|አሉታዊ ዋጋዎች ሳንቲሞችን ይቀንሳሉ; 0 ምንም አይሰጥም.
+color_label|ቀለም
+counter_mode|ቆጣሪ ሁነታ
+counter_target|ዕለታዊ ዒላማ
+create_button|ልማድ ፍጠር
+custom_coins|ብጁ ሳንቲሞች
+day_entries|ግቤቶች
+day_fri|ዓርብ
+day_mon|ሰኞ
+day_sat|ቅዳሜ
+day_sun|ፀሐይ
+day_thu|እ.ኤ.አ
+day_total_count_suffix| / ጠቅላላ %d
+day_tue|ማክሰኞ
+day_wed|ረቡዕ
+default_exercise_description|የ 7 ደቂቃ የአካል ብቃት እንቅስቃሴን ያጠናቅቁ።
+default_exercise_name|የአካል ብቃት እንቅስቃሴ ያድርጉ
+default_meditation_description|የመተንፈስ እና የማሰላሰል ክፍለ ጊዜዎች.
+default_meditation_name|ማሰላሰል
+default_name_format|ልማድ %d
+default_yoga_description|የዮጋ ልምምድ ክፍለ ጊዜዎች.
+default_yoga_name|ዮጋ
+delete_habit_button|ልማድን ሰርዝ
+delete_message|ይህን ልማድ ይሰረዝ? ይህ ሊቀለበስ አይችልም።
+delete_title|ልማድ ይሰረዝ?
+description_label|መግለጫ (አማራጭ)
+details_title|ዝርዝሮች
+difficulty_earns_easy|በእያንዳንዱ ቀን ½ ሳንቲም ያገኛል።
+difficulty_earns_hard|ባደረጉት በእያንዳንዱ ቀን 2 ሳንቲም ያገኛል።
+difficulty_earns_medium|ባደረጉት በእያንዳንዱ ቀን 1 ሳንቲም ያገኛል።
+difficulty_earns_very_hard|ባደረጉት በእያንዳንዱ ቀን 3 ሳንቲሞችን ያገኛል።
+difficulty_easy|ቀላል
+difficulty_hard|ከባድ
+difficulty_label|አስቸጋሪነት
+difficulty_medium|መካከለኛ
+difficulty_very_hard|በጣም ከባድ
+edit_title|ልማድን ማስተካከል
+empty_title|ምንም ልማዶች አልተፈጠሩም።
+entry_add|መግቢያ አክል
+every_day|በየቀኑ
+every_month|በየወሩ
+every_n_days|በየ%d ቀናት
+every_n_months|በየ%d ወሩ
+every_n_weeks|በየ%d ሳምንቱ
+every_n_years|በየ%d ዓመታት
+every_week|በየሳምንቱ
+every_year|በየዓመቱ
+focus_calendar|የቀን መቁጠሪያ
+focus_week|ሳምንት
+formula_hint|ልማዱ ቀመሩ እውነት በሆነባቸው ቀናት ውስጥ የታቀደ ነው። ተለዋዋጮች፡ days, weeks, months, years (መርሃግብሩ ከተዘጋጀ ጀምሮ)፣ weekday (ከሰኞ 1 እስከ እሑድ 7)፣ day, month, year, yearday፣ daysleft (በወሩ ውስጥ የቀረው) እና nth (በወሩ ውስጥ ያሉ የስራ ቀናት)። ኦፕሬተሮች፡ + - * / %, = != < > <= >=, and, or, not ምሳሌ፡ days % 3 = 0
+formula_invalid|ይህ ቀመር ሊነበብ አይችልም።
+goal_above_average|ከአማካይ በላይ
+goal_after|በኋላ
+goal_and|እና
+goal_any|ማንኛውም
+goal_at_least|ቢያንስ
+goal_at_most|ቢበዛ
+goal_before|በፊት
+goal_below_average|ከአማካይ በታች
+goal_between|መካከል
+goal_earlier_than_average|ከአማካይ ቀደም ብሎ
+goal_later_than_average|ከአማካይ በኋላ
+icon_label|አዶ
+keep_editing|ማረምዎን ይቀጥሉ
+habit_link_diary|ማስታወሻ ደብተር መግቢያ
+link_practices|አገናኝ ወደ
+link_practices_hint|ይህንን ልማድ የሚፈታተኑትን ይምረጡ፡ የተጠናቀቀ ልምምድ ወይም በማስታወሻ ደብተር ውስጥ የሚጽፉትን ቀን።
+linked_practices_title|የተገናኙ ልምዶች
+load_more_button|ተጨማሪ ጫን
+mixed_practice_label|ድብልቅ ልምምድ
+month_1|ጥር %d
+month_10|ኦክቶበር %d
+month_11|ህዳር %d
+month_12|ዲሴምበር %d
+month_2|የካቲት %d
+month_3|መጋቢት %d
+month_4|ኤፕሪል %d
+month_5|ሜይ %d
+month_6|ሰኔ %d
+month_7|ጁላይ %d
+month_8|ኦገስት %d
+month_9|ሴፕቴምበር %d
+month_by_day|በቀናት
+month_by_weekday|በሳምንቱ ቀናት
+month_last_day|የወሩ የመጨረሻ ቀን
+month_name_1|ጥር
+month_name_10|ጥቅምት
+month_name_11|ህዳር
+month_name_12|ታኅሣሥ
+month_name_2|የካቲት
+month_name_3|መጋቢት
+month_name_4|ሚያዝያ
+month_name_5|ግንቦት
+month_name_6|ሰኔ
+month_name_7|ሀምሌ
+month_name_8|ነሐሴ
+month_name_9|መስከረም
+name_duplicate|ይህ ስም አስቀድሞ ጥቅም ላይ ውሏል።
+name_required|የልማድ ስም ያስገቡ።
+new_button|+ አዲስ ልማድ
+new_title|አዲስ ልማድ
+question_add|ጥያቄ ጨምር
+question_placeholder|ጥያቄ፣ ለምሳሌ. መብላት የጀመርኩት መቼ ነው?
+questions_label|ሲጨርሱ ይጠይቁ
+reminder_label|አስታውሰኝ በ
+reminder_off|ጠፍቷል
+reminder_title|ለልማድ ጊዜ
+repeat_formula|ቀመር
+repeat_none|ምንም የተቀጠሩ ቀናት የሉም
+routine_title|መርሐግብር እና አስታዋሽ
+schedule_custom|ብጁ
+session_total_count|ጠቅላላ ብዛት %d
+shop_add_button|አክል
+shop_add_title|ሽልማት ጨምር
+shop_balance_label|የሚወጡ ሳንቲሞች
+shop_borrow_label|እስከ መበደር
+shop_buy_button|ይግዙ
+shop_buy_left|በኋላ የቀሩ ሳንቲሞች፡ %s
+shop_buy_title|ይህንን ሽልማት ይግዙ?
+shop_daily_claim|የይገባኛል ጥያቄ +%s
+shop_daily_claimed|ዛሬ ይገባኛል. ነገ ተመለሱ።
+shop_daily_title|ዕለታዊ ሽልማት
+shop_edit_title|ሽልማትን ይቀይሩ
+shop_empty|እስካሁን ምንም ሽልማቶች የሉም። የሚደሰቱበትን ነገር ያክሉ እና ዋጋ ይስጡት።
+shop_name_placeholder|የሚያስደስት ነገር
+shop_price_label|ዋጋ
+shop_rewards_title|ሽልማቶችዎ
+shop_stats_empty|የግዢ ታሪክዎን ለመጀመር ሽልማት ይግዙ።
+shop_stats_last|ለመጨረሻ ጊዜ የተገዛው፡ %s
+shop_stats_month|ያለፉት 30 ቀናት
+shop_stats_purchases|ግዢዎች
+shop_stats_spent|የወጣ ሳንቲሞች
+shop_stats_title|የግዢ ስታቲስቲክስ
+shop_stats_week|የመጨረሻዎቹ 7 ቀናት
+shop_subtitle|ልማድዎ በሚያገኙት ሳንቲም እራስዎን ያክሙ
+span_end|መጨረሻ
+span_end_now|አሁን ያበቃል
+span_goal_any|ማንኛውም ርዝመት
+span_goal_longer|ከአማካይ የበለጠ ይረዝማል
+span_goal_shorter|ከአማካይ ያነሰ
+span_mode|ልኬት መጀመሪያ እስከ መጨረሻ
+span_running|እየሄደ ነው።
+span_start|ጀምር
+statistics_title|ስታቲስቲክስ
+stats_all_habits|ሁሉም ልምዶች
+stats_answered|መልስ ሰጥተዋል
+stats_answers_title|መልሶች፣ ያለፉት 30 ቀናት
+stats_average|አማካኝ
+stats_best_hold|ምርጥ መያዣ
+stats_best_streak|ምርጥ ጅረት
+stats_current_streak|የአሁኑ ጅረት
+stats_daily_completions|ዕለታዊ ማጠናቀቂያዎች
+stats_day_plural|%d ቀናት
+stats_day_singular|%d ቀን
+stats_ended|አልቋል
+stats_last_30_days|ያለፉት 30 ቀናት
+stats_longest|ረጅሙ
+stats_metric_trends|መለኪያዎች፣ ያለፉት 30 ቀናት
+stats_mood_average|አማካይ ስሜት
+stats_mood_checkins|ተመዝግበው መግባት
+stats_mood_title|ከተለማመዱ በኋላ ስሜት
+stats_no_rounds_month|ባለፈው ወር ምንም ዙር የለም።
+stats_no_rounds_week|ባለፈው ሳምንት ምንም ዙር የለም።
+stats_on_target|ዒላማ ላይ
+stats_point_off_target|ከዒላማ ውጪ፡ %s
+stats_point_on_target|በዒላማው ላይ፡ %s
+stats_practice_time|የልምምድ ጊዜ
+stats_spans_title|ስፓንሶች፣ ያለፉት 30 ቀናት
+stats_started|ተጀምሯል።
+stats_time_range|የመጀመሪያ - የቅርብ ጊዜ
+stats_total|ጠቅላላ
+stats_total_hold|አጠቃላይ መያዣ
+stats_weekday_pattern|የሳምንት ቀን ስርዓተ-ጥለት
+stats_wim_hof_hold_rounds|ዊም ሆፍ ዙሮችን ይይዛሉ
+tracking_check|ቀኑን ምልክት ያድርጉ
+tracking_count|ወደ %d ይቁጠሩ
+tracking_hint|የተገናኙ ልምዶች እና ቆጠራዎች
+tracking_span|ጀምር እስከ መጨረሻ
+tracking_title|የመከታተያ አማራጮች
+unit_hours|ሰ
+unit_minutes|ሜ
+unsaved_message|ከመሄድዎ በፊት ለውጦችዎን በዚህ ልማድ ይቆጥቡ?
+unsaved_title|ያልተቀመጡ ለውጦች
+week_fifth|አምስተኛ
+week_first|መጀመሪያ
+week_fourth|አራተኛ
+week_last|የመጨረሻ
+week_of_month_label|የወሩ ሳምንት
+week_second|ሁለተኛ
+week_third|ሦስተኛ
+deactivated_hint|የቦዘነ ለማድረግ ልማድን ወደዚህ ጎትት ወይም ወደ ልማዶችህ ግባ።
+done_count_label|%d / %d ልማዶች ተከናውነዋል
+guide_coins|የምታጠናቅቅ ልማድ ሁሉ ሳንቲሞችን ያስገኝልሃል፣ እና ከባድ የሆኑት ደግሞ የበለጠ ገቢ ያገኛሉ። እርስዎ እራስዎ በመረጡት ሽልማቶች ላይ ለማዋል ሱቁን ይንኩ።
+guide_meditation_edit|በአርትዖት ውስጥ ስሙን፣ አዶውን፣ ቀለሙን እና መርሃ ግብሩን፣ ልምዶቹን ማገናኘት እና ምን እንደሚከታተል መምረጥ ይችላሉ፡ ቆጠራ፣ ከመጀመሪያ እስከ መጨረሻ ያለው ርቀት ወይም ጥያቄዎች።
+guide_meditation_session_data|የተያያዘውን ልምምድ ሲጨርሱ ቀኑ በራሱ ይሞላል። ክፍሎቹን እና መልሶቹን ለማየት የተሞላ ቀንን በማንኛውም ጊዜ ይንኩ።
+guide_meditation_statistics|ስታቲስቲክስ የሚያሳየው እንዴት እያደጉ ነው፡ የእርሶን እርከን፣ ያለፉት 30 ቀናት፣ እና የእርስዎ መልሶች፣ ጊዜዎች እና ልምዶች ምን ላይ ይጨምራሉ።
+guide_meditation_views|ይህ የልማዱን ታሪክ ከሳምንት ከሳምንት ወይም እንደ ካላንደር ይከፍታል ስለዚህ ወደ ኋላ መለስ ብለው በማንኛውም ቀን መሙላት ይችላሉ።
+guide_overview_grid|እያንዳንዱ ክበብ አንድ ቀን ነው. የእረፍት ቀንን ለማየት፣ ወይም ለመቁጠር፣ ለጥያቄዎች መልስ ለመስጠት ወይም አንድ ጊዜ ለመጀመር እና ለመጨረስ ይንኩት። ለበለጠ ልማድ መታ ያድርጉ ወይም እንደገና ለመደርደር ይጎትቱት ወይም ወደ እንቅስቃሴ-አልባ ይውሰዱት።
+guide_overview_progress|እዚህ የዛሬን ልማዶች እና ምን ያህል እንደሰራህ ቆጥሬዋለሁ። ሲሄዱ አሞሌው ሲሞላ ይመልከቱ!
+inactive_section|የቦዘኑ ልማዶች (%d)
+shop_button|ሱቅ
+today|ዛሬ
+no_sessions|ምንም ክፍለ ጊዜዎች የሉም
+practice_home_repetitions|%d reps
+profile_progress_title|እንቅስቃሴ
+results_metric_seconds|%dዎች
+results_rounds|%d ዙሮች
+review_count|ቆጠራ
+reward_icon_bubble_tea|የአረፋ ሻይ
+reward_icon_candle|ስፓ ሻማ
+reward_icon_chocolate|ቸኮሌት ባር
+stats_hourly_title|እንቅስቃሴ በሰዓት
+stats_hourly_empty|ባለፉት 30 ቀናት ውስጥ ምንም የአካባቢ ጊዜ አልተመዘገበም።
+reward_icon_coffee|ቡና / ካፌይን
+reward_icon_energy_drink|የኃይል መጠጥ
+reward_icon_soda|ሶዳ
+round_number_label|ዙር %d
+save_button|አስቀምጥ
+session_count_plural|%d ክፍለ-ጊዜዎች
+session_count_singular|%d ክፍለ ጊዜ
+session_resize_button|መጠን መቀየር
+skip_button|ዝለል
+statistics_day_offset_label|%dመ
+statistics_now_label|አሁን
+sun_salutation_seconds_per_breath|%d ሰ / እስትንፋስ
+tab_habits|ልማዶች
+toggle_off|ጠፍቷል
+toggle_on|በርቷል
+results_write_failed|ለውጦችን ማስቀመጥ አልተቻለም። እባክዎ እንደገና ይሞክሩ።
+links_unavailable|የተገናኙ እንቅስቃሴዎች አይገኙም።
+records_unavailable|የልምድ መዝገቦች አይገኙም።
+practice_start_button|ልምምድ ይጀምሩ
+tutorial_step_progress|ደረጃ %d ከ %d
+entity_profile|የህጋዊ አካል መገለጫ
+entity_unavailable|አካል የለም።
+entity_open_failed|የድርጅት መገለጫውን መክፈት አልተቻለም።
+sync_unavailable|ልማድ ማመሳሰል የለም።
+start_failed|ልምዶችን መጀመር አልተቻለም።
+stats_trend_keyboard|←/→ ለነጥቦች እና ↑/↓ ለመለካት ይጠቀሙ።
+default_reading_name|አንብብ
+default_walking_name|መራመድ
+default_water_name|ውሃ ይጠጡ
+default_stretching_name|ዘርጋ
+resize_habit_column|የልማድ ዓምድ መጠን ቀይር

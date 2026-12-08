@@ -1,0 +1,314 @@
+guide_title|Gbɛtsɔɔmɔ
+back_button|Sɛɛ
+next_button|Nɔ ni nyiɛ sɛɛ
+done_button|Afee
+overview_title|Nɔkwɛmɔnɔ
+today_label|Ŋmɛnɛ
+shop_title|Shwapo
+add_habit|Kɛ su afata he
+name_label|Gbɛi
+diff_easy|Eyɛ mlɛo
+diff_medium|Mligbɛ
+diff_hard|Ewa
+diff_very_hard|Ewa waa
+kind_count|Kanemɔ
+kind_yes_no|Hɛɛ loo daabi
+goal_label|Be ni hi
+goal_invalid|Ŋmaa oti ni sa. Kɛ ŋmɛlɛtswai:minitii atsu nii kɛha bei kɛ sɛɛkɛlɛmɔi.
+streak_label|Gbɛtsɔɔmɔ
+last_30_days|Naagbee gbii 30
+deactivate_button|Gbalamɔ
+activate_button|Ha etsu nii
+rewards_title|Nyɔmɔwoo
+price_label|Jara
+buy_button|Hemɔ
+claim_button|Nɔ ni akɛɛ
+claimed_label|Akɛɛ
+kind_label|Mlihilɛ
+add_button|Kɛfata he
+language_label|Wiemɔ
+cancel_button|Kpata
+clear_button|Etsɔɔ mli faŋŋ
+close_button|Gbalamɔ
+delete_button|Jiemɔ
+discard_button|Shĩ
+exercise_astral_projection|Shibɔlemɔ ŋulamiiaŋkwɛmɔ
+exercise_meditation|Nɔ Jwɛŋmɔ
+exercise_patterns|Mumɔ He Gbɛjianɔtoi
+exercise_sun_salutation|Hulu He Gbɛjianɔtoo
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof Mumɔ
+exercise_workout|Minitii 7 He Nifeemɔ
+answer_as|Hetoo akɛ
+answer_no|Daabi
+answer_number|Yibɔ
+answer_text|Ŋmalɛ
+answer_time|Be
+answer_yes|Hɛɛ
+answer_yes_no|Hɛɛ loo daabi
+change_coins|Shika: %s » %s
+change_color|Atsake su lɛ
+change_created|Abɔ
+change_deleted|Ajie
+change_description|Atsake bɔ ni atsɔɔ mli ahaa lɛ
+change_difficulty|Naagba: %s » %s
+change_icon|Atsake okadi lɛ
+change_name|Atsake gbɛi: %s » %s
+change_paused|Ekpa
+change_practices|Nifeemɔi ni tsa nɔ lɛ tsake
+change_question_added|Sanebimɔ ni akɛfata he: %s
+change_question_answer|%s: hetoo akɛ %s » %s
+change_question_goal|%s: ehi kɛji %s » %s
+change_question_removed|Ajie sanebimɔ lɛ kɛjɛ mli: %s
+change_question_words|Sanebimɔ ni atsake: %s » %s
+change_reminder|Kaimɔ: %s » %s
+change_resumed|Aje shishi ekoŋŋ
+change_schedule|Atsake gbɛjianɔtoo lɛ
+change_span_goal|Span kpakpa kɛji %s » %s
+change_tracking|Sɛɛnyiɛmɔ: %s » %s
+changes_title|Tsakemɔi
+coins_per_occurrence|Shika yɛ shihilɛ fɛɛ shihilɛ mli
+coins_signed_hint|Nibii ni jara wa lɛ jieɔ shika kɛjɛɔ mli; 0 haaa eko kwraa.
+color_label|Su
+counter_mode|Nɔ ni akɛkaneɔ nii
+counter_target|Daa gbi otii
+create_button|Bɔɔ su
+custom_coins|Kusum shika
+day_entries|Nibii ni akɛwoɔ mli
+day_fri|Jufɔ
+day_mon|Hɔɔ
+day_sat|Hɔgbaa
+day_sun|Hulu
+day_thu|Hɔɔ
+day_total_count_suffix| / fɛɛ %d
+day_tue|Hɔɔ
+day_wed|Shɔ
+default_exercise_description|Gbe Minitii 7 He Nifeemɔ lɛ Naa.
+default_exercise_name|Hewalɛwoo
+default_meditation_description|Mumɔ kɛ nibii anɔ jwɛŋmɔ be.
+default_meditation_name|Nɔ Jwɛŋmɔ
+default_name_format|Su %d
+default_yoga_description|Yoga nifeemɔi.
+default_yoga_name|Yoga
+delete_habit_button|Gbalamɔ Su
+delete_message|Ani ojie su nɛɛ kɛjɛ mli? Anyɛɛɛ aku enɛ sɛɛ.
+delete_title|Jiemɔ su?
+description_label|Mligbalamɔ (kɛji oosumɔ)
+details_title|Ehe saji fitsofitso
+difficulty_earns_easy|Naa shika 1⁄2 daa gbi ni ofeɔ lɛ.
+difficulty_earns_hard|Onáa shika 2 daa gbi ni ofeɔ lɛ.
+difficulty_earns_medium|Onáa shika 1 daa gbi ni ofeɔ lɛ.
+difficulty_earns_very_hard|Onáa shika 3 daa gbi ni ofeɔ lɛ.
+difficulty_easy|Eyɛ mlɛo
+difficulty_hard|Ewa
+difficulty_label|Nɔ ni wa
+difficulty_medium|Mligbɛ
+difficulty_very_hard|Ewa waa
+edit_title|Tsakemɔ Su
+empty_title|Sui komɛi bɛ ni abɔ
+entry_add|Kɛ mlibotemɔ afata he
+every_day|Daa gbi
+every_month|Daa nyɔŋ nɔ
+every_n_days|Daa %d gbii
+every_n_months|Daa %d nyɔji
+every_n_weeks|Daa %d otsii
+every_n_years|Daa %d afii
+every_week|Daa otsi
+every_year|Daa afi
+focus_calendar|Kalanda lɛ nɔ
+focus_week|Otsi lɛ
+formula_hint|Atoɔ su lɛ he gbɛjianɔ yɛ gbii ni fɔmla lɛ ji anɔkwale lɛ anɔ. Nɔ ni tsakeɔ: days, weeks, months, years (kɛjɛ be mli ni ato be lɛ), weekday (Hɔɔ 1 kɛyashi Hɔgbaa 7), day, month, year, yearday, daysleft (ni eshwɛ yɛ nyɔŋ lɛ mli) kɛ nth (ni otsi lɛ mli gbi ni tamɔ nɛkɛ yɛ nyɔŋ lɛ mli). Nitsulɔi: + - * / %, = != < > <= >=, and, or, not. Nɔkwɛmɔnɔ: days % 3 = 0.
+formula_invalid|Anyɛɛɛ akane fɔmula nɛɛ.
+goal_above_average|Nɔ ni fe mi mlijaa
+goal_after|Yɛ sɛɛ mli
+goal_and|kɛ
+goal_any|Nɔ fɛɛ nɔ
+goal_at_least|Kɛ hoo lɛ
+goal_at_most|Kɛ hoo lɛ
+goal_before|Dani
+goal_below_average|Yɛ mi mlijaa lɛ shishi
+goal_between|Yɛ teŋ
+goal_earlier_than_average|Mra fe mi mlijaa
+goal_later_than_average|Sɛɛ mli fe mi mlijaa
+icon_label|Nɔkwɛmɔnɔ
+keep_editing|Yaa nɔ otsake
+habit_link_diary|Wolo mli niŋmaa
+link_practices|Kɛya
+link_practices_hint|Halamɔ nɔ ni jieɔ su nɛɛ kpo: nifeemɔ ko ni agbe naa, loo gbi ko ni oŋmaa yɛ Diary mli.
+linked_practices_title|Nifeemɔi ni kɛ amɛhe kpaa gbee
+load_more_button|Jatsu babaoo
+mixed_practice_label|Nifeemɔi ni efutu
+month_1|Aharabata %d
+month_10|Alemle %d
+month_11|Alemle %d
+month_12|Alemle %d
+month_2|Oflɔŋ %d
+month_3|Otsokirikiri %d
+month_4|Abɛibe %d
+month_5|Manyawale %d
+month_6|Otukwajaŋ %d
+month_7|Maawɛɛ %d
+month_8|Manyawale %d
+month_9|Alemle %d
+month_by_day|Yɛ gbii anɔ
+month_by_weekday|Yɛ otsi lɛ mli gbi ko nɔ
+month_last_day|Nyɔŋ lɛ naagbee gbi
+month_name_1|Aharabata
+month_name_10|Abɛibe
+month_name_11|Alemle
+month_name_12|Alemle
+month_name_2|Oflɔŋ
+month_name_3|Otsokirikiri
+month_name_4|Abɛibe
+month_name_5|May
+month_name_6|Otukwajaŋ
+month_name_7|Maawɛɛ
+month_name_8|Abɛibe
+month_name_9|Abɛibe
+name_duplicate|Akɛ gbɛi nɛɛ miitsu nii momo.
+name_required|Ŋmaa su gbɛi.
+new_button|+ Su Hee
+new_title|Su Hee
+question_add|Kɛ sanebimɔ afata he
+question_placeholder|Sanebimɔ ko, n.k. Mɛɛ be mibɔi niyeli?
+questions_label|Bi be ni agbe naa
+reminder_label|Kaimɔ mi yɛ
+reminder_off|Ekpa
+reminder_title|Be kɛha su ko
+repeat_formula|Gbɛjianɔtoo
+repeat_none|Gbii ni ato he gbɛjianɔ ko bɛ
+routine_title|Be he gbɛjianɔtoo kɛ kaimɔ
+schedule_custom|Kusum nifeemɔi
+session_total_count|Yibɔ fɛɛ %d
+shop_add_button|Kɛfata he
+shop_add_title|Kɛ nyɔmɔwoo afata he
+shop_balance_label|shika ni akɛbaatsu nii
+shop_borrow_label|Famɔ kɛyashi
+shop_buy_button|Hemɔ
+shop_buy_left|Shika ni eshwɛ yɛ no sɛɛ: %s
+shop_buy_title|Ohe nyɔmɔwoo nɛɛ?
+shop_daily_claim|Bimɔ +%s
+shop_daily_claimed|Akɛɛ ŋmɛnɛ. Ku osɛɛ oba wɔ.
+shop_daily_title|Daa gbi nyɔmɔwoo
+shop_edit_title|Tsakemɔ nyɔmɔwoo
+shop_empty|Nyɔmɔwoo ko bɛ lolo. Okɛ nɔ ko ni osumɔɔ afata he ni okɛ jara awo mli.
+shop_name_placeholder|Nɔ ko ni osumɔɔ
+shop_price_label|Jara
+shop_rewards_title|O nyɔmɔwoo
+shop_stats_empty|Hemɔ nyɔmɔwoo ni okɛje ohemɔ he yinɔsane shishi.
+shop_stats_last|Naagbee ni ahe: %s
+shop_stats_month|Naagbee gbii 30
+shop_stats_purchases|Nibii ni aheɔ
+shop_stats_spent|Shika ni afite
+shop_stats_title|Nibii ahe akɔntaabuu
+shop_stats_week|Naagbee gbii 7
+shop_subtitle|Okɛ shika ni osubaŋi lɛ náa lɛ akwɛ ohe
+span_end|Naagbee
+span_end_now|Gbe naa bianɛ
+span_goal_any|Elɛɛmɔ fɛɛ sɛɛ
+span_goal_longer|Etsɛ fe mi mlijaa
+span_goal_shorter|Eyɛ kuku fe mi mlijaa
+span_mode|Susumɔ shishijee kɛyashi naagbee
+span_running|foidamɔ
+span_start|Shishijee
+statistics_title|Akɔntaabuu
+stats_all_habits|Sui fɛɛ
+stats_answered|Aha hetoo
+stats_answers_title|Hetooi, naagbee gbii 30
+stats_average|Nɔ ni fe fɛɛ
+stats_best_hold|Nɔ ni hi fe fɛɛ
+stats_best_streak|Streak ni hi fe fɛɛ
+stats_current_streak|Amrɔ nɛɛ streak
+stats_daily_completions|Daa gbi nitsumɔi ni agbeɔ naa
+stats_day_plural|%d gbii
+stats_day_singular|%d gbi
+stats_ended|Egbe naa
+stats_last_30_days|Naagbee gbii 30
+stats_longest|Nɔ ni kɛlɛ fe fɛɛ
+stats_metric_trends|Susumɔi, gbii 30 sɛɛ
+stats_mood_average|Suɔmɔ ni yɔɔ teŋgbɛ
+stats_mood_checkins|Nibii ni akɛwoɔ mli
+stats_mood_title|Suɔmɔ yɛ nifeemɔ sɛɛ
+stats_no_rounds_month|Afeee kpokpai yɛ naagbee nyɔŋ lɛ mli
+stats_no_rounds_week|Afeee kpokpai yɛ naagbee otsi lɛ mli
+stats_on_target|Yɛ oti lɛ nɔ
+stats_point_off_target|kɛjɛ otii lɛ nɔ: %s
+stats_point_on_target|yɛ oti lɛ nɔ: %s
+stats_practice_time|Be ni akɛkaseɔ nii
+stats_spans_title|Spans, naagbee gbii 30
+stats_started|Aje shishi
+stats_time_range|Mra be mli - naagbee nɔ
+stats_total|Nɔ fɛɛ nɔ
+stats_total_hold|Nɔ fɛɛ nɔ ni ahiɛ
+stats_weekday_pattern|Otsi lɛ mli gbi he nɔkwɛmɔnɔ
+stats_wim_hof_hold_rounds|Wim Hof hiɛɔ ŋwɛibɔfoi
+tracking_check|Kadimɔ gbi lɛ
+tracking_count|Kanemɔ kɛyashi %d
+tracking_hint|Nifeemɔi kɛ yibɔi ni tsa nɔ
+tracking_span|Shishijee kɛyashi naagbee
+tracking_title|Nibii ni akɛnyiɛɔ sɛɛ
+unit_hours|h
+unit_minutes|m
+unsaved_message|Okɛ tsakemɔi ni ofee yɛ su nɛɛ mli lɛ ato dani oya?
+unsaved_title|Tsakemɔi ni akɛtoko
+week_fifth|Nɔ ni ji enumɔ
+week_first|Klɛŋklɛŋ
+week_fourth|Nɔ ni ji ejwɛ
+week_last|Naagbee nɔ
+week_of_month_label|Otsi ni yɔɔ nyɔŋ lɛ mli
+week_second|Nɔ ni ji enyɔ
+week_third|Nɔ ni ji etɛ
+deactivated_hint|Gbalamɔ su ko kɛba biɛ koni efee nɔ ni tsuuu nii, loo kɛya osubaŋi amli koni efee nɔ ni tsuɔ nii ekoŋŋ.
+done_count_label|%d / %d sui ni afee
+guide_coins|Su fɛɛ su ni ogbeɔ naa lɛ haa onine shɛɔ shika nɔ, ni mɛi ni wa lɛ hu náa babaoo. Nyɛɛ shwapo lɛ nɔ koni okɛtsu nii yɛ nyɔmɔwoo ni bo diɛŋtsɛ ohala lɛ nɔ!
+guide_meditation_edit|Yɛ Edit mli lɛ, obaanyɛ otsake gbɛi, okadi, su kɛ be he gbɛjianɔtoo, nifeemɔi ni akɛtsaa nɔ, ni ohala nɔ ni obaanyiɛ sɛɛ: yibɔ, span kɛjɛ shishijee kɛyashi naagbee, loo sanebimɔi.
+guide_meditation_session_data|Kɛ́ ogbe nifeemɔ ko ni tsa nɔ lɛ naa lɛ, egbi lɛ diɛŋtsɛ eyiɔ obɔ. Nyɛɛ gbi ni eyi obɔ lɛ nɔ be fɛɛ be koni ona egbɛjianɔtoi kɛ hetooi.
+guide_meditation_statistics|Akɔntaabuu tsɔɔ bɔ ni odaraa ohaa: ostreaks, osɛɛ gbii 30, kɛ nɔ ni ohetooi, spans kɛ nifeemɔi kɛfataa he.
+guide_meditation_views|Enɛ gbeleɔ su lɛ yinɔsane, otsi kɛ otsi loo akɛ kalanda, koni onyɛ okwɛ sɛɛ ni okɛ gbi fɛɛ gbi awo mli.
+guide_overview_grid|Kpokpaa fɛɛ kpokpaa ji gbi kome. Nyɛɛ nɔ koni okwɛ gbi ni okɛbaatsu nii lɛ, loo okane, oha saji ahetoo, loo oje be ko shishi ni ogbe naa. Nyɛɛ su ko nɔ koni ona babaoo, loo gbalamɔ koni okɛto ekoŋŋ loo okɛya Inactive.
+guide_overview_progress|Biɛ mikaneɔ ŋmɛnɛŋmɛnɛ sui kɛ bɔ ni ofee babaoo lɛ. Kwɛmɔ bɔ ni dãatɔɔhe lɛ eyiɔ obɔ beni oyaa lɛ!
+inactive_section|Sui ni tsuuu nii (%d)
+shop_button|Shwapo
+today|Ŋmɛnɛ
+no_sessions|Kpeei komɛi bɛ
+practice_home_repetitions|%d sɛɛkuu
+profile_progress_title|Nifeemɔ
+results_metric_seconds|%ds
+results_rounds|%d kpokpai
+review_count|Kanemɔ
+reward_icon_bubble_tea|Tii ni akɛwoɔ ŋmɔtɔ mli
+reward_icon_candle|Spa kane
+reward_icon_chocolate|Tsokolate ni akɛwoɔ tsɔne mli
+stats_hourly_title|Nitsumɔ yɛ ŋmɛlɛtswaa naa
+stats_hourly_empty|Aŋmalaaa maŋ lɛ mli be ko yɛ naagbee gbii 30 lɛ amli.
+reward_icon_coffee|Kɔfi / kafein
+reward_icon_energy_drink|Hewalɛ nii ni anuɔ
+reward_icon_soda|Soda
+round_number_label|Kɔɔyɔɔ %d
+save_button|Kpɔ̃ɔ
+session_count_plural|%d nifeemɔi
+session_count_singular|%d nifeemɔ
+session_resize_button|Tsakemɔ
+skip_button|Kwɛmɔ
+statistics_day_offset_label|%dd
+statistics_now_label|Bianɛ
+sun_salutation_seconds_per_breath|%d s / mumɔ
+tab_habits|Sui
+toggle_off|TSƆƆ
+toggle_on|NYƆŊMƆ
+results_write_failed|Anyɛɛɛ akɛ tsakemɔi lɛ ato. Ofainɛ kaa ekoŋŋ.
+links_unavailable|Nifeemɔi ni kɛ amɛhe kpaa gbee lɛ bɛ
+records_unavailable|Sui ahe saji ni aŋmala ashwie shi lɛ bɛ
+practice_start_button|Je Nifeemɔ Shishi
+tutorial_step_progress|Gbɛ %d kɛjɛ %d
+entity_profile|Nɔ ni yɔɔ mli lɛ he saji
+entity_unavailable|Nɔ ni yɔɔ mli lɛ bɛ.
+entity_open_failed|Enyɛɛɛ egbele Entity lɛ he saji lɛ.
+sync_unavailable|Su ni kɛ amɛhe kpãa gbee lɛ bɛ
+start_failed|Enyɛɛɛ eje Sui shishi.
+stats_trend_keyboard|Kɛ ←/→ atsu nii kɛha otii kɛ ↑/↓ kɛha susumɔi.
+default_reading_name|Kanemɔ
+default_walking_name|Nyiɛmɔ
+default_water_name|Nu nu
+default_stretching_name|Kpãmɔ
+resize_habit_column|Tsakemɔ su ni yɔɔ ŋwɛigbɛ lɛ dalɛ

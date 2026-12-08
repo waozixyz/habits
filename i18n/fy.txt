@@ -1,0 +1,314 @@
+guide_title|Gids
+back_button|Werom
+next_button|Folgjende
+done_button|Dien
+overview_title|Oersjoch
+today_label|Hjoed
+shop_title|Winkel
+add_habit|Add gewoante
+name_label|Namme
+diff_easy|Maklik
+diff_medium|Middel
+diff_hard|Hard
+diff_very_hard|Hiel dreech
+kind_count|Tel
+kind_yes_no|Ja of nee
+goal_label|Goed wannear
+goal_invalid|Fier in jildich doel yn. Brûk oeren: minuten foar tiden en lingten.
+streak_label|Streek
+last_30_days|Lêste 30 dagen
+deactivate_button|Deaktivearje
+activate_button|Aktivearje
+rewards_title|Beleannings
+price_label|Priis
+buy_button|Keapje
+claim_button|Oanfraach
+claimed_label|Oplein
+kind_label|Soart
+add_button|Taheakje
+language_label|Taal
+cancel_button|Ofbrekke
+clear_button|Clear
+close_button|Slute
+delete_button|Wiskje
+discard_button|Ferwiderje
+exercise_astral_projection|Astral Projection
+exercise_meditation|Meditaasje
+exercise_patterns|Breathing Patterns
+exercise_sun_salutation|Sinnegroet
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof Breathing
+exercise_workout|7-Minute Workout
+answer_as|Antwurdzje as
+answer_no|No
+answer_number|Nûmer
+answer_text|Tekst
+answer_time|Tiid
+answer_yes|Ja
+answer_yes_no|Ja of nee
+change_coins|Munten: %s » %s
+change_color|Kleur feroare
+change_created|Oanmakke
+change_deleted|Wiske
+change_description|Beskriuwing feroare
+change_difficulty|Swierrichheid: %s » %s
+change_icon|Ikoan feroare
+change_name|Omneamd: %s » %s
+change_paused|Pauze
+change_practices|Keppele praktiken feroare
+change_question_added|Fraach tafoege: %s
+change_question_answer|%s: antwurdzje as %s » %s
+change_question_goal|%s: goed as %s » %s
+change_question_removed|Fraach fuortsmiten: %s
+change_question_words|Fraach omskreaun: %s » %s
+change_reminder|Herinnering: %s » %s
+change_resumed|Ferfetsje
+change_schedule|Skema feroare
+change_span_goal|Omspant goed as %s » %s
+change_tracking|Tracking: %s » %s
+changes_title|Feroarings
+coins_per_occurrence|Munten per foarfal
+coins_signed_hint|Negative wearden lûke munten ôf; 0 jout gjin.
+color_label|Kleur
+counter_mode|Tellermodus
+counter_target|Deistich doel
+create_button|Meitsje gewoante
+custom_coins|Oanpaste munten
+day_entries|Ynstjoerings
+day_fri|vr
+day_mon|Mo
+day_sat|Sa
+day_sun|Sne
+day_thu|Do
+day_total_count_suffix| / totaal %d
+day_tue|Di
+day_wed|Wo
+default_exercise_description|Folje de workout fan 7 minuten.
+default_exercise_name|Oefening
+default_meditation_description|Ademhaling en meditaasje sesjes.
+default_meditation_name|Meditaasje
+default_name_format|Gewoante %d
+default_yoga_description|Yoga-oefensesjes.
+default_yoga_name|Yoga
+delete_habit_button|Wiskje Habit
+delete_message|Dizze gewoante wiskje? Dit kin net ûngedien makke wurde.
+delete_title|Wiskje gewoante?
+description_label|Beskriuwing (opsjoneel)
+details_title|Details
+difficulty_earns_easy|Fertsjinnet ½ munt elke dei dat jo it dogge.
+difficulty_earns_hard|Fertsjinnet 2 munten elke dei dat jo it dogge.
+difficulty_earns_medium|Fertsjinnet 1 munt elke dei dat jo it dogge.
+difficulty_earns_very_hard|Fertsjinnet 3 munten elke dei dat jo it dogge.
+difficulty_easy|Maklik
+difficulty_hard|Hard
+difficulty_label|Swierrichheid
+difficulty_medium|Middel
+difficulty_very_hard|Hiel dreech
+edit_title|Habit bewurkje
+empty_title|Gjin gewoanten oanmakke
+entry_add|Yngong tafoegje
+every_day|Alle dagen
+every_month|Elke moanne
+every_n_days|Elke %d dagen
+every_n_months|Elke %d moannen
+every_n_weeks|Elke %d wiken
+every_n_years|Elke %d jier
+every_week|Elke wike
+every_year|Alle jierren
+focus_calendar|Kalinder
+focus_week|Wike
+formula_hint|De gewoante is pland op dagen dêr't de formule wier is. Fariabelen: days, weeks, months, years (sûnt it skema ynsteld is), weekday (moandei 1 oant snein 7), day, month, year, yearday, daysleft (oerbleaun yn 'e moanne) en nth (wat sa'n wikedei yn 'e moanne). Operators: + - * / %, = != < > <= >=, and, or, not. Foarbyld: days % 3 = 0.
+formula_invalid|Dizze formule kin net lêzen wurde.
+goal_above_average|Boppe myn gemiddelde
+goal_after|Nei
+goal_and|en
+goal_any|Any
+goal_at_least|Teminsten
+goal_at_most|Op syn heechst
+goal_before|Foarhinne
+goal_below_average|Under myn gemiddelde
+goal_between|Tusken
+goal_earlier_than_average|Earder as myn gemiddelde
+goal_later_than_average|Letter as myn gemiddelde
+icon_label|Ikoan
+keep_editing|Trochgean mei bewurkjen
+habit_link_diary|Diary yngong
+link_practices|Keppeling nei
+link_practices_hint|Kies wat dizze gewoante kontrolearret: in klear praktyk, of in dei dat jo skriuwe yn Diary.
+linked_practices_title|Keppele praktiken
+load_more_button|Laad mear
+mixed_practice_label|Mingde praktyk
+month_1|Jannewaris %d
+month_10|oktober %d
+month_11|novimber %d
+month_12|desimber %d
+month_2|febrewaris %d
+month_3|maart %d
+month_4|april %d
+month_5|mei %d
+month_6|juny %d
+month_7|july %d
+month_8|augustus %d
+month_9|septimber %d
+month_by_day|Op dagen
+month_by_weekday|Op in wikedei
+month_last_day|Lêste dei fan 'e moanne
+month_name_1|Jannewaris
+month_name_10|oktober
+month_name_11|novimber
+month_name_12|desimber
+month_name_2|Febrewaris
+month_name_3|maart
+month_name_4|april
+month_name_5|mei
+month_name_6|juny
+month_name_7|july
+month_name_8|augustus
+month_name_9|septimber
+name_duplicate|Dizze namme is al yn gebrûk.
+name_required|Fier in gewoante namme yn.
+new_button|+ Nije gewoante
+new_title|Nije gewoante
+question_add|Foegje fraach ta
+question_placeholder|In fraach, bgl. Wannear bin ik begon te iten?
+questions_label|Freegje wannear klear
+reminder_label|Remind my at
+reminder_off|Ut
+reminder_title|Tiid foar in gewoante
+repeat_formula|Formule
+repeat_none|Gjin fêste dagen
+routine_title|Skema & herinnering
+schedule_custom|Oanpaste
+session_total_count|Totaal oantal %d
+shop_add_button|Taheakje
+shop_add_title|Foegje in beleanning ta
+shop_balance_label|munten te besteegjen
+shop_borrow_label|Liene oant
+shop_buy_button|Keapje
+shop_buy_left|Munten oerbleaun dêrnei: %s
+shop_buy_title|Keapje dizze beleanning?
+shop_daily_claim|Oanspraak +%s
+shop_daily_claimed|Opeaske hjoed. Kom moarn werom.
+shop_daily_title|Deistich beleanning
+shop_edit_title|Feroarje beleanning
+shop_empty|Noch gjin beleannings. Foegje wat ta dat jo genietsje en jou it in priis.
+shop_name_placeholder|Iets dat jo genietsje
+shop_price_label|Priis
+shop_rewards_title|Jo beleannings
+shop_stats_empty|Keapje in beleanning om jo oankeapskiednis te begjinnen.
+shop_stats_last|Lêst kocht: %s
+shop_stats_month|Lêste 30 dagen
+shop_stats_purchases|Oankeapen
+shop_stats_spent|Munten bestege
+shop_stats_title|Oankeapstatistiken
+shop_stats_week|Lêste 7 dagen
+shop_subtitle|Behannelje josels mei de munten dy't jo gewoanten fertsjinje
+span_end|Ein
+span_end_now|No einigje
+span_goal_any|Elke lingte
+span_goal_longer|Langer as myn gemiddelde
+span_goal_shorter|Koarter as myn gemiddelde
+span_mode|Mjitte begjin oant ein
+span_running|rint
+span_start|Start
+statistics_title|Statistiken
+stats_all_habits|Alle gewoanten
+stats_answered|Beäntwurde
+stats_answers_title|Antwurden, lêste 30 dagen
+stats_average|Gemiddeld
+stats_best_hold|Best hold
+stats_best_streak|Bêste streak
+stats_current_streak|Aktuele streak
+stats_daily_completions|Deistige foltôgings
+stats_day_plural|%d dagen
+stats_day_singular|%d dei
+stats_ended|Beëinige
+stats_last_30_days|Lêste 30 dagen
+stats_longest|Langste
+stats_metric_trends|Ofmjittings, lêste 30 dagen
+stats_mood_average|Gemiddelde stimming
+stats_mood_checkins|Check-ins
+stats_mood_title|Stimming nei oefening
+stats_no_rounds_month|Gjin rûnten yn 'e lêste moanne
+stats_no_rounds_week|Gjin rûnten yn 'e lêste wike
+stats_on_target|Op doel
+stats_point_off_target|off doel: %s
+stats_point_on_target|op doel: %s
+stats_practice_time|Oefenje tiid
+stats_spans_title|Spannen, lêste 30 dagen
+stats_started|Begûn
+stats_time_range|Earste - lêste
+stats_total|Totaal
+stats_total_hold|Totaal hold
+stats_weekday_pattern|Wykedei patroan
+stats_wim_hof_hold_rounds|Wim Hof hâld rûntsjes
+tracking_check|Markearje de dei
+tracking_count|Tel nei %d
+tracking_hint|Keppele praktiken en telt
+tracking_span|Begjin oant ein
+tracking_title|Tracking opsjes
+unit_hours|h
+unit_minutes|m
+unsaved_message|Jo wizigingen yn dizze gewoante bewarje foardat jo fuortgean?
+unsaved_title|Net bewarre wizigingen
+week_fifth|Fiifde
+week_first|Earst
+week_fourth|Fjirde
+week_last|Lêste
+week_of_month_label|Wike fan 'e moanne
+week_second|Twadde
+week_third|Tredde
+deactivated_hint|Sleep in gewoante hjir om it ynaktyf te meitsjen, of omheech nei jo gewoanten om it wer aktyf te meitsjen.
+done_count_label|%d / %d gewoanten dien
+guide_coins|Elke gewoante dy't jo foltôgje fertsjinnet jo munten, en hurdere fertsjinje mear. Tik op 'e winkel om se te besteegjen oan beleanningen dy't jo sels kieze!
+guide_meditation_edit|Yn Bewurkje kinne jo de namme, ikoan, kleur en skema feroarje, keppelingspraktiken, en kieze wat jo wolle folgje: in tel, in span fan begjin oant ein, of fragen.
+guide_meditation_session_data|As jo ​​​​in keppele praktyk foltôgje, wurdt de dei fan himsels foltôge. Tik op elk momint op in folle dei om syn sesjes en antwurden te sjen.
+guide_meditation_statistics|Statistyk lit sjen hoe't jo groeie: jo strepen, jo lêste 30 dagen, en wat jo antwurden, spanten en praktiken optelle.
+guide_meditation_views|Dit iepenet de skiednis fan 'e gewoante, wike nei wike as as kalinder, sadat jo elke dei werom kinne sjen en ynfolje.
+guide_overview_grid|Elke sirkel is in dei. Tik derop om de frije dei te kontrolearjen, of om te tellen, fragen te beantwurdzjen, of in span te begjinnen en te einigjen. Tik op in gewoante foar mear, of sleep it om it opnij te bestellen of ferpleatse it nei Ynaktyf.
+guide_overview_progress|Hjir tel ik de gewoanten fan hjoed en hoefolle jo dien hawwe. Sjoch hoe't de bar fol is as jo gean!
+inactive_section|Ynaktive gewoanten (%d)
+shop_button|Winkel
+today|Hjoed
+no_sessions|Gjin sesjes
+practice_home_repetitions|%d reps
+profile_progress_title|Aktiviteit
+results_metric_seconds|%ds
+results_rounds|%d rûnten
+review_count|Tel
+reward_icon_bubble_tea|Bubble tee
+reward_icon_candle|Spa kears
+reward_icon_chocolate|Chocolate bar
+stats_hourly_title|Aktiviteit per oere
+stats_hourly_empty|Gjin lokale tiden opnommen yn 'e lêste 30 dagen.
+reward_icon_coffee|Kofje / kafee
+reward_icon_energy_drink|Enerzjydrank
+reward_icon_soda|Soda
+round_number_label|Rûne %d
+save_button|Bewarje
+session_count_plural|%d sesjes
+session_count_singular|%d sesje
+session_resize_button|Grutte feroarje
+skip_button|Skip
+statistics_day_offset_label|%dd
+statistics_now_label|No
+sun_salutation_seconds_per_breath|%d s / sykheljen
+tab_habits|Gewoanten
+toggle_off|OFF
+toggle_on|OP
+results_write_failed|Koe gjin feroarings bewarje. Besykje it nochris.
+links_unavailable|Keppele aktiviteiten binne net beskikber
+records_unavailable|Habite-records binne net beskikber
+practice_start_button|Begjin Oefenjen
+tutorial_step_progress|Stap %d fan %d
+entity_profile|Entiteitsprofyl
+entity_unavailable|Entiteit is net beskikber.
+entity_open_failed|Koe it Entiteitsprofyl net iepenje.
+sync_unavailable|Habitsyngronisaasje net beskikber
+start_failed|Koe gewoanten net begjinne.
+stats_trend_keyboard|Brûk ←/→ foar punten en ↑/↓ foar mjittingen.
+default_reading_name|Lês
+default_walking_name|Kuierje
+default_water_name|Drink wetter
+default_stretching_name|Stretch
+resize_habit_column|Grutte gewoantekolom feroarje

@@ -1,0 +1,314 @@
+guide_title|Ardotooɗo
+back_button|Ko caggal
+next_button|Ko adii
+done_button|Waɗii
+overview_title|Yiyngo
+today_label|Hannde
+shop_title|Duɗal
+add_habit|Ɓeydude aada
+name_label|Innde
+diff_easy|Ko weeɓi
+diff_medium|Hakkunde
+diff_hard|Ko tiiɗi
+diff_very_hard|Ina tiiɗi no feewi
+kind_count|Limto
+kind_yes_no|Eey walla alaa
+goal_label|Moƴƴi nde
+goal_invalid|Naatde e gollal moƴƴal. Huutoro waktuuji:hojomaaji ngam waktuuji e njuuteendi.
+streak_label|Ɗaɗi
+last_30_days|Balɗe 30 cakkitiiɗe
+deactivate_button|Ko ustude
+activate_button|Huutoraade
+rewards_title|Njeenaaje
+price_label|Coodgu
+buy_button|Soodde
+claim_button|Ɗaɓɓaande
+claimed_label|Ko ƴaañii
+kind_label|Moƴƴere
+add_button|Ɓeydu heen
+language_label|Ɗemngal
+cancel_button|Ɓooygol
+clear_button|Laaɓɗo
+close_button|Udditde
+delete_button|Mumtugol
+discard_button|Ƴettugol
+exercise_astral_projection|Ƴeewndo koode
+exercise_meditation|Miijo
+exercise_patterns|No fooftere woniri
+exercise_sun_salutation|Salminaango naange
+exercise_tai_chi|Taayre
+exercise_wim_hof|Wim Hof Fooftere
+exercise_workout|Koolol ngol hojomaaji 7
+answer_as|Jaabawol ko
+answer_no|Alaa
+answer_number|Limre
+answer_text|Binndol ngol
+answer_time|Wakkati
+answer_yes|Eey
+answer_yes_no|Eey walla alaa
+change_coins|Kosam: %s » %s
+change_color|Nokkuure wayliima
+change_created|Tagaaɗo
+change_deleted|Ko ɓuuɓnaa
+change_description|Sifaa wayliima
+change_difficulty|Caɗeele: %s » %s
+change_icon|Ikon wayliima
+change_name|Innde mum waylaama: %s » %s
+change_paused|Ko joofni
+change_practices|Golle jokkondirɗe mbayliima
+change_question_added|Naamnal ɓeydaama: %s
+change_question_answer|%s: jaabawol ngol ko %s » %s
+change_question_goal|%s: moƴƴi nde %s » %s
+change_question_removed|Naamnal ittaama: %s
+change_question_words|Naamnal ngal waylaama: %s » %s
+change_reminder|Siftorde: %s » %s
+change_resumed|Fuɗɗitiima
+change_schedule|Jadwal waylaama
+change_span_goal|Ƴeewirde moƴƴere nde %s » %s
+change_tracking|Rewindaade: %s » %s
+changes_title|Waylooji
+coins_per_occurrence|Kosam kala kewu
+coins_signed_hint|Nafooje bonɗe ina ustoo mbuuɗu ; 0 hokkataa hay gooto.
+color_label|Nokkuure
+counter_mode|Mode limto
+counter_target|Target ñalnde kala
+create_button|Tagde aada
+custom_coins|Kosam aadaaji
+day_entries|Naatgol
+day_fri|Aljumaa
+day_mon|Altine
+day_sat|Ñalnde aset
+day_sun|Naange
+day_thu|Aljumaa
+day_total_count_suffix| / denndaangal %d
+day_tue|Ñalnde talaata
+day_wed|Alarba
+default_exercise_description|Timmin golle 7 minit.
+default_exercise_name|Kuutoragol
+default_meditation_description|Joɗnde fooftere e miijaade.
+default_meditation_name|Miijo
+default_name_format|Aada %d
+default_yoga_description|Yoga e golle.
+default_yoga_name|Yoga ko
+delete_habit_button|Mumtugol Aada
+delete_message|Mumtude ndee aada? Ɗuum waawaa ustaade.
+delete_title|Mumtude aada?
+description_label|Sifaa (ko yiɗaa)
+details_title|Ko laaɓti
+difficulty_earns_easy|Dañde 1⁄2 mbuuɗu ñalnde kala nde mbaɗata ɗum.
+difficulty_earns_hard|Dañde 2 mbuuɗu ñalnde kala nde mbaɗata ɗum.
+difficulty_earns_medium|Dañde 1 mbuuɗu ñalnde kala nde mbaɗata ɗum.
+difficulty_earns_very_hard|Dañde 3 mbuuɗu ñalnde kala nde mbaɗata ɗum.
+difficulty_easy|Ko weeɓi
+difficulty_hard|Ko tiiɗi
+difficulty_label|Caɗeele
+difficulty_medium|Hakkunde
+difficulty_very_hard|Ina tiiɗi no feewi
+edit_title|Waylude Aada
+empty_title|Alaa aadaaji tagiraaɗi
+entry_add|Ɓeydude naatgol
+every_day|Ñalnde kala
+every_month|Lewru kala
+every_n_days|Kala balɗe %d
+every_n_months|Kala lebbi %d
+every_n_weeks|Kala yontere %d
+every_n_years|Duuɓi %d kala
+every_week|Yontere kala
+every_year|Hitaande kala
+focus_calendar|Limlebbi
+focus_week|Yontere nde
+formula_hint|Aada oo ina peewniree ñalɗi ɗo foormula oo woni goonga. Waɗde: days, weeks, months, years (nde tawnoo doggol ngol waɗaama), weekday (Altine 1 haa Alet 7), day, month, year, yearday, daysleft (heddii e lewru) e nth (ko hono ñalngu yontere e nder lewru). Gollotooɓe: + - * / %, = != < > <= >=, and, or, not. Yeru: days % 3 = 0.
+formula_invalid|Oo foormula waawaa janngeede.
+goal_above_average|Dow limre am
+goal_after|Caggal
+goal_and|e...
+goal_any|Kala ko woni
+goal_at_least|Ko famɗi fof
+goal_at_most|Ko ɓuri heewde
+goal_before|Ko adii
+goal_below_average|Les limngal am
+goal_between|Hakkunde
+goal_earlier_than_average|Ko adii e hakkundeere am
+goal_later_than_average|Caggal limre am
+icon_label|Ikon
+keep_editing|Jokkude feewnude
+habit_link_diary|Naatgol e deftere
+link_practices|Jokkondire e
+link_practices_hint|Suɓo ko ƴeewtotoo ndee aada : gollal timmungal, walla ñalawma mo mbinndataa e Diary.
+linked_practices_title|Golle jokkondirɗe
+load_more_button|Lowre ɓurnde heewde
+mixed_practice_label|Golle jillondirɗe
+month_1|lewru Yarkoma %d
+month_10|Oktoobar %d
+month_11|Noowammbar %d
+month_12|Desammbar %d
+month_2|lewru feebariyee %d
+month_3|lewru marse %d
+month_4|Abriil %d
+month_5|lewru mee %d
+month_6|lewru juko %d
+month_7|lewru Siilo %d
+month_8|lewru ut %d
+month_9|lewru suwee %d
+month_by_day|E ñalɗi
+month_by_weekday|Ñalnde yontere
+month_last_day|Ñalngu lewru cakkitiingu
+month_name_1|Lewru Yarkomaa
+month_name_10|Oktoobar
+month_name_11|Lewru noowammbar
+month_name_12|Lewru Desammbar
+month_name_2|Lewru feebariyee
+month_name_3|Lewru marse
+month_name_4|Lewru abriil
+month_name_5|Lewru mee
+month_name_6|Lewru Juko
+month_name_7|Lewru sulyee
+month_name_8|lewru Aout
+month_name_9|lewru suwee
+name_duplicate|Ngol innde ina huutoree tawo.
+name_required|Naatnu innde aada.
+new_button|+ Aada keso
+new_title|Aada keso
+question_add|Ɓeydu naamnal
+question_placeholder|Naamnal, yeru. Hol nde puɗɗii-mi ñaamde?
+questions_label|Naamndo nde waɗaama
+reminder_label|Siftor am e
+reminder_off|Ko ɓuuɓɗo
+reminder_title|Wakkati ngam aada
+repeat_formula|Foormula
+repeat_none|Alaa balɗe limtaaɗe
+routine_title|Jadwal & siftorde
+schedule_custom|Aada
+session_total_count|Limre fof %d
+shop_add_button|Ɓeydu heen
+shop_add_title|Ɓeydude njoɓdi
+shop_balance_label|mbuuɗu ngam yoɓde
+shop_borrow_label|Ñaamde haa
+shop_buy_button|Soodde
+shop_buy_left|Ko heddii caggal ɗuum: %s
+shop_buy_title|Soodde ndee njoɓdi?
+shop_daily_claim|Ɗaɓɓaande +%s
+shop_daily_claimed|Ɗaɓɓaande hannde. Ngaree janngo.
+shop_daily_title|Njeenaari ñalnde kala
+shop_edit_title|Waylude njoɓdi
+shop_empty|Alaa njoɓdi tawo. Ɓeydu heen huunde nde njiɗɗaa, ndokku ɗum coggu.
+shop_name_placeholder|Huunde nde mbeltotoɗaa
+shop_price_label|Coodgu
+shop_rewards_title|Njeenaaje mon
+shop_stats_empty|Sood njoɓdi ngam fuɗɗaade daartol soodgol maa.
+shop_stats_last|Coodgu cakkitiingu nguu: %s
+shop_stats_month|Balɗe 30 cakkitiiɗe
+shop_stats_purchases|Coodguuli
+shop_stats_spent|Kosam njuumri
+shop_stats_title|Limlebbi coodguuli
+shop_stats_week|Balɗe 7 cakkitiiɗe
+shop_subtitle|Safru hoore maa e mbuuɗu ngu aadaaji maa keɓata
+span_end|Ko joofni
+span_end_now|Joofni jooni
+span_goal_any|Kala njuuteendi
+span_goal_longer|Ko ɓuri juutde e hakkundeere am
+span_goal_shorter|Ko ɓuri juutde e hakkundeere am
+span_mode|Fotde fuɗɗoode haa joofnirde
+span_running|doggudu
+span_start|Fuɗɗoode
+statistics_title|Limlebbi
+stats_all_habits|Aadaaji ɗii fof
+stats_answered|Jaabawol ngol
+stats_answers_title|Jaabawol, balɗe 30 cakkitiiɗe
+stats_average|Hakindo
+stats_best_hold|Jogaade ɓurɗo moƴƴude
+stats_best_streak|Ko ɓuri moƴƴude e streak
+stats_current_streak|Ɗemngal jooni ngal
+stats_daily_completions|Timminooje ñalnde kala
+stats_day_plural|balɗe %d
+stats_day_singular|Ñalawma %d
+stats_ended|Ko joofni
+stats_last_30_days|Balɗe 30 cakkitiiɗe
+stats_longest|Ko ɓuri juutde
+stats_metric_trends|Peeje, balɗe 30
+stats_mood_average|Moƴƴere hakkundeere
+stats_mood_checkins|Ƴeewndorɗe
+stats_mood_title|Mood caggal golle
+stats_no_rounds_month|Alaa ronndo e lewru ɓennundu nduu
+stats_no_rounds_week|Alaa ronndo e nder yontere yawtunde ndee
+stats_on_target|Ko dow tarde
+stats_point_off_target|ko yaawi: %s
+stats_point_on_target|dow njillu: %s
+stats_practice_time|Wakkati gollal
+stats_spans_title|Spans, balɗe 30 cakkitiiɗe
+stats_started|Fuɗɗiima
+stats_time_range|Ko adii - ko sakkitii
+stats_total|Ko heewi
+stats_total_hold|Toɓɓere jogaade
+stats_weekday_pattern|Pattern ñalngu yontere
+stats_wim_hof_hold_rounds|Wim Hof ina jogii ronndo
+tracking_check|Maande ñalawma oo
+tracking_count|Limto haa %d
+tracking_hint|Golle jokkondirɗe e limlebbi
+tracking_span|Fuɗɗoraade haa joofna
+tracking_title|Cuɓe rewindaade
+unit_hours|h
+unit_minutes|m
+unsaved_message|Hisnude waylooji maa e ngal ɗoo aada hade maa yahde?
+unsaved_title|Waylooji ɗi ndarnaaka
+week_fifth|Joyaɓo
+week_first|Ko adii fof
+week_fourth|Nayaɓo oo
+week_last|Caggal ɗum
+week_of_month_label|Yontere lewru
+week_second|Ɗiɗaɓo
+week_third|Tataɓol ngol
+deactivated_hint|Drag ɗoo aada ngam waɗde ɗum ina golla, walla dow e nder aadaaji maa ngam waɗde ɗum ina golla kadi.
+done_count_label|%d / %d aadaaji baɗaaɗi
+guide_coins|Kala aada mo timminirtaa ina addana-ma mbuuɗu, ɓurɗo tiiɗde ina heɓa ko ɓuri ɗum. Tappu shop ngam naftoraade ɗe e njoɓdi ndi cuɓ-ɗaa e hoore maa!
+guide_meditation_edit|E nder Edit, aɗa waawi waylude innde, ikon, colour e schedule, jokkondirde e golle, e suɓaade ko rewata: limto, span gila e fuɗɗoode haa e joofnirde, walla naamne.
+guide_meditation_session_data|So a gaynii gollal jokkondirngal, ñalawma mum ina hebbina e hoore mum. Tappu ñalawma keewɗo kala sahaa ngam yiyde jonte mum e jaabawuuli mum.
+guide_meditation_statistics|Limngal hollirta ko no mawnirta : streaks maa, balɗe maa 30 cakkitiiɗe, e ko jaabawuuli maa, spans maa e golle maa ɓeydata.
+guide_meditation_views|Ɗuum udditta daartol aada, yontere e yontere walla no limlebbi nii, mbele aɗa waawa ndaarde caggal, aɗa hebbina kala ñalawma.
+guide_overview_grid|Kala taarik ko ñalawma. Tappu heen ngam ƴeewde ñalawma fooftere, walla ngam limde, jaabtaade naamne, walla fuɗɗoraade e joofnude span. Tappu aada ngam ɓeydaade, walla jolnu ɗum ngam yuɓɓinde ɗum walla nawde ɗum to Inactive.
+guide_overview_progress|Ɗoo miɗo jokki limde aadaaji hannde ɗii e no mbaɗirɗaa. Yeewtu bar oo ina heewi nde njahataa!
+inactive_section|Aadaaji ɗi ngonaa gollotooɗi (%d)
+shop_button|Duɗal
+today|Hannde
+no_sessions|Alaa joɗnde
+practice_home_repetitions|%d limtooji
+profile_progress_title|Golle
+results_metric_seconds|%ds
+results_rounds|%d ko ronkaama
+review_count|Limto
+reward_icon_bubble_tea|Teewu ɓuuɓngu
+reward_icon_candle|Butel spa
+reward_icon_chocolate|Kosam sokolaaji
+stats_hourly_title|Golle e waktu
+stats_hourly_empty|Alaa waktuuji nokkuuji winndaaɗi e nder balɗe 30 cakkitiiɗe ɗee.
+reward_icon_coffee|Kafe / kafe
+reward_icon_energy_drink|Yarde semmbe
+reward_icon_soda|Soda
+round_number_label|Taƴre %d
+save_button|Hisnude
+session_count_plural|%d joɗle
+session_count_singular|%d joɗnde
+session_resize_button|Waylude mawneeki
+skip_button|Ƴeewndo
+statistics_day_offset_label|%dd
+statistics_now_label|Jooni noon
+sun_salutation_seconds_per_breath|%d s / foofaango
+tab_habits|Aadaaji
+toggle_off|ƊAƊƊAARE
+toggle_on|ƊUM
+results_write_failed|Waawaa hisnude waylooji. Tiiɗno enndu kadi.
+links_unavailable|Golle jokkondirɗe ɗee ngalaa
+records_unavailable|Binndi aadaaji ɗi ngalaa
+practice_start_button|Fuɗɗoode golle
+tutorial_step_progress|Ɗatal %d ngal %d
+entity_profile|Nafoore entitee
+entity_unavailable|Entite ina woodi.
+entity_open_failed|Waawaa udditaade nate Entite.
+sync_unavailable|Sinkronisaasiyoŋ aadaaji alaa
+start_failed|Waawaa fuɗɗoraade Aadaaji.
+stats_trend_keyboard|Huutoro ←/→ ngam toɓɓe e ↑/↓ ngam fotdeeji.
+default_reading_name|Janngu
+default_walking_name|Yahdu
+default_water_name|Yar ndiyam
+default_stretching_name|Ƴellitaare
+resize_habit_column|Waylude mawneeki koloñaal aada

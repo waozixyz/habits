@@ -1,0 +1,314 @@
+guide_title|Obulagirizi
+back_button|Okudda emabega
+next_button|Ekiddako
+done_button|Kikoleddwa
+overview_title|Okukubaganya ebirowoozo
+today_label|Leero
+shop_title|Edduuka
+add_habit|Okwongerako omuze
+name_label|Erinnya
+diff_easy|Kyangu
+diff_medium|Eky’omu makkati
+diff_hard|Kikaluba
+diff_very_hard|Kikaluba nnyo
+kind_count|Okubala
+kind_yes_no|Yee oba nedda
+goal_label|Kirungi nga
+goal_invalid|Yingiza ekiruubirirwa ekituufu. Kozesa essaawa:eddakiika ku biseera n’obuwanvu.
+streak_label|Omuguwa
+last_30_days|Ennaku 30 ezisembayo
+deactivate_button|Okuziyiza okukola
+activate_button|Okukola
+rewards_title|Empeera
+price_label|Bbeeyi
+buy_button|Gula
+claim_button|Okusaba
+claimed_label|Egamba nti
+kind_label|Ekisa
+add_button|Okwongerako
+language_label|Olulimi
+cancel_button|Okusazaamu
+clear_button|Kitangaavu
+close_button|Ggalawo
+delete_button|Okusazaamu
+discard_button|Okusuula
+exercise_astral_projection|Okuteebereza okw’omu bbanga
+exercise_meditation|Okufumiitiriza
+exercise_patterns|Enkola z’okussa
+exercise_sun_salutation|Okulamusa Enjuba
+exercise_tai_chi|Omuwandiisi w’ebitabo ow’ekika kya Tai Chi
+exercise_wim_hof|Okussa kwa Wim Hof
+exercise_workout|Okukola dduyiro ow’eddakiika 7
+answer_as|Ddamu nga
+answer_no|No
+answer_number|Ennamba
+answer_text|Ebiwandiiko
+answer_time|Ebiseera
+answer_yes|Yee
+answer_yes_no|Yee oba nedda
+change_coins|Effeeza: %s » %s
+change_color|Langi ekyusiddwa
+change_created|Yatondebwa
+change_deleted|Kisaziddwamu
+change_description|Ennyonyola ekyusiddwa
+change_difficulty|Obuzibu: %s » %s
+change_icon|Ekifaananyi kyakyusiddwa
+change_name|Yakyusibwa erinnya: %s » %s
+change_paused|Kiyimiridde
+change_practices|Enkola ezikwatagana zakyusiddwa
+change_question_added|Ekibuuzo kyayongerwako: %s
+change_question_answer|%s: okuddamu nga %s » %s
+change_question_goal|%s: kirungi nga %s » %s
+change_question_removed|Ekibuuzo kiggiddwawo: %s
+change_question_words|Ekibuuzo kikyusiddwa ebigambo: %s » %s
+change_reminder|Okujjukiza: %s » %s
+change_resumed|Ezzeemu okutandika
+change_schedule|Enteekateeka yakyusiddwa
+change_span_goal|Ebuna bulungi nga %s » %s
+change_tracking|Okulondoola: %s » %s
+changes_title|Enkyukakyuka
+coins_per_occurrence|Effeeza buli kiseera
+coins_signed_hint|Emiwendo emibi giggyako ssente; 0 awa tewali n’emu.
+color_label|Langi
+counter_mode|Enkola y’okubala
+counter_target|Ekiruubirirwa kya buli lunaku
+create_button|Tonda omuze
+custom_coins|Effeeza ez’enjawulo
+day_entries|Ebiyingizibwa
+day_fri|Lwakutaano
+day_mon|Mmande
+day_sat|Lwamukaaga
+day_sun|Enjuba
+day_thu|Lwakuna
+day_total_count_suffix| / omugatte %d
+day_tue|Lwakubiri
+day_wed|Lwakusatu
+default_exercise_description|Maliriza Workout ey’Eddakiika 7.
+default_exercise_name|Okukola dduyiro
+default_meditation_description|Ebiseera by’okussa n’okufumiitiriza.
+default_meditation_name|Okufumiitiriza
+default_name_format|Omuze %d
+default_yoga_description|Emisomo gy’okwegezangamu yoga.
+default_yoga_name|Yoga y’emirimu
+delete_habit_button|Okusazaamu Omuze
+delete_message|Ssazaamu omuze guno? Kino tekiyinza kuggyibwawo.
+delete_title|Okusazaamu omuze?
+description_label|Ennyonnyola (eky’okwesalirawo) .
+details_title|Ebisingawo
+difficulty_earns_easy|Afuna 1⁄2 coin buli lunaku lw’okikola.
+difficulty_earns_hard|Afuna ssente 2 buli lunaku lw’okikola.
+difficulty_earns_medium|Afuna ssente 1 buli lunaku lw’okikola.
+difficulty_earns_very_hard|Afuna ssente 3 buli lunaku lw’okikola.
+difficulty_easy|Kyangu
+difficulty_hard|Kikaluba
+difficulty_label|Obuzibu
+difficulty_medium|Eky’omu makkati
+difficulty_very_hard|Kikaluba nnyo
+edit_title|Omuze gw’okulongoosa
+empty_title|Tewali mize gyatondebwa
+entry_add|Okwongerako okuyingira
+every_day|Buli lunaku
+every_month|Buli mwezi
+every_n_days|Buli %d ennaku
+every_n_months|Buli %d myezi
+every_n_weeks|Buli %d wiiki
+every_n_years|Buli %d emyaka
+every_week|Buli wiiki
+every_year|Buli mwaka
+focus_calendar|Kalenda
+focus_week|Wiiki
+formula_hint|Omuze gutegekebwa ku nnaku ensengekera mweri entuufu. Enkyukakyuka: days, weeks, months, years (okuva enteekateeka lwe yateekebwawo), weekday (Mmande 1 okutuuka ku Ssande 7), day, month, year, yearday, daysleft (eyasigala mu mwezi) ne nth (nga zino olunaku lwa wiiki bwe zityo mu mwezi). Abaddukanya emirimu: + - * / %, = != < > <= >=, and, or, not. Okugeza: days % 3 = 0.
+formula_invalid|Enkola eno tesobola kusomebwa.
+goal_above_average|Waggulu wa average yange
+goal_after|Oluvannyuma lw’oku
+goal_and|ne
+goal_any|Omuntu yenna
+goal_at_least|Waakiri
+goal_at_most|Okusinga obungi
+goal_before|Nga tekunnabaawo
+goal_below_average|Wansi wa average yange
+goal_between|Wakati wa
+goal_earlier_than_average|Nga bukyali okusinga ku average yange
+goal_later_than_average|Oluvannyuma okusinga ku average yange
+icon_label|Ekifaananyi
+keep_editing|Sigala ng’olongoosa
+habit_link_diary|Okuyingiza mu diiru
+link_practices|Enkolagana ku
+link_practices_hint|Londa ekikebera omuze guno: enkola ewedde, oba olunaku lw’owandiika mu Diary.
+linked_practices_title|Enkola ezikwatagana
+load_more_button|Tikka ebisingawo
+mixed_practice_label|Enkola etabuddwamu
+month_1|Omwezi gwokutaano %d
+month_10|Okitobba %d
+month_11|Omwenda %d
+month_12|Ddesemba %d
+month_2|Omwezi ogw’okubiri %d
+month_3|Omwezi gwokusatu %d
+month_4|Omwezi ogw’okuna %d
+month_5|Omwezi gw’okutaano %d
+month_6|Jjuuni %d
+month_7|Jjulaayi %d
+month_8|Omwezi ogw’omunaana %d
+month_9|Ssebutemba %d
+month_by_day|Ku nnaku
+month_by_weekday|Ku lunaku lwa wiiki
+month_last_day|Olunaku olusembayo mu mwezi
+month_name_1|Omwezi ogw’okubiri
+month_name_10|Omwezi gw’ekkumi
+month_name_11|Omwezi ogw’ekkumi
+month_name_12|Ddesemba
+month_name_2|Omwezi ogw’okubiri
+month_name_3|Omwezi gw’okusatu
+month_name_4|Omwezi gw’okuna
+month_name_5|May
+month_name_6|Jjuuni
+month_name_7|Omwezi gw’okutaano
+month_name_8|Omwezi ogw’omunaana
+month_name_9|Ssebutemba
+name_duplicate|Erinnya lino lyakozesebwa dda.
+name_required|Yingiza erinnya ly’omuze.
+new_button|+ Omuze Omupya
+new_title|Omuze Omupya
+question_add|Okwongerako ekibuuzo
+question_placeholder|Ekibuuzo, e.g. Natandika ddi okulya?
+questions_label|Buuza nga kiwedde
+reminder_label|Nzijukiza ku
+reminder_off|Okuggyako
+reminder_title|Ekiseera ky’omuze
+repeat_formula|Enkola y’okukola
+repeat_none|Tewali nnaku ziteekeddwawo
+routine_title|Enteekateeka & okujjukiza
+schedule_custom|Empisa
+session_total_count|Omuwendo gwonna %d
+shop_add_button|Okwongerako
+shop_add_title|Okwongerako empeera
+shop_balance_label|ssente z’ensimbi ezisaasaanyizibwa
+shop_borrow_label|Yeewola okutuuka ku
+shop_buy_button|Gula
+shop_buy_left|Effeeza ezirekeddwa oluvannyuma: %s
+shop_buy_title|Gula empeera eno?
+shop_daily_claim|Okusaba +%s
+shop_daily_claimed|Egamba nti leero. Mukomewo enkya.
+shop_daily_title|Empeera ya buli lunaku
+shop_edit_title|Enkyukakyuka mu mpeera
+shop_empty|Tewali mpeera yonna n’okutuusa kati. Okwongerako ekintu ky’onyumirwa era okiwe ebbeeyi.
+shop_name_placeholder|Ekintu ky’onyumirwa
+shop_price_label|Bbeeyi
+shop_rewards_title|Empeera zo
+shop_stats_empty|Gula empeera okutandika ebyafaayo byo eby’okugula.
+shop_stats_last|Yasembyeyo okugulibwa: %s
+shop_stats_month|Ennaku 30 ezisembayo
+shop_stats_purchases|Okugula ebintu
+shop_stats_spent|Effeeza ezisaasaanyiziddwa
+shop_stats_title|Ebibalo by’okugula
+shop_stats_week|Ennaku 7 ezisembayo
+shop_subtitle|Weeyise n’ensimbi emize gyo gye gifuna
+span_end|Enkomerero
+span_end_now|Komekkereza kati
+span_goal_any|Obuwanvu bwonna
+span_goal_longer|Obuwanvu okusinga ku average yange
+span_goal_shorter|Mumpi okusinga ku average yange
+span_mode|Pima okutandika okutuuka ku nkomerero
+span_running|okudduka
+span_start|Tandika
+statistics_title|Ebibalo
+stats_all_habits|Emize gyonna
+stats_answered|Yaddiddwamu
+stats_answers_title|Eby’okuddamu, ennaku 30 ezisembayo
+stats_average|Ekigero kya wakati
+stats_best_hold|Okukwata okusinga obulungi
+stats_best_streak|Omutendera ogusinga obulungi
+stats_current_streak|Omutendera oguliwo kati
+stats_daily_completions|Ebimalirizibwa buli lunaku
+stats_day_plural|%d ennaku
+stats_day_singular|%d olunaku
+stats_ended|Kiwedde
+stats_last_30_days|Ennaku 30 ezisembayo
+stats_longest|Ekisinga obuwanvu
+stats_metric_trends|Ebipimo, ebimala ennaku 30
+stats_mood_average|Omuudu eya wakati
+stats_mood_checkins|Okukebera ebifo
+stats_mood_title|Embeera oluvannyuma lw’okwegezangamu
+stats_no_rounds_month|Tewali lawundi mu mwezi oguwedde
+stats_no_rounds_week|Tewali lawundi mu wiiki ewedde
+stats_on_target|Ku kigendererwa
+stats_point_off_target|okuva ku kigendererwa: %s
+stats_point_on_target|ku kigendererwa: %s
+stats_practice_time|Obudde bw’okwegezangamu
+stats_spans_title|Ebiwanvu, ebimala ennaku 30
+stats_started|Yatandise
+stats_time_range|Ekisooka - ekisembyeyo
+stats_total|Omugatte
+stats_total_hold|Okukwata kwonna awamu
+stats_weekday_pattern|Enkola ya wiiki
+stats_wim_hof_hold_rounds|Wim Hof akwata lawundi
+tracking_check|Laga olunaku
+tracking_count|Okubala okutuuka ku %d
+tracking_hint|Enkola n’okubala ebikwatagana
+tracking_span|Tandika okutuuka ku nkomerero
+tracking_title|Enkola z’okulondoola
+unit_hours|h
+unit_minutes|m
+unsaved_message|Teeka enkyukakyuka zo ku muze guno nga tonnagenda?
+unsaved_title|Enkyukakyuka ezitaterekeddwa
+week_fifth|Ekyokutaano
+week_first|Ekisooka
+week_fourth|Eky’okuna
+week_last|Ekisembayo
+week_of_month_label|Wiiki y’omwezi
+week_second|Ekyokubiri
+week_third|Ekyokusatu
+deactivated_hint|Senda omuze wano okugufuula ogutakola, oba waggulu mu mize gyo okuddamu okugufuula ogukola.
+done_count_label|%d / %d emize gikoleddwa
+guide_coins|Buli muze gw’omaliriza gukufunira ssente, ate enzibu zifuna ssente nnyingi. Koona ku dduuka ozimalirize ku mpeera z'olonda ggwe kennyini!
+guide_meditation_edit|Mu Edit, osobola okukyusa erinnya, akabonero, langi n’enteekateeka, enkola z’okuyunga, n’okulonda ky’olina okulondoola: okubala, span okuva ku ntandikwa okutuuka ku nkomerero, oba ebibuuzo.
+guide_meditation_session_data|Bw’omaliriza enkola eyungiddwa, olunaku lwayo lujjula lwokka. Koona ku lunaku olujjudde essaawa yonna olabe entuula zaalwo n’eby’okuddamu.
+guide_meditation_statistics|Ebibalo biraga engeri gy’okula: streaks zo, ennaku zo 30 ezisembyeyo, n’ebyo eby’okuddamu byo, spans n’enkola zo bye zigatta.
+guide_meditation_views|Kino kiggulawo ebyafaayo by’omuze, wiiki ku wiiki oba nga kalenda, osobole okutunula emabega n’ojjuzaamu olunaku lwonna.
+guide_overview_grid|Buli nkulungo lunaku. Kinyige okukebera olunaku lw’okuwummula, oba okubala, okuddamu ebibuuzo, oba okutandika n’okumaliriza span. Koona ku muze omanye ebisingawo, oba gukutte okuddamu okugusengeka oba okugutwala mu Inactive.
+guide_overview_progress|Wano nkuuma okubala emize gya leero n'emeka gy'okoze. Laba ebbaala ng’ejjula nga bw’ogenda!
+inactive_section|Emize egitakola (%d) .
+shop_button|Edduuka
+today|Leero
+no_sessions|Tewali ntuula
+practice_home_repetitions|%d okukiikirira
+profile_progress_title|Omulimu
+results_metric_seconds|%ds
+results_rounds|%d lawundi
+review_count|Okubala
+reward_icon_bubble_tea|Caayi ow’ebibumbe
+reward_icon_candle|Omumuli gwa Spa
+reward_icon_chocolate|Ebbaala ya chocolate
+stats_hourly_title|Omulimu okusinziira ku ssaawa
+stats_hourly_empty|Tewali biseera bya kitundu biwandiikiddwa mu nnaku 30 eziyise.
+reward_icon_coffee|Kaawa / kafeyini
+reward_icon_energy_drink|Ekyokunywa eky’amaanyi
+reward_icon_soda|Soda
+round_number_label|Enzirukanya %d
+save_button|Okutereka
+session_count_plural|%d entuula
+session_count_singular|%d olutuula
+session_resize_button|Okukyusa obunene
+skip_button|Buuka
+statistics_day_offset_label|%dd
+statistics_now_label|Kati
+sun_salutation_seconds_per_breath|%d s / omukka
+tab_habits|Emize
+toggle_off|OKUGGYAWO
+toggle_on|KU
+results_write_failed|Teyasobodde kutereka nkyukakyuka. Nsaba oddemu ogezeeko.
+links_unavailable|Emirimu egyekuusa ku nsonga eno tegiriiwo
+records_unavailable|Ebiwandiiko by’emize tebiriiwo
+practice_start_button|Tandika Okwegezaamu
+tutorial_step_progress|Omutendera %d gwa %d
+entity_profile|Ebikwata ku kitongole
+entity_unavailable|Ekitongole tekisoboka.
+entity_open_failed|Teyasobodde kuggulawo pulofayilo ya Kitongole.
+sync_unavailable|Okukwatagana kw'emize tekuliiwo
+start_failed|Teyasobodde kutandika Mize.
+stats_trend_keyboard|Kozesa ←/→ ku nsonga ne ↑/↓ ku bipimo.
+default_reading_name|Soma
+default_walking_name|Okutambula
+default_water_name|Nywa amazzi
+default_stretching_name|Okugolola
+resize_habit_column|Ennyiriri z’emize gy’okukyusa obunene

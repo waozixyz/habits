@@ -1,0 +1,314 @@
+guide_title|ຄູ່ມື
+back_button|ກັບຄືນໄປບ່ອນ
+next_button|ຕໍ່ໄປ
+done_button|ສໍາເລັດ
+overview_title|ພາບລວມ
+today_label|ມື້ນີ້
+shop_title|ຮ້ານ
+add_habit|ເພີ່ມນິໄສ
+name_label|ຊື່
+diff_easy|ງ່າຍ
+diff_medium|ປານກາງ
+diff_hard|ຍາກ
+diff_very_hard|ຍາກຫຼາຍ
+kind_count|ນັບ
+kind_yes_no|ແມ່ນ ຫຼື ບໍ່
+goal_label|ດີເມື່ອ
+goal_invalid|ໃສ່ເປົ້າໝາຍທີ່ຖືກຕ້ອງ. ໃຊ້ຊົ່ວໂມງ: ນາທີສໍາລັບເວລາແລະຄວາມຍາວ.
+streak_label|Streak
+last_30_days|30 ມື້ສຸດທ້າຍ
+deactivate_button|ປິດໃຊ້ງານ
+activate_button|ເປີດໃຊ້ງານ
+rewards_title|ລາງວັນ
+price_label|ລາຄາ
+buy_button|ຊື້
+claim_button|ຮຽກຮ້ອງ
+claimed_label|ອ້າງ
+kind_label|ປະເພດ
+add_button|ຕື່ມ
+language_label|ພາສາ
+cancel_button|ຍົກເລີກ
+clear_button|ຈະແຈ້ງ
+close_button|ປິດ
+delete_button|ລົບ
+discard_button|ຍົກເລີກ
+exercise_astral_projection|ການຄາດຄະເນ Astral
+exercise_meditation|ການນັ່ງສະມາທິ
+exercise_patterns|ຮູບແບບການຫາຍໃຈ
+exercise_sun_salutation|ການທັກທາຍດວງອາທິດ
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof ຫາຍໃຈ
+exercise_workout|ການອອກກຳລັງກາຍ 7 ນາທີ
+answer_as|ຕອບເປັນ
+answer_no|No
+answer_number|ຈໍານວນ
+answer_text|ຂໍ້ຄວາມ
+answer_time|ເວລາ
+answer_yes|ແມ່ນແລ້ວ
+answer_yes_no|ແມ່ນ ຫຼື ບໍ່
+change_coins|ຫຼຽນ: %s » %s
+change_color|ປ່ຽນສີ
+change_created|ສ້າງ
+change_deleted|ລົບ
+change_description|ມີການປ່ຽນແປງລາຍລະອຽດ
+change_difficulty|ຄວາມຫຍຸ້ງຍາກ: %s » %s
+change_icon|ໄອຄອນປ່ຽນ
+change_name|ປ່ຽນຊື່: %s » %s
+change_paused|ຢຸດຊົ່ວຄາວ
+change_practices|ການປະຕິບັດການເຊື່ອມໂຍງມີການປ່ຽນແປງ
+change_question_added|ຄຳຖາມເພີ່ມ: %s
+change_question_answer|%s: ຕອບເປັນ %s » %s
+change_question_goal|%s: ດີເມື່ອ %s » %s
+change_question_removed|ລຶບຄຳຖາມອອກ: %s
+change_question_words|ຄຳຖາມຖືກປ່ຽນຄືນ: %s » %s
+change_reminder|ເຕືອນ: %s » %s
+change_resumed|ສືບຕໍ່
+change_schedule|ຕາຕະລາງການປ່ຽນແປງ
+change_span_goal|ຂະຫຍາຍໄດ້ດີເມື່ອ %s » %s
+change_tracking|ການຕິດຕາມ: %s » %s
+changes_title|ການປ່ຽນແປງ
+coins_per_occurrence|ຫຼຽນຕໍ່ການປະກົດຕົວ
+coins_signed_hint|ຄ່າລົບຫັກເງິນຫຼຽນ; 0 ໃຫ້ບໍ່ມີ.
+color_label|ສີ
+counter_mode|ໂຫມດຕ້ານ
+counter_target|ເປົ້າໝາຍປະຈຳວັນ
+create_button|ສ້າງນິໄສ
+custom_coins|ຫຼຽນທີ່ກໍາຫນົດເອງ
+day_entries|ລາຍການ
+day_fri|ສຸກ
+day_mon|ຈັນ
+day_sat|ເສົາ
+day_sun|Sun
+day_thu|ພະຫັດ
+day_total_count_suffix| / ທັງໝົດ %d
+day_tue|ອັງຄານ
+day_wed|ພ
+default_exercise_description|ສໍາເລັດການອອກກໍາລັງກາຍ 7 ນາທີ.
+default_exercise_name|ອອກກໍາລັງກາຍ
+default_meditation_description|ການຫາຍໃຈແລະການຝຶກສະມາທິ.
+default_meditation_name|ການນັ່ງສະມາທິ
+default_name_format|ນິໄສ %d
+default_yoga_description|ພາກປະຕິບັດ Yoga.
+default_yoga_name|Yoga
+delete_habit_button|ລົບນິໄສ
+delete_message|ລົບນິໄສນີ້ບໍ? ອັນນີ້ບໍ່ສາມາດຍົກເລີກໄດ້.
+delete_title|ລົບນິໄສບໍ?
+description_label|ລາຍລະອຽດ (ທາງເລືອກ)
+details_title|ລາຍລະອຽດ
+difficulty_earns_easy|ມີລາຍໄດ້ ½ ຫຼຽນໃນແຕ່ລະມື້ທີ່ທ່ານເຮັດມັນ.
+difficulty_earns_hard|ມີລາຍໄດ້ 2 ຫຼຽນໃນແຕ່ລະມື້ທີ່ທ່ານເຮັດມັນ.
+difficulty_earns_medium|ມີລາຍໄດ້ 1 ຫຼຽນໃນແຕ່ລະມື້ທີ່ທ່ານເຮັດມັນ.
+difficulty_earns_very_hard|ມີລາຍໄດ້ 3 ຫຼຽນໃນແຕ່ລະມື້ທີ່ທ່ານເຮັດມັນ.
+difficulty_easy|ງ່າຍ
+difficulty_hard|ຍາກ
+difficulty_label|ຄວາມຫຍຸ້ງຍາກ
+difficulty_medium|ປານກາງ
+difficulty_very_hard|ຍາກຫຼາຍ
+edit_title|ແກ້ໄຂນິໄສ
+empty_title|ບໍ່ມີນິໄສສ້າງ
+entry_add|ເພີ່ມເຂົ້າ
+every_day|ທຸກໆມື້
+every_month|ທຸກໆເດືອນ
+every_n_days|ທຸກໆ %d ມື້
+every_n_months|ທຸກໆ %d ເດືອນ
+every_n_weeks|ທຸກໆ %d ອາທິດ
+every_n_years|ທຸກໆ %d ປີ
+every_week|ທຸກໆອາທິດ
+every_year|ທຸກໆປີ
+focus_calendar|ປະຕິທິນ
+focus_week|ອາທິດ
+formula_hint|ນິໄສໄດ້ຖືກວາງແຜນໃນມື້ທີ່ສູດແມ່ນຄວາມຈິງ. ຕົວແປ: days, weeks, months, years (ນັບຕັ້ງແຕ່ກໍານົດເວລາ), weekday (ວັນຈັນທີ 1 ຫາວັນອາທິດ 7), day, month, year, yearday, daysleft (ປະໄວ້ໃນເດືອນ) ແລະ nth (ເຊິ່ງເປັນມື້ອາທິດຂອງເດືອນ). ຜູ້ປະກອບການ: + - * / %, = != < > <= >=, and, or, not. ຕົວຢ່າງ: days % 3 = 0.
+formula_invalid|ສູດນີ້ບໍ່ສາມາດອ່ານໄດ້.
+goal_above_average|ສູງກວ່າຄ່າສະເລ່ຍຂອງຂ້ອຍ
+goal_after|ຫຼັງ​ຈາກ
+goal_and|ແລະ
+goal_any|ໃດໆ
+goal_at_least|ຢ່າງຫນ້ອຍ
+goal_at_most|ຫຼາຍທີ່ສຸດ
+goal_before|ກ່ອນ
+goal_below_average|ຕໍ່າກວ່າສະເລ່ຍຂອງຂ້ອຍ
+goal_between|ລະຫວ່າງ
+goal_earlier_than_average|ກ່ອນຫນ້ານີ້ກ່ວາສະເລ່ຍຂອງຂ້ອຍ
+goal_later_than_average|ຊ້າກວ່າສະເລ່ຍຂອງຂ້ອຍ
+icon_label|ໄອຄອນ
+keep_editing|ສືບຕໍ່ແກ້ໄຂ
+habit_link_diary|ບັນທຶກບັນທຶກ
+link_practices|ການ​ເຊື່ອມ​ຕໍ່​ກັບ
+link_practices_hint|ເລືອກສິ່ງທີ່ກວດເບິ່ງນິໄສນີ້: ການປະຕິບັດສໍາເລັດຮູບ, ຫຼືມື້ທີ່ທ່ານຂຽນໃນ Diary.
+linked_practices_title|ການປະຕິບັດທີ່ເຊື່ອມໂຍງ
+load_more_button|ໂຫຼດເພີ່ມເຕີມ
+mixed_practice_label|ການປະຕິບັດແບບປະສົມ
+month_1|ມັງກອນ %d
+month_10|ຕຸລາ %d
+month_11|ເດືອນພະຈິກ %d
+month_12|ເດືອນທັນວາ %d
+month_2|ກຸມພາ %d
+month_3|ເດືອນມີນາ %d
+month_4|ເມສາ %d
+month_5|ພຶດສະພາ %d
+month_6|ເດືອນມິຖຸນາ %d
+month_7|ກໍລະກົດ %d
+month_8|ສິງຫາ %d
+month_9|ກັນຍາ %d
+month_by_day|ໃນມື້
+month_by_weekday|ໃນມື້ເຮັດວຽກ
+month_last_day|ມື້ສຸດທ້າຍຂອງເດືອນ
+month_name_1|ມັງກອນ
+month_name_10|ຕຸລາ
+month_name_11|ເດືອນພະຈິກ
+month_name_12|ເດືອນທັນວາ
+month_name_2|ເດືອນກຸມພາ
+month_name_3|ເດືອນມີນາ
+month_name_4|ເມສາ
+month_name_5|ເດືອນພຶດສະພາ
+month_name_6|ເດືອນມິຖຸນາ
+month_name_7|ກໍລະກົດ
+month_name_8|ສິງຫາ
+month_name_9|ເດືອນກັນຍາ
+name_duplicate|ຊື່ນີ້ຖືກໃຊ້ແລ້ວ.
+name_required|ໃສ່ຊື່ນິໄສ.
+new_button|+ ນິໄສໃໝ່
+new_title|ນິໄສໃໝ່
+question_add|ເພີ່ມຄຳຖາມ
+question_placeholder|ຄຳຖາມ, ຕົວຢ່າງ: ຂ້ອຍເລີ່ມກິນອາຫານຕອນໃດ?
+questions_label|ຖາມເມື່ອສໍາເລັດ
+reminder_label|ເຕືອນຂ້າພະເຈົ້າຢູ່
+reminder_off|ປິດ
+reminder_title|ເວລາສໍາລັບນິໄສ
+repeat_formula|ສູດ
+repeat_none|ບໍ່ມີມື້ກໍານົດ
+routine_title|ຕາຕະລາງ & ການເຕືອນ
+schedule_custom|Custom
+session_total_count|ຈຳນວນທັງໝົດ %d
+shop_add_button|ຕື່ມ
+shop_add_title|ເພີ່ມລາງວັນ
+shop_balance_label|ຫຼຽນທີ່ຈະໃຊ້
+shop_borrow_label|ກູ້ຢືມເຖິງ
+shop_buy_button|ຊື້
+shop_buy_left|ຫຼຽນທີ່ເຫຼືອຫຼັງຈາກນັ້ນ: %s
+shop_buy_title|ຊື້ລາງວັນນີ້ບໍ?
+shop_daily_claim|ອ້າງສິດ +%s
+shop_daily_claimed|ອ້າງສິດໃນມື້ນີ້. ກັບມາມື້ອື່ນ.
+shop_daily_title|ລາງວັນປະຈໍາວັນ
+shop_edit_title|ການປ່ຽນແປງລາງວັນ
+shop_empty|ຍັງບໍ່ມີລາງວັນເທື່ອ. ເພີ່ມບາງສິ່ງບາງຢ່າງທີ່ທ່ານມັກແລະໃຫ້ລາຄາ.
+shop_name_placeholder|ບາງ​ສິ່ງ​ບາງ​ຢ່າງ​ທີ່​ທ່ານ​ມີ​ຄວາມ​ສຸກ​
+shop_price_label|ລາຄາ
+shop_rewards_title|ລາງວັນຂອງທ່ານ
+shop_stats_empty|ຊື້ລາງວັນເພື່ອເລີ່ມຕົ້ນປະຫວັດການຊື້ຂອງທ່ານ.
+shop_stats_last|ຊື້ຄັ້ງສຸດທ້າຍ: %s
+shop_stats_month|30 ມື້ສຸດທ້າຍ
+shop_stats_purchases|ການຊື້
+shop_stats_spent|ຫຼຽນທີ່ໃຊ້ຈ່າຍ
+shop_stats_title|ສະຖິຕິການຊື້
+shop_stats_week|7 ມື້ສຸດທ້າຍ
+shop_subtitle|ຮັກສາຕົວທ່ານເອງດ້ວຍຫຼຽນທີ່ນິໄສຂອງທ່ານມີລາຍໄດ້
+span_end|ຈົບ
+span_end_now|ສິ້ນສຸດດຽວນີ້
+span_goal_any|ຄວາມຍາວໃດກໍ່ຕາມ
+span_goal_longer|ຍາວກວ່າສະເລ່ຍຂອງຂ້ອຍ
+span_goal_shorter|ສັ້ນກວ່າສະເລ່ຍຂອງຂ້ອຍ
+span_mode|ວັດແທກເລີ່ມຕົ້ນຈົນຈົບ
+span_running|ແລ່ນ
+span_start|ເລີ່ມຕົ້ນ
+statistics_title|ສະຖິຕິ
+stats_all_habits|ນິໄສທັງໝົດ
+stats_answered|ຕອບ
+stats_answers_title|ຄໍາຕອບ, 30 ມື້ທີ່ຜ່ານມາ
+stats_average|ສະເລ່ຍ
+stats_best_hold|ຖືດີທີ່ສຸດ
+stats_best_streak|ອັນດັບທີ່ດີທີ່ສຸດ
+stats_current_streak|ກະແສປັດຈຸບັນ
+stats_daily_completions|ສໍາເລັດປະຈໍາວັນ
+stats_day_plural|%d ມື້
+stats_day_singular|%d ມື້
+stats_ended|ສິ້ນສຸດ
+stats_last_30_days|30 ມື້ສຸດທ້າຍ
+stats_longest|ຍາວທີ່ສຸດ
+stats_metric_trends|ການວັດແທກ, 30 ມື້ທີ່ຜ່ານມາ
+stats_mood_average|ອາລົມສະເລ່ຍ
+stats_mood_checkins|ເຊັກອິນ
+stats_mood_title|ອາລົມຫຼັງການປະຕິບັດ
+stats_no_rounds_month|ບໍ່ມີຮອບໃນເດືອນທີ່ຜ່ານມາ
+stats_no_rounds_week|ບໍ່ມີຮອບໃນອາທິດທີ່ຜ່ານມາ
+stats_on_target|ເປົ້າໝາຍ
+stats_point_off_target|ຫຼຸດເປົ້າໝາຍ: %s
+stats_point_on_target|ເປົ້າໝາຍ: %s
+stats_practice_time|ເວລາປະຕິບັດ
+stats_spans_title|ໄລຍະເວລາ, 30 ມື້ທີ່ຜ່ານມາ
+stats_started|ເລີ່ມຕົ້ນ
+stats_time_range|ລ່າສຸດ - ລ່າສຸດ
+stats_total|ທັງໝົດ
+stats_total_hold|ການຖືຄອງທັງໝົດ
+stats_weekday_pattern|ຮູບແບບປະຈຳອາທິດ
+stats_wim_hof_hold_rounds|Wim Hof ຖືຮອບ
+tracking_check|Mark the day
+tracking_count|ນັບເປັນ %d
+tracking_hint|ການປະຕິບັດການເຊື່ອມໂຍງແລະການນັບ
+tracking_span|ເລີ່ມ​ຕົ້ນ​ທີ່​ສຸດ​
+tracking_title|ທາງເລືອກການຕິດຕາມ
+unit_hours|h
+unit_minutes|ມ
+unsaved_message|ບັນທຶກການປ່ຽນແປງຂອງທ່ານຕໍ່ກັບນິໄສນີ້ກ່ອນທີ່ຈະອອກໄປບໍ?
+unsaved_title|ການປ່ຽນແປງທີ່ບໍ່ໄດ້ບັນທຶກໄວ້
+week_fifth|ຫ້າ
+week_first|ຫນ້າທໍາອິດ
+week_fourth|ສີ່
+week_last|ສຸດທ້າຍ
+week_of_month_label|ອາທິດຂອງເດືອນ
+week_second|ທີສອງ
+week_third|ທີສາມ
+deactivated_hint|ລາກນິໄສມາທີ່ນີ້ເພື່ອເຮັດໃຫ້ມັນ inactive, ຫຼືເຖິງນິໄສຂອງທ່ານເພື່ອເຮັດໃຫ້ມັນມີການເຄື່ອນໄຫວອີກເທື່ອຫນຶ່ງ.
+done_count_label|%d / %d ນິໄສເຮັດແລ້ວ
+guide_coins|ນິໄສທຸກອັນທີ່ເຈົ້າເຮັດສຳເລັດຈະໄດ້ຮັບຫຼຽນຂອງເຈົ້າ, ແລະຄົນທີ່ຍາກກວ່າຈະມີລາຍໄດ້ຫຼາຍຂຶ້ນ. ແຕະຮ້ານຄ້າເພື່ອໃຊ້ຈ່າຍໃຫ້ກັບລາງວັນທີ່ທ່ານເລືອກເອງ!
+guide_meditation_edit|ໃນ​ການ​ແກ້​ໄຂ​, ທ່ານ​ສາ​ມາດ​ປ່ຽນ​ຊື່​, ຮູບ​ສັນ​ຍາ​ລັກ​, ສີ​ແລະ​ກໍາ​ນົດ​ເວ​ລາ​, ການ​ປະ​ຕິ​ບັດ​ການ​ເຊື່ອມ​ຕໍ່​, ແລະ​ເລືອກ​ເອົາ​ສິ່ງ​ທີ່​ຈະ​ຕິດ​ຕາມ​: ການ​ນັບ​, ໄລ​ຍະ​ແຕ່​ຕົ້ນ​ຈົນ​ຈົບ​, ຫຼື​ຄໍາ​ຖາມ​.
+guide_meditation_session_data|ເມື່ອທ່ານສຳເລັດການປະຕິບັດທີ່ເຊື່ອມໂຍງແລ້ວ, ມື້ຂອງມັນກໍຈະເຕັມໄປດ້ວຍຕົວມັນເອງ. ແຕະໃສ່ມື້ທີ່ເຕັມໄປທຸກເວລາເພື່ອເບິ່ງເຊດຊັນ ແລະຄຳຕອບຂອງມັນ.
+guide_meditation_statistics|ສະຖິຕິສະແດງໃຫ້ເຫັນວ່າທ່ານກໍາລັງເຕີບໂຕແນວໃດ: ສະຖິຕິຂອງທ່ານ, 30 ມື້ທີ່ຜ່ານມາຂອງທ່ານ, ແລະຄໍາຕອບ, ຂອບເຂດແລະການປະຕິບັດຂອງທ່ານເພີ່ມຂຶ້ນແນວໃດ.
+guide_meditation_views|ນີ້ເປີດປະຫວັດນິໄສ, ອາທິດຕໍ່ອາທິດ ຫຼືເປັນປະຕິທິນ, ດັ່ງນັ້ນເຈົ້າສາມາດເບິ່ງຄືນ ແລະຕື່ມຂໍ້ມູນໃສ່ໃນມື້ໃດກໍໄດ້.
+guide_overview_grid|ແຕ່ລະວົງມົນແມ່ນຕໍ່ມື້. ແຕະມັນເພື່ອກວດເບິ່ງມື້ພັກ, ຫຼືເພື່ອນັບ, ຕອບຄໍາຖາມ, ຫຼືເລີ່ມຕົ້ນແລະສິ້ນສຸດໄລຍະຫນຶ່ງ. ແຕະໃສ່ນິໄສເພີ່ມເຕີມ, ຫຼືລາກມັນເພື່ອຈັດລໍາດັບມັນຄືນໃໝ່ ຫຼືຍ້າຍມັນໄປບໍ່ເຄື່ອນໄຫວ.
+guide_overview_progress|ທີ່ນີ້ຂ້າພະເຈົ້າຮັກສາການນັບຂອງນິໄສຂອງມື້ນີ້ແລະວິທີການຈໍານວນຫຼາຍທີ່ທ່ານໄດ້ເຮັດ. ເບິ່ງແຖບຕື່ມຂຶ້ນຕາມທີ່ເຈົ້າໄປ!
+inactive_section|ນິໄສບໍ່ເຄື່ອນໄຫວ (%d)
+shop_button|ຮ້ານ
+today|ມື້ນີ້
+no_sessions|ບໍ່ມີກອງປະຊຸມ
+practice_home_repetitions|%d ແທນ
+profile_progress_title|ກິດຈະກໍາ
+results_metric_seconds|%ds
+results_rounds|%d ຮອບ
+review_count|ນັບ
+reward_icon_bubble_tea|ຊາຟອງ
+reward_icon_candle|ທຽນ Spa
+reward_icon_chocolate|ແຖບຊັອກໂກແລັດ
+stats_hourly_title|ກິດຈະກໍາຕໍ່ຊົ່ວໂມງ
+stats_hourly_empty|ບໍ່ມີເວລາທ້ອງຖິ່ນບັນທຶກໄວ້ໃນ 30 ມື້ທີ່ຜ່ານມາ.
+reward_icon_coffee|ກາເຟ/ຄາເຟອີນ
+reward_icon_energy_drink|ເຄື່ອງດື່ມພະລັງງານ
+reward_icon_soda|ໂຊດາ
+round_number_label|ຮອບ %d
+save_button|ຊ່ວຍປະຢັດ
+session_count_plural|%d ເຊດຊັນ
+session_count_singular|%d ເຊດຊັນ
+session_resize_button|ປັບຂະໜາດ
+skip_button|ຂ້າມ
+statistics_day_offset_label|%dງ
+statistics_now_label|ດຽວນີ້
+sun_salutation_seconds_per_breath|%d s / ລົມຫາຍໃຈ
+tab_habits|ນິໄສ
+toggle_off|ປິດ
+toggle_on|ON
+results_write_failed|ບໍ່ສາມາດບັນທຶກການປ່ຽນແປງໄດ້. ກະລຸນາລອງອີກຄັ້ງ.
+links_unavailable|ກິດ​ຈະ​ກໍາ​ທີ່​ເຊື່ອມ​ຕໍ່​ແມ່ນ​ບໍ່​ມີ​
+records_unavailable|ບໍ່ມີການບັນທຶກນິໄສ
+practice_start_button|ເລີ່ມຕົ້ນການປະຕິບັດ
+tutorial_step_progress|ຂັ້ນຕອນ %d ຂອງ %d
+entity_profile|ໂປຣໄຟລ໌ນິຕິບຸກຄົນ
+entity_unavailable|ໜ່ວຍງານບໍ່ສາມາດໃຊ້ໄດ້.
+entity_open_failed|ບໍ່ສາມາດເປີດໂປຣໄຟລ໌ Entity ໄດ້.
+sync_unavailable|Habit sync ບໍ່ສາມາດໃຊ້ໄດ້
+start_failed|ບໍ່ສາມາດເລີ່ມນິໄສໄດ້.
+stats_trend_keyboard|ໃຊ້ ←/→ ສໍາລັບຈຸດ ແລະ ↑/↓ ສໍາລັບການວັດແທກ.
+default_reading_name|ອ່ານ
+default_walking_name|ຍ່າງ
+default_water_name|ດື່ມນ້ໍາ
+default_stretching_name|stretch
+resize_habit_column|ປັບຂະໜາດຖັນນິໄສ

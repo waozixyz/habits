@@ -1,0 +1,314 @@
+guide_title|Kë ye kɔc nyuɔ̈ɔ̈th
+back_button|Dhuk ciëën
+next_button|Kë bɔ̈
+done_button|Acï thök
+overview_title|Kë cï tïŋ ëbɛ̈n
+today_label|Akölë
+shop_title|Ɣɔc
+add_habit|Aciëŋ juak thïn
+name_label|Rin
+diff_easy|Kɔ̈c yic
+diff_medium|Kë ciɛɛl
+diff_hard|Riɛl
+diff_very_hard|Aril apɛi
+kind_count|Kuën
+kind_yes_no|Ee ka cie
+goal_label|Apiɛth të .
+goal_invalid|Tääu ë lööŋ ë thäät. Luɔ̈ɔ̈i ë thɛɛr:minit tënë thɛɛr ku thää.
+streak_label|Athör
+last_30_days|Nïn kaa 30 cï tëëk
+deactivate_button|Cɔk thök
+activate_button|Luɔi
+rewards_title|Kä ye yök
+price_label|Thëm
+buy_button|Ɣɔc
+claim_button|Kë wïc
+claimed_label|Acï lueel
+kind_label|Kë cït
+add_button|Juëkë thïn
+language_label|Thoŋ
+cancel_button|Cɔl
+clear_button|Cɔk cɔl
+close_button|Thiök
+delete_button|Cuɔth wei
+discard_button|Wäm
+exercise_astral_projection|Kë ye tïŋ në pinynhom
+exercise_meditation|Kë ye tak
+exercise_patterns|Käk Wëëi
+exercise_sun_salutation|Muɔ̈ɔ̈c de Akɔ̈l
+exercise_tai_chi|Tëï Cï
+exercise_wim_hof|Wïm Höf Wëëi
+exercise_workout|Luɔɔi de Mïnït kaa Dhorou
+answer_as|Dhuk nhom ë .
+answer_no|Acïn
+answer_number|Namba
+answer_text|Wël cï gɔ̈t
+answer_time|Thaar
+answer_yes|Ee
+answer_yes_no|Ee ka cie
+change_coins|Wëëu: %s » %s
+change_color|Kïït acï röt waar
+change_created|Acï cak
+change_deleted|Acï nyaai
+change_description|Kë cï lueel acï waar
+change_difficulty|Kë ril yic: %s » %s
+change_icon|Kë cï gɔ̈t acï waar
+change_name|Acï waar rin: %s » %s
+change_paused|Acï kɔ̈ɔ̈c
+change_practices|Käk luɔi cï rek acï röt waar .
+change_question_added|Thiëc cï juak thïn: %s
+change_question_answer|%s: dhuk nhom ke ye %s » %s
+change_question_goal|%s: piath të %s » %s
+change_question_removed|Kë thiëc acï nyaai: %s
+change_question_words|Thiëc cï dhuɔ̈kpiny: %s » %s
+change_reminder|Rëmër: %s » %s
+change_resumed|Acï dhuk ciëën
+change_schedule|Aköl acï waar
+change_span_goal|Späns pëëth të %s » %s
+change_tracking|Kuɛny cök: %s » %s
+changes_title|Kä cï röt waar
+coins_per_occurrence|Käk ë thäät ë thäät
+coins_signed_hint|Käk ë thäät ë thäät ë thäät; 0 acïn kë ye gäm.
+color_label|Kïït
+counter_mode|Dhöl de kuɛ̈n
+counter_target|Kë wïc ë kööl ëbɛ̈n
+create_button|Cak ë ciɛɛŋ
+custom_coins|Käk ë thäät
+day_entries|Käk cë lɔ thïn
+day_fri|Aköl Dhiëc
+day_mon|Tök
+day_sat|Aköl
+day_sun|Akɔ̈l
+day_thu|Aköl
+day_total_count_suffix| / kë cïmën %d
+day_tue|Aköl de Reu
+day_wed|Aköl de Diäk
+default_exercise_description|Tääu ë 7 Mïnüt ë Luɔɔi.
+default_exercise_name|Luɔɔi
+default_meditation_description|Käk ë wëëi ku käk ë thëm.
+default_meditation_name|Kë ye tak
+default_name_format|Aciëëk %d
+default_yoga_description|Käk ë thëm ë Yoga.
+default_yoga_name|Yögä
+delete_habit_button|Cäth
+delete_message|Dëlët ë thäät ë thäät? Kënë acïï lëu bï dhuɔ̈kciëën.
+delete_title|Dëlätë häbït?
+description_label|Luɛɛl (kë lëu bï ya lɔc)
+details_title|Käŋ ëbɛ̈n
+difficulty_earns_easy|Yë 1⁄2 ë wëu yök ë kööl ëbɛ̈n ë yïn looi.
+difficulty_earns_hard|Yën ë 2 ë thää ë thää ë thää ë luɔi.
+difficulty_earns_medium|Yök 1 ë thää ë thää ë luɔi.
+difficulty_earns_very_hard|Yök ë 3 ë thää ë thää ë luɔi.
+difficulty_easy|Kɔ̈c yic
+difficulty_hard|Riɛl
+difficulty_label|Kë ril yic
+difficulty_medium|Kë ciɛɛl
+difficulty_very_hard|Aril apɛi
+edit_title|Aciëŋ cɔ̈kpiny
+empty_title|Acïn aciëëk cï ke cak .
+entry_add|Tääu ë lööŋ thïn
+every_day|Akölriëëc ëbën .
+every_month|Aköl ë pɛ̈i .
+every_n_days|Akölriëëc %d
+every_n_months|Ayï %d pɛ̈i
+every_n_weeks|Ayï %d wiik
+every_n_years|Ayï %d ruɔ̈ɔ̈n
+every_week|Akölriëc ë wik .
+every_year|Akölriëëc ëbɛ̈n .
+focus_calendar|Akölköl
+focus_week|Wik
+formula_hint|Aciëŋ ë thäät ë thäät ë thäät ë thäät ë thäät. Kä wääc: days, weeks, months, years (cït mɛn cïnë thää tääu thïn), weekday (Aköl ë Dhiëc 1 agut cï Aköl ë Dhiëc 7), day, month, year, yearday, daysleft (acï jäl në pɛ̈i yic) ku nth (cït mɛn de nïn ke wik në pɛ̈i yic). Kɔc lui thïn: + - * / %, = != < > <= >=, and, or, not. Cïmën: days % 3 = 0.
+formula_invalid|Kënë acïï lëu bï kueen.
+goal_above_average|Nhial ë thööŋdiɛ̈
+goal_after|Ɣën
+goal_and|ku
+goal_any|Këdäŋ
+goal_at_least|Atɔ̈u
+goal_at_most|Në thɛɛr juëc
+goal_before|Tueŋ
+goal_below_average|Piny ë thööŋdiɛ̈ yic
+goal_between|Kaam
+goal_earlier_than_average|Thɛɛr awär thökdiɛ̈
+goal_later_than_average|Aköl ciëën ë thökdiɛ̈
+icon_label|Kë cï thuur
+keep_editing|Keek ë gɛ̈tpiny
+habit_link_diary|Gɛ̈t ë athör
+link_practices|Kë cï rek tënë
+link_practices_hint|Kuany kë ye thɔ̈ɔ̈ŋ ë dhöl kënë yic: luɔi cï thök, wala köl ë gɛ̈t yïn Diary.
+linked_practices_title|Kä cï keek rek ke luɔi
+load_more_button|Luɔɔi kä juëc
+mixed_practice_label|Luɔɔi cï liääp
+month_1|Pɛɛi tök %d
+month_10|Pɛɛi Dhiëc %d
+month_11|Pɛɛi Thiäärku Tök %d
+month_12|Pɛɛi Dhiëc %d
+month_2|Pɛɛi de Rou %d
+month_3|Pɛɛi Diäk %d
+month_4|Pɛɛi de ŋuan %d
+month_5|Pɛɛi Dhiëc %d
+month_6|Pɛɛi Dhetem %d
+month_7|Pɛɛi Dhorou %d
+month_8|Pɛɛi Bɛ̈t %d
+month_9|Pɛɛi Dhoŋuan %d
+month_by_day|Në nïn .
+month_by_weekday|Në kööl ë wik
+month_last_day|Aköl thök ë pɛ̈i .
+month_name_1|Pɛɛi tök
+month_name_10|Pɛɛi Dhiëc
+month_name_11|Pɛɛi Thiäärku Tök
+month_name_12|Pɛɛi Dhiëc
+month_name_2|Pɛɛi de Rou
+month_name_3|Pɛɛi Diäk
+month_name_4|Pɛɛi de ŋuan
+month_name_5|Pɛɛi Dhiëc
+month_name_6|Pɛɛi Dhetem
+month_name_7|Pɛɛi Dhorou
+month_name_8|Pɛɛi Bɛ̈t
+month_name_9|Pɛɛi Dhoŋuan
+name_duplicate|Rinkä aacï thök ë luɔi.
+name_required|Tääu ë rin ë pïïr.
+new_button|+ Ciëŋ yam
+new_title|Ciëŋ yam
+question_add|Juëc thiëc
+question_placeholder|Kë thiëc, cïmën. Ye nɛn yen cï ɣɛn cäm jɔɔk?
+questions_label|Thiëc tɛ̈ cï thök .
+reminder_label|Ɣɛn ë nhom ë .
+reminder_off|Aci jäl
+reminder_title|Thaar ë thää ë thää .
+repeat_formula|Kë cï looi
+repeat_none|Acïn nïn cï keek tääu
+routine_title|Thɛɛr & thööŋ
+schedule_custom|Kä cïke looi
+session_total_count|Kuën ëbɛ̈n %d
+shop_add_button|Juëkë thïn
+shop_add_title|Juëc ë wëu
+shop_balance_label|wëu bï keek tääu piny
+shop_borrow_label|Dhɛ̈n agut cï 100.000.
+shop_buy_button|Ɣɔc
+shop_buy_left|Kä cï döŋ piny ë thök: %s
+shop_buy_title|Ku ɣɔɔc ë thäätkä?
+shop_daily_claim|Kë wïc +%s
+shop_daily_claimed|Acï yök ë köl kën. Bäär dhuk miäkduur.
+shop_daily_title|Riööp ë kööl ëbɛ̈n
+shop_edit_title|Gɛɛr de wëu
+shop_empty|Acïn wëu ë yök ëmɛn. Tääu kë nhiar thïn ku gäm ë wëu.
+shop_name_placeholder|Kë ë yïn nhiar .
+shop_price_label|Thëm
+shop_rewards_title|Käk ë thööŋdu .
+shop_stats_empty|Ɣɔc ë wëu ë thäät ë ɣɔɔcdu jɔɔk.
+shop_stats_last|Kë ciëën cï ɣɔɔc: %s
+shop_stats_month|Nïn kaa 30 cï tëëk
+shop_stats_purchases|Käk ɣɔɔc
+shop_stats_spent|Kä cï wëu tääu thïn
+shop_stats_title|Käk ë ɣɔɔc ë käŋ
+shop_stats_week|Aköl 7 thök
+shop_subtitle|Tääu ë rot piny në wëu ë yök ë ciɛɛŋdu yic .
+span_end|Thök
+span_end_now|Thök ëmën
+span_goal_any|Kuat bɛ̈ɛ̈r
+span_goal_longer|Bɛ̈ɛ̈r awär thööŋdiɛ̈
+span_goal_shorter|Aciëŋ ë thööŋdiɛ̈
+span_mode|Thëm jɔ̈k agut cï thök
+span_running|kat
+span_start|Jɔ̈k
+statistics_title|Kä cïke kueen
+stats_all_habits|Käŋ ëbɛ̈n
+stats_answered|Kë cï dhuk nhom
+stats_answers_title|Käk cï dhuknhïïm, nïn 30 thök
+stats_average|Kë ciɛɛl
+stats_best_hold|Kë puɔth muk
+stats_best_streak|Kë puɔth ë thëm
+stats_current_streak|Kë tɔ̈u ëmɛɛn
+stats_daily_completions|Kä cï thöl ë kööl ëbɛ̈n
+stats_day_plural|%d nïn
+stats_day_singular|%d aköl
+stats_ended|Acë Thök
+stats_last_30_days|Nïn kaa 30 cï tëëk
+stats_longest|Kë bɛ̈ɛ̈r
+stats_metric_trends|Thëm, nïn 30 thök
+stats_mood_average|Aciëŋ ciɛɛl de piɔ̈u
+stats_mood_checkins|Käk ë thëm
+stats_mood_title|Mööd wën cï thök ë luɔi
+stats_no_rounds_month|Acïn thök ë pɛ̈i ë thök .
+stats_no_rounds_week|Acïn thök ë wik cï lɔ
+stats_on_target|Në kë wïc
+stats_point_off_target|të cïn kë wïc: %s
+stats_point_on_target|në kë wïc: %s
+stats_practice_time|Thɛɛr ke luɔi
+stats_spans_title|Thɛɛr, thök nïn 30
+stats_started|Acï jɔɔk
+stats_time_range|Kë thɛɛr - Kë ciëën
+stats_total|Amat
+stats_total_hold|Kë cï muk ëbɛ̈n
+stats_weekday_pattern|Kë cï looi në kööl de wik
+stats_wim_hof_hold_rounds|Wïm Höf höld rändäs
+tracking_check|Mark aköl .
+tracking_count|Kuëën tën %d
+tracking_hint|Kä cï keek rek ke luɔi ku kuɛ̈n
+tracking_span|Jɔ̈k agut cï thök .
+tracking_title|Käk lëu bï ke kuanycök
+unit_hours|h
+unit_minutes|m
+unsaved_message|Tääu ë kä cï röt waar yiic tënë ë dhöl kënë yic ke yïn këc jäl?
+unsaved_title|Kä cï röt waar këcë tɔ̈ɔ̈u
+week_fifth|Këde Dhiëc
+week_first|Tueŋ
+week_fourth|Këde Ŋuan
+week_last|Akër
+week_of_month_label|Wiik ke pɛ̈i .
+week_second|Këde rou
+week_third|Këde diäk
+deactivated_hint|Dhɔ̈l ë dhöl ë tɛ̈ɛ̈n bï yïn ya cɔk cïï luui, ka nhial në dhöldu yic ba ya ŋoot ke luui.
+done_count_label|%d / %d aciëëk cï looi
+guide_coins|Kuat aciëëk ë thök ë luɔi ë yïn yök ë wëu, ku kä ril yiic ë yök ë wëu juëc. Tap ɣön ë ɣɔɔc ba keek thöl në wëu ë yök ë yïn ë rot!
+guide_meditation_edit|Në Edit yic, yïn alëu ba rin, thööŋ, köl ku thää, thää ë luɔi ë thää, ku kuany kë ba kuanycök: kuɛ̈n, thää ë jɔ̈k agut cï thök, wala thiëc.
+guide_meditation_session_data|Na cï thök ë luɔi cï rek, ke nïnke aye thiäŋ ë rot. Tääu ë kööl cï thiäŋ ë thää ëbɛ̈n ba thää keen ë luɔi ku dhuŋnhom tïŋ.
+guide_meditation_statistics|Käk ë thööŋ aye nyuɔɔth lɔn ye yïn dït: thäätku, nïn 30 ë thök, ku kë ye dhuŋnhomdu, spans ku luɔidu mat thïn.
+guide_meditation_views|Kënë ee lööŋ ë thää ë thää liep, wik ë wik wala cït mɛn ë thää, ku yïn alëu ba dhuk ciëën ku thiöŋ ë thää ëbɛ̈n.
+guide_overview_grid|Kuat ë köl tök. Tääu ë yeen ba nïn ke lɔ̈ŋ tïŋ, wala ba kuen, dhuk nhom de thiɛ̈c, wala jɔɔk ku thök ë span. Tääu ë aciëŋ ë kä juëc, wala thɛ̈m bï yïn ye dhuɔ̈kciëën wala lɛɛr tënë Inactive.
+guide_overview_progress|Ëtënë ɣɛn acï kuɛ̈n ë käk ë köl kën ku käk juëc cï yïn ke looi. Tïŋ bar cï thiäŋ ke yïn lɔ!
+inactive_section|Kä cï röt looi (%d)
+shop_button|Ɣɔc
+today|Akölë
+no_sessions|Acïn thök ë thök
+practice_home_repetitions|%d dhuk ciën
+profile_progress_title|Kë loi
+results_metric_seconds|%ds
+results_rounds|%d gɔ̈lic
+review_count|Kuën
+reward_icon_bubble_tea|Chäi cï liääp
+reward_icon_candle|Kändël Spä
+reward_icon_chocolate|Cökölätë bär
+stats_hourly_title|Luɔi në thaa
+stats_hourly_empty|Acïn thää ë thää ë thää ë thää 30 cï lɔ.
+reward_icon_coffee|Köfë / këfëïn
+reward_icon_energy_drink|Kë ye dek ë riɛl
+reward_icon_soda|Södä
+round_number_label|Göl %d
+save_button|Tɔ̈ɔ̈u
+session_count_plural|%d thök ë thök
+session_count_singular|%d thää
+session_resize_button|Cɔk dït
+skip_button|Läm
+statistics_day_offset_label|%dd
+statistics_now_label|Ëmënë
+sun_salutation_seconds_per_breath|%d s / wëëi
+tab_habits|Aciëŋ
+toggle_off|THƆƆ̈R
+toggle_on|ƔƆN
+results_write_failed|Acï lëu bï gël ë gɛ̈ɛ̈r. Yïn thiëcku ba bɛɛr them.
+links_unavailable|Käk luɔi cï keek rek acïï tɔ̈u .
+records_unavailable|Kä cï gɔ̈t ke ciɛɛŋ acïï tɔ̈u .
+practice_start_button|Jɔ̈k ë luɔi
+tutorial_step_progress|Këk %d ë %d
+entity_profile|Kë tɔ̈u thïn
+entity_unavailable|Käk ë thäät ë thäät.
+entity_open_failed|Acï lëu bï thök ë thök ë Entït.
+sync_unavailable|Aciëëk ke thöŋ acïï tɔ̈u
+start_failed|Acï lëu bï jɔ̈k Ɣät.
+stats_trend_keyboard|Luɔ̈ɔ̈i ←/→ tënë thëm ku ↑/↓ tënë thëm.
+default_reading_name|Kuën
+default_walking_name|Cäth
+default_water_name|Dëk pïu .
+default_stretching_name|Miëth
+resize_habit_column|Cɔk thëm de aciëëk waar

@@ -1,0 +1,314 @@
+guide_title|Kaihhruaina
+back_button|Hnunglam
+next_button|A dawt leh
+done_button|Tih tawh
+overview_title|Thupui tlangpui
+today_label|Vawiin hian
+shop_title|Dawr lei tur
+add_habit|Thil tih dan tih belh
+name_label|Hming
+diff_easy|A awlsam
+diff_medium|Medium atanga lo chhuak
+diff_hard|Harsa tak a ni
+diff_very_hard|A harsa hle
+kind_count|Chhiar tur
+kind_yes_no|Ni e emaw ni lo emaw
+goal_label|A tha a nih chuan
+goal_invalid|Goal dik tak ziak rawh. Hun leh rei zawng atan darkar:minute hmang rawh.
+streak_label|Streak tih a ni
+last_30_days|Ni 30 hnuhnung ber
+deactivate_button|Deactivate theih a ni
+activate_button|Activate theih a ni
+rewards_title|Lawmman pek dan
+price_label|Hman man
+buy_button|Lei rawh
+claim_button|Thubuai siam
+claimed_label|Claim a ni
+kind_label|Mi chi hrang hrang
+add_button|A belhchhah
+language_label|Ṭawng hman dan
+cancel_button|Cancel theih a ni
+clear_button|A chiang
+close_button|Khar rawh
+delete_button|Delete rawh
+discard_button|Hmanhmawh
+exercise_astral_projection|Astral Projection atanga thlir chuan
+exercise_meditation|Ngaihtuahna
+exercise_patterns|Thâwk chhuah dan
+exercise_sun_salutation|Ni Chibai bukna
+exercise_tai_chi|Tai Chi tih a ni
+exercise_wim_hof|Wim Hof Thâwk chhuah
+exercise_workout|Minute 7 chhung Workout neih a ni
+answer_as|Chhanna chu hetiang hian
+answer_no|No
+answer_number|Number
+answer_text|Thuziak
+answer_time|Hun
+answer_yes|Ni e
+answer_yes_no|Ni e emaw ni lo emaw
+change_coins|Pawisa fang: %s » %s
+change_color|A rawng a danglam
+change_created|Siam a ni
+change_deleted|Delete a ni tawh
+change_description|A sawifiahna tihdanglam a ni
+change_difficulty|Harsatna: %s » %s
+change_icon|Icon tihdanglam a ni
+change_name|A hming thlak: %s » %s.
+change_paused|A chawlhsan
+change_practices|Linked practices tihdanglam a ni
+change_question_added|Zawhna dah belh: %s
+change_question_answer|%s: chhanna chu %s » %s tiin.
+change_question_goal|%s: a tha a nih chuan %s » %s.
+change_question_removed|Zawhna chu paih a ni: %s
+change_question_words|Zawhna chu thumal siam thar leh a ni: %s » %s
+change_reminder|Hriat nawn tirna: %s » %s
+change_resumed|A chhunzawm leh ta
+change_schedule|Schedule tihdanglam a ni
+change_span_goal|%s » %s a nih chuan a span tha hle.
+change_tracking|Tracking: %s » %s tih hi a ni.
+changes_title|Hrilhfiahna
+coins_per_occurrence|Thil thleng khatah pawisa fai
+coins_signed_hint|Negative value-te chuan pawisa fai an paih chhuak a; 0 chuan engmah a pe lo.
+color_label|A rawng
+counter_mode|Counter mode tih a ni
+counter_target|Nitin target
+create_button|Thiltih dan siam rawh
+custom_coins|Custom pawisa lem
+day_entries|Thuziak lut turte
+day_fri|Fri
+day_mon|Mon
+day_sat|Sat
+day_sun|Ni
+day_thu|Thu
+day_total_count_suffix| / a vaiin %d.
+day_tue|Thawhlehni
+day_wed|Inrinni
+default_exercise_description|Minute 7 chhunga Workout neih zawh tur.
+default_exercise_name|Exercise tih dan tur
+default_meditation_description|Thâwk lak leh ngaihtuahna seng.
+default_meditation_name|Ngaihtuahna
+default_name_format|Thiltih dan %d .
+default_yoga_description|Yoga tih dan tur.
+default_yoga_name|Yoga tih a ni
+delete_habit_button|Delete Habit tih hi a ni
+delete_message|He tih dan hi delete rawh? Hei hi tihdanglam theih a ni lo.
+delete_title|Delete tih dan?
+description_label|A sawifiahna (a duhthlan theih) .
+details_title|A chipchiar zawk
+difficulty_earns_easy|I tih nitin coin 1⁄2 a hlawh thin.
+difficulty_earns_hard|I tih nitin coin 2 a hlawh thin.
+difficulty_earns_medium|I tih nitin coin 1 a hlawh thin.
+difficulty_earns_very_hard|I tih nitin coin 3 a hlawh thin.
+difficulty_easy|A awlsam
+difficulty_hard|Harsa tak a ni
+difficulty_label|Harsatna
+difficulty_medium|Medium atanga lo chhuak
+difficulty_very_hard|A harsa hle
+edit_title|Edit tih dan tur
+empty_title|Thil tih dan siam a ni lo
+entry_add|Entry tih belh
+every_day|Nitin
+every_month|Thla tin
+every_n_days|Ni %d tin
+every_n_months|Thla %d tin
+every_n_weeks|Kar %d tin
+every_n_years|Kum %d danah
+every_week|Kar tin
+every_year|Kum tin
+focus_calendar|Calendar tih a ni
+focus_week|Kar khat chhung
+formula_hint|He tih dan hi formula dik tak ni-ah ruahman a ni. Variables: days, weeks, months, years (schedule siam a nih atang khan), weekday (Monday 1 atanga Pathianni 7 thleng), day, month, year, yearday, daysleft (thla chhunga awm tawh) leh nth (chu chu thla khat chhunga kar khat chhunga chutiang chu a ni). Operator te: + - * / %, = != < > <= >=, and, or, not te an ni. Entirnan: days % 3 = 0 tih te hi a ni.
+formula_invalid|He formula hi chhiar theih a ni lo.
+goal_above_average|Ka average aia sang zawk
+goal_after|A hnuah
+goal_and|leh
+goal_any|Eng pawh nise
+goal_at_least|A tlem berah chuan
+goal_at_most|A tam berah chuan
+goal_before|A hmaa
+goal_below_average|Ka average aia hniam
+goal_between|A inkar ah
+goal_earlier_than_average|Ka average aiin a hma zawk
+goal_later_than_average|Ka average aia tlai zawk
+icon_label|Icon tih a ni
+keep_editing|Edit chhunzawm zel ang che
+habit_link_diary|Diary-a ziah luh
+link_practices|Link chu
+link_practices_hint|He tih dan hi check off tu thlang rawh: practice zawh tawh, emaw Diary-a i ziah ni khat.
+linked_practices_title|Thil tih dan inzawmkhawm
+load_more_button|Load tam zawk
+mixed_practice_label|Thil tih dan inang lo tak tak
+month_1|January %d ah a awm a.
+month_10|October thla %d ah a awm.
+month_11|November thla %d
+month_12|December thla %d
+month_2|February thla %d ah a awm.
+month_3|March thla %d
+month_4|April thlaa %d
+month_5|May %d ah a awm.
+month_6|June thlaa %d
+month_7|July thla %d
+month_8|August thla %d
+month_9|September thlaa %d
+month_by_day|Ni khatah
+month_by_weekday|Kar khat chhunga ni khatah
+month_last_day|Thla khat chhunga ni hnuhnung ber
+month_name_1|January thlaah a awm
+month_name_10|October thla khan a awm
+month_name_11|November thlaa hman tur
+month_name_12|December thla chhunga hman tur
+month_name_2|February thla khan a awm
+month_name_3|March thla chhunga tihchhuah a ni
+month_name_4|April thlaa awm
+month_name_5|May thla
+month_name_6|June thlaa hman tur
+month_name_7|July thla khan a awm
+month_name_8|August thlaa tihchhuah a ni
+month_name_9|September thlaa hman tur
+name_duplicate|He hming hi hman a ni tawh.
+name_required|Habit hming ziak rawh.
+new_button|+ Thil tih dan thar
+new_title|Thiltih thar
+question_add|Zawhna belh rawh
+question_placeholder|Zawhna pakhat, e.g. Engtik lai khan nge ka ei tan?
+questions_label|A tih zawh hunah zawt rawh
+reminder_label|Min hriat nawn tir rawh
+reminder_off|Off tih a ni
+reminder_title|Thil tih dan tur hun
+repeat_formula|Formula tih hi a ni
+repeat_none|Ni ruat a awm lo
+routine_title|Schedule & hriattirna
+schedule_custom|Thil tih dan phung
+session_total_count|Chhiar zawng zawng %d.
+shop_add_button|A belhchhah
+shop_add_title|Lawmman pek belh
+shop_balance_label|pawisa fai hman tur
+shop_borrow_label|Loan lak thlengin
+shop_buy_button|Lei rawh
+shop_buy_left|A hnua pawisa lem: %s
+shop_buy_title|He lawmman hi lei rawh?
+shop_daily_claim|Claim +%s tih a ni.
+shop_daily_claimed|Vawiin khan claim a ni. Naktuk ah lo haw leh rawh.
+shop_daily_title|Nitin lawmman pek tur
+shop_edit_title|Lawmman thlak danglam
+shop_empty|Lawmman a la dawng lo. I duhzawng thil pakhat belh la, a man pe rawh.
+shop_name_placeholder|I duhzawng thil
+shop_price_label|Hman man
+shop_rewards_title|I lawmman te
+shop_stats_empty|I thil lei history tan nan lawmman lei rawh.
+shop_stats_last|A lei hnuhnun ber: %s
+shop_stats_month|Ni 30 hnuhnung ber
+shop_stats_purchases|Thil lei theihna
+shop_stats_spent|Pawisa hmanral
+shop_stats_title|Thil lei dan statistics
+shop_stats_week|Ni 7 hnuhnung ber
+shop_subtitle|I tih danin a hlawh chhuah pawisa lem hmangin in enkawl rawh
+span_end|A tawp
+span_end_now|Tunah hian tawp rawh
+span_goal_any|A sei zawng eng pawh
+span_goal_longer|Ka average aiin a rei zawk
+span_goal_shorter|Ka average aiin a tawi zawk
+span_mode|A bul atanga a tawp thlenga teh
+span_running|tlan lai
+span_start|A bul tanna tur
+statistics_title|Statistics chungchang
+stats_all_habits|Thil tih dan zawng zawng
+stats_answered|Chhan a ni
+stats_answers_title|Chhanna, ni 30 chhunga awm
+stats_average|A vaiin
+stats_best_hold|Hold tha ber
+stats_best_streak|Streak tha ber
+stats_current_streak|Tuna streak awm mek
+stats_daily_completions|Nitin tih zawh
+stats_day_plural|%d ni
+stats_day_singular|%d ni
+stats_ended|A tawp ta
+stats_last_30_days|Ni 30 hnuhnung ber
+stats_longest|A rei ber
+stats_metric_trends|A tehna, ni 30 chhung awh
+stats_mood_average|Mood zatve (average mood) a ni
+stats_mood_checkins|Check-in-te chu
+stats_mood_title|Practice zawh hnua rilru put hmang
+stats_no_rounds_month|Thla hnuhnung berah round a awm lo
+stats_no_rounds_week|Kar hnuhnung berah round a awm lo
+stats_on_target|Target-ah chuan
+stats_point_off_target|off target: %s tih a ni.
+stats_point_on_target|chu target-ah: %s a ni.
+stats_practice_time|Practice hun chhung
+stats_spans_title|Spans, ni 30 chhung a ni
+stats_started|A tan ta
+stats_time_range|A hmasa ber - a hnuhnung ber
+stats_total|A zawng zawng
+stats_total_hold|A vaiin hold zawng zawng
+stats_weekday_pattern|Kar khat chhunga hman dan tur
+stats_wim_hof_hold_rounds|Wim Hof chuan round a nei
+tracking_check|Ni chu chhinchhiah rawh
+tracking_count|%d thleng chhiar rawh.
+tracking_hint|Thiltih leh chhiar inzawmkhawm
+tracking_span|A bul atanga a tawp thlengin
+tracking_title|Tracking duhthlan tur
+unit_hours|h
+unit_minutes|m
+unsaved_message|I chhuah hmain he tih danah hian i inthlak danglamna te kha save em?
+unsaved_title|Save loh inthlak danglamna
+week_fifth|Panganaah chuan
+week_first|A hmasa berin
+week_fourth|Palina
+week_last|A hnuhnung ber
+week_of_month_label|Thla khat chhunga kar khat
+week_second|Pahnihna
+week_third|Pathumna
+deactivated_hint|Hetah hian tih dan pakhat chu inactive turin drag la, a nih loh leh active leh turin i tih danah chuan chho rawh.
+done_count_label|%d / %d tih dan tih tawh
+guide_coins|Habit i tih zawh apiang hian pawisa fai a hlawh a, a harsa zawkte chuan sum tam zawk an hlawh bawk. Dawr chu tap la, nangmah ngeiin lawmman i thlannaah hmang rawh!
+guide_meditation_edit|Edit ah hian hming, icon, color leh schedule te, link practice te i thlak thei a, track tur i thlang thei bawk: count, a tir atanga a tawp thlenga span, emaw zawhna te.
+guide_meditation_session_data|Linked practice i tih zawh chuan a ni chu a takin a khat ta a ni. Ni khata khat chu engtik lai pawhin tap la, a session leh chhannate chu i hmu thei ang.
+guide_meditation_statistics|Statistics hian i lo thanglian dan a tarlang a: i streaks te, i ni 30 hnuhnung ber te, leh i chhanna te, spans te leh practice te hian eng nge a belhchhah tih te.
+guide_meditation_views|Hei hian habit’s history a hawng a, kar khat hnu kar khat emaw calendar angin emaw a hawng a, chuvangin eng ni pawhin i hawi kir thei a, i fill up thei bawk.
+guide_overview_grid|Circle tin hi ni khat a ni. Ni chawlh enfiah nân emaw, chhiar tûr emaw, zawhna chhân tûr emaw, span ṭan leh tâwp tûr emaw chuan tap rawh. Habit pakhat chu tap la, a tam zawk chu tap la, a nih loh leh drag la, reorder emaw Inactive-ah sawn emaw rawh.
+guide_overview_progress|Hetah hian vawiinah hian i tih dan leh i tih tam zia chu ka chhiar reng a ni. I kal zelnaah bar a khat lai chu en rawh!
+inactive_section|Thiltih lohna (%d) .
+shop_button|Dawr lei tur
+today|Vawiin hian
+no_sessions|Session neih loh
+practice_home_repetitions|%d reps
+profile_progress_title|Hnathawh tur
+results_metric_seconds|%ds
+results_rounds|%d rounds a ni
+review_count|Chhiar tur
+reward_icon_bubble_tea|Bubble tea siam a ni
+reward_icon_candle|Spa candle hmanga siam a ni
+reward_icon_chocolate|Chocolate siamna hmun
+stats_hourly_title|Darkar khata thiltih
+stats_hourly_empty|Ni 30 kalta chhung khan local time record a awm lo.
+reward_icon_coffee|Coffee / caffeine ei tur a ni
+reward_icon_energy_drink|Energy hmanga in tur
+reward_icon_soda|Soda hmanga siam a ni
+round_number_label|Round %d tih a ni.
+save_button|Save rawh
+session_count_plural|%d session neih a ni
+session_count_singular|%d session neih a ni
+session_resize_button|A size tihdanglam
+skip_button|Skip rawh
+statistics_day_offset_label|%dd
+statistics_now_label|Tunah chuan
+sun_salutation_seconds_per_breath|%d s / thawk chhuah
+tab_habits|Thiltih dan
+toggle_off|OFF tih a ni
+toggle_on|ON tih a ni
+results_write_failed|Hrilhfiahna a save thei lo. Khawngaihin han lo try leh teh.
+links_unavailable|Linked activities te chu a awm lo
+records_unavailable|Habit record a awm lo
+practice_start_button|Practice tan tir rawh
+tutorial_step_progress|%d atanga step %d.
+entity_profile|Entity profile chungchang
+entity_unavailable|Entity a awm lo.
+entity_open_failed|Entity profile a hawng thei lo.
+sync_unavailable|Habit sync a awm lo
+start_failed|Habits a tan thei lo.
+stats_trend_keyboard|Point atan ←/→ hmang la, tehna atan ↑/↓ hmang bawk ang che.
+default_reading_name|Chhiar rawh
+default_walking_name|Kea kal
+default_water_name|Tui in tur
+default_stretching_name|Hmuh dan
+resize_habit_column|Habit column-a size thlak danglam

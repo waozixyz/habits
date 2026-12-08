@@ -1,0 +1,314 @@
+guide_title|Gvidilo
+back_button|Reen
+next_button|Poste
+done_button|Farita
+overview_title|Superrigardo
+today_label|Hodiaŭ
+shop_title|Butiko
+add_habit|Aldoni kutimon
+name_label|Nomo
+diff_easy|Facila
+diff_medium|Mezumo
+diff_hard|Malmola
+diff_very_hard|Tre malmola
+kind_count|Grafo
+kind_yes_no|Jes aŭ ne
+goal_label|Bone kiam
+goal_invalid|Enigu validan celon. Uzu horojn:minutojn por tempoj kaj longoj.
+streak_label|Strio
+last_30_days|Lastaj 30 tagoj
+deactivate_button|Malaktivigi
+activate_button|Aktivigi
+rewards_title|Rekompencoj
+price_label|Prezo
+buy_button|Aĉeti
+claim_button|Aserto
+claimed_label|Asertita
+kind_label|Afabla
+add_button|Aldoni
+language_label|Lingvo
+cancel_button|Nuligi
+clear_button|Klara
+close_button|Fermi
+delete_button|Forigi
+discard_button|Forĵeti
+exercise_astral_projection|Astra Projekcio
+exercise_meditation|Meditado
+exercise_patterns|Spiradoj
+exercise_sun_salutation|Suna Saluto
+exercise_tai_chi|Tajĉio
+exercise_wim_hof|Wim Hof Spirado
+exercise_workout|7-Minuta Trejnado
+answer_as|Respondu kiel
+answer_no|Ne
+answer_number|Nombro
+answer_text|Teksto
+answer_time|Tempo
+answer_yes|Jes
+answer_yes_no|Jes aŭ ne
+change_coins|Moneroj: %s » %s
+change_color|Koloro ŝanĝita
+change_created|Kreita
+change_deleted|Forigita
+change_description|Priskribo ŝanĝita
+change_difficulty|Malfacilaĵo: %s » %s
+change_icon|Ikono ŝanĝita
+change_name|Alinomite: %s » %s
+change_paused|Paŭzita
+change_practices|Ligitaj praktikoj ŝanĝiĝis
+change_question_added|Demando aldonita: %s
+change_question_answer|%s: respondu kiel %s » %s
+change_question_goal|%s: bone kiam %s » %s
+change_question_removed|Demando forigita: %s
+change_question_words|Demando reformita: %s » %s
+change_reminder|Rememorigilo: %s » %s
+change_resumed|Rekomencita
+change_schedule|Horaro ŝanĝita
+change_span_goal|Bone ampleksas kiam %s » %s
+change_tracking|Spurado: %s » %s
+changes_title|Ŝanĝoj
+coins_per_occurrence|Moneroj per okazo
+coins_signed_hint|Negativaj valoroj subtrahas monerojn; 0 donas neniun.
+color_label|Koloro
+counter_mode|Nombrilo reĝimo
+counter_target|Ĉiutaga celo
+create_button|Krei kutimon
+custom_coins|Propraj moneroj
+day_entries|Enskriboj
+day_fri|ven
+day_mon|lun
+day_sat|Sat
+day_sun|Suno
+day_thu|Thu
+day_total_count_suffix| / totalo %d
+day_tue|mar
+day_wed|mer
+default_exercise_description|Kompletigu la 7 Minuta Trejnadon.
+default_exercise_name|Ekzerco
+default_meditation_description|Sesioj pri spirado kaj meditado.
+default_meditation_name|Meditado
+default_name_format|Kutimo %d
+default_yoga_description|Jogaj praktiksesioj.
+default_yoga_name|Jogo
+delete_habit_button|Forigi Kutimon
+delete_message|Ĉu forigi tiun ĉi kutimon? Ĉi tio ne povas esti malfarita.
+delete_title|Ĉu forigi kutimon?
+description_label|Priskribo (laŭvola)
+details_title|Detaloj
+difficulty_earns_easy|Gajnas ½ moneron ĉiutage kiam vi faras ĝin.
+difficulty_earns_hard|Gajnas 2 monerojn ĉiutage kiam vi faras ĝin.
+difficulty_earns_medium|Gajnas 1 moneron ĉiutage kiam vi faras ĝin.
+difficulty_earns_very_hard|Gajnas 3 monerojn ĉiutage, kiam vi faras ĝin.
+difficulty_easy|Facila
+difficulty_hard|Malmola
+difficulty_label|Malfacilo
+difficulty_medium|Mezumo
+difficulty_very_hard|Tre malmola
+edit_title|Redakti Kutimon
+empty_title|Neniuj kutimoj kreitaj
+entry_add|Aldoni enskribon
+every_day|Ĉiutage
+every_month|Ĉiumonate
+every_n_days|Ĉiun %d tagojn
+every_n_months|Ĉiujn %d monatojn
+every_n_weeks|Ĉiujn %d semajnojn
+every_n_years|Ĉiujn %d jarojn
+every_week|Ĉiusemajne
+every_year|Ĉiujare
+focus_calendar|Kalendaro
+focus_week|Semajno
+formula_hint|La kutimo estas planita en tagoj, kie la formulo estas vera. Variabloj: days, weeks, months, years (ĉar la horaro estis fiksita), weekday (lundo 1 ĝis dimanĉo 7), day, month, year, yearday, daysleft (lasita en la monato) kaj nth (kiu tia labortago en la monato). Operaciantoj: + - * / %, = != < > <= >=, and, or, not. Ekzemplo: days % 3 = 0.
+formula_invalid|Tiu ĉi formulo ne legeblas.
+goal_above_average|Super mia mezumo
+goal_after|Post
+goal_and|kaj
+goal_any|Ajna
+goal_at_least|Almenaŭ
+goal_at_most|Maksimume
+goal_before|Antaŭe
+goal_below_average|Sub mia mezumo
+goal_between|Inter
+goal_earlier_than_average|Pli frue ol mia mezumo
+goal_later_than_average|Poste ol mia mezumo
+icon_label|Ikono
+keep_editing|Daŭre redaktu
+habit_link_diary|Taglibro-enskribo
+link_practices|Ligo al
+link_practices_hint|Elektu, kio markas ĉi tiun kutimon: finitan praktikon, aŭ tagon, kiun vi skribas en Taglibro.
+linked_practices_title|Ligitaj praktikoj
+load_more_button|Ŝargi pli
+mixed_practice_label|Miksita praktiko
+month_1|januaro %d
+month_10|oktobro %d
+month_11|novembro %d
+month_12|Decembro %d
+month_2|februaro %d
+month_3|Marto %d
+month_4|Aprilo %d
+month_5|Majo %d
+month_6|junio %d
+month_7|julio %d
+month_8|Aŭgusto %d
+month_9|septembro %d
+month_by_day|En tagoj
+month_by_weekday|En labortago
+month_last_day|Lasta tago de la monato
+month_name_1|januaro
+month_name_10|oktobro
+month_name_11|novembro
+month_name_12|Decembro
+month_name_2|februaro
+month_name_3|Marto
+month_name_4|Aprilo
+month_name_5|Majo
+month_name_6|junio
+month_name_7|julio
+month_name_8|Aŭgusto
+month_name_9|septembro
+name_duplicate|Tiu ĉi nomo jam estas uzata.
+name_required|Enigu kutimon nomon.
+new_button|+ Nova Kutimo
+new_title|Nova Kutimo
+question_add|Aldonu demandon
+question_placeholder|Demando, ekz. Kiam mi komencis manĝi?
+questions_label|Demandu kiam finite
+reminder_label|Rememorigu min ĉe
+reminder_off|Off
+reminder_title|Tempo por kutimo
+repeat_formula|Formulo
+repeat_none|Neniuj fiksitaj tagoj
+routine_title|Horaro & memorigilo
+schedule_custom|Kutimo
+session_total_count|Totala kalkulo %d
+shop_add_button|Aldoni
+shop_add_title|Aldonu rekompencon
+shop_balance_label|moneroj por elspezi
+shop_borrow_label|Pruntepreni ĝis
+shop_buy_button|Aĉeti
+shop_buy_left|Moneroj postlasitaj: %s
+shop_buy_title|Ĉu aĉeti ĉi tiun rekompencon?
+shop_daily_claim|Asertu +%s
+shop_daily_claimed|Asertita hodiaŭ. Revenu morgaŭ.
+shop_daily_title|Ĉiutaga rekompenco
+shop_edit_title|Ŝanĝi rekompencon
+shop_empty|Ankoraŭ neniuj rekompencoj. Aldonu ion, kion vi ĝuas kaj donu al ĝi prezon.
+shop_name_placeholder|Io, kion vi ĝuas
+shop_price_label|Prezo
+shop_rewards_title|Viaj rekompencoj
+shop_stats_empty|Aĉetu rekompencon por komenci vian aĉethistorion.
+shop_stats_last|Laste aĉetita: %s
+shop_stats_month|Lastaj 30 tagoj
+shop_stats_purchases|Aĉetoj
+shop_stats_spent|Moneroj elspezitaj
+shop_stats_title|Aĉeta statistiko
+shop_stats_week|Lastaj 7 tagoj
+shop_subtitle|Regatu vin per la moneroj, kiujn gajnas viaj kutimoj
+span_end|Fino
+span_end_now|Finu nun
+span_goal_any|Ajna longo
+span_goal_longer|Pli longa ol mia mezumo
+span_goal_shorter|Pli mallonga ol mia mezumo
+span_mode|Mezuro komenco ĝis fino
+span_running|kurante
+span_start|Komencu
+statistics_title|Statistiko
+stats_all_habits|Ĉiuj kutimoj
+stats_answered|Respondita
+stats_answers_title|Respondoj, lastaj 30 tagoj
+stats_average|Mezumo
+stats_best_hold|Plej bona teno
+stats_best_streak|Plej bona sinsekvo
+stats_current_streak|Nuna strio
+stats_daily_completions|Ĉiutage kompletigoj
+stats_day_plural|%d tagoj
+stats_day_singular|%d tago
+stats_ended|Finita
+stats_last_30_days|Lastaj 30 tagoj
+stats_longest|Plej longa
+stats_metric_trends|Mezuradoj, lastaj 30 tagoj
+stats_mood_average|Averaĝa humoro
+stats_mood_checkins|Kontroloj
+stats_mood_title|Humoro post praktiko
+stats_no_rounds_month|Neniuj ĉirkaŭvojoj en la lasta monato
+stats_no_rounds_week|Neniuj ĉirkaŭvojoj en la lasta semajno
+stats_on_target|Sur celo
+stats_point_off_target|ekster la celo: %s
+stats_point_on_target|ĉe celo: %s
+stats_practice_time|Praktiktempo
+stats_spans_title|Interspacoj, lastaj 30 tagoj
+stats_started|Komencita
+stats_time_range|Plej frua - lasta
+stats_total|Entute
+stats_total_hold|Tuta teno
+stats_weekday_pattern|Semajntaga ŝablono
+stats_wim_hof_hold_rounds|Wim Hof teni rondojn
+tracking_check|Marku la tagon
+tracking_count|Kalkulu al %d
+tracking_hint|Ligitaj praktikoj kaj kalkuloj
+tracking_span|Komenco ĝis fino
+tracking_title|Spurado-opcioj
+unit_hours|h
+unit_minutes|m
+unsaved_message|Ĉu konservi viajn ŝanĝojn al ĉi tiu kutimo antaŭ ol foriri?
+unsaved_title|Nekonservitaj ŝanĝoj
+week_fifth|Kvina
+week_first|Unue
+week_fourth|Kvara
+week_last|Laste
+week_of_month_label|Semajno de la monato
+week_second|Dua
+week_third|Tria
+deactivated_hint|Trenu kutimon ĉi tien por malaktivigi ĝin, aŭ supren en viajn kutimojn por reaktivigi ĝin.
+done_count_label|%d / %d kutimoj faritaj
+guide_coins|Ĉiu kutimo, kiun vi kompletigas, gajnas al vi monerojn, kaj pli malfacilaj gajnas pli. Frapu la butikon por elspezi ilin por rekompencoj, kiujn vi mem elektas!
+guide_meditation_edit|En Redakto, vi povas ŝanĝi la nomon, piktogramon, koloron kaj horaron, ligi praktikojn, kaj elekti kion spuri: kalkulo, daŭro de komenco ĝis fino aŭ demandoj.
+guide_meditation_session_data|Kiam vi finas ligitan praktikon, ĝia tago pleniĝas per si mem. Frapu plenan tagon iam ajn por vidi ĝiajn sesiojn kaj respondojn.
+guide_meditation_statistics|Statistiko montras kiel vi kreskas: viaj strioj, viaj lastaj 30 tagoj, kaj al kio aldonas viaj respondoj, intervaloj kaj praktikoj.
+guide_meditation_views|Ĉi tio malfermas la historion de la kutimo, semajnon post semajno aŭ kiel kalendaro, por ke vi povu retrorigardi kaj plenigi ajnan tagon.
+guide_overview_grid|Ĉiu rondo estas tago. Frapu ĝin por kontroli la liberan tagon, aŭ por kalkuli, respondi demandojn aŭ komenci kaj fini interspacon. Frapu kutimon por pli, aŭ trenu ĝin por reordigi ĝin aŭ movi ĝin al Neaktiva.
+guide_overview_progress|Ĉi tie mi kalkulas pri la hodiaŭaj kutimoj kaj kiom vi faris. Rigardu la trinkejon pleniĝi dum vi iras!
+inactive_section|Neaktivaj kutimoj (%d)
+shop_button|Butiko
+today|Hodiaŭ
+no_sessions|Neniuj sesioj
+practice_home_repetitions|%d ripetoj
+profile_progress_title|Agado
+results_metric_seconds|%ds
+results_rounds|%d rondiras
+review_count|Grafo
+reward_icon_bubble_tea|Vezika teo
+reward_icon_candle|Bankandelo
+reward_icon_chocolate|Ĉokolada trinkejo
+stats_hourly_title|Agado laŭhoro
+stats_hourly_empty|Neniuj lokaj tempoj registritaj en la lastaj 30 tagoj.
+reward_icon_coffee|Kafo / kafeino
+reward_icon_energy_drink|Energia trinkaĵo
+reward_icon_soda|Sodo
+round_number_label|Rondo %d
+save_button|Konservi
+session_count_plural|%d sesioj
+session_count_singular|%d sesio
+session_resize_button|Regrandigi
+skip_button|Skip
+statistics_day_offset_label|%dd
+statistics_now_label|Nun
+sun_salutation_seconds_per_breath|%d s / spiro
+tab_habits|Kutimoj
+toggle_off|OFF
+toggle_on|ON
+results_write_failed|Ne eblis konservi ŝanĝojn. Bonvolu provi denove.
+links_unavailable|Ligitaj agadoj ne estas disponeblaj
+records_unavailable|Kutimaj rekordoj ne estas disponeblaj
+practice_start_button|Komencu Praktikadon
+tutorial_step_progress|Paŝo %d de %d
+entity_profile|Profilo de ento
+entity_unavailable|Ento ne disponeblas.
+entity_open_failed|Ne eblis malfermi la Entprofilon.
+sync_unavailable|Kutima sinkronigo nedisponebla
+start_failed|Ne eblis komenci Kutimojn.
+stats_trend_keyboard|Uzu ←/→ por punktoj kaj ↑/↓ por mezuradoj.
+default_reading_name|Legu
+default_walking_name|Promenu
+default_water_name|Trinku akvon
+default_stretching_name|Streĉi
+resize_habit_column|Regrandigi kutimo kolumno

@@ -1,0 +1,314 @@
+guide_title|Omuhabuzi
+back_button|Omugongo
+next_button|Ekindi
+done_button|Kikozirwe
+overview_title|Okureeba omu bwijwire
+today_label|Erizooba
+shop_title|Eduuka
+add_habit|Yongyeraho omuze
+name_label|Eiziina
+diff_easy|Kyanguhi
+diff_medium|Eya rwagati
+diff_hard|Ekigumire
+diff_very_hard|Kigumire munonga .
+kind_count|Okubara
+kind_yes_no|Eego nari ngaaha
+goal_label|Nikirungi obu .
+goal_invalid|Tamu ekigyendererwa ekihikire. Koresa eshaaha:edakiika ahabw‘obwire n‘oburaingwa.
+streak_label|Omurongooti
+last_30_days|Ebiro 30 ebihwaire
+deactivate_button|Okuremesa
+activate_button|Taho
+rewards_title|Ebihembo
+price_label|Omuhendo
+buy_button|Gura
+claim_button|Okushaba
+claimed_label|Erikushabwa
+kind_label|Omuringo
+add_button|Yongyeraho
+language_label|Orurimi
+cancel_button|Okusazamu
+clear_button|Kworeka gye
+close_button|Kwinga
+delete_button|Ihaho
+discard_button|Okunaga
+exercise_astral_projection|Okureeba enyonyoozi
+exercise_meditation|Okuteekateeka
+exercise_patterns|Emiringo y‘okwisya
+exercise_sun_salutation|Okuramutsya eizooba
+exercise_tai_chi|Okuteera
+exercise_wim_hof|Okwitsya kwa Wim Hof .
+exercise_workout|Okukora Ebisasayizi omu dakiika 7
+answer_as|Garukamu nka .
+answer_no|Ngaaha
+answer_number|Enamba
+answer_text|Ebihandiiko
+answer_time|Obwire
+answer_yes|Eego
+answer_yes_no|Eego nari ngaaha
+change_coins|Ebicweka by’empiiha: %s » %s
+change_color|Erangi ehindwirwe .
+change_created|Akahangwa
+change_deleted|Ebisazibwamu
+change_description|Enshoboorora ehindwirwe .
+change_difficulty|Oburemeezi: %s » %s
+change_icon|Ekishushani kihindwirwe
+change_name|Eiziina ryahindurwa: %s » %s
+change_paused|Ekahuumuraho
+change_practices|Enkora eziine akakwate zihindwirwe .
+change_question_added|Ekibuuzo ekiyongyeirweho: %s
+change_question_answer|%s: garukamu nka %s » %s
+change_question_goal|%s: kirungi obu %s » %s
+change_question_removed|Ekibuuzo kiihirweho: %s
+change_question_words|Ekibuuzo kigarukiremu ebigambo: %s » %s
+change_reminder|Okwijutsya: %s » %s
+change_resumed|Egarukiremu
+change_schedule|Entebekanisa ehindwirwe
+change_span_goal|Ebirikuhikaana gye obu %s » %s
+change_tracking|Okukuratira: %s » %s
+changes_title|Empindahinduka
+coins_per_occurrence|Ebicweka by’esente buri kubaho
+coins_signed_hint|Emihendo etari mirungi neesharaho ebicweka by’esente; 0 tihariho ekirikuha.
+color_label|Erangi
+counter_mode|Omuringo gw'okubara
+counter_target|Ekigyendererwa kya buri izooba
+create_button|Taho omuze
+custom_coins|Ebicweka by’omugyenzo
+day_entries|Ebihandiikirwe
+day_fri|Orwakataano
+day_mon|Orwokubanza
+day_sat|Orwamukaaga
+day_sun|Eizooba
+day_thu|Orwakana
+day_total_count_suffix| / omubaro gwona %d
+day_tue|Orwakabiri
+day_wed|Orwakashatu
+default_exercise_description|Manya okutendekwa kw’edakiika 7.
+default_exercise_name|Okukora
+default_meditation_description|Obwire bw’okuhuumura n’okuteekateeka.
+default_meditation_name|Okuteekateeka
+default_name_format|Omuze %d
+default_yoga_description|Ebicweka by‘okwegyezamu bya Yoga.
+default_yoga_name|Yoga
+delete_habit_button|Ihaho omuze
+delete_message|Okwihaho omuze ogu? Eki tikirikubaasa kugarurwaho.
+delete_title|Okusazaho omuze?
+description_label|Okushoboorora (eky’okutooranamu)
+details_title|Ebirikukiraho
+difficulty_earns_easy|Natunga 1⁄2 y’ekicweka ky’esente buri izooba eri orikukikora.
+difficulty_earns_hard|Natunga esente 2 buri izooba eri orikukikora.
+difficulty_earns_medium|Natunga esente 1 buri izooba eri orikukikora.
+difficulty_earns_very_hard|Natunga esente 3 buri izooba eri orikukikora.
+difficulty_easy|Kyanguhi
+difficulty_hard|Ekigumire
+difficulty_label|Oburemeezi
+difficulty_medium|Eya rwagati
+difficulty_very_hard|Kigumire munonga .
+edit_title|Tebeekanisa omuze
+empty_title|Tihariho mize eyahangirwe .
+entry_add|Yongyeraho okutaaha
+every_day|Buri izooba .
+every_month|Buri kwezi .
+every_n_days|Buri %d ebiro
+every_n_months|Buri %d ameezi
+every_n_weeks|Buri %d wiiki
+every_n_years|Buri %d emyaka
+every_week|Buri wiiki .
+every_year|Buri mwaka .
+focus_calendar|Kalenda
+focus_week|Wiiki
+formula_hint|Omuze nigutebeekanisibwa aha biro ahu enkora eri ey’amazima. Ebirikuhinduka: days, weeks, months, years (kuruga obu entebeekanisa yaateebwaho), weekday (Orwokubanza 1 kuhika Sande 7), day, month, year, yearday, daysleft (ebisigaire omu kwezi) na nth (ekiro kya wiiki nk'ekyo omu kwezi). Abarikukora: + - * / %, = != < > <= >=, and, or, not. Eky’okureeberaho: days % 3 = 0.
+formula_invalid|Enkora egi terikubaasa kushomwa.
+goal_above_average|Ahaiguru y’omubaro gwangye .
+goal_after|Bwanyima ya .
+goal_and|na
+goal_any|Buri kimwe
+goal_at_least|Haakiri
+goal_at_most|Okukiraho .
+goal_before|Etakahikire
+goal_below_average|Ahansi y’omubaro gwangye .
+goal_between|Ahagati ya .
+goal_earlier_than_average|Ekare kukira aha mwanya gwangye .
+goal_later_than_average|Bwanyima y’obwire bwangye bwa purayimare .
+icon_label|Ekishushani
+keep_editing|Guma noohindura .
+habit_link_diary|Okuhandiika omu kitabo
+link_practices|Okukwatanisa na
+link_practices_hint|Toorana ekirikukyebera omuze ogu: omuze oguhweire, nari eizooba eri orikuhandiika omu Diary.
+linked_practices_title|Ebikorwa ebiine akakwate
+load_more_button|Taho ebindi
+mixed_practice_label|Enkora etaine rubaju
+month_1|Okwamwenda %d
+month_10|Okwaikumi %d
+month_11|Okwaikumi n'abiri %d
+month_12|Okwaikumi n'abiri %d
+month_2|Okwakabiri %d
+month_3|Okwakashatu %d
+month_4|Okwakana %d
+month_5|Okwakataano %d
+month_6|Okwamukaaga %d
+month_7|Okwamushanju %d
+month_8|Okwamunaana %d
+month_9|Okwamwenda %d
+month_by_day|Aha biro .
+month_by_weekday|Aha kiro kya wiiki
+month_last_day|Ekiro ky’aha muheru gw’okwezi .
+month_name_1|Okwamwenda
+month_name_10|Okwaikumi
+month_name_11|Okwaikumi n'abiri
+month_name_12|Okwaikumi n'abiri
+month_name_2|Okwakabiri
+month_name_3|Okwakashatu
+month_name_4|Okwakana
+month_name_5|Okwakataano
+month_name_6|Okwamukaaga
+month_name_7|Okwamushanju
+month_name_8|Okwamunaana
+month_name_9|Okwamwenda
+name_duplicate|Eiziina eri ryaheza kukoresibwa.
+name_required|Tamu eiziina ry’omuze.
+new_button|+ Omuze musya
+new_title|Omuze Omusya
+question_add|Yongyeraho ekibuuzo .
+question_placeholder|Ekibuuzo, nk’eky’okureeberaho. Nkatandika ryari kurya?
+questions_label|Buuza obu kyaheza .
+reminder_label|Nyijutsya aha .
+reminder_off|Okwihaho
+reminder_title|Obwire bw’omuze .
+repeat_formula|Enkora
+repeat_none|Tihariho ebiro ebiteirweho .
+routine_title|Entebekanisa & okwijutsya
+schedule_custom|Omugyenzo
+session_total_count|Okubara kwona %d
+shop_add_button|Yongyeraho
+shop_add_title|Yongyeraho ekihembo .
+shop_balance_label|ebicweka by’esente eby’okukoresa
+shop_borrow_label|Guza okuhitsya ahari 100.000.
+shop_buy_button|Gura
+shop_buy_left|Ebicweka by’esente ebisigaireho bwanyima: %s
+shop_buy_title|Okugura ekihembo eki?
+shop_daily_claim|Okushaba +%s
+shop_daily_claimed|Erikushabwa erizooba. Garuka nyenkyakare.
+shop_daily_title|Ekihembo kya buri izooba
+shop_edit_title|Hindura ekihembo .
+shop_empty|Tihariho bihembo ebitakahikire. Yongyeraho ekintu eki orikukunda kandi okihe omuhendo.
+shop_name_placeholder|Ekintu eki orikukunda .
+shop_price_label|Omuhendo
+shop_rewards_title|Ebihembo byawe .
+shop_stats_empty|Gura ekihembo kutandika ebyafaayo byawe by’okugura.
+shop_stats_last|Ekihererukireyo kugura: %s
+shop_stats_month|Ebiro 30 ebihwaire
+shop_stats_purchases|Okugura
+shop_stats_spent|Ebicweka by’esente ebikozesiibwe
+shop_stats_title|Emibaro y’okugura
+shop_stats_week|Ebiro 7 ebihwaire
+shop_subtitle|Yejanjabe n'ebicweka by'esente ebi emize yaawe erikutunga .
+span_end|Okuhendera
+span_end_now|Hendera hati
+span_goal_any|Oburaingwa bwona .
+span_goal_longer|Obwire buraingwa kukira omubaro gwangye .
+span_goal_shorter|Ngufu kukira omubaro gwangye .
+span_mode|Pima okutandika kuhika aha muheru .
+span_running|okwiruka
+span_start|Okutandika
+statistics_title|Ebibaro
+stats_all_habits|Emize yoona .
+stats_answered|Ebigarukwamu
+stats_answers_title|Ebigarukwamu, ebiro 30 ebirikuhererukayo
+stats_average|Omugati
+stats_best_hold|Okukwaata okurungi
+stats_best_streak|Omurongooti ogurikukirayo oburungi
+stats_current_streak|Omuringo oguriho hati
+stats_daily_completions|Okuheza buri izooba .
+stats_day_plural|%d ebiro
+stats_day_singular|%d ekiro
+stats_ended|Ekahwaho
+stats_last_30_days|Ebiro 30 ebihwaire
+stats_longest|Ekirikukirayo oburaingwa
+stats_metric_trends|Ebipimo, ebirikumara ebiro 30 .
+stats_mood_average|Omutima gwa purayimare
+stats_mood_checkins|Okukyebera
+stats_mood_title|Embeera bwanyima y‘okwegyezamu
+stats_no_rounds_month|Tihariho nshonda zoona omu kwezi okuhweire .
+stats_no_rounds_week|Tihariho round omu wiiki ehweire .
+stats_on_target|Aha kigyendererwa
+stats_point_off_target|kuruga aha kigyendererwa: %s
+stats_point_on_target|aha kigyendererwa: %s
+stats_practice_time|Obwire bw’okwegyezamu .
+stats_spans_title|Ebiraingwa, ebiro 30 ebirikuhwaho
+stats_started|Ekatandikirwaho
+stats_time_range|Ekyabandize - ekyahererukireyo
+stats_total|Byona
+stats_total_hold|Okukwaata kwona
+stats_weekday_pattern|Enkora y’ebiro bya wiiki
+stats_wim_hof_hold_rounds|Wim Hof akakwata emirundi
+tracking_check|Taho akamanyiso aha izooba .
+tracking_count|Bara kuhika ahari %d
+tracking_hint|Ebikorwa ebiine akakwate n’okubara .
+tracking_span|Okutandika kuhika aha muheru .
+tracking_title|Okukuratira eby'okutooranamu
+unit_hours|h
+unit_minutes|m
+unsaved_message|Biika empindahinduka zaawe aha muze ogu otakagyenzire?
+unsaved_title|Empindahinduka ezitakabiikire
+week_fifth|Ekyakatano
+week_first|Eky’okubanza
+week_fourth|Ekyakana
+week_last|Eky’aha muheru
+week_of_month_label|Wiiki y’okwezi .
+week_second|Ekyakabiri
+week_third|Ekyakashatu
+deactivated_hint|Kurura omuze aha kuguhindura ogutarikukora, nari ahaiguru omu mize yaawe kuguhindura ogutarikukora kandi.
+done_count_label|%d / %d emize ekozirwe
+guide_coins|Buri muze ogu orikuheza nigutunga esente z’ebipapura, kandi ezigumire nizitunga esente nyingi. Tap aha duuka ozikorese aha bihembo ebi orikwetooranira!
+guide_meditation_edit|Omu Edit, noobaasa kuhindura eiziina, akabonero, erangi n’entebeekanisa, okukwatisa enkora, n’okutoorana eki orikwenda kukuratira: okubara, obwire kuruga aha kutandika kuhika aha muheru, nari ebibuuzo.
+guide_meditation_session_data|Ku orikuheza omuze ogurikukwatanisa, ekiro kyagwo nikiijura kyonka. Kwata aha izooba eriijwire obwire bwona kureeba ebicweka byaryo n’eby’okugarukamu.
+guide_meditation_statistics|Emibaro neeyoreka oku orikukura: emirongooti yaawe, ebiro byawe 30 ebihererukireyo, n‘ebi eby‘okugarukamu byawe, spans n‘ebikorwa byawe birikugaitaho.
+guide_meditation_views|Eki nikiiguraho ebyafaayo by’omuze, wiiki aha wiiki nari nka kalenda, kugira ngu obaasa kureeba enyima okaijuza eizooba ryona.
+guide_overview_grid|Buri nkuru n’ekiro. Kikwateho kureeba eizooba ry’okuhuumura, nari okubara, okugarukamu ebibuuzo, nari okutandika n’okuhendera span. Kwata aha muze kutunga ebindi, nari gukurure kugaruka kugutebeekanisa nari kugutwara omu Inactive.
+guide_overview_progress|Aha ninguma ninbara emize y’erizooba n’ebi waakozire. Reeba ebbaara erikwijura obwo orikuza!
+inactive_section|Emize etarikukora (%d)
+shop_button|Eduuka
+today|Erizooba
+no_sessions|Tihariho nteerane
+practice_home_repetitions|%d okugarukamu
+profile_progress_title|Omurimo
+results_metric_seconds|%ds
+results_rounds|%d okwetoroora
+review_count|Okubara
+reward_icon_bubble_tea|Amajaani g'ebicupuri
+reward_icon_candle|Omubazi gwa Spa
+reward_icon_chocolate|Ekikopo kya chokoreeti
+stats_hourly_title|Omurimo kurugiirira aha shaaha
+stats_hourly_empty|Tihariho obwire bw’omu kicweka obuhandiikirwe omu biro 30 ebihweire.
+reward_icon_coffee|Omwani / kafeini
+reward_icon_energy_drink|Ekyokunywa ky'amaani
+reward_icon_soda|Soda
+round_number_label|Okwetoroora %d
+save_button|Biika
+session_count_plural|%d ebicweka
+session_count_singular|%d ekicweka
+session_resize_button|Okuhindura obuhango
+skip_button|Okuruga
+statistics_day_offset_label|%dd
+statistics_now_label|Hati
+sun_salutation_seconds_per_breath|%d s / omwisyo
+tab_habits|Emize
+toggle_off|BURIHO
+toggle_on|AHA
+results_write_failed|Tibarikubaasa kubiika empindahinduka. Hakyiri ogyezeho ogundi murundi.
+links_unavailable|Emirimo erikukwatanisa teriho .
+records_unavailable|Ebihandiiko by‘emize tibiriho .
+practice_start_button|Tandika okwegyezamu
+tutorial_step_progress|Eidaara %d rya %d
+entity_profile|Enkora y'ekitongore
+entity_unavailable|Ekitongore tikiriho.
+entity_open_failed|Tibarikubaasa kwiguraho purofayiro y’Ekitongore.
+sync_unavailable|Okushushanisa emize tikuriho
+start_failed|Tibarikubaasa kutandika Emize.
+stats_trend_keyboard|Koresa ←/→ ahabw’enshonga na ↑/↓ ahabw’ebipimo.
+default_reading_name|Shoma
+default_walking_name|Okutambura
+default_water_name|Nywa amaizi .
+default_stretching_name|Okugorora
+resize_habit_column|Okuhindura obuhango bw'omuze gw'enyomyo

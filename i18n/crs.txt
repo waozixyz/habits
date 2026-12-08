@@ -1,0 +1,314 @@
+guide_title|Gid
+back_button|Retourn
+next_button|Prosen
+done_button|fini
+overview_title|Apersi
+today_label|Ozordi
+shop_title|Laboutik
+add_habit|azout labitid
+name_label|Non
+diff_easy|Fasil
+diff_medium|Mwayen
+diff_hard|dir
+diff_very_hard|tre dir
+kind_count|Konte
+kind_yes_no|Wi ou non
+goal_label|Bon ler
+goal_invalid|Fer antre en lobzektif valid. servi erdtan:minit pou bann ler ek longer.
+streak_label|Streak
+last_30_days|Dernyen 30 zour
+deactivate_button|Deaktive
+activate_button|Aktiv
+rewards_title|Rekonpans
+price_label|Pri
+buy_button|Aste
+claim_button|Reklamasyon
+claimed_label|in ganny reklanmen
+kind_label|zantiy
+add_button|Azout
+language_label|Langaz
+cancel_button|kennsel
+clear_button|kler
+close_button|fermen
+delete_button|Efas
+discard_button|Zete
+exercise_astral_projection|Prozeksyon Astral
+exercise_meditation|Meditasyon
+exercise_patterns|bann patern respiratwar
+exercise_sun_salutation|Salye Soley
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Wim Hof Breathing
+exercise_workout|7-minit lantrennman
+answer_as|Reponn koman
+answer_no|Non
+answer_number|nimero
+answer_text|Teks
+answer_time|Letan
+answer_yes|Wi
+answer_yes_no|Wi ou non
+change_coins|Coins: %s » %s
+change_color|kouler in sanze
+change_created|Kree
+change_deleted|in ganny efase
+change_description|Deskripsyon in sanze
+change_difficulty|Difikilte: %s » %s
+change_icon|Ikonn in sanze
+change_name|Renamed: %s » %s
+change_paused|Pause
+change_practices|bann pratik relye in sanze
+change_question_added|Kestyon azoute: %s
+change_question_answer|%s: reponn koman %s » %s
+change_question_goal|%s: bon ler %s » %s
+change_question_removed|Kestyon in ganny retire: %s
+change_question_words|Kestyon reformule: %s » %s
+change_reminder|Rapel: %s » %s
+change_resumed|Repran
+change_schedule|progranm in sanze
+change_span_goal|I al byen ler %s » %s
+change_tracking|Tracking: %s » %s
+changes_title|bann sanzman
+coins_per_occurrence|pyes larzan par lokazyon
+coins_signed_hint|bann valer negativ i tir bann pyes larzan; 0 pa donn okenn.
+color_label|kouler
+counter_mode|Mod kontrer
+counter_target|target toulezour
+create_button|kree labitid
+custom_coins|bann pyes personnalize
+day_entries|bann lantre
+day_fri|Vandredi
+day_mon|Lendi
+day_sat|Sanmdi
+day_sun|Sun
+day_thu|Zedi
+day_total_count_suffix| / total %d
+day_tue|Mardi
+day_wed|Merkredi
+default_exercise_description|konplet sa 7 minit lantrennman.
+default_exercise_name|legzersis
+default_meditation_description|bann sesyon respiratwar ek meditasyon.
+default_meditation_name|Meditasyon
+default_name_format|labitid %d
+default_yoga_description|bann sesyon pratik yoga.
+default_yoga_name|Yoga
+delete_habit_button|Efas labitid
+delete_message|Efas sa labitid? sa pa kapab ganny defer.
+delete_title|Efas labitid?
+description_label|Deskripsyon (opsyonnel)
+details_title|Detay
+difficulty_earns_easy|ganny 1⁄2 pyes sak zour ki ou fer li.
+difficulty_earns_hard|ganny 2 pyes sak zour ki ou fer li.
+difficulty_earns_medium|ganny 1 pyes sak zour ki ou fer li.
+difficulty_earns_very_hard|ganny 3 pyes sak zour ki ou fer li.
+difficulty_easy|Fasil
+difficulty_hard|dir
+difficulty_label|Difikilte
+difficulty_medium|Mwayen
+difficulty_very_hard|tre dir
+edit_title|Edit Habit
+empty_title|Napa labitid ki'n ganny kree
+entry_add|azout lantre
+every_day|Tou le zour
+every_month|Tou le mwan
+every_n_days|tou le %d zour
+every_n_months|tou le %d mwan
+every_n_weeks|tou le %d semenn
+every_n_years|tou le %d lannen
+every_week|Tou le semenn
+every_year|Tou le lannen
+focus_calendar|Kalandriye
+focus_week|Lasemenn
+formula_hint|labitid i ganny planifye lo bann zour kot formil i vre. bann varyab: days, weeks, months, years (vi ki progranm in ganny mete), weekday (Lendi 1 ziska Dimans 7), day, month, year, yearday, daysleft (ki reste dan mwan) e nth (ki tel zour lasemenn dan mwan). bann operater: + - * / %, = != < > <= >=, and, or, not. legzanp: days % 3 = 0.
+formula_invalid|Sa formil pa kapab ganny lir.
+goal_above_average|par lao mon mwayenn
+goal_after|Apre
+goal_and|ek
+goal_any|Nenport
+goal_at_least|omwen
+goal_at_most|o maksimonm
+goal_before|Avan
+goal_below_average|Anba mon mwayenn
+goal_between|Ant
+goal_earlier_than_average|pli boner ki mon mwayenn
+goal_later_than_average|pli tar ki mon mwayenn
+icon_label|Icon
+keep_editing|kontinyen edite
+habit_link_diary|lantre diary
+link_practices|Link to
+link_practices_hint|Swazir kwa ki tyek sa labitid: en pratik fini, oubyen en zour ki ou ekrir dan Diary.
+linked_practices_title|bann pratik relye
+load_more_button|Load more
+mixed_practice_label|pratik melanze
+month_1|Zanvye %d
+month_10|Oktob %d
+month_11|Novanm %d
+month_12|Desanm %d
+month_2|Fevriye %d
+month_3|Mars %d
+month_4|Avril %d
+month_5|Me %d
+month_6|Zen %d
+month_7|Zilyet %d
+month_8|Out %d
+month_9|Septanm %d
+month_by_day|lo bann zour
+month_by_weekday|dan en zour lasemenn
+month_last_day|Dernyen zour le mwan
+month_name_1|Zanvye
+month_name_10|Oktob
+month_name_11|Novanm
+month_name_12|Desanm
+month_name_2|Fevriye
+month_name_3|Mars
+month_name_4|Avril
+month_name_5|Me
+month_name_6|Zen
+month_name_7|Zilyet
+month_name_8|Out
+month_name_9|Septanm
+name_duplicate|Sa non i deza an servis.
+name_required|Fer antre en non labitid.
+new_button|+ Nouvo labitid
+new_title|Nouvo Labitid
+question_add|azout kestyon
+question_placeholder|En kestyon, e.g. kan ki mon ti konmans manze?
+questions_label|Demann ler in fini
+reminder_label|fer mwan rapel
+reminder_off|Off
+reminder_title|Letan pou en labitid
+repeat_formula|Formil
+repeat_none|napa zour fikse
+routine_title|Progranm & rapel
+schedule_custom|Personnalize
+session_total_count|Total count %d
+shop_add_button|Azout
+shop_add_title|azout en rekonpans
+shop_balance_label|pyes larzan pou depanse
+shop_borrow_label|Pret ziska
+shop_buy_button|Aste
+shop_buy_left|bann pyes larzan ki'n ganny kite apre: %s
+shop_buy_title|aste sa rekonpans?
+shop_daily_claim|Reklamasyon +%s
+shop_daily_claimed|in ganny reklanmen ozordi. retournen demen.
+shop_daily_title|Rekonpans toulezour
+shop_edit_title|Sanz rekonpans
+shop_empty|napa ankor rekonpans. azout en keksoz ki ou kontan e donn li en pri.
+shop_name_placeholder|En keksoz ki ou kontan
+shop_price_label|Pri
+shop_rewards_title|Ou bann rekonpans
+shop_stats_empty|aste en rekonpans pou komans ou listwar aste.
+shop_stats_last|Dernyen aste: %s
+shop_stats_month|Dernyen 30 zour
+shop_stats_purchases|bann aste
+shop_stats_spent|bann pyes larzan ki'n ganny depanse
+shop_stats_title|Statistik aste
+shop_stats_week|Dernyen 7 zour
+shop_subtitle|tret ou lekor avek bann pyes larzan ki ou bann labitid i gannyen
+span_end|Lafen
+span_end_now|fini la konmela
+span_goal_any|Nenport longer
+span_goal_longer|Pli long ki mon mwayenn
+span_goal_shorter|pli kourt ki mon mwayenn
+span_mode|Mezir komansman ziska lafen
+span_running|pe marse
+span_start|konmanse
+statistics_title|Statistik
+stats_all_habits|Tou labitid
+stats_answered|Answered
+stats_answers_title|Larepons, dernyen 30 zour
+stats_average|Mwayenn
+stats_best_hold|meyer tenir
+stats_best_streak|meyer seri
+stats_current_streak|Current streak
+stats_daily_completions|Konplesyon toulezour
+stats_day_plural|%d zour
+stats_day_singular|%d zour
+stats_ended|in fini
+stats_last_30_days|Dernyen 30 zour
+stats_longest|pli long
+stats_metric_trends|bann mezir, dernyen 30 zour
+stats_mood_average|lanbyans mwayen
+stats_mood_checkins|Check-in
+stats_mood_title|Lanbyans apre pratik
+stats_no_rounds_month|Napa round dan dernyen mwan
+stats_no_rounds_week|Napa round dan dernyen semenn
+stats_on_target|lo target
+stats_point_off_target|off target: %s
+stats_point_on_target|lo target: %s
+stats_practice_time|letan pratik
+stats_spans_title|Spans, last 30 days
+stats_started|in komanse
+stats_time_range|Pli boner - pli resan
+stats_total|Total
+stats_total_hold|Total hold
+stats_weekday_pattern|pattern pandan lasemenn
+stats_wim_hof_hold_rounds|Wim Hof i tenir bann tour
+tracking_check|Mark sa zour
+tracking_count|Konte ziska %d
+tracking_hint|bann pratik ek kont relye
+tracking_span|Konmansman ziska lafen
+tracking_title|bann opsyon swivi
+unit_hours|h
+unit_minutes|m
+unsaved_message|prezerv ou bann sanzman dan sa labitid avan ale?
+unsaved_title|bann sanzman ki pankor prezerve
+week_fifth|Senkyenm
+week_first|Premyerman
+week_fourth|Katriyenm
+week_last|Dernyen
+week_of_month_label|semenn le mwan
+week_second|Dezyenm
+week_third|Trwazyenm
+deactivated_hint|trenn en labitid isi pou fer li inaktif, oubyen mont dan ou bann labitid pou fer li aktiv ankor.
+done_count_label|%d / %d labitid fer
+guide_coins|sak labitid ki ou konplete i fer ou ganny pyes larzan, e bann pli dir i ganny plis. tap lo laboutik pou depans zot lo bann rekonpans ki ou swazir ou menm!
+guide_meditation_edit|dan edit, ou kapab sanz non, icon, kouler ek progranm, bann pratik lyen, e swazir kwa ki ou pou swiv: en konte, en span depi komansman ziska lafen, oubyen kestyon.
+guide_meditation_session_data|ler ou fini en pratik relye, son lazournen i ranpli par limenm. tap lo en zournen ranpli nenport ler pou vwar son bann sesyon ek larepons.
+guide_meditation_statistics|Statistik i montre ki mannyer ou pe grandi: ou bann streak, ou dernyen 30 zour, e ki ou bann larepons, span ek pratik i azoute.
+guide_meditation_views|Sa i ouver listwar sa labitid, semenn par semenn oubyen koman en kalandriye, pou ou kapab get deryer e ranpli nenport zour.
+guide_overview_grid|sak serk i en zour. tap lo la pou tyek zour konze, oubyen pou konte, reponn kestyon, oubyen komans e termin en peryod letan. tap lo en labitid pou plis, oubyen trenn li pou re-ord li oubyen bouz li lo inaktif.
+guide_overview_progress|La mon gard kont bann labitid ozordi e konbyen ou'n fer. get sa bar ranpli anmezir ou ale!
+inactive_section|Labitid inaktif (%d)
+shop_button|Laboutik
+today|Ozordi
+no_sessions|napa sesyon
+practice_home_repetitions|%d reps
+profile_progress_title|Aktivite
+results_metric_seconds|%ds
+results_rounds|%d tour
+review_count|Konte
+reward_icon_bubble_tea|Dite bul
+reward_icon_candle|Spa candle
+reward_icon_chocolate|Bar sokola
+stats_hourly_title|Aktivite par erdtan
+stats_hourly_empty|Napa ler lokal ki'n ganny rikorde dan sa dernyen 30 zour.
+reward_icon_coffee|Kafe / kafein
+reward_icon_energy_drink|Labwason lenerzi
+reward_icon_soda|Soda
+round_number_label|Round %d
+save_button|prezerv
+session_count_plural|%d sesyon
+session_count_singular|%d sesyon
+session_resize_button|Redimansionn
+skip_button|sot
+statistics_day_offset_label|%dd
+statistics_now_label|Now
+sun_salutation_seconds_per_breath|%d s / breath
+tab_habits|Labitid
+toggle_off|OFF
+toggle_on|ON
+results_write_failed|Pa'n kapab prezerv bann sanzman. silvouple esey ankor.
+links_unavailable|bann aktivite relye pa disponib
+records_unavailable|bann rikord labitid pa disponib
+practice_start_button|konmans pratik
+tutorial_step_progress|Letap %d of %d
+entity_profile|Profil antite
+entity_unavailable|Antite pa disponib.
+entity_open_failed|Pa ti kapab ouver profil Antite.
+sync_unavailable|senkronizasyon labitid pa disponib
+start_failed|Pa ti kapab konmans Labitid.
+stats_trend_keyboard|servi ←/→ pou bann pwen e ↑/↓ pou bann mezir.
+default_reading_name|Lir
+default_walking_name|marse
+default_water_name|bwar delo
+default_stretching_name|Etann
+resize_habit_column|redimansyonn kolonn labitid

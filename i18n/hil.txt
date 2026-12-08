@@ -1,0 +1,314 @@
+guide_title|Giya
+back_button|Balik
+next_button|Sunod
+done_button|Tapos na
+overview_title|Kabug-usan
+today_label|Karon
+shop_title|Magbakal
+add_habit|Idugang ang batasan
+name_label|Ngalan
+diff_easy|Mahapos
+diff_medium|Medium
+diff_hard|Mabudlay
+diff_very_hard|Mabudlay gid
+kind_count|Pag-isip
+kind_yes_no|Huo ukon indi
+goal_label|Maayo kon
+goal_invalid|Magsulod sang isa ka balido nga katuyuan. Gamita ang mga oras:minuto para sa mga oras kag kalawigon.
+streak_label|Streak
+last_30_days|Katapusan nga 30 ka adlaw
+deactivate_button|I-deactivate
+activate_button|I-aktibo
+rewards_title|Mga Padya
+price_label|Presyo
+buy_button|Magbakal
+claim_button|Pag-angkon
+claimed_label|Gin-angkon
+kind_label|Mabuot
+add_button|Idugang
+language_label|Lenguahe
+cancel_button|Kanselahon
+clear_button|Tin-aw
+close_button|Magsira
+delete_button|Panason
+discard_button|Ihaboy
+exercise_astral_projection|Astral Projection
+exercise_meditation|Pagpamalandong
+exercise_patterns|Mga Pattern sa Pagginhawa
+exercise_sun_salutation|Pag-abiabi sa Adlaw
+exercise_tai_chi|Tai Chi
+exercise_wim_hof|Pagginhawa ni Wim Hof
+exercise_workout|7-Minuto nga Pag-ehersisyo
+answer_as|Sabat subong
+answer_no|Indi
+answer_number|Numero
+answer_text|Teksto
+answer_time|Oras
+answer_yes|Huo
+answer_yes_no|Huo ukon indi
+change_coins|Mga sensilyo: %s » %s
+change_color|Nagbag-o ang kolor
+change_created|Gintuga
+change_deleted|Gindula
+change_description|Ginbag-o ang paglaragway
+change_difficulty|Kabudlayan: %s » %s
+change_icon|Ginbag-o ang icon
+change_name|Gin-islan ang ngalan: %s » %s
+change_paused|Gin-untat
+change_practices|Ang mga gin-angot nga mga buhat nagbag-o
+change_question_added|Pamangkot nga gindugang: %s
+change_question_answer|%s: sabat bilang %s » %s
+change_question_goal|%s: maayo kon %s » %s
+change_question_removed|Ginkuha ang pamangkot: %s
+change_question_words|Gin-reword ang pamangkot: %s » %s
+change_reminder|Pahanumdom: %s » %s
+change_resumed|Ginpadayon
+change_schedule|Ginbag-o ang iskedyul
+change_span_goal|Nagalab-ot sing maayo kon %s » %s
+change_tracking|Pagsubay: %s » %s
+changes_title|Mga Pagbag-o
+coins_per_occurrence|Mga sensilyo kada hitabo
+coins_signed_hint|Ang negatibo nga mga balor nagabuhin sang mga sensilyo; 0 wala nagahatag.
+color_label|Kolor
+counter_mode|Counter mode
+counter_target|Adlaw-adlaw nga target
+create_button|Maghimo sang batasan
+custom_coins|Mga pasadya nga sensilyo
+day_entries|Mga Entry
+day_fri|Biyernes
+day_mon|Mon
+day_sat|Sabado
+day_sun|Sun
+day_thu|Huwebes
+day_total_count_suffix| / kabug-usan %d
+day_tue|Martes
+day_wed|Miyerkules
+default_exercise_description|Tapuson ang 7 Minutos nga Pag-ehersisyo.
+default_exercise_name|Pag-ehersisyo
+default_meditation_description|Mga sesyon sang pagginhawa kag pagpamalandong.
+default_meditation_name|Pagpamalandong
+default_name_format|Batasan %d
+default_yoga_description|Mga sesyon sa pagpraktis sa yoga.
+default_yoga_name|Yoga
+delete_habit_button|Panason ang Batasan
+delete_message|Panason ini nga batasan? Indi na ini mabawi.
+delete_title|Panason ang batasan?
+description_label|Paglaragway (opsyonal)
+details_title|Mga detalye
+difficulty_earns_easy|Nagaganar sang ½ sensilyo kada adlaw nga ginahimo mo ini.
+difficulty_earns_hard|Nagakita sang 2 ka sensilyo kada adlaw nga ginahimo mo ini.
+difficulty_earns_medium|Nagaganar sang 1 ka sensilyo kada adlaw nga ginahimo mo ini.
+difficulty_earns_very_hard|Nagaganar sang 3 ka sensilyo kada adlaw nga ginahimo mo ini.
+difficulty_easy|Mahapos
+difficulty_hard|Mabudlay
+difficulty_label|Kabudlayan
+difficulty_medium|Medium
+difficulty_very_hard|Mabudlay gid
+edit_title|I-edit ang Batasan
+empty_title|Wala sing mga batasan nga gintuga
+entry_add|Idugang ang entry
+every_day|Kada adlaw
+every_month|Kada bulan
+every_n_days|Kada %d ka adlaw
+every_n_months|Kada %d ka bulan
+every_n_weeks|Kada %d ka semana
+every_n_years|Kada %d ka tuig
+every_week|Kada semana
+every_year|Kada tuig
+focus_calendar|Kalendaryo
+focus_week|Semana
+formula_hint|Ang batasan ginaplano sa mga adlaw nga ang pormula matuod. Mga variable: days, weeks, months, years (sugod sang gintalana ang iskedyul), weekday (Lunes 1 tubtob Domingo 7), day, month, year, yearday, daysleft (nabilin sa bulan) kag nth (nga amo ang adlaw sang semana sa bulan). Mga Operator: + - * / %, = != < > <= >=, and, or, not. Halimbawa: days % 3 = 0.
+formula_invalid|Indi mabasa ini nga pormula.
+goal_above_average|Labaw sa akon average
+goal_after|Pagkatapos
+goal_and|kag
+goal_any|Bisan ano
+goal_at_least|Sa dimagkubos
+goal_at_most|Sa pinakadamo
+goal_before|Antes
+goal_below_average|Mas manubo sa akon average
+goal_between|Sa tunga sang
+goal_earlier_than_average|Mas temprano sangsa akon kinaandan
+goal_later_than_average|Mas ulihi sangsa akon kinaandan
+icon_label|Icon
+keep_editing|Padayon sa pag-edit
+habit_link_diary|Entry sa talaarawan
+link_practices|Link sa
+link_practices_hint|Pilia kon ano ang naga-check off sini nga batasan: isa ka natapos nga praktis, ukon isa ka adlaw nga imo ginasulat sa Diary.
+linked_practices_title|Mga naangot nga mga buhat
+load_more_button|Mag-load pa
+mixed_practice_label|Nagsagol nga praktis
+month_1|Enero %d
+month_10|Oktubre %d
+month_11|Nobyembre %d
+month_12|Disyembre %d
+month_2|Pebrero %d
+month_3|Marso %d
+month_4|Abril %d
+month_5|Mayo %d
+month_6|Hunyo %d
+month_7|Hulyo %d
+month_8|Agosto %d
+month_9|Septyembre %d
+month_by_day|Sa mga adlaw
+month_by_weekday|Sa isa ka adlaw sang semana
+month_last_day|Katapusan nga adlaw sang bulan
+month_name_1|Enero
+month_name_10|Oktubre
+month_name_11|Nobyembre
+month_name_12|Disyembre
+month_name_2|Pebrero
+month_name_3|Marso
+month_name_4|Abril
+month_name_5|Mayo
+month_name_6|Hunyo
+month_name_7|Hulyo
+month_name_8|Agosto
+month_name_9|Septyembre
+name_duplicate|Ini nga ngalan ginagamit na.
+name_required|Magsulod sang ngalan sang batasan.
+new_button|+ Bag-o nga Batasan
+new_title|Bag-o nga Batasan
+question_add|Idugang ang pamangkot
+question_placeholder|Isa ka pamangkot, halimbawa San-o ako nagsugod sa pagkaon?
+questions_label|Pamangkuta kon tapos na
+reminder_label|Pahanumduma ako sa
+reminder_off|Off
+reminder_title|Tion para sa isa ka batasan
+repeat_formula|Pormula
+repeat_none|Wala sing gintalana nga mga adlaw
+routine_title|Iskedyul kag pahanumdom
+schedule_custom|Custom
+session_total_count|Kabug-usan nga pag-isip %d
+shop_add_button|Idugang
+shop_add_title|Magdugang sang padya
+shop_balance_label|mga sensilyo nga gastuhon
+shop_borrow_label|Maghulam tubtob
+shop_buy_button|Magbakal
+shop_buy_left|Mga sensilyo nga nabilin pagkatapos: %s
+shop_buy_title|Magbakal sini nga padya?
+shop_daily_claim|Pag-angkon +%s
+shop_daily_claimed|Gin-angkon subong nga adlaw. Magbalik ka buwas.
+shop_daily_title|Adlaw-adlaw nga padya
+shop_edit_title|Pagbag-o sang padya
+shop_empty|Wala pa sing mga padya. Magdugang sang isa ka butang nga imo naluyagan kag hatagi ini sang bili.
+shop_name_placeholder|Isa ka butang nga imo naluyagan
+shop_price_label|Presyo
+shop_rewards_title|Ang imo mga padya
+shop_stats_empty|Magbakal sang padya sa pagsugod sang imo kasaysayan sang pagbakal.
+shop_stats_last|Katapusan nga ginbakal: %s
+shop_stats_month|Katapusan nga 30 ka adlaw
+shop_stats_purchases|Mga Ginbakal
+shop_stats_spent|Mga sensilyo nga gingasto
+shop_stats_title|Mga estadistika sa pagbakal
+shop_stats_week|Katapusan nga 7 ka adlaw
+shop_subtitle|Tratuha ang imo kaugalingon paagi sa mga sensilyo nga ginakita sang imo mga batasan
+span_end|Katapusan
+span_end_now|Tapos na karon
+span_goal_any|Bisan ano nga kalabaon
+span_goal_longer|Mas malawig sangsa akon kinaandan
+span_goal_shorter|Mas malip-ot sangsa akon kinaandan
+span_mode|Takson ang umpisa tubtob sa katapusan
+span_running|nagadalagan
+span_start|Magsugod
+statistics_title|Mga Estadistika
+stats_all_habits|Ang tanan nga mga batasan
+stats_answered|Ginsabat
+stats_answers_title|Mga sabat, katapusan nga 30 ka adlaw
+stats_average|Average
+stats_best_hold|Pinakamaayo nga paghupot
+stats_best_streak|Pinakamaayo nga streak
+stats_current_streak|Karon nga streak
+stats_daily_completions|Adlaw-adlaw nga mga pagkompleto
+stats_day_plural|%d ka adlaw
+stats_day_singular|%d adlaw
+stats_ended|Natapos
+stats_last_30_days|Katapusan nga 30 ka adlaw
+stats_longest|Pinakamadugay
+stats_metric_trends|Mga pagsukol, katapusan nga 30 ka adlaw
+stats_mood_average|Average nga panimuot
+stats_mood_checkins|Mga pag-check-in
+stats_mood_title|Panimuot pagkatapos sang pag-ensayo
+stats_no_rounds_month|Wala sing mga hugna sa nagligad nga bulan
+stats_no_rounds_week|Wala sing mga hugna sa nagligad nga semana
+stats_on_target|Sa target
+stats_point_off_target|off target: %s
+stats_point_on_target|sa target: %s
+stats_practice_time|Oras sang pag-ensayo
+stats_spans_title|Mga span, katapusan nga 30 ka adlaw
+stats_started|Nagsugod
+stats_time_range|Pinakamauna - pinakaulihi
+stats_total|Kabug-usan
+stats_total_hold|Kabug-usan nga paghupot
+stats_weekday_pattern|Pattern sa adlaw sang semana
+stats_wim_hof_hold_rounds|Si Wim Hof nagahupot sang mga hugna
+tracking_check|Markahi ang adlaw
+tracking_count|Ihap sa %d
+tracking_hint|Mga gin-angot nga mga buhat kag mga pag-isip
+tracking_span|Magsugod tubtob sa katapusan
+tracking_title|Mga kapilian sa pagsubay
+unit_hours|h
+unit_minutes|m
+unsaved_message|I-save ang imo mga pagbag-o sa sini nga batasan antes maghalin?
+unsaved_title|Wala ma-save nga mga pagbag-o
+week_fifth|Ikalima
+week_first|Una
+week_fourth|Ikaapat
+week_last|Katapusan
+week_of_month_label|Semana sang bulan
+week_second|Ikaduha
+week_third|Ikatlo
+deactivated_hint|I-drag ang isa ka batasan diri agud mangin indi ini aktibo, ukon magsaka sa imo mga batasan agud mangin aktibo ini liwat.
+done_count_label|%d / %d mga batasan nga nahimo
+guide_coins|Ang tagsa ka batasan nga imo ginatapos nagahatag sa imo sing mga sensilyo, kag ang mas mabudlay nagaganar sing dugang pa. I-tap ang balaligyaan agud gastuhon ini sa mga padya nga imo ginpili!
+guide_meditation_edit|Sa Pag-edit, mahimo mo mabag-o ang ngalan, icon, kolor kag iskedyul, mag-link sang mga buhat, kag magpili kon ano ang sundan: isa ka pag-isip, isa ka kalawigon halin sa umpisa pakadto sa katapusan, ukon mga pamangkot.
+guide_meditation_session_data|Kon matapos mo ang isa ka naangot nga praktis, ang adlaw sini nagapuno sa iya kaugalingon. I-tap ang isa ka puno nga adlaw bisan ano nga oras agud makita ang mga sesyon kag mga sabat sini.
+guide_meditation_statistics|Ginapakita sang mga estadistika kon paano ka nagatubo: ang imo mga streaks, ang imo katapusan nga 30 ka adlaw, kag kon ano ang imo mga sabat, mga span kag mga buhat nga nagadugang.
+guide_meditation_views|Ginabuksan sini ang maragtas sang batasan, semana-semana ukon bilang isa ka kalendaryo, gani mahimo ka magbalikid kag magpuno sang bisan ano nga adlaw.
+guide_overview_grid|Ang tagsa ka sirkulo isa ka adlaw. I-tap ini para tan-awon ang adlaw nga wala sing trabaho, ukon para mag-isip, magsabat sang mga pamangkot, ukon magsugod kag magtapos sang isa ka span. I-tap ang isa ka batasan para sa dugang pa, ukon i-drag ini para ma-reorder ini ukon isaylo ini sa Inactive.
+guide_overview_progress|Diri ko ginaisip ang mga batasan subong nga adlaw kag kon pila ang imo nahimo. Tan-awa ang bar nga nagapuno samtang nagalakat ka!
+inactive_section|Indi aktibo nga mga batasan (%d)
+shop_button|Magbakal
+today|Karon
+no_sessions|Wala sing mga sesyon
+practice_home_repetitions|%d reps
+profile_progress_title|Hilikuton
+results_metric_seconds|%ds
+results_rounds|%d nga mga hugna
+review_count|Pag-isip
+reward_icon_bubble_tea|Bubble tea
+reward_icon_candle|Kandila sa spa
+reward_icon_chocolate|Chocolate bar
+stats_hourly_title|Hilikuton suno sa oras
+stats_hourly_empty|Wala sing lokal nga mga oras nga narekord sa nagligad nga 30 ka adlaw.
+reward_icon_coffee|Kape / caffeine
+reward_icon_energy_drink|Ilimnon nga may enerhiya
+reward_icon_soda|Soda
+round_number_label|Bilog %d
+save_button|Luwasa
+session_count_plural|%d nga mga sesyon
+session_count_singular|%d sesyon
+session_resize_button|Bag-uha ang kadakuon
+skip_button|Laktaw
+statistics_day_offset_label|%dd
+statistics_now_label|Karon
+sun_salutation_seconds_per_breath|%d s / ginhawa
+tab_habits|Mga batasan
+toggle_off|OFF
+toggle_on|ON
+results_write_failed|Indi ma-save ang mga pagbag-o. Palihog tilawi liwat.
+links_unavailable|Ang mga na-link nga mga hilikuton indi matigayon
+records_unavailable|Ang mga rekord sang batasan indi matigayon
+practice_start_button|Magsugod sa Pagpraktis
+tutorial_step_progress|Tikang %d sang %d
+entity_profile|Profile sang entidad
+entity_unavailable|Ang entidad indi matigayon.
+entity_open_failed|Indi mabuksan ang profile sang Entidad.
+sync_unavailable|Ang pag-sync sang batasan indi matigayon
+start_failed|Indi makasugod sang mga Batasan.
+stats_trend_keyboard|Gamita ang ←/→ para sa mga punto kag ↑/↓ para sa mga pagsukol.
+default_reading_name|Basaha
+default_walking_name|Maglakat
+default_water_name|Mag-inom sang tubig
+default_stretching_name|Pag-inat
+resize_habit_column|Bag-uha ang kadakuon sang kolum sang batasan
