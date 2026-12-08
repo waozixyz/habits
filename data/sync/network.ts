@@ -27,6 +27,7 @@ import type { DocumentStorage } from "../../../../../modules/storage/documents";
 import type { AccountSyncStore } from "../account";
 import type { Exchange } from "./exchange";
 import { recordKey } from "./encryption";
+import type { RecordScope } from "./encryption";
 import { openPage, sealRequest } from "./protocol";
 import { now } from "../../../../../modules/time/time";
 
@@ -47,6 +48,18 @@ export interface AccountSync {
   frame: () => void;
   request: () => void;
   stop: () => void;
+}
+
+interface SyncSource {
+  store: AccountSyncStore;
+  accepts?: RecordScope;
+  change: (failed: boolean, refreshed: boolean) => void;
+}
+
+interface SyncSchedule extends SyncSource {
+  nextRun: number;
+  uploading: boolean;
+  requested: boolean;
 }
 
 function clientIdentity(storage: DocumentStorage): string | undefined {
@@ -109,7 +122,8 @@ export function accountSync(
   storage: DocumentStorage,
   store: AccountSyncStore,
   current: () => boolean,
-  change: (failed: boolean, refreshed: boolean) => void
+  change: (failed: boolean, refreshed: boolean) => void,
+  linked?: SyncSource
 ): AccountSync {
   let client: string | undefined, device: DeviceIdentity | undefined;
   let key = encryptionKey(keys),
@@ -119,11 +133,28 @@ export function accountSync(
   let authenticating: LoginOperation | undefined;
   let session: BoundSession | undefined, registered: RegistrationHint | undefined;
   let exchange: Exchange | undefined, operation: RecordOperation | undefined;
+  const primary: SyncSchedule = {
+    store,
+    change,
+    nextRun: 0,
+    uploading: false,
+    requested: false
+  };
+  const sources = [primary];
+  if (linked !== undefined) {
+    sources.push({
+      store: linked.store,
+      accepts: linked.accepts,
+      change: linked.change,
+      nextRun: 0,
+      uploading: false,
+      requested: false
+    });
+  }
   let cursor = "",
-    nextRun = 0,
-    uploading = false,
-    stopped = false;
-  let requested = false;
+    stopped = false,
+    source = primary,
+    nextSource = 0;
 
   function cancel() {
     if (authenticating !== undefined) {
@@ -154,9 +185,9 @@ export function accountSync(
 
   function retry(at: number) {
     cancel();
-    uploading = false;
-    nextRun = at + 5000;
-    change(true, false);
+    source.uploading = false;
+    source.nextRun = at + 5000;
+    source.change(true, false);
   }
 
   function sendPage(at: number) {
@@ -213,9 +244,9 @@ export function accountSync(
       });
       return;
     }
-    const pending = store.startSync(uploading);
+    const pending = source.store.startSync(source.uploading);
     exchange = pending.exchange;
-    requested = false;
+    source.requested = false;
     sendPage(at);
   }
 
@@ -237,7 +268,7 @@ export function accountSync(
       return;
     }
     registered = reply.registration ?? undefined;
-    const page = openPage(reply.body, key);
+    const page = openPage(reply.body, key, source.accepts);
     if (page === undefined || exchange.stage(cursor, page) !== "ok") {
       retry(at);
       return;
@@ -251,14 +282,14 @@ export function accountSync(
       return;
     }
     cancel();
-    const pending = store.uploads(1);
+    const pending = source.store.uploads(1);
     if (pending.status !== "ok") {
       retry(at);
       return;
     }
-    uploading = pending.writes.length !== 0;
-    nextRun = uploading || requested ? at : at + 15000;
-    change(false, true);
+    source.uploading = pending.writes.length !== 0;
+    source.nextRun = source.uploading || source.requested ? at : at + 15000;
+    source.change(false, true);
   }
 
   function frame() {
@@ -281,15 +312,29 @@ export function accountSync(
       }
     } else if (operation !== undefined) {
       pollPage(at);
-    } else if (at >= nextRun) {
-      start(at);
+    } else {
+      for (let i = 0; i < sources.length; i++) {
+        const index = (nextSource + i) % sources.length;
+        if (at >= sources[index].nextRun) {
+          source = sources[index];
+          nextSource = (index + 1) % sources.length;
+          start(at);
+          break;
+        }
+      }
     }
   }
 
   function request() {
-    requested = true;
-    if (authenticating === undefined && operation === undefined) {
-      nextRun = 0;
+    for (let i = 0; i < sources.length; i++) {
+      const pending = sources[i];
+      pending.requested = true;
+      if (
+        pending !== source ||
+        (authenticating === undefined && operation === undefined)
+      ) {
+        pending.nextRun = 0;
+      }
     }
   }
 

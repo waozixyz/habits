@@ -25,10 +25,13 @@ import {
 import { restoreView } from "../host/view";
 import { syncStatus } from "../host/client";
 import { restorePreferences } from "../state";
+import { refreshLinks, setLinkStore } from "../links/client";
+import { acceptsPractice, practiceAccount } from "../links/practice-account";
 
 export function startStandalone() {
   const storage = documents("habits"),
-    identity = documents("entity");
+    identity = documents("entity"),
+    practiceStorage = documents("practice");
   let selected = "";
   let active: AccountSync | undefined;
   let current: (() => boolean) | undefined;
@@ -39,6 +42,7 @@ export function startStandalone() {
     }
     active = undefined;
     current = undefined;
+    setLinkStore({});
     syncStatus.value = "unavailable";
   }
   function select(owner: string, status: string) {
@@ -76,6 +80,8 @@ export function startStandalone() {
         return;
       }
       const store = createAccountStore(storage, scope);
+      const practice = practiceAccount(practiceStorage, scope);
+      let practiceFailed = false;
       current = session.current;
       const service = accountSync(
         node,
@@ -93,10 +99,35 @@ export function startStandalone() {
           ) {
             restorePreferences();
           }
+        },
+        {
+          store: practice.store,
+          accepts: acceptsPractice,
+          change: (failed, refreshed) => {
+            practiceFailed = failed;
+            if (failed || refreshed) {
+              refreshLinks();
+            }
+          }
         }
       );
       active = service;
       setRecordStore({ read: store.syncedRead, commit: store.commit }, service.request);
+      setLinkStore({
+        read: () => {
+          const result = practice.read();
+          return practiceFailed && result.status === "unavailable"
+            ? { status: "failed" }
+            : result;
+        },
+        edit: (change) => {
+          const result = practice.edit(change);
+          if (result.status === "ok") {
+            service.request();
+          }
+          return result;
+        }
+      });
       restoreView();
       return;
     }

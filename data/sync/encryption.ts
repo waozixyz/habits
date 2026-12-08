@@ -11,6 +11,9 @@ import { parseRfc3339 } from "../../../../../modules/time/rfc3339";
 import type { RemoteWrite } from "../../../../../modules/sync/inbox";
 import { collectionIndex, validId } from "./collections";
 import type { Upload } from "./uploads";
+import { sessionCollection } from "../../../practice/sessions";
+
+export type RecordScope = (collection: string, id: unknown) => boolean;
 
 export const recordKeyId = "breathing-main-1";
 const keyContext = "breathing-private-record-key-v1";
@@ -54,7 +57,7 @@ export function sealRecord(
 ): EncryptedRecord | undefined {
   const index = collectionIndex(record.collection);
   if (
-    index < 0 ||
+    (index < 0 && record.collection !== sessionCollection) ||
     !validId(record.id) ||
     !integer(record.updated_at) ||
     record.updated_at <= 0 ||
@@ -124,12 +127,17 @@ export function sealRecord(
 
 export function openRecord(
   key: number[],
-  value: unknown
+  value: unknown,
+  accepts?: RecordScope
 ): { ok: boolean; record: RemoteWrite | undefined } {
   if (!isObject(value) || typeof value.collection !== "string") {
     return { ok: false, record: undefined };
   }
-  if (collectionIndex(value.collection) < 0) {
+  if (
+    accepts === undefined
+      ? collectionIndex(value.collection) < 0
+      : !accepts(value.collection, value.id)
+  ) {
     return { ok: true, record: undefined };
   }
   if (

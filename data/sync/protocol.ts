@@ -6,7 +6,7 @@ import type { Request } from "./exchange";
 import { validId } from "./collections";
 import { validCursor } from "./pages";
 import { sealRecord, openRecord } from "./encryption";
-import type { EncryptedRecord } from "./encryption";
+import type { EncryptedRecord, RecordScope } from "./encryption";
 
 function integer(value: unknown): value is number {
   return (
@@ -84,7 +84,11 @@ export function sealRequest(
   return byteLength(text) <= 1000000 ? text : undefined;
 }
 
-export function openPage(reply: string, key: number[]): Page | undefined {
+export function openPage(
+  reply: string,
+  key: number[],
+  accepts?: RecordScope
+): Page | undefined {
   if (reply.charAt(0) !== "{" || byteLength(reply) >= 5242880) {
     return undefined;
   }
@@ -125,7 +129,7 @@ export function openPage(reply: string, key: number[]): Page | undefined {
   }
   const records: RemoteWrite[] = [];
   for (let i = 0; i < source.length; i++) {
-    const opened = openRecord(key, source[i]);
+    const opened = openRecord(key, source[i], accepts);
     if (!opened.ok) {
       return undefined;
     }
