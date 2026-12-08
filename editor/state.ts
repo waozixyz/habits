@@ -114,6 +114,7 @@ export function save(): boolean {
   const questions:Question[]=[];
   for (let i=0;i<value.questions.length;i++) {const question=value.questions[i];question.text=trim(question.text);if (question.text) questions.push(question);}
   value.questions=questions;
+  value.sync_mode=value.sync_activity!==0?1:0;
   const target=integer(editor.target.value),validTarget=target===target && target>=0 && target<=9999;
   if (value.counter_enabled && !validTarget) {editor.error.value="counter_target";return false;}
   if (validTarget) value.counter_target=target;

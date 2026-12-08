@@ -3,7 +3,7 @@ import { monthGrid,monthStart } from "../../../modules/time/month";
 import { today } from "../../../modules/time/time";
 import { state } from "../state";
 import { t } from "../locale";
-import { filled } from "../list/presentation";
+import {filled} from "../../../modules/text/format";
 import { HistoryDay } from "./day-button";
 
 function monthTitle(offset:number): string {

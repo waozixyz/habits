@@ -12,11 +12,12 @@ import {habitColor,ink,dayLabel} from "./presentation";
 import {openStatistics} from "../statistics/state";
 import {drag,beginReorder,reorderKey} from "./reorder";
 import {IconButton} from "../components/icon-button";
+import {shownIcon} from "../links/rules";
 
 export function HabitBadge(props:{habit:()=>HabitRecord;size?:number}) {
   return <div className="habit-badge" width={props.size ?? 34} height={props.size ?? 34}
     padding={Math.floor((props.size ?? 34)*.22)} bg={habitColor(props.habit())}>
-    <HabitIcon id={()=>props.habit().icon} name={()=>props.habit().name}
+    <HabitIcon id={()=>shownIcon(props.habit().icon,props.habit().sync_activity)} name={()=>props.habit().name}
       size={(props.size ?? 34)-2*Math.floor((props.size ?? 34)*.22)} color={()=>ink(props.habit())}/>
   </div>;
 }

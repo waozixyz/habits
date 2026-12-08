@@ -8,6 +8,7 @@ import { Appearance } from "../editor/appearance";
 import { editorWidth } from "../editor/layout";
 import { TrackingControls } from "../editor/tracking-controls";
 import { EditorActions } from "../editor/actions";
+import {LinkedPractices,PracticePicker} from "../editor/linked-practices";
 
 export function Editor() {
   return <section className="editor-screen" when={state.screen.value==="editor"}>
@@ -18,11 +19,13 @@ export function Editor() {
     <Field id="edit-description" multiline label={()=>t(state.locale.value,"description_label")} value={()=>editor.draft.value.description} change={value=>setField("description",value)}/>
     <Appearance/>
     <TrackingControls/>
+    <LinkedPractices/>
     <ScheduleEditor/>
     <Questions/>
     </div>
     <p role="alert" when={editor.error.value!==""}>{t(state.locale.value,editor.error.value)}</p>
     <EditorActions/>
+    <PracticePicker/>
     </div>
   </section>;
 }

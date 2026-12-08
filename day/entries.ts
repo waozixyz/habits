@@ -2,7 +2,7 @@ import {entry,entryStart,entryEnd,entryError,emptyEntry,resetTimeFields} from ".
 import {spanRole} from "./answers";
 import { model,commit,patch,newId } from "../data/client";
 import { state } from "../state";
-import { selected,day,count } from "../habit/selectors";
+import { selected,day,count,countFloor } from "../habit/selectors";
 import { now,localMinute,today,clockText,clockMinute,fromLocalMinute } from "../../../modules/time/time";
 import { calendarDate,dayOrdinal } from "../../../modules/time/calendar";
 import { copyObject } from "../../../modules/json/json";
@@ -54,7 +54,7 @@ export function commitEntry(value:EntryRecord,step:number): boolean {
   const rows=patch(),habit=selected(),row=copyObject(day(value.habit_id,value.local_date)) as DayRecord;
   value.updated_at=now();row.updated_at=value.updated_at;
   if (habit.counter_enabled) {
-    row.count=Math.max(row.session_count,count(value.habit_id,value.local_date)+step);
+    row.count=Math.max(countFloor(value.habit_id,value.local_date),count(value.habit_id,value.local_date)+step);
     row.completed=row.count>0 || habit.counter_target===0;
   } else {
     let done=value.deleted_at===0 && (!habit.span || value.ended_at>0);

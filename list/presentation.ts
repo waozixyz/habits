@@ -12,12 +12,6 @@ export function habitColor(habit:{color_r:number;color_g:number;color_b:number})
 export function ink(habit:HabitRecord): string {
   return habit.color_r*299+habit.color_g*587+habit.color_b*114>150000 ? "#121212" : "#ffffff";
 }
-export function filled(template:string,first:number,second=0): string {
-  let at=template.indexOf("%d");
-  if (at>=0) template=template.slice(0,at)+first+template.slice(at+2);
-  at=template.indexOf("%d");
-  return at<0 ? template : template.slice(0,at)+second+template.slice(at+2);
-}
 export function progress(): {done:number;due:number} {
   const rows=habits();let done=0,due=0;
   for (let i=0;i<rows.length;i++) if (planned(rows[i],ago(0))) {

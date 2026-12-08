@@ -23,6 +23,7 @@ import { Guide } from "./screens/guide";
 import { LanguageSelect } from "./components/language-select";
 import { Statistics } from "./screens/statistics";
 import {Profile} from "./screens/profile";
+import {LinkNotice} from "./links/notice";
 
 export function App() {
   initialize();
@@ -41,7 +42,7 @@ export function App() {
     </nav>
     <p role="alert" when={readStatus.value!=="ok"}>{t(state.locale.value,"start_failed")}</p>
     <p role="alert" when={writeStatus.value!=="ok"}>{t(state.locale.value,"results_write_failed")}</p>
-    <Overview/><HabitDetails/><Editor/><Day/><Shop/><PurchaseStatistics/><Statistics/><Guide/><Profile/><ReorderPreview/><EntryDialog/><CountDialog/>
+    <Overview/><HabitDetails/><Editor/><Day/><Shop/><PurchaseStatistics/><Statistics/><Guide/><Profile/><ReorderPreview/><EntryDialog/><CountDialog/><LinkNotice/>
   </main>;
 }
 

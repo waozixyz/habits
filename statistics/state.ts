@@ -1,4 +1,4 @@
-import type {Records,HabitRecord,ChangeRecord} from "../data/records";
+import type {Records,HabitRecord,ChangeRecord,Links} from "../data/records";
 import {model} from "../data/client";
 import {state} from "../state";
 import {today} from "../../../modules/time/time";
@@ -7,21 +7,24 @@ import {appendMeasurements,selectMeasurements,type Measurement} from "./measurem
 import {viewport} from "ziran/ui";
 import {completionStatistics,type CompletionStatistics} from "./completions";
 import {answerStatistics,type AnswerStatistics} from "./answers";
+import {links} from "../links/client";
+import {practiceStatistics,practiceMeasurements,type PracticeStatistics} from "./practices";
 
 export interface Statistics {
   habit:HabitRecord|undefined;habitCount:number;completion:CompletionStatistics;
   trends:Measurement[];charts:AnswerStatistics[];startAverage:number;endAverage:number;changes:ChangeRecord[];
+  practice:PracticeStatistics;
 }
-let previous:Records|undefined,previousId="",previousDate=0,previousLocale=-1,cached:Statistics;
+let previous:Records|undefined,previousLinks:Links|undefined,previousId="",previousDate=0,previousLocale=-1,cached:Statistics;
 export function statistics(): Statistics {
   const records=model.value,id=state.openId.value,date=today(),locale=state.locale.value;
-  if (previous===records && previousId===id && previousDate===date && previousLocale===locale) return cached;
+  if (previous===records && previousLinks===links.value && previousId===id && previousDate===date && previousLocale===locale) return cached;
   let habit:HabitRecord|undefined;
   for (let i=0;i<records.habits.length;i++) if (records.habits[i].id===id && records.habits[i].deleted_at===0) habit=records.habits[i];
   let completion:CompletionStatistics={current:0,best:0,done:0,due:0,daily:[],counts:[],weekdays:[0,0,0,0,0,0,0],hours:[],hourTotal:0,hourHighest:0};
   const trends:Measurement[]=[],charts:AnswerStatistics[]=[],changes:ChangeRecord[]=[];let habitCount=0,startAverage=-1,endAverage=-1;
   if (habit) {
-    completion=completionStatistics(records,habit,date);
+    completion=completionStatistics(records,habit,date,links.value);
     const answers=answerStatistics(records,habit,date);startAverage=answers.startAverage;endAverage=answers.endAverage;
     for (let i=0;i<answers.charts.length;i++) charts.push(answers.charts[i]);
     for (let i=0;i<records.changes.length;i++) {
@@ -43,16 +46,16 @@ export function statistics(): Statistics {
     }
     for (let i=0;i<habits.length;i++) {
       const row=habits[i];
-      habitCount++;const value=completionStatistics(records,row,date);
-      appendMeasurements(trends,row,value,answerStatistics(records,row,date).charts,date,records.settings,t(locale,"review_count"),t(locale,"stats_spans_title"));
+      habitCount++;const value=completionStatistics(records,row,date,links.value);
+      appendMeasurements(trends,row,value,answerStatistics(records,row,date).charts,date,records.settings,t(locale,"review_count"),t(locale,"stats_spans_title"),practiceMeasurements(row,links.value,date,records.settings,key=>t(locale,key)));
       completion.done+=value.done;completion.due+=value.due;completion.hourTotal+=value.hourTotal;
       for (let j=0;j<30;j++) completion.daily[j]+=value.daily[j];
       for (let j=0;j<24;j++) {completion.hours[j]+=value.hours[j];if (completion.hours[j]>completion.hourHighest) completion.hourHighest=completion.hours[j];}
     }
   }
   selectMeasurements(trends,records.settings);
-  previousLocale=locale;previous=records;previousId=id;previousDate=date;
-  cached={habit,habitCount,completion,trends,charts,startAverage,endAverage,changes};return cached;
+  previousLocale=locale;previous=records;previousLinks=links.value;previousId=id;previousDate=date;
+  cached={habit,habitCount,completion,trends,charts,startAverage,endAverage,changes,practice:practiceStatistics(links.value,habit,date)};return cached;
 }
 export function openStatistics(id:string) {state.openId.value=id;state.dialog.value="";state.screen.value="statistics";}
 export function statisticsWidth(): number {return Math.max(160,Math.min(statistics().habit ? 440 : 900,viewport().width-32));}

@@ -5,6 +5,7 @@ import {state} from "../state";
 import {t} from "../locale";
 import {HabitIcon} from "../icons/habit-icon";
 import {habitColor} from "../list/presentation";
+import {shownIcon} from "../links/rules";
 
 function colorSelected(index:number): boolean {
   if (index<0) return false;
@@ -42,7 +43,7 @@ export function Appearance() {
             aria-pressed={slot===editor.draft.value.icon}
             onClick={()=>{if(slot===-2) editor.moreIcons.value=true;else editor.draft.value.icon=slot;}}>
             <p when={slot===-2}>…</p>
-            <HabitIcon id={()=>slot===-2 ? 0 : slot} name={()=>editor.draft.value.name} size={24}
+            <HabitIcon id={()=>slot===-2 ? 0 : shownIcon(slot,editor.draft.value.sync_activity)} name={()=>editor.draft.value.name} size={24}
               color={()=>slot===editor.draft.value.icon ? "#ffffff" : "#0b0b0b"}/>
           </button>
         )}

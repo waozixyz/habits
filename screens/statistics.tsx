@@ -8,6 +8,7 @@ import {dayCount} from "../statistics/presentation";
 import {AnswerSummary,SpanSummary} from "../statistics/answer-summary";
 import {HourlyActivity,WeekdayPattern} from "../statistics/distributions";
 import {Changes} from "../statistics/changes";
+import {PracticeTime,PracticeMood,PracticeHolds} from "../statistics/practice-summary";
 
 export function Statistics() {
   return <section className="statistics-screen" when={state.screen.value==="statistics"}>
@@ -19,8 +20,9 @@ export function Statistics() {
         first={()=>statistics().habit ? dayCount(statistics().completion.current) : String(statistics().habitCount)}
         secondLabel={()=>t(state.locale.value,"stats_last_30_days")}
         second={()=>statistics().habit ? String(statistics().completion.done)+"/"+String(statistics().completion.due) : String(statistics().completion.done)}/>
-      {statistics().habit===undefined && statistics().trends.length>0 ? <MeasurementTrends/> : <CompletionTrend/>}<HourlyActivity/><SpanSummary/><WeekdayPattern/>
-      <section className="statistics-section" when={statistics().habit!==undefined}>
+      {statistics().habit===undefined && statistics().trends.length>0 ? <MeasurementTrends/> : <CompletionTrend/>}<HourlyActivity/><SpanSummary/>
+      <PracticeMood/><PracticeHolds/><WeekdayPattern/><PracticeTime/>
+      <section className="statistics-section" when={statistics().habit!==undefined && !statistics().practice.linked}>
         <Figure label={()=>t(state.locale.value,"stats_best_streak")} value={()=>dayCount(statistics().completion.best)}/>
       </section>
       <AnswerSummary/><Changes/>

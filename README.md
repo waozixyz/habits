@@ -34,13 +34,13 @@ semantics, ten languages, public host endpoints and account isolation.
 | Habit list | Calendar/weekly views, history paging, reorder, resize columns, deactivate/reactivate, planned/completed/running marks | Responsive four-to-seven-day overview, badges, expansion and conditional inactive section; saved pointer/keyboard name-column resize; monthly history calendar, daily history loading in original 31-day increments up to 36,500 days, dated schedules, recorded/running marks and pause/resume; captured mouse/pen reorder, touch hold-to-reorder and early-motion scrolling, edge autoscroll, inactive-area deactivation/reactivation and Alt+Arrow reordering |
 | Habit editor | Description, colors/icons, difficulty/custom coins, counter targets, reminders, deactivation and deletion | Modular editor, original 12-color/84-icon pickers with responsive expansion, four difficulty choices, custom rates, mutually exclusive counter/span tracking, target stepping, reminder setting and confirmed deletion; native/browser dropdowns for recurrence, month mode, answer type, goal and reminder; notifications and fixed footer pending |
 | Schedules | Daily/weekly/monthly/yearly/formula/none, every-N, month days, last day, nth weekday, schedule history | Recurrence/formula module, normalization and dated history; all six modes have editor controls |
-| Questions and entries | Text/number/time/yes-no answers, goals, multiple entries, timed spans, editing/deletion, linked sessions and rounds | Original type-specific goal choices/defaults, clock/duration bounds and span start/end question roles; separate entry/count dialogs, bounded text/number fields, clearable yes/no answers, shared clock pickers, Save/Skip/Cancel, timestamp-preserving editing, deletion and automatic running spans; smooth picker motion, fixed dialog footer and linked sessions/rounds pending |
-| Statistics | Streaks, planned completion, trends, answer metrics, hourly activity, global summaries | Separate global/per-habit screens with current/best streaks, last-30-day totals, hourly and weekday distributions, span/answer figures, recent text answers and change history; daily completion lines, grouped numeric/duration bars, clock scatter plots and historical target bands; selectable global counter, duration and numeric/time trends with saved series visibility; hover labels and linked-session metrics pending |
+| Questions and entries | Text/number/time/yes-no answers, goals, multiple entries, timed spans, editing/deletion, linked sessions and rounds | Original type-specific goal choices/defaults, clock/duration bounds and span start/end question roles; separate entry/count dialogs, bounded text/number fields, clearable yes/no answers, shared clock pickers, Save/Skip/Cancel, timestamp-preserving editing, deletion and automatic running spans; linked-practice selection, grouped sessions, bounded round editing, round/session deletion and counter floors; smooth picker motion and fixed dialog footer pending |
+| Statistics | Streaks, planned completion, trends, answer metrics, hourly activity, global summaries | Separate global/per-habit screens with current/best streaks, last-30-day totals, hourly and weekday distributions, span/answer figures, recent text answers and change history; daily completion lines, grouped numeric/duration bars, clock scatter plots and historical target bands; selectable global counter, duration and numeric/time trends with saved series visibility; linked completion counts, practice durations, mood distribution, weekly/monthly hold rounds with daily averages and global practice trends; hover labels pending |
 | Rewards | Full reward management/icons, borrow limit, half-coin accounting, daily claim, purchase history/statistics | Modular reward editor with all 89 original icons, original name/price/count limits, step controls, historical half-coin accounting, daily claim, ten latest earned/spent activities, separate global/per-reward purchase statistics and a shared native/browser purchase dialog; remaining visual parity pending |
-| Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Local profile, identity and picture editing use `../entity`; optional owner/server-scoped store, durable outbox, original six-collection encoding and encryption, complete-download staging and atomic incoming reconciliation implemented; login, authenticated transport, database migration and links pending |
+| Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Local profile, identity and picture editing use `../entity`; optional owner/server-scoped store, durable outbox, original six-collection encoding and encryption, complete-download staging and atomic incoming reconciliation implemented; optional linked-session host adapter; login, authenticated transport and database migration pending |
 | UI platform | Full text editing, input attributes and types, clipboard/IME, scrolling, dialogs, icons, accessibility | Partial; host work in progress |
 | Locales | All original strings in English, German, Spanish, Czech, French, Portuguese, Russian, Japanese, Korean and Chinese | All 285 original catalog keys restored verbatim in ten languages, alongside current screen strings; original achievement catalogs retained |
-| Embedding | Existing host endpoint contracts, standalone and embedded operation with identical records | Pending |
+| Embedding | Existing host endpoint contracts, standalone and embedded operation with identical records | Optional linked-session endpoint caller implemented; full records/account/events endpoint integration pending |
 
 Equivalent legacy comparisons start after the same behavior and data workloads pass on both apps.
 Use the same physical host/device, build mode, dataset, fonts and interaction
@@ -102,8 +102,24 @@ the plot enters the viewport. Point selection works by pointer, keyboard and
 accessibility activation. Global measurement trends preserve original series
 keys, chronological points, per-series scales and initial selection by active days. Selection persistence and
 data projection live in separate feature modules; the legend uses the shared
-virtual list. Pointer-hover labels, linked-session metrics and exact visual parity
-remain open.
+virtual list. Pointer-hover labels and exact visual parity remain open.
+
+`links/` separates the original practice masks and session rules, wire codecs,
+optional host adapter, account snapshot state, actions and session UI. Embedding
+hosts can connect `setLinkStore(linkStore(call))` using the original
+`habits.v1.links.read`, `.edit` and `.open` endpoint names. No linked data is
+invented or persisted in Habits. Without a host, linked operations report
+unavailability. Replacing the host clears its snapshot and invalidates open round
+drafts; an external revision change keeps a stale draft from silently overwriting
+newer rounds. Failed edits keep the draft available for retry.
+
+Session counts are indexed by date and shared by habits with the same practice
+mask. Overview cells, counter limits, entries and completion statistics use the
+same day projection. Practice statistics preserve the original sample limits,
+source selection, durations, mood colors and daily hold averages. Temporary
+cross-runtime and browser/native interaction fixtures exercise these paths;
+standalone hosts still need a real practice/Diary provider, and this does not
+establish complete app parity.
 
 The column resize handle previews its width without writing records on each
 move, then saves once on release. Pointer cancellation restores the saved

@@ -2,7 +2,7 @@ import { state } from "../state";
 import { commit, patch,model,newId } from "../data/client";
 import { copyObject } from "../../../modules/json/json";
 import { now, today, localMinute } from "../../../modules/time/time";
-import { day, count, complete, findHabit, habits } from "./selectors";
+import { day, count, countFloor, complete, findHabit, habits } from "./selectors";
 import type { DayRecord, HabitRecord } from "../data/records";
 import { changesBetween } from "./changes";
 import { earned } from "../shop/wallet";
@@ -10,6 +10,10 @@ import { dayComplete,completionMinute } from "./completion";
 import { entries,openEntry,startSpan } from "../day/entries";
 import {reorderedHabits,type ReorderAction} from "./order";
 import { historyDays } from "../history/state";
+import {links,linkStatus,linkNotice,openLink} from "../links/client";
+import {sessionCount} from "../links/counts";
+import {diary,diarySource} from "../links/rules";
+import {openDay} from "../day/navigation";
 
 export function openHabit(id:string) { state.openId.value=id;state.screen.value="habit";state.monthOffset.value=0;state.habitTab.value="calendar";historyDays.value=31; }
 export function commitDay(row:DayRecord): boolean {
@@ -22,7 +26,8 @@ export function commitDay(row:DayRecord): boolean {
 export function stepCount(id:string,date:number,step:number): boolean {
   const habit=findHabit(id);if (!habit) return false;
   const row=copyObject(day(id,date)) as DayRecord, next=count(id,date)+step;
-  if (next<row.session_count || next>2147483646) return false;
+  if (next<countFloor(id,date) || next>2147483646) return false;
+  if(next===row.count && row.completed) return true;
   row.count=next;row.completed=next>0 || habit.counter_target===0;row.updated_at=now();
   return commitDay(row);
 }
@@ -30,8 +35,13 @@ export function toggleDay(id:string,date:number) {
   const habit=findHabit(id);if (!habit) return;
   if (state.screen.value!=="day") state.dayReturn.value=state.screen.value;
   state.openId.value=id;state.activeDate.value=date;
+  if(habit.sync_activity && linkStatus.value!=="ok" && ((habit.sync_activity&diary)!==0 || countFloor(id,date)>0)) {linkNotice.value=true;return;}
+  for(let i=0;i<links.value.targets.length;i++) {
+    const target=links.value.targets[i];
+    if(target.source===diarySource && (target.mask&habit.sync_activity)!==0) {openLink({source:diarySource,id:target.id,local_date:date});return;}
+  }
   if (habit.counter_enabled) { state.dialog.value="count";return; }
-  if (day(id,date).session_count>0) { state.screen.value="day";return; }
+  if (sessionCount(links.value,habit,date)>0) {openDay();return;}
   if (habit.span) {
     for (let i=0;i<model.value.entries.length;i++) {
       const running=model.value.entries[i];

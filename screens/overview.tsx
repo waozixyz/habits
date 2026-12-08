@@ -6,7 +6,8 @@ import { Summary } from "../list/summary";
 import { HabitRow,HabitBadge } from "../list/habit-row";
 import {drag,beginReorder,reorderKey,dropId,dropAtEnd,dropInactive} from "../list/reorder";
 import { layout } from "../list/layout";
-import { dayLabel,filled,inactiveCount } from "../list/presentation";
+import { dayLabel,inactiveCount } from "../list/presentation";
+import {filled} from "../../../modules/text/format";
 
 export function Overview() {
   const offsets=[0,1,2,3,4,5,6];

@@ -2,7 +2,9 @@ import { model } from "../data/client";
 import { emptyDay } from "../data/defaults";
 import { state } from "../state";
 import type { HabitRecord, DayRecord } from "../data/records";
-import { dayComplete } from "./completion";
+import {dayView} from "./day-view";
+import {links} from "../links/client";
+import {sessionCount} from "../links/counts";
 import { calendarDate, dayOrdinal } from "../../../modules/time/calendar";
 import { today } from "../../../modules/time/time";
 
@@ -29,12 +31,16 @@ export function day(id:string,date:number): DayRecord {
   return emptyDay(id,date);
 }
 export function count(id:string,date:number): number {
-  const row = day(id,date), habit = findHabit(id);
-  return Math.max(row.count,row.session_count,row.completed && !(habit && habit.counter_enabled && habit.counter_target === 0) ? 1 : 0);
+  const habit=findHabit(id);
+  return dayView(habit,day(id,date),habit?sessionCount(links.value,habit,date):0).count;
+}
+export function countFloor(id:string,date:number):number {
+  const habit=findHabit(id);
+  return Math.max(day(id,date).session_count,habit?sessionCount(links.value,habit,date):0);
 }
 export function complete(id:string,date:number): boolean {
-  const row = day(id,date), habit = findHabit(id);
-  return !!habit && dayComplete(count(id,date),row.session_count,row.completed ? 1 : 0,habit.counter_enabled ? habit.counter_target : -1);
+  const habit=findHabit(id);
+  return dayView(habit,day(id,date),habit?sessionCount(links.value,habit,date):0).complete;
 }
 export function ago(offset:number): number { return calendarDate(dayOrdinal(today())-offset); }
 export function total30(id:string): number {
