@@ -1,65 +1,145 @@
-import type {HabitRecord} from "../data/records";
-import {state} from "../state";
-import {t} from "../locale";
-import {HabitIcon} from "../icons/habit-icon";
-import {Icon} from "../../../modules/icons/icon";
-import {count,complete,ago,total30} from "../habit/selectors";
-import {toggleDay,openHabit} from "../habit/actions";
-import {planned} from "../habit/schedules";
-import {editHabit} from "../editor/state";
-import {layout} from "./layout";
-import {habitColor,ink,dayLabel} from "./presentation";
-import {openStatistics} from "../statistics/state";
-import {drag,beginReorder,reorderKey} from "./reorder";
-import {IconButton} from "../components/icon-button";
-import {shownIcon} from "../links/rules";
-import {guideExpanded} from "../guide/state";
+import type { HabitRecord } from "../data/records";
+import { state } from "../state";
+import { t } from "../locale";
+import { HabitIcon } from "../icons/habit-icon";
+import { Icon } from "../../../../modules/icons/icon";
+import { count, complete, ago, total30 } from "../habit/selectors";
+import { toggleDay, openHabit } from "../habit/actions";
+import { planned } from "../habit/schedules";
+import { editHabit } from "../editor/state";
+import { layout } from "./layout";
+import { habitColor, ink, dayLabel } from "./presentation";
+import { openStatistics } from "../statistics/state";
+import { drag, beginReorder, reorderKey } from "./reorder";
+import { IconButton } from "../components/icon-button";
+import { shownIcon } from "../links/rules";
+import { guideExpanded } from "../guide/state";
 
-export function HabitBadge(props:{habit:()=>HabitRecord;size?:number}) {
-  return <div className="habit-badge" width={props.size ?? 34} height={props.size ?? 34}
-    padding={Math.floor((props.size ?? 34)*.22)} bg={habitColor(props.habit())}>
-    <HabitIcon id={()=>shownIcon(props.habit().icon,props.habit().sync_activity)} name={()=>props.habit().name}
-      size={(props.size ?? 34)-2*Math.floor((props.size ?? 34)*.22)} color={()=>ink(props.habit())}/>
-  </div>;
+export function HabitBadge(props: { habit: () => HabitRecord; size?: number }) {
+  return (
+    <div
+      className="habit-badge"
+      width={props.size ?? 34}
+      height={props.size ?? 34}
+      padding={Math.floor((props.size ?? 34) * 0.22)}
+      bg={habitColor(props.habit())}
+    >
+      <HabitIcon
+        id={() => shownIcon(props.habit().icon, props.habit().sync_activity)}
+        name={() => props.habit().name}
+        size={(props.size ?? 34) - 2 * Math.floor((props.size ?? 34) * 0.22)}
+        color={() => ink(props.habit())}
+      />
+    </div>
+  );
 }
-function shown(habit:HabitRecord,offset:number): boolean {
-  return planned(habit,ago(offset)) || count(habit.id,ago(offset))>0 || complete(habit.id,ago(offset));
+
+function shown(habit: HabitRecord, offset: number): boolean {
+  return (
+    planned(habit, ago(offset)) ||
+    count(habit.id, ago(offset)) > 0 ||
+    complete(habit.id, ago(offset))
+  );
 }
-export function HabitRow(props:{habit:()=>HabitRecord}) {
-  const offsets=[0,1,2,3,4,5,6];
-  return <div>
-    <div id={`habit-table-row-${props.habit().id}`} className="habit-table-row">
-      <button id={`habit-name-${props.habit().id}`} className="habit-name" width={layout().nameWidth} aria-label={props.habit().name} aria-expanded={guideExpanded(props.habit().id)}
-        aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
-        onPointerDown={event=>beginReorder(props.habit().id,event)} onPointerMove={drag.move}
-        onPointerUp={drag.release} onPointerCancel={drag.cancel} onKeyDown={event=>reorderKey(props.habit().id,event)}
-        onClick={event=>drag.click(props.habit().id,event)}>
-        <HabitBadge habit={props.habit} size={34}/>
-        <p when={layout().names}>{props.habit().name}</p>
-      </button>
-      {offsets.map(offset=><div id={`habit-cell-${props.habit().id}-${offset}`} className="day-column" width={layout().dayWidth} key={`day-${offset}`} when={offset<layout().days}>
-        <button className="day-dot" when={shown(props.habit(),offset)}
-          width={Math.min(28,Math.max(18,Math.floor(layout().dayWidth*.6)))} height={Math.min(28,Math.max(18,Math.floor(layout().dayWidth*.6)))}
-          bg={complete(props.habit().id,ago(offset)) ? habitColor(props.habit()) : "#ffffff"}
-          border={complete(props.habit().id,ago(offset)) ? `1px solid ${habitColor(props.habit())}` : "1px solid #c0c0c0"}
-          color={complete(props.habit().id,ago(offset)) ? ink(props.habit()) : "#0b0b0b"}
-          aria-label={`${props.habit().name}, ${dayLabel(offset)}, ${ago(offset)}`}
-          aria-pressed={complete(props.habit().id,ago(offset))} onClick={()=>toggleDay(props.habit().id,ago(offset))}>
-          <p when={props.habit().counter_enabled}>{count(props.habit().id,ago(offset)) || ""}</p>
-          <Icon id={()=>complete(props.habit().id,ago(offset)) && !props.habit().counter_enabled ? 6 : 0}
-            size={18} color={()=>ink(props.habit())}/>
+
+export function HabitRow(props: { habit: () => HabitRecord }) {
+  const offsets = [0, 1, 2, 3, 4, 5, 6];
+  return (
+    <div>
+      <div id={`habit-table-row-${props.habit().id}`} className="habit-table-row">
+        <button
+          id={`habit-name-${props.habit().id}`}
+          className="habit-name"
+          width={layout().nameWidth}
+          aria-label={props.habit().name}
+          aria-expanded={guideExpanded(props.habit().id)}
+          aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
+          onPointerDown={(event) => beginReorder(props.habit().id, event)}
+          onPointerMove={drag.move}
+          onPointerUp={drag.release}
+          onPointerCancel={drag.cancel}
+          onKeyDown={(event) => reorderKey(props.habit().id, event)}
+          onClick={(event) => drag.click(props.habit().id, event)}
+        >
+          <HabitBadge habit={props.habit} size={34} />
+          <p when={layout().names}>{props.habit().name}</p>
         </button>
-      </div>)}
-    </div>
-    <div className="habit-expanded" when={guideExpanded(props.habit().id)}>
-      <h2>{props.habit().name}</h2>
-      <p when={props.habit().description!==""}>{props.habit().description}</p>
-      <div className="detail-actions">
-        <button id={`habit-history-${props.habit().id}`} className="action" onClick={()=>openHabit(props.habit().id)}>{t(state.locale.value,"focus_calendar")}</button>
-        <button id={`habit-edit-${props.habit().id}`} className="action" onClick={()=>editHabit(props.habit().id)}>{t(state.locale.value,"edit_title")}</button>
-        <IconButton id={`habit-statistics-${props.habit().id}`} icon={106} label={()=>t(state.locale.value,"statistics_title")} onClick={()=>openStatistics(props.habit().id)}/>
+        {offsets.map((offset) => (
+          <div
+            id={`habit-cell-${props.habit().id}-${offset}`}
+            className="day-column"
+            width={layout().dayWidth}
+            key={`day-${offset}`}
+            when={offset < layout().days}
+          >
+            <button
+              className="day-dot"
+              when={shown(props.habit(), offset)}
+              width={Math.min(28, Math.max(18, Math.floor(layout().dayWidth * 0.6)))}
+              height={Math.min(28, Math.max(18, Math.floor(layout().dayWidth * 0.6)))}
+              bg={
+                complete(props.habit().id, ago(offset))
+                  ? habitColor(props.habit())
+                  : "#ffffff"
+              }
+              border={
+                complete(props.habit().id, ago(offset))
+                  ? `1px solid ${habitColor(props.habit())}`
+                  : "1px solid #c0c0c0"
+              }
+              color={
+                complete(props.habit().id, ago(offset)) ? ink(props.habit()) : "#0b0b0b"
+              }
+              aria-label={`${props.habit().name}, ${dayLabel(offset)}, ${ago(offset)}`}
+              aria-pressed={complete(props.habit().id, ago(offset))}
+              onClick={() => toggleDay(props.habit().id, ago(offset))}
+            >
+              <p when={props.habit().counter_enabled}>
+                {count(props.habit().id, ago(offset)) || ""}
+              </p>
+              <Icon
+                id={() =>
+                  complete(props.habit().id, ago(offset)) &&
+                  !props.habit().counter_enabled
+                    ? 6
+                    : 0
+                }
+                size={18}
+                color={() => ink(props.habit())}
+              />
+            </button>
+          </div>
+        ))}
       </div>
-      <p>{t(state.locale.value,"last_30_days")}: {total30(props.habit().id)}</p>
+      <div className="habit-expanded" when={guideExpanded(props.habit().id)}>
+        <h2>{props.habit().name}</h2>
+        <p when={props.habit().description !== ""}>{props.habit().description}</p>
+        <div className="detail-actions">
+          <button
+            id={`habit-history-${props.habit().id}`}
+            className="action"
+            onClick={() => openHabit(props.habit().id)}
+          >
+            {t(state.locale.value, "focus_calendar")}
+          </button>
+          <button
+            id={`habit-edit-${props.habit().id}`}
+            className="action"
+            onClick={() => editHabit(props.habit().id)}
+          >
+            {t(state.locale.value, "edit_title")}
+          </button>
+          <IconButton
+            id={`habit-statistics-${props.habit().id}`}
+            icon={106}
+            label={() => t(state.locale.value, "statistics_title")}
+            onClick={() => openStatistics(props.habit().id)}
+          />
+        </div>
+        <p>
+          {t(state.locale.value, "last_30_days")}: {total30(props.habit().id)}
+        </p>
+      </div>
     </div>
-  </div>;
+  );
 }

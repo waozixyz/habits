@@ -1,23 +1,39 @@
-import {state} from "../state";
-import {guideVisible,dismissGuide} from "../guide/state";
-import {writeStatus} from "../data/client";
-import {linkNotice} from "../links/client";
-import {roundActive,cancelRound} from "../links/round-state";
-import {hasUnsaved,save as saveEditor} from "../editor/state";
-import {leavePending,confirmEditor} from "./leave";
-import {overview} from "./overview";
+import { state } from "../state";
+import { guideVisible, dismissGuide } from "../guide/state";
+import { writeStatus } from "../data/client";
+import { linkNotice } from "../links/client";
+import { roundActive, cancelRound } from "../links/round-state";
+import { hasUnsaved, save as saveEditor } from "../editor/state";
+import { leavePending, confirmEditor } from "./leave";
+import { overview } from "./overview";
 
-export function save():boolean {return !hasUnsaved() || saveEditor();}
-export function back():boolean {
-  if(guideVisible()) dismissGuide();
-  else if(linkNotice.value) linkNotice.value=false;
-  else if(writeStatus.value!=="ok") writeStatus.value="ok";
-  else if(state.dialog.value!=="") {
-    if(leavePending()) confirmEditor("stay");else state.dialog.value="";
-  } else if(roundActive()) cancelRound();
-  else if(hasUnsaved()) state.dialog.value="unsaved";
-  else if(state.screen.value==="purchase-statistics") state.screen.value="shop";
-  else if(state.screen.value!=="overview" || state.expandedId.value!=="") overview();
-  else return false;
+export function save(): boolean {
+  return !hasUnsaved() || saveEditor();
+}
+
+export function back(): boolean {
+  if (guideVisible()) {
+    dismissGuide();
+  } else if (linkNotice.value) {
+    linkNotice.value = false;
+  } else if (writeStatus.value !== "ok") {
+    writeStatus.value = "ok";
+  } else if (state.dialog.value !== "") {
+    if (leavePending()) {
+      confirmEditor("stay");
+    } else {
+      state.dialog.value = "";
+    }
+  } else if (roundActive()) {
+    cancelRound();
+  } else if (hasUnsaved()) {
+    state.dialog.value = "unsaved";
+  } else if (state.screen.value === "purchase-statistics") {
+    state.screen.value = "shop";
+  } else if (state.screen.value !== "overview" || state.expandedId.value !== "") {
+    overview();
+  } else {
+    return false;
+  }
   return true;
 }

@@ -8,12 +8,17 @@ import { RewardForm } from "../shop/form";
 import { ActivityList } from "../shop/activity-list";
 
 export function Shop() {
-  return <section className="shop-screen" when={state.screen.value==="shop"}>
-    <div width={shopWidth()}>
-      <h1>{t(state.locale.value,"shop_title")}</h1>
-      <p className="shop-muted">{t(state.locale.value,"shop_subtitle")}</p>
-      <BuyConfirmation/>
-      <ShopSummary/><RewardList/><RewardForm/><ActivityList/>
-    </div>
-  </section>;
+  return (
+    <section className="shop-screen" when={state.screen.value === "shop"}>
+      <div width={shopWidth()}>
+        <h1>{t(state.locale.value, "shop_title")}</h1>
+        <p className="shop-muted">{t(state.locale.value, "shop_subtitle")}</p>
+        <BuyConfirmation />
+        <ShopSummary />
+        <RewardList />
+        <RewardForm />
+        <ActivityList />
+      </div>
+    </section>
+  );
 }

@@ -1,5 +1,5 @@
-import { sha256 } from "../../../modules/crypto/sha256";
-import type { DocumentStorage } from "../../../modules/storage/documents";
+import { sha256 } from "../../../../modules/crypto/sha256";
+import type { DocumentStorage } from "../../../../modules/storage/documents";
 import { documentName, load, prepareDocument } from "./document";
 import type { Document, Snapshot } from "./document";
 import { mergeRecords } from "./merge";
@@ -7,27 +7,55 @@ import { encodeCommit, validate } from "./wire";
 import type { Records, Commit } from "./records";
 import type { Status } from "./endpoints";
 
-export function createStore(storage:DocumentStorage,
-    prepare?: (before:Snapshot,change:Commit,revision:string) => Document | undefined,
-    valid?: (document:Document) => boolean) {
-  function read(): {status:Status; records:Records} {
-    const result = load(storage,valid);
-    return {status:result.status,records:result.records};
+export function createStore(
+  storage: DocumentStorage,
+  prepare?: (
+    before: Snapshot,
+    change: Commit,
+    revision: string
+  ) => Document | undefined,
+  valid?: (document: Document) => boolean
+) {
+  function read(): { status: Status; records: Records } {
+    const result = load(storage, valid);
+    return { status: result.status, records: result.records };
   }
-  function commit(change:Commit): {status:Status; revision:string} {
-    if (!change.id || !change.base || !validate(change.records,"rows")) return {status:"invalid",revision:""};
-    const revision = sha256(encodeCommit(change)), before = load(storage,valid);
-    if (before.status !== "ok") return {status:before.status,revision:""};
+  function commit(change: Commit): { status: Status; revision: string } {
+    if (!change.id || !change.base || !validate(change.records, "rows")) {
+      return { status: "invalid", revision: "" };
+    }
+    const revision = sha256(encodeCommit(change)),
+      before = load(storage, valid);
+    if (before.status !== "ok") {
+      return { status: before.status, revision: "" };
+    }
     const previous = before.document.receipts[change.id];
     if (previous !== undefined) {
-      if (typeof previous !== "string") return {status:"failed",revision:""};
-      return previous === revision ? {status:"ok",revision} : {status:"conflict",revision:""};
+      if (typeof previous !== "string") {
+        return { status: "failed", revision: "" };
+      }
+      return previous === revision
+        ? { status: "ok", revision }
+        : { status: "conflict", revision: "" };
     }
-    if (before.records.revision !== change.base) return {status:"conflict",revision:""};
-    const next = prepare === undefined ? prepareDocument(before.document,mergeRecords(before.records,change.records,revision),change.id) : prepare(before,change,revision);
-    if (next === undefined) return {status:"invalid",revision:""};
-    if (!storage.write(documentName,JSON.stringify(next))) return {status:"failed",revision:""};
-    return {status:"ok",revision};
+    if (before.records.revision !== change.base) {
+      return { status: "conflict", revision: "" };
+    }
+    const next =
+      prepare === undefined
+        ? prepareDocument(
+            before.document,
+            mergeRecords(before.records, change.records, revision),
+            change.id
+          )
+        : prepare(before, change, revision);
+    if (next === undefined) {
+      return { status: "invalid", revision: "" };
+    }
+    if (!storage.write(documentName, JSON.stringify(next))) {
+      return { status: "failed", revision: "" };
+    }
+    return { status: "ok", revision };
   }
-  return {read,commit};
+  return { read, commit };
 }

@@ -1,31 +1,170 @@
-.shop-screen { display: flex; flex-direction: column; align-items: center; padding: 16px 0; }
-.shop-screen h1 { margin: 12px 0; font-size: var(--mui-font-24); }
-.shop-screen h2 { margin: 8px 0; font-size: var(--mui-font-15); }
-.shop-screen p { margin: 4px 0; font-size: var(--mui-font-13); }
-.shop-card { padding: 16px; margin: 10px 0; border: 1px solid var(--mui-divider); border-radius: 12px; background: var(--card); }
-.shop-controls { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
-.shop-controls .field { height: 44px; padding: 8px 10px; }
-.shop-controls .shop-number { width: 64px; flex-grow: 0; }
-.shop-step { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0px solid #000000; border-radius: 10px; background: var(--dim); color: var(--fg); font-size: var(--mui-font-18); }
-.shop-label { display: block; margin: 8px 0 4px; font-size: var(--mui-font-13); color: var(--muted); }
-.shop-action, .shop-primary { height: 44px; padding: 8px 12px; border: 0px solid #000000; border-radius: 10px; background: var(--dim); color: var(--fg); font-size: var(--mui-font-13); }
-.shop-primary { background: var(--ok); color: var(--mui-primary-contrast); }
-.shop-card > .shop-primary { width: 100%; margin: 8px 0; }
-.shop-action.danger { background: var(--mui-error-container); color: var(--mui-error-on-container); }
-.shop-balance-card { display: flex; align-items: center; gap: 14px; height: 96px; }
-.shop-screen .shop-balance-number { font-size: var(--mui-font-28); font-weight: 700; }
-.shop-screen .shop-coin { font-size: var(--mui-font-48); color: var(--mui-warning-main); }
-.shop-screen .shop-muted { color: var(--muted); font-size: var(--mui-font-12); }
-.reward-icon { display: flex; align-items: center; justify-content: center; }
-.reward-icon-row { display: flex; height: 48px; }
-.reward-choice { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 2px; padding: 0; border: 0px solid #000000; border-radius: 22px; background: var(--dim); }
-.reward-choice.selected { background: var(--mui-selected); }
-.reward-row { display: flex; align-items: center; gap: 12px; height: 74px; margin: 0 0 10px; padding: 12px; }
-.reward-name { display: flex; align-items: center; gap: 12px; height: 48px; flex-grow: 1; padding: 0; background: var(--card); color: var(--fg); border: 0px solid #000000; }
-.reward-price { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
-.reward-row.stacked { display: block; height: 112px; }
-.shop-activity { display: flex; align-items: center; gap: 12px; }
-.purchase-figure { height: 122px; margin: 0; }
-.purchase-reward { height: 146px; margin: 0 0 10px; }
-.purchase-actions { margin: 18px 0 0; }
-.purchase-actions button { flex-grow: 1; }
+.shop-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0;
+}
+.shop-screen h1 {
+  margin: 12px 0;
+  font-size: var(--mui-font-24);
+}
+.shop-screen h2 {
+  margin: 8px 0;
+  font-size: var(--mui-font-15);
+}
+.shop-screen p {
+  margin: 4px 0;
+  font-size: var(--mui-font-13);
+}
+.shop-card {
+  padding: 16px;
+  margin: 10px 0;
+  border: 1px solid var(--mui-divider);
+  border-radius: 12px;
+  background: var(--card);
+}
+.shop-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+.shop-controls .field {
+  height: 44px;
+  padding: 8px 10px;
+}
+.shop-controls .shop-number {
+  width: 64px;
+  flex-grow: 0;
+}
+.shop-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0px solid #000000;
+  border-radius: 10px;
+  background: var(--dim);
+  color: var(--fg);
+  font-size: var(--mui-font-18);
+}
+.shop-label {
+  display: block;
+  margin: 8px 0 4px;
+  font-size: var(--mui-font-13);
+  color: var(--muted);
+}
+.shop-action,
+.shop-primary {
+  height: 44px;
+  padding: 8px 12px;
+  border: 0px solid #000000;
+  border-radius: 10px;
+  background: var(--dim);
+  color: var(--fg);
+  font-size: var(--mui-font-13);
+}
+.shop-primary {
+  background: var(--ok);
+  color: var(--mui-primary-contrast);
+}
+.shop-card > .shop-primary {
+  width: 100%;
+  margin: 8px 0;
+}
+.shop-action.danger {
+  background: var(--mui-error-container);
+  color: var(--mui-error-on-container);
+}
+.shop-balance-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 96px;
+}
+.shop-screen .shop-balance-number {
+  font-size: var(--mui-font-28);
+  font-weight: 700;
+}
+.shop-screen .shop-coin {
+  font-size: var(--mui-font-48);
+  color: var(--mui-warning-main);
+}
+.shop-screen .shop-muted {
+  color: var(--muted);
+  font-size: var(--mui-font-12);
+}
+.reward-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.reward-icon-row {
+  display: flex;
+  height: 48px;
+}
+.reward-choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 2px;
+  padding: 0;
+  border: 0px solid #000000;
+  border-radius: 22px;
+  background: var(--dim);
+}
+.reward-choice.selected {
+  background: var(--mui-selected);
+}
+.reward-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 74px;
+  margin: 0 0 10px;
+  padding: 12px;
+}
+.reward-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  flex-grow: 1;
+  padding: 0;
+  background: var(--card);
+  color: var(--fg);
+  border: 0px solid #000000;
+}
+.reward-price {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.reward-row.stacked {
+  display: block;
+  height: 112px;
+}
+.shop-activity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.purchase-figure {
+  height: 122px;
+  margin: 0;
+}
+.purchase-reward {
+  height: 146px;
+  margin: 0 0 10px;
+}
+.purchase-actions {
+  margin: 18px 0 0;
+}
+.purchase-actions button {
+  flex-grow: 1;
+}

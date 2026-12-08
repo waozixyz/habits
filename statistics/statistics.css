@@ -1,27 +1,113 @@
-.statistics-screen { display: flex; flex-direction: column; align-items: center; margin: 20px 0; }
-.statistics-screen h1 { margin: 16px 0 4px; font-size: var(--mui-font-24); }
-.statistics-subtitle { color: var(--muted); margin: 0 0 24px; font-size: var(--mui-font-13); }
-.statistics-pair { display: flex; gap: 10px; }
-.statistics-figure { height: 96px; padding: 14px; background: var(--card); border: 1px solid var(--mui-divider); border-radius: 12px; }
-.statistics-value { margin: 0 0 6px; font-size: var(--mui-font-20); }
-.statistics-caption { margin: 0; color: var(--muted); font-size: var(--mui-font-12); }
-.statistics-section { margin: 28px 0 0; }
-.statistics-section h2 { margin: 0 0 10px; font-size: var(--mui-font-16); }
-.statistics-answer { margin: 0 0 28px; }
-.statistics-answer h3 { margin: 16px 0 10px; font-size: var(--mui-font-15); }
-.statistics-spans-times { margin: 10px 0 0; }
-.statistics-recent { display: flex; gap: 12px; padding: 10px 14px; }
-.statistics-recent p { margin: 0; font-size: var(--mui-font-12); }
-.statistics-empty { padding: 20px 16px; margin: 0; color: var(--muted); border: 1px solid var(--mui-divider); border-radius: 12px; }
-.statistics-changes { border: 1px solid var(--mui-divider); border-radius: 12px; padding: 8px 16px; }
-.statistics-change { padding: 10px 0 0; }
-.statistics-change p { margin: 0; font-size: var(--mui-font-13); }
-.statistics-change .statistics-change-date { color: var(--muted); font-size: var(--mui-font-12); margin: 0 0 6px; }
+.statistics-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 20px 0;
+}
+.statistics-screen h1 {
+  margin: 16px 0 4px;
+  font-size: var(--mui-font-24);
+}
+.statistics-subtitle {
+  color: var(--muted);
+  margin: 0 0 24px;
+  font-size: var(--mui-font-13);
+}
+.statistics-pair {
+  display: flex;
+  gap: 10px;
+}
+.statistics-figure {
+  height: 96px;
+  padding: 14px;
+  background: var(--card);
+  border: 1px solid var(--mui-divider);
+  border-radius: 12px;
+}
+.statistics-value {
+  margin: 0 0 6px;
+  font-size: var(--mui-font-20);
+}
+.statistics-caption {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--mui-font-12);
+}
+.statistics-section {
+  margin: 28px 0 0;
+}
+.statistics-section h2 {
+  margin: 0 0 10px;
+  font-size: var(--mui-font-16);
+}
+.statistics-answer {
+  margin: 0 0 28px;
+}
+.statistics-answer h3 {
+  margin: 16px 0 10px;
+  font-size: var(--mui-font-15);
+}
+.statistics-spans-times {
+  margin: 10px 0 0;
+}
+.statistics-recent {
+  display: flex;
+  gap: 12px;
+  padding: 10px 14px;
+}
+.statistics-recent p {
+  margin: 0;
+  font-size: var(--mui-font-12);
+}
+.statistics-empty {
+  padding: 20px 16px;
+  margin: 0;
+  color: var(--muted);
+  border: 1px solid var(--mui-divider);
+  border-radius: 12px;
+}
+.statistics-changes {
+  border: 1px solid var(--mui-divider);
+  border-radius: 12px;
+  padding: 8px 16px;
+}
+.statistics-change {
+  padding: 10px 0 0;
+}
+.statistics-change p {
+  margin: 0;
+  font-size: var(--mui-font-13);
+}
+.statistics-change .statistics-change-date {
+  color: var(--muted);
+  font-size: var(--mui-font-12);
+  margin: 0 0 6px;
+}
 
-.statistics-rule { height: 1px; background: var(--mui-divider); }
-.statistics-change .statistics-rule { margin: 10px 0 0; }
+.statistics-rule {
+  height: 1px;
+  background: var(--mui-divider);
+}
+.statistics-change .statistics-rule {
+  margin: 10px 0 0;
+}
 
-.measurement-legend-row { display: flex; gap: 8px; padding: 8px 0 0; }
-.measurement-toggle { padding: 6px 8px; background: var(--mui-field); border-radius: 8px; }
-.measurement-toggle-content { display: flex; gap: 8px; align-items: center; }
-.measurement-toggle-content p { margin: 0; font-size: var(--mui-font-12); }
+.measurement-legend-row {
+  display: flex;
+  gap: 8px;
+  padding: 8px 0 0;
+}
+.measurement-toggle {
+  padding: 6px 8px;
+  background: var(--mui-field);
+  border-radius: 8px;
+}
+.measurement-toggle-content {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.measurement-toggle-content p {
+  margin: 0;
+  font-size: var(--mui-font-12);
+}

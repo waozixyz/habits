@@ -10,7 +10,7 @@ Run from the Ziran checkout:
 ```sh
 npm run check:habits
 ./run-habits.sh
-sh apps/habits/android/build.sh build
+sh apps/waozi/habits/android/build.sh build
 ```
 
 For Android installation, resolve the device through the device registry first,

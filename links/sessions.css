@@ -1,16 +1,71 @@
-.linked-group { margin:12px 0; padding:16px; border:1px solid var(--mui-divider); border-radius:14px; background:var(--card); }
-.linked-group h2 { margin:0 0 8px; font-size: var(--mui-font-18); }
-.linked-session + .linked-session { border-top:1px solid var(--mui-divider); margin-top:12px; padding-top:12px; }
-.session-heading,.session-round,.round-actions,.round-editor { display:flex; align-items:center; gap:8px; }
-.session-heading p,.session-round p { margin:0; }
-.session-summary,.round-value { flex-grow:1; }
-.session-heading .icon-button,.round-actions .icon-button { flex-shrink:0; }
-.session-details { margin:0 0 12px; }
-.session-round { min-height:48px; flex-wrap:wrap; }
-.round-label { min-width:64px; }
-.round-editor { flex-grow:1; flex-wrap:wrap; }
-.round-editor input { width:64px; flex-grow:0; }
-.round-error { width:100%; color:var(--mui-error-main); }
-.practice-choice { display:flex; align-items:center; gap:12px; min-height:44px; }
-.linked-practices button,#practices-done { width:100%; }
-#practices-done { margin-top:12px; }
+.linked-group {
+  margin: 12px 0;
+  padding: 16px;
+  border: 1px solid var(--mui-divider);
+  border-radius: 14px;
+  background: var(--card);
+}
+.linked-group h2 {
+  margin: 0 0 8px;
+  font-size: var(--mui-font-18);
+}
+.linked-session + .linked-session {
+  border-top: 1px solid var(--mui-divider);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.session-heading,
+.session-round,
+.round-actions,
+.round-editor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.session-heading p,
+.session-round p {
+  margin: 0;
+}
+.session-summary,
+.round-value {
+  flex-grow: 1;
+}
+.session-heading .icon-button,
+.round-actions .icon-button {
+  flex-shrink: 0;
+}
+.session-details {
+  margin: 0 0 12px;
+}
+.session-round {
+  min-height: 48px;
+  flex-wrap: wrap;
+}
+.round-label {
+  min-width: 64px;
+}
+.round-editor {
+  flex-grow: 1;
+  flex-wrap: wrap;
+}
+.round-editor input {
+  width: 64px;
+  flex-grow: 0;
+}
+.round-error {
+  width: 100%;
+  color: var(--mui-error-main);
+}
+.practice-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+.linked-practices button,
+#practices-done {
+  width: 100%;
+}
+#practices-done {
+  margin-top: 12px;
+}

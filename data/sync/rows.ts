@@ -1,7 +1,7 @@
 import { parseJson } from "ziran";
-import { copyObject } from "../../../../modules/json/json";
-import type { Outbox } from "../../../../modules/sync/outbox";
-import type { RemoteWrite } from "../../../../modules/sync/inbox";
+import { copyObject } from "../../../../../modules/json/json";
+import type { Outbox } from "../../../../../modules/sync/outbox";
+import type { RemoteWrite } from "../../../../../modules/sync/inbox";
 import { indexRows } from "../merge";
 import { validate } from "../wire";
 import type { Records } from "../records";
@@ -11,65 +11,158 @@ import { number, text } from "./values";
 import { encodeQuestions, decodeQuestions } from "./choices";
 import { encodeSchedules, decodeSchedules } from "./schedules";
 
-export function applyRows(before:Records, outbox:Outbox, incoming:RemoteWrite[], habits:boolean): Records | undefined {
-  const records = copyObject(before) as Records, positions:Record<string,number>[] = [], pending:Record<string,boolean> = {};
-  for (let i=0;i<outbox.writes.length;i++) pending[copyKey(outbox.writes[i].collection,outbox.writes[i].id)] = true;
-  for (let i=0;i<groups.length;i++) {
-    const source = before[groups[i]] as Record<string,unknown>[], rows:Record<string,unknown>[] = [];
-    for (let j=0;j<source.length;j++) rows.push(source[j]);
-    records[groups[i]] = rows;positions.push(indexRows(rows,groups[i]));
+export function applyRows(
+  before: Records,
+  outbox: Outbox,
+  incoming: RemoteWrite[],
+  habits: boolean
+): Records | undefined {
+  const records = copyObject(before) as Records,
+    positions: Record<string, number>[] = [],
+    pending: Record<string, boolean> = {};
+  for (let i = 0; i < outbox.writes.length; i++) {
+    pending[copyKey(outbox.writes[i].collection, outbox.writes[i].id)] = true;
   }
-  for (let i=0;i<incoming.length;i++) {
-    const remote = incoming[i], index = collectionIndex(remote.collection);
-    if (index < 0 || habits !== (index === 0 && remote.deleted_at === 0)) continue;
-    const rows = records[groups[index]] as Record<string,unknown>[], at = positions[index]["$"+remote.id], previous = at === undefined ? {} : rows[at];
+  for (let i = 0; i < groups.length; i++) {
+    const source = before[groups[i]] as Record<string, unknown>[],
+      rows: Record<string, unknown>[] = [];
+    for (let j = 0; j < source.length; j++) {
+      rows.push(source[j]);
+    }
+    records[groups[i]] = rows;
+    positions.push(indexRows(rows, groups[i]));
+  }
+  for (let i = 0; i < incoming.length; i++) {
+    const remote = incoming[i],
+      index = collectionIndex(remote.collection);
+    if (index < 0 || habits !== (index === 0 && remote.deleted_at === 0)) {
+      continue;
+    }
+    const rows = records[groups[index]] as Record<string, unknown>[],
+      at = positions[index]["$" + remote.id],
+      previous = at === undefined ? {} : rows[at];
     if (remote.deleted_at > 0) {
-      const updated = Math.floor(remote.updated_at/1000);
-      if (index !== 1 && at !== undefined && previous.deleted_at === 0 && (previous.updated_at as number) <= updated) {
-        const row = copyObject(previous);row.deleted_at = remote.deleted_at;row.updated_at = updated;rows[at] = row;
+      const updated = Math.floor(remote.updated_at / 1000);
+      if (
+        index !== 1 &&
+        at !== undefined &&
+        previous.deleted_at === 0 &&
+        (previous.updated_at as number) <= updated
+      ) {
+        const row = copyObject(previous);
+        row.deleted_at = remote.deleted_at;
+        row.updated_at = updated;
+        rows[at] = row;
       }
       continue;
     }
-    const wire = parseJson(remote.document).value as Record<string,unknown>;
-    if (index === 5 && (number(wire.kind,1) < 1 || number(wire.kind,1) > 3)) continue;
-    if ((index === 1 && number(wire.local_date,0) <= 0) || (index !== 0 && index !== 4 && index !== 5 && text(wire.habit_id,"") === "")) continue;
-    const row = decodeRow(wire,index,previous);
-    if (row === undefined || !validate(row,schemas[index])) return undefined;
-    if (at !== undefined && ((row.updated_at as number) < (previous.updated_at as number) ||
-        row.updated_at === previous.updated_at && (index === 3 || pending[copyKey(collections[index],remote.id)]))) continue;
-    if (at === undefined) { positions[index]["$"+remote.id] = rows.length;rows.push(row); }
-    else rows[at] = row;
+    const wire = parseJson(remote.document).value as Record<string, unknown>;
+    if (index === 5 && (number(wire.kind, 1) < 1 || number(wire.kind, 1) > 3)) {
+      continue;
+    }
+    if (
+      (index === 1 && number(wire.local_date, 0) <= 0) ||
+      (index !== 0 && index !== 4 && index !== 5 && text(wire.habit_id, "") === "")
+    ) {
+      continue;
+    }
+    const row = decodeRow(wire, index, previous);
+    if (row === undefined || !validate(row, schemas[index])) {
+      return undefined;
+    }
+    if (
+      at !== undefined &&
+      ((row.updated_at as number) < (previous.updated_at as number) ||
+        (row.updated_at === previous.updated_at &&
+          (index === 3 || pending[copyKey(collections[index], remote.id)])))
+    ) {
+      continue;
+    }
+    if (at === undefined) {
+      positions[index]["$" + remote.id] = rows.length;
+      rows.push(row);
+    } else {
+      rows[at] = row;
+    }
   }
   return records;
 }
 // First-download field repair and the earliest coin start date are independent
 // of timestamp conflicts in the original account implementation.
-export function habitFields(before:Records, incoming:Record<string,unknown>[], refill:boolean, today:number): Records {
-  if (!incoming.length) return before;
-  const records = copyObject(before) as Records, rows = [], positions = indexRows(before.habits,"habits");
-  for (let i=0;i<before.habits.length;i++) rows.push(before.habits[i]);
+export function habitFields(
+  before: Records,
+  incoming: Record<string, unknown>[],
+  refill: boolean,
+  today: number
+): Records {
+  if (!incoming.length) {
+    return before;
+  }
+  const records = copyObject(before) as Records,
+    rows = [],
+    positions = indexRows(before.habits, "habits");
+  for (let i = 0; i < before.habits.length; i++) {
+    rows.push(before.habits[i]);
+  }
   records.habits = rows;
-  for (let i=0;i<incoming.length;i++) {
-    const wire = incoming[i], at = positions["$"+String(wire.id)];if (at === undefined) continue;
-    const previous = rows[at], row = copyObject(previous) as Records["habits"][number], start = number(wire.coins_from,0);
-    if (start > 0 && (row.coins_from === 0 || start < row.coins_from)) row.coins_from = start;
-    if (refill && row.deleted_at === 0 && number(wire.deleted_at,0) === 0) {
-      if (row.icon === 0) row.icon = number(wire.icon,0);
-      if (row.weekdays === 0) row.weekdays = number(wire.weekdays,0);
-      if (row.reminder_hour < 0) row.reminder_hour = number(wire.reminder_hour,-1);
-      if (row.difficulty === 0) row.difficulty = number(wire.difficulty,0);
-      const schedule = typeof row.schedule_text === "string" ? row.schedule_text : encodeSchedules(row.schedules);
-      const questions = typeof row.questions_text === "string" ? row.questions_text : encodeQuestions(row.questions);
-      if (schedule === "") { row.schedule_text = text(wire.schedule,"");row.schedules = decodeSchedules(row.schedule_text as string); }
-      if (questions === "") { row.questions_text = text(wire.questions,"");row.questions = decodeQuestions(row.questions_text as string); }
-      if (!row.span && number(wire.span,0) !== 0) {
-        row.span = true;row.span_goal = {kind:number(wire.span_goal,0),low:number(wire.span_low,0),high:number(wire.span_high,0)};
+  for (let i = 0; i < incoming.length; i++) {
+    const wire = incoming[i],
+      at = positions["$" + String(wire.id)];
+    if (at === undefined) {
+      continue;
+    }
+    const previous = rows[at],
+      row = copyObject(previous) as Records["habits"][number],
+      start = number(wire.coins_from, 0);
+    if (start > 0 && (row.coins_from === 0 || start < row.coins_from)) {
+      row.coins_from = start;
+    }
+    if (refill && row.deleted_at === 0 && number(wire.deleted_at, 0) === 0) {
+      if (row.icon === 0) {
+        row.icon = number(wire.icon, 0);
+      }
+      if (row.weekdays === 0) {
+        row.weekdays = number(wire.weekdays, 0);
+      }
+      if (row.reminder_hour < 0) {
+        row.reminder_hour = number(wire.reminder_hour, -1);
+      }
+      if (row.difficulty === 0) {
+        row.difficulty = number(wire.difficulty, 0);
+      }
+      const schedule =
+        typeof row.schedule_text === "string"
+          ? row.schedule_text
+          : encodeSchedules(row.schedules);
+      const questions =
+        typeof row.questions_text === "string"
+          ? row.questions_text
+          : encodeQuestions(row.questions);
+      if (schedule === "") {
+        row.schedule_text = text(wire.schedule, "");
+        row.schedules = decodeSchedules(row.schedule_text as string);
+      }
+      if (questions === "") {
+        row.questions_text = text(wire.questions, "");
+        row.questions = decodeQuestions(row.questions_text as string);
+      }
+      if (!row.span && number(wire.span, 0) !== 0) {
+        row.span = true;
+        row.span_goal = {
+          kind: number(wire.span_goal, 0),
+          low: number(wire.span_low, 0),
+          high: number(wire.span_high, 0)
+        };
       }
     }
     rows[at] = row;
   }
-  for (let i=0;i<rows.length;i++) if (rows[i].coins_from === 0) {
-    const row = copyObject(rows[i]) as Records["habits"][number];row.coins_from = today;rows[i] = row;
+  for (let i = 0; i < rows.length; i++) {
+    if (rows[i].coins_from === 0) {
+      const row = copyObject(rows[i]) as Records["habits"][number];
+      row.coins_from = today;
+      rows[i] = row;
+    }
   }
   return records;
 }

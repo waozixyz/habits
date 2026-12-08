@@ -1,8 +1,8 @@
-import { accountDocuments } from "../../../modules/storage/accounts";
-import type { AccountScope } from "../../../modules/storage/accounts";
-import type { DocumentStorage } from "../../../modules/storage/documents";
-import { acknowledge as acknowledgeWrites } from "../../../modules/sync/outbox";
-import { copyObject } from "../../../modules/json/json";
+import { accountDocuments } from "../../../../modules/storage/accounts";
+import type { AccountScope } from "../../../../modules/storage/accounts";
+import type { DocumentStorage } from "../../../../modules/storage/documents";
+import { acknowledge as acknowledgeWrites } from "../../../../modules/sync/outbox";
+import { copyObject } from "../../../../modules/json/json";
 import { documentName, load, prepareDocument } from "./document";
 import type { Document, Snapshot } from "./document";
 import { createStore } from "./store";
@@ -16,37 +16,70 @@ import type { Upload } from "./sync/uploads";
 import { validAccountDocument, outbox, copies, prepareRows } from "./sync/state";
 import { createExchange } from "./sync/exchange";
 
-function prepareAccountDocument(before:Snapshot, change:Commit, revision:string): Document | undefined {
-  const prepared = prepareRows(change.records);if (prepared === undefined) return undefined;
-  const records = orderRecords(mergeRecords(before.records,prepared,revision,Math.floor(Date.now()/1000)));
-  const next = prepareDocument(before.document,records,change.id);
-  if (next === undefined) return undefined;
-  const queued = queueChanges(outbox(before.document),records,change.records);
-  if (queued === undefined) return undefined;
+function prepareAccountDocument(
+  before: Snapshot,
+  change: Commit,
+  revision: string
+): Document | undefined {
+  const prepared = prepareRows(change.records);
+  if (prepared === undefined) {
+    return undefined;
+  }
+  const records = orderRecords(
+    mergeRecords(before.records, prepared, revision, Math.floor(Date.now() / 1000))
+  );
+  const next = prepareDocument(before.document, records, change.id);
+  if (next === undefined) {
+    return undefined;
+  }
+  const queued = queueChanges(outbox(before.document), records, change.records);
+  if (queued === undefined) {
+    return undefined;
+  }
   next.outbox = queued;
   return next;
 }
 // A store captures one owner/server pair. Account switching creates another
 // store; it never renames, imports or writes the standalone guest document.
-export function createAccountStore(storage:DocumentStorage, scope:AccountScope) {
-  const scoped = accountDocuments(storage,scope), store = createStore(scoped,prepareAccountDocument,validAccountDocument);
-  function uploads(limit:number): {status:Status; writes:Upload[]} {
-    if (Math.floor(limit) !== limit || limit < 0 || limit > 9007199254740991) return {status:"invalid",writes:[]};
-    const before = load(scoped,validAccountDocument);
-    if (before.status !== "ok") return {status:before.status,writes:[]};
-    const writes = selectUploads(outbox(before.document),copies(before.document),limit);
-    return writes === undefined ? {status:"failed",writes:[]} : {status:"ok",writes};
+export function createAccountStore(storage: DocumentStorage, scope: AccountScope) {
+  const scoped = accountDocuments(storage, scope),
+    store = createStore(scoped, prepareAccountDocument, validAccountDocument);
+  function uploads(limit: number): { status: Status; writes: Upload[] } {
+    if (Math.floor(limit) !== limit || limit < 0 || limit > 9007199254740991) {
+      return { status: "invalid", writes: [] };
+    }
+    const before = load(scoped, validAccountDocument);
+    if (before.status !== "ok") {
+      return { status: before.status, writes: [] };
+    }
+    const writes = selectUploads(
+      outbox(before.document),
+      copies(before.document),
+      limit
+    );
+    return writes === undefined
+      ? { status: "failed", writes: [] }
+      : { status: "ok", writes };
   }
-  function acknowledge(sequences:number[]): Status {
-    const before = load(scoped,validAccountDocument);
-    if (before.status !== "ok") return before.status;
-    const pending = outbox(before.document), queued = acknowledgeWrites(pending,sequences);
-    if (queued === undefined) return "invalid";
-    if (queued === pending) return "ok";
+  function acknowledge(sequences: number[]): Status {
+    const before = load(scoped, validAccountDocument);
+    if (before.status !== "ok") {
+      return before.status;
+    }
+    const pending = outbox(before.document),
+      queued = acknowledgeWrites(pending, sequences);
+    if (queued === undefined) {
+      return "invalid";
+    }
+    if (queued === pending) {
+      return "ok";
+    }
     const next = copyObject(before.document) as Document;
     next.outbox = queued;
-    return scoped.write(documentName,JSON.stringify(next)) ? "ok" : "failed";
+    return scoped.write(documentName, JSON.stringify(next)) ? "ok" : "failed";
   }
-  function startSync() { return createExchange(scoped); }
-  return {read:store.read,commit:store.commit,uploads,acknowledge,startSync};
+  function startSync() {
+    return createExchange(scoped);
+  }
+  return { read: store.read, commit: store.commit, uploads, acknowledge, startSync };
 }
