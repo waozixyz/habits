@@ -13,6 +13,8 @@ import {ReorderPreview} from "./list/reorder-view";
 import { Overview } from "./screens/overview";
 import { HabitDetails } from "./screens/habit-details";
 import { Editor } from "./screens/editor";
+import {EntryDialog} from "./day/entry-dialog";
+import {CountDialog} from "./day/count-dialog";
 import { Day } from "./screens/day";
 import { Shop } from "./screens/shop";
 import { PurchaseStatistics } from "./screens/purchase-statistics";
@@ -39,7 +41,7 @@ export function App() {
     </nav>
     <p role="alert" when={readStatus.value!=="ok"}>{t(state.locale.value,"start_failed")}</p>
     <p role="alert" when={writeStatus.value!=="ok"}>{t(state.locale.value,"results_write_failed")}</p>
-    <Overview/><HabitDetails/><Editor/><Day/><Shop/><PurchaseStatistics/><Statistics/><Guide/><Profile/><ReorderPreview/>
+    <Overview/><HabitDetails/><Editor/><Day/><Shop/><PurchaseStatistics/><Statistics/><Guide/><Profile/><ReorderPreview/><EntryDialog/><CountDialog/>
   </main>;
 }
 

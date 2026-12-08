@@ -1,0 +1,14 @@
+.entry-answers { margin:16px 0; }
+.entry-answer { margin:0 0 16px; }
+.entry-answer label { display:block; margin:0 0 6px; }
+.entry-answer .field { width:100%; }
+.entry-controls { display:flex; align-items:center; gap:8px; }
+.entry-controls button { flex-grow:1; }
+.entry-controls input { flex-shrink:1; }
+.entry-actions { flex-wrap:wrap; margin-top:16px; }
+.entry-muted { color:var(--muted); }
+#count-dialog .day-count { font-size:48px; font-weight:700; text-align:center; margin:12px 0; }
+.count-actions { margin:12px 0; }
+.count-actions button { height:56px; font-size:24px; }
+#count-entries,#count-sessions,#count-done { width:100%; margin-top:12px; }
+.entry-value { font-weight:700; }

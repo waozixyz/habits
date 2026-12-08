@@ -34,7 +34,7 @@ semantics, ten languages, public host endpoints and account isolation.
 | Habit list | Calendar/weekly views, history paging, reorder, resize columns, deactivate/reactivate, planned/completed/running marks | Responsive four-to-seven-day overview, badges, expansion and conditional inactive section; saved pointer/keyboard name-column resize; monthly history calendar, daily history loading in original 31-day increments up to 36,500 days, dated schedules, recorded/running marks and pause/resume; captured mouse/pen reorder, touch hold-to-reorder and early-motion scrolling, edge autoscroll, inactive-area deactivation/reactivation and Alt+Arrow reordering |
 | Habit editor | Description, colors/icons, difficulty/custom coins, counter targets, reminders, deactivation and deletion | Modular editor, original 12-color/84-icon pickers with responsive expansion, four difficulty choices, custom rates, mutually exclusive counter/span tracking, target stepping, reminder setting and confirmed deletion; native/browser dropdowns for recurrence, month mode, answer type, goal and reminder; notifications and fixed footer pending |
 | Schedules | Daily/weekly/monthly/yearly/formula/none, every-N, month days, last day, nth weekday, schedule history | Recurrence/formula module, normalization and dated history; all six modes have editor controls |
-| Questions and entries | Text/number/time/yes-no answers, goals, multiple entries, timed spans, editing/deletion, linked sessions and rounds | Original type-specific goal choices/defaults, clock/duration bounds and span start/end question roles; local entries/spans with editing/deletion; original pickers and linked sessions/rounds pending |
+| Questions and entries | Text/number/time/yes-no answers, goals, multiple entries, timed spans, editing/deletion, linked sessions and rounds | Original type-specific goal choices/defaults, clock/duration bounds and span start/end question roles; separate entry/count dialogs, bounded text/number fields, clearable yes/no answers, shared clock pickers, Save/Skip/Cancel, timestamp-preserving editing, deletion and automatic running spans; smooth picker motion, fixed dialog footer and linked sessions/rounds pending |
 | Statistics | Streaks, planned completion, trends, answer metrics, hourly activity, global summaries | Separate global/per-habit screens with current/best streaks, last-30-day totals, hourly and weekday distributions, span/answer figures, recent text answers and change history; daily completion lines, grouped numeric/duration bars, clock scatter plots and historical target bands; selectable global counter, duration and numeric/time trends with saved series visibility; hover labels and linked-session metrics pending |
 | Rewards | Full reward management/icons, borrow limit, half-coin accounting, daily claim, purchase history/statistics | Modular reward editor with all 89 original icons, original name/price/count limits, step controls, historical half-coin accounting, daily claim, ten latest earned/spent activities, separate global/per-reward purchase statistics and a shared native/browser purchase dialog; remaining visual parity pending |
 | Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Local profile, identity and picture editing use `../entity`; optional owner/server-scoped store, durable outbox, original six-collection encoding and encryption, complete-download staging and atomic incoming reconciliation implemented; login, authenticated transport, database migration and links pending |
@@ -190,3 +190,15 @@ meditation, reading, walking, drinking water and stretching in the selected
 language; existing profiles retain their habits without adding starters.
 The existing document callback provides atomic replacement, not a cross-process
 compare-and-swap transaction; concurrent writers to one document remain open work.
+
+
+`day/` separates draft state, answer validation, persistence actions, clock-field
+bindings, answer rows, entry lists and entry/count dialogs. Cancelling discards
+the draft; editing does not add another entry or increment a counter. Storage
+failures keep the draft open with an error inside the dialog, allowing retry. A new
+today span starts immediately with no answer records; opening it exposes its
+clock-role labels and leaves the end empty until explicitly chosen. Entry and
+day changes persist in one commit. Text answers retain the original 255-byte
+UTF-8 limit; number answers accept up to nine ASCII digits. Clock interaction
+state is retained by field ID across dynamic row refreshes and reset for each
+opened entry. UI imports stay outside headless draft and persistence modules.

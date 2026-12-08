@@ -1,20 +1,15 @@
-import {spanRole as questionSpanRole} from "../habit/questions";
-import { signal } from "ziran";
+import {entry,entryStart,entryEnd,entryError,emptyEntry,resetTimeFields} from "./state";
+import {spanRole} from "./answers";
 import { model,commit,patch,newId } from "../data/client";
 import { state } from "../state";
-import { selected,day,count,complete } from "../habit/selectors";
+import { selected,day,count } from "../habit/selectors";
 import { now,localMinute,today,clockText,clockMinute,fromLocalMinute } from "../../../modules/time/time";
 import { calendarDate,dayOrdinal } from "../../../modules/time/calendar";
 import { copyObject } from "../../../modules/json/json";
 import type { EntryRecord,Answer,DayRecord } from "../data/records";
 import { dayComplete } from "../habit/completion";
 
-function emptyEntry(): EntryRecord {
-  return {id:"",habit_id:"",local_date:today(),started_at:0,ended_at:0,start_minute:0,answers:[],updated_at:0,deleted_at:0};
-}
-export const entry=signal(emptyEntry());
-export const entryStart=signal(""),entryEnd=signal(""),entryError=signal(false);
-let openedMinute=0;
+let openedMinute=0,originalMinute=0,openedToday=false;
 export function entries(): EntryRecord[] {
   const result:EntryRecord[]=[];
   for (let i=0;i<model.value.entries.length;i++) {
@@ -28,6 +23,7 @@ export function entries(): EntryRecord[] {
   return result;
 }
 export function openEntry(id:string) {
+  resetTimeFields();
   let draft=emptyEntry();
   for (let i=0;i<model.value.entries.length;i++) if (model.value.entries[i].id===id) draft=JSON.parse(JSON.stringify(model.value.entries[i])) as EntryRecord;
   if (!id) {
@@ -52,14 +48,7 @@ export function openEntry(id:string) {
     }
   }
   openedMinute=clockMinute(entryStart.value);
-}
-function spanRole(index:number): number {
-  return questionSpanRole(entry.value.answers,selected().span,index);
-}
-export function answerValue(index:number): string {return spanRole(index)===1 ? entryStart.value : spanRole(index)===2 ? entryEnd.value : entry.value.answers[index].value;}
-export function setAnswer(index:number,value:string) {
-  if (spanRole(index)===1) entryStart.value=value;else if (spanRole(index)===2) entryEnd.value=value;
-  else entry.value.answers[index].value=value;
+  originalMinute=(draft.start_minute || localMinute(draft.started_at))-1;openedToday=draft.local_date===today();
 }
 export function commitEntry(value:EntryRecord,step:number): boolean {
   const rows=patch(),habit=selected(),row=copyObject(day(value.habit_id,value.local_date)) as DayRecord;
@@ -78,23 +67,38 @@ export function commitEntry(value:EntryRecord,step:number): boolean {
   if (!dayComplete(row.count,row.session_count,row.completed ? 1 : 0,habit.counter_enabled ? habit.counter_target : -1)) row.completion_minute=0;
   rows.entries.push(value);rows.days.push(row);return commit(rows);
 }
-export function saveEntry(end:boolean): boolean {
-  const row=entry.value;
+export function startSpan():boolean {
+  const row=emptyEntry();row.id=newId("entry");row.habit_id=state.openId.value;row.local_date=state.activeDate.value;
+  row.started_at=now();row.start_minute=localMinute(row.started_at);return commitEntry(row,0);
+}
+function writeEntry(keepAnswers:boolean):boolean {
+  const row=copyObject(entry.value) as EntryRecord,habit=selected();
   const minute=clockMinute(entryStart.value),ended=clockMinute(entryEnd.value);
-  if (minute<0 || entryEnd.value!=="" && ended<0) {entryError.value=true;return false;}
-  if (!state.entryId.value || localMinute(row.started_at)!==minute+1) row.started_at=fromLocalMinute(row.local_date,minute);
-  if (row.started_at!==row.started_at) {entryError.value=true;return false;}
-  if (selected().span) {
-    if (!end) row.ended_at=0;
-    else if (ended>=0) {
-      const date=ended<minute ? calendarDate(dayOrdinal(row.local_date)+1) : row.local_date;
-      if (!row.ended_at || localMinute(row.ended_at)!==ended+1) row.ended_at=fromLocalMinute(date,ended);
-    } else row.ended_at=0;
-    if (row.ended_at!==row.ended_at) {entryError.value=true;return false;}
+  if(minute<0 || habit.span && entryEnd.value!=="" && ended<0) {entryError.value=true;return false;}
+  if(!state.entryId.value || originalMinute!==minute) row.started_at=fromLocalMinute(row.local_date,minute);
+  if(row.started_at!==row.started_at) {entryError.value=true;return false;}
+  if(habit.span) {
+    if(ended<0) row.ended_at=0;
+    else if(!row.ended_at || localMinute(row.ended_at)!==ended+1) {
+      const date=ended<minute?calendarDate(dayOrdinal(row.local_date)+1):row.local_date;
+      row.ended_at=fromLocalMinute(date,ended);
+    }
+    if(row.ended_at!==row.ended_at) {entryError.value=true;return false;}
   } else row.ended_at=row.started_at;
-  if (!state.entryId.value && row.local_date===today() || selected().span && minute!==openedMinute) row.start_minute=minute+1;
-  for (let i=0;i<row.answers.length;i++) if (spanRole(i)===1) row.answers[i].value=entryStart.value;else if (spanRole(i)===2) row.answers[i].value=row.ended_at>0 ? clockText(localMinute(row.ended_at)-1) : "";
-  if (!commitEntry(row,!state.entryId.value && selected().counter_enabled ? 1 : 0)) return false;
+  if(!state.entryId.value && openedToday || habit.span && minute!==openedMinute) row.start_minute=minute+1;
+  if(!keepAnswers) row.answers=[];
+  else for(let i=0;i<row.answers.length;i++) if(row.answers[i].answer_type===3) {
+    const role=spanRole(i);
+    row.answers[i].value=role===1?entryStart.value:role===2?row.ended_at>0?entryEnd.value:"":clockText(clockMinute(row.answers[i].value));
+  }
+  if(!commitEntry(row,!state.entryId.value && habit.counter_enabled?1:0)) {entryError.value=true;return false;}
+  state.dialog.value="";return true;
+}
+export function saveEntry():boolean {return writeEntry(true);}
+export function skipEntry():boolean {return !state.entryId.value && writeEntry(false);}
+export function removeEntry():boolean {
+  if(!state.entryId.value) return false;
+  if(!deleteEntry(state.entryId.value)) {entryError.value=true;return false;}
   state.dialog.value="";return true;
 }
 export function finishEntry(id:string): boolean {

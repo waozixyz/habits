@@ -7,7 +7,7 @@ import type { DayRecord, HabitRecord } from "../data/records";
 import { changesBetween } from "./changes";
 import { earned } from "../shop/wallet";
 import { dayComplete,completionMinute } from "./completion";
-import { entries,entry,openEntry,commitEntry } from "../day/entries";
+import { entries,openEntry,startSpan } from "../day/entries";
 import {reorderedHabits,type ReorderAction} from "./order";
 import { historyDays } from "../history/state";
 
@@ -30,21 +30,20 @@ export function toggleDay(id:string,date:number) {
   const habit=findHabit(id);if (!habit) return;
   if (state.screen.value!=="day") state.dayReturn.value=state.screen.value;
   state.openId.value=id;state.activeDate.value=date;
-  if (habit.counter_enabled) { state.screen.value="day";return; }
+  if (habit.counter_enabled) { state.dialog.value="count";return; }
   if (day(id,date).session_count>0) { state.screen.value="day";return; }
   if (habit.span) {
     for (let i=0;i<model.value.entries.length;i++) {
       const running=model.value.entries[i];
       if (running.habit_id===id && running.deleted_at===0 && running.ended_at===0 && (running.local_date===date || date===today())) {
-        state.activeDate.value=running.local_date;state.screen.value="day";openEntry(running.id);return;
+        state.activeDate.value=running.local_date;openEntry(running.id);return;
       }
     }
     if (entries().length) {state.screen.value="day";return;}
-    state.screen.value="day";openEntry("");
-    if (date===today()) {entry.value.started_at=now();entry.value.start_minute=localMinute(now());if (commitEntry(entry.value,0)) state.dialog.value="";}
+    if (date===today()) startSpan();else openEntry("");
     return;
   }
-  if (habit.questions.length>0) {state.screen.value="day";if (!complete(id,date)) openEntry("");return;}
+  if (habit.questions.length>0) {if(complete(id,date)) state.screen.value="day";else openEntry("");return;}
   const row=copyObject(day(id,date)) as DayRecord;
   row.completed=!complete(id,date);row.count=row.completed ? 1 : 0;row.updated_at=now();commitDay(row);
 }
