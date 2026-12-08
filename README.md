@@ -89,7 +89,7 @@ form when returning to the shop. Reward lists and per-reward statistics use the
 shared virtual list; both pickers use the shared numbered grid. Name limits use
 UTF-8 bytes, preserving the original 63-byte capacity in every locale.
 
-The five original reward WebPs are used directly. `energy-drink.svg` preserves
+The five original reward bitmaps are stored as PNGs with identical decoded pixels. `energy-drink.svg` preserves
 the original stroked path; its 64-pixel PNG is a source asset for the existing
 image host. Desktop vector charts use the optional Ziran Cairo painter; Android uses Canvas. Purchase confirmation
 uses Ziran's shared controlled dialog: it centers over the viewport, isolates

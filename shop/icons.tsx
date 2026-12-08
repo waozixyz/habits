@@ -1,8 +1,8 @@
-import coffee from "../assets/rewards/coffee.webp";
-import tea from "../assets/rewards/bubble-tea.webp";
-import chocolate from "../assets/rewards/chocolate.webp";
-import candle from "../assets/rewards/candle.webp";
-import soda from "../assets/rewards/soda.webp";
+import coffee from "../assets/rewards/coffee.png";
+import tea from "../assets/rewards/bubble-tea.png";
+import chocolate from "../assets/rewards/chocolate.png";
+import candle from "../assets/rewards/candle.png";
+import soda from "../assets/rewards/soda.png";
 import energy from "../assets/rewards/energy-drink.png";
 import { HabitIcon } from "../icons/habit-icon";
 import { state } from "../state";
