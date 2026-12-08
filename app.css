@@ -155,13 +155,14 @@ textarea.field { height: 72px; }
 body { margin: 0; background: var(--bg); }
 main { font-size: 13px; color: var(--fg); }
 .summary { padding: 16px 0 0; }
+.summary-title { margin: 0 0 8px; font-size: 20px; font-weight: 700; }
 .summary-heading { display: flex; align-items: center; gap: 12px; height: 44px; }
 .summary-heading h1 { margin: 0; font-size: 24px; font-weight: 700; }
-.new-habit { height: 42px; padding: 0 20px; border-radius: 99px; border: 0px solid #000000; background: var(--ok); color: #ffffff; font-size: 13px; }
-.icon-button { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0px solid #000000; border-radius: 22px; background: var(--bg); color: var(--fg); }
+.new-habit { min-width: 44px; height: 42px; padding: 0 20px; border-radius: 99px; border: 0px solid #000000; background: var(--ok); color: #ffffff; font-size: 13px; }
+.icon-button { display: flex; align-items: center; justify-content: center; min-width: 44px; width: 44px; height: 44px; padding: 0; border: 0px solid #000000; border-radius: 22px; background: var(--bg); color: var(--fg); }
 .summary-actions { display: flex; align-items: center; gap: 8px; height: 44px; margin: 6px 0 0; }
-.summary-count { margin: 0; font-size: 13px; }
-.shop-balance { height: 44px; padding: 0 8px; font-size: 13px; background: var(--bg); color: var(--fg); border: 0px solid #000000; }
+.summary-count { min-width: 0; margin: 0; font-size: 13px; }
+.shop-balance { min-width: 0; height: 44px; padding: 0 8px; font-size: 13px; background: var(--bg); color: var(--fg); border: 0px solid #000000; }
 .progress-track { width: 44%; height: 6px; background: #e2e2e2; border-radius: 3px; }
 .progress-fill { height: 6px; background: var(--ok); border-radius: 3px; }
 .habit-table { padding: 0 12px; background: var(--card); border: 1px solid #e2e2e2; border-radius: 14px; }
@@ -169,12 +170,12 @@ main { font-size: 13px; color: var(--fg); }
 .table-day { display: flex; align-items: center; justify-content: center; height: 40px; }
 .table-day p { margin: 0; font-size: 12px; }
 .habit-table-row { display: flex; align-items: center; height: 60px; }
-.habit-name { display: flex; align-items: center; gap: 10px; height: 60px; padding: 0; background: var(--card); color: var(--fg); border: 0px solid #000000; }
+.habit-name { min-width: 0; display: flex; align-items: center; gap: 10px; height: 60px; padding: 0; background: var(--card); color: var(--fg); border: 0px solid #000000; }
 .habit-name p { margin: 0; font-size: 13px; }
 .habit-badge { border-radius: 99px; }
 .habit-badge p { margin: 0; }
 .day-column { display: flex; align-items: center; justify-content: center; height: 60px; }
-.day-dot { display: flex; align-items: center; justify-content: center; border-radius: 99px; padding: 0; font-size: 16px; }
+.day-dot { min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; border-radius: 99px; padding: 0; font-size: 16px; }
 .day-dot p { margin: 0; font-size: 16px; }
 .habit-expanded { margin: 4px 0 12px; padding: 12px; border-radius: 12px; background: #f5f5f5; }
 .habit-expanded h2 { margin: 0 0 8px; font-size: 13px; }
@@ -220,7 +221,7 @@ main { font-size: 13px; color: var(--fg); }
 
 .editor-select { width: 160px; }
 
-.column-resize {display:flex;align-items:center;justify-content:center;width:16px;height:40px;padding:0;border:0px solid #000000;border-radius:8px;background:var(--card);cursor:col-resize;flex-shrink:0;touch-action:none;}
+.column-resize {min-width:0;display:flex;align-items:center;justify-content:center;width:16px;height:40px;padding:0;border:0px solid #000000;border-radius:8px;background:var(--card);cursor:col-resize;flex-shrink:0;touch-action:none;}
 .column-resize-line {width:2px;height:24px;background:var(--mui-divider);border-radius:1px;}
 .habit-name,.day-column,.table-day,.icon-button {flex-shrink:0;}
 .language-select { height: 26px; padding: 0 4px; border: 0px solid #000000; }
