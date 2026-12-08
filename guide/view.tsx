@@ -1,4 +1,5 @@
 import { Guide as LumiGuide } from "../../lumi/guide/view";
+import { t as lumiText } from "../../lumi/locale";
 import { filled } from "../../../../modules/text/format";
 import { state } from "../state";
 import { t } from "../locale";
@@ -35,7 +36,7 @@ export function Guide() {
       }
       labels={{
         previous: () => t(state.locale.value, "back_button"),
-        next: () => t(state.locale.value, "next_button"),
+        next: () => lumiText(state.locale.value, "next_button"),
         finish: () => t(state.locale.value, "practice_start_button"),
         close: () => t(state.locale.value, "close_button"),
         progress: (current, total) =>

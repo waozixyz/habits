@@ -1,9 +1,9 @@
 # Habits
 
 Habits is being ported to the new Ziran TypeScript frontend, portable ZX modules
-and native hosts. This folder is an independent Git repository with the original
-Habits history. It is not a Ziran submodule. The original app remains the reference
-for features, behavior, translations and persisted data.
+and native hosts. This independent repository retains the original Habits history
+and is included as a Tao submodule. The original app is the reference for features,
+behavior, translations and persisted data.
 
 Run from the Ziran checkout:
 
