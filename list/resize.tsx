@@ -8,7 +8,13 @@ const dragging=signal(false);
 let startX=0,startWidth=0,owner=-1;
 function width(value:number):number {return Math.max(72,Math.min(320,Math.floor(value+.5)));}
 function begin(event:ClickEvent) {owner=recordOwner.value;startX=event.clientX;startWidth=layout().nameWidth;previewNameWidth.value=startWidth;dragging.value=true;}
-function move(event:ClickEvent) {if(owner!==recordOwner.value) {cancel();return;}if(dragging.value) previewNameWidth.value=width(startWidth+event.clientX-startX);}
+function move(event:ClickEvent):boolean {
+  if(!dragging.value) return false;
+  if(owner!==recordOwner.value) {cancel();return true;}
+  const next=width(startWidth+event.clientX-startX);
+  if(next===previewNameWidth.value) return false;
+  previewNameWidth.value=next;return true;
+}
 function save() {
   if(owner!==recordOwner.value) {cancel();return;}
   if(!dragging.value) return;
