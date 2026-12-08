@@ -25,7 +25,7 @@ import {
 import { restoreView } from "../host/view";
 import { syncStatus } from "../host/client";
 import { restorePreferences } from "../state";
-import { setLinkStore } from "../links/client";
+import { links, linkStatus, setLinkStore } from "../links/client";
 import { acceptsPractice, practiceAccount } from "../links/practice-account";
 import { acceptsDiary, diaryAccount } from "../links/diary-account";
 import { activeLinks } from "../links/standalone";
@@ -55,21 +55,21 @@ export function startStandalone() {
     setLinkStore({});
     syncStatus.value = "unavailable";
   }
-  function select(owner: string, status: string) {
+  function select(owner: string, status: string): boolean {
     if (status !== "ok") {
       if (selected === "invalid") {
-        return;
+        return false;
       }
       stopSync();
       selected = "invalid";
       clearRecordStore("failed");
       restoreView();
-      return;
+      return true;
     }
     const node = profile.value.nodes[profile.value.preferred],
       scope = owner === "" ? "guest" : owner + "\n" + node;
     if (scope === selected && (current === undefined || current())) {
-      return;
+      return false;
     }
     stopSync();
     selected = scope;
@@ -87,7 +87,7 @@ export function startStandalone() {
       ) {
         clearRecordStore("failed");
         restoreView();
-        return;
+        return true;
       }
       const store = createAccountStore(storage, scope);
       const practice = practiceAccount(practiceStorage, scope);
@@ -132,7 +132,7 @@ export function startStandalone() {
       setRecordStore({ read: store.syncedRead, commit: store.commit }, service.request);
       setLinkStore(linked.store);
       restoreView();
-      return;
+      return true;
     }
     setRecordStore(createStore(storage));
     if (
@@ -148,12 +148,27 @@ export function startStandalone() {
       }
     }
     restoreView();
+    return true;
   }
   observeAccounts(select);
   return () => {
-    select(accountOwner.value, accountStatus.value);
-    if (active !== undefined) {
-      active.frame();
+    const selectionChanged = select(accountOwner.value, accountStatus.value);
+    if (active === undefined) {
+      return selectionChanged;
     }
+    const records = model.value;
+    const linked = links.value;
+    const read = readStatus.value;
+    const link = linkStatus.value;
+    const sync = syncStatus.value;
+    active.frame();
+    return (
+      selectionChanged ||
+      records !== model.value ||
+      linked !== links.value ||
+      read !== readStatus.value ||
+      link !== linkStatus.value ||
+      sync !== syncStatus.value
+    );
   };
 }

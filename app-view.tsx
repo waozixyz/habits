@@ -10,8 +10,8 @@ import { state } from "./state";
 import { t } from "./locale";
 import { languageCodes, languageDirections } from "../../../modules/i18n/languages";
 import { balance, claimed, claim, dailyCoins } from "./shop/actions";
-import { today } from "../../../modules/time/time";
-import { readStatus, writeStatus } from "./data/client";
+import { localDate, now, today } from "../../../modules/time/time";
+import { model, readStatus, writeStatus } from "./data/client";
 import { syncStatus } from "./host/client";
 import { initialize } from "./setup";
 import { ReorderPreview } from "./list/reorder-view";
@@ -32,16 +32,46 @@ import { Profile } from "./screens/profile";
 import { LinkNotice } from "./links/notice";
 import { back } from "./navigation/actions";
 
-export function App(props: { frame?: () => void; children?: unknown }) {
+let clock = now();
+let date = localDate(clock);
+
+function clockChanged(): boolean {
+  const current = now();
+  if (current === clock) {
+    return false;
+  }
+  const previous = clock;
+  clock = current;
+  const nextDate = localDate(current);
+  if (date !== nextDate) {
+    date = nextDate;
+    return true;
+  }
+  if (state.screen.value === "purchase-statistics") {
+    // Purchases synced from a device with a faster clock become visible when due.
+    const first = Math.min(previous, current);
+    const last = Math.max(previous, current);
+    const wallet = model.value.wallet;
+    for (let i = 0; i < wallet.length; i++) {
+      const row = wallet[i];
+      if (row.kind === 1 && row.deleted_at === 0 && row.at > first && row.at <= last) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+export function App(props: { frame?: () => boolean; children?: unknown }) {
   initialize();
   return (
     <main
       className={appearance.className() + " habits"}
       onFrame={(time) => {
-        appearance.frame(time);
-        if (props.frame !== undefined) {
-          props.frame();
-        }
+        const themeChanged = appearance.frame(time);
+        const dataChanged = props.frame !== undefined && props.frame();
+        const timeChanged = clockChanged();
+        return themeChanged || dataChanged || timeChanged;
       }}
       id={`screen-${state.screen.value}${state.screen.value === "habit" ? "-" + state.openId.value + "-" + state.habitTab.value : ""}`}
       style={

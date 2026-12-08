@@ -13,8 +13,9 @@ export function App() {
   return (
     <HabitsView
       frame={() => {
-        syncFrame();
+        const changed = syncFrame();
         reminderFrame();
+        return changed;
       }}
     >
       <DiaryDayDialog
