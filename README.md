@@ -323,5 +323,5 @@ fitted text, panel-tap advancement, focus, keyboard controls and anchor reveal.
 Material UI supplies the surfaces, rounded filled/tonal controls and focus style.
 Temporary local browser and controller checks exercise all seven steps, scrim
 transparency, translations, suppression, completion errors and owner changes.
-Full original parity remains in progress; very short viewports still require
-bounded paragraph overflow.
+Long paragraphs scroll within the guide in short viewports, with the heading
+and actions visible. Full original parity remains in progress.
