@@ -29,9 +29,9 @@ import {back} from "./navigation/actions";
 
 export function App() {
   initialize();
-  return <main className="mui habits" id={`screen-${state.screen.value}${state.screen.value==="habit" ? "-"+state.openId.value+"-"+state.habitTab.value : ""}`} style="padding:0 16px 16px" lang={languageCodes[state.locale.value]}
+  return <main className="mui habits" id={`screen-${state.screen.value}${state.screen.value==="habit" ? "-"+state.openId.value+"-"+state.habitTab.value : ""}`} style={state.screen.value==="editor"?"padding:0":"padding:0 16px 16px"} lang={languageCodes[state.locale.value]}
     onKeyDown={event=>event.key==="Escape"?back():false}>
-    <div className="dowrow" when={state.screen.value!=="overview" && state.screen.value!=="statistics"}>
+    <div className="dowrow" when={state.screen.value!=="overview" && state.screen.value!=="statistics" && state.screen.value!=="editor"}>
       <h1 className="title">{t(state.locale.value,"overview_title")}</h1>
       <div className="sp"/>
       <LanguageSelect/>

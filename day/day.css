@@ -1,4 +1,6 @@
 .entry-answers { margin:16px 0; }
+.entry-header { display:flex; align-items:center; gap:8px; }
+.entry-header h2 { flex-grow:1; margin:0; }
 .entry-answer { margin:0 0 16px; }
 .entry-answer label { display:block; margin:0 0 6px; }
 .entry-answer .field { width:100%; }

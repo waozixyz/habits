@@ -157,8 +157,14 @@ main { font-size: 13px; color: var(--fg); }
 .empty-habits { margin: 20px 12px; font-size: 13px; }
 .habit-icon { display: flex; align-items: center; justify-content: center; }
 .habit-icon p { margin: 0; }
-.editor-screen { display: flex; flex-direction: column; align-items: center; }
-.editor-content .title { margin: 16px 0; font-size: 24px; }
+.editor-screen { display:flex; flex-direction:column; }
+.editor-titlebar { display:flex; align-items:center; gap:8px; height:56px; flex-shrink:0; padding:0 16px; }
+.editor-titlebar .title { margin:0; font-size:24px; }
+.editor-body { display:flex; flex-direction:column; align-items:center; min-height:0; flex-grow:1; overflow:auto; }
+.editor-content { flex-shrink:0; }
+.editor-actions { display:flex; flex-direction:column; align-items:center; flex-shrink:0; }
+.editor-divider { height:1px; width:100%; background:var(--mui-divider); flex-shrink:0; }
+.editor-error { height:28px; margin:0; font-size:13px; color:var(--mui-error-main); }
 .editor-content .field-group { margin: 10px 0; }
 .editor-content .form-label { height: 24px; margin: 0 0 4px; color: var(--fg); }
 .editor-content .field { height: 44px; padding: 8px 12px; font-size: 14px; }
@@ -183,7 +189,8 @@ main { font-size: 13px; color: var(--fg); }
 .goal-bound label { flex-grow: 1; font-size: 13px; }
 .goal-bound .field { width: 120px; flex-grow: 0; }
 .add-question { height: 44px; width: 100%; }
-.editor-footer { display: flex; gap: 8px; margin: 16px 0; }
+.editor-footer { display:flex; gap:8px; margin:9px 0 10px; height:44px; }
+.editor-footer .danger { width:104px; flex-shrink:0; }
 .editor-footer .primary { flex-grow: 1; }
 .danger { background: #fbe7e7; color: #b3261e; }
 .editor-confirm-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin-top:16px; }
