@@ -1,148 +1,144 @@
+import { parseJson } from "ziran";
 import { service } from "ziran/host";
+import { isObject } from "../../../../modules/json/json";
+import { calendarDate, dayOrdinal } from "../../../../modules/time/calendar";
+import { fromLocalMinute, now, today } from "../../../../modules/time/time";
+import { model, readStatus, recordOwner } from "../data/client";
+import type { HabitRecord } from "../data/records";
+import { scheduled } from "../habit/schedules";
 import { t } from "../locale";
 import { state } from "../state";
-import { model } from "../data/client";
-import { fromLocalMinute, now, today } from "../../../../modules/time/time";
-import { calendarDate, dayOrdinal } from "../../../../modules/time/calendar";
-import { scheduled } from "../habit/schedules";
-import type { HabitRecord } from "../data/records";
 
 const alarms = service("alarms");
+const prefix = "reminder-";
+const occurrences = 16;
+const scanDays = 3660;
 
-// The host keeps one-shot specifications without recurrence rules, so the
-// recurrence scope stays here: every sync replaces the pending reminders of
-// one habit with its upcoming occurrences inside a bounded horizon. Alarm
-// times are epoch milliseconds, as the Android host consumes them. When the
-// platform cannot schedule, the calls report unavailable and nothing is
-// faked: the habit has no alarm on that platform.
-const HORIZON = 16;
-const SCAN_LIMIT = 3660;
-
-function reminderId(habit: HabitRecord): string {
-  return "reminder-" + habit.id;
+interface Alarm {
+  id: string;
+  at: number;
+  title: string;
+  text: string;
 }
 
-/** Replace the pending reminders of one habit after any record change. */
-export function syncReminder(habit: HabitRecord): void {
-  if (!habit.id) {
-    return;
+function call(request: Record<string, unknown>) {
+  const response = alarms(JSON.stringify(request));
+  if (response === undefined) {
+    return undefined;
   }
-  alarms(JSON.stringify({ op: "cancel", id: reminderId(habit) }));
-  if (
-    habit.deleted_at ||
-    habit.deactivated ||
-    habit.reminder_hour < 0 ||
-    habit.reminder_hour > 23
-  ) {
-    return;
-  }
-  const current = now() * 1000;
-  let date = today(),
-    pending = 0;
-  for (let scanned = 0; scanned < SCAN_LIMIT && pending < HORIZON; scanned++) {
-    const at = fromLocalMinute(date, habit.reminder_hour * 60) * 1000;
-    if (at === at && at > current && scheduled(habit, date)) {
-      alarms(
-        JSON.stringify({
-          op: "schedule",
-          id: reminderId(habit),
-          at,
-          title: t(state.locale.value, "reminder_title"),
-          text: habit.name
-        })
-      );
-      pending++;
-    }
-    date = calendarDate(dayOrdinal(date) + 1);
-  }
+  const parsed = parseJson(response);
+  return parsed.ok && isObject(parsed.value) ? parsed.value : undefined;
 }
 
-// Reminder arming follows the committed records, not individual UI actions:
-// the frame handler re-arms exactly the habits whose reminder-relevant state
-// changed since the last armed revision, so reminders also arm for habits
-// that arrive through account sync and stay armed after edits anywhere.
-let armedRevision: string | undefined;
-let armedIds: string[] = [];
-let armedMarks: string[] = [];
+export function authorizeReminders(): void {
+  call({ op: "authorize" });
+}
 
-function signature(habit: HabitRecord): string {
+function enabled(habit: HabitRecord): boolean {
   return (
-    String(habit.deleted_at) +
-    "|" +
-    String(habit.deactivated ? 1 : 0) +
-    "|" +
-    String(habit.reminder_hour) +
-    "|" +
-    String(habit.weekdays) +
-    "|" +
-    habit.name +
-    "|" +
-    JSON.stringify(habit.schedules)
+    habit.id !== "" &&
+    !habit.deleted_at &&
+    !habit.deactivated &&
+    habit.reminder_hour >= 0 &&
+    habit.reminder_hour <= 23
   );
 }
 
-/** Re-arm reminders for changed habits; runs once per committed revision. */
-export function reminderFrame(): void {
-  const revision = model.value.revision;
-  if (armedRevision === revision) {
-    return;
-  }
-  armedRevision = revision;
-  const rows = model.value.habits,
-    nextIds: string[] = [],
-    nextMarks: string[] = [];
-  for (let i = 0; i < rows.length; i++) {
-    const habit = rows[i],
-      mark = signature(habit);
-    let index = -1;
-    for (let j = 0; j < armedIds.length; j++) {
-      if (armedIds[j] === habit.id) {
-        index = j;
-        break;
+function upcoming(
+  habits: HabitRecord[],
+  current: number,
+  date: number,
+  title: string
+): Alarm[] {
+  const pending: Alarm[] = [];
+  const first = dayOrdinal(date);
+  for (let i = 0; i < habits.length; i++) {
+    const habit = habits[i];
+    let count = 0;
+    for (let day = 0; day < scanDays && count < occurrences; day++) {
+      const occurrence = calendarDate(first + day);
+      if (scheduled(habit, occurrence)) {
+        const at = fromLocalMinute(occurrence, habit.reminder_hour * 60);
+        if (at > current) {
+          pending.push({
+            id: prefix + habit.id,
+            at: at * 1000,
+            title,
+            text: habit.name
+          });
+          count++;
+        }
       }
     }
-    nextIds.push(habit.id);
-    nextMarks.push(mark);
-    if (index >= 0 && armedMarks[index] === mark) {
-      continue;
-    }
-    syncReminder(habit);
   }
-  for (let j = 0; j < armedIds.length; j++) {
-    let kept = false;
-    for (let i = 0; i < nextIds.length; i++) {
-      if (nextIds[i] === armedIds[j]) {
-        kept = true;
-        break;
-      }
-    }
-    if (!kept) {
-      alarms(JSON.stringify({ op: "cancel", id: "reminder-" + armedIds[j] }));
-    }
-  }
-  armedIds = nextIds;
-  armedMarks = nextMarks;
+  return pending;
 }
 
-/** Re-arm exactly the habits of one applied record list, for a caller
-    hook that knows when records changed, such as the data client after a
-    sync. This module touches no sync path itself; the marks are updated so
-    the frame handler does not repeat the work for the same revision. */
-export function resyncReminders(list: HabitRecord[]): void {
-  for (let i = 0; i < list.length; i++) {
-    const habit = list[i];
-    syncReminder(habit);
-    let known = false;
-    for (let j = 0; j < armedIds.length; j++) {
-      if (armedIds[j] === habit.id) {
-        armedMarks[j] = signature(habit);
-        known = true;
-        break;
+let checked = 0;
+let armedScope = -1;
+let applied = "";
+let available = true;
+
+// The Android host confirms the complete set before we mark it applied. The
+// next frame check retries a failed replacement and notices permission changes
+// after the user returns from Android settings.
+export function reminderFrame(): void {
+  const current = now();
+  if (!available || checked === current) {
+    return;
+  }
+  checked = current;
+  const owner = recordOwner.value;
+  const known = readStatus.value === "ok";
+  if (!known && (armedScope < 0 || armedScope === owner)) {
+    return;
+  }
+  const status = call({ op: "status" });
+  if (status === undefined) {
+    available = false;
+    return;
+  }
+  const eligible: HabitRecord[] = [];
+  if (known) {
+    const habits = model.value.habits;
+    for (let i = 0; i < habits.length; i++) {
+      if (enabled(habits[i])) {
+        eligible.push(habits[i]);
       }
     }
-    if (!known) {
-      armedIds.push(habit.id);
-      armedMarks.push(signature(habit));
+  }
+  const ready = status.state === "ready";
+  if (!ready && eligible.length !== 0) {
+    applied = "";
+    if (armedScope === owner || armedScope < 0) {
+      return;
     }
+  }
+  const date = today();
+  const locale = state.locale.value;
+  const key = JSON.stringify([
+    owner,
+    date,
+    status.zone,
+    locale,
+    ready,
+    eligible.map((habit) => [
+      habit.id,
+      habit.reminder_hour,
+      habit.weekdays,
+      habit.name,
+      habit.schedules
+    ])
+  ]);
+  if (key === applied) {
+    return;
+  }
+  const pending = ready
+    ? upcoming(eligible, current, date, t(locale, "reminder_title"))
+    : [];
+  const response = call({ op: "replace", prefix, alarms: pending });
+  if (response !== undefined && response.state === "replaced") {
+    applied = ready || eligible.length === 0 ? key : "";
+    armedScope = owner;
   }
 }

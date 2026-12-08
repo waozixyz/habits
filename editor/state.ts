@@ -1,3 +1,4 @@
+import { authorizeReminders } from "../reminder/reminders";
 import { defaultGoal, goalKinds, spanRole } from "../habit/questions";
 import { signal } from "ziran";
 import { state } from "../state";
@@ -324,6 +325,9 @@ export function save(): boolean {
   if (!commit(rows, draftOwner)) {
     editor.error.value = "results_write_failed";
     return false;
+  }
+  if (value.reminder_hour >= 0 && !value.deactivated) {
+    authorizeReminders();
   }
   overview();
   return true;

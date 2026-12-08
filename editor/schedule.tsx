@@ -4,6 +4,7 @@ import { t } from "../locale";
 import { clockText } from "../../../../modules/time/time";
 import { signedInteger } from "../shop/wallet";
 import { Field } from "../components/field";
+import { authorizeReminders } from "../reminder/reminders";
 
 export function ScheduleEditor() {
   const days = [0, 1, 2, 3, 4, 5, 6],
@@ -158,6 +159,9 @@ export function ScheduleEditor() {
             value={editor.reminder.value}
             onInput={(value) => {
               editor.reminder.value = value;
+              if (value !== "") {
+                authorizeReminders();
+              }
             }}
           >
             <option value="">{t(state.locale.value, "reminder_off")}</option>
