@@ -1,12 +1,20 @@
 import { App as HabitsView, appearance } from "./app-view";
 import { startStandalone } from "./data/standalone";
 import { restoreView } from "./host/view";
+import { reminderFrame } from "./reminder/reminders";
 
-startStandalone();
+const syncFrame = startStandalone();
 restoreView();
 
 export function App() {
-  return <HabitsView />;
+  return (
+    <HabitsView
+      frame={() => {
+        syncFrame();
+        reminderFrame();
+      }}
+    />
+  );
 }
 
 export default (

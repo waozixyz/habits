@@ -12,6 +12,7 @@ import { languageCodes, languageDirections } from "../../../modules/i18n/languag
 import { balance, claimed, claim, dailyCoins } from "./shop/actions";
 import { today } from "../../../modules/time/time";
 import { readStatus, writeStatus } from "./data/client";
+import { syncStatus } from "./host/client";
 import { initialize } from "./setup";
 import { ReorderPreview } from "./list/reorder-view";
 import { Overview } from "./screens/overview";
@@ -31,12 +32,17 @@ import { Profile } from "./screens/profile";
 import { LinkNotice } from "./links/notice";
 import { back } from "./navigation/actions";
 
-export function App() {
+export function App(props: { frame?: () => void }) {
   initialize();
   return (
     <main
       className={appearance.className() + " habits"}
-      onFrame={appearance.frame}
+      onFrame={(time) => {
+        appearance.frame(time);
+        if (props.frame !== undefined) {
+          props.frame();
+        }
+      }}
       id={`screen-${state.screen.value}${state.screen.value === "habit" ? "-" + state.openId.value + "-" + state.habitTab.value : ""}`}
       style={
         appearance.style() +
@@ -101,6 +107,9 @@ export function App() {
       </p>
       <p role="alert" when={writeStatus.value !== "ok"}>
         {t(state.locale.value, "results_write_failed")}
+      </p>
+      <p role="alert" when={syncStatus.value === "failed"}>
+        {t(state.locale.value, "sync_unavailable")}
       </p>
       <Overview />
       <HabitDetails />

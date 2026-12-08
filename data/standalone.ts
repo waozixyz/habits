@@ -1,40 +1,103 @@
 import { documents } from "../../../../modules/storage/documents";
 import { startStandaloneAccounts } from "../../entity/account/standalone";
-import { observeAccounts } from "../../entity/account/state";
+import {
+  accountOwner,
+  accountSession,
+  accountStatus,
+  observeAccounts
+} from "../../entity/account/state";
 import { profile } from "../../entity/profile/state";
 import { createStore } from "./store";
 import { createAccountStore } from "./account";
+import { accountSync } from "./sync/network";
+import type { AccountSync } from "./sync/network";
 import { prototypeRecords } from "./migrate";
 import {
   setRecordStore,
   clearRecordStore,
   model,
+  refreshRecords,
   readStatus,
   writeStatus,
   commit
 } from "./client";
 import { restoreView } from "../host/view";
+import { syncStatus } from "../host/client";
+import { restorePreferences } from "../state";
 
 export function startStandalone() {
-  const storage = documents("habits");
+  const storage = documents("habits"),
+    identity = documents("entity");
   let selected = "";
+  let active: AccountSync | undefined;
+  let current: (() => boolean) | undefined;
   startStandaloneAccounts();
-  observeAccounts((owner, status) => {
+  function stopSync() {
+    if (active !== undefined) {
+      active.stop();
+    }
+    active = undefined;
+    current = undefined;
+    syncStatus.value = "unavailable";
+  }
+  function select(owner: string, status: string) {
     if (status !== "ok") {
-      selected = "";
+      if (selected === "invalid") {
+        return;
+      }
+      stopSync();
+      selected = "invalid";
       clearRecordStore("failed");
       restoreView();
       return;
     }
     const node = profile.value.nodes[profile.value.preferred],
       scope = owner === "" ? "guest" : owner + "\n" + node;
-    if (scope === selected) {
+    if (scope === selected && (current === undefined || current())) {
       return;
     }
+    stopSync();
     selected = scope;
-    setRecordStore(
-      owner === "" ? createStore(storage) : createAccountStore(storage, { owner, node })
-    );
+    if (owner !== "") {
+      const store = createAccountStore(storage, { owner, node });
+      const session = accountSession();
+      const saved = session === undefined ? undefined : session.store.read();
+      if (
+        session === undefined ||
+        saved === undefined ||
+        !saved.ok ||
+        saved.keys === undefined ||
+        saved.keys.accountId !== owner
+      ) {
+        clearRecordStore("failed");
+        restoreView();
+        return;
+      }
+      current = session.current;
+      const service = accountSync(
+        node,
+        saved.keys,
+        identity,
+        store,
+        session.current,
+        (failed, refreshed) => {
+          syncStatus.value = failed ? "failed" : "ok";
+          const before = model.value.revision;
+          if (
+            refreshed &&
+            refreshRecords() === "ok" &&
+            model.value.revision !== before
+          ) {
+            restorePreferences();
+          }
+        }
+      );
+      active = service;
+      setRecordStore({ read: store.syncedRead, commit: store.commit }, service.request);
+      restoreView();
+      return;
+    }
+    setRecordStore(createStore(storage));
     if (
       owner === "" &&
       readStatus.value === "ok" &&
@@ -48,5 +111,12 @@ export function startStandalone() {
       }
     }
     restoreView();
-  });
+  }
+  observeAccounts(select);
+  return () => {
+    select(accountOwner.value, accountStatus.value);
+    if (active !== undefined) {
+      active.frame();
+    }
+  };
 }

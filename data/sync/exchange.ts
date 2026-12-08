@@ -25,7 +25,10 @@ export interface Exchange {
   finish: () => Status;
 }
 
-export function createExchange(storage: DocumentStorage): {
+export function createExchange(
+  storage: DocumentStorage,
+  upload = true
+): {
   status: Status;
   exchange: Exchange | undefined;
 } {
@@ -36,7 +39,7 @@ export function createExchange(storage: DocumentStorage): {
   const since = serverVersion(before.document),
     staging = createInbox(since);
   const outgoing =
-    before.document.serverVersion === undefined
+    !upload || before.document.serverVersion === undefined
       ? []
       : selectUploads(outbox(before.document), copies(before.document), 3);
   if (staging === undefined || outgoing === undefined) {
