@@ -1,3 +1,4 @@
+import type { KeyEvent } from "ziran/ui";
 import { Icon } from "../../../../modules/icons/icon";
 
 export function IconButton(props: {
@@ -5,6 +6,7 @@ export function IconButton(props: {
   icon: number;
   label: () => string;
   onClick: () => void;
+  onKeyDown?: (event: KeyEvent) => boolean;
 }) {
   return (
     <button
@@ -13,6 +15,7 @@ export function IconButton(props: {
       aria-label={props.label()}
       title={props.label()}
       onClick={props.onClick}
+      onKeyDown={(event) => (props.onKeyDown ? props.onKeyDown(event) : false)}
     >
       <Icon id={() => props.icon} size={20} label={props.label} />
     </button>

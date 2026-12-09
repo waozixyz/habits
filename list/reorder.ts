@@ -7,6 +7,7 @@ import { habits, findHabit } from "../habit/selectors";
 import { reorderHabit } from "../habit/actions";
 import { openHistory } from "../history/state";
 import { state } from "../state";
+import { retainHabit } from "./window";
 
 export const dropPosition = signal(-1),
   dropInactive = signal(false),
@@ -118,6 +119,7 @@ export function beginReorder(id: string, event: PointerEvent) {
   if (!box) {
     return;
   }
+  retainHabit(id);
   grabX = event.clientX - box.x;
   grabY = event.clientY - box.y;
   previewWidth.value = box.width;
@@ -154,6 +156,7 @@ export function reorderKey(id: string, event: KeyEvent): boolean {
   if (!event.altKey || (event.key !== "ArrowUp" && event.key !== "ArrowDown")) {
     return false;
   }
+  retainHabit(id);
   const at = activePosition(id);
   if (at < 0) {
     return false;

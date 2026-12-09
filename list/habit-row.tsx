@@ -6,7 +6,6 @@ import { Icon } from "../../../../modules/icons/icon";
 import { count, complete, ago, total30 } from "../habit/selectors";
 import { secondaryPress, toggleDay } from "../habit/actions";
 import { openHistory } from "../history/state";
-import { planned } from "../habit/schedules";
 import { editHabit } from "../editor/state";
 import { layout } from "./layout";
 import { habitColor, ink, dayLabel } from "./presentation";
@@ -15,6 +14,7 @@ import { drag, beginReorder, reorderKey } from "./reorder";
 import { IconButton } from "../components/icon-button";
 import { shownIcon } from "../links/rules";
 import { guideExpanded } from "../guide/state";
+import { hasDay, retainHabit, rowTab } from "./window";
 
 export function HabitBadge(props: { habit: () => HabitRecord; size?: number }) {
   return (
@@ -35,14 +35,6 @@ export function HabitBadge(props: { habit: () => HabitRecord; size?: number }) {
   );
 }
 
-function shown(habit: HabitRecord, offset: number): boolean {
-  return (
-    planned(habit, ago(offset)) ||
-    count(habit.id, ago(offset)) > 0 ||
-    complete(habit.id, ago(offset))
-  );
-}
-
 export function HabitRow(props: { habit: () => HabitRecord }) {
   const offsets = [0, 1, 2, 3, 4, 5, 6];
   return (
@@ -59,7 +51,9 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
           onPointerMove={drag.move}
           onPointerUp={drag.release}
           onPointerCancel={drag.cancel}
-          onKeyDown={(event) => reorderKey(props.habit().id, event)}
+          onKeyDown={(event) =>
+            reorderKey(props.habit().id, event) || rowTab(props.habit(), -1, event)
+          }
           onClick={(event) => drag.click(props.habit().id, event)}
         >
           <HabitBadge habit={props.habit} size={34} />
@@ -74,8 +68,9 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
             when={offset < layout().days}
           >
             <button
+              id={`habit-day-${props.habit().id}-${offset}`}
               className="day-dot"
-              when={shown(props.habit(), offset)}
+              when={hasDay(props.habit(), offset)}
               width={Math.min(28, Math.max(18, Math.floor(layout().dayWidth * 0.6)))}
               height={Math.min(28, Math.max(18, Math.floor(layout().dayWidth * 0.6)))}
               bg={
@@ -93,11 +88,16 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
               }
               aria-label={`${props.habit().name}, ${dayLabel(offset)}, ${ago(offset)}`}
               aria-pressed={complete(props.habit().id, ago(offset))}
-              onClick={() => toggleDay(props.habit().id, ago(offset))}
+              onKeyDown={(event) => rowTab(props.habit(), offset, event)}
+              onClick={() => {
+                retainHabit(props.habit().id);
+                toggleDay(props.habit().id, ago(offset));
+              }}
               onContextMenu={(event) => {
                 if (!props.habit().counter_enabled || !secondaryPress(event)) {
                   return false;
                 }
+                retainHabit(props.habit().id);
                 toggleDay(props.habit().id, ago(offset), true);
                 return true;
               }}
@@ -119,7 +119,11 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
           </div>
         ))}
       </div>
-      <div className="habit-expanded" when={guideExpanded(props.habit().id)}>
+      <div
+        id={`habit-expanded-${props.habit().id}`}
+        className="habit-expanded"
+        when={guideExpanded(props.habit().id)}
+      >
         <h2>{props.habit().name}</h2>
         <p when={props.habit().description !== ""}>{props.habit().description}</p>
         <div className="detail-actions">
@@ -142,6 +146,7 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
             icon={106}
             label={() => t(state.locale.value, "statistics_title")}
             onClick={() => openStatistics(props.habit().id)}
+            onKeyDown={(event) => rowTab(props.habit(), "actions", event)}
           />
         </div>
         <p>

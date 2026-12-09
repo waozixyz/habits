@@ -1,7 +1,6 @@
 import { ColumnResize, columnResizeVisible } from "../list/resize";
 import { state } from "../state";
 import { t } from "../locale";
-import { habits } from "../habit/selectors";
 import { Summary } from "../list/summary";
 import { HabitRow, HabitBadge } from "../list/habit-row";
 import {
@@ -14,6 +13,15 @@ import {
 } from "../list/reorder";
 import { dayHeadingMeasurements, layout } from "../list/layout";
 import { dayLabel, inactiveCount } from "../list/presentation";
+import { VirtualList } from "../../../../modules/ui/virtual-list";
+import {
+  activeHabits,
+  inactiveHabits,
+  habitRowHeights,
+  retainedRows,
+  retainHabit,
+  rowTab
+} from "../list/window";
 import { filled } from "../../../../modules/text/format";
 
 export function Overview() {
@@ -44,17 +52,22 @@ export function Overview() {
               </div>
             ))}
           </div>
-          {habits().map((habit) => (
-            <div
-              id={`habit-row-${habit.id}`}
-              className={`habit-item ${drag.moving.value && dropId.value === habit.id ? "habit-drop-target" : ""}`}
-              key={habit.id}
-              when={!habit.deactivated}
-            >
-              <HabitRow habit={() => habit} />
-            </div>
-          ))}
-          <p className="empty-habits" when={habits().length === inactiveCount()}>
+          <VirtualList
+            id="habit-active-rows"
+            count={() => activeHabits().length}
+            rowHeight={habitRowHeights}
+            rowKey={(index) => activeHabits()[index].id}
+            retain={() => retainedRows(false, drag.active.value)}
+            render={(index) => (
+              <div
+                id={`habit-row-${activeHabits()[index].id}`}
+                className={`habit-item ${drag.moving.value && dropId.value === activeHabits()[index].id ? "habit-drop-target" : ""}`}
+              >
+                <HabitRow habit={() => activeHabits()[index]} />
+              </div>
+            )}
+          />
+          <p className="empty-habits" when={activeHabits().length === 0}>
             {t(state.locale.value, "empty_title")}
           </p>
         </div>
@@ -84,23 +97,36 @@ export function Overview() {
           }
         >
           <p className="inactive-hint">{t(state.locale.value, "deactivated_hint")}</p>
-          {habits().map((habit) => (
-            <button
-              id={`inactive-${habit.id}`}
-              className="inactive-row"
-              key={`paused-${habit.id}`}
-              when={habit.deactivated}
-              onPointerDown={(event) => beginReorder(habit.id, event)}
-              onPointerMove={drag.move}
-              onPointerUp={drag.release}
-              onPointerCancel={drag.cancel}
-              onKeyDown={(event) => reorderKey(habit.id, event)}
-              onClick={(event) => drag.click(habit.id, event)}
-            >
-              <HabitBadge habit={() => habit} size={28} />
-              <p>{habit.name}</p>
-            </button>
-          ))}
+          <VirtualList
+            id="habit-inactive-rows"
+            count={() => inactiveHabits().length}
+            rowHeight={52}
+            rowKey={(index) => inactiveHabits()[index].id}
+            retain={() => retainedRows(true, drag.active.value)}
+            render={(index) => (
+              <button
+                id={`inactive-${inactiveHabits()[index].id}`}
+                className="inactive-row"
+                onPointerDown={(event) =>
+                  beginReorder(inactiveHabits()[index].id, event)
+                }
+                onPointerMove={drag.move}
+                onPointerUp={drag.release}
+                onPointerCancel={drag.cancel}
+                onKeyDown={(event) =>
+                  reorderKey(inactiveHabits()[index].id, event) ||
+                  rowTab(inactiveHabits()[index], -1, event)
+                }
+                onClick={(event) => {
+                  retainHabit(inactiveHabits()[index].id);
+                  drag.click(inactiveHabits()[index].id, event);
+                }}
+              >
+                <HabitBadge habit={() => inactiveHabits()[index]} size={28} />
+                <p>{inactiveHabits()[index].name}</p>
+              </button>
+            )}
+          />
         </section>
       </div>
     </section>

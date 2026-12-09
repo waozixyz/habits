@@ -1,6 +1,7 @@
 import { createTour } from "../../lumi/guide/tour";
 import { state, setGuideSeen } from "../state";
-import { readStatus, writeStatus, recordOwner } from "../data/client";
+import { model, readStatus, writeStatus, recordOwner } from "../data/client";
+import type { Records } from "../data/records";
 import { account } from "../host/client";
 import { linkNotice } from "../links/client";
 import { habits } from "../habit/selectors";
@@ -26,22 +27,37 @@ const tour = createTour({
 });
 export const step = tour.index;
 
+let firstSnapshot: Records | undefined;
+let firstId = "";
+
 export function firstHabit(): string {
+  if (firstSnapshot === model.value) {
+    return firstId;
+  }
+  firstSnapshot = model.value;
+  firstId = "";
   const rows = habits();
   for (let i = 0; i < rows.length; i++) {
     if (!rows[i].deactivated) {
-      return rows[i].id;
+      firstId = rows[i].id;
+      break;
     }
   }
-  return "";
+  return firstId;
 }
 
 export const guideVisible = tour.visible;
 
-export function guideExpanded(id: string): boolean {
+export function expandedHabitId(): string {
   return guideVisible()
-    ? step.value >= 3 && id === firstHabit()
-    : state.expandedId.value === id;
+    ? step.value >= 3
+      ? firstHabit()
+      : ""
+    : state.expandedId.value;
+}
+
+export function guideExpanded(id: string): boolean {
+  return id === expandedHabitId();
 }
 
 export const resetGuide = tour.reset,
