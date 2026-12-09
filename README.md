@@ -179,6 +179,12 @@ width. Left/Right adjust by eight pixels (Shift: one); Home/End select the
 states. Version-to-version benchmarks and their measurements stay outside Git
 as private local comparisons.
 
+Overview day columns use the widest translated heading measured in the current
+system font, while preserving the four-to-seven-day layout policy. When the
+minimum four columns exceed a narrow viewport, the table scrolls horizontally
+as one area, keeping headings aligned with every habit's cells. The generic
+single-line text measurement helper lives in `modules/ui/text-width`.
+
 `data/document.ts` owns the document envelope; `data/merge.ts` owns row identities
 and unknown-field-preserving merges. `data/store.ts` handles revision checks and
 idempotent commit receipts. The guest imports neither account scoping nor the

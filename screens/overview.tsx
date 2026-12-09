@@ -12,7 +12,7 @@ import {
   dropAtEnd,
   dropInactive
 } from "../list/reorder";
-import { layout } from "../list/layout";
+import { dayHeadingMeasurements, layout } from "../list/layout";
 import { dayLabel, inactiveCount } from "../list/presentation";
 import { filled } from "../../../../modules/text/format";
 
@@ -21,40 +21,43 @@ export function Overview() {
   return (
     <section when={state.screen.value === "overview"}>
       <Summary />
+      <div className="table-heading-measurements">{dayHeadingMeasurements}</div>
       <div
         id="habit-drop-list"
         className={`habit-table ${drag.moving.value && dropAtEnd.value ? "habit-drop-target" : ""}`}
       >
-        <div className="table-header">
-          <div
-            width={Math.max(0, layout().nameWidth - (columnResizeVisible() ? 16 : 0))}
-            style="flex-shrink:0"
-          />
-          <ColumnResize />
-          {offsets.map((offset) => (
+        <div id="habit-table-content">
+          <div className="table-header">
             <div
-              className="table-day"
-              width={layout().dayWidth}
-              key={`heading-${offset}`}
-              when={offset < layout().days}
+              width={Math.max(0, layout().nameWidth - (columnResizeVisible() ? 16 : 0))}
+              style="flex-shrink:0"
+            />
+            <ColumnResize />
+            {offsets.map((offset) => (
+              <div
+                className="table-day"
+                width={layout().dayWidth}
+                key={`heading-${offset}`}
+                when={offset < layout().days}
+              >
+                <p>{dayLabel(offset)}</p>
+              </div>
+            ))}
+          </div>
+          {habits().map((habit) => (
+            <div
+              id={`habit-row-${habit.id}`}
+              className={`habit-item ${drag.moving.value && dropId.value === habit.id ? "habit-drop-target" : ""}`}
+              key={habit.id}
+              when={!habit.deactivated}
             >
-              <p>{dayLabel(offset)}</p>
+              <HabitRow habit={() => habit} />
             </div>
           ))}
+          <p className="empty-habits" when={habits().length === inactiveCount()}>
+            {t(state.locale.value, "empty_title")}
+          </p>
         </div>
-        {habits().map((habit) => (
-          <div
-            id={`habit-row-${habit.id}`}
-            className={`habit-item ${drag.moving.value && dropId.value === habit.id ? "habit-drop-target" : ""}`}
-            key={habit.id}
-            when={!habit.deactivated}
-          >
-            <HabitRow habit={() => habit} />
-          </div>
-        ))}
-        <p className="empty-habits" when={habits().length === inactiveCount()}>
-          {t(state.locale.value, "empty_title")}
-        </p>
       </div>
       <div
         id="habit-drop-inactive"

@@ -232,17 +232,21 @@ main {
   background: var(--card);
   border: 1px solid var(--mui-divider);
   border-radius: 14px;
+  overflow-x: auto;
+}
+.table-heading-measurements {
+  font-size: var(--mui-font-12);
 }
 .table-header {
   display: flex;
   align-items: center;
-  height: 40px;
+  min-height: 40px;
 }
 .table-day {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 40px;
+  min-height: 40px;
 }
 .table-day p {
   margin: 0;
