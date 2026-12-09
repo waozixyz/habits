@@ -312,3 +312,4 @@ default_walking_name|Ут
 default_water_name|Шыв ӗҫмелле
 default_stretching_name|Тӑсӑласси
 resize_habit_column|Йӑла колонкин калӑпӑшне улӑштармалла
+diary_preview|Малтан курни

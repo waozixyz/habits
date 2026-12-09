@@ -312,3 +312,4 @@ default_walking_name|Caminar
 default_water_name|Bef aqua
 default_stretching_name|Slungament
 resize_habit_column|Ridimensiunar la culona di abitudin
+diary_preview|Anteprima

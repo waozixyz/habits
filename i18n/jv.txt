@@ -312,3 +312,4 @@ default_walking_name|Mlaku
 default_water_name|Banyu ngombe
 default_stretching_name|Mênggah
 resize_habit_column|Ngowahi ukuran kolom pakulinan
+diary_preview|Pratinjau

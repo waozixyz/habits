@@ -312,3 +312,4 @@ default_walking_name|ដើរ
 default_water_name|ផឹកទឹក។
 default_stretching_name|លាតសន្ធឹង
 resize_habit_column|ផ្លាស់ប្តូរទំហំជួរឈរទម្លាប់
+diary_preview|មើលជាមុន

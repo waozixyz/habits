@@ -312,3 +312,4 @@ default_walking_name|Ibili
 default_water_name|Ura edan
 default_stretching_name|Luzapena
 resize_habit_column|Ohituraren zutabearen tamaina aldatu
+diary_preview|Aurrebista

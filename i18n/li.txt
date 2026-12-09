@@ -312,3 +312,4 @@ default_walking_name|Wandele
 default_water_name|Drink water
 default_stretching_name|Strèk
 resize_habit_column|Verander de gruutde vaan de gewoontekolom
+diary_preview|Veurkiek

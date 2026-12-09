@@ -312,3 +312,4 @@ default_walking_name|Yahdu
 default_water_name|Yar ndiyam
 default_stretching_name|Ƴellitaare
 resize_habit_column|Waylude mawneeki koloñaal aada
+diary_preview|Yiyde

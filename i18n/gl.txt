@@ -312,3 +312,4 @@ default_walking_name|Andar
 default_water_name|Beba auga
 default_stretching_name|Estiramento
 resize_habit_column|Cambiar o tamaño da columna de hábito
+diary_preview|Vista previa

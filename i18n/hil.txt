@@ -312,3 +312,4 @@ default_walking_name|Maglakat
 default_water_name|Mag-inom sang tubig
 default_stretching_name|Pag-inat
 resize_habit_column|Bag-uha ang kadakuon sang kolum sang batasan
+diary_preview|Tan-aw anay

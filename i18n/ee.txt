@@ -312,3 +312,4 @@ default_walking_name|Azɔlizɔzɔ
 default_water_name|No tsi
 default_stretching_name|Kekeɖenudɔwɔwɔ
 resize_habit_column|Trɔ asi le numame ƒe sɔti ŋu
+diary_preview|Kpɔ

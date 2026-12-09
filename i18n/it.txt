@@ -312,3 +312,4 @@ default_walking_name|Camminata
 default_water_name|Bere acqua
 default_stretching_name|Allungamento
 resize_habit_column|Ridimensiona la colonna delle abitudini
+diary_preview|Anteprima

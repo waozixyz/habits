@@ -312,3 +312,4 @@ default_walking_name|Kuierje
 default_water_name|Drink wetter
 default_stretching_name|Stretch
 resize_habit_column|Grutte gewoantekolom feroarje
+diary_preview|Foarbesjûging

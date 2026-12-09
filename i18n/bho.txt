@@ -312,3 +312,4 @@ default_walking_name|चले के बा
 default_water_name|पानी पीये के बा
 default_stretching_name|खिंचाव के बा
 resize_habit_column|आदत कॉलम के आकार बदलल जाला
+diary_preview|पूर्वदर्शन

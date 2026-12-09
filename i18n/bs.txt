@@ -312,3 +312,4 @@ default_walking_name|Hodajte
 default_water_name|Pijte vodu
 default_stretching_name|Istezanje
 resize_habit_column|Resize habit column
+diary_preview|Pregled

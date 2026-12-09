@@ -312,3 +312,4 @@ default_walking_name|Caminar
 default_water_name|Beure aigua
 default_stretching_name|Estirament
 resize_habit_column|Canviar la mida de la columna d'hàbits
+diary_preview|Previsualitzar

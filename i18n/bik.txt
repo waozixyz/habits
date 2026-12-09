@@ -312,3 +312,4 @@ default_walking_name|Maglakaw
 default_water_name|Mag-inom nin tubig
 default_stretching_name|Pag-unat
 resize_habit_column|Baguhon an sukol kan kolum nin ugale
+diary_preview|Hiling

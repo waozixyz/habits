@@ -312,3 +312,4 @@ default_walking_name|Jak
 default_water_name|Jep ie .
 default_stretching_name|Peureuntang
 resize_habit_column|Peu-ubah ukuran kolom keubiasaan .
+diary_preview|Peukalön

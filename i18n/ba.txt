@@ -312,3 +312,4 @@ default_walking_name|Йөрөү
 default_water_name|Һыу эсергә
 default_stretching_name|Һуҙыу
 resize_habit_column|Ғәҙәт бағанаһының ҙурлығын үҙгәртеү
+diary_preview|Алдан қарау

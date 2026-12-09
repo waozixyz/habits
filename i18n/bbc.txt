@@ -312,3 +312,4 @@ default_walking_name|Mardalan .
 default_water_name|Minum aek .
 default_stretching_name|Rentang .
 resize_habit_column|Paubahon ukuran ni kolom hasomalan .
+diary_preview|Pratinjau

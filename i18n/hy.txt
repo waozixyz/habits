@@ -312,3 +312,4 @@ default_walking_name|Քայլել
 default_water_name|Ջուր խմել
 default_stretching_name|Ձգվել
 resize_habit_column|Չափափոխել սովորության սյունակը
+diary_preview|Նախադիտում

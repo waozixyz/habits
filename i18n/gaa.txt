@@ -312,3 +312,4 @@ default_walking_name|Nyiɛmɔ
 default_water_name|Nu nu
 default_stretching_name|Kpãmɔ
 resize_habit_column|Tsakemɔ su ni yɔɔ ŋwɛigbɛ lɛ dalɛ
+diary_preview|Fo

@@ -312,3 +312,4 @@ default_walking_name|খোজ কাঢ়িব
 default_water_name|পানী খাব লাগে
 default_stretching_name|টানিব
 resize_habit_column|অভ্যাসৰ স্তম্ভৰ আকাৰ সলনি কৰক
+diary_preview|পূৰ্বদৰ্শন

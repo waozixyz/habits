@@ -312,3 +312,4 @@ default_walking_name|Kävele
 default_water_name|Juo vettä
 default_stretching_name|Venytä
 resize_habit_column|Muuta tapasarakkeen kokoa
+diary_preview|Esikatselu

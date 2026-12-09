@@ -312,3 +312,4 @@ default_walking_name|Kotambola na makolo
 default_water_name|Komela mai
 default_stretching_name|Kotandama na nzoto
 resize_habit_column|Kobongola bonene ya colonne ya momesano
+diary_preview|Komona yambo

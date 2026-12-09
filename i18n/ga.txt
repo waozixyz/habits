@@ -312,3 +312,4 @@ default_walking_name|Siúl
 default_water_name|Ól uisce
 default_stretching_name|Sín
 resize_habit_column|Athraigh colún nós
+diary_preview|Réamhamharc

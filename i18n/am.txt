@@ -312,3 +312,4 @@ default_walking_name|መራመድ
 default_water_name|ውሃ ይጠጡ
 default_stretching_name|ዘርጋ
 resize_habit_column|የልማድ ዓምድ መጠን ቀይር
+diary_preview|ቅድመ እይታ

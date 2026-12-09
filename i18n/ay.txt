@@ -312,3 +312,4 @@ default_walking_name|Sarnaqaña
 default_water_name|Uma umaña
 default_stretching_name|Ukax mä juk’a pachanakanwa
 resize_habit_column|Columna de costumbre ukar mayjt’ayaña
+diary_preview|Nayraqata uñnaqaña

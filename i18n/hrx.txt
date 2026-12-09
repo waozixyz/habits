@@ -312,3 +312,4 @@ default_walking_name|Wanderung
 default_water_name|Trink waser .
 default_stretching_name|Xtreek
 resize_habit_column|Kewoonheet kolone ënere
+diary_preview|Furschaau

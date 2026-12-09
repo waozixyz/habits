@@ -312,3 +312,4 @@ default_walking_name|Ambula
 default_water_name|Aquam bibe
 default_stretching_name|Extendam
 resize_habit_column|Resize columnae habitus
+diary_preview|Praevisio

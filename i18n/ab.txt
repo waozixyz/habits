@@ -312,3 +312,4 @@ default_walking_name|Аныҟәара
 default_water_name|Аӡы жәтәуп
 default_stretching_name|Аиҵыхра
 resize_habit_column|Аҵас абӷьыц ашәагаа аԥсахра
+diary_preview|Актәи аҭара

@@ -312,3 +312,4 @@ default_walking_name|འགྲོ་འགྲོ།
 default_water_name|ཆུ་འཐུང་།
 default_stretching_name|བསྣར་བ།
 resize_habit_column|གོམས་གཤིས་ཀེར་ཐིག་ཚད་བསྐྱར་བཟོ།
+diary_preview|སྔོན༏བལྟ།

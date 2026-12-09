@@ -312,3 +312,4 @@ default_walking_name|Mache
 default_water_name|Bwè dlo
 default_stretching_name|Detire
 resize_habit_column|Redimensionner kolòn abitid
+diary_preview|Apèsi

@@ -312,3 +312,4 @@ default_walking_name|Marcher
 default_water_name|Boire de l’eau
 default_stretching_name|S’étirer
 resize_habit_column|Redimensionner la colonne des habitudes
+diary_preview|Aperçu

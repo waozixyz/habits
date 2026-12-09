@@ -23,6 +23,10 @@ export function App() {
         label={() => t(state.locale.value, "habit_link_diary")}
         save={() => t(state.locale.value, "save_button")}
         cancel={() => t(state.locale.value, "cancel_button")}
+        preview={() => t(state.locale.value, "diary_preview")}
+        keepEditing={() => t(state.locale.value, "keep_editing")}
+        back={() => t(state.locale.value, "back_button")}
+        next={() => t(state.locale.value, "next_button")}
         error={() => t(state.locale.value, "results_write_failed")}
         unavailable={() => t(state.locale.value, "links_unavailable")}
       />

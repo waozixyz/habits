@@ -312,3 +312,4 @@ default_walking_name|გასეირნება
 default_water_name|დალიეთ წყალი
 default_stretching_name|გაჭიმვა
 resize_habit_column|ზომის შეცვლა ჩვევის სვეტი
+diary_preview|წინასწარი გადახედვა

@@ -312,3 +312,4 @@ default_walking_name|散步
 default_water_name|喝水
 default_stretching_name|拉伸
 resize_habit_column|调整习惯列宽
+diary_preview|预览

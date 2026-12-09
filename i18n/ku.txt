@@ -312,3 +312,4 @@ default_walking_name|Bimeşe
 default_water_name|Av vexwe
 default_stretching_name|Dirêjkirin
 resize_habit_column|Mezinahiya stûna adetê
+diary_preview|Pêşdîtîn

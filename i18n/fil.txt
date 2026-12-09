@@ -312,3 +312,4 @@ default_walking_name|Maglakad
 default_water_name|Uminom ng tubig
 default_stretching_name|Iunat
 resize_habit_column|Baguhin ang laki ng hanay ng ugali
+diary_preview|I-preview

@@ -312,3 +312,4 @@ default_walking_name|Caminar
 default_water_name|Beber agua
 default_stretching_name|Estirar
 resize_habit_column|Cambiar el ancho de la columna de hábitos
+diary_preview|Vista previa

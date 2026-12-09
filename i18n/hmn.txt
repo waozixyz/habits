@@ -312,3 +312,4 @@ default_walking_name|Taug kev
 default_water_name|Haus dej
 default_stretching_name|ZPO
 resize_habit_column|Resize tus cwj pwm kem
+diary_preview|Saib ua ntej

@@ -312,3 +312,4 @@ default_walking_name|散歩
 default_water_name|水を飲む
 default_stretching_name|ストレッチ
 resize_habit_column|習慣の列幅を変更
+diary_preview|プレビュー

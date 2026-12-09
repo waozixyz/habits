@@ -312,3 +312,4 @@ default_walking_name|Lako
 default_water_name|Gunu wai .
 default_stretching_name|Toso
 resize_habit_column|Veisautaka na levu ni duru ni itovo
+diary_preview|Rairai

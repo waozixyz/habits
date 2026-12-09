@@ -312,3 +312,4 @@ default_walking_name|Cäth
 default_water_name|Dëk pïu .
 default_stretching_name|Miëth
 resize_habit_column|Cɔk thëm de aciëëk waar
+diary_preview|Nhïm

@@ -312,3 +312,4 @@ default_walking_name|Woth
 default_water_name|Madh pii
 default_stretching_name|Medu
 resize_habit_column|Lok dit pa dul pa kura
+diary_preview|Lero

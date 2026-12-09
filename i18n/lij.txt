@@ -312,3 +312,4 @@ default_walking_name|Camminâ
 default_water_name|Beive l'ægua .
 default_stretching_name|Stiâ
 resize_habit_column|Redimenscionâ a colònna de abitudini
+diary_preview|Anteprimma

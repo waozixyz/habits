@@ -312,3 +312,4 @@ default_walking_name|산책
 default_water_name|물 마시기
 default_stretching_name|스트레칭
 resize_habit_column|습관 열 너비 조절
+diary_preview|미리보기

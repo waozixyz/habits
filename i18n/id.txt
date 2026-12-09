@@ -312,3 +312,4 @@ default_walking_name|Berjalan
 default_water_name|Minum air
 default_stretching_name|Peregangan
 resize_habit_column|Ubah ukuran kolom kebiasaan
+diary_preview|Pratinjau

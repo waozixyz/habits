@@ -312,3 +312,4 @@ default_walking_name|Wok fɔ waka
 default_water_name|Drink wata
 default_stretching_name|Stret yu
 resize_habit_column|Risayz abit kɔlɔm
+diary_preview|Luk bifo

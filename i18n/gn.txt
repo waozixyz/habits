@@ -312,3 +312,4 @@ default_walking_name|Oguata
 default_water_name|Ojey’u y
 default_stretching_name|Ojepyso hagua
 resize_habit_column|Oñemoambue tuichaháicha columna jepokuaa rehegua
+diary_preview|Ehecha raẽ

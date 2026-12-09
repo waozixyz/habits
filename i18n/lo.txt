@@ -312,3 +312,4 @@ default_walking_name|ຍ່າງ
 default_water_name|ດື່ມນ້ໍາ
 default_stretching_name|stretch
 resize_habit_column|ປັບຂະໜາດຖັນນິໄສ
+diary_preview|ເບິ່ງກ່ອນ

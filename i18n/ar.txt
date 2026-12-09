@@ -312,3 +312,4 @@ default_walking_name|المشي
 default_water_name|شرب الماء
 default_stretching_name|تمتد
 resize_habit_column|تغيير حجم عمود العادة
+diary_preview|معاينة

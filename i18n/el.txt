@@ -312,3 +312,4 @@ default_walking_name|Περπάτημα
 default_water_name|Πίνετε νερό
 default_stretching_name|Τέντωμα
 resize_habit_column|Αλλαγή μεγέθους στήλης συνήθειας
+diary_preview|Προεπισκόπηση

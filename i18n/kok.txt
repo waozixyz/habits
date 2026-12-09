@@ -312,3 +312,4 @@ default_walking_name|चलप
 default_water_name|उदक पियेवप
 default_stretching_name|ताणून घेवप
 resize_habit_column|सवय स्तंभ आकार बदलप
+diary_preview|आदीं पळोवप

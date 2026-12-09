@@ -312,3 +312,4 @@ default_walking_name|marse
 default_water_name|bwar delo
 default_stretching_name|Etann
 resize_habit_column|redimansyonn kolonn labitid
+diary_preview|Get avan

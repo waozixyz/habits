@@ -312,3 +312,4 @@ default_walking_name|Жаяу
 default_water_name|Су ішіңіз
 default_stretching_name|Созылу
 resize_habit_column|Әдеттегі баған өлшемін өзгерту
+diary_preview|Алдын ала көру

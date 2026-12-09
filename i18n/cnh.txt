@@ -312,3 +312,4 @@ default_walking_name|Lam
 default_water_name|Ti din
 default_stretching_name|Hler
 resize_habit_column|Hmanthlak tthen kha a ngan le a hme thlen
+diary_preview|Relnak

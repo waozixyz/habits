@@ -312,3 +312,4 @@ default_walking_name|Okutambura
 default_water_name|Nywa amaizi .
 default_stretching_name|Okugorora
 resize_habit_column|Okuhindura obuhango bw'omuze gw'enyomyo
+diary_preview|Reeba

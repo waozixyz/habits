@@ -312,3 +312,4 @@ default_walking_name|Ошкыл
 default_water_name|Вӱдым йӱаш
 default_stretching_name|Стреч
 resize_habit_column|Привычке столбецын кугытшым вашталташ
+diary_preview|Икымше ончымаш

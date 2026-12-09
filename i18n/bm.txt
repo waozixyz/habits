@@ -312,3 +312,4 @@ default_walking_name|Taama
 default_water_name|Aw bɛ ji min
 default_stretching_name|Kɔrɔbɔli
 resize_habit_column|Degunw kulu
+diary_preview|Ka ɲɛ ye

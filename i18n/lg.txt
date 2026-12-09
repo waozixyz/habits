@@ -312,3 +312,4 @@ default_walking_name|Okutambula
 default_water_name|Nywa amazzi
 default_stretching_name|Okugolola
 resize_habit_column|Ennyiriri z’emize gy’okukyusa obunene
+diary_preview|Okulaba

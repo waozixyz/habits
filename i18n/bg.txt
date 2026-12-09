@@ -312,3 +312,4 @@ default_walking_name|Разходка
 default_water_name|Пийте вода
 default_stretching_name|Разтягане
 resize_habit_column|Преоразмеряване на колона с навици
+diary_preview|Преглед

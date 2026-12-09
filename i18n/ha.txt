@@ -312,3 +312,4 @@ default_walking_name|Tafiya
 default_water_name|Sha ruwa
 default_stretching_name|Mikewa
 resize_habit_column|Gyara ginshiƙin al'ada
+diary_preview|Duba
