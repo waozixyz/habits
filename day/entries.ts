@@ -7,9 +7,17 @@ import {
   resetTimeFields
 } from "./state";
 import { spanRole } from "./answers";
-import { model, commit, patch, newId, recordOwner, writeStatus } from "../data/client";
+import {
+  model,
+  commit,
+  patch,
+  newId,
+  recordOwner,
+  readStatus,
+  writeStatus
+} from "../data/client";
 import { state } from "../state";
-import { selected, findHabit, day, count, countFloor } from "../habit/selectors";
+import { findHabit, day, count, countFloor } from "../habit/selectors";
 import {
   now,
   localMinute,
@@ -51,16 +59,31 @@ export function entries(): EntryRecord[] {
   return result;
 }
 
+function currentEntry(id: string): EntryRecord | undefined {
+  for (let i = 0; i < model.value.entries.length; i++) {
+    const row = model.value.entries[i];
+    if (
+      row.id === id &&
+      row.deleted_at === 0 &&
+      row.habit_id === state.openId.value &&
+      row.local_date === state.activeDate.value
+    ) {
+      return row;
+    }
+  }
+  return undefined;
+}
+
 export function openEntry(id: string) {
+  const habit = findHabit(state.openId.value),
+    stored = id ? currentEntry(id) : undefined;
+  if (readStatus.value !== "ok" || !habit || (id && stored === undefined)) {
+    return;
+  }
   draftOwner = recordOwner.value;
   draftVersion++;
   resetTimeFields();
-  let draft = emptyEntry();
-  for (let i = 0; i < model.value.entries.length; i++) {
-    if (model.value.entries[i].id === id) {
-      draft = JSON.parse(JSON.stringify(model.value.entries[i])) as EntryRecord;
-    }
-  }
+  const draft = stored ? (copyObject(stored) as EntryRecord) : emptyEntry();
   if (!id) {
     draft.id = newId("entry");
     draft.habit_id = state.openId.value;
@@ -69,7 +92,7 @@ export function openEntry(id: string) {
     draft.start_minute = draft.local_date === today() ? localMinute(now()) : 0;
   }
   const answers: Answer[] = [],
-    questions = selected().questions;
+    questions = habit.questions;
   for (let i = 0; i < draft.answers.length && answers.length < 16; i++) {
     answers.push(draft.answers[i]);
   }
@@ -99,7 +122,7 @@ export function openEntry(id: string) {
   );
   entryEnd.value = draft.ended_at > 0 ? clockText(localMinute(draft.ended_at) - 1) : "";
   entryError.value = false;
-  if (selected().span) {
+  if (habit.span) {
     for (let i = 0; i < answers.length; i++) {
       if (spanRole(i) === 1 && clockMinute(answers[i].value) >= 0) {
         entryStart.value = answers[i].value;
@@ -124,11 +147,11 @@ export function commitEntry(
   owner = recordOwner.value,
   onDurable?: () => void
 ): boolean {
-  if (owner !== recordOwner.value) {
+  const habit = findHabit(value.habit_id);
+  if (owner !== recordOwner.value || readStatus.value !== "ok" || !habit) {
     return false;
   }
   const rows = patch(),
-    habit = selected(),
     row = copyObject(day(value.habit_id, value.local_date)) as DayRecord;
   value.updated_at = now();
   row.updated_at = value.updated_at;
@@ -227,6 +250,10 @@ function savedEntry(value?: EntryRecord): () => void {
 }
 
 export function startSpan(): boolean {
+  const habit = findHabit(state.openId.value);
+  if (!habit || !habit.span) {
+    return false;
+  }
   const row = emptyEntry();
   row.id = newId("entry");
   row.habit_id = state.openId.value;
@@ -244,8 +271,17 @@ function writeEntry(keepAnswers: boolean): boolean {
   ) {
     return false;
   }
-  const row = copyObject(entry.value) as EntryRecord,
-    habit = selected();
+  const habit = findHabit(entry.value.habit_id);
+  if (
+    !habit ||
+    entry.value.habit_id !== state.openId.value ||
+    entry.value.local_date !== state.activeDate.value ||
+    (state.entryId.value !== "" && currentEntry(state.entryId.value) === undefined)
+  ) {
+    entryError.value = true;
+    return false;
+  }
+  const row = copyObject(entry.value) as EntryRecord;
   const minute = clockMinute(entryStart.value),
     ended = clockMinute(entryEnd.value);
   if (minute < 0 || (habit.span && entryEnd.value !== "" && ended < 0)) {
@@ -338,44 +374,39 @@ export function removeEntry(): boolean {
 }
 
 export function finishEntry(id: string): boolean {
-  for (let i = 0; i < model.value.entries.length; i++) {
-    if (model.value.entries[i].id === id) {
-      const row = copyObject(model.value.entries[i]) as EntryRecord,
-        version = draftVersion,
-        screen = state.screen.value,
-        dialog = state.dialog.value;
-      row.ended_at = Math.max(now(), row.started_at);
-      return commitEntry(row, 0, recordOwner.value, () => {
-        const habit = findHabit(row.habit_id);
-        if (
-          version === draftVersion &&
-          state.screen.value === screen &&
-          state.openId.value === row.habit_id &&
-          state.activeDate.value === row.local_date &&
-          state.dialog.value === dialog &&
-          habit !== undefined &&
-          habit.questions.length > 0
-        ) {
-          openEntry(id);
-        }
-      });
-    }
+  const stored = currentEntry(id),
+    habit = stored ? findHabit(stored.habit_id) : undefined;
+  if (!stored || stored.ended_at !== 0 || !habit || !habit.span) {
+    return false;
   }
-  return false;
+  const row = copyObject(stored) as EntryRecord,
+    version = draftVersion,
+    screen = state.screen.value,
+    dialog = state.dialog.value;
+  row.ended_at = Math.max(now(), row.started_at);
+  return commitEntry(row, 0, recordOwner.value, () => {
+    const currentHabit = findHabit(row.habit_id);
+    if (
+      version === draftVersion &&
+      state.screen.value === screen &&
+      state.openId.value === row.habit_id &&
+      state.activeDate.value === row.local_date &&
+      state.dialog.value === dialog &&
+      currentHabit !== undefined &&
+      currentHabit.questions.length > 0
+    ) {
+      openEntry(id);
+    }
+  });
 }
 
 export function deleteEntry(id: string, onDurable?: () => void): boolean {
-  for (let i = 0; i < model.value.entries.length; i++) {
-    if (model.value.entries[i].id === id) {
-      const row = copyObject(model.value.entries[i]) as EntryRecord;
-      row.deleted_at = now();
-      return commitEntry(
-        row,
-        selected().counter_enabled ? -1 : 0,
-        recordOwner.value,
-        onDurable
-      );
-    }
+  const stored = currentEntry(id),
+    habit = stored ? findHabit(stored.habit_id) : undefined;
+  if (!stored || !habit) {
+    return false;
   }
-  return false;
+  const row = copyObject(stored) as EntryRecord;
+  row.deleted_at = now();
+  return commitEntry(row, habit.counter_enabled ? -1 : 0, recordOwner.value, onDurable);
 }

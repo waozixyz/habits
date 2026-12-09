@@ -290,6 +290,10 @@ day changes persist in one commit. Text answers retain the original 255-byte
 UTF-8 limit; number answers accept up to nine ASCII digits. Clock interaction
 state is retained by field ID across dynamic row refreshes and reset for each
 opened entry. UI imports stay outside headless draft and persistence modules.
+Entry actions resolve a live record in the current habit and day. Repeating a
+deletion or span completion does not write again; a stale draft cannot restore
+an entry that was deleted during editing. Pending and failed writes retain the
+draft, and a receipt for an earlier draft cannot close its replacement.
 
 `app.tsx` opens standalone records for the selected Entity account or guest.
 Import `embedded.tsx` to use Habits with another application’s records provider.
