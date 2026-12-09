@@ -49,7 +49,7 @@ Equivalent legacy comparisons start after the same behavior and data workloads p
 Use the same physical host/device, build mode, dataset, fonts and interaction
 sequence. Measure clean/incremental build time, executable/ZX/APK sizes, startup
 to a usable screen, idle/peak memory, frame/input latency and account sync costs.
-Run host benchmarks directly on Alpha’s physical host; compare Android builds on
+Run both host builds on the same physical host; compare Android builds on
 the same Moto device. Keep raw samples and toolchain revisions. Compare native and portable execution
 separately. Do not compare a reduced port to the complete legacy application.
 
