@@ -74,7 +74,7 @@ export function toggleDay(id: string, date: number, decrement = false) {
   }
   state.openId.value = id;
   state.activeDate.value = date;
-  if (hasUnresolvedTargets(habit, links.value.targets)) {
+  if (hasUnresolvedTargets(habit, links.value.targets, () => countFloor(id, date))) {
     linkNotice.value = true;
     return;
   }

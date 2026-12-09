@@ -1,6 +1,7 @@
 import type { HabitRecord, LinkDay, LinkTarget, Links } from "../data/records";
 
 import { validLinkName } from "./contracts";
+import { practiceMask } from "./rules";
 
 export function validTargetKeys(value: unknown): value is string[] {
   if (!Array.isArray(value) || value.length > 64) {
@@ -54,7 +55,8 @@ export function containsTarget(habit: HabitRecord, target: LinkTarget): boolean 
 
 export function hasUnresolvedTargets(
   habit: HabitRecord,
-  targets: LinkTarget[]
+  targets: LinkTarget[],
+  countFloor?: () => number
 ): boolean {
   let missingMask = habit.sync_activity;
   const available: string[] = [],
@@ -70,7 +72,13 @@ export function hasUnresolvedTargets(
       }
     }
   }
-  return missingMask !== 0;
+  // Practice-only days can be logged manually until a session is recorded.
+  return (
+    missingMask !== 0 &&
+    (countFloor === undefined ||
+      (missingMask & ~practiceMask) !== 0 ||
+      countFloor() > 0)
+  );
 }
 
 export function targetFor(links: Links, day: LinkDay): LinkTarget | undefined {

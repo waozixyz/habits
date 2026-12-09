@@ -7,6 +7,8 @@ export const wimHof = 1,
   taiChi = 16,
   astralProjection = 32,
   workout = 64;
+export const practiceMask =
+  wimHof | meditation | sunSalutation | patterns | taiChi | astralProjection | workout;
 export const withoutRounds = 118,
   diary = 16777216;
 export const defaultPractices = wimHof | meditation | patterns;
