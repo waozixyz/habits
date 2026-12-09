@@ -13,8 +13,11 @@ export function holdPoints(
   const sorted: Hold[] = [],
     last = dayOrdinal(date);
   for (let i = 0; i < value.holds.length; i++) {
+    if (sorted.length >= 256) {
+      break;
+    }
     const hold = value.holds[i];
-    if (hold.ago >= days) {
+    if (hold.ago < 0 || hold.ago >= days) {
       continue;
     }
     let at = sorted.length;

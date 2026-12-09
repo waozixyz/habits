@@ -81,7 +81,7 @@ export function practiceStatistics(
       }
       if (mask & wimHof) {
         result.hasHolds = true;
-        if (ago >= 0 && ago <= 30 && result.holds.length < 256) {
+        if (ago >= 0 && ago <= 30 && result.holds.length < 512) {
           result.holds.push({
             ago,
             time: secondOfDay(value.started_at),
