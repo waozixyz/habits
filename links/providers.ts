@@ -1,3 +1,4 @@
+import { parseJson } from "ziran";
 import type { LinkDay, LinkEdit, LinkOpen, Links, LinkTarget } from "../data/records";
 import type { Status } from "../data/endpoints";
 import type {
@@ -17,6 +18,30 @@ export const linkVersion = 1;
 interface Registration {
   provider: LinkProvider;
   revision: string;
+}
+
+function matchesProvider(
+  base: string,
+  registration: Registration,
+  revision: string
+): boolean {
+  const parsed = parseJson(base);
+  if (!parsed.ok || !Array.isArray(parsed.value)) {
+    return false;
+  }
+  for (let i = 0; i < parsed.value.length; i++) {
+    const entry = parsed.value[i];
+    if (
+      Array.isArray(entry) &&
+      entry.length === 3 &&
+      entry[0] === registration.provider.id &&
+      entry[1] === registration.revision &&
+      entry[2] === revision
+    ) {
+      return true;
+    }
+  }
+  return false;
 }
 
 // Each provider owns its revision and rows. The composite revision names the
@@ -127,10 +152,11 @@ export function createLinkRegistry(current: () => boolean, committed: () => void
     }
     const results = snapshots();
     const combined = combine(results).data;
-    if (combined === undefined || combined.revision !== change.base) {
-      return combined === undefined
-        ? { status: "unavailable", revision: "" }
-        : { status: "conflict", revision: combined.revision };
+    if (combined === undefined) {
+      return { status: "unavailable", revision: "" };
+    }
+    if (change.app === undefined && combined.revision !== change.base) {
+      return { status: "conflict", revision: combined.revision };
     }
     let owner = -1;
     for (let i = 0; i < results.length; i++) {
@@ -156,6 +182,14 @@ export function createLinkRegistry(current: () => boolean, committed: () => void
     const apply = provider === undefined ? undefined : provider.edit;
     if (apply === undefined || data === undefined) {
       return { status: "unavailable", revision: combined.revision };
+    }
+    // A named edit uses the registration and data revision of its provider.
+    // Other providers can refresh independently while the editor is open.
+    if (
+      change.app !== undefined &&
+      !matchesProvider(change.base, providers[owner], data.revision)
+    ) {
+      return { status: "conflict", revision: combined.revision };
     }
     const response = apply({
       base: data.revision,

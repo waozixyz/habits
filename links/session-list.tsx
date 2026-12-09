@@ -43,7 +43,10 @@ export function SessionList() {
       <p className="entry-muted" when={currentSessions().length === 0}>
         {t(state.locale.value, "no_sessions")}
       </p>
-      <p role="alert" when={linkWriteStatus.value !== "ok"}>
+      <p
+        role="alert"
+        when={linkWriteStatus.value !== "ok" && linkWriteStatus.value !== "pending"}
+      >
         {t(state.locale.value, "results_write_failed")}
       </p>
       {groups().map((group) => (
