@@ -1,5 +1,5 @@
 import { ProfilePicture } from "../../entity/pictures/image";
-import { profile } from "../../entity/profile/state";
+import { profilePicture } from "../../entity/profile/state";
 import { openProfile } from "../screens/profile";
 import { state } from "../state";
 import { t } from "../locale";
@@ -15,7 +15,7 @@ export function ProfileButton() {
       onClick={openProfile}
     >
       <ProfilePicture
-        choice={() => (hosted.value ? hostPicture.value : profile.value)}
+        choice={() => (hosted.value ? hostPicture.value : profilePicture("habits"))}
         size={32}
         label={() => t(state.locale.value, "entity_profile")}
       />

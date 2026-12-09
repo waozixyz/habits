@@ -20,6 +20,7 @@ export function Profile() {
     <ProfileScreen
       active={() => !hosted.value && state.screen.value === "profile"}
       locale={() => state.locale.value}
+      pictureApp="habits"
       onBack={() => {
         state.screen.value = "overview";
       }}
