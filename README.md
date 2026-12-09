@@ -2,7 +2,7 @@
 
 Habits is being ported to the new Ziran TypeScript frontend, portable ZX modules
 and native hosts. This independent repository retains the original Habits history
-and is included as a Tao submodule. The original app is the reference for features,
+and is included as a Ziran submodule. The original app is the reference for features,
 behavior, translations and persisted data.
 
 Run from the Ziran checkout:
@@ -33,7 +33,7 @@ semantics, the original ten languages, public host endpoints and account isolati
 
 | Area | Required behavior | Port status |
 | --- | --- | --- |
-| Navigation | Overview, history, global and per-habit statistics, shop, guide, profile | Overview, details, global/per-habit statistics, shop, automatic seven-step guide coachmarks and a language dropdown exist; guide panel taps, rounded focus, original action icons, bounded text fitting and fixed control geometry restored; local profile uses the separate Entity app; full account flows and exact theme/raster parity pending |
+| Navigation | Overview, history, global and per-habit statistics, shop, guide, profile | Overview, details, global/per-habit statistics, shop, automatic seven-step guide coachmarks and a language dropdown exist; guide panel taps, rounded focus, original action icons, bounded text fitting and fixed control geometry restored; local profile uses the separate Entity app; browser account creation, sign-out, node switching and encrypted recovery verified; exact theme/raster parity pending |
 | Habit list | Calendar/weekly views, history paging, reorder, resize columns, deactivate/reactivate, planned/completed/running marks | Responsive four-to-seven-day overview, badges, expansion and conditional inactive section; saved pointer/keyboard name-column resize; monthly history calendar, daily history loading in original 31-day increments up to 36,500 days, dated schedules, recorded/running marks and pause/resume; captured mouse/pen reorder, touch hold-to-reorder and early-motion scrolling, edge autoscroll, inactive-area deactivation/reactivation and Alt+Arrow reordering |
 | Habit editor | Description, colors/icons, difficulty/custom coins, counter targets, reminders, deactivation and deletion | Modular editor, original 12-color/84-icon pickers with responsive expansion, four difficulty choices, custom rates, mutually exclusive counter/span tracking, target stepping, reminder setting and confirmed deletion; native/browser dropdowns for recurrence, month mode, answer type, goal and reminder; fixed title/actions with a scrolling form; Android alarms run while the app is closed and cover up to 16 upcoming occurrences per habit |
 | Schedules | Daily/weekly/monthly/yearly/formula/none, every-N, month days, last day, nth weekday, schedule history | Recurrence/formula module, normalization and dated history; all six modes have editor controls |
@@ -72,10 +72,21 @@ record access rather than selecting guest data. Account creation stores local ke
 authenticates to the selected Mesh node, downloads the first complete account
 snapshot, and then synchronizes pending local changes.
 
+Private browser verification covers account creation, sign-out, recovery and
+record isolation across two real Mesh nodes. After the original browser profile
+is removed, a fresh profile can recover the account from its encrypted online
+backup and download each node's records through the full Habits app. The selected
+node and downloaded records survive a reload. Native input and visual parity
+remain open.
+
+Recovery's option to keep the current profile copies that Entity profile,
+including its node list, into the restored account. Leaving the option off
+retains the restored account's existing local profile.
+
 ### Import an original Linux account
 
 Run the exporter with the original account ID and the node URL as stored by the
-original app, before opening that account in Tao Habits.
+original app, before opening that account in Ziran Habits.
 
 ```sh
 python3 apps/waozi/habits/tools/export-account.py ACCOUNT_ID NODE_URL
@@ -85,11 +96,11 @@ The exporter reads a consistent SQLite snapshot under the original
 `$KRYON_APP_DATA/habits-accounts` directory. With `KRYON_APP_DATA` unset, it uses
 `${XDG_DATA_HOME:-$HOME/.local/share}/kryon/apps/habits-accounts`. It stages the
 snapshot in an account-scoped file whose permissions allow access only to the
-current user. Opening the matching Entity account in Tao Habits imports its
+current user. Opening the matching Entity account in Ziran Habits imports its
 records, local settings, pending writes, authorized deletions, last server
 version, peer record copies, and commit receipts with one document replacement.
-The exporter refuses an existing Tao account, and the importer leaves an existing
-Tao document in place. The original database and staged snapshot stay available
+The exporter refuses an existing Ziran account, and the importer leaves an existing
+Ziran document in place. The original database and staged snapshot stay available
 for recovery.
 
 Choosing a reminder time on Android requests notification and exact-alarm

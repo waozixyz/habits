@@ -46,7 +46,9 @@ function LegendRow(props: { row: number }) {
             <p color={statistics().trends[index].color}>
               {statistics().trends[index].shown ? "☑" : "☐"}
             </p>
-            <p className="measurement-toggle-label">{statistics().trends[index].label}</p>
+            <p className="measurement-toggle-label">
+              {statistics().trends[index].label}
+            </p>
           </div>
         </button>
       ))}
