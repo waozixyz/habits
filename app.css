@@ -283,10 +283,15 @@ textarea.field {
 }
 .habit-name p {
   margin: 0;
+  max-height: 100%;
+  overflow: hidden;
+  overflow-wrap: anywhere;
   font-size: var(--mui-body1-size);
+  line-height: 1.25;
 }
 .habit-badge {
   border-radius: 99px;
+  flex-shrink: 0;
 }
 .habit-badge p {
   margin: 0;

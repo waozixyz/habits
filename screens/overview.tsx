@@ -11,7 +11,7 @@ import {
   dropAtEnd,
   dropInactive
 } from "../list/reorder";
-import { dayHeadingMeasurements, layout } from "../list/layout";
+import { dayHeadingMeasurements, layout, tableContentWidth } from "../list/layout";
 import { dayLabel, inactiveCount } from "../list/presentation";
 import { VirtualList } from "../../../../modules/ui/virtual-list";
 import {
@@ -34,7 +34,8 @@ export function Overview() {
         id="habit-drop-list"
         className={`habit-table ${drag.moving.value && dropAtEnd.value ? "habit-drop-target" : ""}`}
       >
-        <div id="habit-table-content">
+        <div id="habit-table-viewport" height={0} aria-hidden={true} />
+        <div id="habit-table-content" width={tableContentWidth()}>
           <div className="table-header">
             <div
               width={Math.max(0, layout().nameWidth - (columnResizeVisible() ? 16 : 0))}

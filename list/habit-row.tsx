@@ -57,7 +57,7 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
           onClick={(event) => drag.click(props.habit().id, event)}
         >
           <HabitBadge habit={props.habit} size={34} />
-          <p when={layout().names}>{props.habit().name}</p>
+          <p>{props.habit().name}</p>
         </button>
         {offsets.map((offset) => (
           <div
