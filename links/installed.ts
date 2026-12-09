@@ -12,7 +12,13 @@ import { reply } from "../../../../modules/rpc/reply";
 import type { AccountScope } from "../../../../modules/storage/accounts";
 import { endpoints } from "../data/endpoints";
 import type { LinkEdit, LinkOpen } from "../data/records";
-import type { LinkRead, LinkReceipt, LinkResult, LinkStore } from "./contracts";
+import type {
+  LinkOpenOperation,
+  LinkRead,
+  LinkReceipt,
+  LinkResult,
+  LinkStore
+} from "./contracts";
 import { linkCapability, linkVersion } from "./providers";
 import type { LinkProvider } from "./contracts";
 import {
@@ -67,7 +73,11 @@ export function installedLinks(
     );
   }
   function edit(item: RemoteLink, change: LinkEdit): LinkReceipt {
-    let invocation = call(item.app, endpoints.editLink, encodeLinkEdit(change));
+    const request = encodeLinkEdit(change);
+    if (request === undefined) {
+      return { status: "invalid", revision: "" };
+    }
+    let invocation = call(item.app, endpoints.editLink, request);
     let waiting = false;
     function poll(): LinkResult | undefined {
       const result = invocation.poll();
@@ -102,8 +112,12 @@ export function installedLinks(
         }
       : result;
   }
-  function open(item: RemoteLink, value: LinkOpen) {
-    const invocation = call(item.app, endpoints.openLink, encodeLinkOpen(value));
+  function open(item: RemoteLink, value: LinkOpen): LinkOpenOperation {
+    const request = encodeLinkOpen(value);
+    if (request === undefined) {
+      return { poll: () => "invalid" };
+    }
+    const invocation = call(item.app, endpoints.openLink, request);
     const poll = () => {
       const result = invocation.poll();
       return result.state === "pending" ? undefined : reply(result.reply).status;

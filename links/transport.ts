@@ -15,8 +15,17 @@ export function linkStore(
 ): LinkStore {
   return {
     read: () => decodeLinkRead(call(endpoints.links, "{}")),
-    edit: (change) =>
-      decodeLinkReceipt(call(endpoints.editLink, encodeLinkEdit(change))),
-    open: (link) => reply(call(endpoints.openLink, encodeLinkOpen(link))).status
+    edit: (change) => {
+      const request = encodeLinkEdit(change);
+      return request === undefined
+        ? { status: "invalid", revision: "" }
+        : decodeLinkReceipt(call(endpoints.editLink, request));
+    },
+    open: (link) => {
+      const request = encodeLinkOpen(link);
+      return request === undefined
+        ? "invalid"
+        : reply(call(endpoints.openLink, request)).status;
+    }
   };
 }

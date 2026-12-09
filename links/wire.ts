@@ -135,7 +135,27 @@ export function decodeLinkReceipt(text: string | undefined): LinkReceipt {
   return revisionReply(text);
 }
 
-export function encodeLinkEdit(value: LinkEdit): string {
+export function encodeLinkEdit(value: LinkEdit): string | undefined {
+  if (
+    !fields(value, [], ["base", "id", "session_id"], false) ||
+    !value.base ||
+    !value.id ||
+    !value.session_id ||
+    typeof value.deleted !== "boolean" ||
+    !Array.isArray(value.rounds) ||
+    (value.app !== undefined &&
+      (typeof value.app !== "string" ||
+        !validLinkName(value.app) ||
+        (value.source !== undefined &&
+          (!integer(value.source, true) || value.source < 0))))
+  ) {
+    return undefined;
+  }
+  for (let i = 0; i < value.rounds.length; i++) {
+    if (!integer(value.rounds[i], true)) {
+      return undefined;
+    }
+  }
   return JSON.stringify({
     base: value.base,
     id: value.id,
@@ -147,7 +167,23 @@ export function encodeLinkEdit(value: LinkEdit): string {
   });
 }
 
-export function encodeLinkOpen(value: LinkOpen): string {
+export function encodeLinkOpen(value: LinkOpen): string | undefined {
+  if (!fields(value, ["source", "local_date"], ["id"], true) || value.local_date <= 0) {
+    return undefined;
+  }
+  if (value.app === undefined) {
+    // The original Diary endpoint can open a day without an entry ID.
+    if (value.source !== 2 && (value.source !== 1 || !value.id)) {
+      return undefined;
+    }
+  } else if (
+    typeof value.app !== "string" ||
+    !validLinkName(value.app) ||
+    value.source < 0 ||
+    !value.id
+  ) {
+    return undefined;
+  }
   return JSON.stringify({
     source: value.source,
     id: value.id,

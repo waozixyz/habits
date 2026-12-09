@@ -287,6 +287,12 @@ records, links, account, Entity event and sync providers directly. The records
 provider is required. Other providers remain optional; their absence reports
 unavailability. No guest store or transport substitutes for a failed host.
 
+Link encoders return `undefined` for malformed requests. Endpoint and installed
+app adapters report `invalid` without contacting the provider. Valid v1 request
+bytes retain their original field order and bounds, including signed 32-bit
+rounds and opening a Diary day without an entry ID. App-qualified links also
+support generic providers with source zero.
+
 `host/` separates provider contracts, wire codecs, endpoint calls, coin events,
 account/sync state, lifecycle requests and view reset. Changing owners replaces the records and link
 snapshots, reloads that owner's locale and cancels drafts, drags and dialogs.
