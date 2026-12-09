@@ -9,6 +9,7 @@ import { now, today } from "../../../../modules/time/time";
 import type { HabitRecord, Question, Schedule, Goal } from "../data/records";
 import {
   currentSchedule,
+  formulaMaxBytes,
   fromWeekdays,
   setSchedule as updateSchedule
 } from "../habit/schedules";
@@ -100,7 +101,18 @@ function editText(previous: string, next: string, limit: number): string {
 
 export function setHabitText(field: "name" | "description", value: string) {
   const draft = editor.draft.value;
-  draft[field] = editText(draft[field], value, field === "name" ? 39 : 255);
+  const previous = draft[field];
+  const next = editText(previous, value, field === "name" ? 39 : 255);
+  if (next === previous) {
+    return;
+  }
+  draft[field] = next;
+  if (
+    field === "name" &&
+    (editor.error.value === "name_required" || editor.error.value === "name_duplicate")
+  ) {
+    editor.error.value = "";
+  }
 }
 
 export function setQuestionText(question: Question, value: string) {
@@ -214,6 +226,11 @@ export function schedule(): Schedule {
 
 export function setSchedule(field: string, value: string | number) {
   schedule()[field] = value;
+}
+
+export function setScheduleFormula(value: string) {
+  const rule = schedule();
+  rule.formula = editText(rule.formula, value, formulaMaxBytes);
 }
 
 function halfCoins(text: string): number {

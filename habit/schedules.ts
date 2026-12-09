@@ -51,8 +51,10 @@ export function formulaValues(date: number, start: number): Record<string, numbe
 }
 
 // The original 120-byte formula buffer reserves one byte for its terminator.
+export const formulaMaxBytes = 119;
+
 function validFormulaText(text: string): boolean {
-  if (text.length >= 120 || byteLength(text) >= 120) {
+  if (text.length > formulaMaxBytes || byteLength(text) > formulaMaxBytes) {
     return false;
   }
   for (let i = 0; i < text.length; i++) {

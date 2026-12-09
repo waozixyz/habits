@@ -1,4 +1,4 @@
-import { schedule, setSchedule, editor } from "./state";
+import { schedule, setSchedule, setScheduleFormula, editor } from "./state";
 import { state } from "../state";
 import { t } from "../locale";
 import { clockText } from "../../../../modules/time/time";
@@ -139,11 +139,12 @@ export function ScheduleEditor() {
         </button>
       </div>
       <input
+        id="schedule-formula"
         className="field"
         value={schedule().formula}
         aria-label={t(state.locale.value, "formula_hint")}
         when={schedule().repeat === 5}
-        onInput={(value) => setSchedule("formula", value)}
+        onInput={setScheduleFormula}
       />
       <p className="sub" when={schedule().repeat === 5}>
         {t(state.locale.value, "formula_hint")}
