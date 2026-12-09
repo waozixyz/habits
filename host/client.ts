@@ -3,7 +3,8 @@ import {
   setRecordStore,
   clearRecordStore,
   refreshRecords,
-  recordOwner
+  recordOwner,
+  readStatus
 } from "../data/client";
 import { setLinkStore, refreshLinks } from "../links/client";
 import { recordEvents } from "./events";
@@ -14,24 +15,29 @@ import type { Status } from "../data/endpoints";
 
 let host: HabitsHost | undefined,
   hostOwner = 0,
-  identityPending = false;
+  accountReported = false,
+  boundAccount: string | undefined;
 export const account = signal<Account>({ id: "", name: "" }),
   accountStatus = signal<Status>("unavailable"),
   entityStatus = signal<Status>("unavailable");
 export const syncState = signal<SyncState>({ pending: false, revision: "" }),
   syncStatus = signal<Status>("unavailable");
 
-export function refreshAccount(): Status {
-  const owner = recordOwner.value,
-    generation = hostOwner;
-  const result: AccountRead =
-    host && host.account ? host.account() : { status: "unavailable" };
-  if (owner !== recordOwner.value || generation !== hostOwner) {
+function current(generation: number, owner: number): boolean {
+  return generation === hostOwner && owner === recordOwner.value;
+}
+
+function refreshAccount(active: HabitsHost, generation: number, owner: number): Status {
+  const result: AccountRead | undefined = active.account ? active.account() : undefined;
+  if (!current(generation, owner)) {
     return "conflict";
   }
-  let status: Status = result.status,
+  if (result !== undefined) {
+    accountReported = true;
+  }
+  let status: Status = result === undefined ? "unavailable" : result.status,
     next: Account = { id: "", name: "" };
-  if (status === "ok") {
+  if (result !== undefined && status === "ok") {
     const copy = JSON.parse(JSON.stringify(result.account || {})) as unknown;
     if (validate(copy, "account")) {
       next = copy as Account;
@@ -69,84 +75,90 @@ export function sync(operation: number): Status {
   return status;
 }
 
-export function setHost(value: HabitsHost): Status {
-  const generation = ++hostOwner;
-  identityPending = false;
-  host = value;
+function resetScopedStatus() {
   entityStatus.value = "unavailable";
-  account.value = { id: "", name: "" };
-  accountStatus.value = "unavailable";
   syncState.value = { pending: false, revision: "" };
   syncStatus.value = "unavailable";
-  setLinkStore(value.links || {});
-  if (generation !== hostOwner) {
-    return "conflict";
-  }
+}
+
+function clearScope(status: Status) {
+  boundAccount = undefined;
+  resetScopedStatus();
+  clearRecordStore(status);
+  setLinkStore({});
+}
+
+function bindScope(value: HabitsHost, generation: number, identity: string): Status {
+  boundAccount = identity;
+  resetScopedStatus();
+  setLinkStore({});
+  const owner = recordOwner.value + 1;
   const status: Status = setRecordStore(value.records, (before, change) => {
-    if (generation !== hostOwner) {
+    if (!current(generation, owner)) {
       return;
     }
-    const owner = recordOwner.value,
-      events = recordEvents(before, change.records);
+    const events = recordEvents(before, change.records);
     if (events.length) {
       const delivered: Status = value.entity ? value.entity(events) : "unavailable";
-      if (owner === recordOwner.value) {
+      if (current(generation, owner)) {
         entityStatus.value = delivered;
       }
     }
-    if (owner === recordOwner.value) {
+    if (current(generation, owner)) {
       sync(1);
     }
   });
-  if (generation !== hostOwner) {
+  if (!current(generation, owner)) {
     return "conflict";
   }
-  const owner = recordOwner.value;
-  refreshAccount();
-  if (owner === recordOwner.value && generation === hostOwner) {
-    sync(0);
+  setLinkStore(value.links || {});
+  if (!current(generation, owner)) {
+    return "conflict";
   }
-  return status;
+  sync(0);
+  return current(generation, owner) ? status : "conflict";
 }
+
+export function setHost(value: HabitsHost): Status {
+  host = value;
+  hostOwner++;
+  accountReported = false;
+  account.value = { id: "", name: "" };
+  accountStatus.value = "unavailable";
+  clearScope("unavailable");
+  return refreshHost();
+}
+
 // The embedding host calls this after its account/sync work, not on a timer.
 export function refreshHost(): Status {
   const active = host,
     owner = recordOwner.value,
-    previous = account.value.id;
+    generation = hostOwner;
   if (!active) {
     return "unavailable";
   }
-  refreshAccount();
-  if (owner !== recordOwner.value) {
+  const identity: Status = refreshAccount(active, generation, owner);
+  if (!current(generation, owner)) {
     return "conflict";
   }
-  if (
-    accountStatus.value !== "ok" &&
-    accountStatus.value !== "missing" &&
-    (previous !== "" || identityPending)
-  ) {
-    // A previously authenticated identity must be confirmed before using a
-    // host whose selected backend may have changed during account work.
-    identityPending = true;
-    clearRecordStore(accountStatus.value);
-    setLinkStore({});
-    return accountStatus.value;
+  if (accountReported && identity !== "ok" && identity !== "missing") {
+    if (boundAccount !== undefined || readStatus.value !== identity) {
+      clearScope(identity);
+    }
+    return identity;
   }
-  if (
-    identityPending ||
-    (accountStatus.value === "ok" && account.value.id !== previous) ||
-    (previous !== "" && accountStatus.value === "missing")
-  ) {
-    return setHost(active);
+  const next = identity === "ok" ? "account:" + account.value.id : identity;
+  if (boundAccount !== next) {
+    return bindScope(active, generation, next);
   }
   sync(0);
-  if (owner !== recordOwner.value) {
+  if (!current(generation, owner)) {
     return "conflict";
   }
   const status: Status = refreshRecords();
-  if (owner !== recordOwner.value) {
+  if (!current(generation, owner)) {
     return "conflict";
   }
   refreshLinks();
-  return status;
+  return current(generation, owner) ? status : "conflict";
 }

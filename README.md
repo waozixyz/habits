@@ -290,8 +290,11 @@ export default <window title="Habits"><App/></window>;
 The caller supplies `call(endpoint, request): string | undefined`, using the
 original eight `habits.v1.*` endpoint names. `connectHost` also accepts typed
 records, links, account, Entity event and sync providers directly. The records
-provider is required. Other providers remain optional; their absence reports
-unavailability. No guest store or transport substitutes for a failed host.
+provider is required. A host that provides no account endpoint can supply
+unscoped records. A host with an account endpoint returns `missing` to select
+its own guest records and reports an explicit `unavailable` status when its
+identity check is temporarily unavailable. `undefined` denotes an omitted
+endpoint. Other providers remain optional and report unavailability when absent.
 
 Link encoders return `undefined` for malformed requests. Endpoint and installed
 app adapters report `invalid` without contacting the provider. Valid v1 request
@@ -315,7 +318,10 @@ revision retains its snapshot, avoiding needless view-cache invalidation.
 Successful record receipts publish the original stable daily half-coin facts,
 undo facts and reward/daily-wallet events, then request host sync. Failed writes
 publish neither. Entity delivery has its own status: it does not turn a durable
-record save into a failed save. A failed refresh clears the displayed snapshot
+record save into a failed save. Identity is resolved before records, links or
+sync are read. A failed identity check clears the account's records and links
+until the embedding host confirms an account or explicitly selects guest access.
+A failed records refresh clears the displayed snapshot
 and blocks further writes until a successful read, while preserving the success
 of an already durable receipt. Events and sync requests currently rely on the
 embedding host; this does not implement login or authenticated transport.

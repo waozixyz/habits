@@ -21,7 +21,9 @@ export interface SyncRead {
 export interface HabitsHost {
   records: RecordStore;
   links?: LinkStore;
-  account?: () => AccountRead;
+  // An omitted endpoint has no identity contract. A host with an account
+  // endpoint reports "missing" when it has explicitly selected guest records.
+  account?: () => AccountRead | undefined;
   entity?: (events: EntityEvent[]) => Status;
   sync?: (operation: number) => SyncRead;
 }

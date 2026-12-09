@@ -25,7 +25,10 @@ export function connectServices(
       }
     },
     links: linkStore(call),
-    account: () => decodeAccount(call(endpoints.account, "{}")),
+    account: () => {
+      const response = call(endpoints.account, "{}");
+      return response === undefined ? undefined : decodeAccount(response);
+    },
     entity: (events) => {
       const request = encodeEvents(events);
       return request === undefined
