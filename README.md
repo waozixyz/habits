@@ -107,8 +107,10 @@ not establish complete app parity.
 Month arithmetic and fixed-height list virtualization live in Ziran's `time`
 and `ui` modules. Loading a long history retains the full document height while
 creating only visible day controls. The calendar uses Monday-first weeks,
-localized original month names and no future-day controls. Returning from a day
-editor retains the chosen history mode and month.
+localized original month names and no future-day controls. As in the original,
+the shown month and loaded daily rows last for the session, history opens on the
+calendar at the top, switching views returns to the top, and returning from day
+or entry editing restores the history mode, month and position.
 
 `shop/` separates persistence actions, validation, form state, icons, activity,
 purchase totals and their UI components. Purchase totals use saved prices and

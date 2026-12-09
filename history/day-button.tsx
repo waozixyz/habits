@@ -5,6 +5,7 @@ import { toggleDay } from "../habit/actions";
 import { dateText } from "../../../../modules/time/time";
 import { habitColor, ink } from "../list/presentation";
 import { historyDay } from "./days";
+import { rememberPosition } from "./state";
 import { Icon } from "../../../../modules/icons/icon";
 
 function accent(date: number): string {
@@ -45,7 +46,10 @@ export function HistoryDay(props: { date: () => number; calendar: boolean }) {
       aria-pressed={historyDay(state.openId.value, props.date()).complete}
       bg={color(props.date(), props.calendar)}
       color={foreground(props.date(), props.calendar)}
-      onClick={() => toggleDay(state.openId.value, props.date())}
+      onClick={() => {
+        rememberPosition();
+        toggleDay(state.openId.value, props.date());
+      }}
     >
       <p>{props.calendar ? props.date() % 100 : dateText(props.date())}</p>
       <p className="history-count" when={selected().counter_enabled && !props.calendar}>

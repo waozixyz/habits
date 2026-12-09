@@ -4,7 +4,8 @@ import { t } from "../locale";
 import { HabitIcon } from "../icons/habit-icon";
 import { Icon } from "../../../../modules/icons/icon";
 import { count, complete, ago, total30 } from "../habit/selectors";
-import { toggleDay, openHabit } from "../habit/actions";
+import { toggleDay } from "../habit/actions";
+import { openHistory } from "../history/state";
 import { planned } from "../habit/schedules";
 import { editHabit } from "../editor/state";
 import { layout } from "./layout";
@@ -118,7 +119,7 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
           <button
             id={`habit-history-${props.habit().id}`}
             className="action"
-            onClick={() => openHabit(props.habit().id)}
+            onClick={() => openHistory(props.habit().id)}
           >
             {t(state.locale.value, "focus_calendar")}
           </button>

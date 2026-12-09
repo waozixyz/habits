@@ -4,7 +4,8 @@ import { scrollBy } from "../../../../modules/scroll";
 import { dragGesture } from "../../../../modules/ui/drag";
 import type { DragPoint } from "../../../../modules/ui/drag";
 import { habits, findHabit } from "../habit/selectors";
-import { openHabit, reorderHabit } from "../habit/actions";
+import { reorderHabit } from "../habit/actions";
+import { openHistory } from "../history/state";
 import { state } from "../state";
 
 export const dropPosition = signal(-1),
@@ -75,7 +76,7 @@ export const drag = dragGesture({
       return;
     }
     if (row.deactivated) {
-      openHabit(id);
+      openHistory(id);
     } else {
       state.expandedId.value = state.expandedId.value === id ? "" : id;
     }

@@ -5,6 +5,7 @@ import { state } from "../state";
 import { t } from "../locale";
 import { filled } from "../../../../modules/text/format";
 import { HistoryDay } from "./day-button";
+import { selected } from "../habit/selectors";
 
 function monthTitle(offset: number): string {
   const first = monthStart(today(), offset);
@@ -70,7 +71,11 @@ export function HistoryCalendar() {
       {monthGrid(today(), state.monthOffset.value).weeks.map((week, index) => (
         <div className="calendar-row" key={`week-${index}`}>
           {week.map((date, column) => (
-            <div width={cellWidth()} height={56} key={`column-${column}`}>
+            <div
+              width={cellWidth()}
+              height={selected().counter_enabled ? 56 : 50}
+              key={`column-${column}`}
+            >
               <div when={date > 0 && date <= today()}>
                 <HistoryDay date={() => date} calendar={true} />
               </div>

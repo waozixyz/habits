@@ -9,20 +9,11 @@ import { earned } from "../shop/wallet";
 import { dayComplete, completionMinute } from "./completion";
 import { entries, openEntry, startSpan } from "../day/entries";
 import { reorderedHabits, type ReorderAction } from "./order";
-import { historyDays } from "../history/state";
 import { links, linkNotice, openLink } from "../links/client";
 import { sessionCount } from "../links/counts";
 import { containsTarget, hasUnresolvedTargets } from "../links/targets";
 import { viewOf } from "../links/sessions";
 import { openDay } from "../day/navigation";
-
-export function openHabit(id: string) {
-  state.openId.value = id;
-  state.screen.value = "habit";
-  state.monthOffset.value = 0;
-  state.habitTab.value = "calendar";
-  historyDays.value = 31;
-}
 
 export function commitDay(row: DayRecord): boolean {
   const habit = findHabit(row.habit_id);

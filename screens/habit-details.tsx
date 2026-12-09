@@ -5,7 +5,7 @@ import { changeField, moveHabit } from "../habit/actions";
 import { editHabit } from "../editor/state";
 import { HistoryCalendar } from "../history/calendar";
 import { WeeklyHistory } from "../history/weekly";
-import { historyView } from "../history/state";
+import { historyView, positionPending, restorePosition } from "../history/state";
 import { openStatistics } from "../statistics/state";
 import { IconButton } from "../components/icon-button";
 
@@ -69,8 +69,11 @@ export function HabitDetails() {
           {t(state.locale.value, "focus_calendar")}
         </button>
       </div>
-      <HistoryCalendar />
-      <WeeklyHistory />
+      <div id="history-view">
+        <HistoryCalendar />
+        <WeeklyHistory />
+      </div>
+      <div when={positionPending()} onFrame={restorePosition} />
     </section>
   );
 }
