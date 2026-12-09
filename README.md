@@ -262,6 +262,8 @@ active-index insertion rules and pause/resume history; cancelled and outside
 drops do not write records. Fresh profiles start with
 meditation, reading, walking, drinking water and stretching in the selected
 language; existing profiles retain their habits without adding starters.
+The Meditation starter links breathing, meditation and pattern sessions, matching
+the original default practice selection.
 Record changes and completed sync exchanges use conditional document writes.
 The provider compares the complete saved snapshot while committing. On conflict,
 the app refreshes that snapshot before retrying, preserving the competing

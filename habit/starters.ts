@@ -1,5 +1,6 @@
 import { newHabit } from "../data/defaults";
 import { t } from "../locale";
+import { defaultPractices } from "../links/rules";
 
 export function starterHabits(locale: number) {
   const meditation = newHabit("meditation", t(locale, "default_meditation_name"), 0);
@@ -8,6 +9,7 @@ export function starterHabits(locale: number) {
   meditation.color_g = 183;
   meditation.color_b = 230;
   meditation.sync_mode = 1;
+  meditation.sync_activity = defaultPractices;
   const reading = newHabit("reading", t(locale, "default_reading_name"), 1);
   reading.icon = 25;
   reading.color_r = 230;

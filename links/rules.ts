@@ -9,6 +9,7 @@ export const wimHof = 1,
   workout = 64;
 export const withoutRounds = 118,
   diary = 16777216;
+export const defaultPractices = wimHof | meditation | patterns;
 export const practices = [
   { mask: wimHof, key: "exercise_wim_hof" },
   { mask: meditation, key: "exercise_meditation" },
