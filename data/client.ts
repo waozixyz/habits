@@ -56,37 +56,40 @@ export function settleWrites(): boolean {
   if (held === undefined) {
     return false;
   }
-  if (held.write.done()) {
-    pending = undefined;
-    writeStatus.value = "ok";
-    if (held.owner === recordOwner.value) {
-      refreshRecords();
-      if (held.owner === recordOwner.value && held.after !== undefined) {
-        held.after(held.before, held.change);
-      }
-      if (held.owner === recordOwner.value && held.onDurable !== undefined) {
-        held.onDurable();
-      }
+  let status: Status = "ok";
+  if (!held.write.done()) {
+    if (pending !== held) {
+      return false;
     }
-    return true;
-  }
-  if (held.write.failed()) {
-    pending = undefined;
-    writeStatus.value = "failed";
-    return true;
-  }
-  if (held.write.conflict()) {
-    // Another writer's durable row won the compare-and-write: this change
-    // never happened, so no durable callback runs. Reread the durable
-    // snapshot so the next attempt starts from the current data.
-    pending = undefined;
-    writeStatus.value = "conflict";
-    if (held.owner === recordOwner.value) {
-      refreshRecords();
+    if (held.write.failed()) {
+      status = "failed";
+    } else {
+      if (pending !== held || !held.write.conflict()) {
+        return false;
+      }
+      status = "conflict";
     }
-    return true;
   }
-  return false;
+  if (pending !== held) {
+    // Polling a host-owned receipt can switch accounts and queue a new write.
+    return false;
+  }
+  pending = undefined;
+  writeStatus.value = status;
+  if (status !== "failed" && held.owner === recordOwner.value) {
+    refreshRecords();
+  }
+  if (status === "ok" && held.owner === recordOwner.value && held.after !== undefined) {
+    held.after(held.before, held.change);
+  }
+  if (
+    status === "ok" &&
+    held.owner === recordOwner.value &&
+    held.onDurable !== undefined
+  ) {
+    held.onDurable();
+  }
+  return true;
 }
 
 export function refreshRecords(): Status {

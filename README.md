@@ -333,7 +333,9 @@ and Back 5. Identification returns `inbe.habits`, its original name/icon metadat
 minimum API 1 and protocol `0x41505031`, without contacting services. Frame refreshes
 the selected host, then applies its requested locale and consumes a pending
 `leave`/`stay` reply once. Save returns `saved`/`failed`; Back returns
-`handled`/`unhandled`. Host refreshes are explicit, with no background timer.
+`handled`/`unhandled`. Explicit host refreshes advance pending record receipts
+and link operations after confirming the current account. Successful receipts
+request sync once. An account change discards stale completions.
 
 The `leave` command returns `leave` immediately for a clean editor or `pending`
 while the controlled confirmation offers Save, Discard and Keep editing. Failed

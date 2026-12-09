@@ -4,9 +4,10 @@ import {
   clearRecordStore,
   refreshRecords,
   recordOwner,
-  readStatus
+  readStatus,
+  settleWrites
 } from "../data/client";
-import { setLinkStore, refreshLinks } from "../links/client";
+import { setLinkStore, refreshLinks, settleLinks } from "../links/client";
 import { recordEvents } from "./events";
 import { validate } from "../data/wire";
 import type { HabitsHost, SyncState, AccountRead, SyncRead } from "./contracts";
@@ -155,10 +156,18 @@ export function refreshHost(): Status {
   if (!current(generation, owner)) {
     return "conflict";
   }
-  const status: Status = refreshRecords();
+  refreshRecords();
   if (!current(generation, owner)) {
     return "conflict";
   }
   refreshLinks();
-  return current(generation, owner) ? status : "conflict";
+  if (!current(generation, owner)) {
+    return "conflict";
+  }
+  settleWrites();
+  if (!current(generation, owner)) {
+    return "conflict";
+  }
+  settleLinks();
+  return current(generation, owner) ? readStatus.value : "conflict";
 }
