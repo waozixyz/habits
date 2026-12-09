@@ -14,12 +14,7 @@ export function IconButton(props: {
       title={props.label()}
       onClick={props.onClick}
     >
-      <Icon
-        id={() => props.icon}
-        size={20}
-        color={() => "#0b0b0b"}
-        label={props.label}
-      />
+      <Icon id={() => props.icon} size={20} label={props.label} />
     </button>
   );
 }

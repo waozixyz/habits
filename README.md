@@ -126,6 +126,10 @@ with the amount; coin color follows the shared theme. Native Linux and browser
 checks cover cancelling and confirming a purchase, durable wallet readback and
 light/dark rendering. Android verification of this artwork remains pending.
 
+Monochrome action and reward icons inherit their surrounding text color through
+the shared image host. Explicit habit colors and the colored reward PNGs retain
+their own colors.
+
 The five original reward bitmaps are stored as PNGs with identical decoded pixels. `energy-drink.svg` preserves
 the original stroked path; its 64-pixel PNG is a source asset for the existing
 image host. Desktop vector charts use the optional Ziran Cairo painter; Android uses Canvas. Purchase confirmation

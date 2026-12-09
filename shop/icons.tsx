@@ -57,7 +57,7 @@ export function RewardIcon(props: {
         }
         name={() => iconLabel(rewardIcon(props.id()))}
         size={props.size ?? 28}
-        color={props.color || (() => "#0b0b0b")}
+        color={props.color}
       />
       <img
         when={rewardIcon(props.id()) === 76 || rewardIcon(props.id()) > 84}
@@ -68,7 +68,7 @@ export function RewardIcon(props: {
           rewardIcon(props.id()) === 89
             ? props.color
               ? props.color()
-              : "#0b0b0b"
+              : "currentColor"
             : undefined
         }
         alt={iconLabel(rewardIcon(props.id()))}

@@ -17,7 +17,7 @@ export function HabitIcon(props: {
         when={props.id() === -1}
         height={props.size ?? 28}
         font-size={props.size ?? 28}
-        color={props.color ? props.color() : "#e6e9ee"}
+        color={props.color ? props.color() : undefined}
       >
         {props.name()
           ? props
@@ -40,7 +40,7 @@ export function HabitIcon(props: {
         srcHeight={64}
         width={props.size ?? 28}
         height={props.size ?? 28}
-        imageColor={props.color ? props.color() : "#e6e9ee"}
+        imageColor={props.color ? props.color() : "currentColor"}
         alt={props.name()}
       />
     </div>
