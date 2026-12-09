@@ -39,19 +39,20 @@ semantics, the original ten languages, public host endpoints and account isolati
 | Schedules | Daily/weekly/monthly/yearly/formula/none, every-N, month days, last day, nth weekday, schedule history | Recurrence/formula module, normalization and dated history; all six modes have editor controls |
 | Questions and entries | Text/number/time/yes-no answers, goals, multiple entries, timed spans, editing/deletion, linked sessions and rounds | Original type-specific goal choices/defaults, clock/duration bounds and span start/end question roles; separate entry/count dialogs, bounded text/number fields, clearable yes/no answers, shared clock pickers with clipped pixel scrolling, wheel glide and drag momentum, Save/Skip/Cancel, timestamp-preserving editing, deletion and automatic running spans; linked-practice selection, grouped sessions, bounded round editing, round/session deletion and counter floors; entry headings/actions remain visible while answers scroll |
 | Statistics | Streaks, planned completion, trends, answer metrics, hourly activity, global summaries | Separate global/per-habit screens with current/best streaks, last-30-day totals, hourly and weekday distributions, span/answer figures, recent text answers and change history; daily completion lines, grouped numeric/duration bars, clock scatter plots and historical target bands; selectable global counter, duration and numeric/time trends with saved series visibility; linked completion counts, practice durations, mood distribution, weekly/monthly hold rounds with daily averages and global practice trends; shared hover labels, tap-pinned point labels and keyboard selection |
-| Rewards | Full reward management/icons, borrow limit, half-coin accounting, daily claim, purchase history/statistics | Modular reward editor with all 89 original icons, original name/price/count limits, step controls, historical half-coin accounting, daily claim, ten latest earned/spent activities, separate global/per-reward purchase statistics and a shared native/browser purchase dialog; remaining visual parity pending |
+| Rewards | Full reward management/icons, borrow limit, half-coin accounting, daily claim, purchase history/statistics | Modular reward editor with all 89 original icons, original name/price/count limits, step controls, historical half-coin accounting, daily claim, ten latest earned/spent activities, separate global/per-reward purchase statistics and a shared purchase dialog. Android 15 verified the Shop wallet and borrow-limit coin rendering. Linux and browser verified purchase cancellation, confirmation and durable readback. |
 | Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Profile editing, local account creation and sign-out use `../entity`; standalone records follow the selected owner/server, with separate guest records; durable outbox, original six-collection encoding and encryption, complete-download staging and atomic incoming reconciliation implemented; optional records/account/events/links/sync host adapters with owner-scoped drafts; Entity account identity uses signed Mesh login and device-bound encrypted sync; original SQLite account snapshots can be imported on Linux before first use; standalone Practice sessions and Diary day records use the selected account |
-| UI platform | Full text editing, input attributes and types, clipboard/IME, scrolling, dialogs, icons, accessibility | Partial; host work in progress |
+| UI platform | Full text editing, input attributes and types, clipboard/IME, scrolling, dialogs, icons, accessibility | Verified Adwaita light/dark on Linux and Material light/dark on Android. Android 11 and 15 checks exercised native composing input, clipboard paste and save/reopen. A 320dp Android swipe reached the fourth day through the overview scroll area. Browser checks covered narrow and wide layouts, single-line habit names and 48px day controls. |
 | Locales | All original strings in English, German, Spanish, Czech, French, Portuguese, Russian, Japanese, Korean and Chinese | All 285 original catalog keys restored verbatim in ten languages, alongside current screen strings; additional complete machine-translated catalogs use the same shared language registry as Entity; original achievement catalogs retained |
 | Embedding | Existing host endpoint contracts, standalone and embedded operation with identical records | Explicit standalone/embedded entries, typed records/account/events/links/sync providers, original endpoint adapters and lifecycle request/reply handling; an embedded native host verified authenticated writes and account-node isolation against two Mesh nodes |
 
-Equivalent legacy comparisons start after the same behavior and data workloads pass on both apps.
-Use the same physical host/device, build mode, dataset, fonts and interaction
-sequence. Measure clean/incremental build time, executable/ZX/APK sizes, startup
-to a usable screen, idle/peak memory, frame/input latency and account sync costs.
-Run both host builds on the same physical host; compare Android builds on
-the same Moto device. Keep raw samples and toolchain revisions. Compare native and portable execution
-separately. Do not compare a reduced port to the complete legacy application.
+The matched Linux benchmark ran the original app and the current native app on
+the same host, with the same font, locale and counter interactions. It used 1
+and 100 existing records and both fresh and reused app profiles. Across 24
+runs, median startup and peak memory improved in all four workloads. Record
+visibility improved in two workloads and took longer in two. Raw samples and
+toolchain revisions stay with the local benchmark results. The fresh Moto
+installation verified launch, and the Android emulator runs verified the input
+and rendering behavior described here. Comparative timing covers Linux only.
 
 `data/` now implements the original v1 record field ordering, commit SHA-256
 receipts, idempotent retries, revision conflicts, tombstones and unknown-field
@@ -76,8 +77,9 @@ Private browser verification covers account creation, sign-out, recovery and
 record isolation across two real Mesh nodes. After the original browser profile
 is removed, a fresh profile can recover the account from its encrypted online
 backup and download each node's records through the full Habits app. The selected
-node and downloaded records survive a reload. Native input and visual parity
-remain open.
+node and downloaded records survive a reload. Private Android 11 and 15 runs
+verified actual composing input, a hardware key, clipboard paste and editor
+persistence after reopening. The current Moto build was installed and launched.
 
 Recovery's option to keep the current profile copies that Entity profile,
 including its node list, into the restored account. Leaving the option off
@@ -133,9 +135,10 @@ UTF-8 bytes, preserving the original 63-byte capacity in every locale.
 
 Balances, prices and wallet activity use the portable `Coin` SVG from Ziran's
 generic `icons` module. The Habits `CoinAmount` component pairs that artwork
-with the amount; coin color follows the shared theme. Native Linux and browser
+with the amount. Coin color follows the shared theme. Native Linux and browser
 checks cover cancelling and confirming a purchase, durable wallet readback and
-light/dark rendering. Android verification of this artwork remains pending.
+light/dark rendering. Android 15 displayed the shared SVG beside the header
+balance, Shop wallet and borrow limit.
 
 Monochrome action and reward icons inherit their surrounding text color through
 the shared image host. Explicit habit colors and the colored reward PNGs retain
@@ -147,8 +150,10 @@ image host. Desktop vector charts use the optional Ziran Cairo painter; Android 
 uses Ziran's shared controlled dialog: it centers over the viewport, isolates
 background input and accessibility, supports Cancel/Escape/Android Back, and
 restores shop focus and scroll position. Its implementation lives separately
-in `shop/confirmation.tsx`; reward rows keep no dialog layout logic. Whole-app
-visual parity remains incomplete.
+in `shop/confirmation.tsx`. Android 15 visual checks covered the overview,
+calendar and week history, global statistics and Shop. The Android reward
+check covered the empty Shop and coin rendering. Purchase confirmation and
+wallet readback were exercised on Linux and in the browser.
 
 `statistics/` separates completion windows, historical goals, answer calculations,
 formatting and screen sections. Question roles live in `habit/questions.ts` and
@@ -162,7 +167,11 @@ the plot enters the viewport. Point selection works by pointer, keyboard and
 accessibility activation. Global measurement trends preserve original series
 keys, chronological points, per-series scales and initial selection by active days. Selection persistence and
 data projection live in separate feature modules; the legend uses the shared
-virtual list. Shared hover labels and tap-pinned point labels work across distributions, answers and trends; exact visual parity remains open.
+virtual list. Shared hover labels and tap-pinned point labels work across
+distributions, answers and trends. The Android 15 check rendered the global
+statistics chart frame, date labels and measurement controls with an empty
+series. Populated chart rendering and point selection still need coverage on
+Android.
 
 `links/` separates the original practice masks and session rules, wire codecs,
 optional host adapter, account snapshot state, actions and session UI. Embedding
@@ -193,7 +202,10 @@ same day projection. Practice statistics preserve the original sample limits,
 source selection, durations, mood colors and daily hold averages. Temporary
 cross-runtime and browser/native interaction fixtures exercise these paths. A
 local Mesh round trip verified that independent clients receive the original
-Practice session, round edits and deletion. Complete app parity remains open.
+Practice session, round edits and deletion. Native verification opened the
+installed Diary editor, saved an encrypted change and reopened it after a
+restart. A Practice round entered through Habits also survived a provider
+restart. Browser checks exercised both installed providers.
 
 The column resize handle previews its width without writing records on each
 move, then saves once on release. Pointer cancellation restores the saved
@@ -417,4 +429,4 @@ Material UI supplies the surfaces, rounded filled/tonal controls and focus style
 Temporary local browser and controller checks exercise all seven steps, scrim
 transparency, translations, suppression, completion errors and owner changes.
 Long paragraphs scroll within the guide in short viewports, with the heading
-and actions visible. Full original parity remains in progress.
+and actions visible.
