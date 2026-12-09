@@ -38,8 +38,12 @@ export function tableLayout(
     return { nameWidth, dayWidth, days, names: true };
   }
   days = Math.min(7, Math.max(4, Math.floor((width - 36) / minimum)));
-  dayWidth = Math.min(maximum, Math.max(minimum, Math.floor((width - 36) / days)));
-  nameWidth = Math.max(36, width - dayWidth * days);
+  dayWidth = Math.min(
+    maximum,
+    Math.max(0, Math.floor(width / days)),
+    Math.max(1, Math.floor((width - 36) / days))
+  );
+  nameWidth = Math.max(0, width - dayWidth * days);
   return { nameWidth, dayWidth, days, names: false };
 }
 
