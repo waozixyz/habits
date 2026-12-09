@@ -4,7 +4,7 @@ import { t } from "../locale";
 import { dateText } from "../../../../modules/time/time";
 import { statistics } from "./state";
 import { Figure, FigurePair } from "./figures";
-import { answerFigures } from "./presentation";
+import { answerCoverage, answerFigures } from "./presentation";
 import { averageText } from "./values";
 import type { AnswerStatistics } from "./answers";
 
@@ -67,7 +67,7 @@ export function AnswerSummary() {
           <div when={chart.type === 1}>
             <Figure
               label={() => t(state.locale.value, "stats_answered")}
-              value={() => String(chart.answered)}
+              value={() => answerCoverage(chart)}
             />
             {chart.recent.map((row, index) => (
               <div key={`recent-${index}`}>

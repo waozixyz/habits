@@ -28,6 +28,10 @@ export function dayCount(days: number): string {
   );
 }
 
+export function answerCoverage(chart: AnswerStatistics): string {
+  return String(chart.days) + "/30";
+}
+
 export function answerFigures(chart: AnswerStatistics): {
   firstLabel: string;
   first: string;
@@ -40,18 +44,24 @@ export function answerFigures(chart: AnswerStatistics): {
     second = "-";
   if (chart.type === 4) {
     firstLabel = "answer_yes";
-    first = String(chart.yes);
-    secondLabel = "answer_no";
-    second = String(chart.no);
-  } else if (chart.type === 3) {
-    first = averageText(3, chart.average);
-    secondLabel = "stats_time_range";
-    if (chart.points.length) {
-      second = valueText(3, chart.lowest) + " - " + valueText(3, chart.highest);
+    secondLabel = "stats_answered";
+    second = answerCoverage(chart);
+    if (chart.answered > 0) {
+      first =
+        String(
+          Math.floor(
+            (chart.yes * 100 + Math.floor(chart.answered / 2)) / chart.answered
+          )
+        ) + "%";
     }
   } else if (chart.points.length) {
     first = averageText(chart.type, chart.average);
-    second = chart.type === 5 ? spanText(chart.highest) : String(chart.sum);
+    if (chart.type === 3) {
+      secondLabel = "stats_time_range";
+      second = valueText(3, chart.lowest) + " - " + valueText(3, chart.highest);
+    } else {
+      second = chart.type === 5 ? spanText(chart.highest) : String(chart.sum);
+    }
   }
   if (chart.judged > 0) {
     secondLabel = "stats_on_target";
