@@ -18,8 +18,8 @@ import { newHabit } from "../data/defaults";
 import { today } from "../../../../modules/time/time";
 import { resetGuide } from "../guide/state";
 
-export function restoreView() {
-  state.screen.value = "overview";
+export function restoreView(screen = "overview") {
+  state.screen.value = screen;
   state.openId.value = "";
   state.expandedId.value = "";
   state.showInactive.value = false;

@@ -28,7 +28,7 @@ import {
 } from "./client";
 import { restoreView } from "../host/view";
 import { syncStatus } from "../host/client";
-import { restorePreferences } from "../state";
+import { restorePreferences, state } from "../state";
 import {
   links,
   linkStatus,
@@ -93,6 +93,12 @@ export function startStandalone() {
     if (scope === selected && (current === undefined || current())) {
       return false;
     }
+    // A node change within the same account discards Habits drafts, while
+    // the account's Entity profile stays open on the selected node.
+    const screen =
+      state.screen.value === "profile" && current !== undefined && current()
+        ? "profile"
+        : "overview";
     stopSync();
     selected = scope;
     if (owner !== "") {
@@ -157,7 +163,7 @@ export function startStandalone() {
       installed = discovered;
       setLinkStore(discovered.store);
       nextLinkRefresh = 0;
-      restoreView();
+      restoreView(screen);
       return true;
     }
     setRecordStore(createStore(storage));
