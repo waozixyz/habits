@@ -174,7 +174,7 @@ export function startStandalone() {
     ) {
       const migrated = prototypeRecords();
       if (migrated.ok) {
-        commit(migrated.records, recordOwner.value, restoreView);
+        commit(migrated.records, recordOwner.value, () => restoreView());
       } else {
         writeStatus.value = "failed";
       }
