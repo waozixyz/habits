@@ -160,17 +160,20 @@ main {
   margin: 0 0 8px;
   font-size: var(--mui-font-20);
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 .summary-heading {
   display: flex;
   align-items: center;
   gap: 12px;
-  height: 44px;
+  min-height: 44px;
 }
 .summary-heading h1 {
+  min-width: 0;
   margin: 0;
   font-size: var(--mui-font-24);
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 .new-habit {
   min-width: 44px;
@@ -199,13 +202,14 @@ main {
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 44px;
+  min-height: 44px;
   margin: 6px 0 0;
 }
 .summary-count {
   min-width: 0;
   margin: 0;
   font-size: var(--mui-font-13);
+  overflow-wrap: anywhere;
 }
 .shop-balance {
   min-width: 0;
@@ -588,6 +592,7 @@ main {
   flex-shrink: 0;
 }
 .language-select {
+  min-width: 0;
   height: 26px;
   padding: 0 4px;
   border: 0px solid #000000;
