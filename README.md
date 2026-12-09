@@ -279,7 +279,6 @@ The provider compares the complete saved snapshot while committing. On conflict,
 the app refreshes that snapshot before retrying, preserving the competing
 writer's records, receipts and outbox.
 
-
 `day/` separates draft state, answer validation, persistence actions, clock-field
 bindings, answer rows, entry lists and entry/count dialogs. Cancelling discards
 the draft; editing does not add another entry or increment a counter. Storage
@@ -294,6 +293,9 @@ Entry actions resolve a live record in the current habit and day. Repeating a
 deletion or span completion does not write again; a stale draft cannot restore
 an entry that was deleted during editing. Pending and failed writes retain the
 draft, and a receipt for an earlier draft cannot close its replacement.
+Counter buttons disable while a write is pending and at their count limits.
+Write failures appear inside the counter dialog so the same change can be
+retried. The dialog hides when its habit or record store becomes unavailable.
 
 `app.tsx` opens standalone records for the selected Entity account or guest.
 Import `embedded.tsx` to use Habits with another application’s records provider.

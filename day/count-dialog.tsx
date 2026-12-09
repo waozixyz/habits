@@ -3,7 +3,8 @@ import { Dialog } from "../../../../modules/ui/dialog";
 import { dateText, today } from "../../../../modules/time/time";
 import { state } from "../state";
 import { t } from "../locale";
-import { count, countFloor, selected } from "../habit/selectors";
+import { count, countFloor, findHabit, selected } from "../habit/selectors";
+import { readStatus, writeStatus } from "../data/client";
 import { stepCount } from "../habit/actions";
 import { filled } from "../../../../modules/text/format";
 import { openEntry } from "./entries";
@@ -15,7 +16,11 @@ export function CountDialog() {
   return (
     <Dialog
       id="count-dialog"
-      open={() => state.dialog.value === "count"}
+      open={() =>
+        state.dialog.value === "count" &&
+        readStatus.value === "ok" &&
+        findHabit(state.openId.value) !== undefined
+      }
       label={() => selected().name}
       width={() => Math.min(340, viewport().width - 32)}
       onCancel={() => {
@@ -34,13 +39,17 @@ export function CountDialog() {
       <p className="entry-muted">
         {t(state.locale.value, "counter_target")} {selected().counter_target}
       </p>
-      <div className="entry-controls count-actions">
+      <div
+        className="entry-controls count-actions"
+        aria-busy={writeStatus.value === "pending"}
+      >
         <button
           id="count-decrement"
           className="mui-tonal"
           disabled={
+            writeStatus.value === "pending" ||
             count(state.openId.value, state.activeDate.value) <=
-            countFloor(state.openId.value, state.activeDate.value)
+              countFloor(state.openId.value, state.activeDate.value)
           }
           onClick={() => {
             stepCount(state.openId.value, state.activeDate.value, -1);
@@ -51,6 +60,10 @@ export function CountDialog() {
         <button
           id="count-increment"
           className="mui-tonal"
+          disabled={
+            writeStatus.value === "pending" ||
+            count(state.openId.value, state.activeDate.value) >= 2147483646
+          }
           onClick={() => {
             if (selected().questions.length) {
               openEntry("");
@@ -62,6 +75,12 @@ export function CountDialog() {
           +
         </button>
       </div>
+      <p
+        role="alert"
+        when={writeStatus.value !== "ok" && writeStatus.value !== "pending"}
+      >
+        {t(state.locale.value, "results_write_failed")}
+      </p>
       <button
         id="count-entries"
         className="mui-outlined"
