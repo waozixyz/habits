@@ -7,7 +7,7 @@ import { count, complete, ago, total30 } from "../habit/selectors";
 import { secondaryPress, toggleDay } from "../habit/actions";
 import { openHistory } from "../history/state";
 import { editHabit } from "../editor/state";
-import { layout } from "./layout";
+import { dayTargetSize, layout } from "./layout";
 import { habitColor, ink, dayLabel } from "./presentation";
 import { openStatistics } from "../statistics/state";
 import { drag, beginReorder, reorderKey } from "./reorder";
@@ -69,19 +69,10 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
           >
             <button
               id={`habit-day-${props.habit().id}-${offset}`}
-              className="day-dot"
+              className="day-target"
               when={hasDay(props.habit(), offset)}
-              width={Math.min(28, Math.max(18, Math.floor(layout().dayWidth * 0.6)))}
-              height={Math.min(28, Math.max(18, Math.floor(layout().dayWidth * 0.6)))}
-              bg={
-                complete(props.habit().id, ago(offset)) ? habitColor(props.habit()) : ""
-              }
-              border={
-                complete(props.habit().id, ago(offset))
-                  ? `1px solid ${habitColor(props.habit())}`
-                  : ""
-              }
-              color={complete(props.habit().id, ago(offset)) ? ink(props.habit()) : ""}
+              width={layout().dayWidth}
+              height={dayTargetSize}
               aria-label={`${props.habit().name}, ${dayLabel(offset)}, ${ago(offset)}`}
               aria-pressed={complete(props.habit().id, ago(offset))}
               onKeyDown={(event) => rowTab(props.habit(), offset, event)}
@@ -98,19 +89,37 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
                 return true;
               }}
             >
-              <p when={props.habit().counter_enabled}>
-                {count(props.habit().id, ago(offset)) || ""}
-              </p>
-              <Icon
-                id={() =>
-                  complete(props.habit().id, ago(offset)) &&
-                  !props.habit().counter_enabled
-                    ? 6
-                    : 0
+              <div
+                className="day-dot"
+                aria-hidden={true}
+                bg={
+                  complete(props.habit().id, ago(offset))
+                    ? habitColor(props.habit())
+                    : ""
                 }
-                size={18}
-                color={() => ink(props.habit())}
-              />
+                border={
+                  complete(props.habit().id, ago(offset))
+                    ? `1px solid ${habitColor(props.habit())}`
+                    : ""
+                }
+                color={
+                  complete(props.habit().id, ago(offset)) ? ink(props.habit()) : ""
+                }
+              >
+                <p when={props.habit().counter_enabled}>
+                  {count(props.habit().id, ago(offset)) || ""}
+                </p>
+                <Icon
+                  id={() =>
+                    complete(props.habit().id, ago(offset)) &&
+                    !props.habit().counter_enabled
+                      ? 6
+                      : 0
+                  }
+                  size={18}
+                  color={() => ink(props.habit())}
+                />
+              </div>
             </button>
           </div>
         ))}

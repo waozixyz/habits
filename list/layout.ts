@@ -4,6 +4,7 @@ import { integer } from "../../../../modules/text/ascii";
 import { measureTextWidth } from "../../../../modules/ui/text-width";
 import { dayLabel } from "./presentation";
 
+export const dayTargetSize = 48;
 export const previewNameWidth = signal(0);
 const dayHeadings = [0, 1, 2, 3, 4, 5, 6].map((offset) =>
   measureTextWidth(`habit-day-label-${offset}`, () => dayLabel(offset))
@@ -21,9 +22,9 @@ export interface TableLayout {
 export function tableLayout(
   width: number,
   preferred = 150,
-  minimumDayWidth = 30
+  minimumDayWidth = dayTargetSize
 ): TableLayout {
-  const minimum = Math.max(30, Math.ceil(minimumDayWidth));
+  const minimum = Math.max(dayTargetSize, Math.ceil(minimumDayWidth));
   const maximum = Math.max(72, minimum);
   let days = 7;
   while (days > 4 && width - preferred < days * minimum) {
@@ -53,7 +54,7 @@ export function savedNameWidth(text: string): number {
 }
 
 export function layout(): TableLayout {
-  let minimum = 30;
+  let minimum = dayTargetSize;
   for (let i = 0; i < dayHeadings.length; i++) {
     minimum = Math.max(minimum, dayHeadings[i].width());
   }

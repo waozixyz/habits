@@ -283,7 +283,7 @@ textarea.field {
 }
 .habit-name p {
   margin: 0;
-  font-size: var(--mui-font-13);
+  font-size: var(--mui-body1-size);
 }
 .habit-badge {
   border-radius: 99px;
@@ -297,29 +297,36 @@ textarea.field {
   justify-content: center;
   height: 60px;
 }
-.day-dot {
+.habits button.day-target {
+  appearance: none;
   min-width: 0;
   min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 99px;
   padding: 0;
-  font-size: var(--mui-font-16);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+}
+.day-dot {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 99px;
   background: var(--mui-surface-container);
   color: var(--mui-text);
   border: 1px solid var(--mui-divider);
 }
-.day-dot[aria-pressed="false"]:enabled:hover {
+.day-target[aria-pressed="false"]:enabled:hover .day-dot {
   background: var(--mui-selected);
 }
-.day-dot[aria-pressed="false"]:enabled:active {
+.day-target[aria-pressed="false"]:enabled:active .day-dot {
   background: var(--mui-pressed);
 }
-.mui-platform-gtk button.day-dot {
-  appearance: none;
-}
-.mui-platform-gtk button.day-dot:focus-visible {
+.habits button.day-target:focus-visible {
   outline: var(--mui-focus-width) solid var(--mui-tone);
 }
 .day-dot p {
@@ -328,16 +335,16 @@ textarea.field {
 }
 .habit-expanded {
   margin: 0;
-  padding: 4px 8px 6px;
+  padding: 2px 8px;
 }
 .habit-expanded h2 {
   margin: 0;
-  font-size: var(--mui-font-13);
+  font-size: var(--mui-body1-size);
 }
 .habit-description,
 .habit-activity {
   margin: 3px 0 0;
-  font-size: var(--mui-font-12);
+  font-size: var(--mui-body2-size);
 }
 .habit-activity {
   color: var(--muted);
