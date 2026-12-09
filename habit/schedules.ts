@@ -9,12 +9,13 @@ import {
 } from "../../../../modules/time/calendar";
 
 export function fromWeekdays(weekdays: number): Schedule {
+  const off = (weekdays & 128) !== 0;
   return {
     from: 0,
-    repeat: (weekdays & 128) !== 0 ? 6 : 2,
+    repeat: off ? 6 : 2,
     every: 1,
     start: 0,
-    weekdays: weekdays & 127 || 127,
+    weekdays: off ? 0 : weekdays & 127 || 127,
     month_days: 0,
     last_day: 0,
     week_of_month: 0,
@@ -310,28 +311,28 @@ export function setSchedule(
     habit.schedules = [rule];
     return true;
   }
-  const rows: Schedule[] = [];
   if (!habit.schedules.length) {
-    rows.push(current);
-  }
-  for (let i = 0; i < habit.schedules.length; i++) {
-    if (habit.schedules[i].from < date) {
-      rows.push(habit.schedules[i]);
-    }
+    habit.schedules.push(current);
   }
   rule.from = date;
-  if (rows.length && same(rows[rows.length - 1], rule)) {
-    habit.schedules = rows;
+  const last = habit.schedules.length - 1;
+  if (last > 0 && habit.schedules[last].from >= date) {
+    habit.schedules[last] = rule;
+    if (same(habit.schedules[last - 1], rule)) {
+      const retained: Schedule[] = [];
+      for (let i = 0; i < last; i++) {
+        retained.push(habit.schedules[i]);
+      }
+      habit.schedules = retained;
+    }
     return true;
   }
-  if (rows.length >= 16) {
+  if (habit.schedules.length >= 16) {
     const trimmed: Schedule[] = [];
-    for (let i = 1; i < rows.length; i++) {
-      trimmed.push(rows[i]);
+    for (let i = 1; i < habit.schedules.length; i++) {
+      trimmed.push(habit.schedules[i]);
     }
     habit.schedules = trimmed;
-  } else {
-    habit.schedules = rows;
   }
   habit.schedules.push(rule);
   return true;
