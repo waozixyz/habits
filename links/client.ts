@@ -25,7 +25,11 @@ export function setLinkStore(value: LinkStore): Status {
 }
 
 export function refreshLinks(): Status {
-  const result: LinkRead = store.read ? store.read() : { status: "unavailable" };
+  const owner = linkOwner.value,
+    result: LinkRead = store.read ? store.read() : { status: "unavailable" };
+  if (owner !== linkOwner.value) {
+    return "conflict";
+  }
   let next = emptyLinks();
   let status: Status = result.status;
   if (status === "ok" && result.data !== undefined) {
@@ -68,8 +72,15 @@ export function editLink(
     linkNotice.value = true;
     return "unavailable";
   }
-  const result = store.edit(change);
+  const owner = linkOwner.value,
+    result = store.edit(change);
+  if (owner !== linkOwner.value) {
+    return "conflict";
+  }
   function finish(receipt: LinkResult): Status {
+    if (owner !== linkOwner.value) {
+      return "conflict";
+    }
     let status: Status = receipt.status;
     if (status === "ok" && !receipt.revision) {
       status = "failed";
@@ -78,7 +89,11 @@ export function editLink(
     if (status === "ok") {
       refreshLinks();
     }
-    onDone(status);
+    // The durable receipt still succeeded if refreshing switched accounts,
+    // but its completion must not change the new owner's editor or status.
+    if (owner === linkOwner.value) {
+      onDone(status);
+    }
     return status;
   }
   const poll = result.poll;
@@ -86,7 +101,13 @@ export function editLink(
     return finish(result);
   }
   waiting = () => {
+    if (owner !== linkOwner.value) {
+      return true;
+    }
     const settled = poll();
+    if (owner !== linkOwner.value) {
+      return true;
+    }
     if (settled === undefined) {
       return false;
     }
@@ -105,7 +126,11 @@ export function openLink(value: LinkOpen): Status | "pending" {
     linkNotice.value = true;
     return "unavailable";
   }
+  const owner = linkOwner.value;
   function finish(status: Status): Status {
+    if (owner !== linkOwner.value) {
+      return "conflict";
+    }
     linkWriteStatus.value = status;
     if (status !== "ok") {
       linkNotice.value = true;
@@ -113,15 +138,27 @@ export function openLink(value: LinkOpen): Status | "pending" {
     return status;
   }
   const action = store.open(value);
+  if (owner !== linkOwner.value) {
+    return "conflict";
+  }
   if (typeof action === "string") {
     return finish(action);
   }
   const immediate = action.poll();
+  if (owner !== linkOwner.value) {
+    return "conflict";
+  }
   if (immediate !== undefined) {
     return finish(immediate as Status);
   }
   waiting = () => {
+    if (owner !== linkOwner.value) {
+      return true;
+    }
     const settled = action.poll();
+    if (owner !== linkOwner.value) {
+      return true;
+    }
     if (settled === undefined) {
       return false;
     }

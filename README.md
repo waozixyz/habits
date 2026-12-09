@@ -291,8 +291,12 @@ unavailability. No guest store or transport substitutes for a failed host.
 account/sync state, lifecycle requests and view reset. Changing owners replaces the records and link
 snapshots, reloads that owner's locale and cancels drafts, drags and dialogs.
 Editor, entry, reward and column-resize writes retain their starting owner.
-Reentrant provider calls cannot restore a previous owner. A failed read of a
-previously known account clears its stores and blocks edits until the host
+Reentrant provider calls cannot restore a previous owner. Linked reads and
+edit/open replies retain their starting owner, including asynchronous polls:
+stale replies cannot change the new snapshot, status, notice or editor, or
+replace a new pending operation. A durable edit receipt remains successful
+when its refresh switches owners, without completing the old editor. A failed
+read of a previously known account clears its stores and blocks edits until the host
 confirms an account or an explicit guest identity. An unchanged records
 revision retains its snapshot, avoiding needless view-cache invalidation.
 
