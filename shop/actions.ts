@@ -1,13 +1,14 @@
 import { model, commit, patch, setting, newId } from "../data/client";
 import { now, today, localDate } from "../../../../modules/time/time";
 import { state } from "../state";
+import { t } from "../locale";
 import { ago } from "../habit/selectors";
 import { dailyRewardCoins, dailyRewardDay } from "../habit/coins";
-import { balanceOf, signedInteger } from "./wallet";
+import { balanceOf } from "./wallet";
 import { copyObject } from "../../../../modules/json/json";
 import type { RewardRecord } from "../data/records";
 import { trim } from "../../../../modules/text/ascii";
-import { rewardIcon, validRewardName } from "./validation";
+import { rewardIcon, savedBorrowLimit, validRewardName } from "./validation";
 
 export function balance(): number {
   return balanceOf(model.value);
@@ -49,7 +50,7 @@ export function claim() {
     id: `daily:${today()}`,
     kind: 3,
     reward_id: "",
-    name: "",
+    name: t(state.locale.value, "shop_daily_title"),
     coins: dailyCoins(),
     at,
     local_date: today(),
@@ -79,7 +80,7 @@ export function findReward(id: string): RewardRecord | undefined {
 }
 
 export function borrowLimit(): number {
-  return Math.min(9999, Math.max(0, signedInteger(setting("habit_shop_borrow_limit"))));
+  return savedBorrowLimit(setting("habit_shop_borrow_limit"));
 }
 
 export function buy(id: string): boolean {
