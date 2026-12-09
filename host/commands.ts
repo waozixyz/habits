@@ -4,6 +4,7 @@ import { linkNotice } from "../links/client";
 import { hasUnsaved } from "../editor/state";
 import { overview } from "../navigation/overview";
 import { habits } from "../habit/selectors";
+import { profileProblem } from "./client";
 
 export function command(value: string): string {
   if (value === "help:page") {
@@ -23,6 +24,7 @@ export function command(value: string): string {
   if (value === "web:can-suspend") {
     return (state.screen.value === "overview" || state.screen.value === "habit") &&
       state.dialog.value === "" &&
+      profileProblem.value === "" &&
       !linkNotice.value
       ? "1"
       : "0";

@@ -3,6 +3,7 @@ import { profile } from "../../entity/profile/state";
 import { openProfile } from "../screens/profile";
 import { state } from "../state";
 import { t } from "../locale";
+import { hosted, hostPicture } from "../host/client";
 
 export function ProfileButton() {
   return (
@@ -14,7 +15,7 @@ export function ProfileButton() {
       onClick={openProfile}
     >
       <ProfilePicture
-        choice={() => profile.value}
+        choice={() => (hosted.value ? hostPicture.value : profile.value)}
         size={32}
         label={() => t(state.locale.value, "entity_profile")}
       />

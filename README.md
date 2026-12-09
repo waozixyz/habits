@@ -372,6 +372,16 @@ Production commands `help:page`, `web:open`, `web:can-suspend` and first-day
 coordinates retain their original semantics. Test-only screenshot seed commands
 are not application features and are not included in the port.
 
+Embedded hosts can supply `HabitsHost.profile` to read the selected profile
+picture and open their shared Entity app. The service adapter preserves the
+original `entity.profile` requests `picture` and `open`, including `queued`
+open replies. Entity decodes the original public icon numbers and all 48
+collection asset paths into its bundled picture atlases. Missing capabilities
+and unknown pictures leave the image empty; an unavailable or failed open is
+shown in a dismissible localized dialog. Host changes discard stale replies
+without changing Entity's standalone profile. Standalone Habits continues to
+open its composed Entity profile screen.
+
 `guide/` supplies the original seven-step onboarding content and anchors to the
 shared [Lumi app](../lumi/README.md). It appears for an unseen guest with active
 habits and healthy records, and can be restarted from the guide button. The

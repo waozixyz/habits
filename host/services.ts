@@ -25,6 +25,10 @@ export function connectServices(
       }
     },
     links: linkStore(call),
+    profile: {
+      picture: () => call("entity.profile", "picture"),
+      open: () => call("entity.profile", "open")
+    },
     account: () => {
       const response = call(endpoints.account, "{}");
       return response === undefined ? undefined : decodeAccount(response);

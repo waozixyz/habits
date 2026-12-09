@@ -29,7 +29,7 @@ import { Guide } from "./guide/view";
 import { restartGuide } from "./guide/state";
 import { LanguageSelect } from "./components/language-select";
 import { Statistics } from "./screens/statistics";
-import { Profile } from "./screens/profile";
+import { Profile, ProfileNotice } from "./screens/profile";
 import { LinkNotice } from "./links/notice";
 import { back } from "./navigation/actions";
 
@@ -158,6 +158,7 @@ export function App(props: { frame?: () => boolean; children?: unknown }) {
       <EntryDialog />
       <CountDialog />
       <LinkNotice />
+      <ProfileNotice />
       {props.children}
     </main>
   );

@@ -23,9 +23,15 @@ export interface SyncRead {
   data?: SyncState;
 }
 
+export interface ProfileHost {
+  picture: () => string | undefined;
+  open: () => string | undefined;
+}
+
 export interface HabitsHost {
   records: RecordStore;
   links?: LinkStore;
+  profile?: ProfileHost;
   // An omitted endpoint has no identity contract. A host with an account
   // endpoint reports "missing" when it has explicitly selected guest records.
   account?: () => AccountRead | undefined;

@@ -18,6 +18,8 @@ import type {
   SyncRead
 } from "./contracts";
 import type { Status } from "../data/endpoints";
+import type { PictureChoice } from "../../entity/pictures/choice";
+import { pictureFromHost } from "../../entity/pictures/host";
 
 let host: HabitsHost | undefined,
   hostOwner = 0,
@@ -29,9 +31,50 @@ export const account = signal<HostAccount>({ id: "", name: "" }),
   entityStatus = signal<Status>("unavailable");
 export const syncState = signal<SyncState>({ pending: false, revision: "" }),
   syncStatus = signal<Status>("unavailable");
+export const hosted = signal(false),
+  hostPicture = signal<PictureChoice | undefined>(undefined),
+  profileProblem = signal("");
 
 function current(generation: number, owner: number): boolean {
   return generation === hostOwner && owner === recordOwner.value;
+}
+
+function refreshProfile(
+  active: HabitsHost,
+  generation: number,
+  owner: number,
+  status: Status
+): Status {
+  if (!current(generation, owner)) {
+    return "conflict";
+  }
+  const picture = active.profile ? active.profile.picture() : undefined;
+  if (!current(generation, owner)) {
+    return "conflict";
+  }
+  hostPicture.value = pictureFromHost(picture);
+  return status;
+}
+
+export function openHostProfile(): boolean {
+  const active = host,
+    generation = hostOwner,
+    owner = recordOwner.value;
+  if (!active || !active.profile) {
+    profileProblem.value = "entity_unavailable";
+    return false;
+  }
+  const result = active.profile.open();
+  if (!current(generation, owner)) {
+    return false;
+  }
+  profileProblem.value =
+    result === "queued"
+      ? ""
+      : result === undefined || result === "unavailable"
+        ? "entity_unavailable"
+        : "entity_open_failed";
+  return result === "queued";
 }
 
 function refreshAccount(active: HabitsHost, generation: number, owner: number): Status {
@@ -92,6 +135,8 @@ export function sync(operation: number): Status {
 }
 
 function resetScopedStatus() {
+  hostPicture.value = undefined;
+  profileProblem.value = "";
   entityStatus.value = "unavailable";
   syncState.value = { pending: false, revision: "" };
   syncStatus.value = "unavailable";
@@ -137,6 +182,7 @@ function bindScope(value: HabitsHost, generation: number, identity: string): Sta
 
 export function setHost(value: HabitsHost): Status {
   host = value;
+  hosted.value = true;
   hostOwner++;
   accountReported = false;
   nodeReported = false;
@@ -170,7 +216,8 @@ export function refreshHost(): Status {
       ? "account:" + JSON.stringify([selected.id, selected.node ?? ""])
       : identity;
   if (boundScope !== next) {
-    return bindScope(active, generation, next);
+    const status: Status = bindScope(active, generation, next);
+    return refreshProfile(active, generation, owner + 1, status);
   }
   sync(0);
   if (!current(generation, owner)) {
@@ -189,5 +236,5 @@ export function refreshHost(): Status {
     return "conflict";
   }
   settleLinks();
-  return current(generation, owner) ? readStatus.value : "conflict";
+  return refreshProfile(active, generation, owner, readStatus.value);
 }

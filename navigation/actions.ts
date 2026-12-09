@@ -6,6 +6,7 @@ import { roundActive, cancelRound } from "../links/round-state";
 import { hasUnsaved, save as saveEditor } from "../editor/state";
 import { leavePending, confirmEditor } from "./leave";
 import { overview } from "./overview";
+import { profileProblem } from "../host/client";
 
 export function save(): boolean {
   return !hasUnsaved() || saveEditor();
@@ -19,6 +20,8 @@ export function leaveDay() {
 export function back(): boolean {
   if (guideVisible()) {
     dismissGuide();
+  } else if (profileProblem.value !== "") {
+    profileProblem.value = "";
   } else if (linkNotice.value) {
     linkNotice.value = false;
   } else if (writeStatus.value !== "ok" && writeStatus.value !== "pending") {
