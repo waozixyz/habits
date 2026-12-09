@@ -12,6 +12,7 @@ import { viewport } from "ziran/ui";
 import { completionStatistics, type CompletionStatistics } from "./completions";
 import { answerStatistics, type AnswerStatistics } from "./answers";
 import { links } from "../links/client";
+import { setHoldDays } from "./practice-state";
 import {
   practiceStatistics,
   practiceMeasurements,
@@ -175,6 +176,7 @@ export function statistics(): Statistics {
 }
 
 export function openStatistics(id: string) {
+  setHoldDays(7);
   state.openId.value = id;
   state.dialog.value = "";
   state.screen.value = "statistics";

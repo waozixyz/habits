@@ -8,6 +8,7 @@ import { dayCount } from "../statistics/presentation";
 import { AnswerSummary, SpanSummary } from "../statistics/answer-summary";
 import { HourlyActivity, WeekdayPattern } from "../statistics/distributions";
 import { Changes } from "../statistics/changes";
+import { overview } from "../navigation/overview";
 import {
   PracticeTime,
   PracticeMood,
@@ -18,13 +19,7 @@ export function Statistics() {
   return (
     <section className="statistics-screen" when={state.screen.value === "statistics"}>
       <div width={statisticsWidth()}>
-        <button
-          id="statistics-back"
-          className="action"
-          onClick={() => {
-            state.screen.value = "overview";
-          }}
-        >
+        <button id="statistics-back" className="action" onClick={overview}>
           {t(state.locale.value, "back_button")}
         </button>
         <h1>

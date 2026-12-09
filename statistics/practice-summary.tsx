@@ -1,4 +1,3 @@
-import { signal } from "ziran";
 import { BarChart } from "../../../../modules/charts/bars";
 import { ValueChart } from "../../../../modules/charts/values";
 import { calendarDate, dayOrdinal } from "../../../../modules/time/calendar";
@@ -11,11 +10,10 @@ import { habitColor } from "../list/presentation";
 import { statistics, statisticsWidth } from "./state";
 import { FigurePair } from "./figures";
 import { holdPoints, bestHold, moodAverage } from "./practice-chart";
+import { holdDays, selectedHold, setHoldDays } from "./practice-state";
 import type { PracticeStatistics } from "./practices";
 import type { ChartPoint } from "../../../../modules/charts/geometry";
 
-const holdDays = signal(7),
-  selectedHold = signal(-1);
 let previous: PracticeStatistics | undefined,
   previousDays = 0,
   previousDate = 0,
@@ -91,10 +89,7 @@ export function PracticeHolds() {
           id="holds-week"
           className="mui-tonal"
           aria-pressed={holdDays.value === 7}
-          onClick={() => {
-            holdDays.value = 7;
-            selectedHold.value = -1;
-          }}
+          onClick={() => setHoldDays(7)}
         >
           1W
         </button>
@@ -102,10 +97,7 @@ export function PracticeHolds() {
           id="holds-month"
           className="mui-tonal"
           aria-pressed={holdDays.value === 31}
-          onClick={() => {
-            holdDays.value = 31;
-            selectedHold.value = -1;
-          }}
+          onClick={() => setHoldDays(31)}
         >
           1M
         </button>
@@ -135,7 +127,7 @@ export function PracticeHolds() {
         lastLabel={() => dateText(today())}
         mode="spread"
         averages={true}
-        slots={holdDays.value}
+        slots={() => holdDays.value}
         selected={() => selectedHold.value}
         onSelect={(index) => {
           selectedHold.value = index;
