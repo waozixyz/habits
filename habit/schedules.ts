@@ -72,15 +72,22 @@ export function validFormula(text: string): boolean {
   );
 }
 
+export function validScheduleDate(date: number): boolean {
+  return (
+    date >= 10101 &&
+    date <= 99991231 &&
+    Math.floor(date) === date &&
+    calendarDate(dayOrdinal(date)) === date
+  );
+}
+
 export function matches(rule: Schedule, date: number): boolean {
-  if (rule.repeat === 6 || date <= 0 || calendarDate(dayOrdinal(date)) !== date) {
+  if (rule.repeat === 6 || !validScheduleDate(date)) {
     return false;
   }
-  const start =
-    rule.start > 0 && calendarDate(dayOrdinal(rule.start)) === rule.start
-      ? rule.start
-      : 19700105;
-  if (rule.start > 0 && date < start) {
+  const hasStart = validScheduleDate(rule.start),
+    start = hasStart ? rule.start : 19700105;
+  if (hasStart && date < start) {
     return false;
   }
   const values = formulaValues(date, start),
@@ -171,16 +178,12 @@ export function normalize(rule: Schedule, date: number) {
     rule.repeat = 1;
   }
   rule.every = Math.max(1, Math.min(999, rule.every));
-  if (
-    rule.start !== 0 &&
-    (rule.start < 10101 || calendarDate(dayOrdinal(rule.start)) !== rule.start)
-  ) {
+  if (rule.start !== 0 && !validScheduleDate(rule.start)) {
     rule.start = 0;
   }
   if (
     rule.start === 0 &&
-    date >= 10101 &&
-    calendarDate(dayOrdinal(date)) === date &&
+    validScheduleDate(date) &&
     (rule.every > 1 || rule.repeat === 4 || rule.repeat === 5)
   ) {
     rule.start = date;
@@ -192,7 +195,7 @@ export function normalize(rule: Schedule, date: number) {
     rule.week_of_month = 0;
   }
   let anchor = rule.start || date;
-  if (anchor < 10101 || calendarDate(dayOrdinal(anchor)) !== anchor) {
+  if (!validScheduleDate(anchor)) {
     anchor = 19700105;
   }
   if (
