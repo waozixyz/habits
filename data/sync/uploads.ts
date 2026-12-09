@@ -9,6 +9,13 @@ import { collectionIndex, copyKey, groups, schemas, validId } from "./collection
 import { encodeRow } from "./encode";
 import { text } from "./values";
 
+export interface QueuedWrite extends PendingWrite {
+  [field: string]: unknown;
+  // Original pending rows can have no record timestamp. The queue timestamp
+  // dates the exchange metadata while the record keeps its original bytes.
+  queued_at?: number;
+}
+
 export interface Upload {
   sequence: number;
   collection: string;
@@ -69,9 +76,14 @@ export function encodeUpload(
     return undefined;
   }
   const row = parsed.value as Record<string, unknown>,
-    updated = row.updated_at as number;
+    updated =
+      row.updated_at === 0
+        ? (write as QueuedWrite).queued_at
+        : (row.updated_at as number);
   if (
     rowId(row, groups[index]) !== write.id ||
+    typeof updated !== "number" ||
+    Math.floor(updated) !== updated ||
     updated <= 0 ||
     updated > 253402300799 ||
     (index !== 1 && (row.deleted_at as number) < 0)

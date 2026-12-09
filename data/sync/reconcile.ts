@@ -4,6 +4,7 @@ import type { Outbox, PendingWrite, Write } from "../../../../../modules/sync/ou
 import type { Records, DayRecord, HabitRecord } from "../records";
 import { collections, copyKey } from "./collections";
 import { number } from "./values";
+import type { QueuedWrite } from "./uploads";
 
 function folded(name: string): string {
   let result = "";
@@ -215,12 +216,9 @@ export function mergeIds(
           row.collection === collections[0] ? target : target + row.id.slice(separator),
         key = copyKey(row.collection, id);
       if (!seen[key]) {
-        writes.push({
-          sequence: row.sequence,
-          collection: row.collection,
-          id,
-          document: row.document
-        });
+        const renamed = copyObject(row as QueuedWrite) as QueuedWrite;
+        renamed.id = id;
+        writes.push(renamed);
         seen[key] = true;
       }
     }

@@ -25,6 +25,7 @@ import {
 import { decodeAnswers, decodeQuestions } from "./sync/choices";
 import { decodeSchedules } from "./sync/schedules";
 import { selectUploads } from "./sync/uploads";
+import type { QueuedWrite } from "./sync/uploads";
 import { canonical, emptyRecords, validate } from "./wire";
 
 const types: Record<string, number> = {
@@ -145,18 +146,19 @@ function prepare(snapshot: Record<string, unknown>): Document | undefined {
     if (index !== 1 && row.deleted_at !== 0 && pending.allow_delete !== 1) {
       continue;
     }
-    if (row.updated_at === 0) {
-      if (typeof pending.queued_at !== "number" || pending.queued_at <= 0) {
-        return undefined;
-      }
-      row.updated_at = pending.queued_at;
-    }
-    outbox.writes.push({
+    const write: QueuedWrite = {
       sequence: pending.seq,
       collection: collections[index],
       id,
       document: JSON.stringify(row)
-    });
+    };
+    if (row.updated_at === 0) {
+      if (typeof pending.queued_at !== "number" || pending.queued_at <= 0) {
+        return undefined;
+      }
+      write.queued_at = pending.queued_at;
+    }
+    outbox.writes.push(write);
   }
   const syncCopies: Record<string, string> = {};
   for (let i = 0; i < snapshot.copies.length; i++) {

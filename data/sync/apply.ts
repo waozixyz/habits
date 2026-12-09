@@ -10,6 +10,7 @@ import { orderRecords } from "../order";
 import { collectionIndex, collections, copyKey, groups, schemas } from "./collections";
 import { remoteIds, duplicateIds, mergeIds } from "./reconcile";
 import { applyRows, habitFields } from "./rows";
+import type { QueuedWrite } from "./uploads";
 
 function refresh(outbox: Outbox, records: Records): Outbox | undefined {
   const indices: Record<string, number>[] = [],
@@ -40,12 +41,9 @@ function refresh(outbox: Outbox, records: Records): Outbox | undefined {
         continue;
       }
     }
-    writes.push({
-      sequence: write.sequence,
-      collection: write.collection,
-      id: write.id,
-      document: JSON.stringify(row)
-    });
+    const refreshed = copyObject(write as QueuedWrite) as QueuedWrite;
+    refreshed.document = JSON.stringify(row);
+    writes.push(refreshed);
   }
   const result = copyObject(outbox) as Outbox;
   result.writes = writes;
