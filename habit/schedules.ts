@@ -1,5 +1,6 @@
 import type { HabitRecord, Schedule, DayRecord } from "../data/records";
 import { evaluate } from "../../../../modules/formula/integer";
+import { byteLength } from "../../../../modules/text/utf8";
 import {
   calendarDate,
   dayOrdinal,
@@ -49,8 +50,24 @@ export function formulaValues(date: number, start: number): Record<string, numbe
   };
 }
 
+// The original 120-byte formula buffer reserves one byte for its terminator.
+function validFormulaText(text: string): boolean {
+  if (text.length >= 120 || byteLength(text) >= 120) {
+    return false;
+  }
+  for (let i = 0; i < text.length; i++) {
+    if (text.charCodeAt(i) < 32) {
+      return false;
+    }
+  }
+  return true;
+}
+
 export function validFormula(text: string): boolean {
-  return evaluate(text, formulaValues(19700105, 19700105), 1000000000).ok;
+  return (
+    validFormulaText(text) &&
+    evaluate(text, formulaValues(19700105, 19700105), 1000000000).ok
+  );
 }
 
 export function matches(rule: Schedule, date: number): boolean {
@@ -108,6 +125,9 @@ export function matches(rule: Schedule, date: number): boolean {
     );
   }
   if (rule.repeat === 5) {
+    if (!validFormulaText(rule.formula)) {
+      return false;
+    }
     const result = evaluate(rule.formula, values, 1000000000);
     return result.ok && result.value !== 0;
   }
@@ -272,7 +292,7 @@ export function setSchedule(
     }
   }
   const current = currentSchedule(habit);
-  if (!fresh && same(current, rule)) {
+  if (!fresh && same(current, rule) && (history || habit.schedules.length <= 1)) {
     return true;
   }
   habit.weekdays =
