@@ -11,6 +11,11 @@ export function save(): boolean {
   return !hasUnsaved() || saveEditor();
 }
 
+export function leaveDay() {
+  state.dialog.value = "";
+  state.screen.value = state.dayReturn.value;
+}
+
 export function back(): boolean {
   if (guideVisible()) {
     dismissGuide();
@@ -28,6 +33,8 @@ export function back(): boolean {
     cancelRound();
   } else if (hasUnsaved()) {
     state.dialog.value = "unsaved";
+  } else if (state.screen.value === "day") {
+    leaveDay();
   } else if (state.screen.value === "purchase-statistics") {
     state.screen.value = "shop";
   } else if (state.screen.value !== "overview" || state.expandedId.value !== "") {

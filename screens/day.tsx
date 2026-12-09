@@ -6,18 +6,12 @@ import { openEntry } from "../day/entries";
 import { EntryList } from "../day/entry-list";
 import { dateText } from "../../../../modules/time/time";
 import { SessionList } from "../links/session-list";
+import { leaveDay } from "../navigation/actions";
 
 export function Day() {
   return (
     <section when={state.screen.value === "day" && state.openId.value !== ""}>
-      <button
-        id="day-back"
-        className="nav"
-        onClick={() => {
-          state.dialog.value = "";
-          state.screen.value = state.dayReturn.value;
-        }}
-      >
+      <button id="day-back" className="nav" onClick={leaveDay}>
         {t(state.locale.value, "back_button")}
       </button>
       <h1 className="title">{selected().name}</h1>
