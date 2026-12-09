@@ -1,5 +1,6 @@
 import { signal, viewport } from "ziran/ui";
 import { setting } from "../data/client";
+import { integer } from "../../../../modules/text/ascii";
 
 export const previewNameWidth = signal(0);
 
@@ -16,8 +17,8 @@ export function tableLayout(width: number, preferred = 150): TableLayout {
   while (days > 4 && width - preferred < days * 30) {
     days--;
   }
-  let nameWidth = Math.min(preferred, Math.max(36, width - days * 30));
-  let dayWidth = Math.max(1, Math.floor((width - nameWidth) / days));
+  let dayWidth = Math.min(72, Math.max(30, Math.floor((width - preferred) / days)));
+  let nameWidth = width - dayWidth * days;
   if (nameWidth >= 72) {
     return { nameWidth, dayWidth, days, names: true };
   }
@@ -27,19 +28,19 @@ export function tableLayout(width: number, preferred = 150): TableLayout {
   return { nameWidth, dayWidth, days, names: false };
 }
 
+export function savedNameWidth(text: string): number {
+  const saved = text.length <= 9 ? integer(text) : NaN;
+  return saved >= 72 && saved <= 320 ? saved : 150;
+}
+
 export function layout(): TableLayout {
-  const text = setting("habits_name_width");
-  let saved = 0;
-  for (let i = 0; i < text.length; i++) {
-    const digit = text.charCodeAt(i) - 48;
-    if (digit < 0 || digit > 9) {
-      saved = 0;
-      break;
-    }
-    saved = saved * 10 + digit;
-  }
   return tableLayout(
     Math.max(0, viewport().width - 56),
-    previewNameWidth.value || (saved >= 72 && saved <= 320 ? saved : 150)
+    previewNameWidth.value || savedNameWidth(setting("habits_name_width"))
   );
+}
+
+export function canResizeNames(): boolean {
+  const table = layout();
+  return table.nameWidth + table.dayWidth * table.days < 320 + 7 * 72;
 }

@@ -1,4 +1,4 @@
-import { ColumnResize } from "../list/resize";
+import { ColumnResize, columnResizeVisible } from "../list/resize";
 import { state } from "../state";
 import { t } from "../locale";
 import { habits } from "../habit/selectors";
@@ -26,7 +26,10 @@ export function Overview() {
         className={`habit-table ${drag.moving.value && dropAtEnd.value ? "habit-drop-target" : ""}`}
       >
         <div className="table-header">
-          <div width={Math.max(0, layout().nameWidth - 16)} />
+          <div
+            width={Math.max(0, layout().nameWidth - (columnResizeVisible() ? 16 : 0))}
+            style="flex-shrink:0"
+          />
           <ColumnResize />
           {offsets.map((offset) => (
             <div

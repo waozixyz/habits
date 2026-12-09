@@ -1,7 +1,7 @@
 import { signal } from "ziran/ui";
 import type { ClickEvent, KeyEvent } from "ziran/ui";
 import { setSetting, recordOwner } from "../data/client";
-import { layout, previewNameWidth } from "./layout";
+import { canResizeNames, layout, previewNameWidth } from "./layout";
 import { state } from "../state";
 import { t } from "../locale";
 
@@ -77,10 +77,15 @@ function key(event: KeyEvent): boolean {
   return true;
 }
 
+export function columnResizeVisible(): boolean {
+  return dragging.value || canResizeNames();
+}
+
 export function ColumnResize() {
   return (
     <button
       id="resize-habit-column"
+      when={columnResizeVisible()}
       className="column-resize"
       role="separator"
       aria-orientation="vertical"
