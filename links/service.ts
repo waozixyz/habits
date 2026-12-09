@@ -3,6 +3,7 @@ import { isObject } from "../../../../modules/json/json";
 import type { AccountScope } from "../../../../modules/storage/accounts";
 import { endpoints } from "../data/endpoints";
 import type { LinkEdit, LinkOpen } from "../data/records";
+import type { LinkReceipt, LinkResult } from "./contracts";
 import type { LinkProvider } from "./providers";
 import { validLinkName } from "./targets";
 
@@ -11,6 +12,11 @@ export interface LinkServiceSession {
   provider: LinkProvider;
 }
 
+function receipt(result: LinkResult): string {
+  return JSON.stringify({ status: result.status, data: { revision: result.revision } });
+}
+
+const pending = '{"status":"pending"}';
 const invalid = '{"status":"invalid"}',
   unavailable = '{"status":"unavailable"}';
 
@@ -78,6 +84,9 @@ export function createLinkService(
   current: () => LinkServiceSession | undefined
 ) {
   const identity = JSON.stringify({ id, api: 1 });
+  let held:
+    | { owner: LinkProvider; id: string; request: string; receipt: LinkReceipt }
+    | undefined;
   return (request: string): string => {
     if (request === "api") {
       return identity;
@@ -107,6 +116,7 @@ export function createLinkService(
     const provider = active.provider;
     if (envelope.endpoint === endpoints.describeLinks) {
       return JSON.stringify({
+        source: provider.source,
         read: true,
         edit: provider.edit !== undefined,
         open: provider.open !== undefined
@@ -119,17 +129,55 @@ export function createLinkService(
     if (!decoded.ok) {
       return invalid;
     }
+    if (held !== undefined && held.owner !== provider) {
+      held = undefined;
+    }
+    if (envelope.endpoint === endpoints.editLinkResult) {
+      if (
+        !isObject(decoded.value) ||
+        held === undefined ||
+        decoded.value.id !== held.id
+      ) {
+        return unavailable;
+      }
+      const poll = held.receipt.poll;
+      if (poll !== undefined) {
+        const settled = poll();
+        if (settled === undefined) {
+          return pending;
+        }
+        held.receipt = { status: settled.status, revision: settled.revision };
+      }
+      return receipt(held.receipt);
+    }
     if (envelope.endpoint === endpoints.editLink) {
       const edit = provider.edit,
         change = editRequest(decoded.value);
       if (edit === undefined || change === undefined) {
         return edit === undefined ? unavailable : invalid;
       }
+      if (held !== undefined && held.id === change.id) {
+        return held.request !== envelope.request
+          ? invalid
+          : held.receipt.poll === undefined
+            ? receipt(held.receipt)
+            : pending;
+      }
+      if (held !== undefined && held.receipt.poll !== undefined) {
+        const settled = held.receipt.poll();
+        if (settled === undefined) {
+          return unavailable;
+        }
+        held.receipt = { status: settled.status, revision: settled.revision };
+      }
       const result = edit(change);
-      return JSON.stringify({
-        status: result.status,
-        data: { revision: result.revision }
-      });
+      held = {
+        owner: provider,
+        id: change.id,
+        request: envelope.request,
+        receipt: result
+      };
+      return result.poll === undefined ? receipt(result) : pending;
     }
     if (envelope.endpoint === endpoints.openLink) {
       const open = provider.open,
@@ -137,7 +185,8 @@ export function createLinkService(
       if (open === undefined || link === undefined) {
         return open === undefined ? unavailable : invalid;
       }
-      return JSON.stringify({ status: open(link) });
+      const status = open(link);
+      return JSON.stringify({ status });
     }
     return invalid;
   };

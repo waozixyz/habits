@@ -1,6 +1,12 @@
 import type { LinkDay, LinkEdit, LinkOpen, Links, LinkTarget } from "../data/records";
 import type { Status } from "../data/endpoints";
-import type { LinkRead, LinkReceipt, LinkStore } from "./contracts";
+import type {
+  LinkOpenOperation,
+  LinkRead,
+  LinkReceipt,
+  LinkResult,
+  LinkStore
+} from "./contracts";
 import { validLinkName } from "./targets";
 import { copyObject } from "../../../../modules/json/json";
 
@@ -13,6 +19,7 @@ export interface LinkProvider {
   read: () => LinkRead;
   edit?: (change: LinkEdit) => LinkReceipt;
   open?: (link: LinkOpen) => Status;
+  openRemote?: (link: LinkOpen) => LinkOpenOperation;
 }
 
 interface Registration {
@@ -165,17 +172,29 @@ export function createLinkRegistry(current: () => boolean, committed: () => void
       rounds: change.rounds,
       deleted: change.deleted
     });
-    if (response.status === "ok") {
-      committed();
+    function finish(receipt: LinkResult): LinkResult {
+      if (receipt.status === "ok") {
+        committed();
+      }
+      return receipt;
     }
-    const updated = response.revision === "" ? undefined : read().data;
-    return {
-      status: response.status,
-      revision: updated === undefined ? "" : updated.revision
-    };
+    const poll = response.poll;
+    return poll === undefined
+      ? finish(response)
+      : {
+          status: "unavailable",
+          revision: "",
+          poll: () => {
+            if (!current()) {
+              return { status: "unavailable", revision: "" };
+            }
+            const settled = poll();
+            return settled === undefined ? undefined : finish(settled);
+          }
+        };
   }
 
-  function open(link: LinkOpen): Status {
+  function open(link: LinkOpen): Status | LinkOpenOperation {
     if (!current()) {
       return "unavailable";
     }
@@ -183,10 +202,14 @@ export function createLinkRegistry(current: () => boolean, committed: () => void
       const provider = providers[i].provider;
       if (
         provider.source === link.source &&
-        (link.app === undefined ? link.source !== 0 : provider.id === link.app) &&
-        provider.open !== undefined
+        (link.app === undefined ? link.source !== 0 : provider.id === link.app)
       ) {
-        return provider.open(link);
+        if (provider.openRemote !== undefined) {
+          return provider.openRemote(link);
+        }
+        if (provider.open !== undefined) {
+          return provider.open(link);
+        }
       }
     }
     return "unavailable";

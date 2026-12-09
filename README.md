@@ -143,24 +143,22 @@ virtual list. Shared hover labels and tap-pinned point labels work across distri
 optional host adapter, account snapshot state, actions and session UI. Embedding
 hosts can connect `setLinkStore(linkStore(call))` using the original
 `habits.v1.links.read`, `.edit` and `.open` endpoint names. Standalone Habits
-binds the selected account's Practice session replica, stored in the Practice
-namespace with a separate cursor and outbox. Existing accounts download the
-original `private.inbe.v1.sessions` history independently of their Habits cursor.
-Round edits and deletions use the same signed Mesh connection and original wire
-format. Guests have no Practice account replica. Replacing the host clears its
-snapshot and invalidates open round
-drafts; an external revision change keeps a stale draft from silently overwriting
+discovers current installed apps that advertise `xyz.waozi.habits.links` at
+version 1. Each provider verifies that its selected account and node match the
+request. A provider describes its source and supported operations, returns a
+revisioned snapshot, and owns its account records, sync and editor. A new
+provider uses source `0`, with targets identified by `<app ID>/<target ID>`.
+The legacy Practice and Diary source numbers are reserved for those apps.
+
+Practice downloads `private.inbe.v1.sessions` with its own cursor and outbox.
+Habits sends round edits and deletions with the provider revision and waits for
+the durable receipt. A revision change keeps a stale draft from overwriting
 newer rounds. Failed edits keep the draft available for retry.
 
-Standalone Habits also binds the selected account's Diary day records through
-the same device-bound Mesh connection. Diary stages the original content-addressed
-chunks and completed pages before exposing an entry. Its editor opens the
-selected day, saves the original Markdown field, and preserves the rest of the
-entry. Diary edits have a separate owner/node outbox. The Habit completion rule
-uses authored text and matching photo records. The editor can display original
-attachments from the authenticated account node or the pre-copy Diary replica.
-It verifies the encoded bytes before decoding and releases the image if the
-selection or account changes. The device supplies the supported image codecs.
+Diary exposes days with authored text or a verified photo. Opening a day
+raises the installed Diary app and uses its day editor, account and outbox.
+Guests can keep their habits locally. Linked practice sessions and Diary
+entries require the matching account in each app.
 
 Session counts are indexed by date and shared by habits with the same practice
 mask. Overview cells, counter limits, entries and completion statistics use the

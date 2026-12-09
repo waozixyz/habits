@@ -6,6 +6,7 @@ export const endpoints = {
   describeLinks: "habits.v1.links.describe",
   links: "habits.v1.links.read",
   editLink: "habits.v1.links.edit",
+  editLinkResult: "habits.v1.links.edit-result",
   openLink: "habits.v1.links.open",
   sync: "habits.v1.sync"
 };

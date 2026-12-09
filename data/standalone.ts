@@ -11,7 +11,7 @@ import { profile } from "../../entity/profile/state";
 import { createStore } from "./store";
 import { createAccountStore } from "./account";
 import { accountSync } from "./sync/network";
-import type { AccountSync, SyncSource } from "./sync/network";
+import type { AccountSync } from "./sync/network";
 import { prototypeRecords } from "./migrate";
 import { migrateAccount } from "./migrate-account";
 import {
@@ -28,30 +28,36 @@ import {
 import { restoreView } from "../host/view";
 import { syncStatus } from "../host/client";
 import { restorePreferences } from "../state";
-import { links, linkStatus, refreshLinks, setLinkStore } from "../links/client";
+import {
+  links,
+  linkStatus,
+  refreshLinks,
+  settleLinks,
+  setLinkStore
+} from "../links/client";
 import { createLinkRegistry } from "../links/providers";
 import { installedLinks } from "../links/installed";
-import type { LinkContext, LinkExtension } from "../links/extension";
+import type { InstalledLinks } from "../links/installed";
 
-export function startStandalone(extensions: LinkExtension[] = []) {
+export function startStandalone() {
   const storage = documents("habits"),
     identity = documents("entity");
   let selected = "";
   let active: AccountSync | undefined;
   let nextLinkRefresh = 0;
-  let releaseLinks: (() => void)[] = [];
   let current: (() => boolean) | undefined;
+  let installed: InstalledLinks | undefined;
   const pollAccounts = startStandaloneAccounts();
   function stopSync() {
     if (active !== undefined) {
       active.stop();
     }
     active = undefined;
-    for (let i = 0; i < releaseLinks.length; i++) {
-      releaseLinks[i]();
+    if (installed !== undefined) {
+      installed.release();
     }
-    releaseLinks = [];
     current = undefined;
+    installed = undefined;
     setLinkStore({});
     syncStatus.value = "unavailable";
   }
@@ -118,37 +124,9 @@ export function startStandalone(extensions: LinkExtension[] = []) {
       }
       const store = createAccountStore(storage, scope);
       current = session.current;
-      let requestSync = () => {};
-      const context: LinkContext = {
-        scope,
-        current: session.current,
-        refresh: refreshLinks,
-        request: () => requestSync(),
-        session: () => (active === undefined ? undefined : active.session())
-      };
-      const linked = createLinkRegistry(context.current, context.request);
-      const sources: SyncSource[] = [];
-      for (let i = 0; i < extensions.length; i++) {
-        const extension = extensions[i](context);
-        if (extension === undefined) {
-          continue;
-        }
-        const unregister = linked.register(extension.provider);
-        const release = extension.close;
-        if (unregister === undefined) {
-          if (release !== undefined) {
-            release();
-          }
-          continue;
-        }
-        releaseLinks.push(unregister);
-        if (release !== undefined) {
-          releaseLinks.push(release);
-        }
-        if (extension.sync !== undefined) {
-          sources.push(extension.sync);
-        }
-      }
+      const linked = createLinkRegistry(session.current, () => {
+        nextLinkRefresh = 0;
+      });
       const service = accountSync(
         node,
         saved.keys,
@@ -165,16 +143,14 @@ export function startStandalone(extensions: LinkExtension[] = []) {
           ) {
             restorePreferences();
           }
-        },
-        sources
+        }
       );
       active = service;
-      requestSync = service.request;
       setRecordStore({ read: store.syncedRead, commit: store.commit }, service.request);
       const discovered = installedLinks(linked, scope);
-      releaseLinks.push(discovered.release);
+      installed = discovered;
       setLinkStore(discovered.store);
-      nextLinkRefresh = now() + 5;
+      nextLinkRefresh = 0;
       restoreView();
       return true;
     }
@@ -215,11 +191,17 @@ export function startStandalone(extensions: LinkExtension[] = []) {
     const write = writeStatus.value;
     active.frame();
     const at = now();
-    if (at >= nextLinkRefresh) {
-      nextLinkRefresh = at + 5;
-      refreshLinks();
+    if (installed !== undefined) {
+      const scanned = at >= nextLinkRefresh && installed.refresh();
+      if (at >= nextLinkRefresh) {
+        nextLinkRefresh = at + 5;
+      }
+      if (installed.frame() || scanned) {
+        refreshLinks();
+      }
     }
     const settled = settleWrites();
+    const linkedSettled = settleLinks();
     return (
       accountChanged ||
       selectionChanged ||
@@ -229,7 +211,8 @@ export function startStandalone(extensions: LinkExtension[] = []) {
       link !== linkStatus.value ||
       sync !== syncStatus.value ||
       write !== writeStatus.value ||
-      settled
+      settled ||
+      linkedSettled
     );
   };
 }

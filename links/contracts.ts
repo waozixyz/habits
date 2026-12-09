@@ -6,14 +6,22 @@ export interface LinkRead {
   data?: Links;
 }
 
-export interface LinkReceipt {
+export interface LinkResult {
   status: Status;
   revision: string;
+}
+
+export interface LinkReceipt extends LinkResult {
+  poll?: () => LinkResult | undefined;
+}
+
+export interface LinkOpenOperation {
+  poll: () => Status | undefined;
 }
 // A host owns linked data and its revision. No linked sessions are stored in
 // Habits' records document, and an absent operation remains unavailable.
 export interface LinkStore {
   read?: () => LinkRead;
   edit?: (change: LinkEdit) => LinkReceipt;
-  open?: (link: LinkOpen) => Status;
+  open?: (link: LinkOpen) => Status | LinkOpenOperation;
 }

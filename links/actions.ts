@@ -2,7 +2,7 @@ import { focus } from "ziran/ui";
 import { state } from "../state";
 import { selected } from "../habit/selectors";
 import { newId } from "../data/client";
-import { links, linkOwner, editLink } from "./client";
+import { links, linkOwner, editLink, linkWriteStatus } from "./client";
 import { canEditSession, daySessions, sessionChange, sessionId } from "./sessions";
 import { roundEdit, roundActive, cancelRound, roundInput } from "./round-state";
 
@@ -38,6 +38,9 @@ export function beginRound(id: string, round: number) {
 }
 
 export function changeSession(id: string, round: number, action: string): boolean {
+  if (linkWriteStatus.value === "pending") {
+    return false;
+  }
   const editing = action === "save-round",
     draft = roundEdit.value;
   if (editing && (!roundActive() || draft.session !== id || draft.round !== round)) {
@@ -60,14 +63,26 @@ export function changeSession(id: string, round: number, action: string): boolea
       if (editing) {
         change.base = draft.base;
       }
-      if (editLink(change) !== "ok") {
+      const text = draft.text;
+      const status = editLink(change, (result) => {
         if (editing) {
-          roundEdit.value.error = true;
+          if (
+            !roundActive() ||
+            roundEdit.value !== draft ||
+            roundEdit.value.text !== text
+          ) {
+            return;
+          }
+          if (result !== "ok") {
+            roundEdit.value.error = true;
+            return;
+          }
         }
-        return false;
-      }
-      cancelRound();
-      return true;
+        if (result === "ok") {
+          cancelRound();
+        }
+      });
+      return status === "ok" || status === "pending";
     }
   }
   return false;
