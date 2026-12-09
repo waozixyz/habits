@@ -7,7 +7,7 @@ import type { Records } from "../records";
 import { canonical, validate } from "../wire";
 import { indexRows } from "../merge";
 import { orderRecords } from "../order";
-import { collectionIndex, collections, copyKey, groups } from "./collections";
+import { collectionIndex, collections, copyKey, groups, schemas } from "./collections";
 import { remoteIds, duplicateIds, mergeIds } from "./reconcile";
 import { applyRows, habitFields } from "./rows";
 
@@ -27,11 +27,24 @@ function refresh(outbox: Outbox, records: Records): Outbox | undefined {
     if (at === undefined) {
       return undefined;
     }
+    const row = (records[groups[index]] as Record<string, unknown>[])[at];
+    if (index !== 1 && (row.deleted_at as number) > 0) {
+      const queued = parseJson(write.document);
+      if (!queued.ok || !validate(queued.value, schemas[index])) {
+        return undefined;
+      }
+      // A peer tombstone can supersede a queued live edit. Retire that edit
+      // without turning it into a locally authorized deletion. Explicit local
+      // deletions, including reconciliation writes, already carry a tombstone.
+      if ((queued.value as Record<string, unknown>).deleted_at === 0) {
+        continue;
+      }
+    }
     writes.push({
       sequence: write.sequence,
       collection: write.collection,
       id: write.id,
-      document: JSON.stringify((records[groups[index]] as unknown[])[at])
+      document: JSON.stringify(row)
     });
   }
   const result = copyObject(outbox) as Outbox;
