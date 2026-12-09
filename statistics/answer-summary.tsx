@@ -72,7 +72,7 @@ export function AnswerSummary() {
             {chart.recent.map((row, index) => (
               <div key={`recent-${index}`}>
                 <div className="statistics-recent">
-                  <p>{dateText(row.date)}</p>
+                  <p className="statistics-recent-date">{dateText(row.date)}</p>
                   <p>{row.text}</p>
                 </div>
                 <div className="statistics-rule" />

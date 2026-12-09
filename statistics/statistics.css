@@ -61,7 +61,7 @@
   font-size: var(--mui-body1-size);
   overflow-wrap: anywhere;
 }
-.statistics-recent p:first-child {
+.statistics-recent .statistics-recent-date {
   flex-shrink: 0;
   font-size: var(--mui-body2-size);
 }
@@ -118,7 +118,7 @@
   margin: 0;
   font-size: var(--mui-body2-size);
 }
-.measurement-toggle-content p:last-child {
+.measurement-toggle-content .measurement-toggle-label {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
