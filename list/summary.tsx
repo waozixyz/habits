@@ -6,8 +6,7 @@ import { openShop } from "../shop/state";
 import { habits } from "../habit/selectors";
 import { editHabit } from "../editor/state";
 import { IconButton } from "../components/icon-button";
-import { progress } from "./presentation";
-import { filled } from "../../../../modules/text/format";
+import { progressLabel, progressPercent } from "./presentation";
 import { openStatistics } from "../statistics/state";
 import { LanguageSelect } from "../components/language-select";
 import { ProfileButton } from "../components/profile-button";
@@ -39,11 +38,7 @@ export function Summary() {
       </div>
       <div className="summary-actions">
         <p id="habit-progress" className="summary-count">
-          {filled(
-            t(state.locale.value, "done_count_label"),
-            progress().done,
-            progress().due
-          )}
+          {progressLabel()}
         </p>
         <div className="sp" />
         <button
@@ -72,10 +67,7 @@ export function Summary() {
         />
       </div>
       <div className="progress-track">
-        <div
-          className="progress-fill"
-          style={`width:${progress().due === 0 ? 100 : Math.floor((progress().done * 100) / progress().due)}%`}
-        />
+        <div className="progress-fill" style={`width:${progressPercent()}%`} />
       </div>
     </header>
   );
