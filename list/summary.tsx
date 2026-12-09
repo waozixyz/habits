@@ -3,8 +3,7 @@ import { state } from "../state";
 import { t } from "../locale";
 import { balance } from "../shop/actions";
 import { openShop } from "../shop/state";
-import { habits } from "../habit/selectors";
-import { editHabit } from "../editor/state";
+import { canAddHabit, editHabit } from "../editor/state";
 import { IconButton } from "../components/icon-button";
 import { progressLabel, progressPercent } from "./presentation";
 import { openStatistics } from "../statistics/state";
@@ -28,7 +27,7 @@ export function Summary() {
           style={viewport().width < 480 ? "width:44px;padding:0" : ""}
           aria-label={t(state.locale.value, "new_button")}
           title={t(state.locale.value, "new_button")}
-          disabled={habits().length >= 32}
+          disabled={!canAddHabit()}
           onClick={() => editHabit("")}
         >
           {viewport().width < 480 ? "+" : t(state.locale.value, "new_button")}

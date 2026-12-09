@@ -3,7 +3,15 @@ import { defaultGoal, goalKinds, spanRole } from "../habit/questions";
 import { signal } from "ziran";
 import { state } from "../state";
 import { newHabit } from "../data/defaults";
-import { model, commit, patch, newId, recordOwner, writeStatus } from "../data/client";
+import {
+  model,
+  commit,
+  patch,
+  newId,
+  recordOwner,
+  readStatus,
+  writeStatus
+} from "../data/client";
 import { habits, findHabit } from "../habit/selectors";
 import { now, today } from "../../../../modules/time/time";
 import { dayOrdinal, lastDayOfMonth, weekday } from "../../../../modules/time/calendar";
@@ -64,7 +72,16 @@ export function hasUnsaved(): boolean {
   );
 }
 
+export function canAddHabit(): boolean {
+  return (
+    readStatus.value === "ok" && writeStatus.value !== "pending" && habits().length < 32
+  );
+}
+
 export function editHabit(id: string) {
+  if (id === "" && !canAddHabit()) {
+    return;
+  }
   draftOwner = recordOwner.value;
   draftGeneration++;
   const existing = findHabit(id);
