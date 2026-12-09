@@ -12,6 +12,12 @@ export interface LinkServiceSession {
   provider: LinkProvider;
 }
 
+interface EditReceipt {
+  id: string;
+  request: string;
+  result: LinkReceipt;
+}
+
 function receipt(result: LinkResult): string {
   return JSON.stringify({ status: result.status, data: { revision: result.revision } });
 }
@@ -19,6 +25,20 @@ function receipt(result: LinkResult): string {
 const pending = '{"status":"pending"}';
 const invalid = '{"status":"invalid"}',
   unavailable = '{"status":"unavailable"}';
+const receiptLimit = 32;
+
+function settleEdit(edit: EditReceipt): LinkResult | undefined {
+  const poll = edit.result.poll;
+  if (poll === undefined) {
+    return edit.result;
+  }
+  const result = poll();
+  if (result === undefined) {
+    return undefined;
+  }
+  edit.result = { status: result.status, revision: result.revision };
+  return result;
+}
 
 function editRequest(value: unknown): LinkEdit | undefined {
   if (
@@ -30,7 +50,8 @@ function editRequest(value: unknown): LinkEdit | undefined {
     typeof value.session_id !== "string" ||
     !value.session_id ||
     typeof value.deleted !== "boolean" ||
-    !Array.isArray(value.rounds)
+    !Array.isArray(value.rounds) ||
+    value.rounds.length > 256
   ) {
     return undefined;
   }
@@ -84,9 +105,9 @@ export function createLinkService(
   current: () => LinkServiceSession | undefined
 ) {
   const identity = JSON.stringify({ id, api: 1 });
-  let held:
-    | { owner: LinkProvider; id: string; request: string; receipt: LinkReceipt }
-    | undefined;
+  let owner: LinkProvider | undefined;
+  let recent: EditReceipt[] = [];
+  let next = 0;
   return (request: string): string => {
     if (request === "api") {
       return identity;
@@ -114,6 +135,11 @@ export function createLinkService(
       return unavailable;
     }
     const provider = active.provider;
+    if (owner !== provider) {
+      owner = provider;
+      recent = [];
+      next = 0;
+    }
     if (envelope.endpoint === endpoints.describeLinks) {
       return JSON.stringify({
         source: provider.source,
@@ -129,26 +155,17 @@ export function createLinkService(
     if (!decoded.ok) {
       return invalid;
     }
-    if (held !== undefined && held.owner !== provider) {
-      held = undefined;
-    }
     if (envelope.endpoint === endpoints.editLinkResult) {
-      if (
-        !isObject(decoded.value) ||
-        held === undefined ||
-        decoded.value.id !== held.id
-      ) {
-        return unavailable;
-      }
-      const poll = held.receipt.poll;
-      if (poll !== undefined) {
-        const settled = poll();
-        if (settled === undefined) {
-          return pending;
+      const value = decoded.value;
+      if (isObject(value)) {
+        for (let i = 0; i < recent.length; i++) {
+          if (recent[i].id === value.id) {
+            const result = settleEdit(recent[i]);
+            return result === undefined ? pending : receipt(result);
+          }
         }
-        held.receipt = { status: settled.status, revision: settled.revision };
       }
-      return receipt(held.receipt);
+      return unavailable;
     }
     if (envelope.endpoint === endpoints.editLink) {
       const edit = provider.edit,
@@ -156,27 +173,27 @@ export function createLinkService(
       if (edit === undefined || change === undefined) {
         return edit === undefined ? unavailable : invalid;
       }
-      if (held !== undefined && held.id === change.id) {
-        return held.request !== envelope.request
-          ? invalid
-          : held.receipt.poll === undefined
-            ? receipt(held.receipt)
-            : pending;
+      const content = JSON.stringify(change);
+      if (content.length > 4096) {
+        return invalid;
       }
-      if (held !== undefined && held.receipt.poll !== undefined) {
-        const settled = held.receipt.poll();
-        if (settled === undefined) {
-          return unavailable;
+      for (let i = 0; i < recent.length; i++) {
+        const entry = recent[i];
+        if (entry.id === change.id) {
+          if (entry.request !== content) {
+            return invalid;
+          }
+          const result = settleEdit(entry);
+          return result === undefined ? pending : receipt(result);
         }
-        held.receipt = { status: settled.status, revision: settled.revision };
+      }
+      const last = recent[(next + receiptLimit - 1) % receiptLimit];
+      if (last !== undefined && settleEdit(last) === undefined) {
+        return unavailable;
       }
       const result = edit(change);
-      held = {
-        owner: provider,
-        id: change.id,
-        request: envelope.request,
-        receipt: result
-      };
+      recent[next] = { id: change.id, request: content, result };
+      next = (next + 1) % receiptLimit;
       return result.poll === undefined ? receipt(result) : pending;
     }
     if (envelope.endpoint === endpoints.openLink) {
