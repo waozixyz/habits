@@ -6,19 +6,15 @@ import { newHabit } from "../data/defaults";
 import { model, commit, patch, newId, recordOwner, writeStatus } from "../data/client";
 import { habits, findHabit } from "../habit/selectors";
 import { now, today } from "../../../../modules/time/time";
-import {
-  calendarDate,
-  dayOrdinal,
-  lastDayOfMonth,
-  weekday
-} from "../../../../modules/time/calendar";
+import { dayOrdinal, lastDayOfMonth, weekday } from "../../../../modules/time/calendar";
 import type { HabitRecord, Question, Schedule, Goal } from "../data/records";
 import {
   currentSchedule,
   formulaMaxBytes,
   fromWeekdays,
   normalize,
-  setSchedule as updateSchedule
+  setSchedule as updateSchedule,
+  validScheduleDate
 } from "../habit/schedules";
 import { changesBetween } from "../habit/changes";
 import { trim, equalIgnoringCase, integer } from "../../../../modules/text/ascii";
@@ -263,7 +259,7 @@ export function setScheduleEvery(every: number) {
 
 export function scheduleAnchor(): number {
   const start = schedule().start;
-  return start >= 10101 && calendarDate(dayOrdinal(start)) === start ? start : today();
+  return validScheduleDate(start) ? start : today();
 }
 
 export function setMonthlyWeekday(enabled: boolean) {
