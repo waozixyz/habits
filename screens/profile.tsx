@@ -1,9 +1,9 @@
-import { ProfileScreen } from "../../entity/screens/profile";
-import { refreshAccount } from "../../entity/account/state";
+import { ProfileScreen } from "waozi-apps/entity/profile";
+import { refreshAccount } from "waozi-apps/entity/profile";
 import { state } from "../state";
 import { hosted, openHostProfile, profileProblem } from "../host/client";
-import { viewport } from "ziran/ui";
-import { Dialog } from "../../../../modules/ui/dialog";
+import { viewport } from "ziran";
+import { Dialog } from "ziran/ui/dialog";
 import { t } from "../locale";
 
 export function openProfile() {

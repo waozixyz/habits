@@ -5,9 +5,9 @@ import { rewards } from "../shop/actions";
 import { purchaseStatistics } from "../shop/statistics";
 import { substitute } from "../shop/presentation";
 import { shopWidth } from "../shop/state";
-import { today, now, dateText } from "../../../../modules/time/time";
-import { gridRows } from "../../../../modules/ui/grid";
-import { VirtualList } from "../../../../modules/ui/virtual-list";
+import { today, now, dateText } from "ziran/time/time";
+import { gridRows } from "ziran/ui/grid";
+import { VirtualList } from "ziran/ui/virtual-list";
 
 function stats(id: string) {
   return purchaseStatistics(model.value, id, today(), now());

@@ -1,4 +1,4 @@
-import { reply, revisionReply } from "../../../../modules/rpc/reply";
+import { reply, revisionReply } from "ziran/rpc/reply";
 import { emptyRecords, validate, canonical } from "../data/wire";
 import type { RecordRead, RecordReceipt } from "../data/contracts";
 import type { Records, EntityEvent } from "../data/records";

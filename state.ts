@@ -1,7 +1,7 @@
 import { signal, type Signal } from "ziran";
 import { setting, setSetting } from "./data/client";
-import { languageCodes } from "../../../modules/i18n/languages";
-import { today } from "../../../modules/time/time";
+import { languageCodes } from "ziran/i18n/languages";
+import { today } from "ziran/time/time";
 
 function localeIndex(): number {
   const code = setting("habit_language");

@@ -2,8 +2,8 @@ import { signal } from "ziran";
 import { model, commit, patch, recordOwner } from "../data/client";
 import { statistics } from "./state";
 import { measurementSettings } from "./measurements";
-import { now } from "../../../../modules/time/time";
-import type { LineSeries, SeriesSelection } from "../../../../modules/charts/series";
+import { now } from "ziran/time/time";
+import type { LineSeries, SeriesSelection } from "ziran/charts/series";
 
 export const measurementSelection = signal<SeriesSelection>({ id: "", index: -1 });
 let previous: LineSeries[] | undefined,

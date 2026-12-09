@@ -1,5 +1,5 @@
 import { signal } from "ziran";
-import { ValueChart } from "../../../../modules/charts/values";
+import { ValueChart } from "ziran/charts/values";
 import { statistics, statisticsWidth } from "./state";
 import { habitColor } from "../list/presentation";
 import { state } from "../state";

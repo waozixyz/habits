@@ -1,14 +1,14 @@
 import type { Records, HabitRecord, ChangeRecord, Links } from "../data/records";
 import { model } from "../data/client";
 import { state } from "../state";
-import { today } from "../../../../modules/time/time";
+import { today } from "ziran/time/time";
 import { t } from "../locale";
 import {
   appendMeasurements,
   selectMeasurements,
   type Measurement
 } from "./measurements";
-import { viewport } from "ziran/ui";
+import { viewport } from "ziran";
 import { completionStatistics, type CompletionStatistics } from "./completions";
 import { answerStatistics, type AnswerStatistics } from "./answers";
 import { links } from "../links/client";

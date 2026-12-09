@@ -5,7 +5,7 @@ import { entry, entryStart, entryEnd } from "./state";
 import { answerValue, setAnswer, toggleAnswer, spanRole, spanLabel } from "./answers";
 import { TimeField } from "./time-field";
 import { saveEntry } from "./entries";
-import { clockText, localMinute, now } from "../../../../modules/time/time";
+import { clockText, localMinute, now } from "ziran/time/time";
 
 function firstInput(index: number): boolean {
   for (let i = 0; i < entry.value.answers.length; i++) {

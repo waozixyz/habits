@@ -1,5 +1,5 @@
-import { copyObject } from "../../../../../modules/json/json";
-import { localDate } from "../../../../../modules/time/time";
+import { copyObject } from "ziran/json/json";
+import { localDate } from "ziran/time/time";
 import { decodeQuestions, decodeAnswers } from "./choices";
 import { decodeSchedules } from "./schedules";
 import { number, text, timestamp } from "./values";

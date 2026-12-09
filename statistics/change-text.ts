@@ -1,6 +1,6 @@
 import type { ChangeRecord, Goal } from "../data/records";
-import { integer } from "../../../../modules/text/ascii";
-import { clockText } from "../../../../modules/time/time";
+import { integer } from "ziran/text/ascii";
+import { clockText } from "ziran/time/time";
 import { goalLabel } from "../habit/questions";
 import { parseGoal } from "./goals";
 import { format } from "./presentation";

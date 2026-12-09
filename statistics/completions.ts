@@ -1,5 +1,5 @@
 import type { Records, HabitRecord, DayRecord, Links } from "../data/records";
-import { calendarDate, dayOrdinal, weekday } from "../../../../modules/time/calendar";
+import { calendarDate, dayOrdinal, weekday } from "ziran/time/calendar";
 import { planned } from "../habit/schedules";
 import { dayView } from "../habit/day-view";
 import { emptyLinks } from "../links/sessions";

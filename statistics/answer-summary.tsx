@@ -1,7 +1,7 @@
 import { AnswerChart } from "./charts";
 import { state } from "../state";
 import { t } from "../locale";
-import { dateText } from "../../../../modules/time/time";
+import { dateText } from "ziran/time/time";
 import { statistics } from "./state";
 import { Figure, FigurePair } from "./figures";
 import { answerCoverage, answerFigures } from "./presentation";

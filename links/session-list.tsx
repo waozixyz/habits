@@ -1,4 +1,4 @@
-import { viewport } from "ziran/ui";
+import { viewport } from "ziran";
 import type { LinkDay } from "../data/records";
 import { state } from "../state";
 import { t } from "../locale";

@@ -1,4 +1,4 @@
-import { rgb } from "../../../../modules/color/rgb";
+import { rgb } from "ziran/color/rgb";
 import type { HabitRecord, DayRecord } from "../data/records";
 import { model } from "../data/client";
 import { emptyDay } from "../data/defaults";
@@ -7,8 +7,8 @@ import { planned } from "../habit/schedules";
 import { dayView } from "../habit/day-view";
 import { links } from "../links/client";
 import { sessionCount } from "../links/counts";
-import { filled } from "../../../../modules/text/format";
-import { dayOrdinal, weekday } from "../../../../modules/time/calendar";
+import { filled } from "ziran/text/format";
+import { dayOrdinal, weekday } from "ziran/time/calendar";
 import { state } from "../state";
 import { t } from "../locale";
 

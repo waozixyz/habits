@@ -1,4 +1,4 @@
-import { gridRows } from "../../../../modules/ui/grid";
+import { gridRows } from "ziran/ui/grid";
 
 // The original editor's swatches and 48-pixel picker cells.
 export const palette = [

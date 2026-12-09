@@ -1,5 +1,5 @@
-import { integer, trim } from "../../../../modules/text/ascii";
-import { byteLength } from "../../../../modules/text/utf8";
+import { integer, trim } from "ziran/text/ascii";
+import { byteLength } from "ziran/text/utf8";
 
 export function rewardIcon(id: number): number {
   return id >= 1 && id <= 89 && id === Math.floor(id) ? id : 38;

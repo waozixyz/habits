@@ -11,8 +11,8 @@ import {
 } from "./state";
 import { state } from "../state";
 import { t } from "../locale";
-import { clockText } from "../../../../modules/time/time";
-import { lastDayOfMonth } from "../../../../modules/time/calendar";
+import { clockText } from "ziran/time/time";
+import { lastDayOfMonth } from "ziran/time/calendar";
 import { signedInteger } from "../shop/wallet";
 import { Field } from "../components/field";
 import { authorizeReminders } from "../reminder/reminders";

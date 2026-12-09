@@ -1,9 +1,5 @@
-import {
-  reply,
-  replyStatus as statusOf,
-  revisionReply
-} from "../../../../modules/rpc/reply";
-import { isObject } from "../../../../modules/json/json";
+import { reply, replyStatus as statusOf, revisionReply } from "ziran/rpc/reply";
+import { isObject } from "ziran/json/json";
 import type { Links, LinkEdit, LinkOpen } from "../data/records";
 import type { Status } from "../data/endpoints";
 import type { LinkRead, LinkReceipt } from "./contracts";

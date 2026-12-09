@@ -1,17 +1,17 @@
-import { documents } from "../../../../modules/storage/documents";
-import { now } from "../../../../modules/time/time";
-import { startStandaloneAccounts } from "../../entity/account/standalone";
+import { documents } from "ziran/storage/documents";
+import { now } from "ziran/time/time";
+import { startStandaloneAccounts } from "waozi-apps/entity/profile";
 import {
   accountOwner,
   accountSession,
   accountStatus,
   observeAccounts
-} from "../../entity/account/state";
-import { profile } from "../../entity/profile/state";
+} from "waozi-apps/entity/profile";
+import { profile } from "waozi-apps/entity/profile";
 import { createStore } from "./store";
 import { createAccountStore } from "./account";
-import { accountSync } from "../../../../modules/mesh/inbe-sync";
-import type { AccountSync } from "../../../../modules/mesh/inbe-sync";
+import { accountSync } from "ziran/mesh-module/inbe-sync";
+import type { AccountSync } from "ziran/mesh-module/inbe-sync";
 import { collectionIndex, collections } from "./sync/collections";
 import { prototypeRecords } from "./migrate";
 import { migrateAccount } from "./migrate-account";

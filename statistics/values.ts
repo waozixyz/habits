@@ -1,4 +1,4 @@
-import { clockText } from "../../../../modules/time/time";
+import { clockText } from "ziran/time/time";
 
 export function spanText(minutes: number): string {
   return minutes >= 60

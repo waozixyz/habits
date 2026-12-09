@@ -25,9 +25,9 @@ import {
   clockText,
   clockMinute,
   fromLocalMinute
-} from "../../../../modules/time/time";
-import { calendarDate, dayOrdinal } from "../../../../modules/time/calendar";
-import { copyObject } from "../../../../modules/json/json";
+} from "ziran/time/time";
+import { calendarDate, dayOrdinal } from "ziran/time/calendar";
+import { copyObject } from "ziran/json/json";
 import type { EntryRecord, Answer, DayRecord } from "../data/records";
 import { dayComplete } from "../habit/completion";
 

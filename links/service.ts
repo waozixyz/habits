@@ -1,6 +1,6 @@
 import { parseJson } from "ziran";
-import { isObject } from "../../../../modules/json/json";
-import type { AccountScope } from "../../../../modules/storage/accounts";
+import { isObject } from "ziran/json/json";
+import type { AccountScope } from "ziran/storage/accounts";
 import { linkEndpoints, validLinkName } from "./contracts";
 import type {
   LinkEdit,

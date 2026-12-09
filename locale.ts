@@ -1,4 +1,4 @@
-import { createI18n } from "../../../modules/i18n/i18n";
+import { createI18n } from "ziran/i18n/i18n";
 import catalog0 from "./i18n/en.txt";
 import catalog1 from "./i18n/de.txt";
 import catalog2 from "./i18n/es.txt";

@@ -1,12 +1,12 @@
-import { viewport } from "ziran/ui";
-import { Dialog } from "../../../../modules/ui/dialog";
-import { dateText, today } from "../../../../modules/time/time";
+import { viewport } from "ziran";
+import { Dialog } from "ziran/ui/dialog";
+import { dateText, today } from "ziran/time/time";
 import { state } from "../state";
 import { t } from "../locale";
 import { count, countFloor, findHabit, selected } from "../habit/selectors";
 import { readStatus, writeStatus } from "../data/client";
 import { stepCount } from "../habit/actions";
-import { filled } from "../../../../modules/text/format";
+import { filled } from "ziran/text/format";
 import { openEntry } from "./entries";
 import "./day.css";
 import { openDay } from "./navigation";

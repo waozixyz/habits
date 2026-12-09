@@ -1,5 +1,5 @@
-import type { KeyEvent } from "ziran/ui";
-import { Icon } from "../../../../modules/icons/icon";
+import type { KeyEvent } from "ziran";
+import { Icon } from "ziran/icons/icon";
 
 export function IconButton(props: {
   id?: string;

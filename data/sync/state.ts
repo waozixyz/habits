@@ -1,6 +1,6 @@
-import { copyObject, isObject } from "../../../../../modules/json/json";
-import { emptyOutbox, validOutbox } from "../../../../../modules/sync/outbox";
-import type { Outbox } from "../../../../../modules/sync/outbox";
+import { copyObject, isObject } from "ziran/json/json";
+import { emptyOutbox, validOutbox } from "ziran/sync/outbox";
+import type { Outbox } from "ziran/sync/outbox";
 import { encodeQuestions, encodeAnswers } from "./choices";
 import { encodeSchedules } from "./schedules";
 import type { Records } from "../records";

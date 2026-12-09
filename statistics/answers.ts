@@ -1,11 +1,7 @@
 import type { Records, HabitRecord, Goal, ChangeRecord } from "../data/records";
-import { dayOrdinal } from "../../../../modules/time/calendar";
-import { clockMinute, localMinute } from "../../../../modules/time/time";
-import {
-  average100,
-  appendSample,
-  circularCut
-} from "../../../../modules/statistics/samples";
+import { dayOrdinal } from "ziran/time/calendar";
+import { clockMinute, localMinute } from "ziran/time/time";
+import { average100, appendSample, circularCut } from "ziran/statistics/samples";
 import { fixedGoalMet, averageGoalMet } from "./answer_statistics";
 import { goalAt, goalHistory } from "./goals";
 import { spanRole } from "../habit/questions";

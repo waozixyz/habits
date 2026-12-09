@@ -1,6 +1,6 @@
 import { signal, randomId } from "ziran";
-import { now } from "../../../../modules/time/time";
-import type { DocumentWrite } from "../../../../modules/storage/documents";
+import { now } from "ziran/time/time";
+import type { DocumentWrite } from "ziran/storage/documents";
 import { emptyRecords, validate } from "./wire";
 import type { Records, Commit } from "./records";
 import type { RecordStore, Committed } from "./contracts";

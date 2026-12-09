@@ -13,8 +13,8 @@ import {
   writeStatus
 } from "../data/client";
 import { habits, findHabit } from "../habit/selectors";
-import { now, today } from "../../../../modules/time/time";
-import { dayOrdinal, lastDayOfMonth, weekday } from "../../../../modules/time/calendar";
+import { now, today } from "ziran/time/time";
+import { dayOrdinal, lastDayOfMonth, weekday } from "ziran/time/calendar";
 import type { HabitRecord, Question, Schedule, Goal } from "../data/records";
 import {
   currentSchedule,
@@ -25,8 +25,8 @@ import {
   validScheduleDate
 } from "../habit/schedules";
 import { changesBetween } from "../habit/changes";
-import { trim, equalIgnoringCase, integer } from "../../../../modules/text/ascii";
-import { byteLength } from "../../../../modules/text/utf8";
+import { trim, equalIgnoringCase, integer } from "ziran/text/ascii";
+import { byteLength } from "ziran/text/utf8";
 import { goalFields, goalNumber, validGoal } from "./goals";
 import type { GoalFields } from "./goals";
 import { overview } from "../navigation/overview";

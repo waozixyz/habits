@@ -1,6 +1,6 @@
 import type { Records, Commit } from "./records";
 import type { Status } from "./endpoints";
-import type { DocumentWrite } from "../../../../modules/storage/documents";
+import type { DocumentWrite } from "ziran/storage/documents";
 
 export interface RecordRead {
   status: Status;

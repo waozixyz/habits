@@ -1,8 +1,8 @@
 import { parseJson } from "ziran";
-import { isObject } from "../../../../../modules/json/json";
-import { byteLength } from "../../../../../modules/text/utf8";
-import type { Page, RemoteWrite } from "../../../../../modules/sync/inbox";
-import { validCursor, validId } from "../../../../../modules/mesh/inbe-cursor";
+import { isObject } from "ziran/json/json";
+import { byteLength } from "ziran/text/utf8";
+import type { Page, RemoteWrite } from "ziran/sync/inbox";
+import { validCursor, validId } from "ziran/mesh-module/inbe-cursor";
 import { collectionIndex } from "./collections";
 import { text } from "./values";
 

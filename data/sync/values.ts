@@ -1,6 +1,6 @@
 import { parseJson } from "ziran";
-import { isObject } from "../../../../../modules/json/json";
-import { parseUtc } from "../../../../../modules/time/utc";
+import { isObject } from "ziran/json/json";
+import { parseUtc } from "ziran/time/utc";
 
 // Match the scalar conversions used by the original SQLite sync statements.
 export function number(value: unknown, initial: number): number {

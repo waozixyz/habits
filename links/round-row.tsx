@@ -1,6 +1,6 @@
 import { state } from "../state";
 import { t } from "../locale";
-import { filled } from "../../../../modules/text/format";
+import { filled } from "ziran/text/format";
 import { IconButton } from "../components/icon-button";
 import type { LinkDay } from "../data/records";
 import { roundSeconds } from "./rules";

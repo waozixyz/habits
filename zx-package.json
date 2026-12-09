@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": "waozi-apps/habits",
+  "description": "Link operations for applications that share records with Habits.",
+  "entries": {
+    "links": {
+      "source": "links/service.ts",
+      "kind": "library"
+    }
+  },
+  "dependencies": {
+    "ziran/json": "latest",
+    "ziran/rpc": "latest",
+    "ziran/storage": "latest"
+  }
+}

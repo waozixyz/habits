@@ -1,4 +1,4 @@
-import { bounds } from "ziran/ui";
+import { bounds } from "ziran";
 import { state } from "../state";
 import { linkNotice } from "../links/client";
 import { hasUnsaved } from "../editor/state";

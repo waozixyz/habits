@@ -1,10 +1,10 @@
 import type { HabitRecord, SettingRecord } from "../data/records";
 import type { AnswerStatistics } from "./answers";
 import type { CompletionStatistics } from "./completions";
-import type { LineSeries } from "../../../../modules/charts/series";
-import { rgb } from "../../../../modules/color/rgb";
-import { calendarDate, dayOrdinal } from "../../../../modules/time/calendar";
-import { dateText, clockText, localMinute } from "../../../../modules/time/time";
+import type { LineSeries } from "ziran/charts/series";
+import { rgb } from "ziran/color/rgb";
+import { calendarDate, dayOrdinal } from "ziran/time/calendar";
+import { dateText, clockText, localMinute } from "ziran/time/time";
 import { valueText } from "./values";
 
 export const selectionSetting = "habit_stats_trend_selection";

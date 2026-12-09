@@ -8,9 +8,9 @@ import type {
 } from "../data/records";
 import { diary, withoutRounds, sunSalutation, roundSeconds } from "./rules";
 import { containsTarget, hasLinkedTargets, targetFor } from "./targets";
-import { durationText } from "../../../../modules/time/duration";
-import { clockText, localMinute } from "../../../../modules/time/time";
-import { filled } from "../../../../modules/text/format";
+import { durationText } from "ziran/time/duration";
+import { clockText, localMinute } from "ziran/time/time";
+import { filled } from "ziran/text/format";
 
 export function emptyLinks(): Links {
   return { revision: "", targets: [], days: [] };

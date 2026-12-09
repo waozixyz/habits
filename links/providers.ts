@@ -10,7 +10,7 @@ import type {
   LinkStore
 } from "./contracts";
 import { validLinkName } from "./contracts";
-import { copyObject } from "../../../../modules/json/json";
+import { copyObject } from "ziran/json/json";
 
 export const linkCapability = "xyz.waozi.habits.links";
 export const linkVersion = 1;

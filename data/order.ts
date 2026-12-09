@@ -1,5 +1,5 @@
-import { copyObject } from "../../../../modules/json/json";
-import { orderedIndices } from "../../../../modules/records/order";
+import { copyObject } from "ziran/json/json";
+import { orderedIndices } from "ziran/records/order";
 import { recordGroups } from "./merge";
 import type { Records } from "./records";
 

@@ -1,7 +1,7 @@
-import type { ChartPoint } from "../../../../modules/charts/geometry";
-import { calendarDate, dayOrdinal } from "../../../../modules/time/calendar";
-import { clockText, dateText } from "../../../../modules/time/time";
-import { filled } from "../../../../modules/text/format";
+import type { ChartPoint } from "ziran/charts/geometry";
+import { calendarDate, dayOrdinal } from "ziran/time/calendar";
+import { clockText, dateText } from "ziran/time/time";
+import { filled } from "ziran/text/format";
 import type { PracticeStatistics, Hold } from "./practices";
 
 export function holdPoints(

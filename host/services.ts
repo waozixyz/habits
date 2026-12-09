@@ -1,4 +1,4 @@
-import { reply } from "../../../../modules/rpc/reply";
+import { reply } from "ziran/rpc/reply";
 import { endpoints } from "../data/endpoints";
 import { encodeCommit, validate } from "../data/wire";
 import { linkStore } from "../links/transport";

@@ -1,9 +1,6 @@
-import { isObject } from "../../../../modules/json/json";
-import { sha256 } from "../../../../modules/crypto/sha256";
-import type {
-  DocumentStorage,
-  DocumentWrite
-} from "../../../../modules/storage/documents";
+import { isObject } from "ziran/json/json";
+import { sha256 } from "ziran/crypto-module/sha256";
+import type { DocumentStorage, DocumentWrite } from "ziran/storage/documents";
 import { documentName, load, prepareDocument } from "./document";
 import type { Document, Snapshot } from "./document";
 import { mergeRecords } from "./merge";

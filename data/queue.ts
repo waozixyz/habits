@@ -1,5 +1,5 @@
-import { enqueue } from "../../../../modules/sync/outbox";
-import type { Outbox, Write } from "../../../../modules/sync/outbox";
+import { enqueue } from "ziran/sync/outbox";
+import type { Outbox, Write } from "ziran/sync/outbox";
 import { indexRows, rowId } from "./merge";
 import { collections, groups } from "./sync/collections";
 import type { Records } from "./records";

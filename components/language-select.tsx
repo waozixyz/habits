@@ -1,7 +1,7 @@
 import { state, storeNumber } from "../state";
 import { writeStatus } from "../data/client";
 import { t } from "../locale";
-import { LanguageMenu } from "../../../../modules/mui/language-menu";
+import { LanguageMenu } from "ziran/mui/language-menu";
 
 export function LanguageSelect() {
   return (

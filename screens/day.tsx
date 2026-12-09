@@ -4,7 +4,7 @@ import { selected, count, countFloor } from "../habit/selectors";
 import { stepCount } from "../habit/actions";
 import { openEntry } from "../day/entries";
 import { EntryList } from "../day/entry-list";
-import { dateText } from "../../../../modules/time/time";
+import { dateText } from "ziran/time/time";
 import { SessionList } from "../links/session-list";
 import { leaveDay } from "../navigation/actions";
 

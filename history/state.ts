@@ -1,6 +1,6 @@
 import { signal } from "ziran";
-import { bounds } from "ziran/ui";
-import { scrollBy } from "../../../../modules/scroll";
+import { bounds } from "ziran";
+import { scrollBy } from "ziran/scroll/index";
 import { state } from "../state";
 
 export const historyDays = signal(31);

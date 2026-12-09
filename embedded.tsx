@@ -3,7 +3,7 @@ import { connect, refresh } from "./host/session";
 import { connectServices as services } from "./host/services";
 import type { HabitsHost as Host } from "./host/contracts";
 import { handle } from "./host/protocol";
-import type { Request, Response } from "../../../modules/app/protocol";
+import type { Request, Response } from "ziran/app/protocol";
 
 export type HabitsHost = Host;
 

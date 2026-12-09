@@ -3,7 +3,7 @@ import type { Goal } from "../data/records";
 import { state } from "../state";
 import { t } from "../locale";
 import { fieldsFor, setGoalKind, setGoalValue } from "./state";
-import { integer } from "../../../../modules/text/ascii";
+import { integer } from "ziran/text/ascii";
 import { validGoal } from "./goals";
 
 export function GoalFields(props: {

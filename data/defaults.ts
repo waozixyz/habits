@@ -1,5 +1,5 @@
 import type { HabitRecord, DayRecord } from "./records";
-import { now, today } from "../../../../modules/time/time";
+import { now, today } from "ziran/time/time";
 
 export function newHabit(id: string, name: string, order: number): HabitRecord {
   return {

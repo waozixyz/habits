@@ -6,7 +6,7 @@ import { dayView } from "./day-view";
 import { links } from "../links/client";
 import { sessionCount } from "../links/counts";
 import { dateAgo } from "./date";
-import { today } from "../../../../modules/time/time";
+import { today } from "ziran/time/time";
 
 export function habits(): HabitRecord[] {
   const rows: HabitRecord[] = [];

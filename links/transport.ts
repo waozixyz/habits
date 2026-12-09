@@ -1,4 +1,4 @@
-import { reply } from "../../../../modules/rpc/reply";
+import { reply } from "ziran/rpc/reply";
 import { endpoints } from "../data/endpoints";
 import {
   decodeLinkRead,

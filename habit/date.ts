@@ -1,4 +1,4 @@
-import { calendarDate, dayOrdinal } from "../../../../modules/time/calendar";
+import { calendarDate, dayOrdinal } from "ziran/time/calendar";
 
 // Habits history follows the original Unix epoch and 100-year lookback limits.
 export function dateAgo(date: number, offset: number): number {

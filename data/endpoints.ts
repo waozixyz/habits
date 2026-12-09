@@ -12,6 +12,6 @@ export const endpoints = {
   openLink: linkEndpoints.openLink,
   sync: "habits.v1.sync"
 };
-import type { Status as ReplyStatus } from "../../../../modules/rpc/reply";
+import type { Status as ReplyStatus } from "ziran/rpc/reply";
 
 export type Status = ReplyStatus;

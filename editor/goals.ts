@@ -1,6 +1,6 @@
 import type { Goal } from "../data/records";
-import { integer } from "../../../../modules/text/ascii";
-import { clockText } from "../../../../modules/time/time";
+import { integer } from "ziran/text/ascii";
+import { clockText } from "ziran/time/time";
 
 export interface GoalFields {
   id: string;

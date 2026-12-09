@@ -1,9 +1,9 @@
-import { bounds, viewport } from "ziran/ui";
-import { monthGrid, monthStart } from "../../../../modules/time/month";
-import { today } from "../../../../modules/time/time";
+import { bounds, viewport } from "ziran";
+import { monthGrid, monthStart } from "ziran/time/month";
+import { today } from "ziran/time/time";
 import { state } from "../state";
 import { t } from "../locale";
-import { filled } from "../../../../modules/text/format";
+import { filled } from "ziran/text/format";
 import { HistoryDay } from "./day-button";
 import { selected } from "../habit/selectors";
 

@@ -1,4 +1,4 @@
-import { Popover } from "../../../../modules/ui/popover";
+import { Popover } from "ziran/ui/popover";
 import { drag, previewWidth, previewPosition } from "./reorder";
 import { state } from "../state";
 import { findHabit } from "../habit/selectors";

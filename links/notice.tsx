@@ -1,5 +1,5 @@
-import { viewport } from "ziran/ui";
-import { Dialog } from "../../../../modules/ui/dialog";
+import { viewport } from "ziran";
+import { Dialog } from "ziran/ui/dialog";
 import { state } from "../state";
 import { t } from "../locale";
 import { linkNotice } from "./client";

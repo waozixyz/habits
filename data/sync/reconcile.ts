@@ -1,6 +1,6 @@
-import { copyObject } from "../../../../../modules/json/json";
-import { enqueue } from "../../../../../modules/sync/outbox";
-import type { Outbox, PendingWrite, Write } from "../../../../../modules/sync/outbox";
+import { copyObject } from "ziran/json/json";
+import { enqueue } from "ziran/sync/outbox";
+import type { Outbox, PendingWrite, Write } from "ziran/sync/outbox";
 import type { Records, DayRecord, HabitRecord } from "../records";
 import { collections, copyKey } from "./collections";
 import { number } from "./values";

@@ -1,5 +1,5 @@
-import { dispatch, modes } from "../../../../modules/app/protocol";
-import type { Application, Request, Response } from "../../../../modules/app/protocol";
+import { dispatch, modes } from "ziran/app/protocol";
+import type { Application, Request, Response } from "ziran/app/protocol";
 import { setLocale } from "../state";
 import { save, back } from "../navigation/actions";
 import { requestLeave, takeLeaveResult } from "../navigation/leave";

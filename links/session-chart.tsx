@@ -1,10 +1,10 @@
-import { viewport } from "ziran/ui";
-import { ValueChart } from "../../../../modules/charts/values";
-import type { ChartPoint } from "../../../../modules/charts/geometry";
+import { viewport } from "ziran";
+import { ValueChart } from "ziran/charts/values";
+import type { ChartPoint } from "ziran/charts/geometry";
 import type { LinkDay } from "../data/records";
 import { state } from "../state";
 import { t } from "../locale";
-import { filled } from "../../../../modules/text/format";
+import { filled } from "ziran/text/format";
 import { beginRound } from "./actions";
 import { roundEditing, roundEdit, roundActive } from "./round-state";
 import { sessionId } from "./sessions";

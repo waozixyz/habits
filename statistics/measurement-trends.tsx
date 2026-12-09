@@ -1,5 +1,5 @@
-import { LineChart } from "../../../../modules/charts/lines";
-import { VirtualList } from "../../../../modules/ui/virtual-list";
+import { LineChart } from "ziran/charts/lines";
+import { VirtualList } from "ziran/ui/virtual-list";
 import { statistics, statisticsWidth } from "./state";
 import {
   measurementSelection,

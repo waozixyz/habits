@@ -1,7 +1,7 @@
 import type { Records, HabitRecord, DayRecord, ChangeRecord } from "../data/records";
 import { difficultyHalfCoins } from "../habit/coins";
-import { dayOrdinal } from "../../../../modules/time/calendar";
-import { localDate } from "../../../../modules/time/time";
+import { dayOrdinal } from "ziran/time/calendar";
+import { localDate } from "ziran/time/time";
 
 export function signedInteger(text: string): number {
   const negative = text.charAt(0) === "-";

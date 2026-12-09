@@ -4,7 +4,7 @@ import { selected } from "../habit/selectors";
 import { writeStatus } from "../data/client";
 import { spanRole } from "../habit/questions";
 import { spanText } from "../statistics/values";
-import { clockText, localMinute } from "../../../../modules/time/time";
+import { clockText, localMinute } from "ziran/time/time";
 import type { Answer, EntryRecord } from "../data/records";
 import { entries, openEntry, deleteEntry, finishEntry } from "./entries";
 

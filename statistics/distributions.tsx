@@ -1,4 +1,4 @@
-import { BarChart } from "../../../../modules/charts/bars";
+import { BarChart } from "ziran/charts/bars";
 import { state } from "../state";
 import { t } from "../locale";
 import { habitColor } from "../list/presentation";

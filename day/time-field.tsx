@@ -1,10 +1,5 @@
-import { TimePicker } from "../../../../modules/ui/time-picker";
-import {
-  clockMinute,
-  clockText,
-  localMinute,
-  now
-} from "../../../../modules/time/time";
+import { TimePicker } from "ziran/ui/time-picker";
+import { clockMinute, clockText, localMinute, now } from "ziran/time/time";
 import { timeFieldState } from "./state";
 import { state } from "../state";
 import { t } from "../locale";

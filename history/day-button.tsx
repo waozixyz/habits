@@ -2,11 +2,11 @@ import { state } from "../state";
 import { t } from "../locale";
 import { selected } from "../habit/selectors";
 import { secondaryPress, toggleDay } from "../habit/actions";
-import { dateText } from "../../../../modules/time/time";
+import { dateText } from "ziran/time/time";
 import { habitColor, ink } from "../list/presentation";
 import { historyDay } from "./days";
 import { rememberPosition } from "./state";
-import { Icon } from "../../../../modules/icons/icon";
+import { Icon } from "ziran/icons/icon";
 
 function accent(date: number): string {
   const habit = selected();

@@ -1,6 +1,6 @@
-import { viewport } from "ziran/ui";
-import { Dialog, DialogBody, DialogActions } from "../../../../modules/ui/dialog";
-import { dateText, today } from "../../../../modules/time/time";
+import { viewport } from "ziran";
+import { Dialog, DialogBody, DialogActions } from "ziran/ui/dialog";
+import { dateText, today } from "ziran/time/time";
 import { state } from "../state";
 import { t } from "../locale";
 import { selected } from "../habit/selectors";

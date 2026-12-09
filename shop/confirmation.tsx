@@ -1,8 +1,8 @@
 import { CoinAmount } from "../components/coin-amount";
 import { state } from "../state";
 import { t } from "../locale";
-import { Dialog } from "../../../../modules/ui/dialog";
-import { viewport } from "ziran/ui";
+import { Dialog } from "ziran/ui/dialog";
+import { viewport } from "ziran";
 import { findReward, balance, borrowLimit, buy, canChangeShop } from "./actions";
 import { RewardIcon } from "./icons";
 import { substitute } from "./presentation";

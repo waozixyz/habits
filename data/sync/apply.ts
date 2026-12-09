@@ -1,8 +1,8 @@
 import { parseJson } from "ziran";
-import { copyObject } from "../../../../../modules/json/json";
-import { sha256 } from "../../../../../modules/crypto/sha256";
-import type { Outbox, PendingWrite } from "../../../../../modules/sync/outbox";
-import type { RemoteWrite } from "../../../../../modules/sync/inbox";
+import { copyObject } from "ziran/json/json";
+import { sha256 } from "ziran/crypto-module/sha256";
+import type { Outbox, PendingWrite } from "ziran/sync/outbox";
+import type { RemoteWrite } from "ziran/sync/inbox";
 import type { Records } from "../records";
 import { canonical, validate } from "../wire";
 import { indexRows } from "../merge";

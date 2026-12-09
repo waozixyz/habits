@@ -1,11 +1,6 @@
 import { state } from "../state";
 import { t } from "../locale";
-import {
-  localDate,
-  localMinute,
-  dateText,
-  clockText
-} from "../../../../modules/time/time";
+import { localDate, localMinute, dateText, clockText } from "ziran/time/time";
 import { statistics } from "./state";
 import { changeText } from "./change-text";
 

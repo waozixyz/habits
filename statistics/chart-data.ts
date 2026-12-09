@@ -1,6 +1,6 @@
-import type { ChartPoint, ChartBand } from "../../../../modules/charts/geometry";
-import { calendarDate, dayOrdinal } from "../../../../modules/time/calendar";
-import { dateText, today } from "../../../../modules/time/time";
+import type { ChartPoint, ChartBand } from "ziran/charts/geometry";
+import { calendarDate, dayOrdinal } from "ziran/time/calendar";
+import { dateText, today } from "ziran/time/time";
 import type { AnswerStatistics, AnswerPoint } from "./answers";
 import { valueText } from "./values";
 

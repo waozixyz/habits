@@ -1,12 +1,7 @@
 import type { HabitRecord, Schedule, DayRecord } from "../data/records";
-import { evaluate } from "../../../../modules/formula/integer";
-import { byteLength } from "../../../../modules/text/utf8";
-import {
-  calendarDate,
-  dayOrdinal,
-  weekday,
-  lastDayOfMonth
-} from "../../../../modules/time/calendar";
+import { evaluate } from "ziran/formula/integer";
+import { byteLength } from "ziran/text/utf8";
+import { calendarDate, dayOrdinal, weekday, lastDayOfMonth } from "ziran/time/calendar";
 
 export function fromWeekdays(weekdays: number): Schedule {
   const off = (weekdays & 128) !== 0;

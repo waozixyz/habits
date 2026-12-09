@@ -1,9 +1,9 @@
 import { readData } from "ziran";
 import { emptyRecords } from "./wire";
 import { newHabit, emptyDay } from "./defaults";
-import { metaGet, unsignedInteger } from "../../../../modules/records/records";
-import { calendarDate } from "../../../../modules/time/calendar";
-import { now, today } from "../../../../modules/time/time";
+import { metaGet, unsignedInteger } from "ziran/records/records";
+import { calendarDate } from "ziran/time/calendar";
+import { now, today } from "ziran/time/time";
 import { balanceOf } from "../shop/wallet";
 
 // One-time import of the early port. Original keys remain untouched.

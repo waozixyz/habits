@@ -1,9 +1,6 @@
 import { parseJson } from "ziran";
-import { copyObject, isObject } from "../../../../modules/json/json";
-import type {
-  DocumentStorage,
-  DocumentVersion
-} from "../../../../modules/storage/documents";
+import { copyObject, isObject } from "ziran/json/json";
+import type { DocumentStorage, DocumentVersion } from "ziran/storage/documents";
 import { decodeRecords, emptyRecords, validate } from "./wire";
 import type { Records } from "./records";
 import type { Status } from "./endpoints";

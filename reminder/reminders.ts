@@ -1,8 +1,8 @@
 import { parseJson } from "ziran";
-import { service } from "ziran/host";
-import { isObject } from "../../../../modules/json/json";
-import { calendarDate, dayOrdinal } from "../../../../modules/time/calendar";
-import { fromLocalMinute, now, today } from "../../../../modules/time/time";
+import { service } from "ziran";
+import { isObject } from "ziran/json/json";
+import { calendarDate, dayOrdinal } from "ziran/time/calendar";
+import { fromLocalMinute, now, today } from "ziran/time/time";
 import { model, readStatus, recordOwner } from "../data/client";
 import type { HabitRecord } from "../data/records";
 import { scheduled } from "../habit/schedules";

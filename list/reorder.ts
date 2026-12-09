@@ -1,8 +1,8 @@
-import { bounds, signal, viewport } from "ziran/ui";
-import type { PointerEvent, KeyEvent } from "ziran/ui";
-import { scrollBy } from "../../../../modules/scroll";
-import { dragGesture } from "../../../../modules/ui/drag";
-import type { DragPoint } from "../../../../modules/ui/drag";
+import { bounds, signal, viewport } from "ziran";
+import type { PointerEvent, KeyEvent } from "ziran";
+import { scrollBy } from "ziran/scroll/index";
+import { dragGesture } from "ziran/ui/drag";
+import type { DragPoint } from "ziran/ui/drag";
 import { habits, findHabit } from "../habit/selectors";
 import { reorderHabit } from "../habit/actions";
 import { openHistory } from "../history/state";

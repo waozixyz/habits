@@ -1,18 +1,15 @@
-import { copyObject } from "../../../../../modules/json/json";
-import { createInbox } from "../../../../../modules/sync/inbox";
-import type { Page } from "../../../../../modules/sync/inbox";
-import { acknowledge } from "../../../../../modules/sync/outbox";
-import type {
-  DocumentStorage,
-  DocumentWrite
-} from "../../../../../modules/storage/documents";
-import { now, today } from "../../../../../modules/time/time";
+import { copyObject } from "ziran/json/json";
+import { createInbox } from "ziran/sync/inbox";
+import type { Page } from "ziran/sync/inbox";
+import { acknowledge } from "ziran/sync/outbox";
+import type { DocumentStorage, DocumentWrite } from "ziran/storage/documents";
+import { now, today } from "ziran/time/time";
 import { load, documentName } from "../document";
 import type { Status } from "../endpoints";
 import { validAccountDocument, outbox, copies, serverVersion } from "./state";
 import { preparePage } from "./pages";
 import { selectUploads } from "./uploads";
-import type { Exchange, Request, Upload } from "../../../../../modules/mesh/inbe-store";
+import type { Exchange, Request, Upload } from "ziran/mesh-module/inbe-sync";
 import { applyInbox } from "./apply";
 
 export function createExchange(

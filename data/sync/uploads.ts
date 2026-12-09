@@ -1,12 +1,12 @@
 import { parseJson } from "ziran";
-import { isObject } from "../../../../../modules/json/json";
-import { mergePatch } from "../../../../../modules/json/patch";
-import { byteLength } from "../../../../../modules/text/utf8";
-import type { PendingWrite, Outbox } from "../../../../../modules/sync/outbox";
+import { isObject } from "ziran/json/json";
+import { mergePatch } from "ziran/json/patch";
+import { byteLength } from "ziran/text/utf8";
+import type { PendingWrite, Outbox } from "ziran/sync/outbox";
 import { rowId } from "../merge";
 import { validate } from "../wire";
-import { validId } from "../../../../../modules/mesh/inbe-cursor";
-import type { Upload } from "../../../../../modules/mesh/inbe-store";
+import { validId } from "ziran/mesh-module/inbe-cursor";
+import type { Upload } from "ziran/mesh-module/inbe-sync";
 import { collectionIndex, copyKey, groups, schemas } from "./collections";
 import { encodeRow } from "./encode";
 import { text } from "./values";

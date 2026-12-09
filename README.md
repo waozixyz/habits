@@ -5,7 +5,9 @@ and native hosts. This independent repository retains the original Habits histor
 and is included as a Ziran submodule. The original app is the reference for features,
 behavior, translations and persisted data.
 
-Run from the Ziran checkout:
+Run `ziran install` in the Habits directory to restore the versions in
+`ziran.lock` into its local `modules/` directory. Run `ziran update` from the same
+directory to refresh packages from Gitea. Run these commands from the Ziran checkout:
 
 ```sh
 npm run check:habits
@@ -13,8 +15,9 @@ npm run check:habits
 sh apps/waozi/habits/android/build.sh build
 ```
 
-For Android installation, resolve the device through the device registry first,
-then set `ANDROID_SERIAL` and run the same script with `run`.
+The Android script writes `build/habits.apk` in the Habits directory. For
+installation, resolve the device through the device registry first, then set
+`ANDROID_SERIAL` and run the same script with `run`.
 
 `app.tsx` initializes standalone storage; `app-view.tsx` composes the shell
 and screens. `embedded.tsx` connects a host without opening standalone storage.
@@ -22,7 +25,7 @@ Screens live in `screens/`; habit, reward and statistics logic lives in the corr
 feature directories. Translation catalogs live in `i18n/`. Entity and Habits
 currently expose the same 109 complete catalogs. The 194-language inventory
 remains incomplete: 85 catalogs await translation. Shared modules such as
-`i18n` and `records` belong to Ziran's `modules/` and can be imported by any app.
+`i18n` and `records` are Ziran packages declared in `ziran.toml`.
 
 ## Parity required before benchmarking
 
@@ -40,7 +43,7 @@ semantics, the original ten languages, public host endpoints and account isolati
 | Questions and entries | Text/number/time/yes-no answers, goals, multiple entries, timed spans, editing/deletion, linked sessions and rounds | Original type-specific goal choices/defaults, clock/duration bounds and span start/end question roles; separate entry/count dialogs, bounded text/number fields, clearable yes/no answers, shared clock pickers with clipped pixel scrolling, wheel glide and drag momentum, Save/Skip/Cancel, timestamp-preserving editing, deletion and automatic running spans; linked-practice selection, grouped sessions, bounded round editing, round/session deletion and counter floors; entry headings/actions remain visible while answers scroll |
 | Statistics | Streaks, planned completion, trends, answer metrics, hourly activity, global summaries | Separate global/per-habit screens with current/best streaks, last-30-day totals, hourly and weekday distributions, span/answer figures, recent text answers and change history; daily completion lines, grouped numeric/duration bars, clock scatter plots and historical target bands; selectable global counter, duration and numeric/time trends with saved series visibility; linked completion counts, practice durations, mood distribution, weekly/monthly hold rounds with daily averages and global practice trends; shared hover labels, tap-pinned point labels and keyboard selection |
 | Rewards | Full reward management/icons, borrow limit, half-coin accounting, daily claim, purchase history/statistics | Modular reward editor with all 89 original icons, original name/price/count limits, step controls, historical half-coin accounting, daily claim, ten latest earned/spent activities, separate global/per-reward purchase statistics and a shared purchase dialog. Android 15 verified the Shop wallet and borrow-limit coin rendering. Linux and browser verified purchase cancellation, confirmation and durable readback. |
-| Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Profile editing, local account creation and sign-out use `../entity`; standalone records follow the selected owner/server, with separate guest records; durable outbox, original six-collection encoding and encryption, complete-download staging and atomic incoming reconciliation implemented; optional records/account/events/links/sync host adapters with owner-scoped drafts; Entity account identity uses signed Mesh login and device-bound encrypted sync; original SQLite account snapshots can be imported on Linux before first use; standalone Practice sessions and Diary day records use the selected account |
+| Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Profile editing, local account creation and sign-out use `waozi-apps/entity/profile`; standalone records follow the selected owner/server, with separate guest records; durable outbox, original six-collection encoding and encryption, complete-download staging and atomic incoming reconciliation implemented; optional records/account/events/links/sync host adapters with owner-scoped drafts; Entity account identity uses signed Mesh login and device-bound encrypted sync; original SQLite account snapshots can be imported on Linux before first use; standalone Practice sessions and Diary day records use the selected account |
 | UI platform | Full text editing, input attributes and types, clipboard/IME, scrolling, dialogs, icons, accessibility | Verified Adwaita light/dark on Linux and Material light/dark on Android. Android 11 and 15 checks exercised native composing input, clipboard paste and save/reopen. A 320dp Android swipe reached the fourth day through the overview scroll area. Browser checks covered narrow and wide layouts, single-line habit names and 48px day controls. |
 | Locales | All original strings in English, German, Spanish, Czech, French, Portuguese, Russian, Japanese, Korean and Chinese | All 285 original catalog keys restored verbatim in ten languages, alongside current screen strings; additional complete machine-translated catalogs use the same shared language registry as Entity; original achievement catalogs retained |
 | Embedding | Existing host endpoint contracts, standalone and embedded operation with identical records | Explicit standalone/embedded entries, typed records/account/events/links/sync providers, original endpoint adapters and lifecycle request/reply handling; an embedded native host verified authenticated writes and account-node isolation against two Mesh nodes |

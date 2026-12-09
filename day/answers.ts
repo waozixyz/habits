@@ -1,7 +1,7 @@
 import { spanRole as questionSpanRole } from "../habit/questions";
 import { selected } from "../habit/selectors";
-import { byteLength } from "../../../../modules/text/utf8";
-import { clockMinute } from "../../../../modules/time/time";
+import { byteLength } from "ziran/text/utf8";
+import { clockMinute } from "ziran/time/time";
 import { entry, entryStart, entryEnd } from "./state";
 
 export function spanRole(index: number): number {

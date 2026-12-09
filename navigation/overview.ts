@@ -1,5 +1,5 @@
 import { state } from "../state";
-import { scrollBy } from "../../../../modules/scroll";
+import { scrollBy } from "ziran/scroll/index";
 
 export function overview() {
   state.screen.value = "overview";

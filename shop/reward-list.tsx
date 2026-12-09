@@ -2,7 +2,7 @@ import { CoinAmount } from "../components/coin-amount";
 import { state } from "../state";
 import { readStatus } from "../data/client";
 import { t } from "../locale";
-import { VirtualList } from "../../../../modules/ui/virtual-list";
+import { VirtualList } from "ziran/ui/virtual-list";
 import { rewards, balance, borrowLimit, canChangeShop } from "./actions";
 import { editReward, shopWidth } from "./state";
 import { RewardIcon } from "./icons";

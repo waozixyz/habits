@@ -8,15 +8,15 @@ import {
   readStatus,
   writeStatus
 } from "../data/client";
-import { now, today, localDate } from "../../../../modules/time/time";
+import { now, today, localDate } from "ziran/time/time";
 import { state } from "../state";
 import { t } from "../locale";
 import { ago } from "../habit/selectors";
 import { dailyRewardCoins, dailyRewardDay } from "../habit/coins";
 import { balanceOf } from "./wallet";
-import { copyObject } from "../../../../modules/json/json";
+import { copyObject } from "ziran/json/json";
 import type { RewardRecord } from "../data/records";
-import { trim } from "../../../../modules/text/ascii";
+import { trim } from "ziran/text/ascii";
 import { rewardIcon, savedBorrowLimit, validRewardName } from "./validation";
 
 export function canChangeShop(): boolean {

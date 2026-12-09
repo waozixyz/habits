@@ -1,6 +1,6 @@
 import type { Records } from "../data/records";
-import { dayOrdinal } from "../../../../modules/time/calendar";
-import { localDate } from "../../../../modules/time/time";
+import { dayOrdinal } from "ziran/time/calendar";
+import { localDate } from "ziran/time/time";
 
 export interface PurchaseStatistics {
   purchase_count: number;

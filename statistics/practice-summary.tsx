@@ -1,9 +1,9 @@
-import { BarChart } from "../../../../modules/charts/bars";
-import { ValueChart } from "../../../../modules/charts/values";
-import { calendarDate, dayOrdinal } from "../../../../modules/time/calendar";
-import { dateText, today } from "../../../../modules/time/time";
-import { durationText } from "../../../../modules/time/duration";
-import { filled } from "../../../../modules/text/format";
+import { BarChart } from "ziran/charts/bars";
+import { ValueChart } from "ziran/charts/values";
+import { calendarDate, dayOrdinal } from "ziran/time/calendar";
+import { dateText, today } from "ziran/time/time";
+import { durationText } from "ziran/time/duration";
+import { filled } from "ziran/text/format";
 import { state } from "../state";
 import { t } from "../locale";
 import { habitColor } from "../list/presentation";
@@ -12,7 +12,7 @@ import { FigurePair } from "./figures";
 import { holdPoints, bestHold, moodAverage } from "./practice-chart";
 import { holdDays, selectedHold, setHoldDays } from "./practice-state";
 import type { PracticeStatistics } from "./practices";
-import type { ChartPoint } from "../../../../modules/charts/geometry";
+import type { ChartPoint } from "ziran/charts/geometry";
 
 let previous: PracticeStatistics | undefined,
   previousDays = 0,

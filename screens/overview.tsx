@@ -13,7 +13,7 @@ import {
 } from "../list/reorder";
 import { dayHeadingMeasurements, layout, tableContentWidth } from "../list/layout";
 import { dayLabel, inactiveCount } from "../list/presentation";
-import { VirtualList } from "../../../../modules/ui/virtual-list";
+import { VirtualList } from "ziran/ui/virtual-list";
 import {
   activeHabits,
   inactiveHabits,
@@ -22,7 +22,7 @@ import {
   retainHabit,
   rowTab
 } from "../list/window";
-import { filled } from "../../../../modules/text/format";
+import { filled } from "ziran/text/format";
 
 export function Overview() {
   const offsets = [0, 1, 2, 3, 4, 5, 6];

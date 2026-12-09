@@ -1,7 +1,7 @@
-import { bounds, signal, viewport } from "ziran/ui";
+import { bounds, signal, viewport } from "ziran";
 import { setting } from "../data/client";
-import { integer } from "../../../../modules/text/ascii";
-import { measureTextWidth } from "../../../../modules/ui/text-width";
+import { integer } from "ziran/text/ascii";
+import { measureTextWidth } from "ziran/ui/text-width";
 import { dayLabel } from "./presentation";
 
 export const dayTargetSize = 48;

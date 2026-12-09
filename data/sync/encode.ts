@@ -1,4 +1,4 @@
-import { formatUtc } from "../../../../../modules/time/utc";
+import { formatUtc } from "ziran/time/utc";
 import type { HabitRecord, EntryRecord } from "../records";
 import { encodeQuestions, encodeAnswers } from "./choices";
 import { encodeSchedules } from "./schedules";

@@ -1,4 +1,4 @@
-import type { Status } from "../../../../modules/rpc/reply";
+import type { Status } from "ziran/rpc/reply";
 
 // Version 1 wire contract between Habits and installed link providers.
 export const linkEndpoints = {

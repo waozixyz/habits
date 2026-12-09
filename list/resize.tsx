@@ -1,5 +1,5 @@
-import { signal } from "ziran/ui";
-import type { ClickEvent, KeyEvent } from "ziran/ui";
+import { signal } from "ziran";
+import type { ClickEvent, KeyEvent } from "ziran";
 import { setSetting, recordOwner } from "../data/client";
 import { canResizeNames, layout, previewNameWidth } from "./layout";
 import { state } from "../state";

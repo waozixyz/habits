@@ -1,5 +1,5 @@
-import { bounds, focus, signal } from "ziran/ui";
-import type { KeyEvent } from "ziran/ui";
+import { bounds, focus, signal } from "ziran";
+import type { KeyEvent } from "ziran";
 import { model, recordOwner } from "../data/client";
 import type { HabitRecord, Records } from "../data/records";
 import { habits, ago, count, complete } from "../habit/selectors";

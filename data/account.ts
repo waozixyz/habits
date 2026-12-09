@@ -1,11 +1,8 @@
-import { accountDocuments } from "../../../../modules/storage/accounts";
-import type { AccountScope } from "../../../../modules/storage/accounts";
-import type {
-  DocumentStorage,
-  DocumentWrite
-} from "../../../../modules/storage/documents";
-import { acknowledge as acknowledgeWrites } from "../../../../modules/sync/outbox";
-import { copyObject } from "../../../../modules/json/json";
+import { accountDocuments } from "ziran/storage/accounts";
+import type { AccountScope } from "ziran/storage/accounts";
+import type { DocumentStorage, DocumentWrite } from "ziran/storage/documents";
+import { acknowledge as acknowledgeWrites } from "ziran/sync/outbox";
+import { copyObject } from "ziran/json/json";
 import { documentName, load, prepareDocument } from "./document";
 import type { Document, Snapshot } from "./document";
 import { createStore } from "./store";
@@ -16,7 +13,7 @@ import type { Commit, Records } from "./records";
 import { emptyRecords } from "./wire";
 import type { Status } from "./endpoints";
 import { selectUploads } from "./sync/uploads";
-import type { Upload } from "../../../../modules/mesh/inbe-store";
+import type { Upload } from "ziran/mesh-module/inbe-sync";
 import { validAccountDocument, outbox, copies, prepareRows } from "./sync/state";
 import { createExchange } from "./sync/exchange";
 

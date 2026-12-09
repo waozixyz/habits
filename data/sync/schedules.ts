@@ -1,4 +1,4 @@
-import { byteLength } from "../../../../../modules/text/utf8";
+import { byteLength } from "ziran/text/utf8";
 import { validFormula, normalize } from "../../habit/schedules";
 import type { Schedule } from "../records";
 

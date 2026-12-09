@@ -1,15 +1,15 @@
 import type { HabitRecord, Links, SettingRecord } from "../data/records";
 import { practiceSource, withoutRounds, sunSalutation, wimHof } from "../links/rules";
 import { sessionMask, linkLabel } from "../links/sessions";
-import { dayOrdinal } from "../../../../modules/time/calendar";
-import { localMinute } from "../../../../modules/time/time";
+import { dayOrdinal } from "ziran/time/calendar";
+import { localMinute } from "ziran/time/time";
 import {
   beginMeasurement,
   addMeasurementPoint,
   finishMeasurement,
   type Measurement
 } from "./measurements";
-import { filled } from "../../../../modules/text/format";
+import { filled } from "ziran/text/format";
 import { valueText } from "./values";
 
 export interface Hold {

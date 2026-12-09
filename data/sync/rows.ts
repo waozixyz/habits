@@ -1,7 +1,7 @@
 import { parseJson } from "ziran";
-import { copyObject } from "../../../../../modules/json/json";
-import type { Outbox } from "../../../../../modules/sync/outbox";
-import type { RemoteWrite } from "../../../../../modules/sync/inbox";
+import { copyObject } from "ziran/json/json";
+import type { Outbox } from "ziran/sync/outbox";
+import type { RemoteWrite } from "ziran/sync/inbox";
 import { indexRows } from "../merge";
 import { validate } from "../wire";
 import type { Records } from "../records";

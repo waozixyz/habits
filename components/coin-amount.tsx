@@ -1,4 +1,4 @@
-import { Coin } from "../../../../modules/icons/coin";
+import { Coin } from "ziran/icons/coin";
 
 export function CoinAmount(props: {
   amount: () => number | string;

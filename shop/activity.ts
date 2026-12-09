@@ -1,5 +1,5 @@
 import type { Records } from "../data/records";
-import { localDate } from "../../../../modules/time/time";
+import { localDate } from "ziran/time/time";
 import { earned } from "./wallet";
 import { rewardIcon } from "./validation";
 import { shownIcon } from "../habit/icon";

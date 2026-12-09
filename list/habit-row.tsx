@@ -2,7 +2,7 @@ import type { HabitRecord } from "../data/records";
 import { state } from "../state";
 import { t } from "../locale";
 import { HabitIcon } from "../icons/habit-icon";
-import { Icon } from "../../../../modules/icons/icon";
+import { Icon } from "ziran/icons/icon";
 import { count, complete, ago, total30 } from "../habit/selectors";
 import { secondaryPress, toggleDay } from "../habit/actions";
 import { openHistory } from "../history/state";

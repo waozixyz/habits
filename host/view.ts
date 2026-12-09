@@ -15,7 +15,7 @@ import { previewNameWidth } from "../list/layout";
 import { historyDays } from "../history/state";
 import { measurementSelection } from "../statistics/measurement-state";
 import { newHabit } from "../data/defaults";
-import { today } from "../../../../modules/time/time";
+import { today } from "ziran/time/time";
 import { resetGuide } from "../guide/state";
 
 export function restoreView(screen = "overview") {

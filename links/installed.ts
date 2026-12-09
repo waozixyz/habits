@@ -1,15 +1,9 @@
 import { parseJson } from "ziran";
-import {
-  invokeInstalledContract,
-  listInstalledApps
-} from "../../../../modules/app/installed";
-import type {
-  InstalledApi,
-  InstalledInvocation
-} from "../../../../modules/app/installed";
-import { isObject } from "../../../../modules/json/json";
-import { reply } from "../../../../modules/rpc/reply";
-import type { AccountScope } from "../../../../modules/storage/accounts";
+import { invokeInstalledContract, listInstalledApps } from "ziran/app/installed";
+import type { InstalledApi, InstalledInvocation } from "ziran/app/installed";
+import { isObject } from "ziran/json/json";
+import { reply } from "ziran/rpc/reply";
+import type { AccountScope } from "ziran/storage/accounts";
 import { endpoints } from "../data/endpoints";
 import type { LinkEdit, LinkOpen } from "../data/records";
 import type {

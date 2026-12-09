@@ -1,5 +1,5 @@
-import { ProfilePicture } from "../../entity/pictures/image";
-import { profilePicture } from "../../entity/profile/state";
+import { ProfilePicture } from "waozi-apps/entity/profile";
+import { profilePicture } from "waozi-apps/entity/profile";
 import { openProfile } from "../screens/profile";
 import { state } from "../state";
 import { t } from "../locale";

@@ -1,7 +1,7 @@
-import { Coin } from "../../../../modules/icons/coin";
+import { Coin } from "ziran/icons/coin";
 import { state } from "../state";
 import { t } from "../locale";
-import { today } from "../../../../modules/time/time";
+import { today } from "ziran/time/time";
 import {
   balance,
   borrowLimit,

@@ -1,8 +1,8 @@
-import type { PointerEvent } from "ziran/ui";
+import type { PointerEvent } from "ziran";
 import { state } from "../state";
 import { commit, patch, model, newId, recordOwner, writeStatus } from "../data/client";
-import { copyObject } from "../../../../modules/json/json";
-import { now, today, localMinute } from "../../../../modules/time/time";
+import { copyObject } from "ziran/json/json";
+import { now, today, localMinute } from "ziran/time/time";
 import { day, count, countFloor, complete, findHabit, habits } from "./selectors";
 import type { DayRecord, HabitRecord } from "../data/records";
 import { changesBetween } from "./changes";

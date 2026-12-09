@@ -1,22 +1,19 @@
 import { parseJson } from "ziran";
-import { isHex } from "../../../../modules/bytes/hex";
-import { sha256 } from "../../../../modules/crypto/sha256";
-import { isObject } from "../../../../modules/json/json";
-import type { AccountScope } from "../../../../modules/storage/accounts";
-import { accountDocuments } from "../../../../modules/storage/accounts";
-import type {
-  DocumentStorage,
-  DocumentWrite
-} from "../../../../modules/storage/documents";
-import { validOutbox } from "../../../../modules/sync/outbox";
-import type { Outbox } from "../../../../modules/sync/outbox";
-import { localDate } from "../../../../modules/time/time";
+import { isHex } from "ziran/bytes/hex";
+import { sha256 } from "ziran/crypto-module/sha256";
+import { isObject } from "ziran/json/json";
+import type { AccountScope } from "ziran/storage/accounts";
+import { accountDocuments } from "ziran/storage/accounts";
+import type { DocumentStorage, DocumentWrite } from "ziran/storage/documents";
+import { validOutbox } from "ziran/sync/outbox";
+import type { Outbox } from "ziran/sync/outbox";
+import { localDate } from "ziran/time/time";
 import { documentName } from "./document";
 import type { Document } from "./document";
 import { indexRows } from "./merge";
 import { validAccountDocument } from "./sync/state";
 import { collections, collectionIndex, copyKey, groups } from "./sync/collections";
-import { validId } from "../../../../modules/mesh/inbe-cursor";
+import { validId } from "ziran/mesh-module/inbe-cursor";
 import { decodeAnswers, decodeQuestions } from "./sync/choices";
 import { decodeSchedules } from "./sync/schedules";
 import { selectUploads } from "./sync/uploads";

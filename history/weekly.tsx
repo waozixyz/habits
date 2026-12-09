@@ -1,7 +1,7 @@
 import { state } from "../state";
 import { t } from "../locale";
 import { ago } from "../habit/selectors";
-import { VirtualList } from "../../../../modules/ui/virtual-list";
+import { VirtualList } from "ziran/ui/virtual-list";
 import { HistoryDay } from "./day-button";
 import { historyDays, loadMore } from "./state";
 

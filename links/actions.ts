@@ -1,4 +1,4 @@
-import { focus } from "ziran/ui";
+import { focus } from "ziran";
 import { state } from "../state";
 import { selected } from "../habit/selectors";
 import { newId } from "../data/client";

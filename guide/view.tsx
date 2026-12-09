@@ -1,6 +1,6 @@
-import { Guide as LumiGuide } from "../../lumi/guide/view";
-import { t as lumiText } from "../../lumi/locale";
-import { filled } from "../../../../modules/text/format";
+import { Guide as LumiGuide } from "waozi-apps/lumi/guide-view";
+import { t as lumiText } from "waozi-apps/lumi/locale";
+import { filled } from "ziran/text/format";
 import { state } from "../state";
 import { t } from "../locale";
 import {

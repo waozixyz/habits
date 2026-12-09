@@ -9,7 +9,7 @@ import { progressLabel, progressPercent } from "./presentation";
 import { openStatistics } from "../statistics/state";
 import { LanguageSelect } from "../components/language-select";
 import { ProfileButton } from "../components/profile-button";
-import { viewport } from "ziran/ui";
+import { viewport } from "ziran";
 import { restartGuide } from "../guide/state";
 
 export function Summary() {

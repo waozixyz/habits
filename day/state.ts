@@ -1,10 +1,7 @@
 import { signal } from "ziran";
-import { today } from "../../../../modules/time/time";
+import { today } from "ziran/time/time";
 import type { EntryRecord } from "../data/records";
-import {
-  timePickerState,
-  type TimePickerState
-} from "../../../../modules/ui/time-picker-state";
+import { timePickerState, type TimePickerState } from "ziran/ui/time-picker-state";
 
 export function emptyEntry(): EntryRecord {
   return {

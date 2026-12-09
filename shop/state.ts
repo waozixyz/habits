@@ -1,7 +1,7 @@
 import { signal } from "ziran";
 import { state } from "../state";
-import { bounds, viewport } from "ziran/ui";
-import { integer } from "../../../../modules/text/ascii";
+import { bounds, viewport } from "ziran";
+import { integer } from "ziran/text/ascii";
 import { setSetting, recordOwner, readStatus } from "../data/client";
 import {
   saveReward,

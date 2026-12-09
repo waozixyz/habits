@@ -1,4 +1,4 @@
-import { copyObject, mergeObject } from "../../../../modules/json/json";
+import { copyObject, mergeObject } from "ziran/json/json";
 import type { Records } from "./records";
 
 export const recordGroups = [

@@ -1,8 +1,8 @@
-import { Coin } from "../../../../modules/icons/coin";
+import { Coin } from "ziran/icons/coin";
 import { state } from "../state";
 import { t } from "../locale";
-import { integer } from "../../../../modules/text/ascii";
-import { gridRows } from "../../../../modules/ui/grid";
+import { integer } from "ziran/text/ascii";
+import { gridRows } from "ziran/ui/grid";
 import {
   form,
   iconColumns,
