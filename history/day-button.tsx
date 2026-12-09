@@ -1,7 +1,7 @@
 import { state } from "../state";
 import { t } from "../locale";
 import { selected } from "../habit/selectors";
-import { toggleDay } from "../habit/actions";
+import { secondaryPress, toggleDay } from "../habit/actions";
 import { dateText } from "../../../../modules/time/time";
 import { habitColor, ink } from "../list/presentation";
 import { historyDay } from "./days";
@@ -49,6 +49,14 @@ export function HistoryDay(props: { date: () => number; calendar: boolean }) {
       onClick={() => {
         rememberPosition();
         toggleDay(state.openId.value, props.date());
+      }}
+      onContextMenu={(event) => {
+        if (!secondaryPress(event)) {
+          return false;
+        }
+        rememberPosition();
+        toggleDay(state.openId.value, props.date(), true);
+        return true;
       }}
     >
       <p>{props.calendar ? props.date() % 100 : dateText(props.date())}</p>

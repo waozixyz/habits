@@ -4,7 +4,7 @@ import { t } from "../locale";
 import { HabitIcon } from "../icons/habit-icon";
 import { Icon } from "../../../../modules/icons/icon";
 import { count, complete, ago, total30 } from "../habit/selectors";
-import { toggleDay } from "../habit/actions";
+import { secondaryPress, toggleDay } from "../habit/actions";
 import { openHistory } from "../history/state";
 import { planned } from "../habit/schedules";
 import { editHabit } from "../editor/state";
@@ -94,6 +94,13 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
               aria-label={`${props.habit().name}, ${dayLabel(offset)}, ${ago(offset)}`}
               aria-pressed={complete(props.habit().id, ago(offset))}
               onClick={() => toggleDay(props.habit().id, ago(offset))}
+              onContextMenu={(event) => {
+                if (!props.habit().counter_enabled || !secondaryPress(event)) {
+                  return false;
+                }
+                toggleDay(props.habit().id, ago(offset), true);
+                return true;
+              }}
             >
               <p when={props.habit().counter_enabled}>
                 {count(props.habit().id, ago(offset)) || ""}

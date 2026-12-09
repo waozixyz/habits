@@ -1,3 +1,4 @@
+import type { PointerEvent } from "ziran/ui";
 import { state } from "../state";
 import { commit, patch, model, newId, recordOwner, writeStatus } from "../data/client";
 import { copyObject } from "../../../../modules/json/json";
@@ -59,7 +60,11 @@ export function stepCount(id: string, date: number, step: number): boolean {
   return commitDay(row);
 }
 
-export function toggleDay(id: string, date: number) {
+export function secondaryPress(event: PointerEvent): boolean {
+  return event.button === 2 && event.pointerType !== "touch";
+}
+
+export function toggleDay(id: string, date: number, decrement = false) {
   const habit = findHabit(id);
   if (!habit) {
     return;
@@ -86,7 +91,11 @@ export function toggleDay(id: string, date: number) {
     }
   }
   if (habit.counter_enabled) {
-    state.dialog.value = "count";
+    if (decrement) {
+      stepCount(id, date, -1);
+    } else {
+      state.dialog.value = "count";
+    }
     return;
   }
   if (sessionCount(links.value, habit, date) > 0) {
