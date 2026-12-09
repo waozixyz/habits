@@ -192,6 +192,9 @@ export function createLinkService(
         return unavailable;
       }
       const result = edit(change);
+      if (result.status === "unavailable" && result.poll === undefined) {
+        return receipt(result);
+      }
       recent[next] = { id: change.id, request: content, result };
       next = (next + 1) % receiptLimit;
       return result.poll === undefined ? receipt(result) : pending;
