@@ -28,7 +28,7 @@ export function shopWidth(): number {
 
 export function iconColumns(): number {
   const box = bounds("reward-icons");
-  return Math.max(1, Math.floor((box ? box.width : shopWidth() - 32) / 48));
+  return Math.max(1, Math.floor((box ? box.width : shopWidth() - 32) / 52));
 }
 
 export function resetForm() {

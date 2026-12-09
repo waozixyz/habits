@@ -1,4 +1,5 @@
 .shop-screen {
+  --shop-control-size: 48px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -10,11 +11,11 @@
 }
 .shop-screen h2 {
   margin: 8px 0;
-  font-size: var(--mui-font-15);
+  font-size: var(--mui-h6-size);
 }
 .shop-screen p {
   margin: 4px 0;
-  font-size: var(--mui-font-13);
+  font-size: var(--mui-body1-size);
 }
 .shop-card {
   padding: 16px;
@@ -30,19 +31,25 @@
   margin: 8px 0;
 }
 .shop-controls .field {
-  height: 44px;
+  height: var(--shop-control-size);
+  font-size: var(--mui-body1-size);
   padding: 8px 10px;
 }
 .shop-controls .shop-number {
   width: 64px;
   flex-grow: 0;
 }
+.shop-screen .shop-step,
+.shop-screen .reward-choice {
+  min-width: var(--shop-control-size);
+  width: var(--shop-control-size);
+  height: var(--shop-control-size);
+  flex-shrink: 0;
+}
 .shop-step {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
   padding: 0;
   border: 0px solid #000000;
   border-radius: 10px;
@@ -53,20 +60,21 @@
 .shop-label {
   display: block;
   margin: 8px 0 4px;
-  font-size: var(--mui-font-13);
+  font-size: var(--mui-body2-size);
   color: var(--muted);
 }
-.shop-action,
-.shop-primary {
-  height: 44px;
+.shop-screen .shop-action,
+.shop-screen .shop-primary {
+  min-width: var(--shop-control-size);
+  height: var(--shop-control-size);
   padding: 8px 12px;
   border: 0px solid #000000;
   border-radius: 10px;
   background: var(--dim);
   color: var(--fg);
-  font-size: var(--mui-font-13);
+  font-size: var(--mui-button-size);
 }
-.shop-primary {
+.shop-screen .shop-primary {
   background: var(--ok);
   color: var(--mui-primary-contrast);
 }
@@ -90,27 +98,26 @@
 }
 .shop-screen .shop-muted {
   color: var(--muted);
-  font-size: var(--mui-font-12);
+  font-size: var(--mui-body2-size);
 }
 .reward-icon {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
 }
 .reward-icon-row {
   display: flex;
-  height: 48px;
+  height: 52px;
 }
 .reward-choice {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
   margin: 2px;
   padding: 0;
   border: 0px solid #000000;
-  border-radius: 22px;
+  border-radius: 24px;
   background: var(--dim);
 }
 .reward-choice.selected {
@@ -128,12 +135,19 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  height: 48px;
+  min-width: 0;
+  height: var(--shop-control-size);
   flex-grow: 1;
   padding: 0;
   background: var(--card);
   color: var(--fg);
   border: 0px solid #000000;
+}
+.reward-name p {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .reward-price {
   display: flex;
@@ -143,7 +157,13 @@
 }
 .reward-row.stacked {
   display: block;
-  height: 112px;
+  height: 126px;
+}
+.reward-row.stacked .reward-name {
+  width: 100%;
+}
+.reward-row.stacked .reward-price {
+  margin-top: 4px;
 }
 .shop-activity {
   display: flex;
