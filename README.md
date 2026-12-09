@@ -56,7 +56,9 @@ separately. Do not compare a reduced port to the complete legacy application.
 `data/` now implements the original v1 record field ordering, commit SHA-256
 receipts, idempotent retries, revision conflicts, tombstones and unknown-field
 preservation. Native storage is an atomic `habits-v1.json` under Ziran's Habits
-data directory; browsers use local storage. The early `h.name`/`h.meta` prototype
+data directory; browsers use the `ziran-documents` IndexedDB database. Both
+providers report a write as successful only after it is durable. The early
+`h.name`/`h.meta` prototype
 is imported once, without deleting it. Its historical balance correction uses
 the extra setting `habit_prototype_coin_offset`; the original app does not read
 that prototype-only setting. Integers outside JavaScript's exact integer range
@@ -254,8 +256,10 @@ active-index insertion rules and pause/resume history; cancelled and outside
 drops do not write records. Fresh profiles start with
 meditation, reading, walking, drinking water and stretching in the selected
 language; existing profiles retain their habits without adding starters.
-The existing document callback provides atomic replacement, not a cross-process
-compare-and-swap transaction; concurrent writers to one document remain open work.
+Record changes and completed sync exchanges use conditional document writes.
+The provider compares the complete saved snapshot while committing. On conflict,
+the app refreshes that snapshot before retrying, preserving the competing
+writer's records, receipts and outbox.
 
 
 `day/` separates draft state, answer validation, persistence actions, clock-field
