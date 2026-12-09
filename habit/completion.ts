@@ -11,7 +11,7 @@ export function dayComplete(
   if (target === 0) {
     return recorded !== 0 && count === 0 && sessionCount === 0;
   }
-  if (count === 0 && recorded) {
+  if (count <= 0 && recorded) {
     return target === 1;
   }
   return count >= target;
