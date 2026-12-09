@@ -16,6 +16,7 @@ import type { Outbox, Write } from "../../../../modules/sync/outbox";
 import { byteLength } from "../../../../modules/text/utf8";
 import { now } from "../../../../modules/time/time";
 import { formatUtc } from "../../../../modules/time/utc";
+import type { PhotoDownload } from "../../diary/attachments";
 import {
   diaryCellId,
   diaryChunkPrefix,
@@ -245,6 +246,26 @@ export function diaryAccount(
     return { status: "ok", document: value };
   }
 
+  function photoDownload(
+    destination: string,
+    preview: boolean
+  ): PhotoDownload | undefined {
+    if (released || generation === 0 || photos === undefined) {
+      return undefined;
+    }
+    return photos.download(destination, preview, {
+      files,
+      entity: (hash) => {
+        const item = rows[indexKey(photoCollection, hash)];
+        return item === undefined ? undefined : item.row;
+      },
+      legacy: (hash) => {
+        const item = rows[indexKey(mediaCollection, legacyPhotoPrefix + hash)];
+        return item === undefined || item.row.deleted_at !== 0 ? undefined : item.value;
+      }
+    });
+  }
+
   function save(date: number, base: string, text: string): Status {
     const before = day(date);
     if (before.status !== "ok" && before.status !== "missing") {
@@ -459,5 +480,5 @@ export function diaryAccount(
     qualified = [];
   }
   const store: AccountSyncStore = { startSync, uploads };
-  return { store, openRecord, read, day, save, release };
+  return { store, openRecord, read, day, photoDownload, save, release };
 }

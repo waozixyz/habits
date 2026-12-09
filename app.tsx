@@ -2,7 +2,7 @@ import { App as HabitsView, appearance } from "./app-view";
 import { startStandalone } from "./data/standalone";
 import { restoreView } from "./host/view";
 import { reminderFrame } from "./reminder/reminders";
-import { DiaryDayDialog } from "../diary/view";
+import { diaryPhotoFrame, DiaryDayDialog } from "../diary/view";
 import { state } from "./state";
 import { t } from "./locale";
 
@@ -15,7 +15,8 @@ export function App() {
       frame={() => {
         const changed = syncFrame();
         reminderFrame();
-        return changed;
+        const photoChanged = diaryPhotoFrame();
+        return changed || photoChanged;
       }}
     >
       <DiaryDayDialog
@@ -23,6 +24,7 @@ export function App() {
         save={() => t(state.locale.value, "save_button")}
         cancel={() => t(state.locale.value, "cancel_button")}
         error={() => t(state.locale.value, "results_write_failed")}
+        unavailable={() => t(state.locale.value, "links_unavailable")}
       />
     </HabitsView>
   );

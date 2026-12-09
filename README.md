@@ -157,8 +157,10 @@ the same device-bound Mesh connection. Diary stages the original content-address
 chunks and completed pages before exposing an entry. Its editor opens the
 selected day, saves the original Markdown field, and preserves the rest of the
 entry. Diary edits have a separate owner/node outbox. The Habit completion rule
-uses authored text and matching photo records. Displaying the account's photo
-files inside the editor remains open.
+uses authored text and matching photo records. The editor can display original
+attachments from the authenticated account node or the pre-copy Diary replica.
+It verifies the encoded bytes before decoding and releases the image if the
+selection or account changes. The device supplies the supported image codecs.
 
 Session counts are indexed by date and shared by habits with the same practice
 mask. Overview cells, counter limits, entries and completion statistics use the

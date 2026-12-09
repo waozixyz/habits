@@ -95,8 +95,12 @@ export function startStandalone() {
       releaseDiary = journal.release;
       current = session.current;
       let requestSync = () => {};
-      const linked = activeLinks(practice, journal, session.current, () =>
-        requestSync()
+      const linked = activeLinks(
+        practice,
+        journal,
+        session.current,
+        () => requestSync(),
+        () => (active === undefined ? undefined : active.session())
       );
       const service = accountSync(
         node,

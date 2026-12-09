@@ -48,6 +48,7 @@ export interface AccountSync {
   frame: () => void;
   request: () => void;
   stop: () => void;
+  session: () => BoundSession | undefined;
 }
 
 interface SyncSource {
@@ -345,5 +346,14 @@ export function accountSync(
     }
   }
 
-  return { frame, request, stop };
+  function activeSession(): BoundSession | undefined {
+    return !stopped &&
+      current() &&
+      session !== undefined &&
+      sessionValid(session.value, now())
+      ? session
+      : undefined;
+  }
+
+  return { frame, request, stop, session: activeSession };
 }
