@@ -170,77 +170,12 @@ export interface EntityEvent {
   at: number;
 }
 
-export type LinkView = "open" | "rounds" | "duration" | "repetitions";
-
-export interface LinkTarget {
-  [field: string]: unknown;
-  source: number;
-  app?: string;
-  id: string;
-  activity: number;
-  mask: number;
-  name: string;
-  name_key: string;
-  icon: number;
-  view?: LinkView;
-  exclusive?: boolean;
-  editable?: boolean;
-}
-
-export interface LinkDetails {
-  [field: string]: unknown;
-  version: number;
-  duration_seconds: number;
-  repetitions: number;
-  start_seconds: number;
-  end_seconds: number;
-  cycles: number;
-  item: string;
-  title: string;
-}
-
-export interface LinkDay {
-  [field: string]: unknown;
-  source: number;
-  app?: string;
-  id: string;
-  activity: number;
-  local_date: number;
-  started_at: number;
-  updated_at: number;
-  mood: number;
-  rounds: number[];
-  details: LinkDetails;
-}
-
-export interface Links {
-  [field: string]: unknown;
-  revision: string;
-  targets: LinkTarget[];
-  days: LinkDay[];
-}
-
-export interface LinkEdit {
-  [field: string]: unknown;
-  base: string;
-  id: string;
-  session_id: string;
-  source?: number;
-  app?: string;
-  rounds: number[];
-  deleted: boolean;
-}
-
-export interface LinkOpen {
-  [field: string]: unknown;
-  source: number;
-  app?: string;
-  id: string;
-  local_date: number;
-}
-
-export interface SyncState {
-  [field: string]: unknown;
-  pending: boolean;
-  revision: string;
-}
+export type {
+  LinkDay,
+  LinkDetails,
+  LinkEdit,
+  LinkOpen,
+  LinkTarget,
+  Links,
+  LinkView
+} from "../links/contracts";

@@ -7,7 +7,7 @@ import { isObject } from "../../../../modules/json/json";
 import type { Links, LinkEdit, LinkOpen } from "../data/records";
 import type { Status } from "../data/endpoints";
 import type { LinkRead, LinkReceipt } from "./contracts";
-import { validLinkName } from "./targets";
+import { validLinkName } from "./contracts";
 
 function integer(value: unknown, small: boolean): boolean {
   return (

@@ -10,8 +10,9 @@ import {
 import { profile } from "../../entity/profile/state";
 import { createStore } from "./store";
 import { createAccountStore } from "./account";
-import { accountSync } from "./sync/network";
-import type { AccountSync } from "./sync/network";
+import { accountSync } from "../../../../modules/mesh/inbe-sync";
+import type { AccountSync } from "../../../../modules/mesh/inbe-sync";
+import { collectionIndex, collections } from "./sync/collections";
 import { prototypeRecords } from "./migrate";
 import { migrateAccount } from "./migrate-account";
 import {
@@ -143,6 +144,11 @@ export function startStandalone() {
           ) {
             restorePreferences();
           }
+        },
+        {
+          accepts: (collection) => collectionIndex(collection) >= 0,
+          freeNoteCollection: collections[2],
+          requirePageEnvelope: false
         }
       );
       active = service;

@@ -14,7 +14,7 @@ import { endpoints } from "../data/endpoints";
 import type { LinkEdit, LinkOpen } from "../data/records";
 import type { LinkRead, LinkReceipt, LinkResult, LinkStore } from "./contracts";
 import { linkCapability, linkVersion } from "./providers";
-import type { LinkProvider } from "./providers";
+import type { LinkProvider } from "./contracts";
 import {
   decodeLinkRead,
   decodeLinkReceipt,

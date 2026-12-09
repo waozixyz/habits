@@ -1,23 +1,6 @@
 import type { HabitRecord, LinkDay, LinkTarget, Links } from "../data/records";
 
-export function validLinkName(value: string): boolean {
-  if (value.length < 1 || value.length > 64) {
-    return false;
-  }
-  for (let i = 0; i < value.length; i++) {
-    const c = value.charCodeAt(i);
-    if (
-      !(c >= 97 && c <= 122) &&
-      !(c >= 48 && c <= 57) &&
-      c !== 45 &&
-      c !== 46 &&
-      c !== 95
-    ) {
-      return false;
-    }
-  }
-  return true;
-}
+import { validLinkName } from "./contracts";
 
 export function validTargetKeys(value: unknown): value is string[] {
   if (!Array.isArray(value) || value.length > 64) {

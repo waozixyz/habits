@@ -2,7 +2,8 @@ import { parseJson } from "ziran";
 import { isObject } from "../../../../../modules/json/json";
 import { byteLength } from "../../../../../modules/text/utf8";
 import type { Page, RemoteWrite } from "../../../../../modules/sync/inbox";
-import { collectionIndex, validId } from "./collections";
+import { validCursor, validId } from "../../../../../modules/mesh/inbe-cursor";
+import { collectionIndex } from "./collections";
 import { text } from "./values";
 
 function integer(value: unknown): value is number {
@@ -14,29 +15,6 @@ function integer(value: unknown): value is number {
   );
 }
 
-export function validCursor(cursor: string, since: number): boolean {
-  if (cursor === "") {
-    return true;
-  }
-  if (byteLength(cursor) > 511) {
-    return false;
-  }
-  const parsed = parseJson(cursor);
-  if (!parsed.ok || !isObject(parsed.value)) {
-    return false;
-  }
-  const value = parsed.value;
-  return (
-    integer(value.version) &&
-    value.version > 0 &&
-    value.version >= since &&
-    typeof value.collection === "string" &&
-    value.collection.length <= 64 &&
-    validId(value.collection) &&
-    typeof value.id === "string" &&
-    validId(value.id)
-  );
-}
 // Accept decrypted records only. Authentication and decryption must have already
 // succeeded in the transport module before its caller supplies this page.
 export function preparePage(page: Page, since: number): Page | undefined {

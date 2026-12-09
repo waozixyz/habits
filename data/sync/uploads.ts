@@ -5,7 +5,9 @@ import { byteLength } from "../../../../../modules/text/utf8";
 import type { PendingWrite, Outbox } from "../../../../../modules/sync/outbox";
 import { rowId } from "../merge";
 import { validate } from "../wire";
-import { collectionIndex, copyKey, groups, schemas, validId } from "./collections";
+import { validId } from "../../../../../modules/mesh/inbe-cursor";
+import type { Upload } from "../../../../../modules/mesh/inbe-store";
+import { collectionIndex, copyKey, groups, schemas } from "./collections";
 import { encodeRow } from "./encode";
 import { text } from "./values";
 
@@ -14,16 +16,6 @@ export interface QueuedWrite extends PendingWrite {
   // Original pending rows can have no record timestamp. The queue timestamp
   // dates the exchange metadata while the record keeps its original bytes.
   queued_at?: number;
-}
-
-export interface Upload {
-  sequence: number;
-  collection: string;
-  id: string;
-  updated_at: number;
-  deleted_at: number;
-  note_bytes: number;
-  document: string;
 }
 
 function noteBytes(document: Record<string, unknown>): number | undefined {

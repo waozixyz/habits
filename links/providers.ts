@@ -2,25 +2,17 @@ import type { LinkDay, LinkEdit, LinkOpen, Links, LinkTarget } from "../data/rec
 import type { Status } from "../data/endpoints";
 import type {
   LinkOpenOperation,
+  LinkProvider,
   LinkRead,
   LinkReceipt,
   LinkResult,
   LinkStore
 } from "./contracts";
-import { validLinkName } from "./targets";
+import { validLinkName } from "./contracts";
 import { copyObject } from "../../../../modules/json/json";
 
 export const linkCapability = "xyz.waozi.habits.links";
 export const linkVersion = 1;
-
-export interface LinkProvider {
-  id: string;
-  source: number;
-  read: () => LinkRead;
-  edit?: (change: LinkEdit) => LinkReceipt;
-  open?: (link: LinkOpen) => Status;
-  openRemote?: (link: LinkOpen) => LinkOpenOperation;
-}
 
 interface Registration {
   provider: LinkProvider;

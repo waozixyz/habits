@@ -151,6 +151,8 @@ request. A provider describes its source and supported operations, returns a
 revisioned snapshot, and owns its account records, sync and editor. A new
 provider uses source `0`, with targets identified by `<app ID>/<target ID>`.
 The legacy Practice and Diary source numbers are reserved for those apps.
+Installed providers can use `links/service.ts` for the public types and request
+handler. Discovery and snapshot merging run in Habits.
 
 Practice downloads `private.inbe.v1.sessions` with its own cursor and outbox.
 Habits sends round edits and deletions with the provider revision and waits for
@@ -189,16 +191,12 @@ remain local, and guest data is never copied into an account. Queue payloads are
 internal local v1 row snapshots. `data/sync/` separates collection identities,
 schedule strings, choice dictionaries, row encoding, upload validation, page
 staging, conflict rules and duplicate reconciliation.
-`encryption.ts` owns the original record-key context, key ID, authenticated
-collection/ID bytes, envelope fields and entry free-byte accounting. It derives
-the record key with HMAC-SHA-256 from the original 2,560-byte account secret and
-uses the optional shared ChaCha20-Poly1305 module. The caller supplies each fresh
-nonce. Tombstones remain content-free. Opening authenticates live ciphertext and
-requires a valid UTF-8 JSON object before exposing a decrypted record.
-`protocol.ts` seals an exchange request into the original v6 body and opens node
-replies into decrypted pages. One invalid known record rejects the entire reply;
-unknown collections are ignored within the original 16-record page limit.
-Device/account signatures and login are transport responsibilities.
+The shared [Mesh client](https://git.waozi.xyz/ziran/mesh-module) owns the Inbe
+v6 request, encrypted record envelope and signed account and device transport.
+Habits selects its six collections, calculates the original entry note-size
+credit, and validates and commits the decrypted pages. An invalid record in a
+selected collection rejects the page. Each installed app supplies its own store
+and scope to Mesh.
 `uploads(limit)` converts those snapshots to the original decrypted exchange
 records, with Unix milliseconds in `updated_at`, content-free deletions, UTF-8
 note sizes and retained peer fields. Wire questions and answers are JSON strings;

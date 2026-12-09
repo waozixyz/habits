@@ -1,11 +1,25 @@
 import { parseJson } from "ziran";
 import { isObject } from "../../../../modules/json/json";
 import type { AccountScope } from "../../../../modules/storage/accounts";
-import { endpoints } from "../data/endpoints";
-import type { LinkEdit, LinkOpen } from "../data/records";
-import type { LinkReceipt, LinkResult } from "./contracts";
-import type { LinkProvider } from "./providers";
-import { validLinkName } from "./targets";
+import { linkEndpoints, validLinkName } from "./contracts";
+import type {
+  LinkEdit,
+  LinkOpen,
+  LinkProvider,
+  LinkReceipt,
+  LinkResult
+} from "./contracts";
+
+export type {
+  LinkDay,
+  LinkEdit,
+  LinkOpen,
+  LinkProvider,
+  LinkRead,
+  LinkReceipt,
+  LinkTarget,
+  LinkView
+} from "./contracts";
 
 export interface LinkServiceSession {
   scope: AccountScope;
@@ -140,7 +154,7 @@ export function createLinkService(
       recent = [];
       next = 0;
     }
-    if (envelope.endpoint === endpoints.describeLinks) {
+    if (envelope.endpoint === linkEndpoints.describeLinks) {
       return JSON.stringify({
         source: provider.source,
         read: true,
@@ -148,14 +162,14 @@ export function createLinkService(
         open: provider.open !== undefined
       });
     }
-    if (envelope.endpoint === endpoints.links) {
+    if (envelope.endpoint === linkEndpoints.links) {
       return JSON.stringify(provider.read());
     }
     const decoded = parseJson(envelope.request);
     if (!decoded.ok) {
       return invalid;
     }
-    if (envelope.endpoint === endpoints.editLinkResult) {
+    if (envelope.endpoint === linkEndpoints.editLinkResult) {
       const value = decoded.value;
       if (isObject(value)) {
         for (let i = 0; i < recent.length; i++) {
@@ -167,7 +181,7 @@ export function createLinkService(
       }
       return unavailable;
     }
-    if (envelope.endpoint === endpoints.editLink) {
+    if (envelope.endpoint === linkEndpoints.editLink) {
       const edit = provider.edit,
         change = editRequest(decoded.value);
       if (edit === undefined || change === undefined) {
@@ -199,7 +213,7 @@ export function createLinkService(
       next = (next + 1) % receiptLimit;
       return result.poll === undefined ? receipt(result) : pending;
     }
-    if (envelope.endpoint === endpoints.openLink) {
+    if (envelope.endpoint === linkEndpoints.openLink) {
       const open = provider.open,
         link = openRequest(decoded.value, provider);
       if (open === undefined || link === undefined) {

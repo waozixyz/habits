@@ -12,21 +12,8 @@ import type { Status } from "../endpoints";
 import { validAccountDocument, outbox, copies, serverVersion } from "./state";
 import { preparePage } from "./pages";
 import { selectUploads } from "./uploads";
-import type { Upload } from "./uploads";
+import type { Exchange, Request, Upload } from "../../../../../modules/mesh/inbe-store";
 import { applyInbox } from "./apply";
-
-export interface Request {
-  since: number;
-  cursor: string;
-  complete: boolean;
-  writes: Upload[];
-}
-
-export interface Exchange {
-  request: () => Request;
-  stage: (cursor: string, page: Page) => Status;
-  finish: () => Status | "pending";
-}
 
 export function createExchange(
   storage: DocumentStorage,

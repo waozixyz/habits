@@ -15,13 +15,8 @@ import { documentName } from "./document";
 import type { Document } from "./document";
 import { indexRows } from "./merge";
 import { validAccountDocument } from "./sync/state";
-import {
-  collections,
-  collectionIndex,
-  copyKey,
-  groups,
-  validId
-} from "./sync/collections";
+import { collections, collectionIndex, copyKey, groups } from "./sync/collections";
+import { validId } from "../../../../modules/mesh/inbe-cursor";
 import { decodeAnswers, decodeQuestions } from "./sync/choices";
 import { decodeSchedules } from "./sync/schedules";
 import { selectUploads } from "./sync/uploads";

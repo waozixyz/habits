@@ -16,15 +16,9 @@ import type { Commit, Records } from "./records";
 import { emptyRecords } from "./wire";
 import type { Status } from "./endpoints";
 import { selectUploads } from "./sync/uploads";
-import type { Upload } from "./sync/uploads";
+import type { Upload } from "../../../../modules/mesh/inbe-store";
 import { validAccountDocument, outbox, copies, prepareRows } from "./sync/state";
 import { createExchange } from "./sync/exchange";
-import type { Exchange } from "./sync/exchange";
-
-export interface AccountSyncStore {
-  uploads: (limit: number) => { status: Status; writes: Upload[] };
-  startSync: (upload?: boolean) => { status: Status; exchange: Exchange | undefined };
-}
 
 function prepareAccountDocument(
   before: Snapshot,

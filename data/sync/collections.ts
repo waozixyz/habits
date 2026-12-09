@@ -21,24 +21,3 @@ export function collectionIndex(collection: string): number {
 export function copyKey(collection: string, id: string): string {
   return "$" + JSON.stringify([collection, id]);
 }
-
-export function validId(id: string): boolean {
-  if (!id.length || id.length > 160) {
-    return false;
-  }
-  for (let i = 0; i < id.length; i++) {
-    const c = id.charCodeAt(i);
-    if (!(
-      (c >= 48 && c <= 57) ||
-      (c >= 65 && c <= 90) ||
-      (c >= 97 && c <= 122) ||
-      c === 46 ||
-      c === 95 ||
-      c === 58 ||
-      c === 45
-    )) {
-      return false;
-    }
-  }
-  return true;
-}
