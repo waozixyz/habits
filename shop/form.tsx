@@ -1,6 +1,5 @@
 import { Coin } from "../../../../modules/icons/coin";
 import { state } from "../state";
-import { writeStatus } from "../data/client";
 import { t } from "../locale";
 import { integer } from "../../../../modules/text/ascii";
 import { gridRows } from "../../../../modules/ui/grid";
@@ -14,6 +13,7 @@ import {
   stepPrice
 } from "./state";
 import { RewardIcon, iconLabel } from "./icons";
+import { canChangeShop } from "./actions";
 
 function choices(): number[][] {
   const ids: number[] = [];
@@ -131,7 +131,7 @@ export function RewardForm() {
         <button
           id="delete-reward"
           className="shop-action danger"
-          disabled={writeStatus.value === "pending"}
+          disabled={!canChangeShop()}
           onClick={removeReward}
         >
           {t(state.locale.value, "delete_button")}

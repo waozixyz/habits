@@ -2,8 +2,14 @@ import { signal } from "ziran";
 import { state } from "../state";
 import { bounds, viewport } from "ziran/ui";
 import { integer } from "../../../../modules/text/ascii";
-import { setSetting, recordOwner, writeStatus } from "../data/client";
-import { saveReward, deleteReward, borrowLimit, findReward } from "./actions";
+import { setSetting, recordOwner, readStatus } from "../data/client";
+import {
+  saveReward,
+  deleteReward,
+  borrowLimit,
+  findReward,
+  canChangeShop
+} from "./actions";
 import { rewardIcon, validRewardName } from "./validation";
 
 let draftOwner = -1,
@@ -42,6 +48,9 @@ export function openShop() {
 }
 
 export function editReward(id: string) {
+  if (readStatus.value !== "ok") {
+    return;
+  }
   const row = findReward(id);
   if (!row || row.deleted_at !== 0) {
     return;
@@ -58,10 +67,7 @@ export function editReward(id: string) {
 export function canSave(): boolean {
   const price = integer(form.price.value);
   return (
-    writeStatus.value !== "pending" &&
-    validRewardName(form.name.value) &&
-    price >= 1 &&
-    price <= 9999
+    canChangeShop() && validRewardName(form.name.value) && price >= 1 && price <= 9999
   );
 }
 
@@ -114,7 +120,7 @@ export function stepPrice(step: number) {
 
 export function changeBorrow(value: string) {
   const number = integer(value);
-  if (number >= 0 && number <= 9999) {
+  if (canChangeShop() && number >= 0 && number <= 9999) {
     setSetting("habit_shop_borrow_limit", String(number));
   }
 }

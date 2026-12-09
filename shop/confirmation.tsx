@@ -1,10 +1,9 @@
 import { CoinAmount } from "../components/coin-amount";
 import { state } from "../state";
-import { writeStatus } from "../data/client";
 import { t } from "../locale";
 import { Dialog } from "../../../../modules/ui/dialog";
 import { viewport } from "ziran/ui";
-import { findReward, balance, borrowLimit, buy } from "./actions";
+import { findReward, balance, borrowLimit, buy, canChangeShop } from "./actions";
 import { RewardIcon } from "./icons";
 import { substitute } from "./presentation";
 
@@ -55,8 +54,7 @@ export function BuyConfirmation() {
           id="confirm-purchase"
           className="shop-primary"
           disabled={
-            writeStatus.value === "pending" ||
-            selected()!.price * 2 > balance() + borrowLimit() * 2
+            !canChangeShop() || selected()!.price * 2 > balance() + borrowLimit() * 2
           }
           onClick={() => {
             buy(state.rewardId.value);

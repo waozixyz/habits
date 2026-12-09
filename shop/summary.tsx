@@ -1,9 +1,15 @@
 import { Coin } from "../../../../modules/icons/coin";
 import { state } from "../state";
-import { writeStatus } from "../data/client";
 import { t } from "../locale";
 import { today } from "../../../../modules/time/time";
-import { balance, borrowLimit, claimed, claim, dailyCoins } from "./actions";
+import {
+  balance,
+  borrowLimit,
+  claimed,
+  claim,
+  dailyCoins,
+  canChangeShop
+} from "./actions";
 import { stepBorrow, changeBorrow } from "./state";
 import { substitute } from "./presentation";
 
@@ -21,7 +27,7 @@ export function ShopSummary() {
         id="shop-daily-claim"
         className="shop-primary"
         when={!claimed(today())}
-        disabled={writeStatus.value === "pending"}
+        disabled={!canChangeShop()}
         onClick={claim}
       >
         {substitute(t(state.locale.value, "shop_daily_claim"), String(dailyCoins()))}
@@ -37,7 +43,7 @@ export function ShopSummary() {
           <button
             id="borrow-less"
             className="shop-step"
-            disabled={writeStatus.value === "pending" || borrowLimit() <= 0}
+            disabled={!canChangeShop() || borrowLimit() <= 0}
             onClick={() => stepBorrow(-1)}
           >
             −
@@ -48,14 +54,14 @@ export function ShopSummary() {
             type="number"
             min={0}
             max={9999}
-            disabled={writeStatus.value === "pending"}
+            disabled={!canChangeShop()}
             value={borrowLimit()}
             onInput={changeBorrow}
           />
           <button
             id="borrow-more"
             className="shop-step"
-            disabled={writeStatus.value === "pending" || borrowLimit() >= 9999}
+            disabled={!canChangeShop() || borrowLimit() >= 9999}
             onClick={() => stepBorrow(1)}
           >
             +

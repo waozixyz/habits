@@ -1,4 +1,13 @@
-import { model, commit, patch, setting, newId, recordOwner } from "../data/client";
+import {
+  model,
+  commit,
+  patch,
+  setting,
+  newId,
+  recordOwner,
+  readStatus,
+  writeStatus
+} from "../data/client";
 import { now, today, localDate } from "../../../../modules/time/time";
 import { state } from "../state";
 import { t } from "../locale";
@@ -9,6 +18,10 @@ import { copyObject } from "../../../../modules/json/json";
 import type { RewardRecord } from "../data/records";
 import { trim } from "../../../../modules/text/ascii";
 import { rewardIcon, savedBorrowLimit, validRewardName } from "./validation";
+
+export function canChangeShop(): boolean {
+  return readStatus.value === "ok" && writeStatus.value !== "pending";
+}
 
 export function balance(): number {
   return balanceOf(model.value);
@@ -41,7 +54,7 @@ export function dailyCoins(): number {
 }
 
 export function claim() {
-  if (claimed(today())) {
+  if (!canChangeShop() || claimed(today())) {
     return;
   }
   const rows = patch(),
@@ -84,6 +97,9 @@ export function borrowLimit(): number {
 }
 
 export function buy(id: string): boolean {
+  if (!canChangeShop()) {
+    return false;
+  }
   const all = rewards();
   for (let i = 0; i < all.length; i++) {
     if (all[i].id === id) {
@@ -126,6 +142,7 @@ export function saveReward(
   onSaved?: () => void
 ): boolean {
   if (
+    !canChangeShop() ||
     !validRewardName(name) ||
     price !== Math.floor(price) ||
     price !== price ||
@@ -157,6 +174,9 @@ export function saveReward(
 }
 
 export function deleteReward(id: string, onSaved?: () => void): boolean {
+  if (!canChangeShop()) {
+    return false;
+  }
   const all = rewards();
   for (let i = 0; i < all.length; i++) {
     if (all[i].id === id) {

@@ -1,9 +1,9 @@
 import { CoinAmount } from "../components/coin-amount";
 import { state } from "../state";
-import { writeStatus } from "../data/client";
+import { readStatus } from "../data/client";
 import { t } from "../locale";
 import { VirtualList } from "../../../../modules/ui/virtual-list";
-import { rewards, balance, borrowLimit } from "./actions";
+import { rewards, balance, borrowLimit, canChangeShop } from "./actions";
 import { editReward, shopWidth } from "./state";
 import { RewardIcon } from "./icons";
 
@@ -30,6 +30,7 @@ export function RewardList() {
               <button
                 id={`edit-reward-${rewards()[index].id}`}
                 className="reward-name"
+                disabled={readStatus.value !== "ok"}
                 onClick={() => editReward(rewards()[index].id)}
               >
                 <RewardIcon id={() => rewards()[index].icon} />
@@ -41,7 +42,7 @@ export function RewardList() {
                   id={`buy-reward-${rewards()[index].id}`}
                   className="shop-action"
                   disabled={
-                    writeStatus.value === "pending" ||
+                    !canChangeShop() ||
                     rewards()[index].price * 2 > balance() + borrowLimit() * 2
                   }
                   onClick={() => {
