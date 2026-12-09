@@ -23,6 +23,9 @@ main {
   color: var(--muted);
   margin: 0 14px 8px 14px;
 }
+.formula-error {
+  color: var(--mui-error-main);
+}
 
 .dowrow {
   display: flex;

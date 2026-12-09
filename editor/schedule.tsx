@@ -3,7 +3,9 @@ import {
   scheduleAnchor,
   setMonthlyWeekday,
   setSchedule,
+  setScheduleEvery,
   setScheduleFormula,
+  setScheduleRepeat,
   setYearlyScheduleDate,
   editor
 } from "./state";
@@ -14,6 +16,7 @@ import { lastDayOfMonth } from "../../../../modules/time/calendar";
 import { signedInteger } from "../shop/wallet";
 import { Field } from "../components/field";
 import { authorizeReminders } from "../reminder/reminders";
+import { validFormula } from "../habit/schedules";
 
 export function ScheduleEditor() {
   const days = [0, 1, 2, 3, 4, 5, 6],
@@ -62,7 +65,7 @@ export function ScheduleEditor() {
           className="nav editor-select"
           aria-label={t(state.locale.value, "routine_title")}
           value={schedule().repeat}
-          onInput={(value) => setSchedule("repeat", signedInteger(value))}
+          onInput={(value) => setScheduleRepeat(signedInteger(value))}
         >
           {[1, 2, 3, 4, 5, 6].map((repeat) => (
             <option value={repeat}>
@@ -84,15 +87,15 @@ export function ScheduleEditor() {
           ))}
         </select>
         <input
+          id="schedule-every"
           className="field"
           type="number"
           min={1}
           max={999}
           value={schedule().every}
           aria-label={t(state.locale.value, "schedule_custom")}
-          onInput={(value) =>
-            setSchedule("every", Math.max(1, Math.min(999, signedInteger(value))))
-          }
+          when={schedule().repeat < 5}
+          onInput={(value) => setScheduleEvery(signedInteger(value))}
         />
       </div>
       <Field
@@ -205,6 +208,18 @@ export function ScheduleEditor() {
       />
       <p className="sub" when={schedule().repeat === 5}>
         {t(state.locale.value, "formula_hint")}
+      </p>
+      <p
+        id="schedule-formula-error"
+        className="sub formula-error"
+        role="status"
+        when={
+          schedule().repeat === 5 &&
+          editor.error.value !== "formula_invalid" &&
+          !validFormula(schedule().formula)
+        }
+      >
+        {t(state.locale.value, "formula_invalid")}
       </p>
       <div when={schedule().repeat !== 6}>
         <div className="editor-control">

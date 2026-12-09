@@ -17,6 +17,7 @@ import {
   currentSchedule,
   formulaMaxBytes,
   fromWeekdays,
+  normalize,
   setSchedule as updateSchedule
 } from "../habit/schedules";
 import { changesBetween } from "../habit/changes";
@@ -234,6 +235,32 @@ export function setSchedule(field: string, value: string | number) {
   schedule()[field] = value;
 }
 
+export function setScheduleRepeat(repeat: number) {
+  const rule = schedule();
+  if (repeat === rule.repeat || repeat < 1 || repeat > 6) {
+    return;
+  }
+  if (repeat === 2) {
+    rule.weekdays = 127;
+  } else if (repeat === 3) {
+    rule.weekdays = 0;
+    rule.week_of_month = 0;
+  } else if (repeat === 5 && rule.formula === "") {
+    rule.formula = "days % 2 = 0";
+  }
+  rule.repeat = repeat;
+  normalize(rule, today());
+  if (editor.error.value === "formula_invalid") {
+    editor.error.value = "";
+  }
+}
+
+export function setScheduleEvery(every: number) {
+  const rule = schedule();
+  rule.every = every;
+  normalize(rule, today());
+}
+
 export function scheduleAnchor(): number {
   const start = schedule().start;
   return start >= 10101 && calendarDate(dayOrdinal(start)) === start ? start : today();
@@ -246,6 +273,7 @@ export function setMonthlyWeekday(enabled: boolean) {
   }
   if (!enabled) {
     rule.week_of_month = 0;
+    normalize(rule, today());
     return;
   }
   const anchor = scheduleAnchor(),
@@ -265,7 +293,14 @@ export function setYearlyScheduleDate(month: number, day: number) {
 
 export function setScheduleFormula(value: string) {
   const rule = schedule();
-  rule.formula = editText(rule.formula, value, formulaMaxBytes);
+  const next = editText(rule.formula, value, formulaMaxBytes);
+  if (next === rule.formula) {
+    return;
+  }
+  rule.formula = next;
+  if (editor.error.value === "formula_invalid") {
+    editor.error.value = "";
+  }
 }
 
 function halfCoins(text: string): number {
