@@ -306,30 +306,57 @@ textarea.field {
   border-radius: 99px;
   padding: 0;
   font-size: var(--mui-font-16);
+  background: var(--mui-surface-container);
+  color: var(--mui-text);
+  border: 1px solid var(--mui-divider);
+}
+.day-dot[aria-pressed="false"]:enabled:hover {
+  background: var(--mui-selected);
+}
+.day-dot[aria-pressed="false"]:enabled:active {
+  background: var(--mui-pressed);
+}
+.mui-platform-gtk button.day-dot {
+  appearance: none;
+}
+.mui-platform-gtk button.day-dot:focus-visible {
+  outline: var(--mui-focus-width) solid var(--mui-tone);
 }
 .day-dot p {
   margin: 0;
   font-size: var(--mui-font-16);
 }
 .habit-expanded {
-  margin: 4px 0 12px;
-  padding: 12px;
-  border-radius: 12px;
-  background: var(--mui-surface-container);
+  margin: 0;
+  padding: 4px 8px 6px;
 }
 .habit-expanded h2 {
-  margin: 0 0 8px;
+  margin: 0;
   font-size: var(--mui-font-13);
 }
-.habit-expanded p {
-  margin: 0 0 12px;
+.habit-description,
+.habit-activity {
+  margin: 3px 0 0;
   font-size: var(--mui-font-12);
+}
+.habit-activity {
+  color: var(--muted);
 }
 .detail-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin: 0 0 12px;
+  gap: 4px;
+  margin: 2px 0 0;
+}
+.detail-actions .habit-detail-action {
+  min-width: 0;
+  padding: 0 8px;
+}
+.habit-detail-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 .inactive-heading {
   width: 100%;

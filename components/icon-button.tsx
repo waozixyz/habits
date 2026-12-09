@@ -3,6 +3,7 @@ import { Icon } from "../../../../modules/icons/icon";
 
 export function IconButton(props: {
   id?: string;
+  className?: string;
   icon: number;
   label: () => string;
   onClick: () => void;
@@ -11,7 +12,7 @@ export function IconButton(props: {
   return (
     <button
       id={props.id}
-      className="icon-button"
+      className={props.className ?? "icon-button"}
       aria-label={props.label()}
       title={props.label()}
       onClick={props.onClick}

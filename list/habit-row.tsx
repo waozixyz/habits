@@ -42,7 +42,7 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
       <div id={`habit-table-row-${props.habit().id}`} className="habit-table-row">
         <button
           id={`habit-name-${props.habit().id}`}
-          className="habit-name"
+          className="habit-name mui-text"
           width={layout().nameWidth}
           aria-label={props.habit().name}
           aria-expanded={guideExpanded(props.habit().id)}
@@ -74,18 +74,14 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
               width={Math.min(28, Math.max(18, Math.floor(layout().dayWidth * 0.6)))}
               height={Math.min(28, Math.max(18, Math.floor(layout().dayWidth * 0.6)))}
               bg={
-                complete(props.habit().id, ago(offset))
-                  ? habitColor(props.habit())
-                  : "#ffffff"
+                complete(props.habit().id, ago(offset)) ? habitColor(props.habit()) : ""
               }
               border={
                 complete(props.habit().id, ago(offset))
                   ? `1px solid ${habitColor(props.habit())}`
-                  : "1px solid #c0c0c0"
+                  : ""
               }
-              color={
-                complete(props.habit().id, ago(offset)) ? ink(props.habit()) : "#0b0b0b"
-              }
+              color={complete(props.habit().id, ago(offset)) ? ink(props.habit()) : ""}
               aria-label={`${props.habit().name}, ${dayLabel(offset)}, ${ago(offset)}`}
               aria-pressed={complete(props.habit().id, ago(offset))}
               onKeyDown={(event) => rowTab(props.habit(), offset, event)}
@@ -125,33 +121,36 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
         when={guideExpanded(props.habit().id)}
       >
         <h2>{props.habit().name}</h2>
-        <p when={props.habit().description !== ""}>{props.habit().description}</p>
+        <p className="habit-description" when={props.habit().description !== ""}>
+          {props.habit().description}
+        </p>
+        <p className="habit-activity">
+          {t(state.locale.value, "last_30_days")}: {total30(props.habit().id)}
+        </p>
         <div className="detail-actions">
           <button
             id={`habit-history-${props.habit().id}`}
-            className="action"
+            className="mui-text habit-detail-action"
             onClick={() => openHistory(props.habit().id)}
           >
             {t(state.locale.value, "focus_calendar")}
           </button>
           <button
             id={`habit-edit-${props.habit().id}`}
-            className="action"
+            className="mui-text habit-detail-action"
             onClick={() => editHabit(props.habit().id)}
           >
             {t(state.locale.value, "edit_title")}
           </button>
           <IconButton
             id={`habit-statistics-${props.habit().id}`}
+            className="mui-icon-button habit-detail-icon"
             icon={106}
             label={() => t(state.locale.value, "statistics_title")}
             onClick={() => openStatistics(props.habit().id)}
             onKeyDown={(event) => rowTab(props.habit(), "actions", event)}
           />
         </div>
-        <p>
-          {t(state.locale.value, "last_30_days")}: {total30(props.habit().id)}
-        </p>
       </div>
     </div>
   );

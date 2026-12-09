@@ -66,7 +66,7 @@ export function habitRowHeights(): number[] {
     box = expanded ? bounds(`habit-expanded-${expanded}`) : undefined,
     heights: number[] = [];
   for (let i = 0; i < all.length; i++) {
-    heights.push(all[i].id === expanded ? 76 + (box ? box.height : 0) : 60);
+    heights.push(all[i].id === expanded && box ? 60 + box.height : 60);
   }
   return heights;
 }
