@@ -1,4 +1,4 @@
-import { editor, setField, cancel } from "../editor/state";
+import { editor, setHabitText, cancel } from "../editor/state";
 import { state } from "../state";
 import { t } from "../locale";
 import { Field } from "../components/field";
@@ -36,14 +36,14 @@ export function Editor() {
             id="edit-name"
             label={() => t(state.locale.value, "name_label")}
             value={() => editor.draft.value.name}
-            change={(value) => setField("name", value)}
+            change={(value) => setHabitText("name", value)}
           />
           <Field
             id="edit-description"
             multiline
             label={() => t(state.locale.value, "description_label")}
             value={() => editor.draft.value.description}
-            change={(value) => setField("description", value)}
+            change={(value) => setHabitText("description", value)}
           />
           <Appearance />
           <TrackingControls />

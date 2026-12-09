@@ -1,4 +1,10 @@
-import { editor, addQuestion, removeQuestion, setAnswerType } from "./state";
+import {
+  editor,
+  addQuestion,
+  removeQuestion,
+  setAnswerType,
+  setQuestionText
+} from "./state";
 import { state } from "../state";
 import { t } from "../locale";
 import { GoalFields } from "./goal-fields";
@@ -16,9 +22,7 @@ export function Questions() {
             className="field question-prompt"
             value={question.text}
             aria-label={t(state.locale.value, "question_placeholder")}
-            onInput={(value) => {
-              question.text = value;
-            }}
+            onInput={(value) => setQuestionText(question, value)}
           />
           <div className="editor-control">
             <label htmlFor={`question-${question.id}-type`}>

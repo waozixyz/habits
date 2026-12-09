@@ -14,6 +14,7 @@ import {
 } from "../habit/schedules";
 import { changesBetween } from "../habit/changes";
 import { trim, equalIgnoringCase, integer } from "../../../../modules/text/ascii";
+import { byteLength } from "../../../../modules/text/utf8";
 import { goalFields, goalNumber, validGoal } from "./goals";
 import type { GoalFields } from "./goals";
 import { overview } from "../navigation/overview";
@@ -89,6 +90,21 @@ export function editHabit(id: string) {
 
 export function setField(field: string, value: string | number | boolean) {
   editor.draft.value[field] = value;
+}
+
+function editText(previous: string, next: string, limit: number): string {
+  const size = byteLength(next);
+  // Existing records can exceed the limit. Let their owners shorten them gradually.
+  return size <= limit || size < byteLength(previous) ? next : previous;
+}
+
+export function setHabitText(field: "name" | "description", value: string) {
+  const draft = editor.draft.value;
+  draft[field] = editText(draft[field], value, field === "name" ? 39 : 255);
+}
+
+export function setQuestionText(question: Question, value: string) {
+  question.text = editText(question.text, value, 95);
 }
 
 export function addQuestion() {
