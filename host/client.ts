@@ -10,15 +10,21 @@ import {
 import { setLinkStore, refreshLinks, settleLinks } from "../links/client";
 import { recordEvents } from "./events";
 import { validate } from "../data/wire";
-import type { HabitsHost, SyncState, AccountRead, SyncRead } from "./contracts";
-import type { Account } from "../data/records";
+import type {
+  HabitsHost,
+  HostAccount,
+  SyncState,
+  AccountRead,
+  SyncRead
+} from "./contracts";
 import type { Status } from "../data/endpoints";
 
 let host: HabitsHost | undefined,
   hostOwner = 0,
   accountReported = false,
-  boundAccount: string | undefined;
-export const account = signal<Account>({ id: "", name: "" }),
+  nodeReported = false,
+  boundScope: string | undefined;
+export const account = signal<HostAccount>({ id: "", name: "" }),
   accountStatus = signal<Status>("unavailable"),
   entityStatus = signal<Status>("unavailable");
 export const syncState = signal<SyncState>({ pending: false, revision: "" }),
@@ -37,11 +43,20 @@ function refreshAccount(active: HabitsHost, generation: number, owner: number): 
     accountReported = true;
   }
   let status: Status = result === undefined ? "unavailable" : result.status,
-    next: Account = { id: "", name: "" };
+    next: HostAccount = { id: "", name: "" };
   if (result !== undefined && status === "ok") {
     const copy = JSON.parse(JSON.stringify(result.account || {})) as unknown;
     if (validate(copy, "account")) {
-      next = copy as Account;
+      const selected = copy as HostAccount;
+      const node = selected.node;
+      if (typeof node === "string" && node.length > 0) {
+        nodeReported = true;
+        next = selected;
+      } else if (node === undefined && !nodeReported) {
+        next = selected;
+      } else {
+        status = "failed";
+      }
     } else {
       status = "failed";
     }
@@ -83,14 +98,14 @@ function resetScopedStatus() {
 }
 
 function clearScope(status: Status) {
-  boundAccount = undefined;
+  boundScope = undefined;
   resetScopedStatus();
   clearRecordStore(status);
   setLinkStore({});
 }
 
 function bindScope(value: HabitsHost, generation: number, identity: string): Status {
-  boundAccount = identity;
+  boundScope = identity;
   resetScopedStatus();
   setLinkStore({});
   const owner = recordOwner.value + 1;
@@ -124,6 +139,7 @@ export function setHost(value: HabitsHost): Status {
   host = value;
   hostOwner++;
   accountReported = false;
+  nodeReported = false;
   account.value = { id: "", name: "" };
   accountStatus.value = "unavailable";
   clearScope("unavailable");
@@ -143,13 +159,17 @@ export function refreshHost(): Status {
     return "conflict";
   }
   if (accountReported && identity !== "ok" && identity !== "missing") {
-    if (boundAccount !== undefined || readStatus.value !== identity) {
+    if (boundScope !== undefined || readStatus.value !== identity) {
       clearScope(identity);
     }
     return identity;
   }
-  const next = identity === "ok" ? "account:" + account.value.id : identity;
-  if (boundAccount !== next) {
+  const selected = account.value;
+  const next =
+    identity === "ok"
+      ? "account:" + JSON.stringify([selected.id, selected.node ?? ""])
+      : identity;
+  if (boundScope !== next) {
     return bindScope(active, generation, next);
   }
   sync(0);

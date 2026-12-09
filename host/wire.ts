@@ -1,8 +1,8 @@
 import { reply, revisionReply } from "../../../../modules/rpc/reply";
 import { emptyRecords, validate, canonical } from "../data/wire";
 import type { RecordRead, RecordReceipt } from "../data/contracts";
-import type { Records, Account, EntityEvent } from "../data/records";
-import type { AccountRead, SyncRead, SyncState } from "./contracts";
+import type { Records, EntityEvent } from "../data/records";
+import type { AccountRead, HostAccount, SyncRead, SyncState } from "./contracts";
 
 export function decodeRecordsRead(text: string | undefined): RecordRead {
   const result = reply(text);
@@ -24,7 +24,7 @@ export function decodeAccount(text: string | undefined): AccountRead {
     return { status: result.status };
   }
   return validate(result.data, "account")
-    ? { status: "ok", account: result.data as Account }
+    ? { status: "ok", account: result.data as HostAccount }
     : { status: "failed" };
 }
 

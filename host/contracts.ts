@@ -3,9 +3,14 @@ import type { RecordStore } from "../data/contracts";
 import type { LinkStore } from "../links/contracts";
 import type { Status } from "../data/endpoints";
 
+export interface HostAccount extends Account {
+  // A scoped host reports the exact node used to open its account stores.
+  node?: string;
+}
+
 export interface AccountRead {
   status: Status;
-  account?: Account;
+  account?: HostAccount;
 }
 
 export interface SyncState {

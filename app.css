@@ -5,11 +5,9 @@
   --ok: var(--mui-primary-main);
   --fg: var(--mui-text);
   --muted: var(--mui-text-secondary);
-}
-
-body,
-main {
   font-family: var(--mui-font-family);
+  font-size: var(--mui-font-size);
+  color: var(--fg);
 }
 
 .title {
@@ -145,17 +143,6 @@ textarea.field {
   height: 72px;
 }
 
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  background: var(--bg);
-}
-main {
-  font-size: var(--mui-font-size);
-  color: var(--fg);
-}
 .summary {
   padding: 16px 0 0;
 }

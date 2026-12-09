@@ -43,7 +43,7 @@ semantics, the original ten languages, public host endpoints and account isolati
 | Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Profile editing, local account creation and sign-out use `../entity`; standalone records follow the selected owner/server, with separate guest records; durable outbox, original six-collection encoding and encryption, complete-download staging and atomic incoming reconciliation implemented; optional records/account/events/links/sync host adapters with owner-scoped drafts; Entity account identity uses signed Mesh login and device-bound encrypted sync; original SQLite account snapshots can be imported on Linux before first use; standalone Practice sessions and Diary day records use the selected account |
 | UI platform | Full text editing, input attributes and types, clipboard/IME, scrolling, dialogs, icons, accessibility | Partial; host work in progress |
 | Locales | All original strings in English, German, Spanish, Czech, French, Portuguese, Russian, Japanese, Korean and Chinese | All 285 original catalog keys restored verbatim in ten languages, alongside current screen strings; additional complete machine-translated catalogs use the same shared language registry as Entity; original achievement catalogs retained |
-| Embedding | Existing host endpoint contracts, standalone and embedded operation with identical records | Explicit standalone/embedded entries, typed records/account/events/links/sync providers, original endpoint adapters and lifecycle request/reply handling implemented; integration with authenticated embedding hosts pending |
+| Embedding | Existing host endpoint contracts, standalone and embedded operation with identical records | Explicit standalone/embedded entries, typed records/account/events/links/sync providers, original endpoint adapters and lifecycle request/reply handling; an embedded native host verified authenticated writes and account-node isolation against two Mesh nodes |
 
 Equivalent legacy comparisons start after the same behavior and data workloads pass on both apps.
 Use the same physical host/device, build mode, dataset, fonts and interaction
@@ -295,6 +295,14 @@ unscoped records. A host with an account endpoint returns `missing` to select
 its own guest records and reports an explicit `unavailable` status when its
 identity check is temporarily unavailable. `undefined` denotes an omitted
 endpoint. Other providers remain optional and report unavailability when absent.
+Hosts that scope records by Mesh node include the exact `node` in the account
+reply alongside `id` and `name`. Changing either the account ID or the node
+clears Habits' view state and binds the new records and links. Once a host
+supplies a node, a later account reply without one clears the current scope
+until the host confirms the complete identity again.
+The native embedding check used one Entity account authenticated to two Mesh
+nodes. Each node received only its own encrypted edit. Switching nodes cleared
+the previous draft and prevented a write from its old view.
 
 Link encoders return `undefined` for malformed requests. Endpoint and installed
 app adapters report `invalid` without contacting the provider. Valid v1 request
