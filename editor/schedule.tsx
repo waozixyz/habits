@@ -1,7 +1,16 @@
-import { schedule, setSchedule, setScheduleFormula, editor } from "./state";
+import {
+  schedule,
+  scheduleAnchor,
+  setMonthlyWeekday,
+  setSchedule,
+  setScheduleFormula,
+  setYearlyScheduleDate,
+  editor
+} from "./state";
 import { state } from "../state";
 import { t } from "../locale";
 import { clockText } from "../../../../modules/time/time";
+import { lastDayOfMonth } from "../../../../modules/time/calendar";
 import { signedInteger } from "../shop/wallet";
 import { Field } from "../components/field";
 import { authorizeReminders } from "../reminder/reminders";
@@ -20,7 +29,30 @@ export function ScheduleEditor() {
     monthDays = [
       1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
       24, 25, 26, 27, 28, 29, 30, 31
+    ],
+    months = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    weeks = [1, 2, 3, 4, 5, -1],
+    weekNames = [
+      "week_first",
+      "week_second",
+      "week_third",
+      "week_fourth",
+      "week_fifth",
+      "week_last"
     ];
+  const yearlyMonth = () => Math.floor(scheduleAnchor() / 100) % 100;
+  const yearlyDay = () => scheduleAnchor() % 100;
+  const yearlyDays = (): number[] => {
+    const days: number[] = [];
+    const monthLength = lastDayOfMonth(
+      Math.floor(scheduleAnchor() / 10000),
+      yearlyMonth()
+    );
+    for (let day = 1; day <= monthLength; day++) {
+      days.push(day);
+    }
+    return days;
+  };
   return (
     <section className="guide-card">
       <p>{t(state.locale.value, "routine_title")}</p>
@@ -76,26 +108,23 @@ export function ScheduleEditor() {
           className="nav editor-select"
           aria-label={t(state.locale.value, "every_month")}
           value={schedule().week_of_month === 0 ? 0 : 1}
-          onInput={(value) => setSchedule("week_of_month", signedInteger(value))}
+          onInput={(value) => setMonthlyWeekday(signedInteger(value) === 1)}
         >
           <option value={0}>{t(state.locale.value, "month_by_day")}</option>
           <option value={1}>{t(state.locale.value, "month_by_weekday")}</option>
         </select>
-        <input
-          className="field"
-          type="number"
-          min={-1}
-          max={5}
+        <select
+          id="schedule-month-week"
+          className="nav editor-select"
           value={schedule().week_of_month}
-          aria-label={t(state.locale.value, "month_by_weekday")}
+          aria-label={t(state.locale.value, "week_of_month_label")}
           when={schedule().week_of_month !== 0}
-          onInput={(value) =>
-            setSchedule(
-              "week_of_month",
-              Math.max(-1, Math.min(5, signedInteger(value)))
-            )
-          }
-        />
+          onInput={(value) => setSchedule("week_of_month", signedInteger(value))}
+        >
+          {weeks.map((week, index) => (
+            <option value={week}>{t(state.locale.value, weekNames[index])}</option>
+          ))}
+        </select>
       </div>
       <div
         className="dowrow"
@@ -137,6 +166,34 @@ export function ScheduleEditor() {
         >
           {t(state.locale.value, "month_last_day")}
         </button>
+      </div>
+      <div className="row" when={schedule().repeat === 4}>
+        <select
+          id="schedule-year-month"
+          className="nav editor-select"
+          aria-label={t(state.locale.value, "every_year")}
+          value={yearlyMonth()}
+          onInput={(value) => setYearlyScheduleDate(signedInteger(value), yearlyDay())}
+        >
+          {months.map((month) => (
+            <option value={month}>
+              {t(state.locale.value, "month_name_" + String(month))}
+            </option>
+          ))}
+        </select>
+        <select
+          id="schedule-year-day"
+          className="nav editor-select"
+          aria-label={t(state.locale.value, "month_by_day")}
+          value={yearlyDay()}
+          onInput={(value) =>
+            setYearlyScheduleDate(yearlyMonth(), signedInteger(value))
+          }
+        >
+          {yearlyDays().map((day) => (
+            <option value={day}>{day}</option>
+          ))}
+        </select>
       </div>
       <input
         id="schedule-formula"

@@ -6,6 +6,12 @@ import { newHabit } from "../data/defaults";
 import { model, commit, patch, newId, recordOwner, writeStatus } from "../data/client";
 import { habits, findHabit } from "../habit/selectors";
 import { now, today } from "../../../../modules/time/time";
+import {
+  calendarDate,
+  dayOrdinal,
+  lastDayOfMonth,
+  weekday
+} from "../../../../modules/time/calendar";
 import type { HabitRecord, Question, Schedule, Goal } from "../data/records";
 import {
   currentSchedule,
@@ -226,6 +232,35 @@ export function schedule(): Schedule {
 
 export function setSchedule(field: string, value: string | number) {
   schedule()[field] = value;
+}
+
+export function scheduleAnchor(): number {
+  const start = schedule().start;
+  return start >= 10101 && calendarDate(dayOrdinal(start)) === start ? start : today();
+}
+
+export function setMonthlyWeekday(enabled: boolean) {
+  const rule = schedule();
+  if (enabled === (rule.week_of_month !== 0)) {
+    return;
+  }
+  if (!enabled) {
+    rule.week_of_month = 0;
+    return;
+  }
+  const anchor = scheduleAnchor(),
+    day = anchor % 100,
+    month = Math.floor(anchor / 100) % 100,
+    year = Math.floor(anchor / 10000);
+  rule.week_of_month =
+    day + 7 > lastDayOfMonth(year, month) ? -1 : Math.floor((day - 1) / 7) + 1;
+  rule.weekdays = 1 << weekday(dayOrdinal(anchor));
+}
+
+export function setYearlyScheduleDate(month: number, day: number) {
+  const year = Math.floor(scheduleAnchor() / 10000);
+  schedule().start =
+    year * 10000 + month * 100 + Math.min(day, lastDayOfMonth(year, month));
 }
 
 export function setScheduleFormula(value: string) {
