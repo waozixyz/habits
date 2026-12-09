@@ -5,7 +5,7 @@ import type { HabitRecord, DayRecord } from "../data/records";
 import { dayView } from "./day-view";
 import { links } from "../links/client";
 import { sessionCount } from "../links/counts";
-import { calendarDate, dayOrdinal } from "../../../../modules/time/calendar";
+import { dateAgo } from "./date";
 import { today } from "../../../../modules/time/time";
 
 export function habits(): HabitRecord[] {
@@ -76,7 +76,7 @@ export function complete(id: string, date: number): boolean {
 }
 
 export function ago(offset: number): number {
-  return calendarDate(dayOrdinal(today()) - offset);
+  return dateAgo(today(), offset);
 }
 
 export function total30(id: string): number {
