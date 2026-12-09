@@ -31,9 +31,9 @@ export const state = {
 
 export function storeNumber(target: Signal<number>, key: string, value: number) {
   const stored = key === "locale" ? languageCodes[value] : String(value);
-  if (setSetting(key === "locale" ? "habit_language" : "habits_guide_seen", stored)) {
+  setSetting(key === "locale" ? "habit_language" : "habits_guide_seen", stored, () => {
     target.value = value;
-  }
+  });
 }
 
 export function restorePreferences() {
@@ -51,10 +51,9 @@ export function setLocale(code: string) {
   state.locale.value = index;
 }
 
-export function setGuideSeen(): boolean {
-  if (!setSetting("habits_guide_seen", "1")) {
-    return false;
-  }
-  state.guideSeen.value = 1;
-  return true;
+export function setGuideSeen(onDurable: () => void): boolean {
+  return setSetting("habits_guide_seen", "1", () => {
+    state.guideSeen.value = 1;
+    onDurable();
+  });
 }

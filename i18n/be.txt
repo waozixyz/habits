@@ -313,3 +313,6 @@ default_water_name|Піць ваду
 default_stretching_name|Расцяжка
 resize_habit_column|Змяніць памер слупка звычкі
 diary_preview|Прагляд
+diary_gallery|Фотагалерэя
+diary_gallery_insert|Уставіць фота
+diary_gallery_empty|За гэты дзень няма фота

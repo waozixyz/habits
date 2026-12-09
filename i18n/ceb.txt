@@ -313,3 +313,6 @@ default_water_name|Inom ug tubig
 default_stretching_name|Pag-inat
 resize_habit_column|Usba ang kolum sa batasan
 diary_preview|Tan-aw una
+diary_gallery|Galeriya sa mga litrato
+diary_gallery_insert|Isulod ang litrato
+diary_gallery_empty|Walay mga litrato alang niining adlawa

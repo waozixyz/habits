@@ -5,6 +5,8 @@ import { IconButton } from "../components/icon-button";
 import type { LinkDay } from "../data/records";
 import { roundSeconds } from "./rules";
 import { beginRound, changeSession, saveRound } from "./actions";
+import { links } from "./client";
+import { canEditSession, sessionId } from "./sessions";
 import {
   roundEdit,
   roundActive,
@@ -15,7 +17,7 @@ import {
 } from "./round-state";
 
 export function RoundRow(props: { session: () => LinkDay; index: number }) {
-  const id = () => props.session().id,
+  const id = () => sessionId(props.session()),
     editing = () => roundEditing(id(), props.index);
   return (
     <div id={`session-${id()}-round-${props.index}`} className="session-round">
@@ -28,7 +30,10 @@ export function RoundRow(props: { session: () => LinkDay; index: number }) {
           props.session().rounds[props.index]
         )}
       </p>
-      <div className="round-actions" when={!roundActive()}>
+      <div
+        className="round-actions"
+        when={!roundActive() && canEditSession(links.value, props.session(), true)}
+      >
         <IconButton
           id={`edit-round-${id()}-${props.index}`}
           icon={7}

@@ -313,3 +313,6 @@ default_water_name|Haus dej
 default_stretching_name|ZPO
 resize_habit_column|Resize tus cwj pwm kem
 diary_preview|Saib ua ntej
+diary_gallery|Chaw saib duab
+diary_gallery_insert|Ntxig ib daim duab
+diary_gallery_empty|Tsis muaj duab rau hnub no.

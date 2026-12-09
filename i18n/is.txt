@@ -313,3 +313,6 @@ default_water_name|Drekktu vatn
 default_stretching_name|Teygja
 resize_habit_column|Breyta stærð vana dálks
 diary_preview|Forskoðun
+diary_gallery|Myndasafn
+diary_gallery_insert|Setja inn mynd
+diary_gallery_empty|Engar myndir fyrir þennan dag

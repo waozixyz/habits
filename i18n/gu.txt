@@ -313,3 +313,6 @@ default_water_name|પાણી પીવો
 default_stretching_name|સ્ટ્રેચ
 resize_habit_column|આદત કૉલમનું કદ બદલો
 diary_preview|પૂર્વદર્શન
+diary_gallery|ફોટો ગેલેરી
+diary_gallery_insert|ફોટો ઉમેરો
+diary_gallery_empty|આ દિવસ માટે કોઈ ફોટા નથી

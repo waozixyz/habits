@@ -313,3 +313,6 @@ default_water_name|ފެން ބޯށެވެ
 default_stretching_name|ސްޓްރެޗް
 resize_habit_column|އާދަ ކޮލަމްގެ ސައިޒު ބަދަލުކުރުން
 diary_preview|ކުރިން ބައްލަވާ
+diary_gallery|ފޮޓޯ ގެލެރީ
+diary_gallery_insert|ފޮޓޯއެއް ޖައްސާށެވެ
+diary_gallery_empty|މި ދުވަހަށް އެއްވެސް ފޮޓޯއެއް ނެތެވެ.

@@ -3,6 +3,7 @@ import { Dialog } from "../../../../modules/ui/dialog";
 import { state } from "../state";
 import { t } from "../locale";
 import { editor } from "./state";
+import { writeStatus } from "../data/client";
 import { deleteHabit } from "../habit/actions";
 import { confirmEditor } from "../navigation/leave";
 
@@ -35,6 +36,7 @@ export function EditorConfirmation() {
           <button
             id="save-unsaved-editor"
             className="mui-filled"
+            disabled={writeStatus.value === "pending"}
             onClick={() => {
               confirmEditor("save");
             }}
@@ -77,8 +79,10 @@ export function EditorConfirmation() {
           <button
             id="confirm-delete-habit"
             className="action danger"
+            disabled={writeStatus.value === "pending"}
             onClick={() => {
-              if (!deleteHabit()) {
+              editor.error.value = "";
+              if (!deleteHabit() && writeStatus.value !== "pending") {
                 state.dialog.value = "";
                 editor.error.value = "results_write_failed";
               }

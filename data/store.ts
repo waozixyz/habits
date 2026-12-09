@@ -1,6 +1,9 @@
 import { isObject } from "../../../../modules/json/json";
 import { sha256 } from "../../../../modules/crypto/sha256";
-import type { DocumentStorage } from "../../../../modules/storage/documents";
+import type {
+  DocumentStorage,
+  DocumentWrite
+} from "../../../../modules/storage/documents";
 import { documentName, load, prepareDocument } from "./document";
 import type { Document, Snapshot } from "./document";
 import { mergeRecords } from "./merge";
@@ -21,7 +24,11 @@ export function createStore(
     const result = load(storage, valid);
     return { status: result.status, records: result.records };
   }
-  function commit(change: Commit): { status: Status; revision: string } {
+  function commit(change: Commit): {
+    status: Status;
+    revision: string;
+    write?: DocumentWrite;
+  } {
     if (!change.id || !change.base || !validate(change.records, "rows")) {
       return { status: "invalid", revision: "" };
     }
@@ -62,10 +69,19 @@ export function createStore(
     if (next === undefined) {
       return { status: "invalid", revision: "" };
     }
-    if (!storage.write(documentName, JSON.stringify(next))) {
+    if (before.expected === undefined) {
       return { status: "failed", revision: "" };
     }
-    return { status: "ok", revision };
+    const write = storage.writeIf(documentName, JSON.stringify(next), before.expected);
+    if (write === undefined || write.failed()) {
+      return { status: "failed", revision: "" };
+    }
+    if (write.conflict()) {
+      return { status: "conflict", revision: "" };
+    }
+    return write.done()
+      ? { status: "ok", revision }
+      : { status: "ok", revision, write };
   }
   return { read, commit };
 }

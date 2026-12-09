@@ -3,7 +3,7 @@ import { defaultGoal, goalKinds, spanRole } from "../habit/questions";
 import { signal } from "ziran";
 import { state } from "../state";
 import { newHabit } from "../data/defaults";
-import { model, commit, patch, newId, recordOwner } from "../data/client";
+import { model, commit, patch, newId, recordOwner, writeStatus } from "../data/client";
 import { habits, findHabit } from "../habit/selectors";
 import { now, today } from "../../../../modules/time/time";
 import type { HabitRecord, Question, Schedule, Goal } from "../data/records";
@@ -17,8 +17,10 @@ import { trim, equalIgnoringCase, integer } from "../../../../modules/text/ascii
 import { goalFields, goalNumber, validGoal } from "./goals";
 import type { GoalFields } from "./goals";
 import { overview } from "../navigation/overview";
+import { hasLinkedTargets } from "../links/targets";
 
-let draftOwner = -1;
+let draftOwner = -1,
+  draftGeneration = 0;
 
 interface GoalDrafts {
   [id: string]: GoalFields;
@@ -59,15 +61,14 @@ export function hasUnsaved(): boolean {
 
 export function editHabit(id: string) {
   draftOwner = recordOwner.value;
+  draftGeneration++;
   const existing = findHabit(id);
   const draft = existing
     ? (JSON.parse(JSON.stringify(existing)) as HabitRecord)
     : newHabit(newId("habit"), "", habits().length);
   editor.draft.value = draft;
   editor.before.value = existing ? JSON.stringify(existing) : "";
-  if (existing) {
-    state.openId.value = existing.id;
-  }
+  state.openId.value = draft.id;
   editor.target.value = String(draft.counter_target);
   editor.coins.value = String(draft.coin_halves / 2);
   editor.reminder.value = draft.reminder_hour < 0 ? "" : String(draft.reminder_hour);
@@ -229,10 +230,16 @@ function halfCoins(text: string): number {
   return value > 19998 ? NaN : negative ? -value : value;
 }
 
-export function save(): boolean {
-  if (draftOwner !== recordOwner.value || state.screen.value !== "editor") {
+export function save(onClose?: () => void): boolean {
+  if (
+    draftOwner !== recordOwner.value ||
+    state.screen.value !== "editor" ||
+    savingHabit()
+  ) {
     return false;
   }
+  const snapshot = draftText(),
+    generation = draftGeneration;
   const value = JSON.parse(JSON.stringify(editor.draft.value)) as HabitRecord;
   value.name = trim(value.name);
   if (!value.name.length) {
@@ -255,7 +262,7 @@ export function save(): boolean {
     }
   }
   value.questions = questions;
-  value.sync_mode = value.sync_activity !== 0 ? 1 : 0;
+  value.sync_mode = hasLinkedTargets(value) ? 1 : 0;
   const target = integer(editor.target.value),
     validTarget = target === target && target >= 0 && target <= 9999;
   if (value.counter_enabled && !validTarget) {
@@ -322,15 +329,32 @@ export function save(): boolean {
     : undefined;
   rows.changes = changesBetween(before, value, at, () => newId("change"));
   rows.habits.push(value);
-  if (!commit(rows, draftOwner)) {
+  editor.error.value = "";
+  const durable = commit(rows, draftOwner, () => {
+    if (value.reminder_hour >= 0 && !value.deactivated) {
+      authorizeReminders();
+    }
+    if (draftGeneration !== generation || state.screen.value !== "editor") {
+      return;
+    }
+    if (draftText() === snapshot) {
+      overview();
+      if (onClose !== undefined) {
+        onClose();
+      }
+    } else {
+      editor.before.value = JSON.stringify(value);
+      editor.baseline.value = snapshot;
+    }
+  });
+  if (!durable && !savingHabit()) {
     editor.error.value = "results_write_failed";
-    return false;
   }
-  if (value.reminder_hour >= 0 && !value.deactivated) {
-    authorizeReminders();
-  }
-  overview();
-  return true;
+  return durable;
+}
+
+function savingHabit(): boolean {
+  return writeStatus.value === "pending";
 }
 
 export function cancel() {

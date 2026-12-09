@@ -313,3 +313,6 @@ default_water_name|Вӱдым йӱаш
 default_stretching_name|Стреч
 resize_habit_column|Привычке столбецын кугытшым вашталташ
 diary_preview|Икымше ончымаш
+diary_gallery|Фотогалерей
+diary_gallery_insert|Фотом пурто
+diary_gallery_empty|Тиде кечылан фото-влак уке.

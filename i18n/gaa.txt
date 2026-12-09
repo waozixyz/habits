@@ -313,3 +313,6 @@ default_water_name|Nu nu
 default_stretching_name|Kpãmɔ
 resize_habit_column|Tsakemɔ su ni yɔɔ ŋwɛigbɛ lɛ dalɛ
 diary_preview|Fo
+diary_gallery|Mfonirii
+diary_gallery_insert|Kɛ mfoniri afata he
+diary_gallery_empty|Mfoniri ko bɛ kɛha gbi nɛɛ.

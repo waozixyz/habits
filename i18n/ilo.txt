@@ -313,3 +313,6 @@ default_water_name|Inumen ti danum
 default_stretching_name|Panagyunnat
 resize_habit_column|Baliwan ti kadakkel ti kolum ti ugali
 diary_preview|Kitaen
+diary_gallery|Galeria ti ladawan
+diary_gallery_insert|Mangikabil iti retrato
+diary_gallery_empty|Awan dagiti retrato para iti daytoy nga aldaw.

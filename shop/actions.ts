@@ -1,4 +1,4 @@
-import { model, commit, patch, setting, newId } from "../data/client";
+import { model, commit, patch, setting, newId, recordOwner } from "../data/client";
 import { now, today, localDate } from "../../../../modules/time/time";
 import { state } from "../state";
 import { t } from "../locale";
@@ -104,11 +104,15 @@ export function buy(id: string): boolean {
         updated_at: at,
         deleted_at: 0
       });
-      if (!commit(rows)) {
-        return false;
-      }
-      state.dialog.value = "";
-      return true;
+      return commit(rows, recordOwner.value, () => {
+        if (
+          state.screen.value === "shop" &&
+          state.dialog.value === "buy" &&
+          state.rewardId.value === id
+        ) {
+          state.dialog.value = "";
+        }
+      });
     }
   }
   return false;
@@ -118,7 +122,8 @@ export function saveReward(
   id: string,
   name: string,
   price: number,
-  icon: number
+  icon: number,
+  onSaved?: () => void
 ): boolean {
   if (
     !validRewardName(name) ||
@@ -148,10 +153,10 @@ export function saveReward(
   row.updated_at = now();
   const rows = patch();
   rows.rewards.push(row);
-  return commit(rows);
+  return commit(rows, recordOwner.value, onSaved);
 }
 
-export function deleteReward(id: string): boolean {
+export function deleteReward(id: string, onSaved?: () => void): boolean {
   const all = rewards();
   for (let i = 0; i < all.length; i++) {
     if (all[i].id === id) {
@@ -160,7 +165,7 @@ export function deleteReward(id: string): boolean {
       row.deleted_at = row.updated_at;
       const rows = patch();
       rows.rewards.push(row);
-      return commit(rows);
+      return commit(rows, recordOwner.value, onSaved);
     }
   }
   return false;

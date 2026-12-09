@@ -313,3 +313,6 @@ default_water_name|آب بنوشید
 default_stretching_name|کشش
 resize_habit_column|تغییر اندازه ستون عادت
 diary_preview|پیش نمایش
+diary_gallery|گالری عکس
+diary_gallery_insert|درج عکس
+diary_gallery_empty|عکسی برای این روز وجود ندارد

@@ -1,5 +1,6 @@
 import { signal, randomId } from "ziran";
 import { now } from "../../../../modules/time/time";
+import type { DocumentWrite } from "../../../../modules/storage/documents";
 import { emptyRecords, validate } from "./wire";
 import type { Records, Commit } from "./records";
 import type { RecordStore, Committed } from "./contracts";
@@ -9,13 +10,26 @@ let store: RecordStore | undefined, committed: Committed | undefined;
 export const model = signal(emptyRecords(""));
 export const recordOwner = signal(0),
   readStatus = signal<Status>("unavailable"),
-  writeStatus = signal<Status>("ok");
+  writeStatus = signal<Status | "pending">("ok");
+
+// One accepted commit for the active record store awaits a durable receipt.
+interface PendingCommit {
+  write: DocumentWrite;
+  before: Records;
+  change: Commit;
+  after?: Committed;
+  onDurable?: () => void;
+  owner: number;
+}
+
+let pending: PendingCommit | undefined;
 
 export function newId(prefix: string): string {
   return `${prefix}-${randomId()}`;
 }
 
 export function clearRecordStore(status: Status = "unavailable") {
+  pending = undefined;
   store = undefined;
   committed = undefined;
   recordOwner.value++;
@@ -25,6 +39,7 @@ export function clearRecordStore(status: Status = "unavailable") {
 }
 
 export function setRecordStore(value: RecordStore, after?: Committed): Status {
+  pending = undefined;
   store = value;
   committed = after;
   recordOwner.value++;
@@ -32,6 +47,46 @@ export function setRecordStore(value: RecordStore, after?: Committed): Status {
   model.value = emptyRecords("");
   readStatus.value = "unavailable";
   return refreshRecords();
+}
+
+// Polls the accepted commit handle. done() is the only point where the change
+// is reported as written: the document is durable before sync may upload it.
+export function settleWrites(): boolean {
+  const held = pending;
+  if (held === undefined) {
+    return false;
+  }
+  if (held.write.done()) {
+    pending = undefined;
+    writeStatus.value = "ok";
+    if (held.owner === recordOwner.value) {
+      refreshRecords();
+      if (held.owner === recordOwner.value && held.after !== undefined) {
+        held.after(held.before, held.change);
+      }
+      if (held.owner === recordOwner.value && held.onDurable !== undefined) {
+        held.onDurable();
+      }
+    }
+    return true;
+  }
+  if (held.write.failed()) {
+    pending = undefined;
+    writeStatus.value = "failed";
+    return true;
+  }
+  if (held.write.conflict()) {
+    // Another writer's durable row won the compare-and-write: this change
+    // never happened, so no durable callback runs. Reread the durable
+    // snapshot so the next attempt starts from the current data.
+    pending = undefined;
+    writeStatus.value = "conflict";
+    if (held.owner === recordOwner.value) {
+      refreshRecords();
+    }
+    return true;
+  }
+  return false;
 }
 
 export function refreshRecords(): Status {
@@ -73,11 +128,20 @@ export function patch(): Records {
   return value;
 }
 
-export function commit(rows: Records, owner = recordOwner.value): boolean {
+export function commit(
+  rows: Records,
+  owner = recordOwner.value,
+  onDurable?: () => void
+): boolean {
   const active = store,
     after = committed,
     before = model.value;
   if (owner !== recordOwner.value || readStatus.value !== "ok" || !active) {
+    return false;
+  }
+  if (pending !== undefined) {
+    // One accepted write at a time: overlapping commits would lose their
+    // handles. A change during flight waits for the settle and is retried.
     return false;
   }
   if (!validate(rows, "rows")) {
@@ -93,8 +157,17 @@ export function commit(rows: Records, owner = recordOwner.value): boolean {
   if (owner !== recordOwner.value) {
     return false;
   }
+  if (result.write !== undefined) {
+    pending = { write: result.write, before, change, after, onDurable, owner };
+    writeStatus.value = "pending";
+    // Success surfaces only when the write is durable (settleWrites).
+    return false;
+  }
   writeStatus.value =
     result.status === "ok" && !result.revision ? "failed" : result.status;
+  if (writeStatus.value === "conflict") {
+    refreshRecords();
+  }
   if (writeStatus.value !== "ok") {
     return false;
   }
@@ -103,6 +176,9 @@ export function commit(rows: Records, owner = recordOwner.value): boolean {
   refreshRecords();
   if (owner === recordOwner.value && after) {
     after(before, change);
+  }
+  if (owner === recordOwner.value && onDurable !== undefined) {
+    onDurable();
   }
   return true;
 }
@@ -117,8 +193,12 @@ export function setting(key: string): string {
   return "";
 }
 
-export function setSetting(key: string, value: string): boolean {
+export function setSetting(
+  key: string,
+  value: string,
+  onDurable?: () => void
+): boolean {
   const change = patch();
   change.settings.push({ key, value, updated_at: now() });
-  return commit(change);
+  return commit(change, recordOwner.value, onDurable);
 }

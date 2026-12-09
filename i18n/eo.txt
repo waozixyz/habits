@@ -313,3 +313,6 @@ default_water_name|Trinku akvon
 default_stretching_name|Streĉi
 resize_habit_column|Regrandigi kutimo kolumno
 diary_preview|Antaŭrigardo
+diary_gallery|Fotogalerio
+diary_gallery_insert|Enmeti foton
+diary_gallery_empty|Neniuj fotoj por ĉi tiu tago

@@ -313,3 +313,6 @@ default_water_name|Boire de l'eau
 default_stretching_name|Étirement
 resize_habit_column|Redimensionner la colonne des habitudes
 diary_preview|Aperçu
+diary_gallery|Galerie
+diary_gallery_insert|Insérer une photo
+diary_gallery_empty|Aucune photo pour cette journée

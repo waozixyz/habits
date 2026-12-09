@@ -3,8 +3,7 @@ import { state } from "../state";
 import { selected } from "../habit/selectors";
 import { newId } from "../data/client";
 import { links, linkOwner, editLink } from "./client";
-import { daySessions, sessionChange, sessionMask } from "./sessions";
-import { withoutRounds } from "./rules";
+import { canEditSession, daySessions, sessionChange, sessionId } from "./sessions";
 import { roundEdit, roundActive, cancelRound, roundInput } from "./round-state";
 
 export function currentSessions() {
@@ -16,10 +15,10 @@ export function beginRound(id: string, round: number) {
   for (let i = 0; i < rows.length; i++) {
     const value = rows[i];
     if (
-      value.id !== id ||
+      sessionId(value) !== id ||
       round < 0 ||
       round >= value.rounds.length ||
-      (sessionMask(links.value, value) & withoutRounds) !== 0
+      !canEditSession(links.value, value, true)
     ) {
       continue;
     }
@@ -46,7 +45,7 @@ export function changeSession(id: string, round: number, action: string): boolea
   }
   const rows = currentSessions();
   for (let i = 0; i < rows.length; i++) {
-    if (rows[i].id === id) {
+    if (sessionId(rows[i]) === id) {
       const change = sessionChange(
         links.value,
         rows[i],

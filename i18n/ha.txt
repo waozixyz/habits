@@ -313,3 +313,6 @@ default_water_name|Sha ruwa
 default_stretching_name|Mikewa
 resize_habit_column|Gyara ginshiƙin al'ada
 diary_preview|Duba
+diary_gallery|Tarin hotuna
+diary_gallery_insert|Saka hoto
+diary_gallery_empty|Babu hotuna na wannan rana

@@ -313,3 +313,6 @@ default_water_name|Igyál vizet
 default_stretching_name|Nyújtás
 resize_habit_column|Szokás oszlop átméretezése
 diary_preview|Előnézet
+diary_gallery|Fotógaléria
+diary_gallery_insert|Fotó beszúrása
+diary_gallery_empty|Nincsenek fotók ehhez a naphoz

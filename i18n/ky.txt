@@ -313,3 +313,6 @@ default_water_name|Суу ич
 default_stretching_name|Стреч
 resize_habit_column|Адат тилкесинин өлчөмүн өзгөртүү
 diary_preview|Алдын ала көрүү
+diary_gallery|Сүрөт галереясы
+diary_gallery_insert|Сүрөт кыстаруу
+diary_gallery_empty|Бул күнгө сүрөттөр жок

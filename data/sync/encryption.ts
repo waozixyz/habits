@@ -11,8 +11,6 @@ import { parseRfc3339 } from "../../../../../modules/time/rfc3339";
 import type { RemoteWrite } from "../../../../../modules/sync/inbox";
 import { collectionIndex, validId } from "./collections";
 import type { Upload } from "./uploads";
-import { sessionCollection } from "../../../practice/sessions";
-import { diaryCellId, diaryCollection } from "../../../diary/changes";
 
 export type RecordScope = (collection: string, id: unknown) => boolean;
 export type RecordOpener = (
@@ -57,12 +55,12 @@ function aad(collection: string, id: string): number[] {
 export function sealRecord(
   record: Upload,
   key: number[],
-  nonce: number[]
+  nonce: number[],
+  accepts?: RecordScope
 ): EncryptedRecord | undefined {
   const index = collectionIndex(record.collection);
-  const diary = record.collection === diaryCollection && diaryCellId(record.id);
   if (
-    (index < 0 && record.collection !== sessionCollection && !diary) ||
+    (accepts === undefined ? index < 0 : !accepts(record.collection, record.id)) ||
     !validId(record.id) ||
     !integer(record.updated_at) ||
     record.updated_at <= 0 ||

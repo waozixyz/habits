@@ -313,3 +313,6 @@ default_water_name|ನೀರು ಕುಡಿಯಿರಿ
 default_stretching_name|ಸ್ಟ್ರೆಚ್
 resize_habit_column|ಅಭ್ಯಾಸ ಕಾಲಮ್ ಅನ್ನು ಮರುಗಾತ್ರಗೊಳಿಸಿ
 diary_preview|ಪೂರ್ವವೀಕ್ಷಣೆ
+diary_gallery|ಫೋಟೋ ಗ್ಯಾಲರಿ
+diary_gallery_insert|ಫೋಟೋ ಸೇರಿಸಿ
+diary_gallery_empty|ಈ ದಿನಕ್ಕೆ ಯಾವುದೇ ಫೋಟೋಗಳಿಲ್ಲ

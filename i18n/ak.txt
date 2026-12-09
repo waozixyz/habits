@@ -313,3 +313,6 @@ default_water_name|Nom nsuo
 default_stretching_name|Ntrɛwmu
 resize_habit_column|Sesa suban kɔla no kɛse
 diary_preview|Hwɛ kane
+diary_gallery|Mfonini ahorow a wɔde kyerɛ
+diary_gallery_insert|Fa mfonini bi hyɛ mu
+diary_gallery_empty|Mfonini biara nni hɔ ma da yi.

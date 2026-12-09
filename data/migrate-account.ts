@@ -4,7 +4,10 @@ import { sha256 } from "../../../../modules/crypto/sha256";
 import { isObject } from "../../../../modules/json/json";
 import type { AccountScope } from "../../../../modules/storage/accounts";
 import { accountDocuments } from "../../../../modules/storage/accounts";
-import type { DocumentStorage } from "../../../../modules/storage/documents";
+import type {
+  DocumentStorage,
+  DocumentWrite
+} from "../../../../modules/storage/documents";
 import { validOutbox } from "../../../../modules/sync/outbox";
 import type { Outbox } from "../../../../modules/sync/outbox";
 import { localDate } from "../../../../modules/time/time";
@@ -33,6 +36,10 @@ const types: Record<string, number> = {
   $habit_coin: 5
 };
 const snapshotName = "habits-sqlite-v1.json";
+
+// Accepted migration writes per scope. A pending migration is polled when the
+// selection is retried, so the seed is created exactly once.
+const pendingMigrations: Record<string, DocumentWrite | undefined> = {};
 
 function readRows(source: Record<string, unknown>) {
   const result = emptyRecords("sqlite");
@@ -207,15 +214,26 @@ function prepare(snapshot: Record<string, unknown>): Document | undefined {
   return validAccountDocument(document) ? document : undefined;
 }
 
-export function migrateAccount(storage: DocumentStorage, scope: AccountScope): boolean {
+export function migrateAccount(
+  storage: DocumentStorage,
+  scope: AccountScope
+): "ok" | "pending" | "failed" {
   const scoped = accountDocuments(storage, scope);
+  const key = scope.owner + "\n" + scope.node;
   const current = scoped.read(documentName);
-  if (!current.ok || !current.missing) {
-    return current.ok;
+  if (!current.ok) {
+    return "failed";
+  }
+  if (!current.missing) {
+    pendingMigrations[key] = undefined;
+    return "ok";
   }
   const source = scoped.read(snapshotName);
-  if (!source.ok || source.missing) {
-    return source.ok;
+  if (!source.ok) {
+    return "failed";
+  }
+  if (source.missing) {
+    return "ok";
   }
   const parsed = parseJson(source.text);
   if (
@@ -226,8 +244,45 @@ export function migrateAccount(storage: DocumentStorage, scope: AccountScope): b
     parsed.value.node !== scope.node ||
     typeof parsed.value.serverVersion !== "number"
   ) {
-    return false;
+    return "failed";
   }
   const document = prepare(parsed.value);
-  return document !== undefined && scoped.write(documentName, JSON.stringify(document));
+  if (document === undefined) {
+    return "failed";
+  }
+  const held = pendingMigrations[key];
+  if (held !== undefined) {
+    if (held.done()) {
+      pendingMigrations[key] = undefined;
+      return "ok";
+    }
+    if (held.failed()) {
+      pendingMigrations[key] = undefined;
+      return "failed";
+    }
+    if (held.conflict()) {
+      pendingMigrations[key] = undefined;
+      return "pending";
+    }
+    return "pending";
+  }
+  const write = scoped.writeIf(documentName, JSON.stringify(document), {
+    missing: true
+  });
+  if (write === undefined) {
+    return "failed";
+  }
+  if (write.conflict()) {
+    // Another tab migrated this scope first; its durable document wins and
+    // the regular account flow validates it.
+    return "ok";
+  }
+  if (write.done()) {
+    return "ok";
+  }
+  if (write.failed()) {
+    return "failed";
+  }
+  pendingMigrations[key] = write;
+  return "pending";
 }

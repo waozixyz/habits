@@ -1,5 +1,5 @@
 import { signal } from "ziran";
-import { model, commit, patch } from "../data/client";
+import { model, commit, patch, recordOwner } from "../data/client";
 import { statistics } from "./state";
 import { measurementSettings } from "./measurements";
 import { now } from "../../../../modules/time/time";
@@ -34,8 +34,9 @@ export function toggleMeasurement(key: string) {
   if (!rows.settings.length) {
     return;
   }
-  const selected = measurementSelection.value.id === key;
-  if (commit(rows) && selected) {
-    measurementSelection.value = { id: "", index: -1 };
-  }
+  commit(rows, recordOwner.value, () => {
+    if (measurementSelection.value.id === key) {
+      measurementSelection.value = { id: "", index: -1 };
+    }
+  });
 }

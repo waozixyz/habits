@@ -313,3 +313,6 @@ default_water_name|Beure aigua
 default_stretching_name|Estirament
 resize_habit_column|Canviar la mida de la columna d'hàbits
 diary_preview|Previsualitzar
+diary_gallery|Galeria de fotos
+diary_gallery_insert|Insereix una foto
+diary_gallery_empty|No hi ha fotos per a aquest dia

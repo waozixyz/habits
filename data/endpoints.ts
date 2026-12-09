@@ -3,6 +3,7 @@ export const endpoints = {
   commit: "habits.v1.records.commit",
   account: "habits.v1.account.read",
   events: "habits.v1.entity.events",
+  describeLinks: "habits.v1.links.describe",
   links: "habits.v1.links.read",
   editLink: "habits.v1.links.edit",
   openLink: "habits.v1.links.open",

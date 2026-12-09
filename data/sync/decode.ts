@@ -3,6 +3,7 @@ import { localDate } from "../../../../../modules/time/time";
 import { decodeQuestions, decodeAnswers } from "./choices";
 import { decodeSchedules } from "./schedules";
 import { number, text, timestamp } from "./values";
+import { validTargetKeys } from "../../links/targets";
 
 function minute(value: unknown): number {
   return typeof value === "number" &&
@@ -40,6 +41,13 @@ export function decodeRow(
     row.deleted_at = number(wire.deleted_at, 0);
   }
   if (index === 0) {
+    if (wire.linked_targets !== undefined) {
+      const keys = wire.linked_targets;
+      if (!validTargetKeys(keys)) {
+        return undefined;
+      }
+      row.linked_targets = keys;
+    }
     row.description = text(before.description, "");
     row.name = text(wire.name, "");
     const reset = [

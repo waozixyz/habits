@@ -313,3 +313,6 @@ default_water_name|Пить воду
 default_stretching_name|Делать растяжку
 resize_habit_column|Изменить ширину столбца привычек
 diary_preview|Предпросмотр
+diary_gallery|Галерея
+diary_gallery_insert|Вставить фото
+diary_gallery_empty|За этот день нет фотографий

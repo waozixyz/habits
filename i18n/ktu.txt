@@ -313,3 +313,6 @@ default_water_name|Kunwa masa
 default_stretching_name|Kutandula
 resize_habit_column|Kusoba nene ya kikalulu
 diary_preview|Kutala
+diary_gallery|Galerie ya bafoto
+diary_gallery_insert|Tula foto
+diary_gallery_empty|Bafoto kele ve sambu na kilumbu yai.

@@ -313,3 +313,6 @@ default_water_name|ئاو بخۆرەوە
 default_stretching_name|کشانی جەستە
 resize_habit_column|گۆڕینی قەبارەی ستوونی خوو
 diary_preview|پێشبینین
+diary_gallery|گەلەری وێنەکان
+diary_gallery_insert|وێنەیەک دابنێ
+diary_gallery_empty|هیچ وێنەیەک بۆ ئەم ڕۆژە نییە.

@@ -313,3 +313,6 @@ default_water_name|Ti din
 default_stretching_name|Hler
 resize_habit_column|Hmanthlak tthen kha a ngan le a hme thlen
 diary_preview|Relnak
+diary_gallery|Hmanthlak chiahnak
+diary_gallery_insert|Hmanthlak pakhat khumh
+diary_gallery_empty|Hi ni caah hmanthlak a um lo.

@@ -313,3 +313,6 @@ default_water_name|Πίνετε νερό
 default_stretching_name|Τέντωμα
 resize_habit_column|Αλλαγή μεγέθους στήλης συνήθειας
 diary_preview|Προεπισκόπηση
+diary_gallery|Συλλογή φωτογραφιών
+diary_gallery_insert|Εισαγωγή φωτογραφίας
+diary_gallery_empty|Δεν υπάρχουν φωτογραφίες για αυτή την ημέρα

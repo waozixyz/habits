@@ -313,3 +313,6 @@ default_water_name|Banyu ngombe
 default_stretching_name|Mênggah
 resize_habit_column|Ngowahi ukuran kolom pakulinan
 diary_preview|Pratinjau
+diary_gallery|Galeri foto
+diary_gallery_insert|Sisipake foto
+diary_gallery_empty|Ora ana foto ing tanggal iki

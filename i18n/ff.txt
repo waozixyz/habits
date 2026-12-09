@@ -313,3 +313,6 @@ default_water_name|Yar ndiyam
 default_stretching_name|Ƴellitaare
 resize_habit_column|Waylude mawneeki koloñaal aada
 diary_preview|Yiyde
+diary_gallery|Galle fotooje
+diary_gallery_insert|Naatnu foto
+diary_gallery_empty|Alaa fotooje ngam ñalngu nguu.

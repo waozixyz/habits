@@ -313,3 +313,6 @@ default_water_name|Drink wata
 default_stretching_name|Stret yu
 resize_habit_column|Risayz abit kɔlɔm
 diary_preview|Luk bifo
+diary_gallery|Fɔto gallery
+diary_gallery_insert|Put wan foto insay
+diary_gallery_empty|No foto nɔ de fɔ dis de.

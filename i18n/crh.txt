@@ -313,3 +313,6 @@ default_water_name|Сув ичмек .
 default_stretching_name|Узанмакъ .
 resize_habit_column|Алышкъанлыкъ сутунынынъ колемини денъиштирмек .
 diary_preview|Алдан бақъув
+diary_gallery|Фотогалерея
+diary_gallery_insert|Фотоны къоймакъ
+diary_gallery_empty|Бу куньге фоторесимлер ёкъ.

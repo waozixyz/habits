@@ -7,6 +7,7 @@ import { t } from "../locale";
 import { filled } from "../../../../modules/text/format";
 import { beginRound } from "./actions";
 import { roundEditing, roundEdit, roundActive } from "./round-state";
+import { sessionId } from "./sessions";
 
 export function roundIndexes(value: LinkDay): number[] {
   const rows: number[] = [];
@@ -43,7 +44,7 @@ function highest(value: LinkDay): number {
 export function SessionChart(props: { session: () => LinkDay }) {
   return (
     <ValueChart
-      id={`session-chart-${props.session().id}`}
+      id={`session-chart-${sessionId(props.session())}`}
       label={() =>
         filled(t(state.locale.value, "results_rounds"), props.session().rounds.length)
       }
@@ -73,11 +74,11 @@ export function SessionChart(props: { session: () => LinkDay }) {
       slots={Math.max(1, Math.min(32, props.session().rounds.length))}
       height={100}
       selected={() =>
-        roundActive() && roundEditing(props.session().id, roundEdit.value.round)
+        roundActive() && roundEditing(sessionId(props.session()), roundEdit.value.round)
           ? roundEdit.value.round
           : -1
       }
-      onSelect={(index) => beginRound(props.session().id, index)}
+      onSelect={(index) => beginRound(sessionId(props.session()), index)}
     />
   );
 }

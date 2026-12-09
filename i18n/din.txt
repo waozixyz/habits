@@ -313,3 +313,6 @@ default_water_name|Dëk pïu .
 default_stretching_name|Miëth
 resize_habit_column|Cɔk thëm de aciëëk waar
 diary_preview|Nhïm
+diary_gallery|Thuraa ke thura
+diary_gallery_insert|Tääu ë thura
+diary_gallery_empty|Acïn thuraa ke ye köölë.

@@ -313,3 +313,6 @@ default_water_name|שתו מים
 default_stretching_name|מתיחה
 resize_habit_column|שנה גודל עמודת הרגל
 diary_preview|תצוגה מקדימה
+diary_gallery|גלריית תמונות
+diary_gallery_insert|הוספת תמונה
+diary_gallery_empty|אין תמונות ליום זה

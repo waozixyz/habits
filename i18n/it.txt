@@ -313,3 +313,6 @@ default_water_name|Bere acqua
 default_stretching_name|Allungamento
 resize_habit_column|Ridimensiona la colonna delle abitudini
 diary_preview|Anteprima
+diary_gallery|Galleria fotografica
+diary_gallery_insert|Inserisci foto
+diary_gallery_empty|Nessuna foto per questo giorno

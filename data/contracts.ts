@@ -1,5 +1,6 @@
 import type { Records, Commit } from "./records";
 import type { Status } from "./endpoints";
+import type { DocumentWrite } from "../../../../modules/storage/documents";
 
 export interface RecordRead {
   status: Status;
@@ -9,6 +10,9 @@ export interface RecordRead {
 export interface RecordReceipt {
   status: Status;
   revision: string;
+  // Present when the change was accepted but is not durable yet. Success is
+  // surfaced only after the write settles, so callers must keep polling.
+  write?: DocumentWrite;
 }
 
 export interface RecordStore {

@@ -7,6 +7,7 @@ import { isObject } from "../../../../modules/json/json";
 import type { Links, LinkEdit, LinkOpen } from "../data/records";
 import type { Status } from "../data/endpoints";
 import type { LinkRead, LinkReceipt } from "./contracts";
+import { validLinkName } from "./targets";
 
 function integer(value: unknown, small: boolean): boolean {
   return (
@@ -58,7 +59,18 @@ export function validLinks(value: unknown): value is Links {
         ["id", "name", "name_key"],
         true
       ) ||
-      row.id === ""
+      row.id === "" ||
+      (row.app !== undefined &&
+        (typeof row.app !== "string" ||
+          !validLinkName(row.app) ||
+          !validLinkName(row.id))) ||
+      (row.view !== undefined &&
+        row.view !== "open" &&
+        row.view !== "rounds" &&
+        row.view !== "duration" &&
+        row.view !== "repetitions") ||
+      (row.exclusive !== undefined && typeof row.exclusive !== "boolean") ||
+      (row.editable !== undefined && typeof row.editable !== "boolean")
     ) {
       return false;
     }
@@ -68,6 +80,8 @@ export function validLinks(value: unknown): value is Links {
     if (
       !fields(row, ["source", "activity", "local_date"], ["id"], true) ||
       row.id === "" ||
+      (row.app !== undefined &&
+        (typeof row.app !== "string" || !validLinkName(row.app))) ||
       row.local_date <= 0 ||
       !integer(row.started_at, false) ||
       !integer(row.updated_at, false) ||
@@ -127,7 +141,9 @@ export function encodeLinkEdit(value: LinkEdit): string {
     id: value.id,
     session_id: value.session_id,
     deleted: value.deleted,
-    rounds: value.rounds
+    rounds: value.rounds,
+    app: value.app,
+    source: value.app === undefined ? undefined : value.source
   });
 }
 
@@ -135,6 +151,7 @@ export function encodeLinkOpen(value: LinkOpen): string {
   return JSON.stringify({
     source: value.source,
     id: value.id,
-    local_date: value.local_date
+    local_date: value.local_date,
+    app: value.app
   });
 }

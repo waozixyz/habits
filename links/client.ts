@@ -14,6 +14,8 @@ export const linkOwner = signal(0);
 
 export function setLinkStore(value: LinkStore): Status {
   store = value;
+  links.value = emptyLinks();
+  linkStatus.value = "unavailable";
   linkOwner.value++;
   linkNotice.value = false;
   linkWriteStatus.value = "ok";
@@ -35,8 +37,10 @@ export function refreshLinks(): Status {
   } else if (status === "ok") {
     status = "failed";
   }
-  links.value = next;
-  linkStatus.value = status;
+  if (links.value.revision !== next.revision || linkStatus.value !== status) {
+    links.value = next;
+    linkStatus.value = status;
+  }
   return status;
 }
 

@@ -313,3 +313,6 @@ default_water_name|Mag-inom sang tubig
 default_stretching_name|Pag-inat
 resize_habit_column|Bag-uha ang kadakuon sang kolum sang batasan
 diary_preview|Tan-aw anay
+diary_gallery|Galeriya sang litrato
+diary_gallery_insert|Magsulod sang litrato
+diary_gallery_empty|Wala sing mga litrato para sa sini nga adlaw.

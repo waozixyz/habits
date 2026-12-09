@@ -313,3 +313,6 @@ default_water_name|Tui in tur
 default_stretching_name|Hmuh dan
 resize_habit_column|Habit column-a size thlak danglam
 diary_preview|En hmasa
+diary_gallery|Thlalak dahkhawmna
+diary_gallery_insert|Thlalak pakhat dah lut rawh
+diary_gallery_empty|Hemi ni atan hian thlalak a awm lo.

@@ -313,3 +313,6 @@ default_water_name|Ól uisce
 default_stretching_name|Sín
 resize_habit_column|Athraigh colún nós
 diary_preview|Réamhamharc
+diary_gallery|Gailearaí grianghraf
+diary_gallery_insert|Cuir grianghraf isteach
+diary_gallery_empty|Níl aon ghrianghraf ann don lá seo

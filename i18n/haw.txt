@@ -313,3 +313,6 @@ default_water_name|E inu wai
 default_stretching_name|Kaulana
 resize_habit_column|E hoʻololi i ke kolamu maʻamau
 diary_preview|Nānā mua
+diary_gallery|Waihona kiʻi
+diary_gallery_insert|Hoʻokomo i kahi kiʻi
+diary_gallery_empty|ʻAʻohe kiʻi no kēia lā.

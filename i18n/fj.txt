@@ -313,3 +313,6 @@ default_water_name|Gunu wai .
 default_stretching_name|Toso
 resize_habit_column|Veisautaka na levu ni duru ni itovo
 diary_preview|Rairai
+diary_gallery|Galeri ni itaba
+diary_gallery_insert|Vakacuruma e dua na itaba
+diary_gallery_empty|E sega ni dua na itaba me baleta na siga oqo.

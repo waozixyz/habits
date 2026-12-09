@@ -313,3 +313,6 @@ default_water_name|पानी पियौ
 default_stretching_name|खिंचाव
 resize_habit_column|आदत कॉलम का आकार बदलौ
 diary_preview|पूर्वावलोकन करा
+diary_gallery|फोटो गैलरी
+diary_gallery_insert|एक फोटो डालौ
+diary_gallery_empty|ई दिन के लिए कौनो फोटो नाहीं हैं।

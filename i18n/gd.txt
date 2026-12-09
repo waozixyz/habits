@@ -313,3 +313,6 @@ default_water_name|Deoch uisge
 default_stretching_name|Sìn
 resize_habit_column|Ath-mheudaich colbh cleachdadh
 diary_preview|Ro-shealladh
+diary_gallery|Gailearaidh dhealbhan
+diary_gallery_insert|Cuir dealbh a-steach
+diary_gallery_empty|Chan eil dealbhan ann airson an latha seo

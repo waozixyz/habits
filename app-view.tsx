@@ -63,15 +63,15 @@ function clockChanged(): boolean {
 }
 
 export function App(props: { frame?: () => boolean; children?: unknown }) {
-  initialize();
   return (
     <main
       className={appearance.className() + " habits"}
       onFrame={(time) => {
         const themeChanged = appearance.frame(time);
         const dataChanged = props.frame !== undefined && props.frame();
+        const initialized = initialize();
         const timeChanged = clockChanged();
-        return themeChanged || dataChanged || timeChanged;
+        return themeChanged || dataChanged || initialized || timeChanged;
       }}
       id={`screen-${state.screen.value}${state.screen.value === "habit" ? "-" + state.openId.value + "-" + state.habitTab.value : ""}`}
       style={
@@ -135,7 +135,10 @@ export function App(props: { frame?: () => boolean; children?: unknown }) {
       <p role="alert" when={readStatus.value !== "ok"}>
         {t(state.locale.value, "records_unavailable")}
       </p>
-      <p role="alert" when={writeStatus.value !== "ok"}>
+      <p
+        role="alert"
+        when={writeStatus.value !== "ok" && writeStatus.value !== "pending"}
+      >
         {t(state.locale.value, "results_write_failed")}
       </p>
       <p role="alert" when={syncStatus.value === "failed"}>

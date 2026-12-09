@@ -313,3 +313,6 @@ default_water_name|Beba auga
 default_stretching_name|Estiramento
 resize_habit_column|Cambiar o tamaño da columna de hábito
 diary_preview|Vista previa
+diary_gallery|Galería de fotos
+diary_gallery_insert|Inserir unha foto
+diary_gallery_empty|Non hai fotos para este día

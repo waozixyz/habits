@@ -313,3 +313,6 @@ default_water_name|Drink water
 default_stretching_name|Strèk
 resize_habit_column|Verander de gruutde vaan de gewoontekolom
 diary_preview|Veurkiek
+diary_gallery|Fotogalerie
+diary_gallery_insert|Voeg un foto in
+diary_gallery_empty|D’r zien gein foto’s veur deze daag.

@@ -313,3 +313,6 @@ default_water_name|Av vexwe
 default_stretching_name|Dirêjkirin
 resize_habit_column|Mezinahiya stûna adetê
 diary_preview|Pêşdîtîn
+diary_gallery|Galeriya wêneyan
+diary_gallery_insert|Wêneyek têxe
+diary_gallery_empty|Ji bo vê rojê wêne tune ne

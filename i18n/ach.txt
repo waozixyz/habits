@@ -313,3 +313,6 @@ default_water_name|Mat pii
 default_stretching_name|Medo
 resize_habit_column|Lok dit pa dul ma ki lwongo ni habit column
 diary_preview|Neno
+diary_gallery|Ka gwoko cal
+diary_gallery_insert|Ket cal
+diary_gallery_empty|Pe tye cal mo pi nino eni.

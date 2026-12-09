@@ -313,3 +313,6 @@ default_water_name|Joo vett
 default_stretching_name|Venitada
 resize_habit_column|Muuda harjumuse veergu suurust
 diary_preview|Eelvaade
+diary_gallery|Fotogalerii
+diary_gallery_insert|Lisa foto
+diary_gallery_empty|Selle päeva kohta pole fotosid

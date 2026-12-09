@@ -1,4 +1,5 @@
 import { editor, save } from "./state";
+import { writeStatus } from "../data/client";
 import { state } from "../state";
 import { t } from "../locale";
 import { editorWidth } from "./layout";
@@ -15,6 +16,7 @@ export function EditorActions() {
           id="delete-habit"
           className="action danger"
           when={editor.before.value !== ""}
+          disabled={writeStatus.value === "pending"}
           onClick={() => {
             state.dialog.value = "delete-habit";
           }}
@@ -24,6 +26,7 @@ export function EditorActions() {
         <button
           id="save-habit"
           className="action primary"
+          disabled={writeStatus.value === "pending"}
           onClick={() => {
             save();
           }}

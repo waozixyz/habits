@@ -313,3 +313,6 @@ default_water_name|Jep ie .
 default_stretching_name|Peureuntang
 resize_habit_column|Peu-ubah ukuran kolom keubiasaan .
 diary_preview|Peukalön
+diary_gallery|Galeri foto
+diary_gallery_insert|Peutamong saboh foto
+diary_gallery_empty|Hana foto keu uroe nyoe.

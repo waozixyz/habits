@@ -313,3 +313,6 @@ default_water_name|Nywa amazzi
 default_stretching_name|Okugolola
 resize_habit_column|Ennyiriri z’emize gy’okukyusa obunene
 diary_preview|Okulaba
+diary_gallery|Ebifaananyi eby’okulaga
+diary_gallery_insert|Teekamu ekifaananyi
+diary_gallery_empty|Tewali bifaananyi bya lunaku luno.

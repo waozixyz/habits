@@ -313,3 +313,6 @@ default_water_name|Drink water
 default_stretching_name|Stretch
 resize_habit_column|Resize habit column
 diary_preview|Preview
+diary_gallery|Gallery
+diary_gallery_insert|Insert photo
+diary_gallery_empty|No photos for this day

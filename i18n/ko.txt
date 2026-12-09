@@ -313,3 +313,6 @@ default_water_name|물 마시기
 default_stretching_name|스트레칭
 resize_habit_column|습관 열 너비 조절
 diary_preview|미리보기
+diary_gallery|갤러리
+diary_gallery_insert|사진 삽입
+diary_gallery_empty|이 날짜에 사진이 없어요

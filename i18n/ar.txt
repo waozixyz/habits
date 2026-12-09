@@ -313,3 +313,6 @@ default_water_name|شرب الماء
 default_stretching_name|تمتد
 resize_habit_column|تغيير حجم عمود العادة
 diary_preview|معاينة
+diary_gallery|معرض الصور
+diary_gallery_insert|إدراج صورة
+diary_gallery_empty|لا توجد صور لهذا اليوم

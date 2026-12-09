@@ -88,10 +88,12 @@ export const drag = dragGesture({
       return;
     }
     if (dropInactive.value) {
-      if (reorderHabit(id, 0, "deactivate") && state.expandedId.value === id) {
-        state.expandedId.value = "";
-        scrollBy(-2147483648);
-      }
+      reorderHabit(id, 0, "deactivate", () => {
+        if (state.screen.value === "overview" && state.expandedId.value === id) {
+          state.expandedId.value = "";
+          scrollBy(-2147483648);
+        }
+      });
     } else if (dropPosition.value >= 0) {
       reorderHabit(id, dropPosition.value, row.deactivated ? "activate" : "move");
     }

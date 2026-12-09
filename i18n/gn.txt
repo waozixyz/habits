@@ -313,3 +313,6 @@ default_water_name|Ojey’u y
 default_stretching_name|Ojepyso hagua
 resize_habit_column|Oñemoambue tuichaháicha columna jepokuaa rehegua
 diary_preview|Ehecha raẽ
+diary_gallery|Ta’anga renda
+diary_gallery_insert|Emoinge peteĩ ta’anga
+diary_gallery_empty|Ndaipóri ta’anga ko árape guarã.

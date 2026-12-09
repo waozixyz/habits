@@ -6,7 +6,8 @@ import { selected } from "../habit/selectors";
 import { IconButton } from "../components/icon-button";
 import { links, linkWriteStatus } from "./client";
 import { currentSessions, changeSession } from "./actions";
-import { sessionText } from "./sessions";
+import { canEditSession, sessionId, sessionText } from "./sessions";
+import { hasLinkedTargets } from "./targets";
 import { RoundRow } from "./round-row";
 import { SessionChart, roundIndexes } from "./session-chart";
 import "./sessions.css";
@@ -19,7 +20,12 @@ function groups(): LinkDay[][] {
   const rows = currentSessions(),
     result: LinkDay[][] = [];
   for (let i = 0; i < rows.length; i++) {
-    if (i === 0 || rows[i - 1].activity !== rows[i].activity) {
+    if (
+      i === 0 ||
+      rows[i - 1].app !== rows[i].app ||
+      rows[i - 1].source !== rows[i].source ||
+      rows[i - 1].activity !== rows[i].activity
+    ) {
       result.push([]);
     }
     result[result.length - 1].push(rows[i]);
@@ -32,7 +38,7 @@ export function SessionList() {
     <section
       id="linked-sessions"
       width={Math.max(0, Math.min(680, viewport().width - 32))}
-      when={selected().sync_activity !== 0}
+      when={hasLinkedTargets(selected())}
     >
       <p className="entry-muted" when={currentSessions().length === 0}>
         {t(state.locale.value, "no_sessions")}
@@ -41,25 +47,30 @@ export function SessionList() {
         {t(state.locale.value, "results_write_failed")}
       </p>
       {groups().map((group) => (
-        <article className="linked-group" key={`practice-${group[0].activity}`}>
+        <article
+          className="linked-group"
+          key={`${group[0].app || ""}-${group[0].source}-${group[0].activity}`}
+        >
           <h2>{text(group[0]).title}</h2>
           {group.map((session) => (
             <section
-              id={`linked-session-${session.id}`}
+              id={`linked-session-${sessionId(session)}`}
               className="linked-session"
-              key={session.id}
+              key={sessionId(session)}
             >
               <div className="session-heading">
                 <p>{text(session).time}</p>
                 <p className="session-summary">{text(session).summary}</p>
-                <IconButton
-                  id={`delete-session-${session.id}`}
-                  icon={115}
-                  label={() => t(state.locale.value, "delete_button")}
-                  onClick={() => {
-                    changeSession(session.id, -1, "delete-session");
-                  }}
-                />
+                <div when={canEditSession(links.value, session, false)}>
+                  <IconButton
+                    id={`delete-session-${sessionId(session)}`}
+                    icon={115}
+                    label={() => t(state.locale.value, "delete_button")}
+                    onClick={() => {
+                      changeSession(sessionId(session), -1, "delete-session");
+                    }}
+                  />
+                </div>
               </div>
               <p
                 className="session-details entry-muted"

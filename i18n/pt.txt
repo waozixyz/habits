@@ -313,3 +313,6 @@ default_water_name|Beber água
 default_stretching_name|Alongar
 resize_habit_column|Redimensionar a coluna de hábitos
 diary_preview|Prévia
+diary_gallery|Galeria
+diary_gallery_insert|Inserir foto
+diary_gallery_empty|Não há fotos para este dia

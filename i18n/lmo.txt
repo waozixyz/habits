@@ -313,3 +313,6 @@ default_water_name|Bef aqua
 default_stretching_name|Slungament
 resize_habit_column|Ridimensiunar la culona di abitudin
 diary_preview|Anteprima
+diary_gallery|Galeria de foto
+diary_gallery_insert|Inseriss ona foto
+diary_gallery_empty|Gh’è nissuna foto per quest dì.

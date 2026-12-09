@@ -1,5 +1,5 @@
 import { state } from "../state";
-import { commit, patch, model, newId } from "../data/client";
+import { commit, patch, model, newId, recordOwner, writeStatus } from "../data/client";
 import { copyObject } from "../../../../modules/json/json";
 import { now, today, localMinute } from "../../../../modules/time/time";
 import { day, count, countFloor, complete, findHabit, habits } from "./selectors";
@@ -10,9 +10,10 @@ import { dayComplete, completionMinute } from "./completion";
 import { entries, openEntry, startSpan } from "../day/entries";
 import { reorderedHabits, type ReorderAction } from "./order";
 import { historyDays } from "../history/state";
-import { links, linkStatus, linkNotice, openLink } from "../links/client";
+import { links, linkNotice, openLink } from "../links/client";
 import { sessionCount } from "../links/counts";
-import { diary, diarySource } from "../links/rules";
+import { containsTarget, hasUnresolvedTargets } from "../links/targets";
+import { viewOf } from "../links/sessions";
 import { openDay } from "../day/navigation";
 
 export function openHabit(id: string) {
@@ -77,24 +78,21 @@ export function toggleDay(id: string, date: number) {
   }
   state.openId.value = id;
   state.activeDate.value = date;
-  if (
-    habit.sync_activity &&
-    linkStatus.value !== "ok" &&
-    ((habit.sync_activity & diary) !== 0 || countFloor(id, date) > 0)
-  ) {
+  if (hasUnresolvedTargets(habit, links.value.targets)) {
     linkNotice.value = true;
     return;
   }
   for (let i = 0; i < links.value.targets.length; i++) {
     const target = links.value.targets[i];
-    if (target.source === diarySource && (target.mask & habit.sync_activity) !== 0) {
-      openLink({ source: diarySource, id: target.id, local_date: date });
+    if (viewOf(target) === "open" && containsTarget(habit, target)) {
+      openLink({
+        source: target.source,
+        app: target.app,
+        id: target.id,
+        local_date: date
+      });
       return;
     }
-  }
-  if ((habit.sync_activity & diary) !== 0) {
-    linkNotice.value = true;
-    return;
   }
   if (habit.counter_enabled) {
     state.dialog.value = "count";
@@ -169,7 +167,8 @@ export function changeField(field: string, value: string | number | boolean) {
 export function reorderHabit(
   id: string,
   position: number,
-  action: ReorderAction
+  action: ReorderAction,
+  onDurable?: () => void
 ): boolean {
   const all = habits(),
     ordered = reorderedHabits(all, id, position, action);
@@ -202,7 +201,7 @@ export function reorderHabit(
     }
     rows.habits.push(row);
   }
-  return commit(rows);
+  return commit(rows, recordOwner.value, onDurable);
 }
 
 export function moveHabit(id: string, direction: number) {
@@ -236,7 +235,7 @@ export function moveHabit(id: string, direction: number) {
 
 export function deleteHabit(): boolean {
   const habit = findHabit(state.openId.value);
-  if (!habit) {
+  if (!habit || writeStatus.value === "pending") {
     return false;
   }
   const rows = patch(),
@@ -277,11 +276,11 @@ export function deleteHabit(): boolean {
     updated_at: at,
     deleted_at: 0
   });
-  if (!commit(rows)) {
-    return false;
-  }
-  state.openId.value = "";
-  state.dialog.value = "";
-  state.screen.value = "overview";
-  return true;
+  return commit(rows, recordOwner.value, () => {
+    if (state.openId.value === row.id && state.screen.value === "editor") {
+      state.openId.value = "";
+      state.dialog.value = "";
+      state.screen.value = "overview";
+    }
+  });
 }

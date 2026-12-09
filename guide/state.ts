@@ -22,14 +22,7 @@ const tour = createTour({
   onStep: (value) => {
     state.expandedId.value = value >= 3 ? firstHabit() : "";
   },
-  complete: () => {
-    const owner = recordOwner.value;
-    if (!setGuideSeen() || owner !== recordOwner.value) {
-      return false;
-    }
-    state.expandedId.value = step.value >= 3 ? firstHabit() : "";
-    return true;
-  }
+  complete: (close) => setGuideSeen(close)
 });
 export const step = tour.index;
 

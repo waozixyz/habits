@@ -313,3 +313,6 @@ default_water_name|Minum air
 default_stretching_name|Peregangan
 resize_habit_column|Ubah ukuran kolom kebiasaan
 diary_preview|Pratinjau
+diary_gallery|Galeri foto
+diary_gallery_insert|Sisipkan foto
+diary_gallery_empty|Tidak ada foto pada tanggal ini

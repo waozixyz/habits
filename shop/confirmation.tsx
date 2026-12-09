@@ -1,4 +1,5 @@
 import { state } from "../state";
+import { writeStatus } from "../data/client";
 import { t } from "../locale";
 import { Dialog } from "../../../../modules/ui/dialog";
 import { viewport } from "ziran/ui";
@@ -52,7 +53,10 @@ export function BuyConfirmation() {
         <button
           id="confirm-purchase"
           className="shop-primary"
-          disabled={selected()!.price * 2 > balance() + borrowLimit() * 2}
+          disabled={
+            writeStatus.value === "pending" ||
+            selected()!.price * 2 > balance() + borrowLimit() * 2
+          }
           onClick={() => {
             buy(state.rewardId.value);
           }}

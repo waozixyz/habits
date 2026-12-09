@@ -1,6 +1,9 @@
 import { accountDocuments } from "../../../../modules/storage/accounts";
 import type { AccountScope } from "../../../../modules/storage/accounts";
-import type { DocumentStorage } from "../../../../modules/storage/documents";
+import type {
+  DocumentStorage,
+  DocumentWrite
+} from "../../../../modules/storage/documents";
 import { acknowledge as acknowledgeWrites } from "../../../../modules/sync/outbox";
 import { copyObject } from "../../../../modules/json/json";
 import { documentName, load, prepareDocument } from "./document";
@@ -51,6 +54,9 @@ function prepareAccountDocument(
 export function createAccountStore(storage: DocumentStorage, scope: AccountScope) {
   const scoped = accountDocuments(storage, scope),
     store = createStore(scoped, prepareAccountDocument, validAccountDocument);
+  // The outbox acknowledgment write. It is accepted once and polled on the
+  // following calls until it is durable.
+  let ack: DocumentWrite | undefined;
   function syncedRead(): { status: Status; records: Records } {
     const before = load(scoped, validAccountDocument);
     if (before.status === "ok" && before.document.serverVersion === undefined) {
@@ -75,7 +81,20 @@ export function createAccountStore(storage: DocumentStorage, scope: AccountScope
       ? { status: "failed", writes: [] }
       : { status: "ok", writes };
   }
-  function acknowledge(sequences: number[]): Status {
+  function acknowledge(sequences: number[]): Status | "pending" {
+    if (ack !== undefined) {
+      if (ack.done()) {
+        ack = undefined;
+      } else if (ack.failed()) {
+        ack = undefined;
+        return "failed";
+      } else if (ack.conflict()) {
+        ack = undefined;
+        return "conflict";
+      } else {
+        return "pending";
+      }
+    }
     const before = load(scoped, validAccountDocument);
     if (before.status !== "ok") {
       return before.status;
@@ -90,7 +109,24 @@ export function createAccountStore(storage: DocumentStorage, scope: AccountScope
     }
     const next = copyObject(before.document) as Document;
     next.outbox = queued;
-    return scoped.write(documentName, JSON.stringify(next)) ? "ok" : "failed";
+    if (before.expected === undefined) {
+      return "failed";
+    }
+    const write = scoped.writeIf(documentName, JSON.stringify(next), before.expected);
+    if (write === undefined) {
+      return "failed";
+    }
+    if (write.done()) {
+      return "ok";
+    }
+    if (write.failed()) {
+      return "failed";
+    }
+    if (write.conflict()) {
+      return "conflict";
+    }
+    ack = write;
+    return "pending";
   }
   function startSync(upload = true) {
     return createExchange(scoped, upload);

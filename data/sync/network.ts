@@ -23,7 +23,10 @@ import type {
   RegistrationHint
 } from "../../../../../modules/mesh/records";
 import { sessionValid } from "../../../../../modules/mesh/session";
-import type { DocumentStorage } from "../../../../../modules/storage/documents";
+import type {
+  DocumentStorage,
+  DocumentWrite
+} from "../../../../../modules/storage/documents";
 import type { AccountSyncStore } from "../account";
 import type { Exchange } from "./exchange";
 import { recordKey } from "./encryption";
@@ -51,10 +54,13 @@ export interface AccountSync {
   session: () => BoundSession | undefined;
 }
 
-interface SyncSource {
-  store: AccountSyncStore;
+export interface SyncRecords {
   accepts?: RecordScope;
   open?: RecordOpener;
+}
+
+export interface SyncSource extends SyncRecords {
+  store: AccountSyncStore;
   change: (failed: boolean, refreshed: boolean) => void;
 }
 
@@ -62,39 +68,6 @@ interface SyncSchedule extends SyncSource {
   nextRun: number;
   uploading: boolean;
   requested: boolean;
-}
-
-function clientIdentity(storage: DocumentStorage): string | undefined {
-  const result = storage.read("client.id");
-  if (!result.ok) {
-    return undefined;
-  }
-  if (!result.missing) {
-    return isHex(result.text, 32) ? result.text : undefined;
-  }
-  const client = randomId();
-  return isHex(client, 32) && storage.write("client.id", client) ? client : undefined;
-}
-
-function deviceIdentity(storage: DocumentStorage): DeviceIdentity | undefined {
-  const result = storage.read("device.key");
-  if (!result.ok) {
-    return undefined;
-  }
-  const opened = result.missing
-    ? createDevice(deviceKeys)
-    : readDeviceSeed(result.text, deviceKeys);
-  if (!opened.ok) {
-    return undefined;
-  }
-  if (result.missing) {
-    const seed = opened.identity.exportSeed();
-    if (seed === undefined || !storage.write("device.key", seed)) {
-      opened.identity.release();
-      return undefined;
-    }
-  }
-  return opened.identity;
 }
 
 function nonce(): number[] | undefined {
@@ -125,8 +98,8 @@ export function accountSync(
   store: AccountSyncStore,
   current: () => boolean,
   change: (failed: boolean, refreshed: boolean) => void,
-  linked?: SyncSource,
-  diary?: SyncSource
+  extensions: SyncSource[] = [],
+  recordsScope: SyncRecords = {}
 ): AccountSync {
   let client: string | undefined, device: DeviceIdentity | undefined;
   let key = encryptionKey(keys),
@@ -139,30 +112,133 @@ export function accountSync(
   const primary: SyncSchedule = {
     store,
     change,
+    accepts: recordsScope.accepts,
+    open: recordsScope.open,
     nextRun: 0,
     uploading: false,
     requested: false
   };
   const sources = [primary];
-  const optional = [linked, diary];
-  for (let i = 0; i < optional.length; i++) {
-    const extra = optional[i];
-    if (extra !== undefined) {
-      sources.push({
-        store: extra.store,
-        accepts: extra.accepts,
-        open: extra.open,
-        change: extra.change,
-        nextRun: 0,
-        uploading: false,
-        requested: false
-      });
-    }
+  for (let i = 0; i < extensions.length; i++) {
+    const extra = extensions[i];
+    sources.push({
+      store: extra.store,
+      accepts: extra.accepts,
+      open: extra.open,
+      change: extra.change,
+      nextRun: 0,
+      uploading: false,
+      requested: false
+    });
   }
   let cursor = "",
     stopped = false,
     source = primary,
-    nextSource = 0;
+    nextSource = 0,
+    finishing = false;
+
+  // Accepted identity writes, polled until durable. A pending seed is never
+  // regenerated: the next attempt reads the durable value back instead.
+  const identityWrites: Record<string, DocumentWrite | undefined> = {};
+
+  function identityWaiting(): boolean {
+    return (
+      identityWrites["client.id"] !== undefined ||
+      identityWrites["device.key"] !== undefined
+    );
+  }
+
+  function clientIdentity(): string | undefined {
+    const held = identityWrites["client.id"];
+    if (held !== undefined) {
+      if (held.done()) {
+        identityWrites["client.id"] = undefined;
+        const saved = storage.read("client.id");
+        return saved.ok && !saved.missing && isHex(saved.text, 32)
+          ? saved.text
+          : undefined;
+      }
+      if (held.failed()) {
+        identityWrites["client.id"] = undefined;
+      }
+      return undefined;
+    }
+    const result = storage.read("client.id");
+    if (!result.ok) {
+      return undefined;
+    }
+    if (!result.missing) {
+      return isHex(result.text, 32) ? result.text : undefined;
+    }
+    const client = randomId();
+    if (!isHex(client, 32)) {
+      return undefined;
+    }
+    const write = storage.write("client.id", client);
+    if (write === undefined) {
+      return undefined;
+    }
+    if (write.done()) {
+      return client;
+    }
+    if (write.failed()) {
+      return undefined;
+    }
+    identityWrites["client.id"] = write;
+    return undefined;
+  }
+
+  function deviceIdentity(): DeviceIdentity | undefined {
+    const held = identityWrites["device.key"];
+    if (held !== undefined) {
+      if (held.done()) {
+        identityWrites["device.key"] = undefined;
+        const saved = storage.read("device.key");
+        if (!saved.ok || saved.missing) {
+          return undefined;
+        }
+        const restored = readDeviceSeed(saved.text, deviceKeys);
+        return restored.ok ? restored.identity : undefined;
+      }
+      if (held.failed()) {
+        identityWrites["device.key"] = undefined;
+      }
+      return undefined;
+    }
+    const result = storage.read("device.key");
+    if (!result.ok) {
+      return undefined;
+    }
+    const opened = result.missing
+      ? createDevice(deviceKeys)
+      : readDeviceSeed(result.text, deviceKeys);
+    if (!opened.ok) {
+      return undefined;
+    }
+    if (result.missing) {
+      const seed = opened.identity.exportSeed();
+      if (seed === undefined) {
+        opened.identity.release();
+        return undefined;
+      }
+      const write = storage.write("device.key", seed);
+      if (write === undefined) {
+        opened.identity.release();
+        return undefined;
+      }
+      if (write.done()) {
+        return opened.identity;
+      }
+      if (write.failed()) {
+        opened.identity.release();
+        return undefined;
+      }
+      identityWrites["device.key"] = write;
+      opened.identity.release();
+      return undefined;
+    }
+    return opened.identity;
+  }
 
   function cancel() {
     if (authenticating !== undefined) {
@@ -174,6 +250,7 @@ export function accountSync(
     authenticating = undefined;
     operation = undefined;
     exchange = undefined;
+    finishing = false;
   }
 
   function stop() {
@@ -210,7 +287,7 @@ export function accountSync(
       return;
     }
     const request = exchange.request();
-    const body = sealRequest(request, accountId, client, key, nonce);
+    const body = sealRequest(request, accountId, client, key, nonce, source.accepts);
     if (body === undefined) {
       retry(at);
       return;
@@ -232,13 +309,18 @@ export function accountSync(
 
   function start(at: number) {
     if (client === undefined) {
-      client = clientIdentity(storage);
+      client = clientIdentity();
     }
     if (device === undefined) {
-      device = deviceIdentity(storage);
+      device = deviceIdentity();
     }
     if (client === undefined || device === undefined || key === undefined) {
-      retry(at);
+      if (identityWaiting()) {
+        // An identity write is in flight; wait without failing the schedule.
+        source.nextRun = at;
+      } else {
+        retry(at);
+      }
       return;
     }
     if (session === undefined || !sessionValid(session.value, now())) {
@@ -285,7 +367,23 @@ export function accountSync(
       sendPage(at);
       return;
     }
-    if (exchange.finish() !== "ok") {
+    finishing = true;
+    finishExchange(at);
+  }
+
+  // Polls the exchange's final durable document write. "pending" keeps the
+  // exchange alive; the next frame resumes here instead of restaging pages.
+  function finishExchange(at: number) {
+    if (exchange === undefined) {
+      retry(at);
+      return;
+    }
+    const outcome = exchange.finish();
+    if (outcome === "pending") {
+      return;
+    }
+    finishing = false;
+    if (outcome !== "ok") {
       retry(at);
       return;
     }
@@ -318,6 +416,8 @@ export function accountSync(
       } else if (reply.state !== "pending") {
         retry(at);
       }
+    } else if (finishing) {
+      finishExchange(at);
     } else if (operation !== undefined) {
       pollPage(at);
     } else {

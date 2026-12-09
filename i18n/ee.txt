@@ -313,3 +313,6 @@ default_water_name|No tsi
 default_stretching_name|Kekeɖenudɔwɔwɔ
 resize_habit_column|Trɔ asi le numame ƒe sɔti ŋu
 diary_preview|Kpɔ
+diary_gallery|Fotowo ƒe ƒuƒoƒo
+diary_gallery_insert|De foto aɖe eme
+diary_gallery_empty|Foto aɖeke meli na ŋkeke sia o.

@@ -36,7 +36,8 @@ export function sealRequest(
   owner: string,
   client: string,
   key: number[],
-  randomNonce: () => number[] | undefined
+  randomNonce: () => number[] | undefined,
+  accepts?: RecordScope
 ): string | undefined {
   if (
     request.complete ||
@@ -73,7 +74,7 @@ export function sealRequest(
     if (nonce === undefined) {
       return undefined;
     }
-    const record = sealRecord(request.writes[i], key, nonce);
+    const record = sealRecord(request.writes[i], key, nonce, accepts);
     if (record === undefined) {
       return undefined;
     }

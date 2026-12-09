@@ -2,11 +2,12 @@ import { signal } from "ziran";
 import { state } from "../state";
 import { bounds, viewport } from "ziran/ui";
 import { integer } from "../../../../modules/text/ascii";
-import { setSetting, recordOwner } from "../data/client";
+import { setSetting, recordOwner, writeStatus } from "../data/client";
 import { saveReward, deleteReward, borrowLimit, findReward } from "./actions";
 import { rewardIcon, validRewardName } from "./validation";
 
-let draftOwner = -1;
+let draftOwner = -1,
+  draftVersion = 0;
 export const form = {
   editing: signal(""),
   name: signal(""),
@@ -25,6 +26,7 @@ export function iconColumns(): number {
 }
 
 export function resetForm() {
+  draftVersion++;
   draftOwner = recordOwner.value;
   form.editing.value = "";
   form.name.value = "";
@@ -44,6 +46,7 @@ export function editReward(id: string) {
   if (!row || row.deleted_at !== 0) {
     return;
   }
+  draftVersion++;
   draftOwner = recordOwner.value;
   form.editing.value = id;
   form.name.value = row.name;
@@ -54,32 +57,51 @@ export function editReward(id: string) {
 
 export function canSave(): boolean {
   const price = integer(form.price.value);
-  return validRewardName(form.name.value) && price >= 1 && price <= 9999;
+  return (
+    writeStatus.value !== "pending" &&
+    validRewardName(form.name.value) &&
+    price >= 1 &&
+    price <= 9999
+  );
+}
+
+function savedDraft(): () => void {
+  const owner = draftOwner,
+    version = draftVersion,
+    editing = form.editing.value,
+    name = form.name.value,
+    price = form.price.value,
+    icon = form.icon.value;
+  return () => {
+    if (
+      owner === recordOwner.value &&
+      version === draftVersion &&
+      state.screen.value === "shop" &&
+      form.editing.value === editing &&
+      form.name.value === name &&
+      form.price.value === price &&
+      form.icon.value === icon
+    ) {
+      resetForm();
+    }
+  };
 }
 
 export function submitReward() {
-  if (
-    draftOwner === recordOwner.value &&
-    state.screen.value === "shop" &&
-    canSave() &&
+  if (draftOwner === recordOwner.value && state.screen.value === "shop" && canSave()) {
     saveReward(
       form.editing.value,
       form.name.value,
       integer(form.price.value),
-      form.icon.value
-    )
-  ) {
-    resetForm();
+      form.icon.value,
+      savedDraft()
+    );
   }
 }
 
 export function removeReward() {
-  if (
-    draftOwner === recordOwner.value &&
-    state.screen.value === "shop" &&
-    deleteReward(form.editing.value)
-  ) {
-    resetForm();
+  if (draftOwner === recordOwner.value && state.screen.value === "shop") {
+    deleteReward(form.editing.value, savedDraft());
   }
 }
 

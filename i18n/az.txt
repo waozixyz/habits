@@ -313,3 +313,6 @@ default_water_name|Su içmək
 default_stretching_name|Uzatma
 resize_habit_column|Vərdiş sütununun ölçüsünü dəyişdirin
 diary_preview|Önizləyin
+diary_gallery|Fotoqalereya
+diary_gallery_insert|Şəkil əlavə et
+diary_gallery_empty|Bu gün üçün foto yoxdur

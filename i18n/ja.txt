@@ -313,3 +313,6 @@ default_water_name|水を飲む
 default_stretching_name|ストレッチ
 resize_habit_column|習慣の列幅を変更
 diary_preview|プレビュー
+diary_gallery|ギャラリー
+diary_gallery_insert|写真を挿入
+diary_gallery_empty|この日の写真はありません

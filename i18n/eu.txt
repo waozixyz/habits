@@ -313,3 +313,6 @@ default_water_name|Ura edan
 default_stretching_name|Luzapena
 resize_habit_column|Ohituraren zutabearen tamaina aldatu
 diary_preview|Aurrebista
+diary_gallery|Argazki-galeria
+diary_gallery_insert|Txertatu argazkia
+diary_gallery_empty|Ez dago argazkirik egun honetarako

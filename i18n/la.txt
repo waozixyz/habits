@@ -313,3 +313,6 @@ default_water_name|Aquam bibe
 default_stretching_name|Extendam
 resize_habit_column|Resize columnae habitus
 diary_preview|Praevisio
+diary_gallery|Imaginum collectio
+diary_gallery_insert|Imaginem insere
+diary_gallery_empty|Nullae imagines huius diei

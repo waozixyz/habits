@@ -313,3 +313,6 @@ default_water_name|Drink wetter
 default_stretching_name|Stretch
 resize_habit_column|Grutte gewoantekolom feroarje
 diary_preview|Foarbesjûging
+diary_gallery|Fotogalery
+diary_gallery_insert|Foto ynfoegje
+diary_gallery_empty|Gjin foto’s foar dizze dei

@@ -313,3 +313,6 @@ default_water_name|Pijte vodu
 default_stretching_name|Istezanje
 resize_habit_column|Promjena veličine stupca navika
 diary_preview|Pretpregled
+diary_gallery|Fotogalerija
+diary_gallery_insert|Umetni fotografiju
+diary_gallery_empty|Nema fotografija za ovaj dan

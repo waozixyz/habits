@@ -1,4 +1,5 @@
 import { documents } from "../../../../modules/storage/documents";
+import { now } from "../../../../modules/time/time";
 import { startStandaloneAccounts } from "../../entity/account/standalone";
 import {
   accountOwner,
@@ -10,52 +11,66 @@ import { profile } from "../../entity/profile/state";
 import { createStore } from "./store";
 import { createAccountStore } from "./account";
 import { accountSync } from "./sync/network";
-import type { AccountSync } from "./sync/network";
+import type { AccountSync, SyncSource } from "./sync/network";
 import { prototypeRecords } from "./migrate";
 import { migrateAccount } from "./migrate-account";
 import {
   setRecordStore,
   clearRecordStore,
   model,
+  recordOwner,
   refreshRecords,
   readStatus,
   writeStatus,
+  settleWrites,
   commit
 } from "./client";
 import { restoreView } from "../host/view";
 import { syncStatus } from "../host/client";
 import { restorePreferences } from "../state";
-import { links, linkStatus, setLinkStore } from "../links/client";
-import { acceptsPractice, practiceAccount } from "../links/practice-account";
-import { acceptsDiary, diaryAccount } from "../links/diary-account";
-import { activeLinks } from "../links/standalone";
-import { closeDiaryDay } from "../../diary/view";
+import { links, linkStatus, refreshLinks, setLinkStore } from "../links/client";
+import { createLinkRegistry } from "../links/providers";
+import { installedLinks } from "../links/installed";
+import type { LinkContext, LinkExtension } from "../links/extension";
 
-export function startStandalone() {
+export function startStandalone(extensions: LinkExtension[] = []) {
   const storage = documents("habits"),
-    identity = documents("entity"),
-    practiceStorage = documents("practice"),
-    diaryStorage = documents("diary");
+    identity = documents("entity");
   let selected = "";
   let active: AccountSync | undefined;
-  let releaseDiary: (() => void) | undefined;
+  let nextLinkRefresh = 0;
+  let releaseLinks: (() => void)[] = [];
   let current: (() => boolean) | undefined;
-  startStandaloneAccounts();
+  const pollAccounts = startStandaloneAccounts();
   function stopSync() {
     if (active !== undefined) {
       active.stop();
     }
     active = undefined;
-    closeDiaryDay();
-    if (releaseDiary !== undefined) {
-      releaseDiary();
-      releaseDiary = undefined;
+    for (let i = 0; i < releaseLinks.length; i++) {
+      releaseLinks[i]();
     }
+    releaseLinks = [];
     current = undefined;
     setLinkStore({});
     syncStatus.value = "unavailable";
   }
   function select(owner: string, status: string): boolean {
+    if (storage.failed()) {
+      if (selected === "invalid") {
+        return false;
+      }
+      stopSync();
+      selected = "invalid";
+      clearRecordStore("failed");
+      restoreView();
+      return true;
+    }
+    if (!storage.ready() || status === "pending") {
+      // The store is still opening; retry on the next frame without
+      // surfacing a half-open account state.
+      return false;
+    }
     if (status !== "ok") {
       if (selected === "invalid") {
         return false;
@@ -82,26 +97,58 @@ export function startStandalone() {
         saved === undefined ||
         !saved.ok ||
         saved.keys === undefined ||
-        saved.keys.accountId !== owner ||
-        !migrateAccount(storage, scope)
+        saved.keys.accountId !== owner
       ) {
         clearRecordStore("failed");
         restoreView();
         return true;
       }
+      const migrated = migrateAccount(storage, scope);
+      if (migrated === "pending") {
+        // The snapshot conversion is still becoming durable; leave the
+        // selection open so the next frame retries the same scope.
+        selected = "";
+        clearRecordStore("unavailable");
+        return true;
+      }
+      if (migrated === "failed") {
+        clearRecordStore("failed");
+        restoreView();
+        return true;
+      }
       const store = createAccountStore(storage, scope);
-      const practice = practiceAccount(practiceStorage, scope);
-      const journal = diaryAccount(diaryStorage, scope, saved.keys.privateKey);
-      releaseDiary = journal.release;
       current = session.current;
       let requestSync = () => {};
-      const linked = activeLinks(
-        practice,
-        journal,
-        session.current,
-        () => requestSync(),
-        () => (active === undefined ? undefined : active.session())
-      );
+      const context: LinkContext = {
+        scope,
+        current: session.current,
+        refresh: refreshLinks,
+        request: () => requestSync(),
+        session: () => (active === undefined ? undefined : active.session())
+      };
+      const linked = createLinkRegistry(context.current, context.request);
+      const sources: SyncSource[] = [];
+      for (let i = 0; i < extensions.length; i++) {
+        const extension = extensions[i](context);
+        if (extension === undefined) {
+          continue;
+        }
+        const unregister = linked.register(extension.provider);
+        const release = extension.close;
+        if (unregister === undefined) {
+          if (release !== undefined) {
+            release();
+          }
+          continue;
+        }
+        releaseLinks.push(unregister);
+        if (release !== undefined) {
+          releaseLinks.push(release);
+        }
+        if (extension.sync !== undefined) {
+          sources.push(extension.sync);
+        }
+      }
       const service = accountSync(
         node,
         saved.keys,
@@ -119,22 +166,15 @@ export function startStandalone() {
             restorePreferences();
           }
         },
-        {
-          store: practice.store,
-          accepts: acceptsPractice,
-          change: linked.practiceChanged
-        },
-        {
-          store: journal.store,
-          accepts: acceptsDiary,
-          open: journal.openRecord,
-          change: linked.diaryChanged
-        }
+        sources
       );
       active = service;
       requestSync = service.request;
       setRecordStore({ read: store.syncedRead, commit: store.commit }, service.request);
-      setLinkStore(linked.store);
+      const discovered = installedLinks(linked, scope);
+      releaseLinks.push(discovered.release);
+      setLinkStore(discovered.store);
+      nextLinkRefresh = now() + 5;
       restoreView();
       return true;
     }
@@ -146,7 +186,7 @@ export function startStandalone() {
     ) {
       const migrated = prototypeRecords();
       if (migrated.ok) {
-        commit(migrated.records);
+        commit(migrated.records, recordOwner.value, restoreView);
       } else {
         writeStatus.value = "failed";
       }
@@ -156,23 +196,40 @@ export function startStandalone() {
   }
   observeAccounts(select);
   return () => {
+    const accountChanged = pollAccounts();
     const selectionChanged = select(accountOwner.value, accountStatus.value);
     if (active === undefined) {
-      return selectionChanged;
+      // Guest writes settle on the same frame even without an account sync
+      // service: the durable receipt and refreshed snapshot must surface.
+      const write = writeStatus.value;
+      const settled = settleWrites();
+      return (
+        accountChanged || selectionChanged || write !== writeStatus.value || settled
+      );
     }
     const records = model.value;
     const linked = links.value;
     const read = readStatus.value;
     const link = linkStatus.value;
     const sync = syncStatus.value;
+    const write = writeStatus.value;
     active.frame();
+    const at = now();
+    if (at >= nextLinkRefresh) {
+      nextLinkRefresh = at + 5;
+      refreshLinks();
+    }
+    const settled = settleWrites();
     return (
+      accountChanged ||
       selectionChanged ||
       records !== model.value ||
       linked !== links.value ||
       read !== readStatus.value ||
       link !== linkStatus.value ||
-      sync !== syncStatus.value
+      sync !== syncStatus.value ||
+      write !== writeStatus.value ||
+      settled
     );
   };
 }

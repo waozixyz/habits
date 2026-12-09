@@ -1,19 +1,21 @@
-import { model, commit, patch, readStatus } from "./data/client";
+import { model, commit, patch, readStatus, writeStatus } from "./data/client";
 import { starterHabits } from "./habit/starters";
 import { state } from "./state";
 
 export function initialize() {
   if (
     readStatus.value !== "ok" ||
+    (writeStatus.value !== "ok" && writeStatus.value !== "conflict") ||
     model.value.initialized ||
     model.value.habits.length
   ) {
-    return;
+    return false;
   }
   const rows = patch(),
     habits = starterHabits(state.locale.value);
   for (let i = 0; i < habits.length; i++) {
     rows.habits.push(habits[i]);
   }
-  commit(rows);
+  const previous = writeStatus.value;
+  return commit(rows) || writeStatus.value !== previous;
 }

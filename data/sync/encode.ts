@@ -96,6 +96,9 @@ export function encodeRow(
     result.coins_from = habit.coins_from;
     result.custom_coins = habit.custom_coins ? 1 : 0;
     result.coin_halves = habit.coin_halves;
+    if (habit.linked_targets !== undefined) {
+      result.linked_targets = habit.linked_targets;
+    }
   } else if (index === 2) {
     const answers = encodeAnswers((row as EntryRecord).answers);
     if (answers === undefined) {

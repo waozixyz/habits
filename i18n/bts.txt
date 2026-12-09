@@ -313,3 +313,6 @@ default_water_name|Minum bah
 default_stretching_name|Regang
 resize_habit_column|Mangubah ukuran kolom hasomalan
 diary_preview|Pratinjau
+diary_gallery|Galeri poto
+diary_gallery_insert|Masukkon sada poto
+diary_gallery_empty|Lang dong foto bani ari on.

@@ -313,3 +313,6 @@ default_water_name|জল পান করুন
 default_stretching_name|প্রসারিত
 resize_habit_column|অভ্যাস কলামের আকার পরিবর্তন করুন
 diary_preview|প্রিভিউ
+diary_gallery|ছবির গ্যালারি
+diary_gallery_insert|ছবি যোগ করুন
+diary_gallery_empty|এই দিনের কোনো ছবি নেই

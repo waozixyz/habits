@@ -46,6 +46,7 @@ export interface HabitRecord {
   sort_order: number;
   sync_mode: number;
   sync_activity: number;
+  linked_targets?: string[];
   counter_enabled: boolean;
   counter_target: number;
   weekdays: number;
@@ -169,15 +170,21 @@ export interface EntityEvent {
   at: number;
 }
 
+export type LinkView = "open" | "rounds" | "duration" | "repetitions";
+
 export interface LinkTarget {
   [field: string]: unknown;
   source: number;
+  app?: string;
   id: string;
   activity: number;
   mask: number;
   name: string;
   name_key: string;
   icon: number;
+  view?: LinkView;
+  exclusive?: boolean;
+  editable?: boolean;
 }
 
 export interface LinkDetails {
@@ -195,6 +202,7 @@ export interface LinkDetails {
 export interface LinkDay {
   [field: string]: unknown;
   source: number;
+  app?: string;
   id: string;
   activity: number;
   local_date: number;
@@ -217,6 +225,8 @@ export interface LinkEdit {
   base: string;
   id: string;
   session_id: string;
+  source?: number;
+  app?: string;
   rounds: number[];
   deleted: boolean;
 }
@@ -224,6 +234,7 @@ export interface LinkEdit {
 export interface LinkOpen {
   [field: string]: unknown;
   source: number;
+  app?: string;
   id: string;
   local_date: number;
 }

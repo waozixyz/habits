@@ -313,3 +313,6 @@ default_water_name|Су ішіңіз
 default_stretching_name|Созылу
 resize_habit_column|Әдеттегі баған өлшемін өзгерту
 diary_preview|Алдын ала көру
+diary_gallery|Фотогалерея
+diary_gallery_insert|Фотосурет енгізу
+diary_gallery_empty|Бұл күнге арналған фотосуреттер жоқ

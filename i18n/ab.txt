@@ -313,3 +313,6 @@ default_water_name|Аӡы жәтәуп
 default_stretching_name|Аиҵыхра
 resize_habit_column|Аҵас абӷьыц ашәагаа аԥсахра
 diary_preview|Актәи аҭара
+diary_gallery|Афотогалереиа
+diary_gallery_insert|Апатреҭ ҭаргылатәуп
+diary_gallery_empty|Ари амш азы афотосахьақәа ыҟаӡам.

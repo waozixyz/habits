@@ -313,3 +313,6 @@ default_water_name|Һыу эсергә
 default_stretching_name|Һуҙыу
 resize_habit_column|Ғәҙәт бағанаһының ҙурлығын үҙгәртеү
 diary_preview|Алдан қарау
+diary_gallery|Фотогалерея
+diary_gallery_insert|Фото индереү
+diary_gallery_empty|Был көнгә фотолар юҡ.

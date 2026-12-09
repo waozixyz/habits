@@ -313,3 +313,6 @@ default_water_name|Waasser drénken
 default_stretching_name|Streck
 resize_habit_column|Gréisst Gewunnecht Kolonn
 diary_preview|Virschau
+diary_gallery|Fotogalerie
+diary_gallery_insert|Foto afügen
+diary_gallery_empty|Keng Fotoe fir dësen Dag

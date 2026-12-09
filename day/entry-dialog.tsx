@@ -4,8 +4,9 @@ import { dateText, today } from "../../../../modules/time/time";
 import { state } from "../state";
 import { t } from "../locale";
 import { selected } from "../habit/selectors";
-import { entry, entryError } from "./state";
-import { saveEntry, skipEntry, removeEntry } from "./entries";
+import { writeStatus } from "../data/client";
+import { entry } from "./state";
+import { saveEntry, skipEntry, removeEntry, entryFailed } from "./entries";
 import { EntryAnswers } from "./entry-answers";
 import "./day.css";
 
@@ -41,7 +42,7 @@ export function EntryDialog() {
       <DialogBody>
         <EntryAnswers />
       </DialogBody>
-      <p role="alert" when={entryError.value}>
+      <p role="alert" when={entryFailed()}>
         {t(state.locale.value, "results_write_failed")}
       </p>
       <DialogActions>
@@ -49,6 +50,7 @@ export function EntryDialog() {
           id="entry-delete"
           className="mui-tonal mui-error"
           when={state.entryId.value !== ""}
+          disabled={writeStatus.value === "pending"}
           onClick={() => {
             removeEntry();
           }}
@@ -59,6 +61,7 @@ export function EntryDialog() {
           id="entry-skip"
           className="mui-tonal"
           when={state.entryId.value === "" && entry.value.answers.length > 0}
+          disabled={writeStatus.value === "pending"}
           onClick={() => {
             skipEntry();
           }}
@@ -68,6 +71,7 @@ export function EntryDialog() {
         <button
           id="entry-save"
           className="mui-filled"
+          disabled={writeStatus.value === "pending"}
           onClick={() => {
             saveEntry();
           }}

@@ -313,3 +313,6 @@ default_water_name|पानी पीना
 default_stretching_name|खिंचाव करना
 resize_habit_column|आदत स्तंभ दा आकार बदलो
 diary_preview|पूर्वावलोकन
+diary_gallery|फोटो गैलरी
+diary_gallery_insert|इक फोटो डालें
+diary_gallery_empty|इस दिन लेई कोई फोटो नेईं ऐ।

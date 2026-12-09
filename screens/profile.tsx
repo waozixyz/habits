@@ -1,14 +1,9 @@
 import { ProfileScreen } from "../../entity/screens/profile";
-import { accountsAvailable, refreshAccount } from "../../entity/account/state";
-import { refreshProfile } from "../../entity/profile/state";
+import { refreshAccount } from "../../entity/account/state";
 import { state } from "../state";
 
 export function openProfile() {
-  if (accountsAvailable.value) {
-    refreshAccount();
-  } else {
-    refreshProfile();
-  }
+  refreshAccount();
   state.screen.value = "profile";
 }
 

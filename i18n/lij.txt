@@ -313,3 +313,6 @@ default_water_name|Beive l'ægua .
 default_stretching_name|Stiâ
 resize_habit_column|Redimenscionâ a colònna de abitudini
 diary_preview|Anteprimma
+diary_gallery|Galleria de fòto
+diary_gallery_insert|Inserî unna fòto
+diary_gallery_empty|No gh'é de fòto pe sto giorno.

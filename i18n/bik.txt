@@ -313,3 +313,6 @@ default_water_name|Mag-inom nin tubig
 default_stretching_name|Pag-unat
 resize_habit_column|Baguhon an sukol kan kolum nin ugale
 diary_preview|Hiling
+diary_gallery|Galeriya nin mga retrato
+diary_gallery_insert|Magbugtak nin retrato
+diary_gallery_empty|Mayo nin mga retrato para sa aldaw na ini.

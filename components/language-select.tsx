@@ -1,4 +1,5 @@
 import { state, storeNumber } from "../state";
+import { writeStatus } from "../data/client";
 import { t } from "../locale";
 import {
   languageCodes,
@@ -13,6 +14,7 @@ export function LanguageSelect() {
       className="nav language-select"
       aria-label={t(state.locale.value, "language_label")}
       value={state.locale.value}
+      disabled={writeStatus.value === "pending"}
       onChange={(value) => storeNumber(state.locale, "locale", Number(value))}
     >
       {languageNames.map((name, index) => (

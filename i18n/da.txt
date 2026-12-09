@@ -313,3 +313,6 @@ default_water_name|Drik vand
 default_stretching_name|Stræk
 resize_habit_column|Ændr størrelse på vane-kolonnen
 diary_preview|Forhåndsvisning
+diary_gallery|Fotogalleri
+diary_gallery_insert|Indsæt foto
+diary_gallery_empty|Ingen fotos for denne dag

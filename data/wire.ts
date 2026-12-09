@@ -1,9 +1,11 @@
 import { parseJson } from "ziran";
 import { isObject } from "../../../../modules/json/json";
 import type { Records, Commit } from "./records";
+import { validTargetKeys } from "../links/targets";
 
 // Field order is the original v1 encoder order, used by commit receipts.
-// s = string, b = boolean, i = int32, n = integer, m = optional local minute.
+// s = string, b = boolean, i = int32, n = integer, m = optional local minute,
+// l = optional list of qualified linked target IDs.
 const schemas: Record<string, string> = {
   account: "id:s,name:s",
   event: "id:s,kind:i,habit_id:s,reward_id:s,halves:n,local_date:i,at:n",
@@ -14,7 +16,7 @@ const schemas: Record<string, string> = {
   question: "id:n,answer_type:i,text:s,goal:goal",
   answer: "id:n,answer_type:i,question:s,value:s",
   habit:
-    "schedules:[schedule,questions:[question,id:s,name:s,description:s,color_r:i,color_g:i,color_b:i,sort_order:i,sync_mode:i,sync_activity:i,counter_enabled:b,counter_target:i,weekdays:i,reminder_hour:i,deactivated:b,icon:i,difficulty:i,custom_coins:b,coin_halves:i,coins_from:i,span:b,span_goal:goal,updated_at:n,deleted_at:n",
+    "schedules:[schedule,questions:[question,id:s,name:s,description:s,color_r:i,color_g:i,color_b:i,sort_order:i,sync_mode:i,sync_activity:i,counter_enabled:b,counter_target:i,weekdays:i,reminder_hour:i,deactivated:b,icon:i,difficulty:i,custom_coins:b,coin_halves:i,coins_from:i,span:b,span_goal:goal,updated_at:n,deleted_at:n,linked_targets:l",
   day: "habit_id:s,local_date:i,completed:b,count:i,session_count:i,updated_at:n,completion_minute:m",
   entry:
     "answers:[answer,id:s,habit_id:s,local_date:i,started_at:n,ended_at:n,start_minute:m,updated_at:n,deleted_at:n",
@@ -75,6 +77,10 @@ export function validate(value: unknown, schema: string): boolean {
       }
     } else if (kind === "b") {
       if (typeof field !== "boolean") {
+        return false;
+      }
+    } else if (kind === "l") {
+      if (field !== undefined && !validTargetKeys(field)) {
         return false;
       }
     } else if (kind === "n" || kind === "i" || kind === "m") {
@@ -157,7 +163,7 @@ export function canonical(
       result[name] = rows;
     } else if (kind.length > 1) {
       result[name] = canonical(field as Record<string, unknown>, kind);
-    } else if (kind !== "m" || field !== 0) {
+    } else if ((kind !== "m" || field !== 0) && (kind !== "l" || field !== undefined)) {
       result[name] = field;
     }
     start = end + 1;

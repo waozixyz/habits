@@ -313,3 +313,6 @@ default_water_name|ផឹកទឹក។
 default_stretching_name|លាតសន្ធឹង
 resize_habit_column|ផ្លាស់ប្តូរទំហំជួរឈរទម្លាប់
 diary_preview|មើលជាមុន
+diary_gallery|វិចិត្រសាលរូបថត
+diary_gallery_insert|បញ្ចូលរូបថត
+diary_gallery_empty|មិនមានរូបថតសម្រាប់ថ្ងៃនេះទេ

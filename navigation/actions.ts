@@ -16,7 +16,7 @@ export function back(): boolean {
     dismissGuide();
   } else if (linkNotice.value) {
     linkNotice.value = false;
-  } else if (writeStatus.value !== "ok") {
+  } else if (writeStatus.value !== "ok" && writeStatus.value !== "pending") {
     writeStatus.value = "ok";
   } else if (state.dialog.value !== "") {
     if (leavePending()) {

@@ -3,9 +3,11 @@ import type {
   LinkDay,
   LinkTarget,
   LinkEdit,
-  HabitRecord
+  HabitRecord,
+  LinkView
 } from "../data/records";
-import { practiceSource, withoutRounds, sunSalutation, roundSeconds } from "./rules";
+import { diary, withoutRounds, sunSalutation, roundSeconds } from "./rules";
+import { containsTarget, hasLinkedTargets, targetFor } from "./targets";
 import { durationText } from "../../../../modules/time/duration";
 import { clockText, localMinute } from "../../../../modules/time/time";
 import { filled } from "../../../../modules/text/format";
@@ -15,23 +17,46 @@ export function emptyLinks(): Links {
 }
 
 export function sessionMask(links: Links, value: LinkDay): number {
-  for (let i = 0; i < links.targets.length; i++) {
-    const target = links.targets[i];
-    if (target.source === value.source && target.activity === value.activity) {
-      return target.mask;
-    }
+  const target = targetFor(links, value);
+  return target === undefined ? 0 : target.mask;
+}
+
+export function sessionId(value: LinkDay): string {
+  return value.app === undefined ? value.id : value.app + "/" + value.id;
+}
+
+export function viewOf(target: LinkTarget): LinkView {
+  if (target.view !== undefined) {
+    return target.view;
   }
-  return 0;
+  return (target.mask & diary) !== 0
+    ? "open"
+    : (target.mask & sunSalutation) !== 0
+      ? "repetitions"
+      : (target.mask & withoutRounds) !== 0
+        ? "duration"
+        : "rounds";
+}
+
+export function canEditSession(links: Links, row: LinkDay, round: boolean): boolean {
+  const target = targetFor(links, row);
+  if (target === undefined || target.editable === false) {
+    return false;
+  }
+  const view = viewOf(target);
+  return round ? view === "rounds" : view !== "open";
 }
 
 export function linkedCount(links: Links, habit: HabitRecord, date: number): number {
   let count = 0;
-  if (habit.sync_activity) {
+  if (hasLinkedTargets(habit)) {
     for (let i = 0; i < links.days.length; i++) {
       const row = links.days[i];
+      const target = targetFor(links, row);
       if (
         row.local_date === date &&
-        (sessionMask(links, row) & habit.sync_activity) !== 0
+        target !== undefined &&
+        containsTarget(habit, target)
       ) {
         count++;
       }
@@ -42,10 +67,11 @@ export function linkedCount(links: Links, habit: HabitRecord, date: number): num
 
 export function linkedCounts(links: Links, habit: HabitRecord): Record<string, number> {
   const result: Record<string, number> = {};
-  if (habit.sync_activity) {
+  if (hasLinkedTargets(habit)) {
     for (let i = 0; i < links.days.length; i++) {
       const row = links.days[i];
-      if ((sessionMask(links, row) & habit.sync_activity) !== 0) {
+      const target = targetFor(links, row);
+      if (target !== undefined && containsTarget(habit, target)) {
         const key = String(row.local_date);
         result[key] = (result[key] || 0) + 1;
       }
@@ -57,21 +83,26 @@ export function linkedCounts(links: Links, habit: HabitRecord): Record<string, n
 export function daySessions(links: Links, habit: HabitRecord, date: number): LinkDay[] {
   const rows: LinkDay[] = [];
   for (let i = 0; i < links.days.length; i++) {
-    const value = links.days[i];
+    const value = links.days[i],
+      target = targetFor(links, value);
     if (
-      value.source !== practiceSource ||
       value.local_date !== date ||
-      (sessionMask(links, value) & habit.sync_activity) === 0
+      target === undefined ||
+      !containsTarget(habit, target) ||
+      viewOf(target) === "open"
     ) {
       continue;
     }
     let at = rows.length;
     rows.push(value);
+    const owner = value.app === undefined ? "" : value.app;
     while (
       at > 0 &&
-      (rows[at - 1].activity > value.activity ||
-        (rows[at - 1].activity === value.activity &&
-          rows[at - 1].started_at < value.started_at))
+      (String(rows[at - 1].app || "") > owner ||
+        (String(rows[at - 1].app || "") === owner &&
+          (rows[at - 1].activity > value.activity ||
+            (rows[at - 1].activity === value.activity &&
+              rows[at - 1].started_at < value.started_at))))
     ) {
       rows[at] = rows[at - 1];
       at--;
@@ -96,19 +127,13 @@ export function sessionText(
   value: LinkDay,
   locale: (key: string) => string
 ): { title: string; time: string; summary: string; details: string; rounds: number } {
-  const mask = sessionMask(links, value);
-  let title = "",
-    summary = "",
+  const target = targetFor(links, value),
+    view = target === undefined ? "rounds" : viewOf(target),
+    title = target === undefined ? "" : linkLabel(target, locale);
+  let summary = "",
     details = "",
     rounds = value.rounds.length;
-  for (let i = 0; i < links.targets.length; i++) {
-    const target = links.targets[i];
-    if (target.source === value.source && target.activity === value.activity) {
-      title = linkLabel(target, locale);
-      break;
-    }
-  }
-  if (mask & sunSalutation) {
+  if (view === "repetitions") {
     const repetitions =
       value.details.repetitions > 0
         ? value.details.repetitions
@@ -127,7 +152,7 @@ export function sessionText(
         " → " +
         filled(locale("sun_salutation_seconds_per_breath"), value.details.end_seconds);
     }
-  } else if (mask & withoutRounds) {
+  } else if (view === "duration") {
     let duration = value.details.duration_seconds;
     if (duration <= 0) {
       for (let i = 0; i < value.rounds.length; i++) {
@@ -138,11 +163,11 @@ export function sessionText(
   } else {
     summary = filled(locale("results_rounds"), rounds);
   }
-  if (!(mask & sunSalutation) && value.details.title) {
+  if (view !== "repetitions" && value.details.title) {
     const text = locale(value.details.item);
     details = text && text !== value.details.item ? text : value.details.title;
   }
-  if (mask & withoutRounds) {
+  if (view !== "rounds") {
     rounds = 0;
   }
   return {
@@ -164,11 +189,9 @@ export function sessionChange(
 ): LinkEdit | undefined {
   if (
     value.rounds.length > 256 ||
+    !canEditSession(links, value, action !== "delete-session") ||
     (action !== "delete-session" &&
-      (round < 0 ||
-        round >= value.rounds.length ||
-        Math.floor(round) !== round ||
-        (sessionMask(links, value) & withoutRounds) !== 0))
+      (round < 0 || round >= value.rounds.length || Math.floor(round) !== round))
   ) {
     return undefined;
   }
@@ -193,6 +216,8 @@ export function sessionChange(
     base: links.revision,
     id,
     session_id: value.id,
+    source: value.source,
+    app: value.app,
     rounds,
     deleted:
       action === "delete-session" || (action === "delete-round" && rounds.length === 0)

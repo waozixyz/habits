@@ -1,6 +1,7 @@
 import { state } from "../state";
 import { t } from "../locale";
 import { selected } from "../habit/selectors";
+import { writeStatus } from "../data/client";
 import { spanRole } from "../habit/questions";
 import { spanText } from "../statistics/values";
 import { clockText, localMinute } from "../../../../modules/time/time";
@@ -72,6 +73,7 @@ export function EntryList() {
               id={`finish-entry-${row.id}`}
               className="nav"
               when={selected().span && row.ended_at === 0}
+              disabled={writeStatus.value === "pending"}
               onClick={() => {
                 finishEntry(row.id);
               }}
@@ -81,6 +83,7 @@ export function EntryList() {
             <button
               id={`delete-entry-${row.id}`}
               className="nav"
+              disabled={writeStatus.value === "pending"}
               onClick={() => {
                 deleteEntry(row.id);
               }}

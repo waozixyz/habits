@@ -2,7 +2,10 @@ import { copyObject } from "../../../../../modules/json/json";
 import { createInbox } from "../../../../../modules/sync/inbox";
 import type { Page } from "../../../../../modules/sync/inbox";
 import { acknowledge } from "../../../../../modules/sync/outbox";
-import type { DocumentStorage } from "../../../../../modules/storage/documents";
+import type {
+  DocumentStorage,
+  DocumentWrite
+} from "../../../../../modules/storage/documents";
 import { now, today } from "../../../../../modules/time/time";
 import { load, documentName } from "../document";
 import type { Status } from "../endpoints";
@@ -22,7 +25,7 @@ export interface Request {
 export interface Exchange {
   request: () => Request;
   stage: (cursor: string, page: Page) => Status;
-  finish: () => Status;
+  finish: () => Status | "pending";
 }
 
 export function createExchange(
@@ -53,6 +56,9 @@ export function createExchange(
   }
   let first = true,
     finished = false;
+  // The finished document write. It is accepted once and polled until the
+  // server version is durable; only then does the exchange count as done.
+  let pendingWrite: DocumentWrite | undefined;
   function request(): Request {
     const progress = inbox.progress(),
       writes: Upload[] = [];
@@ -83,9 +89,25 @@ export function createExchange(
     first = false;
     return "ok";
   }
-  function finish(): Status {
+  function finish(): Status | "pending" {
     if (finished) {
       return "ok";
+    }
+    if (pendingWrite !== undefined) {
+      if (pendingWrite.done()) {
+        pendingWrite = undefined;
+        finished = true;
+        return "ok";
+      }
+      if (pendingWrite.failed()) {
+        pendingWrite = undefined;
+        return "failed";
+      }
+      if (pendingWrite.conflict()) {
+        pendingWrite = undefined;
+        return "conflict";
+      }
+      return "pending";
     }
     const progress = inbox.progress();
     if (!progress.complete) {
@@ -119,11 +141,25 @@ export function createExchange(
     next.outbox = applied.outbox;
     next.syncCopies = applied.copies;
     next.serverVersion = progress.version;
-    if (!storage.write(documentName, JSON.stringify(next))) {
+    if (current.expected === undefined) {
       return "failed";
     }
-    finished = true;
-    return "ok";
+    const write = storage.writeIf(documentName, JSON.stringify(next), current.expected);
+    if (write === undefined) {
+      return "failed";
+    }
+    if (write.done()) {
+      finished = true;
+      return "ok";
+    }
+    if (write.failed()) {
+      return "failed";
+    }
+    if (write.conflict()) {
+      return "conflict";
+    }
+    pendingWrite = write;
+    return "pending";
   }
   return { status: "ok", exchange: { request, stage, finish } };
 }

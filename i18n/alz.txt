@@ -313,3 +313,6 @@ default_water_name|Madh pii
 default_stretching_name|Medu
 resize_habit_column|Lok dit pa dul pa kura
 diary_preview|Lero
+diary_gallery|Kabedo mi nyuthu cal
+diary_gallery_insert|Keth cal
+diary_gallery_empty|Cal moko epe pi nindu eni.

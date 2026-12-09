@@ -313,3 +313,6 @@ default_water_name|Aw bɛ ji min
 default_stretching_name|Kɔrɔbɔli
 resize_habit_column|Degunw kulu
 diary_preview|Ka ɲɛ ye
+diary_gallery|Fotow lajɛyɔrɔ
+diary_gallery_insert|Aw bɛ foto dɔ don a kɔnɔ
+diary_gallery_empty|Foto si tɛ yen nin don in na.

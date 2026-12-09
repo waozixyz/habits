@@ -313,3 +313,6 @@ default_water_name|Bevi l'acqua
 default_stretching_name|Stretch
 resize_habit_column|Resize colonna abitudine
 diary_preview|Anteprima
+diary_gallery|Galleria di foto
+diary_gallery_insert|Inserite una foto
+diary_gallery_empty|Ùn ci sò micca ritratti per questu ghjornu.

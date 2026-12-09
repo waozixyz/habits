@@ -313,3 +313,6 @@ default_water_name|Шыв ӗҫмелле
 default_stretching_name|Тӑсӑласси
 resize_habit_column|Йӑла колонкин калӑпӑшне улӑштармалла
 diary_preview|Малтан курни
+diary_gallery|Сӑнӳкерчӗксен галерейи
+diary_gallery_insert|Сӑнӳкерчӗк ларт
+diary_gallery_empty|Ҫак кун валли сӑнӳкерчӗксем ҫук.

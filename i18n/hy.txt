@@ -313,3 +313,6 @@ default_water_name|Ջուր խմել
 default_stretching_name|Ձգվել
 resize_habit_column|Չափափոխել սովորության սյունակը
 diary_preview|Նախադիտում
+diary_gallery|Լուսանկարների պատկերասրահ
+diary_gallery_insert|Տեղադրել լուսանկար
+diary_gallery_empty|Այս օրվա համար լուսանկարներ չկան

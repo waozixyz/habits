@@ -3,17 +3,47 @@ import { Dialog } from "../../../../modules/ui/dialog";
 import { state } from "../state";
 import { t } from "../locale";
 import { editor } from "./state";
-import { practices, diary, selectPractice } from "../links/rules";
+import { links } from "../links/client";
+import { linkLabel } from "../links/sessions";
+import {
+  containsTarget,
+  hasLinkedTargets,
+  hasUnresolvedTargets,
+  targetKey,
+  toggleTarget
+} from "../links/targets";
+import type { LinkTarget } from "../data/records";
 import "../links/sessions.css";
 
 function selectedPractices(): string {
   let text = "";
-  for (let i = 0; i < practices.length; i++) {
-    if ((editor.draft.value.sync_activity & practices[i].mask) !== 0) {
-      text += (text ? ", " : "") + t(state.locale.value, practices[i].key);
+  const targets = links.value.targets;
+  for (let i = 0; i < targets.length; i++) {
+    if (containsTarget(editor.draft.value, targets[i])) {
+      text += (text ? ", " : "") + label(targets[i]);
     }
   }
   return text;
+}
+
+function label(target: LinkTarget): string {
+  return linkLabel(target, (key) => t(state.locale.value, key));
+}
+
+function blocks(target: LinkTarget): boolean {
+  if (target.exclusive === true) {
+    return false;
+  }
+  const targets = links.value.targets;
+  for (let i = 0; i < targets.length; i++) {
+    if (
+      targets[i].exclusive === true &&
+      containsTarget(editor.draft.value, targets[i])
+    ) {
+      return true;
+    }
+  }
+  return false;
 }
 
 export function LinkedPractices() {
@@ -23,13 +53,15 @@ export function LinkedPractices() {
       <button
         id="choose-practices"
         className="mui-outlined"
+        disabled={
+          links.value.targets.length === 0 && !hasLinkedTargets(editor.draft.value)
+        }
         onClick={() => {
           state.dialog.value = "practices";
         }}
       >
         {selectedPractices() || t(state.locale.value, "linked_practices_title")}
       </button>
-      <p className="entry-muted">{t(state.locale.value, "link_practices_hint")}</p>
     </section>
   );
 }
@@ -46,27 +78,38 @@ export function PracticePicker() {
       }}
     >
       <h2>{t(state.locale.value, "linked_practices_title")}</h2>
-      {practices.map((practice) => (
-        <label className="practice-choice" key={practice.key}>
+      <p
+        className="entry-muted"
+        when={hasUnresolvedTargets(editor.draft.value, links.value.targets)}
+      >
+        {t(state.locale.value, "links_unavailable")}
+      </p>
+      {links.value.targets.map((target) => (
+        <label className="practice-choice" key={targetKey(target) || target.id}>
           <input
-            id={`practice-${practice.mask}`}
+            id={`practice-${targetKey(target) || target.id}`}
             type="checkbox"
-            checked={(editor.draft.value.sync_activity & practice.mask) !== 0}
-            disabled={
-              practice.mask !== diary &&
-              (editor.draft.value.sync_activity & diary) !== 0
-            }
+            checked={containsTarget(editor.draft.value, target)}
+            disabled={blocks(target)}
             onChange={(checked) => {
-              editor.draft.value.sync_activity = selectPractice(
-                editor.draft.value.sync_activity,
-                practice.mask,
-                checked
-              );
+              toggleTarget(editor.draft.value, target, checked);
             }}
           />
-          <span>{t(state.locale.value, practice.key)}</span>
+          <span>{label(target)}</span>
         </label>
       ))}
+      <button
+        when={hasUnresolvedTargets(editor.draft.value, links.value.targets)}
+        className="mui-text"
+        onClick={() => {
+          editor.draft.value.sync_activity = 0;
+          if (editor.draft.value.linked_targets !== undefined) {
+            editor.draft.value.linked_targets = [];
+          }
+        }}
+      >
+        {t(state.locale.value, "clear_button")}
+      </button>
       <button
         id="practices-done"
         className="mui-filled"

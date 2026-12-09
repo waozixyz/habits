@@ -313,3 +313,6 @@ default_water_name|Trink waser .
 default_stretching_name|Xtreek
 resize_habit_column|Kewoonheet kolone ënere
 diary_preview|Furschaau
+diary_gallery|Fotogalerii
+diary_gallery_insert|Tuu een foto in richte
+diary_gallery_empty|Es kept khee fotos fer tiise taach.

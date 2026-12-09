@@ -313,3 +313,6 @@ default_water_name|Pít vodu
 default_stretching_name|Protahovat se
 resize_habit_column|Změnit šířku sloupce návyků
 diary_preview|Náhled
+diary_gallery|Galerie
+diary_gallery_insert|Vložit fotku
+diary_gallery_empty|Pro tento den nejsou žádné fotky

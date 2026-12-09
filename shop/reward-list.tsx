@@ -1,4 +1,5 @@
 import { state } from "../state";
+import { writeStatus } from "../data/client";
 import { t } from "../locale";
 import { VirtualList } from "../../../../modules/ui/virtual-list";
 import { rewards, balance, borrowLimit } from "./actions";
@@ -38,7 +39,10 @@ export function RewardList() {
                 <button
                   id={`buy-reward-${rewards()[index].id}`}
                   className="shop-action"
-                  disabled={rewards()[index].price * 2 > balance() + borrowLimit() * 2}
+                  disabled={
+                    writeStatus.value === "pending" ||
+                    rewards()[index].price * 2 > balance() + borrowLimit() * 2
+                  }
                   onClick={() => {
                     state.rewardId.value = rewards()[index].id;
                     state.dialog.value = "buy";

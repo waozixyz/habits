@@ -1,6 +1,9 @@
 import { parseJson } from "ziran";
 import { copyObject, isObject } from "../../../../modules/json/json";
-import type { DocumentStorage } from "../../../../modules/storage/documents";
+import type {
+  DocumentStorage,
+  DocumentVersion
+} from "../../../../modules/storage/documents";
 import { decodeRecords, emptyRecords, validate } from "./wire";
 import type { Records } from "./records";
 import type { Status } from "./endpoints";
@@ -18,6 +21,7 @@ export interface Snapshot {
   status: Status;
   records: Records;
   document: Document;
+  expected?: DocumentVersion;
 }
 
 export function load(
@@ -30,7 +34,12 @@ export function load(
     return { status: "unavailable", records: emptyRecords(""), document: empty };
   }
   if (contents.missing) {
-    return { status: "ok", records: emptyRecords("local-0"), document: empty };
+    return {
+      status: "ok",
+      records: emptyRecords("local-0"),
+      document: empty,
+      expected: { missing: true }
+    };
   }
   const parsed = parseJson(contents.text);
   if (
@@ -47,7 +56,8 @@ export function load(
   return {
     status: records.ok ? "ok" : "failed",
     records: records.records,
-    document: parsed.value as Document
+    document: parsed.value as Document,
+    expected: { text: contents.text }
   };
 }
 

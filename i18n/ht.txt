@@ -313,3 +313,6 @@ default_water_name|Bwè dlo
 default_stretching_name|Detire
 resize_habit_column|Redimensionner kolòn abitid
 diary_preview|Apèsi
+diary_gallery|Galri foto
+diary_gallery_insert|Mete yon foto
+diary_gallery_empty|Pa gen foto pou jou sa a

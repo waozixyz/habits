@@ -313,3 +313,6 @@ default_water_name|পানী খাব লাগে
 default_stretching_name|টানিব
 resize_habit_column|অভ্যাসৰ স্তম্ভৰ আকাৰ সলনি কৰক
 diary_preview|পূৰ্বদৰ্শন
+diary_gallery|ফটো গেলেৰী
+diary_gallery_insert|ফটো এখন সন্নিবিষ্ট কৰক
+diary_gallery_empty|আজিৰ দিনটোৰ বাবে কোনো ফটো নাই।
