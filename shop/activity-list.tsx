@@ -1,3 +1,4 @@
+import { CoinAmount } from "../components/coin-amount";
 import { state } from "../state";
 import { t } from "../locale";
 import { model } from "../data/client";
@@ -39,9 +40,10 @@ export function ActivityList() {
                 : dateText(row.date)}
             </p>
           </div>
-          <p color={row.halves < 0 ? "#0b0b0b" : "#00864b"}>
-            ◎ {activityAmount(row.halves)}
-          </p>
+          <CoinAmount
+            amount={() => activityAmount(row.halves)}
+            className={row.halves < 0 ? "spent" : "earned"}
+          />
         </div>
       ))}
     </section>

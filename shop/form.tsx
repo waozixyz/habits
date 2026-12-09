@@ -1,3 +1,4 @@
+import { Coin } from "../../../../modules/icons/coin";
 import { state } from "../state";
 import { writeStatus } from "../data/client";
 import { t } from "../locale";
@@ -115,7 +116,7 @@ export function RewardForm() {
         >
           +
         </button>
-        <p>◎</p>
+        <Coin size={18} className="coin-symbol" />
         <div className="sp" />
       </div>
       <button

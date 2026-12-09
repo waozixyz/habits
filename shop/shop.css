@@ -88,10 +88,6 @@
   font-size: var(--mui-font-28);
   font-weight: 700;
 }
-.shop-screen .shop-coin {
-  font-size: var(--mui-font-48);
-  color: var(--mui-warning-main);
-}
 .shop-screen .shop-muted {
   color: var(--muted);
   font-size: var(--mui-font-12);

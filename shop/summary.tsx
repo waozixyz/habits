@@ -1,3 +1,4 @@
+import { Coin } from "../../../../modules/icons/coin";
 import { state } from "../state";
 import { writeStatus } from "../data/client";
 import { t } from "../locale";
@@ -10,7 +11,7 @@ export function ShopSummary() {
   return (
     <div>
       <div className="shop-card shop-balance-card">
-        <p className="shop-coin">◎</p>
+        <Coin size={48} className="coin-symbol" />
         <div>
           <p className="shop-balance-number">{balance() / 2}</p>
           <p className="shop-muted">{t(state.locale.value, "shop_balance_label")}</p>
@@ -59,7 +60,7 @@ export function ShopSummary() {
           >
             +
           </button>
-          <p>◎</p>
+          <Coin size={18} className="coin-symbol" />
         </div>
       </div>
     </div>

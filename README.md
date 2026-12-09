@@ -120,6 +120,12 @@ form when returning to the shop. Reward lists and per-reward statistics use the
 shared virtual list; both pickers use the shared numbered grid. Name limits use
 UTF-8 bytes, preserving the original 63-byte capacity in every locale.
 
+Balances, prices and wallet activity use the portable `Coin` SVG from Ziran's
+generic `icons` module. The Habits `CoinAmount` component pairs that artwork
+with the amount; coin color follows the shared theme. Native Linux and browser
+checks cover cancelling and confirming a purchase, durable wallet readback and
+light/dark rendering. Android verification of this artwork remains pending.
+
 The five original reward bitmaps are stored as PNGs with identical decoded pixels. `energy-drink.svg` preserves
 the original stroked path; its 64-pixel PNG is a source asset for the existing
 image host. Desktop vector charts use the optional Ziran Cairo painter; Android uses Canvas. Purchase confirmation

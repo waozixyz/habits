@@ -1,3 +1,4 @@
+import { CoinAmount } from "./components/coin-amount";
 import "../../../modules/mui";
 import "./app.css";
 import { systemTheme } from "../../../modules/mui/system";
@@ -93,7 +94,7 @@ export function App(props: { frame?: () => boolean; children?: unknown }) {
         <h1 className="title">{t(state.locale.value, "overview_title")}</h1>
         <div className="sp" />
         <LanguageSelect />
-        <p className="coins">◎ {balance() / 2}</p>
+        <CoinAmount className="coins" amount={() => balance() / 2} />
       </div>
       <nav
         className="dowrow"

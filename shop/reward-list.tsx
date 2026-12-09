@@ -1,3 +1,4 @@
+import { CoinAmount } from "../components/coin-amount";
 import { state } from "../state";
 import { writeStatus } from "../data/client";
 import { t } from "../locale";
@@ -35,7 +36,7 @@ export function RewardList() {
                 <p>{rewards()[index].name}</p>
               </button>
               <div className="reward-price">
-                <p>◎ {rewards()[index].price}</p>
+                <CoinAmount amount={() => rewards()[index].price} />
                 <button
                   id={`buy-reward-${rewards()[index].id}`}
                   className="shop-action"

@@ -1,3 +1,4 @@
+import { CoinAmount } from "../components/coin-amount";
 import { state } from "../state";
 import { t } from "../locale";
 import { balance } from "../shop/actions";
@@ -51,7 +52,7 @@ export function Summary() {
           aria-label={t(state.locale.value, "shop_button")}
           onClick={openShop}
         >
-          ◎ {balance() / 2}
+          <CoinAmount amount={() => balance() / 2} />
           <span when={viewport().width >= 360}>
             {" "}
             {t(state.locale.value, "shop_button")}

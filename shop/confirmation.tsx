@@ -1,3 +1,4 @@
+import { CoinAmount } from "../components/coin-amount";
 import { state } from "../state";
 import { writeStatus } from "../data/client";
 import { t } from "../locale";
@@ -32,7 +33,7 @@ export function BuyConfirmation() {
         <RewardIcon id={() => selected()!.icon} />
         <p>{selected()!.name}</p>
       </div>
-      <p>◎ {selected()!.price}</p>
+      <CoinAmount amount={() => selected()!.price} />
       <p className="shop-muted">
         {substitute(
           t(state.locale.value, "shop_buy_left"),
