@@ -297,6 +297,12 @@ Counter buttons disable while a write is pending and at their count limits.
 Write failures appear inside the counter dialog so the same change can be
 retried. The dialog hides when its habit or record store becomes unavailable.
 
+The habit editor applies its form fields to the current saved record. A save
+preserves concurrent pause/order metadata, the coin start date and dated
+schedule history; change history describes the record actually replaced.
+Missing or deleted edits cannot open a blank new habit or restore a tombstone.
+Record composition lives in `editor/record.ts`, independently of the UI.
+
 `app.tsx` opens standalone records for the selected Entity account or guest.
 Import `embedded.tsx` to use Habits with another application’s records provider.
 

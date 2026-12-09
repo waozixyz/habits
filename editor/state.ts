@@ -31,6 +31,7 @@ import { goalFields, goalNumber, validGoal } from "./goals";
 import type { GoalFields } from "./goals";
 import { overview } from "../navigation/overview";
 import { hasLinkedTargets } from "../links/targets";
+import { applyHabitDraft } from "./record";
 
 let draftOwner = -1,
   draftGeneration = 0;
@@ -79,12 +80,16 @@ export function canAddHabit(): boolean {
 }
 
 export function editHabit(id: string) {
-  if (id === "" && !canAddHabit()) {
+  const existing = findHabit(id);
+  if (
+    readStatus.value !== "ok" ||
+    (id !== "" && !existing) ||
+    (id === "" && !canAddHabit())
+  ) {
     return;
   }
   draftOwner = recordOwner.value;
   draftGeneration++;
-  const existing = findHabit(id);
   const draft = existing
     ? (JSON.parse(JSON.stringify(existing)) as HabitRecord)
     : newHabit(newId("habit"), "", habits().length);
@@ -355,8 +360,13 @@ export function save(onClose?: () => void): boolean {
     return false;
   }
   const snapshot = draftText(),
-    generation = draftGeneration;
-  const value = JSON.parse(JSON.stringify(editor.draft.value)) as HabitRecord;
+    generation = draftGeneration,
+    before = editor.before.value ? findHabit(editor.draft.value.id) : undefined;
+  if (readStatus.value !== "ok" || (editor.before.value !== "" && !before)) {
+    editor.error.value = "results_write_failed";
+    return false;
+  }
+  const value = applyHabitDraft(editor.draft.value, before);
   value.name = trim(value.name);
   if (!value.name.length) {
     editor.error.value = "name_required";
@@ -440,9 +450,6 @@ export function save(onClose?: () => void): boolean {
   const rows = patch(),
     at = now();
   value.updated_at = at;
-  const before = editor.before.value
-    ? (JSON.parse(editor.before.value) as HabitRecord)
-    : undefined;
   rows.changes = changesBetween(before, value, at, () => newId("change"));
   rows.habits.push(value);
   editor.error.value = "";
