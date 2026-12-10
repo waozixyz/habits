@@ -2,10 +2,18 @@ import { parseJson } from "ziran";
 import { isObject } from "ziran/json/json";
 import type { AccountScope } from "ziran/storage/accounts";
 import { linkEndpoints, validLinkName } from "./contracts";
+import { linkCapability, linkVersion } from "./providers";
+import {
+  decodeLinkRead as readLink,
+  decodeLinkReceipt as readReceipt,
+  encodeLinkEdit as writeEdit,
+  encodeLinkOpen as writeOpen
+} from "./wire";
 import type {
   LinkEdit,
   LinkOpen,
   LinkProvider,
+  LinkRead,
   LinkReceipt,
   LinkResult
 } from "./contracts";
@@ -17,9 +25,31 @@ export type {
   LinkProvider,
   LinkRead,
   LinkReceipt,
+  LinkResult,
+  LinkStore,
   LinkTarget,
+  Links,
   LinkView
 } from "./contracts";
+
+export const installedLinksContract = { name: linkCapability, version: linkVersion };
+export const installedLinksEndpoints = linkEndpoints;
+
+export function decodeLinkRead(reply: string | undefined): LinkRead {
+  return readLink(reply);
+}
+
+export function decodeLinkReceipt(reply: string | undefined): LinkReceipt {
+  return readReceipt(reply);
+}
+
+export function encodeLinkEdit(edit: LinkEdit): string | undefined {
+  return writeEdit(edit);
+}
+
+export function encodeLinkOpen(link: LinkOpen): string | undefined {
+  return writeOpen(link);
+}
 
 export interface LinkServiceSession {
   scope: AccountScope;
