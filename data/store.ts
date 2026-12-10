@@ -8,6 +8,12 @@ import { encodeCommit, validate } from "./wire";
 import type { Records, Commit } from "./records";
 import type { Status } from "./endpoints";
 
+interface Receipt {
+  status: Status;
+  revision: string;
+  write?: DocumentWrite;
+}
+
 export function createStore(
   storage: DocumentStorage,
   prepare?: (
@@ -17,25 +23,37 @@ export function createStore(
   ) => Prepared | undefined,
   valid?: (document: Document) => boolean
 ) {
+  const owned = prepare === undefined;
+  let last: Snapshot | undefined;
+  let written = false;
+  function current(): Snapshot {
+    const snapshot = load(storage, valid);
+    last = snapshot.status === "ok" ? snapshot : undefined;
+    return snapshot;
+  }
   function read(): { status: Status; records: Records } {
-    const result = load(storage, valid);
+    if (written && last !== undefined) {
+      written = false;
+      return { status: "ok", records: last.records };
+    }
+    written = false;
+    const result = current();
     return { status: result.status, records: result.records };
   }
-  function commit(change: Commit): {
-    status: Status;
-    revision: string;
-    write?: DocumentWrite;
-  } {
-    if (!change.id || !change.base || !validate(change.records, "rows")) {
-      return { status: "invalid", revision: "" };
-    }
-    const revision = sha256(encodeCommit(change)),
-      before = load(storage, valid);
+  function attempt(
+    change: Commit,
+    revision: string,
+    before: Snapshot,
+    guess: boolean
+  ): Receipt | undefined {
     if (before.status !== "ok") {
-      return { status: before.status, revision: "" };
+      return guess ? undefined : { status: before.status, revision: "" };
     }
     const previous = before.document.receipts[change.id];
     if (previous !== undefined) {
+      if (guess) {
+        return undefined;
+      }
       if (typeof previous !== "string") {
         return { status: "failed", revision: "" };
       }
@@ -47,13 +65,16 @@ export function createStore(
     if (isObject(legacy)) {
       const receipt = legacy["$" + change.id];
       if (isObject(receipt) && typeof receipt.revision === "string") {
+        if (guess) {
+          return undefined;
+        }
         return receipt.request === revision
           ? { status: "ok", revision: receipt.revision }
           : { status: "conflict", revision: "" };
       }
     }
     if (before.records.revision !== change.base) {
-      return { status: "conflict", revision: "" };
+      return guess ? undefined : { status: "conflict", revision: "" };
     }
     const next =
       prepare === undefined
@@ -65,25 +86,51 @@ export function createStore(
           )
         : prepare(before, change, revision);
     if (next === undefined) {
-      return { status: "invalid", revision: "" };
+      return guess ? undefined : { status: "invalid", revision: "" };
     }
     if (before.expected === undefined) {
-      return { status: "failed", revision: "" };
+      return guess ? undefined : { status: "failed", revision: "" };
     }
     const text = JSON.stringify(next.document),
       write = storage.writeIf(documentName, text, before.expected);
     if (write === undefined || write.failed()) {
+      last = undefined;
       return { status: "failed", revision: "" };
     }
     if (write.conflict()) {
-      return { status: "conflict", revision: "" };
+      last = undefined;
+      return guess ? undefined : { status: "conflict", revision: "" };
     }
     if (valid === undefined || valid(next.document)) {
       keep(text, valid, next.records, next.document);
+      last = {
+        status: "ok",
+        records: next.records,
+        document: next.document,
+        expected: { text }
+      };
+    } else {
+      last = undefined;
     }
-    return write.done()
-      ? { status: "ok", revision }
-      : { status: "ok", revision, write };
+    if (write.done()) {
+      written = owned && last !== undefined;
+      return { status: "ok", revision };
+    }
+    return { status: "ok", revision, write };
+  }
+  function commit(change: Commit): Receipt {
+    if (!change.id || !change.base || !validate(change.records, "rows")) {
+      return { status: "invalid", revision: "" };
+    }
+    const revision = sha256(encodeCommit(change));
+    written = false;
+    if (owned && last !== undefined) {
+      const guessed = attempt(change, revision, last, true);
+      if (guessed !== undefined) {
+        return guessed;
+      }
+    }
+    return attempt(change, revision, current(), false)!;
   }
   return { read, commit };
 }
