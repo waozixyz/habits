@@ -9,7 +9,11 @@ export function dayView(
   const floor = Math.max(linked, row ? row.session_count : 0),
     recorded = !!row && row.completed;
   const avoidance = !!habit && habit.counter_enabled && habit.counter_target === 0;
-  const count = Math.max(row ? row.count : 0, floor, recorded && !avoidance ? 1 : 0);
+  const savedCount = row ? row.count : 0;
+  const count = Math.max(
+    recorded && savedCount === 0 && !avoidance ? 1 : savedCount,
+    floor
+  );
   return {
     count,
     floor,
