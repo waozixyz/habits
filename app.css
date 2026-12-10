@@ -58,6 +58,7 @@
   font-size: inherit;
 }
 .coin-symbol {
+  flex-shrink: 0;
   color: var(--mui-warning-dark);
 }
 .coin-amount.earned {
@@ -217,17 +218,22 @@ textarea.field {
   font-size: var(--mui-font-13);
   overflow-wrap: anywhere;
 }
-.shop-balance {
+.habits button.coin-count,
+.habits button.coin-count:enabled:hover,
+.habits button.coin-count:enabled:active {
+  appearance: none;
   display: flex;
   align-items: center;
-  gap: 4px;
   min-width: 0;
   height: 44px;
   padding: 0 8px;
-  font-size: var(--mui-font-13);
-  background: var(--bg);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   color: var(--fg);
-  border: 0px solid #000000;
+  font-size: var(--mui-font-16);
+  font-weight: 600;
 }
 .progress-track {
   width: 44%;
@@ -359,10 +365,6 @@ textarea.field {
   align-items: center;
   gap: 4px;
   margin: 2px 0 0;
-}
-.detail-actions .habit-detail-action {
-  min-width: 0;
-  padding: 0 8px;
 }
 .habit-detail-icon {
   display: flex;
@@ -650,6 +652,20 @@ textarea.field {
 .inactive-row {
   touch-action: none;
   user-select: none;
+}
+.habits button.habit-name,
+.habits button.inactive-row,
+.habits button.column-resize {
+  appearance: none;
+}
+.habits button.profile-button,
+.habits button.profile-button:enabled:hover,
+.habits button.profile-button:enabled:active {
+  appearance: none;
+  padding: 2px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 .habit-drop-target {
   outline: 2px solid var(--mui-primary-main);

@@ -42,15 +42,11 @@ export function Summary() {
         <div className="sp" />
         <button
           id="open-shop"
-          className="shop-balance"
+          className="coin-count"
           aria-label={t(state.locale.value, "shop_button")}
           onClick={openShop}
         >
-          <CoinAmount amount={() => balance() / 2} />
-          <span when={viewport().width >= 360}>
-            {" "}
-            {t(state.locale.value, "shop_button")}
-          </span>
+          <CoinAmount amount={() => balance() / 2} size={20} />
         </button>
         <IconButton
           id="restart-guide"

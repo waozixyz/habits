@@ -36,7 +36,7 @@ semantics, the original ten languages, public host endpoints and account isolati
 
 | Area | Required behavior | Port status |
 | --- | --- | --- |
-| Navigation | Overview, history, global and per-habit statistics, shop, guide, profile | Overview, details, global/per-habit statistics, shop, automatic seven-step guide coachmarks and a language dropdown exist; guide panel taps, rounded focus, original action icons, bounded text fitting and fixed control geometry restored; local profile uses the separate Entity app; browser account creation, sign-out, node switching and encrypted recovery verified; exact theme/raster parity pending |
+| Navigation | Overview, history, global and per-habit statistics, shop, guide, profile | Overview, details, global/per-habit statistics, shop, automatic four-step guide coachmarks and a language dropdown exist; guide panel taps, rounded focus, original action icons, bounded text fitting and fixed control geometry restored; local profile uses the separate Entity app; browser account creation, sign-out, node switching and encrypted recovery verified; exact theme/raster parity pending |
 | Habit list | Calendar/weekly views, history paging, reorder, resize columns, deactivate/reactivate, planned/completed/running marks | Responsive four-to-seven-day overview, badges, expansion and conditional inactive section; saved pointer/keyboard name-column resize; monthly history calendar, daily history loading in original 31-day increments up to 36,500 days, dated schedules, recorded/running marks and pause/resume; captured mouse/pen reorder, touch hold-to-reorder and early-motion scrolling, edge autoscroll, inactive-area deactivation/reactivation and Alt+Arrow reordering |
 | Habit editor | Description, colors/icons, difficulty/custom coins, counter targets, reminders, deactivation and deletion | Modular editor, original 12-color/84-icon pickers with responsive expansion, four difficulty choices, custom rates, mutually exclusive counter/span tracking, target stepping, reminder setting and confirmed deletion; native/browser dropdowns for recurrence, month mode, answer type, goal and reminder; fixed title/actions with a scrolling form; Android alarms run while the app is closed and cover up to 16 upcoming occurrences per habit |
 | Schedules | Daily/weekly/monthly/yearly/formula/none, every-N, month days, last day, nth weekday, schedule history | Recurrence/formula module, normalization and dated history; all six modes have editor controls |
@@ -420,16 +420,15 @@ shown in a dismissible localized dialog. Host changes discard stale replies
 without changing Entity's standalone profile. Standalone Habits continues to
 open its composed Entity profile screen.
 
-`guide/` supplies the original seven-step onboarding content and anchors to the
-shared [Lumi app](../lumi/README.md). It appears for an unseen guest with active
-habits and healthy records, and can be restarted from the guide button. The
-first habit expands for history, statistics and edit steps. Closing or finishing
-persists `habits_guide_seen`; a failed write leaves the step and dismissal flags
-unchanged, with Back clearing the write error for retry. Owner changes reset the
-guide. Lumi owns progression, replay, rounded scrim and outline, panel placement,
-fitted text, panel-tap advancement, focus, keyboard controls and anchor reveal.
+`guide/` supplies a four-step onboarding (today's progress, coins and the shop,
+the day grid, and editing a habit) from the original guide content and anchors
+it to the shared [Lumi app](../lumi/README.md). It appears for an unseen guest
+with active habits and healthy records, and can be restarted from the guide
+button. The first habit expands for the edit step, and the last button reads
+Finish. Closing or finishing persists `habits_guide_seen`; a failed write leaves
+the step and dismissal flags unchanged, with Back clearing the write error for
+retry. Owner changes reset the guide. Lumi owns progression, replay, the animated
+Lumi sprite, the target outline, panel placement, panel-tap advancement, focus,
+keyboard controls and anchor reveal; nothing shades the app behind the guide.
 Material UI supplies the surfaces, rounded filled/tonal controls and focus style.
-Temporary local browser and controller checks exercise all seven steps, scrim
-transparency, translations, suppression, completion errors and owner changes.
-Long paragraphs scroll within the guide in short viewports, with the heading
-and actions visible.
+Long paragraphs scroll within the guide panel in short viewports.

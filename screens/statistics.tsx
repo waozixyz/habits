@@ -9,6 +9,7 @@ import { AnswerSummary, SpanSummary } from "../statistics/answer-summary";
 import { HourlyActivity, WeekdayPattern } from "../statistics/distributions";
 import { Changes } from "../statistics/changes";
 import { overview } from "../navigation/overview";
+import { HabitBadge } from "../list/habit-row";
 import {
   PracticeTime,
   PracticeMood,
@@ -22,11 +23,16 @@ export function Statistics() {
         <button id="statistics-back" className="action" onClick={overview}>
           {t(state.locale.value, "back_button")}
         </button>
-        <h1>
-          {statistics().habit
-            ? statistics().habit!.name
-            : t(state.locale.value, "stats_all_habits")}
-        </h1>
+        <div className="statistics-title">
+          <div when={statistics().habit !== undefined}>
+            <HabitBadge habit={() => statistics().habit!} size={40} />
+          </div>
+          <h1>
+            {statistics().habit
+              ? statistics().habit!.name
+              : t(state.locale.value, "stats_all_habits")}
+          </h1>
+        </div>
         <p className="statistics-subtitle">
           {t(state.locale.value, "statistics_title")}
         </p>

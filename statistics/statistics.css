@@ -8,6 +8,14 @@
   margin: 16px 0 4px;
   font-size: var(--mui-font-24);
 }
+.statistics-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.statistics-title h1 {
+  min-width: 0;
+}
 .statistics-subtitle {
   color: var(--muted);
   margin: 0 0 24px;

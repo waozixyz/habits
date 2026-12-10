@@ -27,9 +27,12 @@ export function HabitDetails() {
         {t(state.locale.value, "last_30_days")}: {total30(state.openId.value)}
       </p>
       <div className="row">
-        <button className="nav" onClick={() => editHabit(state.openId.value)}>
-          {t(state.locale.value, "edit_title")}
-        </button>
+        <IconButton
+          id="habit-details-edit"
+          icon={39}
+          label={() => t(state.locale.value, "edit_title")}
+          onClick={() => editHabit(state.openId.value)}
+        />
         <button
           id="toggle-habit-active"
           className="nav"

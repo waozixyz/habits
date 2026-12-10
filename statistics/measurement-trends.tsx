@@ -9,6 +9,8 @@ import {
 import { slotDate } from "./chart-data";
 import { state } from "../state";
 import { t } from "../locale";
+import { HabitBadge } from "../list/habit-row";
+import { findHabit } from "../habit/selectors";
 
 function columns(): number {
   return Math.max(1, Math.floor((statisticsWidth() - 26) / 180));
@@ -46,6 +48,10 @@ function LegendRow(props: { row: number }) {
             <p color={statistics().trends[index].color}>
               {statistics().trends[index].shown ? "☑" : "☐"}
             </p>
+            <HabitBadge
+              habit={() => findHabit(statistics().trends[index].habitId)!}
+              size={28}
+            />
             <p className="measurement-toggle-label">
               {statistics().trends[index].label}
             </p>

@@ -9,15 +9,16 @@ export function ProfileButton() {
   return (
     <button
       id="open-profile"
-      className="icon-button"
+      className="icon-button profile-button"
       aria-label={t(state.locale.value, "entity_profile")}
       title={t(state.locale.value, "entity_profile")}
       onClick={openProfile}
     >
       <ProfilePicture
         choice={() => (hosted.value ? hostPicture.value : profilePicture("habits"))}
-        size={32}
+        size={40}
         label={() => t(state.locale.value, "entity_profile")}
+        avatar={true}
       />
     </button>
   );

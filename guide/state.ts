@@ -8,7 +8,7 @@ import { habits } from "../habit/selectors";
 import { overview } from "../navigation/overview";
 
 const tour = createTour({
-  count: 7,
+  count: 4,
   scope: () => recordOwner.value,
   available: () =>
     readStatus.value === "ok" &&
@@ -74,8 +74,8 @@ export function guideAnchor(): string {
   if (step.value === 1) {
     return "open-shop";
   }
-  if (step.value === 2 || step.value === 6) {
+  if (step.value === 2) {
     return `habit-table-row-${id}`;
   }
-  return `habit-${step.value === 3 ? "history" : step.value === 4 ? "statistics" : "edit"}-${id}`;
+  return `habit-edit-${id}`;
 }

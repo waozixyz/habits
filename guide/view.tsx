@@ -16,10 +16,7 @@ const textKeys = [
   "guide_overview_progress",
   "guide_coins",
   "guide_overview_grid",
-  "guide_meditation_views",
-  "guide_meditation_statistics",
-  "guide_meditation_edit",
-  "guide_meditation_session_data"
+  "guide_meditation_edit"
 ];
 
 export function Guide() {
@@ -29,15 +26,14 @@ export function Guide() {
       open={guideVisible}
       anchor={guideAnchor}
       index={() => step.value}
-      count={7}
+      count={textKeys.length}
       text={() => t(state.locale.value, textKeys[step.value])}
-      shape={() =>
-        step.value === 1 || (step.value >= 3 && step.value <= 5) ? "pill" : "rounded"
-      }
+      shape={() => (step.value === 1 || step.value === 3 ? "pill" : "rounded")}
       labels={{
+        title: () => t(state.locale.value, "guide_title"),
         previous: () => t(state.locale.value, "back_button"),
         next: () => lumiText(state.locale.value, "next_button"),
-        finish: () => t(state.locale.value, "practice_start_button"),
+        finish: () => lumiText(state.locale.value, "finish_button"),
         close: () => t(state.locale.value, "close_button"),
         progress: (current, total) =>
           filled(t(state.locale.value, "tutorial_step_progress"), current, total)

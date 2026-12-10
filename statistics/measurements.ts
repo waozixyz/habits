@@ -10,6 +10,7 @@ import { valueText } from "./values";
 export const selectionSetting = "habit_stats_trend_selection";
 
 export interface Measurement extends LineSeries {
+  habitId: string;
   shown: boolean;
   days: number;
   mask: number;
@@ -34,6 +35,7 @@ export function beginMeasurement(
   const id = "habit_stats_series." + habit.id + "." + kind + "." + String(identity);
   return {
     id,
+    habitId: habit.id,
     label: habit.name + (title.length ? " · " + title : ""),
     color: rgb(habit.color_r, habit.color_g, habit.color_b),
     points: [],

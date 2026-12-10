@@ -98,7 +98,8 @@ export function App(props: { frame?: () => boolean; children?: unknown }) {
         when={
           state.screen.value !== "overview" &&
           state.screen.value !== "statistics" &&
-          state.screen.value !== "editor"
+          state.screen.value !== "editor" &&
+          state.screen.value !== "profile"
         }
       >
         <h1 className="title">{t(state.locale.value, "overview_title")}</h1>
@@ -111,7 +112,8 @@ export function App(props: { frame?: () => boolean; children?: unknown }) {
         when={
           state.screen.value !== "editor" &&
           state.screen.value !== "overview" &&
-          state.screen.value !== "statistics"
+          state.screen.value !== "statistics" &&
+          state.screen.value !== "profile"
         }
       >
         <button

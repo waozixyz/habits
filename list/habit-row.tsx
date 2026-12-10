@@ -137,20 +137,20 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
           {t(state.locale.value, "last_30_days")}: {total30(props.habit().id)}
         </p>
         <div className="detail-actions">
-          <button
+          <IconButton
             id={`habit-history-${props.habit().id}`}
-            className="mui-text habit-detail-action"
+            className="mui-icon-button habit-detail-icon"
+            icon={5}
+            label={() => t(state.locale.value, "focus_calendar")}
             onClick={() => openHistory(props.habit().id)}
-          >
-            {t(state.locale.value, "focus_calendar")}
-          </button>
-          <button
+          />
+          <IconButton
             id={`habit-edit-${props.habit().id}`}
-            className="mui-text habit-detail-action"
+            className="mui-icon-button habit-detail-icon"
+            icon={39}
+            label={() => t(state.locale.value, "edit_title")}
             onClick={() => editHabit(props.habit().id)}
-          >
-            {t(state.locale.value, "edit_title")}
-          </button>
+          />
           <IconButton
             id={`habit-statistics-${props.habit().id}`}
             className="mui-icon-button habit-detail-icon"
