@@ -32,6 +32,11 @@ import type { GoalFields } from "./goals";
 import { overview } from "../navigation/overview";
 import { hasLinkedTargets } from "../links/targets";
 import { applyHabitDraft } from "./record";
+import {
+  allocateQuestionId,
+  reserveQuestions,
+  storedQuestionIds
+} from "./question-ids";
 
 let draftOwner = -1,
   draftGeneration = 0;
@@ -144,18 +149,31 @@ export function setQuestionText(question: Question, value: string) {
   question.text = editText(question.text, value, 95);
 }
 
+function questionScope(habitId: string): string {
+  return String(recordOwner.value) + ":" + habitId;
+}
+
+function originalQuestions(): Question[] {
+  return editor.before.value
+    ? (JSON.parse(editor.before.value) as HabitRecord).questions
+    : [];
+}
+
 export function addQuestion() {
-  if (editor.draft.value.questions.length >= 8) {
+  const draft = editor.draft.value;
+  if (draft.questions.length >= 8) {
     return;
   }
-  let id = now() * 100;
-  for (let i = 0; i < editor.draft.value.questions.length; i++) {
-    if (editor.draft.value.questions[i].id >= id) {
-      id = editor.draft.value.questions[i].id + 1;
-    }
+  const reserved = storedQuestionIds(model.value, draft.id);
+  reserveQuestions(reserved, originalQuestions());
+  reserveQuestions(reserved, draft.questions);
+  const id = allocateQuestionId(reserved, now(), questionScope(draft.id));
+  if (id === undefined) {
+    editor.error.value = "results_write_failed";
+    return;
   }
   const question = { id, answer_type: 1, text: "", goal: defaultGoal(1) };
-  editor.draft.value.questions.push(question);
+  draft.questions.push(question);
   const fieldId = "question-" + String(id);
   editor.goalFields.value[fieldId] = goalFields(fieldId, 1, question.goal);
 }
@@ -351,6 +369,58 @@ function halfCoins(text: string): number {
   return value > 19998 ? NaN : negative ? -value : value;
 }
 
+function resolveNewQuestionIds(): boolean {
+  const draft = editor.draft.value;
+  const originals: Record<string, boolean> = {};
+  reserveQuestions(originals, originalQuestions());
+  const added: Question[] = [];
+  for (let i = 0; i < draft.questions.length; i++) {
+    const question = draft.questions[i];
+    if (!originals[String(question.id)]) {
+      added.push(question);
+    }
+  }
+  if (!added.length) {
+    return true;
+  }
+  // Sync can reserve an ID after the editor opened. Keep existing questions
+  // intact and move only newly drafted questions that now collide.
+  const reserved = storedQuestionIds(model.value, draft.id);
+  const conflicts: Question[] = [];
+  for (let i = 0; i < added.length; i++) {
+    if (reserved[String(added[i].id)]) {
+      conflicts.push(added[i]);
+    }
+  }
+  if (!conflicts.length) {
+    return true;
+  }
+  reserveQuestions(reserved, draft.questions);
+  const replacements: Record<string, number> = {};
+  const seconds = now(),
+    scope = questionScope(draft.id);
+  for (let i = 0; i < conflicts.length; i++) {
+    const id = allocateQuestionId(reserved, seconds, scope);
+    if (id === undefined) {
+      return false;
+    }
+    replacements[String(conflicts[i].id)] = id;
+  }
+  const goals: GoalDrafts = { span: fieldsFor("span") };
+  for (let i = 0; i < draft.questions.length; i++) {
+    const question = draft.questions[i];
+    const previous = fieldsFor("question-" + String(question.id));
+    const replacement = replacements[String(question.id)];
+    if (replacement !== undefined) {
+      question.id = replacement;
+    }
+    const key = "question-" + String(question.id);
+    goals[key] = { id: key, low: previous.low, high: previous.high };
+  }
+  editor.goalFields.value = goals;
+  return true;
+}
+
 export function save(onClose?: () => void): boolean {
   if (
     draftOwner !== recordOwner.value ||
@@ -359,13 +429,17 @@ export function save(onClose?: () => void): boolean {
   ) {
     return false;
   }
-  const snapshot = draftText(),
-    generation = draftGeneration,
-    before = editor.before.value ? findHabit(editor.draft.value.id) : undefined;
-  if (readStatus.value !== "ok" || (editor.before.value !== "" && !before)) {
+  const before = editor.before.value ? findHabit(editor.draft.value.id) : undefined;
+  if (
+    readStatus.value !== "ok" ||
+    (editor.before.value !== "" && !before) ||
+    !resolveNewQuestionIds()
+  ) {
     editor.error.value = "results_write_failed";
     return false;
   }
+  const snapshot = draftText(),
+    generation = draftGeneration;
   const value = applyHabitDraft(editor.draft.value, before);
   value.name = trim(value.name);
   if (!value.name.length) {
