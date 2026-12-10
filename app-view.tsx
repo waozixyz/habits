@@ -37,6 +37,7 @@ import { Statistics } from "./screens/statistics";
 import { Profile, ProfileNotice } from "./screens/profile";
 import { LinkNotice } from "./links/notice";
 import { back } from "./navigation/actions";
+import { refreshSelection } from "./navigation/overview";
 
 let clock = now();
 let date = localDate(clock);
@@ -76,8 +77,11 @@ export function App(props: { frame?: (time: number) => boolean; children?: unkno
         const themeChanged = appearance.frame(time);
         const dataChanged = props.frame !== undefined && props.frame(time);
         const initialized = initialize();
+        const selectionChanged = refreshSelection();
         const timeChanged = clockChanged();
-        return themeChanged || dataChanged || initialized || timeChanged;
+        return (
+          themeChanged || dataChanged || initialized || selectionChanged || timeChanged
+        );
       }}
       id={`screen-${state.screen.value}${state.screen.value === "habit" ? "-" + state.openId.value + "-" + state.habitTab.value : ""}`}
       style={

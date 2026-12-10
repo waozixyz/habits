@@ -1,6 +1,6 @@
 import { state } from "../state";
 import { t } from "../locale";
-import { selected, count, countFloor } from "../habit/selectors";
+import { selected, findHabit, count, countFloor } from "../habit/selectors";
 import { stepCount } from "../habit/actions";
 import { openEntry } from "../day/entries";
 import { EntryList } from "../day/entry-list";
@@ -11,7 +11,9 @@ import { IconButton } from "../components/icon-button";
 
 export function Day() {
   return (
-    <section when={state.screen.value === "day" && state.openId.value !== ""}>
+    <section
+      when={state.screen.value === "day" && findHabit(state.openId.value) !== undefined}
+    >
       <div className="screen-titlebar">
         <IconButton
           id="day-back"

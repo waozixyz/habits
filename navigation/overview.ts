@@ -1,5 +1,19 @@
 import { state } from "../state";
 import { scrollBy } from "ziran/scroll/index";
+import { readStatus } from "../data/client";
+import { findHabit } from "../habit/selectors";
+
+export function refreshSelection(): boolean {
+  if (
+    readStatus.value !== "ok" ||
+    (state.screen.value !== "habit" && state.screen.value !== "day") ||
+    findHabit(state.openId.value) !== undefined
+  ) {
+    return false;
+  }
+  overview();
+  return true;
+}
 
 export function overview() {
   state.screen.value = "overview";

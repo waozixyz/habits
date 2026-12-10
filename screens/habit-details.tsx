@@ -1,6 +1,6 @@
 import { state } from "../state";
 import { t } from "../locale";
-import { selected, total30 } from "../habit/selectors";
+import { selected, findHabit, total30 } from "../habit/selectors";
 import { changeField, moveHabit } from "../habit/actions";
 import { editHabit } from "../editor/state";
 import { HistoryCalendar } from "../history/calendar";
@@ -12,7 +12,11 @@ import { overview } from "../navigation/overview";
 
 export function HabitDetails() {
   return (
-    <section when={state.screen.value === "habit" && state.openId.value !== ""}>
+    <section
+      when={
+        state.screen.value === "habit" && findHabit(state.openId.value) !== undefined
+      }
+    >
       <div className="screen-titlebar">
         <IconButton
           id="habit-details-back"
