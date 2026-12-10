@@ -49,7 +49,7 @@ export function SessionChart(props: { session: () => LinkDay }) {
         filled(t(state.locale.value, "results_rounds"), props.session().rounds.length)
       }
       width={() => Math.max(0, Math.min(680, viewport().width - 32) - 34)}
-      color={() => "#0b0b0b"}
+      color={() => "currentColor"}
       points={() => points(props.session())}
       bands={() => []}
       minimum={() => 0}
