@@ -81,15 +81,31 @@ export function earned(
 }
 
 export function balanceOf(records: Records): number {
+  const owners: Record<string, HabitRecord> = {},
+    histories: Record<string, ChangeRecord[]> = {},
+    none: ChangeRecord[] = [];
+  for (let i = 0; i < records.habits.length; i++) {
+    const habit = records.habits[i];
+    if (habit.deleted_at === 0 && owners[habit.id] === undefined) {
+      owners[habit.id] = habit;
+    }
+  }
+  for (let i = 0; i < records.changes.length; i++) {
+    const change = records.changes[i],
+      held = histories[change.habit_id];
+    if (held === undefined) {
+      histories[change.habit_id] = [change];
+    } else {
+      held.push(change);
+    }
+  }
   let halves = 0;
   for (let i = 0; i < records.days.length; i++) {
-    const day = records.days[i];
-    for (let j = 0; j < records.habits.length; j++) {
-      const habit = records.habits[j];
-      if (habit.id === day.habit_id && habit.deleted_at === 0) {
-        halves += earned(habit, day, records.changes);
-        break;
-      }
+    const day = records.days[i],
+      habit = owners[day.habit_id];
+    if (habit !== undefined) {
+      const changes = histories[habit.id];
+      halves += earned(habit, day, changes === undefined ? none : changes);
     }
   }
   for (let i = 0; i < records.wallet.length; i++) {

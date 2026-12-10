@@ -11,18 +11,20 @@ import { now, today } from "ziran/time/time";
 type DayView = { count: number; floor: number; complete: boolean };
 
 let indexedRecords: Records | undefined;
-let indexedLinks: Links | undefined;
 let sortedHabits: HabitRecord[] = [];
 let habitsById: Record<string, HabitRecord> = {};
-let daysByKey: Record<string, DayRecord> = {};
-let dayViews: Record<string, DayView> = {};
+let bucketRecords: Records | undefined;
+let dayBuckets: Record<string, DayRecord[]> = {};
+let viewRecords: Records | undefined;
+let viewLinks: Links | undefined;
+let dayViews: Record<string, Record<string, DayView>> = {};
+const noDays: DayRecord[] = [];
 
-function indexSnapshot() {
+function indexHabits() {
   if (indexedRecords !== model.value) {
     indexedRecords = model.value;
     sortedHabits = [];
     habitsById = {};
-    daysByKey = {};
     for (let i = 0; i < model.value.habits.length; i++) {
       const row = model.value.habits[i];
       if (row.deleted_at !== 0) {
@@ -39,23 +41,44 @@ function indexSnapshot() {
       }
       sortedHabits[at] = row;
     }
-    for (let i = 0; i < model.value.days.length; i++) {
-      const row = model.value.days[i];
-      const key = row.habit_id + ":" + row.local_date;
-      if (daysByKey[key] === undefined) {
-        daysByKey[key] = row;
-      }
-    }
-    dayViews = {};
-  }
-  if (indexedLinks !== links.value) {
-    indexedLinks = links.value;
-    dayViews = {};
   }
 }
 
+function daysOf(id: string): DayRecord[] {
+  if (bucketRecords !== model.value) {
+    bucketRecords = model.value;
+    dayBuckets = {};
+    const days = model.value.days;
+    for (let i = 0; i < days.length; i++) {
+      const row = days[i];
+      const held = dayBuckets[row.habit_id];
+      if (held === undefined) {
+        dayBuckets[row.habit_id] = [row];
+      } else {
+        held.push(row);
+      }
+    }
+  }
+  const rows = dayBuckets[id];
+  return rows === undefined ? noDays : rows;
+}
+
+function viewsOf(id: string): Record<string, DayView> {
+  if (viewRecords !== model.value || viewLinks !== links.value) {
+    viewRecords = model.value;
+    viewLinks = links.value;
+    dayViews = {};
+  }
+  let views = dayViews[id];
+  if (views === undefined) {
+    views = {};
+    dayViews[id] = views;
+  }
+  return views;
+}
+
 export function habits(): HabitRecord[] {
-  indexSnapshot();
+  indexHabits();
   const rows: HabitRecord[] = [];
   for (let i = 0; i < sortedHabits.length; i++) {
     rows.push(sortedHabits[i]);
@@ -64,7 +87,7 @@ export function habits(): HabitRecord[] {
 }
 
 export function findHabit(id: string): HabitRecord | undefined {
-  indexSnapshot();
+  indexHabits();
   return habitsById[id];
 }
 
@@ -73,15 +96,19 @@ export function selected(): HabitRecord {
 }
 
 export function day(id: string, date: number): DayRecord {
-  indexSnapshot();
-  const row = daysByKey[id + ":" + date];
-  return row === undefined ? emptyDay(id, date) : row;
+  const rows = daysOf(id);
+  for (let i = 0; i < rows.length; i++) {
+    if (rows[i].local_date === date) {
+      return rows[i];
+    }
+  }
+  return emptyDay(id, date);
 }
 
 function viewOf(id: string, date: number): DayView {
-  indexSnapshot();
-  const key = id + ":" + date;
-  let view = dayViews[key];
+  const views = viewsOf(id),
+    key = String(date);
+  let view = views[key];
   if (view === undefined) {
     const habit = findHabit(id);
     view = dayView(
@@ -89,7 +116,7 @@ function viewOf(id: string, date: number): DayView {
       day(id, date),
       habit ? sessionCount(links.value, habit, date) : 0
     );
-    dayViews[key] = view;
+    views[key] = view;
   }
   return view;
 }
