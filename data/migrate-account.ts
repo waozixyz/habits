@@ -1,6 +1,6 @@
 import { parseJson } from "ziran";
 import { isHex } from "ziran/bytes/hex";
-import { sha256 } from "ziran/crypto-module/sha256";
+import { sha256 } from "ziran/crypto/sha256";
 import { isObject } from "ziran/json/json";
 import type { AccountScope } from "ziran/storage/accounts";
 import { accountDocuments } from "ziran/storage/accounts";
@@ -13,7 +13,7 @@ import type { Document } from "./document";
 import { indexRows } from "./merge";
 import { validAccountDocument } from "./sync/state";
 import { collections, collectionIndex, copyKey, groups } from "./sync/collections";
-import { validId } from "ziran/mesh-module/inbe-cursor";
+import { validId } from "ziran/mesh/inbe-cursor";
 import { decodeAnswers, decodeQuestions } from "./sync/choices";
 import { decodeSchedules } from "./sync/schedules";
 import { selectUploads } from "./sync/uploads";

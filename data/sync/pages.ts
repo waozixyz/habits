@@ -2,7 +2,7 @@ import { parseJson } from "ziran";
 import { isObject } from "ziran/json/json";
 import { byteLength } from "ziran/text/utf8";
 import type { Page, RemoteWrite } from "ziran/sync/inbox";
-import { validCursor, validId } from "ziran/mesh-module/inbe-cursor";
+import { validCursor, validId } from "ziran/mesh/inbe-cursor";
 import { collectionIndex } from "./collections";
 import { text } from "./values";
 

@@ -1,6 +1,6 @@
 import { parseJson } from "ziran";
 import { isObject } from "ziran/json/json";
-import { sha256 } from "ziran/crypto-module/sha256";
+import { sha256 } from "ziran/crypto/sha256";
 import { verify } from "ziran/mldsa44/keys";
 import { now } from "ziran/time/time";
 import type { AccountScope } from "ziran/storage/accounts";

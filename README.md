@@ -271,7 +271,7 @@ remain local, and guest data is never copied into an account. Queue payloads are
 internal local v1 row snapshots. `data/sync/` separates collection identities,
 schedule strings, choice dictionaries, row encoding, upload validation, page
 staging, conflict rules and duplicate reconciliation.
-The shared [Mesh client](https://git.waozi.xyz/ziran/mesh-module) owns the Inbe
+The shared [Mesh client](https://git.waozi.xyz/ziran/mesh) owns the Inbe
 v6 request, encrypted record envelope and signed account and device transport.
 Habits selects its six collections, calculates the original entry note-size
 credit, and validates and commits the decrypted pages. An invalid record in a

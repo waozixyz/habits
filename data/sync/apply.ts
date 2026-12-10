@@ -1,6 +1,6 @@
 import { parseJson } from "ziran";
 import { copyObject } from "ziran/json/json";
-import { sha256 } from "ziran/crypto-module/sha256";
+import { sha256 } from "ziran/crypto/sha256";
 import type { Outbox, PendingWrite } from "ziran/sync/outbox";
 import type { RemoteWrite } from "ziran/sync/inbox";
 import type { Records } from "../records";

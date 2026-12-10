@@ -9,7 +9,7 @@ import type { Status } from "../endpoints";
 import { validAccountDocument, outbox, copies, serverVersion } from "./state";
 import { preparePage } from "./pages";
 import { selectUploads } from "./uploads";
-import type { Exchange, Request, Upload } from "ziran/mesh-module/inbe-sync";
+import type { Exchange, Request, Upload } from "ziran/mesh/inbe-sync";
 import { applyInbox } from "./apply";
 
 export function createExchange(

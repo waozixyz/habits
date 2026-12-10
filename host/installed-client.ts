@@ -2,7 +2,7 @@ import { parseJson } from "ziran";
 import { invokeInstalledContract, listInstalledApps } from "ziran/app/installed";
 import type { InstalledApi, InstalledInvocation } from "ziran/app/installed";
 import { isObject } from "ziran/json/json";
-import { sha256 } from "ziran/crypto-module/sha256";
+import { sha256 } from "ziran/crypto/sha256";
 import { reply } from "ziran/rpc/reply";
 import { now } from "ziran/time/time";
 import type { AccountScope } from "ziran/storage/accounts";

@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Use the current SDK packages and Entity's corrected avatar alignment.
 - Open inactive habits from the Archive icon beside statistics, with history and
   restore controls in the dedicated list. Remove the bottom dropdown and guide
   button, and add space inside selected habit controls.

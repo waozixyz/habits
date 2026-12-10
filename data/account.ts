@@ -14,7 +14,7 @@ import { emptyRecords } from "./wire";
 import type { Status } from "./endpoints";
 import type { RecordReceipt } from "./contracts";
 import { selectUploads } from "./sync/uploads";
-import type { Upload } from "ziran/mesh-module/inbe-sync";
+import type { Upload } from "ziran/mesh/inbe-sync";
 import { validAccountDocument, outbox, copies, prepareRows } from "./sync/state";
 import { createExchange } from "./sync/exchange";
 

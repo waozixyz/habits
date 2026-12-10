@@ -1,5 +1,5 @@
 import { isObject } from "ziran/json/json";
-import { sha256 } from "ziran/crypto-module/sha256";
+import { sha256 } from "ziran/crypto/sha256";
 import type { DocumentStorage } from "ziran/storage/documents";
 import { documentName, keep, load, prepareDocument } from "./document";
 import type { Document, Prepared, Snapshot } from "./document";
