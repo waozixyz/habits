@@ -92,6 +92,15 @@ Recovery's option to keep the current profile copies that Entity profile,
 including its node list, into the restored account. Leaving the option off
 retains the restored account's existing local profile.
 
+Private browser checks of [Habits `edbc237`](https://git.waozi.xyz/waozi-apps/habits/commit/edbc2376674bf0cf2093075f17b1174b46062994)
+verified the editor's minimum weekly and monthly selections, including a sole
+last-day selection. They also exercised blank and duplicate-name rejection,
+zero counter targets, signed half-coin rates, counter bounds, eight-question
+limits, typed goals and invalid clock values. Saved fields survived a full
+reload. A manual span from 23:50 to 00:20 saved as 30 minutes; its text, number,
+clock and yes/no answers reopened unchanged after a reload. These are local
+interaction checks of those features, not evidence of complete app parity.
+
 ### Import an original Linux account
 
 Run the exporter with the original account ID and the node URL as stored by the
@@ -159,8 +168,13 @@ background input and accessibility, supports Cancel/Escape/Android Back, and
 restores shop focus and scroll position. Its implementation lives separately
 in `shop/confirmation.tsx`. Android 15 visual checks covered the overview,
 calendar and week history, global statistics and Shop. The Android reward
-check covered the empty Shop and coin rendering. Purchase confirmation and
-wallet readback were exercised on Linux and in the browser.
+checks also exercised a populated Shop on a private Android 15 emulator:
+Cancel and Android Back left records unchanged, confirmation saved one debit,
+and an unaffordable purchase became available after raising the borrow limit.
+Purchases, the borrow limit and a negative half-coin balance survived a process
+restart. The daily claim remained unavailable after being claimed and
+restarting. Purchase confirmation and wallet readback were also exercised on
+Linux and in the browser.
 
 `statistics/` separates completion windows, historical goals, answer calculations,
 formatting and screen sections. Question roles live in `habit/questions.ts` and
@@ -177,8 +191,10 @@ data projection live in separate feature modules; the legend uses the shared
 virtual list. Shared hover labels and tap-pinned point labels work across
 distributions, answers and trends. The Android 15 check rendered the global
 statistics chart frame, date labels and measurement controls with an empty
-series. Populated chart rendering and point selection still need coverage on
-Android.
+series. A subsequent private Android 15 check loaded three populated days and
+entries, rendered the daily completion, numeric-answer and clock-answer plots,
+and selected six points with their expected date and value labels. Viewing and
+selecting those points left the saved records unchanged.
 
 `links/` separates the original practice masks and session rules, wire codecs,
 optional host adapter, account snapshot state, actions and session UI. Embedding
@@ -212,7 +228,10 @@ local Mesh round trip verified that independent clients receive the original
 Practice session, round edits and deletion. Native verification opened the
 installed Diary editor, saved an encrypted change and reopened it after a
 restart. A Practice round entered through Habits also survived a provider
-restart. Browser checks exercised both installed providers.
+restart. A private Android 15 run additionally verified that a Habits day opened
+the installed Diary provider, a real editor change uploaded encrypted records,
+and the same day link reopened the exact saved text in a new Diary process.
+Browser checks exercised both installed providers.
 
 The column resize handle previews its width without writing records on each
 move, then saves once on release. Pointer cancellation restores the saved
