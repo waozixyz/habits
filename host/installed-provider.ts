@@ -85,17 +85,22 @@ export function createInstalledRecordService(
     if (typeof offset !== "number" || offset < 0 || Math.floor(offset) !== offset) {
       return invalid;
     }
-    if (offset === 0) {
+    if (offset === 0 || snapshot?.revision !== payload.revision) {
       const records = owner.records.read();
       if (records.status !== "ok") {
-        snapshot = undefined;
+        if (offset === 0) {
+          snapshot = undefined;
+        }
         return JSON.stringify({ status: records.status });
       }
-      if (payload.revision === records.records.revision) {
+      if (offset === 0 && payload.revision === records.records.revision) {
         return JSON.stringify({
           status: "ok",
           data: { revision: records.records.revision, unchanged: true }
         });
+      }
+      if (offset !== 0 && payload.revision !== records.records.revision) {
+        return conflict;
       }
       if (snapshot === undefined || snapshot.revision !== records.records.revision) {
         snapshot = {
