@@ -51,11 +51,7 @@ export function Appearance() {
                   key={`color-${slot}`}
                   className="picker-button"
                   bg={color(slot)}
-                  border={
-                    colorSelected(slot)
-                      ? "2px solid var(--fg)"
-                      : "2px solid transparent"
-                  }
+                  border={`2px solid ${colorSelected(slot) ? "var(--fg)" : color(slot)}`}
                   aria-label={
                     slot < 0
                       ? t(state.locale.value, "load_more_button")

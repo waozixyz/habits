@@ -496,12 +496,12 @@ textarea.field {
   border-radius: 20px;
   border: 0px solid #ffffff;
   font-size: var(--mui-font-20);
-  color: #0b0b0b;
 }
 .habits button.picker-button,
 .habits button.picker-button:enabled:hover,
 .habits button.picker-button:enabled:active {
   appearance: none;
+  color: #0b0b0b;
 }
 .picker-button p {
   margin: 0;
