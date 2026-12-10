@@ -95,7 +95,7 @@ export function openEntry(id: string) {
   const answers: Answer[] = [],
     questions = habit.questions;
   for (let i = 0; i < draft.answers.length && answers.length < 16; i++) {
-    answers.push(draft.answers[i]);
+    answers.push(copyObject(draft.answers[i]) as Answer);
   }
   for (let i = 0; i < questions.length; i++) {
     const question = questions[i];
@@ -317,18 +317,21 @@ function writeEntry(keepAnswers: boolean): boolean {
   if (!keepAnswers) {
     row.answers = [];
   } else {
-    for (let i = 0; i < row.answers.length; i++) {
-      if (row.answers[i].answer_type === 3) {
+    row.answers = [];
+    for (let i = 0; i < entry.value.answers.length; i++) {
+      const answer = copyObject(entry.value.answers[i]) as Answer;
+      if (answer.answer_type === 3) {
         const role = spanRole(i);
-        row.answers[i].value =
+        answer.value =
           role === 1
             ? entryStart.value
             : role === 2
               ? row.ended_at > 0
                 ? entryEnd.value
                 : ""
-              : clockText(clockAnswerMinute(row.answers[i].value));
+              : clockText(clockAnswerMinute(answer.value));
       }
+      row.answers.push(answer);
     }
   }
   submittedDraft = draftVersion;
