@@ -8,12 +8,19 @@ import { WeeklyHistory } from "../history/weekly";
 import { historyView, positionPending, restorePosition } from "../history/state";
 import { openStatistics } from "../statistics/state";
 import { IconButton } from "../components/icon-button";
+import { overview } from "../navigation/overview";
 
 export function HabitDetails() {
   return (
     <section when={state.screen.value === "habit" && state.openId.value !== ""}>
-      <div className="dowrow">
-        <h1 className="title">{selected().name}</h1>
+      <div className="screen-titlebar">
+        <IconButton
+          id="habit-details-back"
+          icon={21}
+          label={() => t(state.locale.value, "back_button")}
+          onClick={overview}
+        />
+        <h1>{selected().name}</h1>
         <div className="sp" />
         <IconButton
           id="habit-details-statistics"

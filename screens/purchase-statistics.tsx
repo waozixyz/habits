@@ -41,15 +41,17 @@ export function PurchaseStatistics() {
       when={state.screen.value === "purchase-statistics"}
     >
       <div width={shopWidth()}>
-        <IconButton
-          id="purchase-statistics-back"
-          icon={21}
-          label={() => t(state.locale.value, "back_button")}
-          onClick={() => {
-            state.screen.value = "shop";
-          }}
-        />
-        <h1>{t(state.locale.value, "shop_stats_title")}</h1>
+        <div className="screen-titlebar">
+          <IconButton
+            id="purchase-statistics-back"
+            icon={21}
+            label={() => t(state.locale.value, "back_button")}
+            onClick={() => {
+              state.screen.value = "shop";
+            }}
+          />
+          <h1>{t(state.locale.value, "shop_stats_title")}</h1>
+        </div>
         <p className="shop-muted" when={stats("").purchase_count === 0}>
           {t(state.locale.value, "shop_stats_empty")}
         </p>

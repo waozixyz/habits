@@ -12,13 +12,15 @@ import { IconButton } from "../components/icon-button";
 export function Day() {
   return (
     <section when={state.screen.value === "day" && state.openId.value !== ""}>
-      <IconButton
-        id="day-back"
-        icon={21}
-        label={() => t(state.locale.value, "back_button")}
-        onClick={leaveDay}
-      />
-      <h1 className="title">{selected().name}</h1>
+      <div className="screen-titlebar">
+        <IconButton
+          id="day-back"
+          icon={21}
+          label={() => t(state.locale.value, "back_button")}
+          onClick={leaveDay}
+        />
+        <h1>{selected().name}</h1>
+      </div>
       <p>{dateText(state.activeDate.value)}</p>
       <EntryList />
       <SessionList />

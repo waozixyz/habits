@@ -418,6 +418,21 @@ textarea.field {
   display: flex;
   flex-direction: column;
 }
+.screen-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+}
+.screen-titlebar h1 {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--mui-font-24);
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
 .editor-titlebar {
   display: flex;
   align-items: center;
