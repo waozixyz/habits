@@ -8,7 +8,7 @@ import { state } from "../state";
 import { t } from "../locale";
 import { Summary } from "../list/summary";
 import { HabitRow, HabitBadge } from "../list/habit-row";
-import { drag, dropId, dropAtEnd } from "../list/reorder";
+import { drag } from "../list/reorder";
 import {
   beginTableRender,
   dayHeadingMeasurements,
@@ -101,7 +101,7 @@ function renderActiveHabit(index: number) {
   return (
     <div
       id={`habit-row-${activeHabits()[index].id}`}
-      className={`habit-item ${drag.moving.value && dropId.value === activeHabits()[index].id ? "habit-drop-target" : ""}`}
+      className={`habit-item ${drag.moving.value && drag.active.value === activeHabits()[index].id ? "habit-reordering" : ""}`}
     >
       <HabitRow habit={() => activeHabits()[index]} />
     </div>
@@ -133,10 +133,7 @@ export function Overview() {
     <section when={state.screen.value === "overview" && beginTableRender()}>
       <Summary />
       <div className="table-heading-measurements">{dayHeadingMeasurements}</div>
-      <div
-        id="habit-drop-list"
-        className={`habit-table ${drag.moving.value && dropAtEnd.value ? "habit-drop-target" : ""}`}
-      >
+      <div id="habit-drop-list" className="habit-table">
         <div id="habit-table-viewport" height={0} aria-hidden={true} />
         <div id="habit-table-content" width={tableContentWidth()}>
           <div className="table-header">

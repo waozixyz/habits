@@ -7,6 +7,7 @@ import { habits, ago, count, complete } from "../habit/selectors";
 import { planned } from "../habit/schedules";
 import { expandedHabitId, guideExpanded } from "../guide/state";
 import { layout } from "./layout";
+import { orderPreview } from "./order-preview";
 
 let snapshot: Records | undefined;
 let owner = recordOwner.value;
@@ -20,6 +21,9 @@ function rows() {
     retained.value = "";
   }
   if (snapshot !== model.value) {
+    if (orderPreview.value.length > 0) {
+      orderPreview.value = [];
+    }
     snapshot = model.value;
     active = [];
     inactive = [];
@@ -32,7 +36,7 @@ function rows() {
 
 export function activeHabits(): HabitRecord[] {
   rows();
-  return active;
+  return orderPreview.value.length > 0 ? orderPreview.value : active;
 }
 
 export function inactiveHabits(): HabitRecord[] {

@@ -1,21 +1,24 @@
 import { bounds, signal, viewport } from "ziran";
 import type { PointerEvent, KeyEvent } from "ziran";
-import { scrollBy } from "ziran/scroll/index";
 import { dragGesture } from "ziran/ui/drag";
 import type { DragPoint } from "ziran/ui/drag";
 import { habits, findHabit } from "../habit/selectors";
 import { reorderHabit } from "../habit/actions";
+import { reorderedHabits } from "../habit/order";
 import { openHistory } from "../history/state";
 import { state } from "../state";
-import { retainHabit } from "./window";
+import { activeHabits, retainHabit } from "./window";
+import { orderPreview } from "./order-preview";
+import { model, recordOwner, writeStatus } from "../data/client";
+import type { Records } from "../data/records";
 
-export const dropPosition = signal(-1),
-  dropInactive = signal(false),
-  dropId = signal(""),
-  dropAtEnd = signal(false),
-  previewWidth = signal(150);
+export const previewWidth = signal(150);
 let grabX = 0,
   grabY = 0;
+let departureOwner = -1;
+let departureRecords: Records | undefined;
+let departurePosition = -1;
+let dropPosition = -1;
 
 function contains(
   box: { x: number; y: number; width: number; height: number } | undefined,
@@ -31,16 +34,14 @@ function contains(
 }
 
 function target(id: string, point: DragPoint) {
-  dropPosition.value = -1;
-  dropInactive.value = false;
-  dropId.value = "";
-  dropAtEnd.value = false;
+  dropPosition = -1;
   const row = findHabit(id);
-  if (!row || state.screen.value !== "overview") {
-    return;
-  }
-  if (contains(bounds("habit-drop-inactive"), point)) {
-    dropInactive.value = !row.deactivated;
+  if (
+    !row ||
+    state.screen.value !== "overview" ||
+    departureOwner !== recordOwner.value ||
+    departureRecords !== model.value
+  ) {
     return;
   }
   const table = bounds("habit-drop-list"),
@@ -54,55 +55,50 @@ function target(id: string, point: DragPoint) {
   ) {
     return;
   }
-  const all = habits();
-  let position = 0;
+  const all = activeHabits();
+  let source = -1;
   for (let i = 0; i < all.length; i++) {
-    if (!all[i].deactivated) {
-      if (contains(bounds(`habit-row-${all[i].id}`), point)) {
-        dropPosition.value = position;
-        dropId.value = all[i].id;
-        return;
-      }
-      position++;
+    if (all[i].id === id) {
+      source = i;
     }
   }
-  dropPosition.value = position;
-  dropAtEnd.value = true;
+  if (source < 0) {
+    return;
+  }
+  dropPosition = source;
+  for (let i = 0; i < all.length; i++) {
+    const box = bounds(`habit-row-${all[i].id}`);
+    if (!contains(box, point) || i === source || !box) {
+      continue;
+    }
+    if (
+      (i < source && point.y >= box.y + box.height / 2) ||
+      (i > source && point.y < box.y + box.height / 2)
+    ) {
+      return;
+    }
+    orderPreview.value = reorderedHabits(all, id, i, "move");
+    dropPosition = i;
+    return;
+  }
 }
 
-export const drag = dragGesture({
+const gesture = dragGesture({
   tap: (id: string) => {
     const row = findHabit(id);
     if (!row) {
       return;
     }
-    if (row.deactivated) {
-      openHistory(id);
-    } else {
-      state.expandedId.value = state.expandedId.value === id ? "" : id;
-    }
+    retainHabit(id);
+    openHistory(id);
   },
   move: target,
   drop: (id: string, point: DragPoint) => {
     target(id, point);
-    const row = findHabit(id);
-    if (!row) {
-      return;
+    if (dropPosition >= 0 && dropPosition !== departurePosition) {
+      reorderHabit(id, dropPosition, "move");
     }
-    if (dropInactive.value) {
-      reorderHabit(id, 0, "deactivate", () => {
-        if (state.screen.value === "overview" && state.expandedId.value === id) {
-          state.expandedId.value = "";
-          scrollBy(-2147483648);
-        }
-      });
-    } else if (dropPosition.value >= 0) {
-      reorderHabit(id, dropPosition.value, row.deactivated ? "activate" : "move");
-    }
-    dropPosition.value = -1;
-    dropInactive.value = false;
-    dropId.value = "";
-    dropAtEnd.value = false;
+    clearPreview();
   },
   edge: () => {
     const table = bounds("habit-drop-list");
@@ -110,9 +106,46 @@ export const drag = dragGesture({
   }
 });
 
+function clearPreview() {
+  if (orderPreview.value.length > 0) {
+    orderPreview.value = [];
+  }
+  dropPosition = -1;
+}
+
+export const drag = {
+  active: gesture.active,
+  moving: gesture.moving,
+  point: gesture.point,
+  start: gesture.start,
+  move: gesture.move,
+  click: gesture.click,
+  release: (event: PointerEvent) => {
+    gesture.release(event);
+    if (gesture.active.value === "") {
+      clearPreview();
+    }
+  },
+  cancel: () => {
+    gesture.cancel();
+    clearPreview();
+  },
+  frame: (time: number): boolean => {
+    if (gesture.active.value === "") {
+      return false;
+    }
+    if (departureOwner !== recordOwner.value || departureRecords !== model.value) {
+      gesture.cancel();
+      clearPreview();
+      return true;
+    }
+    return gesture.frame(time);
+  }
+};
+
 export function beginReorder(id: string, event: PointerEvent) {
   const row = findHabit(id);
-  if (!row) {
+  if (!row || row.deactivated || writeStatus.value === "pending") {
     return;
   }
   const box = bounds(row.deactivated ? `inactive-${id}` : `habit-name-${id}`);
@@ -123,10 +156,10 @@ export function beginReorder(id: string, event: PointerEvent) {
   grabX = event.clientX - box.x;
   grabY = event.clientY - box.y;
   previewWidth.value = box.width;
-  dropPosition.value = -1;
-  dropInactive.value = false;
-  dropId.value = "";
-  dropAtEnd.value = false;
+  clearPreview();
+  departureOwner = recordOwner.value;
+  departureRecords = model.value;
+  departurePosition = activePosition(id);
   drag.start(id, event);
 }
 

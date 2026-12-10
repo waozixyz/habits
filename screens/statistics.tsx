@@ -2,13 +2,12 @@ import { MeasurementTrends } from "../statistics/measurement-trends";
 import { CompletionTrend } from "../statistics/charts";
 import { state } from "../state";
 import { t } from "../locale";
-import { statistics, statisticsWidth } from "../statistics/state";
+import { statistics, statisticsWidth, closeStatistics } from "../statistics/state";
 import { Figure, FigurePair } from "../statistics/figures";
 import { dayCount } from "../statistics/presentation";
 import { AnswerSummary, SpanSummary } from "../statistics/answer-summary";
 import { HourlyActivity, WeekdayPattern } from "../statistics/distributions";
 import { Changes } from "../statistics/changes";
-import { overview } from "../navigation/overview";
 import { HabitBadge } from "../list/habit-row";
 import { IconButton } from "../components/icon-button";
 import {
@@ -25,7 +24,7 @@ export function Statistics() {
           id="statistics-back"
           icon={21}
           label={() => t(state.locale.value, "back_button")}
-          onClick={overview}
+          onClick={closeStatistics}
         />
         <div className="statistics-title">
           <div when={statistics().habit !== undefined}>

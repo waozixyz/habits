@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Open each habit as a full page with its own check-in, history, edit and
+  statistics actions; Back restores the list position.
+- Reorder habits live while dragging, then save the final order on release.
 - Use the current SDK packages and Entity's corrected avatar alignment.
 - Open inactive habits from the Archive icon beside statistics, with history and
   restore controls in the dedicated list. Remove the bottom dropdown and guide

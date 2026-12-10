@@ -439,6 +439,58 @@ textarea.field {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+.habit-page-layout {
+  display: flex;
+  justify-content: center;
+}
+.habit-reordering {
+  opacity: 0.35;
+}
+.habit-page-back-label {
+  margin: 0;
+  font-size: var(--mui-body2-size);
+  color: var(--muted);
+}
+.habit-page-identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 20px 0;
+}
+.habit-page-copy {
+  min-width: 0;
+  flex-grow: 1;
+}
+.habit-page-copy h1 {
+  margin: 0;
+  font-size: var(--mui-font-28);
+  font-weight: 700;
+}
+.habit-page-copy p {
+  margin: 6px 0 0;
+  font-size: var(--mui-body2-size);
+}
+.habit-page-total {
+  color: var(--muted);
+}
+.habit-page-today {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  margin: 0 0 16px;
+}
+.habit-page-today p {
+  margin: 0;
+}
+.habit-page-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 16px;
+}
 .editor-titlebar {
   display: flex;
   align-items: center;

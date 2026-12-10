@@ -1,6 +1,8 @@
 import type { Records, HabitRecord, ChangeRecord, Links } from "../data/records";
 import { model } from "../data/client";
 import { state } from "../state";
+import { rememberPosition } from "../history/state";
+import { overview } from "../navigation/overview";
 import { today } from "ziran/time/time";
 import { t } from "../locale";
 import {
@@ -175,11 +177,25 @@ export function statistics(): Statistics {
   return cached;
 }
 
+let statisticsReturn = "overview";
+
 export function openStatistics(id: string) {
+  statisticsReturn = state.screen.value === "habit" ? "habit" : "overview";
+  if (statisticsReturn === "habit") {
+    rememberPosition();
+  }
   setHoldDays(7);
   state.openId.value = id;
   state.dialog.value = "";
   state.screen.value = "statistics";
+}
+
+export function closeStatistics() {
+  if (statisticsReturn === "habit") {
+    state.screen.value = "habit";
+  } else {
+    overview();
+  }
 }
 
 export function statisticsWidth(): number {

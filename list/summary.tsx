@@ -14,7 +14,7 @@ import { archive } from "../navigation/overview";
 import { ArchiveIcon } from "../components/archive-icon";
 import { inactiveCount } from "./presentation";
 import { filled } from "ziran/text/format";
-import { drag, dropInactive } from "./reorder";
+import { drag } from "./reorder";
 
 export function Summary() {
   return (
@@ -50,10 +50,7 @@ export function Summary() {
         >
           <CoinAmount amount={() => balance() / 2} size={20} />
         </button>
-        <div
-          id="habit-drop-inactive"
-          className={drag.moving.value && dropInactive.value ? "habit-drop-target" : ""}
-        >
+        <div>
           <button
             id="open-archive"
             className="icon-button"

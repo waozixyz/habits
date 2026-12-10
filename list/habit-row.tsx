@@ -45,7 +45,6 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
           className="habit-name mui-text"
           width={layout().nameWidth}
           aria-label={props.habit().name}
-          aria-expanded={guideExpanded(props.habit().id)}
           aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
           onPointerDown={(event) => beginReorder(props.habit().id, event)}
           onPointerMove={drag.move}

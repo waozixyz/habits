@@ -3,10 +3,16 @@ import { guideVisible, dismissGuide } from "../guide/state";
 import { writeStatus } from "../data/client";
 import { linkNotice } from "../links/client";
 import { roundActive, cancelRound } from "../links/round-state";
-import { hasUnsaved, save as saveEditor } from "../editor/state";
+import {
+  hasUnsaved,
+  save as saveEditor,
+  cancel as cancelEditor
+} from "../editor/state";
+import { closeStatistics } from "../statistics/state";
 import { leavePending, confirmEditor } from "./leave";
 import { overview, returnToList } from "./overview";
 import { profileProblem } from "../host/client";
+import { drag } from "../list/reorder";
 
 export function save(): boolean {
   return !hasUnsaved() || saveEditor();
@@ -20,6 +26,8 @@ export function leaveDay() {
 export function back(): boolean {
   if (guideVisible()) {
     dismissGuide();
+  } else if (drag.active.value !== "") {
+    drag.cancel();
   } else if (profileProblem.value !== "") {
     profileProblem.value = "";
   } else if (linkNotice.value) {
@@ -42,6 +50,10 @@ export function back(): boolean {
     state.screen.value = "shop";
   } else if (state.screen.value === "habit") {
     returnToList();
+  } else if (state.screen.value === "editor") {
+    cancelEditor();
+  } else if (state.screen.value === "statistics") {
+    closeStatistics();
   } else if (state.screen.value !== "overview" || state.expandedId.value !== "") {
     overview();
   } else {

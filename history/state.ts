@@ -2,6 +2,7 @@ import { signal } from "ziran";
 import { bounds } from "ziran";
 import { scrollBy } from "ziran/scroll/index";
 import { state } from "../state";
+import { rememberListPosition } from "../navigation/overview";
 
 export const historyDays = signal(31);
 
@@ -14,7 +15,7 @@ export function loadMore() {
 
 export function openHistory(id: string) {
   if (state.screen.value === "archive" || state.screen.value === "overview") {
-    state.habitReturn.value = state.screen.value;
+    rememberListPosition(id);
   }
   state.openId.value = id;
   state.screen.value = "habit";

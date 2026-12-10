@@ -36,7 +36,11 @@ import { Profile } from "./screens/profile";
 import { StatusNotice } from "./components/status-notice";
 import { refreshNotifications } from "./notifications";
 import { back } from "./navigation/actions";
-import { refreshSelection } from "./navigation/overview";
+import {
+  refreshSelection,
+  listPositionPending,
+  restoreListPosition
+} from "./navigation/overview";
 
 let clock = now();
 let date = localDate(clock);
@@ -107,6 +111,7 @@ export function App(props: { frame?: (time: number) => boolean; children?: unkno
       <Statistics />
       <Guide />
       <Profile />
+      <div when={listPositionPending()} onFrame={restoreListPosition} />
       <ReorderPreview />
       <EntryDialog />
       <CountDialog />

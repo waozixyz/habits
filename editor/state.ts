@@ -30,6 +30,7 @@ import { byteLength } from "ziran/text/utf8";
 import { goalFields, goalNumber, validGoal } from "./goals";
 import type { GoalFields } from "./goals";
 import { overview } from "../navigation/overview";
+import { rememberPosition } from "../history/state";
 import { hasLinkedTargets } from "../links/targets";
 import { applyHabitDraft } from "./record";
 import {
@@ -40,6 +41,7 @@ import {
 
 let draftOwner = -1,
   draftGeneration = 0;
+let draftReturn = "overview";
 
 interface GoalDrafts {
   [id: string]: GoalFields;
@@ -94,6 +96,10 @@ export function editHabit(id: string) {
     return;
   }
   draftOwner = recordOwner.value;
+  draftReturn = state.screen.value === "habit" ? "habit" : "overview";
+  if (draftReturn === "habit") {
+    rememberPosition();
+  }
   draftGeneration++;
   const draft = existing
     ? (JSON.parse(JSON.stringify(existing)) as HabitRecord)
@@ -535,7 +541,7 @@ export function save(onClose?: () => void): boolean {
       return;
     }
     if (draftText() === snapshot) {
-      overview();
+      closeEditor();
       if (onClose !== undefined) {
         onClose();
       }
@@ -563,5 +569,14 @@ export function cancel() {
 }
 
 export function discard() {
-  overview();
+  closeEditor();
+}
+
+function closeEditor() {
+  if (draftReturn === "habit" && findHabit(state.openId.value) !== undefined) {
+    state.screen.value = "habit";
+    state.dialog.value = "";
+  } else {
+    overview();
+  }
 }

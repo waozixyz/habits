@@ -1,5 +1,5 @@
 import { state, restorePreferences } from "../state";
-import { drag, dropId, dropPosition, dropInactive, dropAtEnd } from "../list/reorder";
+import { drag } from "../list/reorder";
 import { resetForm } from "../shop/state";
 import {
   entry,
@@ -31,10 +31,6 @@ export function restoreView(screen = "overview") {
   state.monthOffset.value = 0;
   state.habitTab.value = "calendar";
   drag.cancel();
-  dropId.value = "";
-  dropPosition.value = -1;
-  dropInactive.value = false;
-  dropAtEnd.value = false;
   resetForm();
   entry.value = emptyEntry();
   entryStart.value = "";
