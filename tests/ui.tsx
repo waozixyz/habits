@@ -53,7 +53,13 @@ function verify(): boolean {
     listHeight = list!.height;
     check(!scrollBy(10, "missing-list"), "missing scroll target is rejected");
     check(!scrollBy(1.5, "habit-drop-list"), "fractional scroll is rejected");
+    const previousTop = bounds("habit-active-rows")!.y;
     check(scrollBy(600, "habit-drop-list"), "targeted list scroll accepted");
+    check(
+      bounds("habit-active-rows")!.y === previousTop - 600,
+      "next render receives the pending scroll position immediately"
+    );
+    check(bounds("habit-table-header")!.y === headingTop, "scroll moves only contents");
     phase++;
     return true;
   }
