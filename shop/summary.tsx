@@ -18,23 +18,23 @@ export function ShopSummary() {
     <div>
       <div className="shop-card shop-balance-card">
         <Coin size={48} className="coin-symbol" />
-        <div>
+        <div className="shop-balance-text">
           <p className="shop-balance-number">{balance() / 2}</p>
           <p className="shop-muted">{t(state.locale.value, "shop_balance_label")}</p>
         </div>
+        <button
+          id="shop-daily-claim"
+          className="shop-primary"
+          when={!claimed(today())}
+          disabled={!canChangeShop()}
+          onClick={claim}
+        >
+          {substitute(t(state.locale.value, "shop_daily_claim"), String(dailyCoins()))}
+        </button>
+        <p className="shop-muted shop-claimed" when={claimed(today())}>
+          {t(state.locale.value, "shop_daily_claimed")}
+        </p>
       </div>
-      <button
-        id="shop-daily-claim"
-        className="shop-primary"
-        when={!claimed(today())}
-        disabled={!canChangeShop()}
-        onClick={claim}
-      >
-        {substitute(t(state.locale.value, "shop_daily_claim"), String(dailyCoins()))}
-      </button>
-      <p className="shop-muted" when={claimed(today())}>
-        {t(state.locale.value, "shop_daily_claimed")}
-      </p>
       <div className="shop-card">
         <label className="shop-label" htmlFor="borrow-limit">
           {t(state.locale.value, "shop_borrow_label")}

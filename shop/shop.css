@@ -38,6 +38,7 @@
 .shop-controls .shop-number {
   width: 64px;
   flex-grow: 0;
+  text-align: center;
 }
 .shop-screen .shop-step,
 .shop-screen .reward-choice {
@@ -91,6 +92,20 @@
   align-items: center;
   gap: 14px;
   height: 96px;
+}
+.shop-balance-text {
+  flex-grow: 1;
+  min-width: 0;
+}
+.shop-card.shop-balance-card > .shop-primary {
+  flex-shrink: 0;
+  width: auto;
+  margin: 0;
+}
+.shop-screen .shop-balance-card .shop-claimed {
+  flex-shrink: 1;
+  max-width: 140px;
+  text-align: right;
 }
 .shop-screen .shop-balance-number {
   font-size: var(--mui-font-28);
