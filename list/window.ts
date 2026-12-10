@@ -1,7 +1,8 @@
 import { bounds, focus, signal } from "ziran";
 import type { KeyEvent } from "ziran";
 import { model, recordOwner } from "../data/client";
-import type { HabitRecord, Records } from "../data/records";
+import type { HabitRecord, Links, Records } from "../data/records";
+import { links } from "../links/client";
 import { habits, ago, count, complete } from "../habit/selectors";
 import { planned } from "../habit/schedules";
 import { expandedHabitId, guideExpanded } from "../guide/state";
@@ -71,12 +72,31 @@ export function habitRowHeights(): number[] {
   return heights;
 }
 
+let shownRecords: Records | undefined;
+let shownLinks: Links | undefined;
+let shownToday = 0;
+let shownDays: Record<string, boolean> = {};
+
 export function hasDay(habit: HabitRecord, offset: number): boolean {
-  return (
-    planned(habit, ago(offset)) ||
-    count(habit.id, ago(offset)) > 0 ||
-    complete(habit.id, ago(offset))
-  );
+  const date = ago(offset);
+  if (
+    shownRecords !== model.value ||
+    shownLinks !== links.value ||
+    shownToday !== ago(0)
+  ) {
+    shownRecords = model.value;
+    shownLinks = links.value;
+    shownToday = ago(0);
+    shownDays = {};
+  }
+  const key = habit.id + ":" + date;
+  let shown = shownDays[key];
+  if (shown === undefined) {
+    shown =
+      planned(habit, date) || count(habit.id, date) > 0 || complete(habit.id, date);
+    shownDays[key] = shown;
+  }
+  return shown;
 }
 
 function lastDay(habit: HabitRecord): number {

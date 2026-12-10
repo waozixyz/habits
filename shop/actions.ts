@@ -15,7 +15,7 @@ import { ago } from "../habit/selectors";
 import { dailyRewardCoins, dailyRewardDay } from "../habit/coins";
 import { balanceOf } from "./wallet";
 import { copyObject } from "ziran/json/json";
-import type { RewardRecord } from "../data/records";
+import type { RewardRecord, Records } from "../data/records";
 import { trim } from "ziran/text/ascii";
 import { rewardIcon, savedBorrowLimit, validRewardName } from "./validation";
 
@@ -23,8 +23,15 @@ export function canChangeShop(): boolean {
   return readStatus.value === "ok" && writeStatus.value !== "pending";
 }
 
+let balanceRecords: Records | undefined;
+let balanceHalves = 0;
+
 export function balance(): number {
-  return balanceOf(model.value);
+  if (balanceRecords !== model.value) {
+    balanceRecords = model.value;
+    balanceHalves = balanceOf(model.value);
+  }
+  return balanceHalves;
 }
 
 export function claimed(date: number): boolean {

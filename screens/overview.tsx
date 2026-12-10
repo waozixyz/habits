@@ -11,7 +11,12 @@ import {
   dropAtEnd,
   dropInactive
 } from "../list/reorder";
-import { dayHeadingMeasurements, layout, tableContentWidth } from "../list/layout";
+import {
+  beginTableRender,
+  dayHeadingMeasurements,
+  layout,
+  tableContentWidth
+} from "../list/layout";
 import { dayLabel, inactiveCount } from "../list/presentation";
 import { VirtualList } from "ziran/ui/virtual-list";
 import {
@@ -27,7 +32,7 @@ import { filled } from "ziran/text/format";
 export function Overview() {
   const offsets = [0, 1, 2, 3, 4, 5, 6];
   return (
-    <section when={state.screen.value === "overview"}>
+    <section when={state.screen.value === "overview" && beginTableRender()}>
       <Summary />
       <div className="table-heading-measurements">{dayHeadingMeasurements}</div>
       <div

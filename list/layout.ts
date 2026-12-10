@@ -46,7 +46,24 @@ export function savedNameWidth(text: string): number {
   return saved >= 72 && saved <= 320 ? saved : 150;
 }
 
+let renderedLayout: TableLayout | undefined;
+
+export function beginTableRender(): boolean {
+  renderedLayout = undefined;
+  return true;
+}
+
 export function layout(): TableLayout {
+  const rendered = renderedLayout;
+  if (rendered !== undefined) {
+    return rendered;
+  }
+  const measured = measuredLayout();
+  renderedLayout = measured;
+  return measured;
+}
+
+function measuredLayout(): TableLayout {
   let minimum = dayTargetSize;
   for (let i = 0; i < dayHeadings.length; i++) {
     minimum = Math.max(minimum, dayHeadings[i].width());

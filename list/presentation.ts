@@ -1,5 +1,5 @@
 import { rgb } from "ziran/color/rgb";
-import type { HabitRecord, DayRecord } from "../data/records";
+import type { HabitRecord, DayRecord, Links, Records } from "../data/records";
 import { model } from "../data/client";
 import { emptyDay } from "../data/defaults";
 import { habits, ago } from "../habit/selectors";
@@ -26,8 +26,27 @@ export function ink(habit: HabitRecord): string {
     : "#ffffff";
 }
 
+let progressRecords: Records | undefined;
+let progressLinks: Links | undefined;
+let progressDate = 0;
+let progressValue = { done: 0, due: 0 };
+
 function progress(): { done: number; due: number } {
   const date = ago(0);
+  if (
+    progressRecords !== model.value ||
+    progressLinks !== links.value ||
+    progressDate !== date
+  ) {
+    progressRecords = model.value;
+    progressLinks = links.value;
+    progressDate = date;
+    progressValue = countProgress(date);
+  }
+  return progressValue;
+}
+
+function countProgress(date: number): { done: number; due: number } {
   const owners: Record<string, HabitRecord> = {};
   for (let i = 0; i < model.value.habits.length; i++) {
     const row = model.value.habits[i];
@@ -68,20 +87,35 @@ export function progressPercent(): number {
   return current.due === 0 ? 100 : Math.floor((current.done * 100) / current.due);
 }
 
+const weekdayKeys = [
+  "day_mon",
+  "day_tue",
+  "day_wed",
+  "day_thu",
+  "day_fri",
+  "day_sat",
+  "day_sun"
+];
+let labelLocale = -1;
+let labelDate = 0;
+let dayLabels: string[] = [];
+
 export function dayLabel(offset: number): string {
-  const keys = [
-    "day_mon",
-    "day_tue",
-    "day_wed",
-    "day_thu",
-    "day_fri",
-    "day_sat",
-    "day_sun"
-  ];
-  return t(
-    state.locale.value,
-    offset === 0 ? "today" : keys[weekday(dayOrdinal(ago(offset)))]
-  );
+  const date = ago(0);
+  if (labelLocale !== state.locale.value || labelDate !== date) {
+    labelLocale = state.locale.value;
+    labelDate = date;
+    dayLabels = [];
+    for (let i = 0; i < 7; i++) {
+      dayLabels.push(
+        t(
+          state.locale.value,
+          i === 0 ? "today" : weekdayKeys[weekday(dayOrdinal(ago(i)))]
+        )
+      );
+    }
+  }
+  return dayLabels[offset];
 }
 
 export function inactiveCount(): number {

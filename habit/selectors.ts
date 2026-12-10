@@ -1,38 +1,71 @@
 import { model } from "../data/client";
 import { emptyDay } from "../data/defaults";
 import { state } from "../state";
-import type { HabitRecord, DayRecord } from "../data/records";
+import type { HabitRecord, DayRecord, Links, Records } from "../data/records";
 import { dayView } from "./day-view";
 import { links } from "../links/client";
 import { sessionCount } from "../links/counts";
 import { dateAgo } from "./date";
-import { today } from "ziran/time/time";
+import { now, today } from "ziran/time/time";
+
+type DayView = { count: number; floor: number; complete: boolean };
+
+let indexedRecords: Records | undefined;
+let indexedLinks: Links | undefined;
+let sortedHabits: HabitRecord[] = [];
+let habitsById: Record<string, HabitRecord> = {};
+let daysByKey: Record<string, DayRecord> = {};
+let dayViews: Record<string, DayView> = {};
+
+function indexSnapshot() {
+  if (indexedRecords !== model.value) {
+    indexedRecords = model.value;
+    sortedHabits = [];
+    habitsById = {};
+    daysByKey = {};
+    for (let i = 0; i < model.value.habits.length; i++) {
+      const row = model.value.habits[i];
+      if (row.deleted_at !== 0) {
+        continue;
+      }
+      if (habitsById[row.id] === undefined) {
+        habitsById[row.id] = row;
+      }
+      let at = sortedHabits.length;
+      sortedHabits.push(row);
+      while (at > 0 && sortedHabits[at - 1].sort_order > row.sort_order) {
+        sortedHabits[at] = sortedHabits[at - 1];
+        at--;
+      }
+      sortedHabits[at] = row;
+    }
+    for (let i = 0; i < model.value.days.length; i++) {
+      const row = model.value.days[i];
+      const key = row.habit_id + ":" + row.local_date;
+      if (daysByKey[key] === undefined) {
+        daysByKey[key] = row;
+      }
+    }
+    dayViews = {};
+  }
+  if (indexedLinks !== links.value) {
+    indexedLinks = links.value;
+    dayViews = {};
+  }
+}
 
 export function habits(): HabitRecord[] {
+  indexSnapshot();
   const rows: HabitRecord[] = [];
-  for (let i = 0; i < model.value.habits.length; i++) {
-    const row = model.value.habits[i];
-    if (row.deleted_at !== 0) {
-      continue;
-    }
-    let at = rows.length;
-    rows.push(row);
-    while (at > 0 && rows[at - 1].sort_order > row.sort_order) {
-      rows[at] = rows[at - 1];
-      at--;
-    }
-    rows[at] = row;
+  for (let i = 0; i < sortedHabits.length; i++) {
+    rows.push(sortedHabits[i]);
   }
   return rows;
 }
 
 export function findHabit(id: string): HabitRecord | undefined {
-  for (let i = 0; i < model.value.habits.length; i++) {
-    if (model.value.habits[i].id === id && model.value.habits[i].deleted_at === 0) {
-      return model.value.habits[i];
-    }
-  }
-  return undefined;
+  indexSnapshot();
+  return habitsById[id];
 }
 
 export function selected(): HabitRecord {
@@ -40,22 +73,29 @@ export function selected(): HabitRecord {
 }
 
 export function day(id: string, date: number): DayRecord {
-  for (let i = 0; i < model.value.days.length; i++) {
-    const row = model.value.days[i];
-    if (row.habit_id === id && row.local_date === date) {
-      return row;
-    }
+  indexSnapshot();
+  const row = daysByKey[id + ":" + date];
+  return row === undefined ? emptyDay(id, date) : row;
+}
+
+function viewOf(id: string, date: number): DayView {
+  indexSnapshot();
+  const key = id + ":" + date;
+  let view = dayViews[key];
+  if (view === undefined) {
+    const habit = findHabit(id);
+    view = dayView(
+      habit,
+      day(id, date),
+      habit ? sessionCount(links.value, habit, date) : 0
+    );
+    dayViews[key] = view;
   }
-  return emptyDay(id, date);
+  return view;
 }
 
 export function count(id: string, date: number): number {
-  const habit = findHabit(id);
-  return dayView(
-    habit,
-    day(id, date),
-    habit ? sessionCount(links.value, habit, date) : 0
-  ).count;
+  return viewOf(id, date).count;
 }
 
 export function countFloor(id: string, date: number): number {
@@ -67,16 +107,29 @@ export function countFloor(id: string, date: number): number {
 }
 
 export function complete(id: string, date: number): boolean {
-  const habit = findHabit(id);
-  return dayView(
-    habit,
-    day(id, date),
-    habit ? sessionCount(links.value, habit, date) : 0
-  ).complete;
+  return viewOf(id, date).complete;
 }
 
+let agoClock = -1;
+let agoToday = 0;
+let recentDates: number[] = [];
+
 export function ago(offset: number): number {
-  return dateAgo(today(), offset);
+  const clock = now();
+  if (clock !== agoClock) {
+    agoClock = clock;
+    const date = today();
+    if (date !== agoToday) {
+      agoToday = date;
+      recentDates = [];
+      for (let i = 0; i < 7; i++) {
+        recentDates.push(dateAgo(date, i));
+      }
+    }
+  }
+  return offset >= 0 && offset < 7 && offset === Math.floor(offset)
+    ? recentDates[offset]
+    : dateAgo(agoToday, offset);
 }
 
 export function total30(id: string): number {
