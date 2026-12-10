@@ -68,13 +68,13 @@ function clockChanged(): boolean {
   return false;
 }
 
-export function App(props: { frame?: () => boolean; children?: unknown }) {
+export function App(props: { frame?: (time: number) => boolean; children?: unknown }) {
   return (
     <main
       className={appearance.className() + " habits"}
       onFrame={(time) => {
         const themeChanged = appearance.frame(time);
-        const dataChanged = props.frame !== undefined && props.frame();
+        const dataChanged = props.frame !== undefined && props.frame(time);
         const initialized = initialize();
         const timeChanged = clockChanged();
         return themeChanged || dataChanged || initialized || timeChanged;

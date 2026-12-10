@@ -1,6 +1,12 @@
 [app]
 id = "habits"
 source = "app.tsx"
+api = 1
+sequence = 1
+ui = true
+
+[capabilities]
+xyz.waozi.habits.records = 1
 
 [entries.android]
 "alarms" = "ziran/host/alarms/service.json"
@@ -18,6 +24,7 @@ source = "app.tsx"
 "ziran/icons" = "latest"
 "ziran/json" = "latest"
 "ziran/mesh-module" = "latest"
+"ziran/mldsa44" = "latest"
 "ziran/mui" = "latest"
 "ziran/records" = "latest"
 "ziran/rpc" = "latest"

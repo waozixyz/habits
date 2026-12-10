@@ -12,6 +12,7 @@ import { queueChanges } from "./queue";
 import type { Commit, Records } from "./records";
 import { emptyRecords } from "./wire";
 import type { Status } from "./endpoints";
+import type { RecordReceipt } from "./contracts";
 import { selectUploads } from "./sync/uploads";
 import type { Upload } from "ziran/mesh-module/inbe-sync";
 import { validAccountDocument, outbox, copies, prepareRows } from "./sync/state";
@@ -122,10 +123,24 @@ export function createAccountStore(storage: DocumentStorage, scope: AccountScope
   function startSync(upload = true) {
     return createExchange(scoped, upload);
   }
+  function commitResult(id: string, revision: string): RecordReceipt {
+    const before = load(scoped, validAccountDocument);
+    if (before.status !== "ok") {
+      return { status: before.status, revision: "" };
+    }
+    const saved = before.document.receipts[id];
+    if (saved === undefined) {
+      return { status: "missing", revision: "" };
+    }
+    return saved === revision
+      ? { status: "ok", revision }
+      : { status: "conflict", revision: "" };
+  }
   return {
     read: store.read,
     syncedRead,
     commit: store.commit,
+    commitResult,
     uploads,
     acknowledge,
     startSync

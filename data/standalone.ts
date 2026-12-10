@@ -39,6 +39,8 @@ import {
 import { createLinkRegistry } from "../links/providers";
 import { installedLinks } from "../links/installed";
 import type { InstalledLinks } from "../links/installed";
+import { createInstalledRecordService } from "../host/installed-provider";
+import type { InstalledRecordOwner } from "../host/installed-provider";
 
 export function startStandalone() {
   const storage = documents("habits"),
@@ -48,6 +50,7 @@ export function startStandalone() {
   let nextLinkRefresh = 0;
   let current: (() => boolean) | undefined;
   let installed: InstalledLinks | undefined;
+  let recordAccess: InstalledRecordOwner | undefined;
   const pollAccounts = startStandaloneAccounts();
   function stopSync() {
     if (active !== undefined) {
@@ -59,6 +62,7 @@ export function startStandalone() {
     }
     current = undefined;
     installed = undefined;
+    recordAccess = undefined;
     setLinkStore({});
     syncStatus.value = "unavailable";
   }
@@ -158,7 +162,34 @@ export function startStandalone() {
         }
       );
       active = service;
-      setRecordStore({ read: store.syncedRead, commit: store.commit }, service.request);
+      const records = { read: store.syncedRead, commit: store.commit };
+      recordAccess = {
+        scope,
+        publicKey: saved.keys.publicKey,
+        account: () => ({ id: owner, node, name: profile.value.name }),
+        records,
+        commitResult: store.commitResult,
+        committed: () => {
+          if (refreshRecords() === "ok") {
+            restorePreferences();
+          }
+          service.request();
+        },
+        sync: (operation) => {
+          if (operation === 1) {
+            service.request();
+          }
+          const outbox = store.uploads(1);
+          return {
+            status: outbox.status,
+            data:
+              outbox.status === "ok"
+                ? { pending: outbox.writes.length > 0, revision: model.value.revision }
+                : undefined
+          };
+        }
+      };
+      setRecordStore(records, service.request);
       const discovered = installedLinks(linked, scope);
       installed = discovered;
       setLinkStore(discovered.store);
@@ -183,7 +214,12 @@ export function startStandalone() {
     return true;
   }
   observeAccounts(select);
-  return () => {
+  const installedRecords = createInstalledRecordService(() => {
+    pollAccounts();
+    select(accountOwner.value, accountStatus.value);
+    return current !== undefined && current() ? recordAccess : undefined;
+  });
+  function frame() {
     const accountChanged = pollAccounts();
     const selectionChanged = select(accountOwner.value, accountStatus.value);
     if (active === undefined) {
@@ -201,6 +237,9 @@ export function startStandalone() {
     const link = linkStatus.value;
     const sync = syncStatus.value;
     const write = writeStatus.value;
+    installedRecords.frame(
+      current !== undefined && current() ? recordAccess : undefined
+    );
     active.frame();
     const at = now();
     if (installed !== undefined) {
@@ -226,5 +265,6 @@ export function startStandalone() {
       settled ||
       linkedSettled
     );
-  };
+  }
+  return { frame, handle: installedRecords.handle };
 }

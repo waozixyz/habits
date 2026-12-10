@@ -1,12 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="xyz.waozi.habits">
     <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="35" />
+    <queries>
+        <provider android:authorities="org.ziranlang.installedapp.practice" />
+        <provider android:authorities="org.ziranlang.installedapp.diary" />
+    </queries>
     <application android:label="Habits" android:icon="@drawable/icon" android:allowBackup="false"
         android:extractNativeLibs="true"
         android:networkSecurityConfig="@xml/ziran_mesh_network_security"
         android:theme="@android:style/Theme.Material.NoActionBar">
         <profileable android:shell="true" />
         <activity android:name="com.ziran.app.ZxActivity" android:exported="true"
+            android:launchMode="singleTask"
             android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|uiMode"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -14,6 +19,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <provider android:name="com.ziran.app.InstalledServiceProvider"
+            android:authorities="org.ziranlang.installedapp.habits" android:exported="true">
+            <meta-data android:name="org.ziranlang.installed-api" android:value="1" />
+            <meta-data android:name="org.ziranlang.installed-contract.xyz.waozi.habits.records"
+                android:value="1" />
+            <meta-data android:name="org.ziranlang.installed-ui" android:value="true" />
+        </provider>
         <receiver android:name="com.ziran.modules.AlarmReceiver" android:exported="false" />
         <receiver android:name="com.ziran.modules.BootReceiver" android:exported="true">
             <intent-filter>

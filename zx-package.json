@@ -1,16 +1,39 @@
 {
   "format": 1,
   "name": "waozi-apps/habits",
-  "description": "Link operations for applications that share records with Habits.",
+  "description": "The Habits view and link contracts for applications with a Habits records provider.",
   "entries": {
+    "embedded": {
+      "source": "embedded.tsx",
+      "kind": "library"
+    },
     "links": {
       "source": "links/service.ts",
       "kind": "library"
     }
   },
   "dependencies": {
+    "waozi-apps/entity": "latest",
+    "waozi-apps/lumi": "latest",
+    "ziran/app": "latest",
+    "ziran/bytes": "latest",
+    "ziran/charts": "latest",
+    "ziran/color": "latest",
+    "ziran/crypto-module": "latest",
+    "ziran/formula": "latest",
+    "ziran/i18n": "latest",
+    "ziran/icons": "latest",
     "ziran/json": "latest",
+    "ziran/mesh-module": "latest",
+    "ziran/mui": "latest",
+    "ziran/records": "latest",
     "ziran/rpc": "latest",
-    "ziran/storage": "latest"
+    "ziran/scroll": "latest",
+    "ziran/statistics": "latest",
+    "ziran/storage": "latest",
+    "ziran/sync": "latest",
+    "ziran/text": "latest",
+    "ziran/time": "latest",
+    "ziran/ui": "latest"
   }
 }

@@ -363,10 +363,25 @@ Missing or deleted edits cannot open a blank new habit or restore a tombstone.
 Record composition lives in `editor/record.ts`, independently of the UI.
 
 `app.tsx` opens standalone records for the selected Entity account or guest.
-Import `embedded.tsx` to use Habits with another application’s records provider.
+The `waozi-apps/habits/embedded` library exports the Habits view and the host
+interface. When a host uses the current Habits installation as its records
+provider, it supplies the selected Entity account, Mesh node and signer.
 
 ```tsx
-import {App,connectHost,connectServices,refreshHost} from "./embedded";
+import { App, createHabitsTab } from "waozi-apps/habits/embedded";
+
+const habits = createHabitsTab(selectedHabitsScope);
+export default <window title="Habits"><App session={habits} locale={currentLocale} /></window>;
+```
+
+`selectedHabitsScope` returns `{ owner, node, sign }` or `undefined`. The signer
+signs with the selected Entity key. The installed Habits app validates the
+signed request, owns the records and sync session, and confirms a write only
+after its receipt is durable. The host can supply its own records provider
+through the typed interface or the endpoint adapter.
+
+```tsx
+import {App,connectHost,connectServices,refreshHost} from "waozi-apps/habits/embedded";
 connectHost(connectServices(call));
 export default <window title="Habits"><App/></window>;
 // Call refreshHost() after the embedding application's account or sync changes.
