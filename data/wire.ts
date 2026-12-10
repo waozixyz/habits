@@ -2,11 +2,12 @@ import { parseJson } from "ziran";
 import { isObject } from "ziran/json/json";
 import type { Records, Commit } from "./records";
 import { validTargetKeys } from "../links/targets";
+import { rowFinder } from "./merge";
 
 // Field order is the original v1 encoder order, used by commit receipts.
 // s = string, b = boolean, i = int32, n = integer, m = optional local minute,
 // l = optional list of qualified linked target IDs.
-const schemas: Record<string, string> = {
+const descriptors: Record<string, string> = {
   account: "id:s,name:s",
   event: "id:s,kind:i,habit_id:s,reward_id:s,halves:n,local_date:i,at:n",
   sync: "pending:b,revision:s",
@@ -45,6 +46,80 @@ export function emptyRecords(revision: string): Records {
   };
 }
 
+interface Field {
+  name: string;
+  kind: string;
+  shape?: Schema;
+}
+
+interface Schema {
+  fields: Field[];
+  id: boolean;
+  habit: boolean;
+  date: boolean;
+  revision: boolean;
+  key: boolean;
+}
+
+function named(names: string[], schema: string): boolean {
+  for (let i = 0; i < names.length; i++) {
+    if (names[i] === schema) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function compile(): Record<string, Schema> {
+  const result: Record<string, Schema> = {},
+    links: Field[] = [],
+    targets: string[] = [],
+    names = Object.keys(descriptors);
+  for (let i = 0; i < names.length; i++) {
+    const schema = names[i],
+      text = descriptors[schema],
+      fields: Field[] = [];
+    let start = 0;
+    while (start < text.length) {
+      let end = text.indexOf(",", start);
+      if (end < 0) {
+        end = text.length;
+      }
+      const separator = text.indexOf(":", start),
+        kind = text.slice(separator + 1, end),
+        field: Field = { name: text.slice(start, separator), kind };
+      if (kind.charAt(0) === "[") {
+        field.kind = "[";
+        links.push(field);
+        targets.push(kind.slice(1));
+      } else if (kind.length > 1) {
+        field.kind = "o";
+        links.push(field);
+        targets.push(kind);
+      }
+      fields.push(field);
+      start = end + 1;
+    }
+    result[schema] = {
+      fields,
+      id: named(
+        ["habit", "entry", "change", "reward", "wallet", "account", "event"],
+        schema
+      ),
+      habit: named(["entry", "day", "change"], schema),
+      date: named(["entry", "day"], schema),
+      revision: named(["records", "sync"], schema),
+      key: schema === "setting"
+    };
+  }
+  for (let i = 0; i < links.length; i++) {
+    links[i].shape = result[targets[i]];
+  }
+  return result;
+}
+
+const schemas = compile();
+
 function integer(value: unknown): value is number {
   return (
     typeof value === "number" &&
@@ -53,122 +128,136 @@ function integer(value: unknown): value is number {
   );
 }
 
-export function validate(value: unknown, schema: string): boolean {
+function valueValid(value: Record<string, unknown>, field: Field): boolean {
+  const item = value[field.name],
+    kind = field.kind;
+  if (kind === "s") {
+    return typeof item === "string";
+  }
+  if (kind === "b") {
+    return typeof item === "boolean";
+  }
+  if (kind === "l") {
+    return item === undefined || validTargetKeys(item);
+  }
+  if (kind === "n" || kind === "i" || kind === "m") {
+    if (kind === "m" && item === undefined) {
+      value[field.name] = 0;
+      return true;
+    }
+    return (
+      integer(item) &&
+      (kind !== "i" || (item >= -2147483648 && item <= 2147483647)) &&
+      (kind !== "m" || (item >= 0 && item <= 1440))
+    );
+  }
+  if (kind === "[") {
+    if (!Array.isArray(item)) {
+      return false;
+    }
+    for (let i = 0; i < item.length; i++) {
+      if (!shapeValid(item[i], field.shape as Schema)) {
+        return false;
+      }
+    }
+    return true;
+  }
+  return shapeValid(item, field.shape as Schema);
+}
+
+function rulesValid(value: Record<string, unknown>, shape: Schema): boolean {
+  return (
+    (!shape.id || value.id !== "") &&
+    (!shape.habit || value.habit_id !== "") &&
+    (!shape.date || (value.local_date as number) > 0) &&
+    (!shape.revision || value.revision !== "") &&
+    (!shape.key || value.key !== "")
+  );
+}
+
+function shapeValid(value: unknown, shape: Schema): boolean {
   if (!isObject(value)) {
     return false;
   }
-  const fields = schemas[schema];
-  if (typeof fields !== "string") {
-    return false;
-  }
-  let start = 0;
-  while (start < fields.length) {
-    let end = fields.indexOf(",", start);
-    if (end < 0) {
-      end = fields.length;
-    }
-    const separator = fields.indexOf(":", start),
-      name = fields.slice(start, separator),
-      kind = fields.slice(separator + 1, end);
-    const field = value[name];
-    if (kind === "s") {
-      if (typeof field !== "string") {
-        return false;
-      }
-    } else if (kind === "b") {
-      if (typeof field !== "boolean") {
-        return false;
-      }
-    } else if (kind === "l") {
-      if (field !== undefined && !validTargetKeys(field)) {
-        return false;
-      }
-    } else if (kind === "n" || kind === "i" || kind === "m") {
-      if (kind === "m" && field === undefined) {
-        value[name] = 0;
-      } else if (
-        !integer(field) ||
-        (kind === "i" && (field < -2147483648 || field > 2147483647)) ||
-        (kind === "m" && (field < 0 || field > 1440))
-      ) {
-        return false;
-      }
-    } else if (kind.charAt(0) === "[") {
-      if (!Array.isArray(field)) {
-        return false;
-      }
-      for (let i = 0; i < field.length; i++) {
-        if (!validate(field[i], kind.slice(1))) {
-          return false;
-        }
-      }
-    } else if (!validate(field, kind)) {
+  const fields = shape.fields;
+  for (let i = 0; i < fields.length; i++) {
+    if (!valueValid(value, fields[i])) {
       return false;
     }
-    start = end + 1;
   }
-  if (
-    (schema === "habit" ||
-      schema === "entry" ||
-      schema === "change" ||
-      schema === "reward" ||
-      schema === "wallet") &&
-    value.id === ""
-  ) {
-    return false;
+  return rulesValid(value, shape);
+}
+
+export function validate(value: unknown, schema: string): boolean {
+  const shape = schemas[schema];
+  return shape !== undefined && shapeValid(value, shape);
+}
+
+export function validMerge(records: Records, changes: Records): boolean {
+  const shape = schemas.records,
+    fields = shape.fields;
+  for (let i = 0; i < fields.length; i++) {
+    const field = fields[i];
+    if (field.kind !== "[") {
+      if (!valueValid(records, field)) {
+        return false;
+      }
+      continue;
+    }
+    const rows = records[field.name],
+      changed = changes[field.name] as unknown[];
+    if (!Array.isArray(rows)) {
+      return false;
+    }
+    if (!changed.length) {
+      continue;
+    }
+    const at = rowFinder(rows, field.name, changed.length);
+    for (let j = 0; j < changed.length; j++) {
+      const position = at(changed[j]);
+      if (position < 0 || !shapeValid(rows[position], field.shape as Schema)) {
+        return false;
+      }
+    }
   }
-  if (
-    (schema === "entry" || schema === "day" || schema === "change") &&
-    value.habit_id === ""
-  ) {
-    return false;
+  return rulesValid(records, shape);
+}
+
+function canonicalShape(
+  value: Record<string, unknown>,
+  shape: Schema
+): Record<string, unknown> {
+  const result: Record<string, unknown> = {},
+    fields = shape.fields;
+  for (let i = 0; i < fields.length; i++) {
+    const field = fields[i],
+      name = field.name,
+      kind = field.kind,
+      item = value[name];
+    if (kind === "[") {
+      const source = item as Record<string, unknown>[],
+        rows: Record<string, unknown>[] = [];
+      for (let j = 0; j < source.length; j++) {
+        rows.push(canonicalShape(source[j], field.shape as Schema));
+      }
+      result[name] = rows;
+    } else if (kind === "o") {
+      result[name] = canonicalShape(
+        item as Record<string, unknown>,
+        field.shape as Schema
+      );
+    } else if ((kind !== "m" || item !== 0) && (kind !== "l" || item !== undefined)) {
+      result[name] = item;
+    }
   }
-  if ((schema === "entry" || schema === "day") && (value.local_date as number) <= 0) {
-    return false;
-  }
-  if ((schema === "account" || schema === "event") && value.id === "") {
-    return false;
-  }
-  if ((schema === "records" || schema === "sync") && value.revision === "") {
-    return false;
-  }
-  if (schema === "setting" && value.key === "") {
-    return false;
-  }
-  return true;
+  return result;
 }
 
 export function canonical(
   value: Record<string, unknown>,
   schema: string
 ): Record<string, unknown> {
-  const result: Record<string, unknown> = {},
-    fields = schemas[schema];
-  let start = 0;
-  while (start < fields.length) {
-    let end = fields.indexOf(",", start);
-    if (end < 0) {
-      end = fields.length;
-    }
-    const separator = fields.indexOf(":", start),
-      name = fields.slice(start, separator),
-      kind = fields.slice(separator + 1, end);
-    const field = value[name];
-    if (kind.charAt(0) === "[") {
-      const source = field as Record<string, unknown>[],
-        rows: Record<string, unknown>[] = [];
-      for (let i = 0; i < source.length; i++) {
-        rows.push(canonical(source[i], kind.slice(1)));
-      }
-      result[name] = rows;
-    } else if (kind.length > 1) {
-      result[name] = canonical(field as Record<string, unknown>, kind);
-    } else if ((kind !== "m" || field !== 0) && (kind !== "l" || field !== undefined)) {
-      result[name] = field;
-    }
-    start = end + 1;
-  }
-  return result;
+  return canonicalShape(value, schemas[schema]);
 }
 
 export function decodeRecords(text: string): { ok: boolean; records: Records } {

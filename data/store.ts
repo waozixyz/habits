@@ -1,8 +1,8 @@
 import { isObject } from "ziran/json/json";
 import { sha256 } from "ziran/crypto-module/sha256";
 import type { DocumentStorage, DocumentWrite } from "ziran/storage/documents";
-import { documentName, load, prepareDocument } from "./document";
-import type { Document, Snapshot } from "./document";
+import { documentName, keep, load, prepareDocument } from "./document";
+import type { Document, Prepared, Snapshot } from "./document";
 import { mergeRecords } from "./merge";
 import { encodeCommit, validate } from "./wire";
 import type { Records, Commit } from "./records";
@@ -14,7 +14,7 @@ export function createStore(
     before: Snapshot,
     change: Commit,
     revision: string
-  ) => Document | undefined,
+  ) => Prepared | undefined,
   valid?: (document: Document) => boolean
 ) {
   function read(): { status: Status; records: Records } {
@@ -60,6 +60,7 @@ export function createStore(
         ? prepareDocument(
             before.document,
             mergeRecords(before.records, change.records, revision),
+            change.records,
             change.id
           )
         : prepare(before, change, revision);
@@ -69,12 +70,16 @@ export function createStore(
     if (before.expected === undefined) {
       return { status: "failed", revision: "" };
     }
-    const write = storage.writeIf(documentName, JSON.stringify(next), before.expected);
+    const text = JSON.stringify(next.document),
+      write = storage.writeIf(documentName, text, before.expected);
     if (write === undefined || write.failed()) {
       return { status: "failed", revision: "" };
     }
     if (write.conflict()) {
       return { status: "conflict", revision: "" };
+    }
+    if (valid === undefined || valid(next.document)) {
+      keep(text, valid, next.records, next.document);
     }
     return write.done()
       ? { status: "ok", revision }

@@ -1,5 +1,6 @@
 import { signal } from "ziran";
 import {
+  checkedStore,
   setRecordStore,
   clearRecordStore,
   refreshRecords,
@@ -154,21 +155,24 @@ function bindScope(value: HabitsHost, generation: number, identity: string): Sta
   resetScopedStatus();
   setLinkStore({});
   const owner = recordOwner.value + 1;
-  const status: Status = setRecordStore(value.records, (before, change) => {
-    if (!current(generation, owner)) {
-      return;
-    }
-    const events = recordEvents(before, change.records);
-    if (events.length) {
-      const delivered: Status = value.entity ? value.entity(events) : "unavailable";
+  const status: Status = setRecordStore(
+    checkedStore(value.records),
+    (before, change) => {
+      if (!current(generation, owner)) {
+        return;
+      }
+      const events = recordEvents(before, change.records);
+      if (events.length) {
+        const delivered: Status = value.entity ? value.entity(events) : "unavailable";
+        if (current(generation, owner)) {
+          entityStatus.value = delivered;
+        }
+      }
       if (current(generation, owner)) {
-        entityStatus.value = delivered;
+        sync(1);
       }
     }
-    if (current(generation, owner)) {
-      sync(1);
-    }
-  });
+  );
   if (!current(generation, owner)) {
     return "conflict";
   }

@@ -4,7 +4,7 @@ import type { DocumentStorage, DocumentWrite } from "ziran/storage/documents";
 import { acknowledge as acknowledgeWrites } from "ziran/sync/outbox";
 import { copyObject } from "ziran/json/json";
 import { documentName, load, prepareDocument } from "./document";
-import type { Document, Snapshot } from "./document";
+import type { Document, Prepared, Snapshot } from "./document";
 import { createStore } from "./store";
 import { mergeRecords } from "./merge";
 import { orderRecords } from "./order";
@@ -21,7 +21,7 @@ function prepareAccountDocument(
   before: Snapshot,
   change: Commit,
   revision: string
-): Document | undefined {
+): Prepared | undefined {
   const prepared = prepareRows(change.records);
   if (prepared === undefined) {
     return undefined;
@@ -29,7 +29,7 @@ function prepareAccountDocument(
   const records = orderRecords(
     mergeRecords(before.records, prepared, revision, Math.floor(Date.now() / 1000))
   );
-  const next = prepareDocument(before.document, records, change.id);
+  const next = prepareDocument(before.document, records, change.records, change.id);
   if (next === undefined) {
     return undefined;
   }
@@ -37,7 +37,7 @@ function prepareAccountDocument(
   if (queued === undefined) {
     return undefined;
   }
-  next.outbox = queued;
+  next.document.outbox = queued;
   return next;
 }
 // A store captures one owner/server pair. Account switching creates another

@@ -28,21 +28,62 @@ export function indexRows(rows: unknown[], group: string): Record<string, number
   return positions;
 }
 
+function sameRow(
+  row: Record<string, unknown>,
+  other: Record<string, unknown>,
+  group: string
+): boolean {
+  if (group === "days") {
+    return row.habit_id === other.habit_id && row.local_date === other.local_date;
+  }
+  return group === "settings" ? row.key === other.key : row.id === other.id;
+}
+
+function scan(rows: unknown[], row: Record<string, unknown>, group: string): number {
+  for (let i = 0; i < rows.length; i++) {
+    if (sameRow(rows[i] as Record<string, unknown>, row, group)) {
+      return i;
+    }
+  }
+  return -1;
+}
+
+const scanLimit = 8;
+
+export function rowFinder(
+  rows: unknown[],
+  group: string,
+  lookups: number
+): (row: unknown) => number {
+  if (lookups <= scanLimit) {
+    return (row: unknown) => scan(rows, row as Record<string, unknown>, group);
+  }
+  const positions = indexRows(rows, group);
+  return (row: unknown) => {
+    const at = positions["$" + rowId(row as Record<string, unknown>, group)];
+    return at === undefined ? -1 : at;
+  };
+}
+
 function mergeRows(
   before: unknown[],
   changes: unknown[],
   group: string,
   timestamp: number
 ): unknown[] {
+  if (!changes.length) {
+    return before;
+  }
   const rows: Record<string, unknown>[] = [],
-    positions = indexRows(before, group);
+    positions = changes.length > scanLimit ? indexRows(before, group) : undefined;
   for (let i = 0; i < before.length; i++) {
     rows.push(before[i] as Record<string, unknown>);
   }
   for (let i = 0; i < changes.length; i++) {
     const change = changes[i] as Record<string, unknown>,
-      key = "$" + rowId(change, group),
-      at = positions[key];
+      key = positions === undefined ? "" : "$" + rowId(change, group),
+      found = positions === undefined ? scan(rows, change, group) : -1,
+      at = positions === undefined ? (found < 0 ? undefined : found) : positions[key];
     const previous = at !== undefined ? rows[at] : {};
     const next = mergeObject(previous, change);
     if (timestamp > 0) {
@@ -55,7 +96,9 @@ function mergeRows(
     if (at !== undefined) {
       rows[at] = next;
     } else {
-      positions[key] = rows.length;
+      if (positions !== undefined) {
+        positions[key] = rows.length;
+      }
       rows.push(next);
     }
   }

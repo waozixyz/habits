@@ -38,6 +38,22 @@ export function clearRecordStore(status: Status = "unavailable") {
   readStatus.value = status;
 }
 
+export function checkedStore(value: RecordStore): RecordStore {
+  return {
+    read: () => {
+      const result = value.read();
+      if (result.status !== "ok" || result.records === undefined) {
+        return result;
+      }
+      const copy = JSON.parse(JSON.stringify(result.records)) as unknown;
+      return validate(copy, "records")
+        ? { status: "ok", records: copy as Records }
+        : { status: "failed", records: emptyRecords("") };
+    },
+    commit: value.commit
+  };
+}
+
 export function setRecordStore(value: RecordStore, after?: Committed): Status {
   pending = undefined;
   store = value;
@@ -105,12 +121,7 @@ export function refreshRecords(): Status {
   let status: Status = result.status,
     next = emptyRecords("");
   if (status === "ok" && result.records !== undefined) {
-    const copy = JSON.parse(JSON.stringify(result.records)) as unknown;
-    if (validate(copy, "records")) {
-      next = copy as Records;
-    } else {
-      status = "failed";
-    }
+    next = result.records;
   } else if (status === "ok") {
     status = "failed";
   }
