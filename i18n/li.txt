@@ -318,3 +318,6 @@ diary_gallery_insert|Voeg un foto in
 diary_gallery_empty|D’r zien gein foto’s veur deze daag.
 quick_add|Snel toeveuge
 detailed_add|Touveuge mit details
+habit_archive_button|Deactivere
+habit_archived|Gepauzeerd
+entry_edit|Bewirke

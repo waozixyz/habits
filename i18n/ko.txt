@@ -318,3 +318,6 @@ diary_gallery_insert|사진 삽입
 diary_gallery_empty|이 날짜에 사진이 없어요
 quick_add|빠른 추가
 detailed_add|세부 설정으로 추가
+habit_archive_button|보관
+habit_archived|습관을 보관했습니다
+entry_edit|기록 수정

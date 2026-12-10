@@ -318,3 +318,6 @@ diary_gallery_insert|Lisa foto
 diary_gallery_empty|Selle päeva kohta pole fotosid
 quick_add|Kiire lisamine
 detailed_add|Lisa koos üksikasjadega
+habit_archive_button|Arhiveeri
+habit_archived|Harjumus arhiveeritud
+entry_edit|Muuda kirjet

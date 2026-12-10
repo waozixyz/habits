@@ -318,3 +318,6 @@ diary_gallery_insert|Aw bɛ foto dɔ don a kɔnɔ
 diary_gallery_empty|Foto si tɛ yen nin don in na.
 quick_add|A fara ka teli
 detailed_add|A fara ni kunnafoniw ye
+habit_archive_button|A’ ye baara kɛ
+habit_archived|A bɛ jɔ dɔɔnin
+entry_edit|Falen

@@ -318,3 +318,6 @@ diary_gallery_insert|إدراج صورة
 diary_gallery_empty|لا توجد صور لهذا اليوم
 quick_add|إضافة سريعة
 detailed_add|إضافة مع التفاصيل
+habit_archive_button|أرشفة
+habit_archived|تمت أرشفة العادة
+entry_edit|تعديل

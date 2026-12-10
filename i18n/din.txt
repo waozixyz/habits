@@ -318,3 +318,6 @@ diary_gallery_insert|Tääu ë thura
 diary_gallery_empty|Acïn thuraa ke ye köölë.
 quick_add|Juëkë apɛi
 detailed_add|Juëkë kek wël cï gät
+habit_archive_button|Cɔk thök
+habit_archived|Acï kɔ̈ɔ̈c
+entry_edit|Wɛ̈ɛ̈r

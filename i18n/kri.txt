@@ -318,3 +318,6 @@ diary_gallery_insert|Put wan foto insay
 diary_gallery_empty|No foto nɔ de fɔ dis de.
 quick_add|Ad kwik
 detailed_add|Ad wit ditel
+habit_archive_button|Diaktiv am
+habit_archived|Dɛn dɔn stɔp fɔ tɔk
+entry_edit|Edit di entry

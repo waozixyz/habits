@@ -318,3 +318,6 @@ diary_gallery_insert|Masukkon sada poto
 diary_gallery_empty|Lang dong foto bani ari on.
 quick_add|Tambahhon hatop
 detailed_add|Tambahhon pakon rincian
+habit_archive_button|Nonaktifkon
+habit_archived|Iparontihon
+entry_edit|Ubah

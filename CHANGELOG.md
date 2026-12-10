@@ -3,7 +3,13 @@
 ## [Unreleased]
 
 - Use a compact Habits header with profile, progress and a combined coin balance
-  and Shop button. Open Quick add or Detailed add from the floating Add menu.
+  and Shop button. The plus beside today’s progress opens Quick add and Detailed add.
+- Show completions, streaks and activity together in Statistics, with measurements,
+  answers and linked practice details below.
+- Archive a habit by dragging it to the bottom target. Remove the reorder and
+  deactivate buttons from habit details and hide the overview’s Today heading.
+- Give daily entries individual edit and delete controls and a separate Add entry
+  button.
 - Remove the automatic Habits guide and its inline habit expansion.
 - Sync the shop's borrowing allowance across account devices, including existing
   saved values, and keep the shop balance panel concise.

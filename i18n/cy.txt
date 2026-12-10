@@ -318,3 +318,6 @@ diary_gallery_insert|Mewnosod llun
 diary_gallery_empty|Dim lluniau ar gyfer y diwrnod hwn
 quick_add|Ychwanegu’n gyflym
 detailed_add|Ychwanegu gyda manylion
+habit_archive_button|Archifo
+habit_archived|Arfer wedi’i archifo
+entry_edit|Golygu’r cofnod

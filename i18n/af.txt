@@ -318,3 +318,6 @@ diary_gallery_insert|Voeg ’n foto in
 diary_gallery_empty|Geen foto’s vir hierdie dag nie
 quick_add|Voeg vinnig by
 detailed_add|Voeg met besonderhede by
+habit_archive_button|Argiveer
+habit_archived|Gewoonte geargiveer
+entry_edit|Wysig

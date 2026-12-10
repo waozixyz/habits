@@ -60,3 +60,105 @@
 .entry-value {
   font-weight: 700;
 }
+
+.day-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0 20px;
+}
+
+.day-titlebar {
+  min-height: 50px;
+  border-bottom: 1px solid var(--mui-divider);
+}
+
+.day-titlebar h1 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.day-date {
+  color: var(--muted);
+  margin: 12px 0 18px;
+}
+
+.day-entries {
+  margin-bottom: 20px;
+}
+
+.day-entries-header,
+.day-entry-header,
+.day-entry-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.day-entries-header {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.day-entries-header h2 {
+  margin: 0;
+  font-size: var(--mui-font-18);
+  overflow-wrap: anywhere;
+}
+
+#entry-add {
+  min-height: 44px;
+  max-width: 60%;
+  padding: 0 14px;
+  border-radius: 12px;
+}
+
+.day-entry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.day-entry {
+  padding: 10px 12px;
+  border: 1px solid var(--mui-divider);
+  border-radius: 14px;
+  background: var(--mui-surface-container);
+}
+
+.day-entry-header {
+  justify-content: space-between;
+}
+
+.day-entry-header p,
+.day-entry-answer p {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.day-entry-header p {
+  font-weight: 700;
+}
+
+.day-entry-actions {
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.habits .day-entry-actions button {
+  appearance: none;
+  background: var(--card);
+}
+
+.habits button.day-entry-trash {
+  color: var(--mui-error-main);
+}
+
+.day-entry-answer {
+  margin: 8px 0 4px;
+}
+
+.day-entry-finish {
+  margin-top: 10px;
+}

@@ -318,3 +318,6 @@ diary_gallery_insert|Insérer une photo
 diary_gallery_empty|Aucune photo pour cette journée
 quick_add|Ajout rapide
 detailed_add|Ajout détaillé
+habit_archive_button|Archiver
+habit_archived|Habitude archivée
+entry_edit|Modifier l’entrée

@@ -318,3 +318,6 @@ diary_gallery_insert|Thlalak pakhat dah lut rawh
 diary_gallery_empty|Hemi ni atan hian thlalak a awm lo.
 quick_add|Rang taka belhchhah
 detailed_add|A chipchiar telin belhchhah
+habit_archive_button|Deactivate theih a ni
+habit_archived|A chawlhsan
+entry_edit|Siam ṭha

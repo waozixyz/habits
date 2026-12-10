@@ -318,3 +318,6 @@ diary_gallery_insert|Foto afügen
 diary_gallery_empty|Keng Fotoe fir dësen Dag
 quick_add|Séier dobäisetzen
 detailed_add|Mat Detailer dobäisetzen
+habit_archive_button|Archivéieren
+habit_archived|Gewunnecht archivéiert
+entry_edit|Andrag änneren

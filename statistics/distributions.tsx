@@ -2,15 +2,15 @@ import { BarChart } from "ziran/charts/bars";
 import { state } from "../state";
 import { t } from "../locale";
 import { habitColor } from "../list/presentation";
-import { statistics, statisticsWidth } from "./state";
+import { statistics } from "./state";
 
 function color(): string {
   return statistics().habit ? habitColor(statistics().habit!) : "#00864b";
 }
 
-export function HourlyActivity() {
+export function HourlyActivity(props: { width: () => number }) {
   return (
-    <section className="statistics-section">
+    <section className="statistics-panel">
       <h2>{t(state.locale.value, "stats_hourly_title")}</h2>
       <p className="statistics-empty" when={statistics().completion.hourTotal === 0}>
         {t(state.locale.value, "stats_hourly_empty")}
@@ -26,7 +26,7 @@ export function HourlyActivity() {
             )
           }
           ticks={() => ["00:00", "06:00", "12:00", "18:00", "24:00"]}
-          width={statisticsWidth}
+          width={() => props.width() - 28}
           color={color}
         />
       </div>
@@ -34,9 +34,9 @@ export function HourlyActivity() {
   );
 }
 
-export function WeekdayPattern() {
+export function WeekdayPattern(props: { width: () => number }) {
   return (
-    <section className="statistics-section" when={statistics().habit !== undefined}>
+    <section className="statistics-panel" when={statistics().habit !== undefined}>
       <h2>{t(state.locale.value, "stats_weekday_pattern")}</h2>
       <BarChart
         id="statistics-weekdays"
@@ -55,7 +55,7 @@ export function WeekdayPattern() {
             "day_sat"
           ].map((key) => t(state.locale.value, key))
         }
-        width={statisticsWidth}
+        width={() => props.width() - 28}
         color={color}
         height={84}
       />

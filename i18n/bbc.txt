@@ -318,3 +318,6 @@ diary_gallery_insert|Masukkon foto
 diary_gallery_empty|Dang adong foto ni ari on.
 quick_add|Tambahon hatop
 detailed_add|Tambahon dohot rincian
+habit_archive_button|Manonahon .
+habit_archived|Dipasohot .
+entry_edit|Ubah

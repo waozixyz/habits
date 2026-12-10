@@ -3,7 +3,7 @@ import { CompletionTrend } from "../statistics/charts";
 import { state } from "../state";
 import { t } from "../locale";
 import { statistics, statisticsWidth, closeStatistics } from "../statistics/state";
-import { Figure, FigurePair } from "../statistics/figures";
+import { Figure } from "../statistics/figures";
 import { dayCount } from "../statistics/presentation";
 import { AnswerSummary, SpanSummary } from "../statistics/answer-summary";
 import { HourlyActivity, WeekdayPattern } from "../statistics/distributions";
@@ -16,71 +16,92 @@ import {
   PracticeHolds
 } from "../statistics/practice-summary";
 
+const panelGap = 12;
+
+function wide(): boolean {
+  return statisticsWidth() >= 730;
+}
+
+function activityWidth(): number {
+  return wide() ? Math.floor((statisticsWidth() - panelGap) * 0.38) : statisticsWidth();
+}
+
+function trendWidth(): number {
+  return wide() ? statisticsWidth() - panelGap - activityWidth() : statisticsWidth();
+}
+
+function figureWidth(): number {
+  const count = statistics().habit ? 3 : 2;
+  return Math.floor((statisticsWidth() - (count - 1) * panelGap) / count);
+}
+
+function completionValue(): string {
+  const { completion, habit } = statistics();
+  return habit ? `${completion.done} / ${completion.due}` : String(completion.done);
+}
+
 export function Statistics() {
   return (
     <section className="statistics-screen" when={state.screen.value === "statistics"}>
       <div width={statisticsWidth()}>
-        <IconButton
-          id="statistics-back"
-          icon={21}
-          label={() => t(state.locale.value, "back_button")}
-          onClick={closeStatistics}
-        />
-        <div className="statistics-title">
+        <header className="statistics-heading">
+          <IconButton
+            id="statistics-back"
+            icon={21}
+            label={() => t(state.locale.value, "back_button")}
+            onClick={closeStatistics}
+          />
+          <h1>{t(state.locale.value, "statistics_title")}</h1>
+        </header>
+        <div className="statistics-scope">
           <div when={statistics().habit !== undefined}>
-            <HabitBadge habit={() => statistics().habit!} size={40} />
+            <HabitBadge habit={() => statistics().habit!} size={34} />
           </div>
-          <h1>
-            {statistics().habit
-              ? statistics().habit!.name
-              : t(state.locale.value, "stats_all_habits")}
-          </h1>
+          <p>{statistics().habit?.name ?? t(state.locale.value, "stats_all_habits")}</p>
         </div>
-        <p className="statistics-subtitle">
-          {t(state.locale.value, "statistics_title")}
-        </p>
-        <FigurePair
-          firstLabel={() =>
-            t(
-              state.locale.value,
-              statistics().habit ? "stats_current_streak" : "tab_habits"
-            )
-          }
-          first={() =>
-            statistics().habit
-              ? dayCount(statistics().completion.current)
-              : String(statistics().habitCount)
-          }
-          secondLabel={() => t(state.locale.value, "stats_last_30_days")}
-          second={() =>
-            statistics().habit
-              ? String(statistics().completion.done) +
-                "/" +
-                String(statistics().completion.due)
-              : String(statistics().completion.done)
-          }
-        />
-        {statistics().habit === undefined && statistics().trends.length > 0 ? (
-          <MeasurementTrends />
-        ) : (
-          <CompletionTrend />
-        )}
-        <HourlyActivity />
-        <SpanSummary />
-        <PracticeMood />
-        <PracticeHolds />
-        <WeekdayPattern />
-        <PracticeTime />
-        <section
-          className="statistics-section"
-          when={statistics().habit !== undefined && !statistics().practice.linked}
-        >
+        <div className="statistics-overview">
           <Figure
+            width={figureWidth}
+            label={() => t(state.locale.value, "stats_last_30_days")}
+            value={completionValue}
+          />
+          <Figure
+            when={() => statistics().habit !== undefined}
+            width={figureWidth}
+            label={() => t(state.locale.value, "stats_current_streak")}
+            value={() => dayCount(statistics().completion.current)}
+          />
+          <Figure
+            when={() => statistics().habit !== undefined}
+            width={figureWidth}
             label={() => t(state.locale.value, "stats_best_streak")}
             value={() => dayCount(statistics().completion.best)}
           />
-        </section>
+          <Figure
+            when={() => statistics().habit === undefined}
+            width={figureWidth}
+            label={() => t(state.locale.value, "tab_habits")}
+            value={() => String(statistics().habitCount)}
+          />
+        </div>
+        <div
+          className="statistics-layout"
+          style={wide() ? "flex-direction:row" : "flex-direction:column"}
+        >
+          <div width={trendWidth()}>
+            <CompletionTrend width={trendWidth} />
+          </div>
+          <div className="statistics-activity" width={activityWidth()}>
+            <HourlyActivity width={activityWidth} />
+            <WeekdayPattern width={activityWidth} />
+          </div>
+        </div>
+        <MeasurementTrends />
+        <SpanSummary />
         <AnswerSummary />
+        <PracticeTime />
+        <PracticeMood />
+        <PracticeHolds />
         <Changes />
       </div>
     </section>

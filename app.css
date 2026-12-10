@@ -385,12 +385,6 @@ textarea.field {
 .habit-page-today p {
   margin: 0;
 }
-.habit-page-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0 0 16px;
-}
 .editor-titlebar {
   display: flex;
   align-items: center;
@@ -674,5 +668,31 @@ textarea.field {
 }
 .habit-drag-face p {
   margin: 0;
+  color: var(--fg);
   font-size: var(--mui-font-13);
+}
+
+.habit-archive-drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 12px;
+  border: 1px dashed var(--mui-primary-main);
+  border-radius: 14px;
+  background: var(--mui-surface-container);
+  color: var(--fg);
+  box-shadow: var(--mui-elevation-5);
+  pointer-events: none;
+}
+
+.habit-archive-drop-active {
+  border-style: solid;
+  background: var(--mui-primary-main);
+  color: var(--mui-primary-contrast);
+}
+
+.habit-archive-drop p {
+  margin: 0;
+  font-weight: 700;
 }

@@ -318,3 +318,6 @@ diary_gallery_insert|Mete yon foto
 diary_gallery_empty|Pa gen foto pou jou sa a
 quick_add|Ajoute vit
 detailed_add|Ajoute ak detay
+habit_archive_button|Achive
+habit_archived|Abitid la achive
+entry_edit|Modifye antre a

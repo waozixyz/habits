@@ -318,3 +318,6 @@ diary_gallery_insert|Фотоны къоймакъ
 diary_gallery_empty|Бу куньге фоторесимлер ёкъ.
 quick_add|Tez qoş
 detailed_add|Tafsilât ile qoş
+habit_archive_button|Сёндюрмек .
+habit_archived|Токътады .
+entry_edit|Deñiştir

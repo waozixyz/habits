@@ -318,3 +318,6 @@ diary_gallery_insert|Апатреҭ ҭаргылатәуп
 diary_gallery_empty|Ари амш азы афотосахьақәа ыҟаӡам.
 quick_add|Ирласны ацыҵара
 detailed_add|Абжьагарала ацыҵара
+habit_archive_button|Иаҿыхтәуп
+habit_archived|Ааҭгылара
+entry_edit|Аҧсахра

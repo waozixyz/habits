@@ -318,3 +318,6 @@ diary_gallery_insert|Emoinge peteĩ ta’anga
 diary_gallery_empty|Ndaipóri ta’anga ko árape guarã.
 quick_add|Embojoapy pyaʼe
 detailed_add|Embojoapy mbaʼemyesakãndi
+habit_archive_button|Ojedesactiva haguã
+habit_archived|Ojepytu’u
+entry_edit|Emboheko

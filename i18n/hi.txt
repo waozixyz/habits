@@ -318,3 +318,6 @@ diary_gallery_insert|फ़ोटो डालें
 diary_gallery_empty|इस दिन की कोई फ़ोटो नहीं है
 quick_add|झटपट जोड़ें
 detailed_add|विवरण के साथ जोड़ें
+habit_archive_button|संग्रहित करें
+habit_archived|आदत संग्रहित की गई
+entry_edit|प्रविष्टि संपादित करें

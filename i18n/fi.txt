@@ -318,3 +318,6 @@ diary_gallery_insert|Lisää kuva
 diary_gallery_empty|Tälle päivälle ei ole kuvia
 quick_add|Pikalisäys
 detailed_add|Lisää tietojen kanssa
+habit_archive_button|Arkistoi
+habit_archived|Tapa arkistoitu
+entry_edit|Muokkaa merkintää

@@ -1,4 +1,5 @@
 import "./summary.css";
+import { AddMenu } from "./add-menu";
 import { CoinAmount } from "../components/coin-amount";
 import { ShopBagIcon } from "../components/shop-bag-icon";
 import { state } from "../state";
@@ -25,6 +26,7 @@ export function Summary() {
         <ProfileButton />
       </div>
       <div className="summary-actions">
+        <AddMenu />
         <div className="summary-progress">
           <p id="habit-progress" className="summary-count">
             {progressLabel()}

@@ -318,3 +318,6 @@ diary_gallery_insert|Bikka mufanikisyo
 diary_gallery_empty|Taakwe zifwoto zyabuzuba obu.
 quick_add|Engetera nekukasira
 detailed_add|Engetera nemashoko akakwana
+habit_archive_button|Kuzima
+habit_archived|Yakaimikwa
+entry_edit|Gadzirisa

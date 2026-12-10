@@ -318,3 +318,6 @@ diary_gallery_insert|Сүрөт кыстаруу
 diary_gallery_empty|Бул күнгө сүрөттөр жок
 quick_add|Тез кошуу
 detailed_add|Чоо-жайы менен кошуу
+habit_archive_button|Архивдөө
+habit_archived|Адат архивделди
+entry_edit|Жазууну түзөтүү

@@ -318,3 +318,6 @@ diary_gallery_insert|Sisipang foto
 diary_gallery_empty|Nénten wénten foto ring rahinané puniki.
 quick_add|Tambah enggal
 detailed_add|Tambah sareng rincian
+habit_archive_button|Nonaktifang
+habit_archived|Kajeda
+entry_edit|Uah

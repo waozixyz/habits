@@ -318,3 +318,6 @@ diary_gallery_insert|Imaginem insere
 diary_gallery_empty|Nullae imagines huius diei
 quick_add|Celeriter adde
 detailed_add|Cum singulis adde
+habit_archive_button|deactivate
+habit_archived|Paused
+entry_edit|Notam emendare

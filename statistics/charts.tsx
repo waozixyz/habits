@@ -33,14 +33,14 @@ function select(id: string, index: number) {
   selection.value = { id, index };
 }
 
-export function CompletionTrend() {
+export function CompletionTrend(props: { width: () => number }) {
   return (
-    <section className="statistics-section">
+    <section className="statistics-panel">
       <h2>{t(state.locale.value, "stats_daily_completions")}</h2>
       <ValueChart
         id="statistics-daily"
         label={() => t(state.locale.value, "stats_daily_completions")}
-        width={statisticsWidth}
+        width={() => props.width() - 28}
         color={color}
         points={() => dailyPoints(statistics().completion.daily)}
         bands={() => []}
@@ -50,9 +50,9 @@ export function CompletionTrend() {
         bottomLabel={() => "0"}
         firstLabel={() => slotDate(0)}
         lastLabel={() => slotDate(29)}
-        mode="line"
+        mode="bars"
         slots={30}
-        height={130}
+        height={172}
         selected={() => chosen("daily-" + state.openId.value, 29)}
         onSelect={(index) => select("daily-" + state.openId.value, index)}
       />

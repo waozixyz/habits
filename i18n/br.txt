@@ -318,3 +318,6 @@ diary_gallery_insert|Enlakaat ul luc'hskeudenn
 diary_gallery_empty|N'eus luc'hskeudenn ebet evit an devezh-mañ.
 quick_add|Ouzhpennañ buan
 detailed_add|Ouzhpennañ gant munudoù
+habit_archive_button|Diweredekaat
+habit_archived|Paouezet
+entry_edit|Aozañ

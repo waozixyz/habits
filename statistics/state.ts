@@ -199,5 +199,5 @@ export function closeStatistics() {
 }
 
 export function statisticsWidth(): number {
-  return Math.max(160, Math.min(statistics().habit ? 440 : 900, viewport().width - 32));
+  return Math.max(160, Math.min(1000, viewport().width - 32));
 }

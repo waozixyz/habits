@@ -318,3 +318,6 @@ diary_gallery_insert|Foto ynfoegje
 diary_gallery_empty|Gjin foto’s foar dizze dei
 quick_add|Fluch tafoegje
 detailed_add|Mei details tafoegje
+habit_archive_button|Deaktivearje
+habit_archived|Pauze
+entry_edit|Bewurkje

@@ -318,3 +318,6 @@ diary_gallery_insert|Уставіць фота
 diary_gallery_empty|За гэты дзень няма фота
 quick_add|Хуткае дадаванне
 detailed_add|Дадаванне з падрабязнасцямі
+habit_archive_button|Архіваваць
+habit_archived|Звычка ў архіве
+entry_edit|Рэдагаваць

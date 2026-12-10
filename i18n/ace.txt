@@ -318,3 +318,6 @@ diary_gallery_insert|Peutamong saboh foto
 diary_gallery_empty|Hana foto keu uroe nyoe.
 quick_add|Tambah bagaih
 detailed_add|Tambah ngon rincian
+habit_archive_button|Peu-aktif
+habit_archived|Geu-jeudah
+entry_edit|Peugöt

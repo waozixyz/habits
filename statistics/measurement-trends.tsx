@@ -64,7 +64,10 @@ function LegendRow(props: { row: number }) {
 
 export function MeasurementTrends() {
   return (
-    <section className="statistics-section">
+    <section
+      className="statistics-section"
+      when={statistics().habit === undefined && statistics().trends.length > 0}
+    >
       <h2>{t(state.locale.value, "stats_metric_trends")}</h2>
       <LineChart
         id="statistics-measurements"

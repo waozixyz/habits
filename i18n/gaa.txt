@@ -318,3 +318,6 @@ diary_gallery_insert|Kɛ mfoniri afata he
 diary_gallery_empty|Mfoniri ko bɛ kɛha gbi nɛɛ.
 quick_add|Kɛ fɔ̃ ntɛm
 detailed_add|Kɛ fɔ̃ kɛ sane fɛɛ
+habit_archive_button|Gbalamɔ
+habit_archived|Ekpa
+entry_edit|Tsake

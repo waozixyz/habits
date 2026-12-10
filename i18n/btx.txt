@@ -318,3 +318,6 @@ diary_gallery_insert|Masukken sada foto
 diary_gallery_empty|La lit foto-foto guna wari enda.
 quick_add|Tambahken bagas
 detailed_add|Tambahken ras rincian
+habit_archive_button|Nonaktifken .
+habit_archived|Ijedaken .
+entry_edit|Ubah

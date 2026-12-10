@@ -318,3 +318,6 @@ diary_gallery_insert|Фотосурет енгізу
 diary_gallery_empty|Бұл күнге арналған фотосуреттер жоқ
 quick_add|Жылдам қосу
 detailed_add|Егжей-тегжейімен қосу
+habit_archive_button|Мұрағаттау
+habit_archived|Әдет мұрағатталды
+entry_edit|Жазбаны өзгерту

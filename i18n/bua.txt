@@ -318,3 +318,6 @@ diary_gallery_insert|Зураг оруулха
 diary_gallery_empty|Энэ үдэрэй гэрэл зурагууд үгы.
 quick_add|Түргөөр нэмэхэ
 detailed_add|Дэлгэрэнгыгээр нэмэхэ
+habit_archive_button|Унтарааха
+habit_archived|Зогсооһон
+entry_edit|Засаха

@@ -318,3 +318,6 @@ diary_gallery_insert|ફોટો ઉમેરો
 diary_gallery_empty|આ દિવસ માટે કોઈ ફોટા નથી
 quick_add|ઝડપી ઉમેરો
 detailed_add|વિગતો સાથે ઉમેરો
+habit_archive_button|નિષ્ક્રિય કરો
+habit_archived|થોભાવેલ
+entry_edit|નોંધ સંપાદિત કરો

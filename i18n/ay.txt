@@ -318,3 +318,6 @@ diary_gallery_insert|Mä foto uchaña
 diary_gallery_empty|Aka urutakix janiw kuna fotonakas utjkiti.
 quick_add|Jankʼaki yapxataña
 detailed_add|Qhananchäwinakampi yapxataña
+habit_archive_button|Jan ch’amanchaña
+habit_archived|Mä juk’a pachataki
+entry_edit|Chhaqtayaña

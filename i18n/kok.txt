@@ -318,3 +318,6 @@ diary_gallery_insert|फोटो घालचो
 diary_gallery_empty|ह्या दिसा खातीर फोटो नात.
 quick_add|बेगीन जोडात
 detailed_add|तपशीलासयत जोडात
+habit_archive_button|निश्क्रीय करप
+habit_archived|विराम दिल्लें
+entry_edit|नोंद संपादीत करात

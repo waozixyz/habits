@@ -318,3 +318,6 @@ diary_gallery_insert|Inserî unna fòto
 diary_gallery_empty|No gh'é de fòto pe sto giorno.
 quick_add|Azonzi veloce
 detailed_add|Azonzi co-i detalli
+habit_archive_button|Desattiva
+habit_archived|In pausa
+entry_edit|Cangia

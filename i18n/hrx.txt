@@ -318,3 +318,6 @@ diary_gallery_insert|Tuu een foto in richte
 diary_gallery_empty|Es kept khee fotos fer tiise taach.
 quick_add|Schnell debeidue
 detailed_add|Mit Einzelheite debeidue
+habit_archive_button|Deaktiwiire
+habit_archived|Pause
+entry_edit|Bearweide

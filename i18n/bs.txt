@@ -318,3 +318,6 @@ diary_gallery_insert|Umetni fotografiju
 diary_gallery_empty|Nema fotografija za ovaj dan
 quick_add|Brzo dodavanje
 detailed_add|Dodavanje s detaljima
+habit_archive_button|Arhiviraj
+habit_archived|Navika je arhivirana
+entry_edit|Uredi

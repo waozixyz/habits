@@ -318,3 +318,6 @@ diary_gallery_insert|插入照片
 diary_gallery_empty|这一天没有照片
 quick_add|快速添加
 detailed_add|添加并设置详情
+habit_archive_button|归档
+habit_archived|习惯已归档
+entry_edit|编辑记录

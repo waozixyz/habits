@@ -318,3 +318,6 @@ diary_gallery_insert|Enmeti foton
 diary_gallery_empty|Neniuj fotoj por ĉi tiu tago
 quick_add|Rapide aldoni
 detailed_add|Aldoni kun detaloj
+habit_archive_button|Arkivi
+habit_archived|Kutimo arkivita
+entry_edit|Redakti la enskribon

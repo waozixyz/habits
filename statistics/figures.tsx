@@ -4,11 +4,20 @@ export function Figure(props: {
   label: () => string;
   value: () => string;
   half?: boolean;
+  width?: () => number;
+  when?: () => boolean;
 }) {
   return (
     <div
       className="statistics-figure"
-      width={props.half ? (statisticsWidth() - 10) / 2 : statisticsWidth()}
+      when={props.when ? props.when() : true}
+      width={
+        props.width
+          ? props.width()
+          : props.half
+            ? (statisticsWidth() - 10) / 2
+            : statisticsWidth()
+      }
     >
       <p className="statistics-value">{props.value()}</p>
       <p className="statistics-caption">{props.label()}</p>

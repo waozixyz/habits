@@ -318,3 +318,6 @@ diary_gallery_insert|Фотом пурто
 diary_gallery_empty|Тиде кечылан фото-влак уке.
 quick_add|Вашке ешараш
 detailed_add|Умылтарыме дене ешараш
+habit_archive_button|Деактивироватлаш
+habit_archived|Паузо
+entry_edit|Тӧрлаташ

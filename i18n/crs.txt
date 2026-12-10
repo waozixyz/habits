@@ -318,3 +318,6 @@ diary_gallery_insert|Met en portre
 diary_gallery_empty|Napa okenn portre pou sa zour.
 quick_add|Azout vit
 detailed_add|Azout avek detay
+habit_archive_button|Deaktive
+habit_archived|Pause
+entry_edit|Modifye

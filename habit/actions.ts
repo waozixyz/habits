@@ -15,6 +15,7 @@ import { sessionCount } from "../links/counts";
 import { containsTarget, hasUnresolvedTargets } from "../links/targets";
 import { viewOf } from "../links/sessions";
 import { openDay } from "../day/navigation";
+import { enqueueNotification } from "../notifications";
 
 export function commitDay(row: DayRecord): boolean {
   const habit = findHabit(row.habit_id);
@@ -204,33 +205,8 @@ export function reorderHabit(
   return commit(rows, recordOwner.value, onDurable);
 }
 
-export function moveHabit(id: string, direction: number) {
-  const rows = patch();
-  const all = habits();
-  let at = -1;
-  for (let i = 0; i < all.length; i++) {
-    if (all[i].id === id) {
-      at = i;
-    }
-  }
-  const target = at + direction;
-  if (at < 0 || target < 0 || target >= all.length) {
-    return;
-  }
-  const moved = all[at];
-  all[at] = all[target];
-  all[target] = moved;
-  for (let i = 0; i < all.length; i++) {
-    if (all[i].sort_order !== i) {
-      const row = copyObject(all[i]) as HabitRecord;
-      row.sort_order = i;
-      row.updated_at = now();
-      rows.habits.push(row);
-    }
-  }
-  if (rows.habits.length) {
-    commit(rows);
-  }
+export function archiveHabit(id: string): boolean {
+  return reorderHabit(id, 0, "deactivate", () => enqueueNotification("habit_archived"));
 }
 
 export function deleteHabit(): boolean {

@@ -318,3 +318,6 @@ diary_gallery_insert|ፎቶ አስገባ
 diary_gallery_empty|ለዚህ ቀን ምንም ፎቶዎች የሉም።
 quick_add|በፍጥነት አክል
 detailed_add|ከዝርዝር ጋር አክል
+habit_archive_button|አቦዝን
+habit_archived|ባለበት ቆሟል
+entry_edit|አርትዕ

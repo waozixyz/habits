@@ -474,5 +474,5 @@ shown in a dismissible localized dialog. Host changes discard stale replies
 without changing Entity's standalone profile. Standalone Habits continues to
 open its composed Entity profile screen.
 
-The overview uses a floating Add button. Quick add creates a habit with the
-standard defaults and a name. Detailed add opens the full habit editor.
+The plus beside today’s progress opens Quick add and Detailed add. Quick add
+creates a named habit with the standard defaults. Detailed add opens the full editor.

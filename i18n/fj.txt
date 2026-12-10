@@ -318,3 +318,6 @@ diary_gallery_insert|Vakacuruma e dua na itaba
 diary_gallery_empty|E sega ni dua na itaba me baleta na siga oqo.
 quick_add|Vakacuruma vakatotolo
 detailed_add|Vakacuruma kei na kena matailalai
+habit_archive_button|Vakaoti
+habit_archived|Vakacegu
+entry_edit|Veisautaka

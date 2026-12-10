@@ -318,3 +318,6 @@ diary_gallery_insert|បញ្ចូលរូបថត
 diary_gallery_empty|មិនមានរូបថតសម្រាប់ថ្ងៃនេះទេ
 quick_add|បន្ថែមរហ័ស
 detailed_add|បន្ថែមជាមួយព័ត៌មានលម្អិត
+habit_archive_button|ទុកក្នុងបណ្ណសារ
+habit_archived|ទម្លាប់ត្រូវបានទុកក្នុងបណ្ណសារ
+entry_edit|កែសម្រួលកំណត់ត្រា

@@ -318,3 +318,6 @@ diary_gallery_insert|Magbugtak nin retrato
 diary_gallery_empty|Mayo nin mga retrato para sa aldaw na ini.
 quick_add|Makaskas na pagdugang
 detailed_add|Magdugang na may detalye
+habit_archive_button|I-deactivate
+habit_archived|Nagpondo
+entry_edit|Baguhon

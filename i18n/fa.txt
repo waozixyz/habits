@@ -318,3 +318,6 @@ diary_gallery_insert|درج عکس
 diary_gallery_empty|عکسی برای این روز وجود ندارد
 quick_add|افزودن سریع
 detailed_add|افزودن با جزئیات
+habit_archive_button|بایگانی
+habit_archived|عادت بایگانی شد
+entry_edit|ویرایش ورودی

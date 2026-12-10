@@ -318,3 +318,6 @@ diary_gallery_insert|Fotó beszúrása
 diary_gallery_empty|Nincsenek fotók ehhez a naphoz
 quick_add|Gyors hozzáadás
 detailed_add|Hozzáadás részletekkel
+habit_archive_button|Archiválás
+habit_archived|Szokás archiválva
+entry_edit|Bejegyzés szerkesztése

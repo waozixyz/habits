@@ -220,10 +220,6 @@
   margin-top: 8px;
 }
 
-#habit-page .detail-management {
-  margin-bottom: 0;
-}
-
 @media (max-width: 640px) {
   #habit-page {
     gap: 10px;

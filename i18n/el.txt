@@ -318,3 +318,6 @@ diary_gallery_insert|Εισαγωγή φωτογραφίας
 diary_gallery_empty|Δεν υπάρχουν φωτογραφίες για αυτή την ημέρα
 quick_add|Γρήγορη προσθήκη
 detailed_add|Προσθήκη με λεπτομέρειες
+habit_archive_button|Αρχειοθέτηση
+habit_archived|Η συνήθεια αρχειοθετήθηκε
+entry_edit|Επεξεργασία καταχώρισης

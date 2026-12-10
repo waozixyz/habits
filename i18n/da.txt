@@ -318,3 +318,6 @@ diary_gallery_insert|Indsæt foto
 diary_gallery_empty|Ingen fotos for denne dag
 quick_add|Tilføj hurtigt
 detailed_add|Tilføj med detaljer
+habit_archive_button|Arkivér
+habit_archived|Vane arkiveret
+entry_edit|Rediger registrering

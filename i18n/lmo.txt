@@ -318,3 +318,6 @@ diary_gallery_insert|Inseriss ona foto
 diary_gallery_empty|Gh’è nissuna foto per quest dì.
 quick_add|Sgionta svelt
 detailed_add|Sgionta coi detaj
+habit_archive_button|Disattiva
+habit_archived|En pausa
+entry_edit|Modìfica

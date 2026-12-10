@@ -318,3 +318,6 @@ diary_gallery_insert|Cuir grianghraf isteach
 diary_gallery_empty|Níl aon ghrianghraf ann don lá seo
 quick_add|Cuir leis go tapa
 detailed_add|Cuir leis le sonraí
+habit_archive_button|Cuir i gcartlann
+habit_archived|Cuireadh an nós i gcartlann
+entry_edit|Cuir an iontráil in eagar

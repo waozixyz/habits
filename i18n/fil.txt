@@ -318,3 +318,6 @@ diary_gallery_insert|Magsingit ng larawan
 diary_gallery_empty|Walang mga larawan para sa araw na ito
 quick_add|Mabilis na pagdagdag
 detailed_add|Idagdag na may mga detalye
+habit_archive_button|I-archive
+habit_archived|Na-archive ang gawi
+entry_edit|I-edit ang tala

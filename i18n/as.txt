@@ -318,3 +318,6 @@ diary_gallery_insert|ফটো এখন সন্নিবিষ্ট কৰ�
 diary_gallery_empty|আজিৰ দিনটোৰ বাবে কোনো ফটো নাই।
 quick_add|দ্ৰুত যোগ
 detailed_add|বিৱৰণসহ যোগ
+habit_archive_button|নিষ্ক্ৰিয় কৰক
+habit_archived|স্থগিত ৰখা হৈছে
+entry_edit|সম্পাদনা কৰক

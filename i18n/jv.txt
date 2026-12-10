@@ -318,3 +318,6 @@ diary_gallery_insert|Sisipake foto
 diary_gallery_empty|Ora ana foto ing tanggal iki
 quick_add|Tambah cepet
 detailed_add|Tambah karo rincian
+habit_archive_button|Arsipna
+habit_archived|Pakulinan diarsipna
+entry_edit|Sunting cathetan

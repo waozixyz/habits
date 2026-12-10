@@ -318,3 +318,6 @@ diary_gallery_insert|Inserite una foto
 diary_gallery_empty|Ùn ci sò micca ritratti per questu ghjornu.
 quick_add|Aghjunghje prestu
 detailed_add|Aghjunghje cù i ditaglii
+habit_archive_button|Disattivà
+habit_archived|In pausa
+entry_edit|Mudificà

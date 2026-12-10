@@ -5,7 +5,7 @@ import { dateText, today } from "ziran/time/time";
 import { Icon } from "ziran/icons/icon";
 import { t } from "../locale";
 import { selected, findHabit, total30 } from "../habit/selectors";
-import { changeField, moveHabit, toggleDay } from "../habit/actions";
+import { toggleDay } from "../habit/actions";
 import { editHabit } from "../editor/state";
 import { HistoryCalendar } from "../history/calendar";
 import { HistoryDots } from "../history/dots";
@@ -176,24 +176,6 @@ export function HabitDetails() {
               <p className="detail-caption">{t(state.locale.value, "stats_total")}</p>
             </div>
           </div>
-        </div>
-        <div className="habit-page-actions detail-management">
-          <button
-            id="toggle-habit-active"
-            className="nav"
-            onClick={() => changeField("deactivated", !selected().deactivated)}
-          >
-            {t(
-              state.locale.value,
-              selected().deactivated ? "activate_button" : "deactivate_button"
-            )}
-          </button>
-          <button className="nav" onClick={() => moveHabit(state.openId.value, -1)}>
-            ↑
-          </button>
-          <button className="nav" onClick={() => moveHabit(state.openId.value, 1)}>
-            ↓
-          </button>
         </div>
         <div when={positionPending()} onFrame={restorePosition} />
       </section>

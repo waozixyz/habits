@@ -6,7 +6,6 @@ import { ColumnResize, columnResizeVisible } from "../list/resize";
 import { state } from "../state";
 import { t } from "../locale";
 import { Summary } from "../list/summary";
-import { AddMenu, addButtonClearance } from "../list/add-menu";
 import { HabitRow, HabitBadge } from "../list/habit-row";
 import { drag } from "../list/reorder";
 import {
@@ -129,12 +128,11 @@ function renderInactiveHabit(index: number) {
 export function Overview() {
   const offsets = [0, 1, 2, 3, 4, 5, 6];
   return (
-    <section
-      when={state.screen.value === "overview" && beginTableRender()}
-      style={`padding-bottom:${addButtonClearance}px`}
-    >
+    <section when={state.screen.value === "overview" && beginTableRender()}>
       <Summary />
-      <div className="table-heading-measurements">{dayHeadingMeasurements}</div>
+      <div className="table-heading-measurements" aria-hidden={true}>
+        {dayHeadingMeasurements}
+      </div>
       <div id="habit-drop-list" className="habit-table">
         <div id="habit-table-viewport" height={0} aria-hidden={true} />
         <div id="habit-table-content" width={tableContentWidth()}>
@@ -151,7 +149,7 @@ export function Overview() {
                 key={`heading-${offset}`}
                 when={offset < layout().days}
               >
-                <p>{dayLabel(offset)}</p>
+                <p when={offset !== 0}>{dayLabel(offset)}</p>
               </div>
             ))}
           </div>
@@ -169,7 +167,6 @@ export function Overview() {
           </p>
         </div>
       </div>
-      <AddMenu />
     </section>
   );
 }

@@ -318,3 +318,6 @@ diary_gallery_insert|ಫೋಟೋ ಸೇರಿಸಿ
 diary_gallery_empty|ಈ ದಿನಕ್ಕೆ ಯಾವುದೇ ಫೋಟೋಗಳಿಲ್ಲ
 quick_add|ತ್ವರಿತ ಸೇರ್ಪಡೆ
 detailed_add|ವಿವರಗಳೊಂದಿಗೆ ಸೇರಿಸಿ
+habit_archive_button|ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ
+habit_archived|ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ
+entry_edit|ನಮೂದನ್ನು ಸಂಪಾದಿಸಿ

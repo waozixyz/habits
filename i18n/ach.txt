@@ -318,3 +318,6 @@ diary_gallery_insert|Ket cal
 diary_gallery_empty|Pe tye cal mo pi nino eni.
 quick_add|Med oyot
 detailed_add|Med ki lok matut
+habit_archive_button|Gengo
+habit_archived|Ki juku
+entry_edit|Yub

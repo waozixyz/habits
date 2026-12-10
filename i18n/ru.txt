@@ -318,3 +318,6 @@ diary_gallery_insert|Вставить фото
 diary_gallery_empty|За этот день нет фотографий
 quick_add|Быстрое добавление
 detailed_add|Добавление с подробностями
+habit_archive_button|В архив
+habit_archived|Привычка перенесена в архив
+entry_edit|Изменить запись

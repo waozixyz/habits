@@ -318,3 +318,6 @@ diary_gallery_insert|Fa mfonini bi hyɛ mu
 diary_gallery_empty|Mfonini biara nni hɔ ma da yi.
 quick_add|Fa ka ho ntɛm
 detailed_add|Fa nsɛm a ɛkɔ akyiri ka ho
+habit_archive_button|Fa wo ho to so
+habit_archived|Wɔagyina hɔ kakra
+entry_edit|Sesa

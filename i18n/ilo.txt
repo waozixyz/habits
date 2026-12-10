@@ -318,3 +318,6 @@ diary_gallery_insert|Mangikabil iti retrato
 diary_gallery_empty|Awan dagiti retrato para iti daytoy nga aldaw.
 quick_add|Napardas a panangnayon
 detailed_add|Agnayon agraman dagiti detalye
+habit_archive_button|I-deactivate ti
+habit_archived|Nagsardeng
+entry_edit|Urnosen

@@ -2,52 +2,116 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin: 20px 0;
+  padding: 8px 0 20px;
 }
-.statistics-screen h1 {
-  margin: 16px 0 4px;
-  font-size: var(--mui-font-24);
-}
-.statistics-title {
+
+.statistics-heading,
+.statistics-scope {
   display: flex;
   align-items: center;
+  gap: 10px;
+}
+
+.statistics-heading {
+  min-height: 50px;
+  border-bottom: 1px solid var(--mui-divider);
+}
+
+.statistics-heading h1 {
+  margin: 0;
+  min-width: 0;
+  font-size: var(--mui-font-24);
+  overflow-wrap: anywhere;
+}
+
+.statistics-scope {
+  margin: 16px 0 12px;
+  min-height: 34px;
+}
+
+.statistics-scope p {
+  margin: 0;
+  min-width: 0;
+  font-weight: 700;
+  font-size: var(--mui-font-18);
+  overflow-wrap: anywhere;
+}
+
+.statistics-overview,
+.statistics-layout,
+.statistics-activity {
+  display: flex;
   gap: 12px;
 }
-.statistics-title h1 {
-  min-width: 0;
+
+.statistics-overview {
+  margin-bottom: 12px;
 }
-.statistics-subtitle {
-  color: var(--muted);
-  margin: 0 0 24px;
-  font-size: var(--mui-body1-size);
+
+.statistics-overview .statistics-figure {
+  min-height: 78px;
+  padding: 10px;
+  background: var(--mui-surface-container);
 }
+
+.statistics-overview .statistics-value {
+  font-weight: 700;
+}
+
+.statistics-activity {
+  flex-direction: column;
+}
+
+.statistics-panel {
+  padding: 13px;
+  background: var(--card);
+  border: 1px solid var(--mui-divider);
+  border-radius: 14px;
+}
+
 .statistics-pair {
   display: flex;
   gap: 10px;
 }
+
 .statistics-figure {
-  min-height: 96px;
-  padding: 14px;
+  min-height: 82px;
+  padding: 12px;
   background: var(--card);
   border: 1px solid var(--mui-divider);
   border-radius: 12px;
 }
+
 .statistics-value {
-  margin: 0 0 6px;
+  margin: 0 0 5px;
   font-size: var(--mui-font-20);
+  overflow-wrap: anywhere;
 }
+
 .statistics-caption {
   margin: 0;
   color: var(--muted);
   font-size: var(--mui-body2-size);
+  overflow-wrap: anywhere;
 }
+
 .statistics-section {
-  margin: 28px 0 0;
+  margin: 20px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--mui-divider);
 }
-.statistics-section h2 {
-  margin: 0 0 10px;
-  font-size: var(--mui-h6-size);
+
+.statistics-section h2,
+.statistics-panel h2 {
+  margin: 0 0 8px;
+  font-size: var(--mui-font-16);
 }
+
+.statistics-panel .statistics-empty {
+  padding: 10px 0 0;
+  border: 0;
+}
+
 .statistics-answer {
   margin: 0 0 28px;
 }

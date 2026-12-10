@@ -318,3 +318,6 @@ diary_gallery_insert|Naatnu foto
 diary_gallery_empty|Alaa fotooje ngam ñalngu nguu.
 quick_add|Ɓeydu yaawde
 detailed_add|Ɓeydu e humpito timmungo
+habit_archive_button|Ko ustude
+habit_archived|Ko joofni
+entry_edit|Waylu

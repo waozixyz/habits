@@ -3,7 +3,7 @@ import type { PointerEvent, KeyEvent } from "ziran";
 import { dragGesture } from "ziran/ui/drag";
 import type { DragPoint } from "ziran/ui/drag";
 import { habits, findHabit } from "../habit/selectors";
-import { reorderHabit } from "../habit/actions";
+import { archiveHabit, reorderHabit } from "../habit/actions";
 import { reorderedHabits } from "../habit/order";
 import { openHistory } from "../history/state";
 import { state } from "../state";
@@ -33,15 +33,34 @@ function contains(
   );
 }
 
+export function archiveDropBounds() {
+  const view = viewport();
+  const width = Math.max(0, Math.min(272, view.width - 32));
+  return {
+    x: Math.floor((view.width - width) / 2),
+    y: view.height - 66,
+    width,
+    height: 50
+  };
+}
+
+export function overArchiveDrop(point: DragPoint): boolean {
+  return contains(archiveDropBounds(), point);
+}
+
+function validDrag(): boolean {
+  return (
+    state.screen.value === "overview" &&
+    departureOwner === recordOwner.value &&
+    departureRecords === model.value &&
+    writeStatus.value !== "pending"
+  );
+}
+
 function target(id: string, point: DragPoint) {
   dropPosition = -1;
   const row = findHabit(id);
-  if (
-    !row ||
-    state.screen.value !== "overview" ||
-    departureOwner !== recordOwner.value ||
-    departureRecords !== model.value
-  ) {
+  if (!row || !validDrag() || overArchiveDrop(point)) {
     return;
   }
   const table = bounds("habit-drop-list"),
@@ -94,15 +113,28 @@ const gesture = dragGesture({
   },
   move: target,
   drop: (id: string, point: DragPoint) => {
-    target(id, point);
-    if (dropPosition >= 0 && dropPosition !== departurePosition) {
-      reorderHabit(id, dropPosition, "move");
+    if (validDrag() && overArchiveDrop(point)) {
+      archiveHabit(id);
+    } else {
+      target(id, point);
+      if (dropPosition >= 0 && dropPosition !== departurePosition) {
+        reorderHabit(id, dropPosition, "move");
+      }
     }
     clearPreview();
   },
   edge: () => {
     const table = bounds("habit-drop-list");
-    return { top: Math.max(0, table ? table.y : 0), bottom: viewport().height };
+    const view = viewport();
+    const point = gesture.point.value;
+    const box = archiveDropBounds();
+    // Keep an autoscroll band above Archive, and pause scrolling over the target.
+    const bottom = overArchiveDrop(point)
+      ? view.height + 48
+      : point.x >= box.x && point.x < box.x + box.width && point.y < box.y
+        ? box.y
+        : view.height;
+    return { top: Math.max(0, table ? table.y : 0), bottom };
   }
 });
 
@@ -148,7 +180,7 @@ export function beginReorder(id: string, event: PointerEvent) {
   if (!row || row.deactivated || writeStatus.value === "pending") {
     return;
   }
-  const box = bounds(row.deactivated ? `inactive-${id}` : `habit-name-${id}`);
+  const box = bounds(`habit-name-${id}`);
   if (!box) {
     return;
   }

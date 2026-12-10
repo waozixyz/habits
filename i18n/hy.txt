@@ -318,3 +318,6 @@ diary_gallery_insert|Տեղադրել լուսանկար
 diary_gallery_empty|Այս օրվա համար լուսանկարներ չկան
 quick_add|Արագ ավելացում
 detailed_add|Ավելացնել մանրամասներով
+habit_archive_button|Արխիվացնել
+habit_archived|Սովորությունն արխիվացվեց
+entry_edit|Խմբագրել գրառումը

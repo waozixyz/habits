@@ -318,3 +318,6 @@ diary_gallery_insert|Ntxig ib daim duab
 diary_gallery_empty|Tsis muaj duab rau hnub no.
 quick_add|Ntxiv sai
 detailed_add|Ntxiv nrog cov ntsiab lus
+habit_archive_button|TSO
+habit_archived|Nr
+entry_edit|Kho kom raug

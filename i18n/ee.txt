@@ -318,3 +318,6 @@ diary_gallery_insert|De foto aɖe eme
 diary_gallery_empty|Foto aɖeke meli na ŋkeke sia o.
 quick_add|Tsɔ kpee kaba
 detailed_add|Tsɔ kpee kple nyatakaka
+habit_archive_button|Tsɔe de dɔwɔwɔ nu
+habit_archived|Wotɔ vie
+entry_edit|Trɔ

@@ -318,3 +318,6 @@ diary_gallery_insert|एगो फोटो डाल दीं
 diary_gallery_empty|एह दिन खातिर कवनो फोटो नइखे।
 quick_add|जल्दी जोड़ीं
 detailed_add|ब्योरा के साथ जोड़ीं
+habit_archive_button|निष्क्रिय कर दिहल जाला
+habit_archived|रुक गइल बा
+entry_edit|बदलीं

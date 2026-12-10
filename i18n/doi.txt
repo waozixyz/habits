@@ -318,3 +318,6 @@ diary_gallery_insert|इक फोटो डालें
 diary_gallery_empty|इस दिन लेई कोई फोटो नेईं ऐ।
 quick_add|झटपट जोड़ो
 detailed_add|ब्योरे कन्नै जोड़ो
+habit_archive_button|निष्क्रिय करना
+habit_archived|रुक गया
+entry_edit|संपादन करो

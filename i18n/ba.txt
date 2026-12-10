@@ -318,3 +318,6 @@ diary_gallery_insert|Фото индереү
 diary_gallery_empty|Был көнгә фотолар юҡ.
 quick_add|Тиҙ өҫтәү
 detailed_add|Ентекләп өҫтәү
+habit_archive_button|Һүндерергә
+habit_archived|Пауза
+entry_edit|Үҙгәртеү

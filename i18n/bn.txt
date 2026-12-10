@@ -318,3 +318,6 @@ diary_gallery_insert|ছবি যোগ করুন
 diary_gallery_empty|এই দিনের কোনো ছবি নেই
 quick_add|দ্রুত যোগ
 detailed_add|বিস্তারিতসহ যোগ
+habit_archive_button|আর্কাইভ করুন
+habit_archived|অভ্যাস আর্কাইভ করা হয়েছে
+entry_edit|সম্পাদনা করুন

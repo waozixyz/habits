@@ -318,3 +318,6 @@ diary_gallery_insert|པར་ཅིག་བཙུགས།
 diary_gallery_empty|ཉིནམ་འདི་གི་དོན་ལུ་པར་ག་ནི་ཡང་མེད།
 quick_add|མགྱོགས་པར་ཁ་སྐོང་།
 detailed_add|རྒྱས་བཤད་དང་བཅས་ཁ་སྐོང་།
+habit_archive_button|ཤུགས་མེད་བཟོ།
+habit_archived|མཚམས་འཇོག་བྱས།
+entry_edit|ཞུན་དག

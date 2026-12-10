@@ -318,3 +318,6 @@ diary_gallery_insert|Įterpti nuotrauką
 diary_gallery_empty|Šiai dienai nuotraukų nėra
 quick_add|Greitas pridėjimas
 detailed_add|Pridėti su išsamia informacija
+habit_archive_button|Archyvuoti
+habit_archived|Įprotis suarchyvuotas
+entry_edit|Redaguoti įrašą

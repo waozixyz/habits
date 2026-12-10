@@ -11,7 +11,7 @@ let readProblem = false;
 let writeProblem = false;
 let syncProblem = false;
 
-function enqueue(message: string) {
+export function enqueueNotification(message: string) {
   if (notification.value === message) {
     return;
   }
@@ -56,23 +56,23 @@ export function refreshNotifications(): boolean {
     (readStatus.value !== "unavailable" || hosted.value || syncFailed);
   const writeFailed = writeStatus.value !== "ok" && writeStatus.value !== "pending";
   if (readFailed && !readProblem) {
-    enqueue("records_unavailable");
+    enqueueNotification("records_unavailable");
   }
   if (writeFailed && !writeProblem) {
-    enqueue("results_write_failed");
+    enqueueNotification("results_write_failed");
   }
   if (syncFailed && !syncProblem) {
-    enqueue("sync_unavailable");
+    enqueueNotification("sync_unavailable");
   }
   readProblem = readFailed;
   writeProblem = writeFailed;
   syncProblem = syncFailed;
   if (profileProblem.value !== "") {
-    enqueue(profileProblem.value);
+    enqueueNotification(profileProblem.value);
     profileProblem.value = "";
   }
   if (linkNotice.value) {
-    enqueue("links_unavailable");
+    enqueueNotification("links_unavailable");
     linkNotice.value = false;
   }
   return previous !== notification.value;

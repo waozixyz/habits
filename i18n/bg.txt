@@ -318,3 +318,6 @@ diary_gallery_insert|Вмъкване на снимка
 diary_gallery_empty|Няма снимки за този ден
 quick_add|Бързо добавяне
 detailed_add|Добавяне с подробности
+habit_archive_button|Архивиране
+habit_archived|Навикът е архивиран
+entry_edit|Редактиране
