@@ -15,8 +15,11 @@ npm run check:habits
 sh apps/waozi/habits/android/build.sh build
 ```
 
-The Android script writes `build/habits.apk` in the Habits directory. For
-installation, resolve the device through the device registry first, then set
+The Android script writes `build/habits-armeabi-v7a.apk` and
+`build/habits-arm64-v8a.apk` in the Habits directory, with matching
+`.symbols.zip` crash symbols. Set `ZIRAN_ANDROID_ABIS` to select architectures.
+Launcher resources are generated from the original PNG for each Android density.
+For installation, resolve the device through the device registry first, then set
 `ANDROID_SERIAL` and run the same script with `run`.
 
 `app.tsx` initializes standalone storage; `app-view.tsx` composes the shell
