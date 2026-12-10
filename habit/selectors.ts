@@ -95,14 +95,18 @@ export function selected(): HabitRecord {
   return findHabit(state.openId.value)!;
 }
 
-export function day(id: string, date: number): DayRecord {
+export function findDay(id: string, date: number): DayRecord | undefined {
   const rows = daysOf(id);
   for (let i = 0; i < rows.length; i++) {
     if (rows[i].local_date === date) {
       return rows[i];
     }
   }
-  return emptyDay(id, date);
+  return undefined;
+}
+
+export function day(id: string, date: number): DayRecord {
+  return findDay(id, date) ?? emptyDay(id, date);
 }
 
 function viewOf(id: string, date: number): DayView {
