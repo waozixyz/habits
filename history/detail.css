@@ -1,0 +1,265 @@
+#habit-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+#habit-page p,
+#habit-page h2 {
+  margin: 0;
+}
+
+#habit-page .detail-titlebar {
+  border-bottom: 1px solid var(--mui-divider);
+}
+
+.habits button.detail-back,
+.habits button.detail-today {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.habits button.detail-back {
+  padding: 0 10px 0 3px;
+  color: var(--fg);
+}
+
+.detail-heading {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+  padding: 8px 0;
+}
+
+#habit-page .habit-page-identity {
+  flex: 1;
+  min-width: 0;
+  gap: 12px;
+  margin: 0;
+}
+
+#habit-page .habit-page-copy h1 {
+  font-size: 32px;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+#habit-page .habit-page-copy p,
+.detail-caption,
+.detail-history-caption {
+  color: var(--muted);
+  font-size: var(--mui-font-13);
+}
+
+#habit-page .habit-page-copy p {
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+.detail-check-in {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 4px;
+  width: 240px;
+}
+
+.habits button.detail-today {
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 12px;
+  border-radius: 24px;
+}
+
+.habits button.detail-today p,
+.habits button.detail-back p {
+  color: inherit;
+  font-size: inherit;
+}
+
+.detail-streaks {
+  display: flex;
+  flex-direction: row;
+  border-top: 1px solid var(--mui-divider);
+  border-bottom: 1px solid var(--mui-divider);
+}
+
+.detail-streak {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+}
+
+.detail-streak + .detail-streak {
+  border-inline-start: 1px solid var(--mui-divider);
+}
+
+.detail-streak-value {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  color: var(--ok);
+}
+
+.detail-streak-value p,
+.detail-figure {
+  color: var(--fg);
+  font-size: var(--mui-font-22);
+  font-weight: 700;
+}
+
+.detail-views {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+}
+
+.habits button.detail-view {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 5px;
+  border-radius: 22px;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.habits button.detail-view[aria-pressed="true"] {
+  background: var(--mui-primary-container);
+  color: var(--mui-primary-on-container);
+}
+
+.habit-detail-card {
+  padding: 16px 19px;
+  border: 1px solid var(--mui-divider);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+#habit-page .habit-detail-card h2 {
+  font-size: var(--mui-font-16);
+  font-weight: 700;
+}
+
+#habit-page .detail-history-caption {
+  margin: 4px 0 10px;
+}
+
+.detail-dot-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.habits button.detail-dot,
+.detail-swatch {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  appearance: none;
+  border: 1px solid var(--mui-divider);
+  border-radius: 11px;
+  background: var(--dim);
+}
+
+.habits button.detail-dot-done,
+.detail-swatch.detail-dot-done {
+  background: var(--ok);
+  border-color: var(--ok);
+}
+
+.habits button.detail-dot-today,
+.detail-swatch.detail-dot-today {
+  border: 2px solid var(--fg);
+}
+
+.habits button.detail-dot[aria-pressed="true"] {
+  outline: 1px solid var(--fg);
+  outline-offset: 1px;
+}
+
+.detail-history-legend,
+.detail-legend-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.detail-history-legend {
+  gap: 12px;
+  margin-top: 7px;
+}
+
+.detail-legend-item {
+  gap: 5px;
+  color: var(--muted);
+  font-size: var(--mui-font-12);
+}
+
+.detail-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 6px;
+}
+
+.detail-recent-figures {
+  display: flex;
+  flex-direction: row;
+  gap: 28px;
+  margin-top: 8px;
+}
+
+#habit-page .detail-management {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  #habit-page {
+    gap: 10px;
+  }
+
+  .detail-heading {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 2px 0 0;
+  }
+
+  #habit-page .habit-page-identity {
+    flex: 0 0 auto;
+    gap: 9px;
+  }
+
+  #habit-page .habit-page-copy h1 {
+    font-size: var(--mui-font-22);
+  }
+
+  .detail-check-in {
+    width: 100%;
+  }
+
+  .habit-detail-card {
+    padding: 11px 12px;
+  }
+
+  .detail-dot-row {
+    gap: 4px;
+  }
+
+  .habits button.detail-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 9px;
+  }
+}

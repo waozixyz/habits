@@ -19,7 +19,7 @@ export function openHistory(id: string) {
   }
   state.openId.value = id;
   state.screen.value = "habit";
-  state.habitTab.value = "calendar";
+  state.habitTab.value = "history";
   returning.value = false;
   scrollBy(-2147483648);
 }

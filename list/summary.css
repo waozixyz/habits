@@ -1,0 +1,4 @@
+.habits button.coin-count {
+  flex-shrink: 0;
+  gap: 6px;
+}

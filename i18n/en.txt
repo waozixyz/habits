@@ -259,7 +259,7 @@ week_of_month_label|Week of the month
 week_second|Second
 week_third|Third
 deactivated_hint|Drag a habit here to make it inactive, or up into your habits to make it active again.
-done_count_label|%d / %d habits done
+done_count_label|%d / %d done
 guide_coins|Every habit you complete earns you coins, and harder ones earn more. Tap the shop to spend them on rewards you pick yourself!
 guide_meditation_edit|In Edit, you can change the name, icon, color and schedule, link practices, and choose what to track: a count, a span from start to end, or questions.
 guide_meditation_session_data|When you finish a linked practice, its day fills in by itself. Tap a filled day anytime to see its sessions and answers.

@@ -79,7 +79,10 @@ function countProgress(date: number): { done: number; due: number } {
 
 export function progressLabel(): string {
   const current = progress();
-  return filled(t(state.locale.value, "done_count_label"), current.done, current.due);
+  const locale = state.locale.value;
+  return locale === 0
+    ? filled(t(locale, "done_count_label"), current.done, current.due)
+    : `${current.done} / ${current.due} ${t(locale, "done_button")}`;
 }
 
 export function progressPercent(): number {

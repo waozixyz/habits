@@ -1,4 +1,6 @@
+import "./summary.css";
 import { CoinAmount } from "../components/coin-amount";
+import { ShopBagIcon } from "../components/shop-bag-icon";
 import { state } from "../state";
 import { t } from "../locale";
 import { balance } from "../shop/actions";
@@ -49,6 +51,7 @@ export function Summary() {
           onClick={openShop}
         >
           <CoinAmount amount={() => balance() / 2} size={20} />
+          <ShopBagIcon />
         </button>
         <div>
           <button
