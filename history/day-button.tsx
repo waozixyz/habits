@@ -24,7 +24,11 @@ function color(date: number, calendar: boolean): string {
   if (day.complete && !(calendar && selected().counter_enabled)) {
     return accent(date);
   }
-  return day.running ? "#e6f4eb" : day.planned ? "#f1f1f1" : "#ffffff";
+  return day.running
+    ? "var(--mui-primary-container)"
+    : day.planned
+      ? "var(--dim)"
+      : "var(--card)";
 }
 
 function foreground(date: number, calendar: boolean): string {
@@ -32,8 +36,8 @@ function foreground(date: number, calendar: boolean): string {
   return day.complete && day.planned && !(calendar && selected().counter_enabled)
     ? ink(selected())
     : day.planned || day.complete
-      ? "#0b0b0b"
-      : "#606060";
+      ? "var(--fg)"
+      : "var(--muted)";
 }
 
 export function HistoryDay(props: { date: () => number; calendar: boolean }) {
@@ -75,18 +79,18 @@ export function HistoryDay(props: { date: () => number; calendar: boolean }) {
         bg={
           historyDay(state.openId.value, props.date()).complete
             ? accent(props.date())
-            : "#ffffff"
+            : "var(--card)"
         }
         border={
           historyDay(state.openId.value, props.date()).complete
             ? `1px solid ${accent(props.date())}`
-            : "1px solid #c0c0c0"
+            : "1px solid var(--mui-divider)"
         }
         color={
           historyDay(state.openId.value, props.date()).complete &&
           historyDay(state.openId.value, props.date()).planned
             ? ink(selected())
-            : "#0b0b0b"
+            : "var(--fg)"
         }
       >
         <p when={historyDay(state.openId.value, props.date()).count > 0}>

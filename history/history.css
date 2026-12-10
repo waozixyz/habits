@@ -38,7 +38,9 @@
 }
 .history-arrow {
   width: 48px;
+  min-width: 0;
   height: 42px;
+  min-height: 0;
   padding: 0;
   border: 0px solid #000000;
   border-radius: 8px;
@@ -67,6 +69,7 @@
   justify-content: center;
   gap: 4px;
   width: 100%;
+  min-width: 0;
   padding: 0 8px;
   border: 0px solid #000000;
   border-radius: 10px;

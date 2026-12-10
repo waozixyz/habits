@@ -88,7 +88,9 @@
 
 .cell {
   width: 26px;
+  min-width: 0;
   height: 26px;
+  min-height: 0;
   font-size: var(--mui-font-12);
   border-radius: 7px;
   border: 0px solid #000000;
@@ -505,7 +507,9 @@ textarea.field {
   align-items: center;
   justify-content: center;
   width: 40px;
+  min-width: 0;
   height: 40px;
+  min-height: 0;
   margin: 2px 4px;
   padding: 0;
   border-radius: 20px;
@@ -571,6 +575,7 @@ textarea.field {
 }
 .target-step {
   width: 36px;
+  min-width: 0;
   height: 44px;
   padding: 0;
   border: 0px solid #000000;
