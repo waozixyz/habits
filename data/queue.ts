@@ -3,6 +3,7 @@ import type { Outbox, Write } from "ziran/sync/outbox";
 import { indexRows, rowId } from "./merge";
 import { collections, groups } from "./sync/collections";
 import type { Records } from "./records";
+import { validBorrowSetting } from "./sync/settings";
 
 // Queue local v1 rows. Conversion to the original encrypted exchange format is
 // a separate adapter; these payloads are never sent directly to a server.
@@ -21,6 +22,9 @@ export function queueChanges(
     }
     const positions = indexRows(rows, group);
     for (let j = 0; j < patch.length; j++) {
+      if (group === "settings" && !validBorrowSetting(patch[j])) {
+        continue;
+      }
       const id = rowId(patch[j], group),
         at = positions["$" + id];
       if (at === undefined) {
@@ -33,6 +37,5 @@ export function queueChanges(
       });
     }
   }
-  // Original account synchronization keeps all Habits settings on this device.
   return enqueue(before, writes);
 }

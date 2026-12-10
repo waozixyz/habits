@@ -25,6 +25,11 @@
   color: var(--mui-error-main);
 }
 
+#habit-active-rows,
+#habit-inactive-rows {
+  overflow-anchor: none;
+}
+
 .dowrow {
   display: flex;
   flex-direction: row;

@@ -29,7 +29,7 @@ function refresh(outbox: Outbox, records: Records): Outbox | undefined {
       return undefined;
     }
     const row = (records[groups[index]] as Record<string, unknown>[])[at];
-    if (index !== 1 && (row.deleted_at as number) > 0) {
+    if (index !== 1 && index !== 6 && (row.deleted_at as number) > 0) {
       const queued = parseJson(write.document);
       if (!queued.ok || !validate(queued.value, schemas[index])) {
         return undefined;

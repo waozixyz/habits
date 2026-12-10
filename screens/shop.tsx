@@ -22,7 +22,6 @@ export function Shop() {
           />
           <h1>{t(state.locale.value, "shop_title")}</h1>
         </div>
-        <p className="shop-muted">{t(state.locale.value, "shop_subtitle")}</p>
         <BuyConfirmation />
         <ShopSummary />
         <RewardList />

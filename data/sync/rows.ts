@@ -7,9 +7,10 @@ import { validate } from "../wire";
 import type { Records } from "../records";
 import { collectionIndex, collections, copyKey, groups, schemas } from "./collections";
 import { decodeRow } from "./decode";
-import { number, text } from "./values";
+import { number, text, timestamp } from "./values";
 import { encodeQuestions, decodeQuestions } from "./choices";
 import { encodeSchedules, decodeSchedules } from "./schedules";
+import { validBorrowSetting } from "./settings";
 
 export function applyRows(
   before: Records,
@@ -45,6 +46,7 @@ export function applyRows(
       const updated = Math.floor(remote.updated_at / 1000);
       if (
         index !== 1 &&
+        index !== 6 &&
         at !== undefined &&
         previous.deleted_at === 0 &&
         (previous.updated_at as number) <= updated
@@ -62,11 +64,19 @@ export function applyRows(
     }
     if (
       (index === 1 && number(wire.local_date, 0) <= 0) ||
-      (index !== 0 && index !== 4 && index !== 5 && text(wire.habit_id, "") === "")
+      (index !== 0 &&
+        index !== 4 &&
+        index !== 5 &&
+        index !== 6 &&
+        text(wire.habit_id, "") === "") ||
+      (index === 6 && !validBorrowSetting(wire))
     ) {
       continue;
     }
     const row = decodeRow(wire, index, previous);
+    if (index === 6 && timestamp(wire.updated_at, NaN) !== row?.updated_at) {
+      continue;
+    }
     if (row === undefined || !validate(row, schemas[index])) {
       return undefined;
     }

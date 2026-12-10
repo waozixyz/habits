@@ -49,7 +49,8 @@ const fields = [
     "updated_at"
   ],
   ["id", "name", "price", "icon", "deleted_at", "updated_at"],
-  ["id", "kind", "reward_id", "name", "coins", "at", "deleted_at", "updated_at"]
+  ["id", "kind", "reward_id", "name", "coins", "at", "deleted_at", "updated_at"],
+  ["key", "value", "updated_at"]
 ];
 
 export function encodeRow(

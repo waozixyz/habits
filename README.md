@@ -46,7 +46,7 @@ semantics, the original ten languages, public host endpoints and account isolati
 | Questions and entries | Text/number/time/yes-no answers, goals, multiple entries, timed spans, editing/deletion, linked sessions and rounds | Original type-specific goal choices/defaults, clock/duration bounds and span start/end question roles; separate entry/count dialogs, bounded text/number fields, clearable yes/no answers, shared clock pickers with clipped pixel scrolling, wheel glide and drag momentum, Save/Skip/Cancel, timestamp-preserving editing, deletion and automatic running spans; linked-practice selection, grouped sessions, bounded round editing, round/session deletion and counter floors; entry headings/actions remain visible while answers scroll |
 | Statistics | Streaks, planned completion, trends, answer metrics, hourly activity, global summaries | Separate global/per-habit screens with current/best streaks, last-30-day totals, hourly and weekday distributions, span/answer figures, recent text answers and change history; daily completion lines, grouped numeric/duration bars, clock scatter plots and historical target bands; selectable global counter, duration and numeric/time trends with saved series visibility; linked completion counts, practice durations, mood distribution, weekly/monthly hold rounds with daily averages and global practice trends; shared hover labels, tap-pinned point labels and keyboard selection |
 | Rewards | Full reward management/icons, borrow limit, half-coin accounting, daily claim, purchase history/statistics | Modular reward editor with all 89 original icons, original name/price/count limits, step controls, historical half-coin accounting, daily claim, ten latest earned/spent activities, separate global/per-reward purchase statistics and a shared purchase dialog. Android 15 verified the Shop wallet and borrow-limit coin rendering. Linux and browser verified purchase cancellation, confirmation and durable readback. |
-| Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Profile editing, local account creation and sign-out use `waozi/entity/profile`; standalone records follow the selected owner/server, with separate guest records; durable outbox, original six-collection encoding and encryption, complete-download staging and atomic incoming reconciliation implemented; optional records/account/events/links/sync host adapters with owner-scoped drafts; Entity account identity uses signed Mesh login and device-bound encrypted sync; original SQLite account snapshots can be imported on Linux before first use; standalone Practice sessions and Diary day records use the selected account |
+| Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Profile editing, local account creation and sign-out use `waozi/entity/profile`; standalone records follow the selected owner/server, with separate guest records; durable outbox, original seven-collection encoding and encryption, complete-download staging and atomic incoming reconciliation implemented; optional records/account/events/links/sync host adapters with owner-scoped drafts; Entity account identity uses signed Mesh login and device-bound encrypted sync; original SQLite account snapshots can be imported on Linux before first use; standalone Practice sessions and Diary day records use the selected account |
 | UI platform | Full text editing, input attributes and types, clipboard/IME, scrolling, dialogs, icons, accessibility | Verified Adwaita light/dark on Linux and Material light/dark on Android. Android 11 and 15 checks exercised native composing input, clipboard paste and save/reopen. A 320dp Android swipe reached the fourth day through the overview scroll area. Browser checks covered narrow and wide layouts, single-line habit names and 48px day controls. |
 | Locales | All original strings in English, German, Spanish, Czech, French, Portuguese, Russian, Japanese, Korean and Chinese | All 285 original catalog keys restored verbatim in ten languages, alongside current screen strings; additional complete machine-translated catalogs use the same shared language registry as Entity; original achievement catalogs retained |
 | Embedding | Existing host endpoint contracts, standalone and embedded operation with identical records | Explicit standalone/embedded entries, typed records/account/events/links/sync providers, original endpoint adapters and lifecycle request/reply handling; an embedded native host verified authenticated writes and account-node isolation against two Mesh nodes |
@@ -266,17 +266,20 @@ sync queue. `data/account.ts` composes an optional store for an exact owner/serv
 pair, with monotonic edit timestamps and a bounded FIFO upload API. Record edits,
 receipts and queued snapshots are persisted in one atomic document write.
 
-Account stores use the original six private collection identities. Habits settings
-remain local, and guest data is never copied into an account. Queue payloads are
-internal local v1 row snapshots. `data/sync/` separates collection identities,
+Account stores use the original seven private collection identities. The
+`private.inbe.v1.habit-settings` collection syncs only `habit_shop_borrow_limit`;
+view preferences remain local, and guest data is never copied into an account.
+An existing account's allowance is queued once without changing its value or
+timestamp. Queue payloads are internal local v1 row snapshots. `data/sync/` separates collection identities,
 schedule strings, choice dictionaries, row encoding, upload validation, page
 staging, conflict rules and duplicate reconciliation.
 The shared [Mesh client](https://git.waozi.xyz/ziran/mesh) owns the Inbe
 v6 request, encrypted record envelope and signed account and device transport.
-Habits selects its six collections, calculates the original entry note-size
+Habits selects its seven collections, calculates the original entry note-size
 credit, and validates and commits the decrypted pages. An invalid record in a
-selected collection rejects the page. Each installed app supplies its own store
-and scope to Mesh.
+selected collection rejects the page. Unrecognized setting keys and invalid
+allowances are ignored, matching the original settings SQL. Each installed app
+supplies its own store and scope to Mesh.
 `uploads(limit)` converts those snapshots to the original decrypted exchange
 records, with Unix milliseconds in `updated_at`, content-free deletions, UTF-8
 note sizes and retained peer fields. Wire questions and answers are JSON strings;

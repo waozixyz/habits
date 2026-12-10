@@ -5,6 +5,7 @@ import type { Page, RemoteWrite } from "ziran/sync/inbox";
 import { validCursor, validId } from "ziran/mesh/inbe-cursor";
 import { collectionIndex } from "./collections";
 import { text } from "./values";
+import { borrowLimitKey } from "./settings";
 
 function integer(value: unknown): value is number {
   return (
@@ -38,6 +39,9 @@ export function preparePage(page: Page, since: number): Page | undefined {
     if (index < 0) {
       continue;
     }
+    if (index === 6 && remote.id !== borrowLimitKey) {
+      continue;
+    }
     if (
       typeof remote.id !== "string" ||
       !validId(remote.id) ||
@@ -69,7 +73,9 @@ export function preparePage(page: Page, since: number): Page | undefined {
     const id =
       index === 1
         ? text(parsed.value.habit_id, "") + ":" + text(parsed.value.local_date, "")
-        : text(parsed.value.id, "");
+        : index === 6
+          ? text(parsed.value.key, "")
+          : text(parsed.value.id, "");
     if (id !== remote.id) {
       return undefined;
     }

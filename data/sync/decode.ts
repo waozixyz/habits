@@ -36,7 +36,7 @@ export function decodeRow(
 ): Record<string, unknown> | undefined {
   const row = copyObject(before);
   row.updated_at = timestamp(wire.updated_at);
-  if (index !== 1) {
+  if (index !== 1 && index !== 6) {
     row.id = text(wire.id, "");
     row.deleted_at = number(wire.deleted_at, 0);
   }
@@ -154,6 +154,9 @@ export function decodeRow(
       const date = dailyDate(row.id as string);
       row.local_date = kind === 3 && date === date ? date : localDate(row.at as number);
     }
+  } else if (index === 6) {
+    row.key = wire.key;
+    row.value = wire.value;
   } else {
     return undefined;
   }

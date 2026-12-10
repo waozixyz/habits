@@ -10,6 +10,7 @@ import type { Upload } from "ziran/mesh/inbe-sync";
 import { collectionIndex, copyKey, groups, schemas } from "./collections";
 import { encodeRow } from "./encode";
 import { text } from "./values";
+import { validBorrowSetting } from "./settings";
 
 export interface QueuedWrite extends PendingWrite {
   [field: string]: unknown;
@@ -78,7 +79,8 @@ export function encodeUpload(
     Math.floor(updated) !== updated ||
     updated <= 0 ||
     updated > 253402300799 ||
-    (index !== 1 && (row.deleted_at as number) < 0)
+    (index !== 1 && index !== 6 && (row.deleted_at as number) < 0) ||
+    (index === 6 && !validBorrowSetting(row))
   ) {
     return undefined;
   }
@@ -91,7 +93,7 @@ export function encodeUpload(
     note_bytes: 0,
     document: ""
   };
-  if (index !== 1 && (row.deleted_at as number) > 0) {
+  if (index !== 1 && index !== 6 && (row.deleted_at as number) > 0) {
     upload.deleted_at = updated;
     return upload;
   }

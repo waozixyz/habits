@@ -20,7 +20,6 @@ export function ShopSummary() {
         <Coin size={48} className="coin-symbol" />
         <div className="shop-balance-text">
           <p className="shop-balance-number">{balance() / 2}</p>
-          <p className="shop-muted">{t(state.locale.value, "shop_balance_label")}</p>
         </div>
         <button
           id="shop-daily-claim"
@@ -31,9 +30,6 @@ export function ShopSummary() {
         >
           {substitute(t(state.locale.value, "shop_daily_claim"), String(dailyCoins()))}
         </button>
-        <p className="shop-muted shop-claimed" when={claimed(today())}>
-          {t(state.locale.value, "shop_daily_claimed")}
-        </p>
       </div>
       <div className="shop-card">
         <label className="shop-label" htmlFor="borrow-limit">

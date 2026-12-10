@@ -50,13 +50,13 @@ export function text(value: unknown, initial: string): string {
   return typeof value === "number" ? String(value) : JSON.stringify(value);
 }
 
-export function timestamp(value: unknown): number {
+export function timestamp(value: unknown, invalid = 0): number {
   if (typeof value !== "string") {
-    return 0;
+    return invalid;
   }
   const milliseconds = parseUtc(value.slice(0, 19) + "Z");
   if (milliseconds !== milliseconds) {
-    return 0;
+    return invalid;
   }
   let at = 19,
     fraction = 0,
@@ -76,7 +76,7 @@ export function timestamp(value: unknown): number {
       at++;
     }
     if (digits === 0) {
-      return 0;
+      return invalid;
     }
     while (digits < 4) {
       fraction *= 10;
@@ -92,7 +92,7 @@ export function timestamp(value: unknown): number {
       value.length - at !== 6 ||
       value.charAt(at + 3) !== ":"
     ) {
-      return 0;
+      return invalid;
     }
     let time = 0;
     for (let i = at + 1; i < value.length; i++) {
@@ -101,14 +101,14 @@ export function timestamp(value: unknown): number {
       }
       const digit = value.charCodeAt(i) - 48;
       if (digit < 0 || digit > 9) {
-        return 0;
+        return invalid;
       }
       time = time * 10 + digit;
     }
     const hours = Math.floor(time / 100),
       minutes = time % 100;
     if (hours > 14 || minutes > 59) {
-      return 0;
+      return invalid;
     }
     offset = (hours * 60 + minutes) * 60000 * (sign === "-" ? -1 : 1);
   }

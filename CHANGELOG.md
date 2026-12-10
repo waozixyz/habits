@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Sync the shop's borrowing allowance across account devices, including existing
+  saved values, and keep the shop balance panel concise.
+- Keep the list position stable when returning from a habit in the browser.
 - Open each habit as a full page with its own check-in, history, edit and
   statistics actions; Back restores the list position.
 - Reorder habits live while dragging, then save the final order on release.

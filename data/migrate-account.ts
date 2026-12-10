@@ -5,13 +5,13 @@ import { isObject } from "ziran/json/json";
 import type { AccountScope } from "ziran/storage/accounts";
 import { accountDocuments } from "ziran/storage/accounts";
 import type { DocumentStorage, DocumentWrite } from "ziran/storage/documents";
-import { validOutbox } from "ziran/sync/outbox";
+import { validOutbox, enqueue } from "ziran/sync/outbox";
 import type { Outbox } from "ziran/sync/outbox";
 import { localDate } from "ziran/time/time";
-import { documentName } from "./document";
+import { documentName, load } from "./document";
 import type { Document } from "./document";
 import { indexRows } from "./merge";
-import { validAccountDocument } from "./sync/state";
+import { validAccountDocument, outbox, copies } from "./sync/state";
 import { collections, collectionIndex, copyKey, groups } from "./sync/collections";
 import { validId } from "ziran/mesh/inbe-cursor";
 import { decodeAnswers, decodeQuestions } from "./sync/choices";
@@ -19,6 +19,8 @@ import { decodeSchedules } from "./sync/schedules";
 import { selectUploads } from "./sync/uploads";
 import type { QueuedWrite } from "./sync/uploads";
 import { canonical, emptyRecords, validate } from "./wire";
+import { copyObject } from "ziran/json/json";
+import { borrowLimitKey, validBorrowSetting } from "./sync/settings";
 
 const types: Record<string, number> = {
   $habit: 0,
@@ -26,7 +28,8 @@ const types: Record<string, number> = {
   $habit_entry: 2,
   $habit_change: 3,
   $habit_reward: 4,
-  $habit_coin: 5
+  $habit_coin: 5,
+  $habit_setting: 6
 };
 const snapshotName = "habits-sqlite-v1.json";
 
@@ -34,11 +37,11 @@ const snapshotName = "habits-sqlite-v1.json";
 // selection is retried, so the seed is created exactly once.
 const pendingMigrations: Record<string, DocumentWrite | undefined> = {};
 
-function readRows(source: Record<string, unknown>) {
+export function readSqliteRecords(source: Record<string, unknown>) {
   const result = emptyRecords("sqlite");
   result.initialized = true;
-  for (let groupIndex = 0; groupIndex <= groups.length; groupIndex++) {
-    const group = groupIndex === groups.length ? "settings" : groups[groupIndex];
+  for (let groupIndex = 0; groupIndex < groups.length; groupIndex++) {
+    const group = groups[groupIndex];
     const rows = source[group];
     if (!Array.isArray(rows)) {
       return undefined;
@@ -104,7 +107,7 @@ function prepare(snapshot: Record<string, unknown>): Document | undefined {
   ) {
     return undefined;
   }
-  const records = readRows(snapshot.groups);
+  const records = readSqliteRecords(snapshot.groups);
   if (records === undefined) {
     return undefined;
   }
@@ -135,7 +138,12 @@ function prepare(snapshot: Record<string, unknown>): Document | undefined {
       continue;
     }
     const row = (records[groups[index]] as Record<string, unknown>[])[at];
-    if (index !== 1 && row.deleted_at !== 0 && pending.allow_delete !== 1) {
+    if (
+      index !== 1 &&
+      index !== 6 &&
+      row.deleted_at !== 0 &&
+      pending.allow_delete !== 1
+    ) {
       continue;
     }
     const write: QueuedWrite = {
@@ -218,14 +226,6 @@ export function migrateAccount(
 ): "ok" | "pending" | "failed" {
   const scoped = accountDocuments(storage, scope);
   const key = scope.owner + "\n" + scope.node;
-  const current = scoped.read(documentName);
-  if (!current.ok) {
-    return "failed";
-  }
-  if (!current.missing) {
-    pendingMigrations[key] = undefined;
-    return "ok";
-  }
   const held = pendingMigrations[key];
   if (held !== undefined) {
     if (held.done()) {
@@ -240,6 +240,58 @@ export function migrateAccount(
       pendingMigrations[key] = undefined;
       return "pending";
     }
+    return "pending";
+  }
+  const current = scoped.read(documentName);
+  if (!current.ok) {
+    return "failed";
+  }
+  if (!current.missing) {
+    const before = load(scoped, validAccountDocument);
+    if (before.status !== "ok" || before.expected === undefined) {
+      return "failed";
+    }
+    if (before.document.habitSettingsQueued === true) {
+      return "ok";
+    }
+    const next = copyObject(before.document) as Document;
+    const pending = outbox(before.document);
+    const collection = collections[6];
+    const writes = [];
+    let queued =
+      copies(before.document)[copyKey(collection, borrowLimitKey)] !== undefined;
+    for (let i = 0; i < pending.writes.length; i++) {
+      if (
+        pending.writes[i].collection === collection &&
+        pending.writes[i].id === borrowLimitKey
+      ) {
+        queued = true;
+      }
+    }
+    for (let i = 0; !queued && i < before.records.settings.length; i++) {
+      const row = before.records.settings[i];
+      if (validBorrowSetting(row) && row.updated_at > 0) {
+        // Upgrade an existing allowance without changing its value or clock.
+        writes.push({ collection, id: borrowLimitKey, document: JSON.stringify(row) });
+      }
+    }
+    const updated = enqueue(pending, writes);
+    if (updated === undefined) {
+      return "failed";
+    }
+    next.outbox = updated;
+    next.habitSettingsQueued = true;
+    const write = scoped.writeIf(documentName, JSON.stringify(next), before.expected);
+    if (write === undefined || write.failed()) {
+      return "failed";
+    }
+    if (write.conflict()) {
+      return "pending";
+    }
+    if (write.done()) {
+      return "ok";
+    }
+    pendingMigrations[key] = write;
     return "pending";
   }
   const source = scoped.read(snapshotName);
