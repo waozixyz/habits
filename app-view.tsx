@@ -17,11 +17,9 @@ import "./history/history.css";
 import "./shop/shop.css";
 import "./statistics/statistics.css";
 import { state } from "./state";
-import { t } from "./locale";
 import { languageCodes, languageDirections } from "ziran/i18n/languages";
 import { localDate, now } from "ziran/time/time";
-import { model, readStatus, writeStatus } from "./data/client";
-import { syncStatus } from "./host/client";
+import { model } from "./data/client";
 import { initialize } from "./setup";
 import { ReorderPreview } from "./list/reorder-view";
 import { Overview } from "./screens/overview";
@@ -34,8 +32,9 @@ import { Shop } from "./screens/shop";
 import { PurchaseStatistics } from "./screens/purchase-statistics";
 import { Guide } from "./guide/view";
 import { Statistics } from "./screens/statistics";
-import { Profile, ProfileNotice } from "./screens/profile";
-import { LinkNotice } from "./links/notice";
+import { Profile } from "./screens/profile";
+import { StatusNotice } from "./components/status-notice";
+import { refreshNotifications } from "./notifications";
 import { back } from "./navigation/actions";
 import { refreshSelection } from "./navigation/overview";
 
@@ -79,8 +78,14 @@ export function App(props: { frame?: (time: number) => boolean; children?: unkno
         const initialized = initialize();
         const selectionChanged = refreshSelection();
         const timeChanged = clockChanged();
+        const noticeChanged = refreshNotifications();
         return (
-          themeChanged || dataChanged || initialized || selectionChanged || timeChanged
+          themeChanged ||
+          dataChanged ||
+          initialized ||
+          selectionChanged ||
+          timeChanged ||
+          noticeChanged
         );
       }}
       id={`screen-${state.screen.value}${state.screen.value === "habit" ? "-" + state.openId.value + "-" + state.habitTab.value : ""}`}
@@ -92,18 +97,6 @@ export function App(props: { frame?: (time: number) => boolean; children?: unkno
       dir={languageDirections[state.locale.value]}
       onKeyDown={(event) => (event.key === "Escape" ? back() : false)}
     >
-      <p role="alert" when={readStatus.value !== "ok"}>
-        {t(state.locale.value, "records_unavailable")}
-      </p>
-      <p
-        role="alert"
-        when={writeStatus.value !== "ok" && writeStatus.value !== "pending"}
-      >
-        {t(state.locale.value, "results_write_failed")}
-      </p>
-      <p role="alert" when={syncStatus.value === "failed"}>
-        {t(state.locale.value, "sync_unavailable")}
-      </p>
       <Overview />
       <HabitDetails />
       <Editor />
@@ -116,8 +109,7 @@ export function App(props: { frame?: (time: number) => boolean; children?: unkno
       <ReorderPreview />
       <EntryDialog />
       <CountDialog />
-      <LinkNotice />
-      <ProfileNotice />
+      <StatusNotice />
       {props.children}
     </main>
   );

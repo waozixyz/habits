@@ -7,7 +7,6 @@ import { canAddHabit, editHabit } from "../editor/state";
 import { IconButton } from "../components/icon-button";
 import { progressLabel, progressPercent } from "./presentation";
 import { openStatistics } from "../statistics/state";
-import { LanguageSelect } from "../components/language-select";
 import { ProfileButton } from "../components/profile-button";
 import { viewport } from "ziran";
 import { Icon } from "ziran/icons/icon";
@@ -32,7 +31,6 @@ export function Summary() {
         >
           <Icon id={() => 90} size={24} label={() => ""} />
         </button>
-        <LanguageSelect />
         <ProfileButton />
       </div>
       <div className="summary-actions">

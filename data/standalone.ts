@@ -31,6 +31,7 @@ import {
 import { restoreView } from "../host/view";
 import { syncStatus } from "../host/client";
 import { restorePreferences, state } from "../state";
+import { refreshProfileLanguage } from "../account-language";
 import {
   links,
   linkStatus,
@@ -251,13 +252,18 @@ export function startStandalone() {
   function frame() {
     const accountChanged = pollAccounts();
     const selectionChanged = select(accountOwner.value, accountStatus.value);
+    const languageChanged = refreshProfileLanguage();
     if (active === undefined) {
       // Guest writes settle on the same frame even without an account sync
       // service: the durable receipt and refreshed snapshot must surface.
       const write = writeStatus.value;
       const settled = settleWrites();
       return (
-        accountChanged || selectionChanged || write !== writeStatus.value || settled
+        accountChanged ||
+        selectionChanged ||
+        languageChanged ||
+        write !== writeStatus.value ||
+        settled
       );
     }
     const records = model.value;
@@ -285,6 +291,7 @@ export function startStandalone() {
     return (
       accountChanged ||
       selectionChanged ||
+      languageChanged ||
       records !== model.value ||
       linked !== links.value ||
       read !== readStatus.value ||

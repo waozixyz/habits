@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Show storage, sync and account feedback in the shared dismissible Snackbar.
+- Use Entity's account language and the system language when no choice is saved;
+  migrate an existing Habits language without replacing an Entity preference.
 - Build smaller Android downloads for each processor architecture, with launcher
   icons sized for the device density and separate crash symbols.
 - Continue reading signed record snapshots across separate installed app

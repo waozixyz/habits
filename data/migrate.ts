@@ -89,15 +89,14 @@ export function prototypeRecords() {
     });
   }
   const codes = ["en", "de", "es", "cs", "fr", "pt", "ru", "ja", "ko", "zh"];
-  let locale = readData("habits", "locale", 0);
-  if (locale < 0 || locale >= codes.length) {
-    locale = 0;
+  const locale = readData("habits", "locale", -1);
+  if (locale >= 0 && locale < codes.length) {
+    records.settings.push({
+      key: "habit_language",
+      value: codes[locale],
+      updated_at: at
+    });
   }
-  records.settings.push({
-    key: "habit_language",
-    value: codes[locale],
-    updated_at: at
-  });
   records.settings.push({
     key: "habits_guide_seen",
     value: String(readData("habits", "guide.seen", 0)),

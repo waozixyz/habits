@@ -1,20 +1,10 @@
-import { signal, type Signal } from "ziran";
+import { signal } from "ziran";
 import { setting, setSetting } from "./data/client";
 import { languageCodes } from "ziran/i18n/languages";
 import { today } from "ziran/time/time";
 
-function localeIndex(): number {
-  const code = setting("habit_language");
-  for (let i = 0; i < languageCodes.length; i++) {
-    if (languageCodes[i] === code) {
-      return i;
-    }
-  }
-  return 0;
-}
-
 export const state = {
-  locale: signal(localeIndex()),
+  locale: signal(0),
   guideSeen: signal(setting("habits_guide_seen") === "1" ? 1 : 0),
   screen: signal("overview"),
   openId: signal(""),
@@ -29,15 +19,7 @@ export const state = {
   showInactive: signal(false)
 };
 
-export function storeNumber(target: Signal<number>, key: string, value: number) {
-  const stored = key === "locale" ? languageCodes[value] : String(value);
-  setSetting(key === "locale" ? "habit_language" : "habits_guide_seen", stored, () => {
-    target.value = value;
-  });
-}
-
 export function restorePreferences() {
-  state.locale.value = localeIndex();
   state.guideSeen.value = setting("habits_guide_seen") === "1" ? 1 : 0;
 }
 
