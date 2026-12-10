@@ -7,13 +7,17 @@ import { EntryList } from "../day/entry-list";
 import { dateText } from "ziran/time/time";
 import { SessionList } from "../links/session-list";
 import { leaveDay } from "../navigation/actions";
+import { IconButton } from "../components/icon-button";
 
 export function Day() {
   return (
     <section when={state.screen.value === "day" && state.openId.value !== ""}>
-      <button id="day-back" className="nav" onClick={leaveDay}>
-        {t(state.locale.value, "back_button")}
-      </button>
+      <IconButton
+        id="day-back"
+        icon={21}
+        label={() => t(state.locale.value, "back_button")}
+        onClick={leaveDay}
+      />
       <h1 className="title">{selected().name}</h1>
       <p>{dateText(state.activeDate.value)}</p>
       <EntryList />

@@ -52,7 +52,9 @@ export function Appearance() {
                   className="picker-button"
                   bg={color(slot)}
                   border={
-                    colorSelected(slot) ? "2px solid #0b0b0b" : "2px solid #ffffff"
+                    colorSelected(slot)
+                      ? "2px solid var(--fg)"
+                      : "2px solid transparent"
                   }
                   aria-label={
                     slot < 0

@@ -10,6 +10,7 @@ import { HourlyActivity, WeekdayPattern } from "../statistics/distributions";
 import { Changes } from "../statistics/changes";
 import { overview } from "../navigation/overview";
 import { HabitBadge } from "../list/habit-row";
+import { IconButton } from "../components/icon-button";
 import {
   PracticeTime,
   PracticeMood,
@@ -20,9 +21,12 @@ export function Statistics() {
   return (
     <section className="statistics-screen" when={state.screen.value === "statistics"}>
       <div width={statisticsWidth()}>
-        <button id="statistics-back" className="action" onClick={overview}>
-          {t(state.locale.value, "back_button")}
-        </button>
+        <IconButton
+          id="statistics-back"
+          icon={21}
+          label={() => t(state.locale.value, "back_button")}
+          onClick={overview}
+        />
         <div className="statistics-title">
           <div when={statistics().habit !== undefined}>
             <HabitBadge habit={() => statistics().habit!} size={40} />

@@ -5,6 +5,7 @@ import { rewards } from "../shop/actions";
 import { purchaseStatistics } from "../shop/statistics";
 import { substitute } from "../shop/presentation";
 import { shopWidth } from "../shop/state";
+import { IconButton } from "../components/icon-button";
 import { today, now, dateText } from "ziran/time/time";
 import { gridRows } from "ziran/ui/grid";
 import { VirtualList } from "ziran/ui/virtual-list";
@@ -40,15 +41,14 @@ export function PurchaseStatistics() {
       when={state.screen.value === "purchase-statistics"}
     >
       <div width={shopWidth()}>
-        <button
+        <IconButton
           id="purchase-statistics-back"
-          className="shop-action"
+          icon={21}
+          label={() => t(state.locale.value, "back_button")}
           onClick={() => {
             state.screen.value = "shop";
           }}
-        >
-          {t(state.locale.value, "back_button")}
-        </button>
+        />
         <h1>{t(state.locale.value, "shop_stats_title")}</h1>
         <p className="shop-muted" when={stats("").purchase_count === 0}>
           {t(state.locale.value, "shop_stats_empty")}
