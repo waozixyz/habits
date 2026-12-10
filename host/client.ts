@@ -36,6 +36,10 @@ export const hosted = signal(false),
   hostPicture = signal<PictureChoice | undefined>(undefined),
   profileProblem = signal("");
 
+export function ownsHost(value: HabitsHost): boolean {
+  return host === value;
+}
+
 function current(generation: number, owner: number): boolean {
   return generation === hostOwner && owner === recordOwner.value;
 }

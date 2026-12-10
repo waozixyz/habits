@@ -28,7 +28,7 @@ import {
 import { filled } from "ziran/text/format";
 import { IconButton } from "../components/icon-button";
 import { ArchiveIcon } from "../components/archive-icon";
-import { overview } from "../navigation/overview";
+import { closeArchive } from "../navigation/overview";
 import { openHistory } from "../history/state";
 
 interface RowInputs {
@@ -179,7 +179,7 @@ export function Archive() {
           id="archive-back"
           icon={21}
           label={() => t(state.locale.value, "back_button")}
-          onClick={overview}
+          onClick={closeArchive}
         />
         <h1>{filled(t(state.locale.value, "inactive_section"), inactiveCount())}</h1>
       </div>

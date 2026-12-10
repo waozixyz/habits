@@ -10,7 +10,7 @@ import {
 } from "../editor/state";
 import { closeStatistics } from "../statistics/state";
 import { leavePending, confirmEditor } from "./leave";
-import { overview, returnToList } from "./overview";
+import { closeArchive, overview, returnToList } from "./overview";
 import { profileProblem } from "../host/client";
 import { drag } from "../list/reorder";
 
@@ -50,6 +50,8 @@ export function back(): boolean {
     state.screen.value = "shop";
   } else if (state.screen.value === "habit") {
     returnToList();
+  } else if (state.screen.value === "archive") {
+    closeArchive();
   } else if (state.screen.value === "editor") {
     cancelEditor();
   } else if (state.screen.value === "statistics") {

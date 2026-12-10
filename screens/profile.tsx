@@ -1,7 +1,35 @@
-import { ProfileScreen } from "waozi/entity/profile";
-import { refreshAccount } from "waozi/entity/profile";
+import {
+  ProfileAction,
+  ProfileScreen,
+  accountStatus,
+  refreshAccount
+} from "waozi/entity/profile";
 import { state } from "../state";
 import { hosted, openHostProfile } from "../host/client";
+import { readStatus } from "../data/client";
+import { archive } from "../navigation/overview";
+import { drag } from "../list/reorder";
+import { ArchiveIcon } from "../components/archive-icon";
+import { inactiveCount } from "../list/presentation";
+import { filled } from "ziran/text/format";
+import { t } from "../locale";
+
+export function archiveAvailable(): boolean {
+  return (
+    !hosted.value &&
+    state.screen.value === "profile" &&
+    accountStatus.value === "ok" &&
+    readStatus.value === "ok"
+  );
+}
+
+export function openArchivedHabits() {
+  refreshAccount();
+  if (archiveAvailable()) {
+    drag.cancel();
+    archive();
+  }
+}
 
 export function openProfile() {
   if (hosted.value) {
@@ -18,6 +46,17 @@ export function Profile() {
       active={() => !hosted.value && state.screen.value === "profile"}
       locale={() => state.locale.value}
       pictureApp="habits"
+      actions={
+        <ProfileAction
+          id="habits-archive"
+          label={() =>
+            filled(t(state.locale.value, "inactive_section"), inactiveCount())
+          }
+          icon={<ArchiveIcon />}
+          onActivate={openArchivedHabits}
+          when={archiveAvailable}
+        />
+      }
       onBack={() => {
         state.screen.value = "overview";
       }}

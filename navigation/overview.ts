@@ -3,14 +3,19 @@ import { bounds, focus, signal } from "ziran";
 import { scrollBy } from "ziran/scroll/index";
 import { readStatus, recordOwner } from "../data/client";
 import { findHabit } from "../habit/selectors";
+import { accountStatus } from "waozi/entity/profile";
+import { hosted, openHostProfile } from "../host/client";
 
 const returning = signal(false);
+const destinationFocus = signal("");
 let departureOwner = -1;
 let departureAnchor = "";
 let departureTop = 0;
 let restoreFocus = false;
+let archiveOwner = -1;
 
 export function rememberListPosition(id: string) {
+  destinationFocus.value = "";
   state.habitReturn.value = state.screen.value;
   departureAnchor =
     state.screen.value === "archive" ? `inactive-${id}` : `habit-name-${id}`;
@@ -21,10 +26,16 @@ export function rememberListPosition(id: string) {
 }
 
 export function listPositionPending(): boolean {
-  return returning.value;
+  return returning.value || destinationFocus.value !== "";
 }
 
 export function restoreListPosition(): boolean {
+  if (destinationFocus.value !== "") {
+    const destination = destinationFocus.value;
+    destinationFocus.value = "";
+    focus(destination);
+    return true;
+  }
   if (departureOwner === recordOwner.value && restoreFocus) {
     restoreFocus = false;
     focus(departureAnchor);
@@ -42,6 +53,15 @@ export function restoreListPosition(): boolean {
 
 export function refreshSelection(): boolean {
   if (
+    state.habitReturn.value === "archive" &&
+    (archiveOwner !== recordOwner.value ||
+      readStatus.value !== "ok" ||
+      (!hosted.value && accountStatus.value !== "ok"))
+  ) {
+    overview();
+    return true;
+  }
+  if (
     readStatus.value !== "ok" ||
     (state.screen.value !== "habit" && state.screen.value !== "day") ||
     findHabit(state.openId.value) !== undefined
@@ -54,6 +74,7 @@ export function refreshSelection(): boolean {
 
 export function overview() {
   returning.value = false;
+  destinationFocus.value = "";
   state.screen.value = "overview";
   state.habitReturn.value = "overview";
   state.dialog.value = "";
@@ -63,7 +84,9 @@ export function overview() {
 }
 
 export function archive() {
+  archiveOwner = recordOwner.value;
   returning.value = false;
+  destinationFocus.value = "archive-back";
   state.screen.value = "archive";
   state.habitReturn.value = "archive";
   state.dialog.value = "";
@@ -72,7 +95,18 @@ export function archive() {
   scrollBy(-2147483648);
 }
 
+export function closeArchive() {
+  overview();
+  if (hosted.value) {
+    openHostProfile();
+    return;
+  }
+  state.screen.value = "profile";
+  destinationFocus.value = "habits-archive";
+}
+
 export function returnToList() {
+  destinationFocus.value = "";
   state.screen.value = state.habitReturn.value === "archive" ? "archive" : "overview";
   state.dialog.value = "";
   restoreFocus = true;

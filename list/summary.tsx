@@ -17,6 +17,7 @@ import { ArchiveIcon } from "../components/archive-icon";
 import { inactiveCount } from "./presentation";
 import { filled } from "ziran/text/format";
 import { drag } from "./reorder";
+import { hosted } from "../host/client";
 
 export function Summary() {
   return (
@@ -53,7 +54,7 @@ export function Summary() {
           <CoinAmount amount={() => balance() / 2} size={20} />
           <ShopBagIcon />
         </button>
-        <div>
+        <div when={hosted.value}>
           <button
             id="open-archive"
             className="icon-button"
