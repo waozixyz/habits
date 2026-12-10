@@ -196,6 +196,16 @@ entries, rendered the daily completion, numeric-answer and clock-answer plots,
 and selected six points with their expected date and value labels. Viewing and
 selecting those points left the saved records unchanged.
 
+Local calculation checks compare 45 generated histories, containing 3,828 entries,
+with the original typed answer-statistics functions. The same cases pass in the
+Ziran VM, a native executable and Chromium/WebAssembly, with the same time zone:
+text, number, clock, yes/no and duration answers;
+historical fixed and rolling-average goals; midnight-crossing times; deleted and
+unrelated records; and the 128-point, 30-prior-sample and three-recent-text limits.
+The reference adapts the original functions to execute their integer and buffer
+operations in Node; it does not run the original native app. These checks cover
+calculation outputs, not complete screen or interaction parity.
+
 `links/` separates the original practice masks and session rules, wire codecs,
 optional host adapter, account snapshot state, actions and session UI. Embedding
 hosts can connect `setLinkStore(linkStore(call))` using the original
