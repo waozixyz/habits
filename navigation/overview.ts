@@ -17,8 +17,26 @@ export function refreshSelection(): boolean {
 
 export function overview() {
   state.screen.value = "overview";
+  state.habitReturn.value = "overview";
   state.dialog.value = "";
   state.openId.value = "";
   state.expandedId.value = "";
   scrollBy(-2147483648);
+}
+
+export function archive() {
+  state.screen.value = "archive";
+  state.habitReturn.value = "archive";
+  state.dialog.value = "";
+  state.openId.value = "";
+  state.expandedId.value = "";
+  scrollBy(-2147483648);
+}
+
+export function returnToList() {
+  if (state.habitReturn.value === "archive") {
+    archive();
+  } else {
+    overview();
+  }
 }

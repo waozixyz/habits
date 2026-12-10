@@ -10,7 +10,11 @@ import { openStatistics } from "../statistics/state";
 import { ProfileButton } from "../components/profile-button";
 import { viewport } from "ziran";
 import { Icon } from "ziran/icons/icon";
-import { restartGuide } from "../guide/state";
+import { archive } from "../navigation/overview";
+import { ArchiveIcon } from "../components/archive-icon";
+import { inactiveCount } from "./presentation";
+import { filled } from "ziran/text/format";
+import { drag, dropInactive } from "./reorder";
 
 export function Summary() {
   return (
@@ -46,12 +50,26 @@ export function Summary() {
         >
           <CoinAmount amount={() => balance() / 2} size={20} />
         </button>
-        <IconButton
-          id="restart-guide"
-          icon={25}
-          label={() => t(state.locale.value, "guide_title")}
-          onClick={restartGuide}
-        />
+        <div
+          id="habit-drop-inactive"
+          className={drag.moving.value && dropInactive.value ? "habit-drop-target" : ""}
+        >
+          <button
+            id="open-archive"
+            className="icon-button"
+            aria-label={filled(
+              t(state.locale.value, "inactive_section"),
+              inactiveCount()
+            )}
+            title={filled(t(state.locale.value, "inactive_section"), inactiveCount())}
+            onClick={() => {
+              drag.cancel();
+              archive();
+            }}
+          >
+            <ArchiveIcon />
+          </button>
+        </div>
         <IconButton
           id="all-statistics"
           icon={106}

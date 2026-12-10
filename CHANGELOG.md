@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Open inactive habits from the Archive icon beside statistics, with history and
+  restore controls in the dedicated list. Remove the bottom dropdown and guide
+  button, and add space inside selected habit controls.
 - Skip the guide after signing in to an existing account. Accounts created on
   this device still see it.
 - Show storage, sync and account feedback in the shared dismissible Snackbar.

@@ -292,7 +292,7 @@ textarea.field {
   align-items: center;
   gap: 10px;
   height: 60px;
-  padding: 0;
+  padding: 0 8px;
   background: var(--card);
   color: var(--fg);
   border: 0px solid #000000;
@@ -382,19 +382,16 @@ textarea.field {
   justify-content: center;
   flex-shrink: 0;
 }
-.inactive-heading {
-  width: 100%;
-  height: 52px;
-  padding: 0 12px;
-  background: var(--bg);
-  color: var(--fg);
-  font-size: var(--mui-font-13);
-  border: 0px solid #000000;
+.archive-list {
+  padding: 8px;
+  border: 1px solid var(--mui-divider);
+  border-radius: 14px;
 }
-.inactive-hint {
-  margin: 0 12px 12px;
+.archive-empty {
+  display: flex;
+  justify-content: center;
+  padding: 48px 16px;
   color: var(--muted);
-  font-size: var(--mui-font-12);
 }
 .inactive-row {
   display: flex;

@@ -13,6 +13,9 @@ export function loadMore() {
 }
 
 export function openHistory(id: string) {
+  if (state.screen.value === "archive" || state.screen.value === "overview") {
+    state.habitReturn.value = state.screen.value;
+  }
   state.openId.value = id;
   state.screen.value = "habit";
   state.habitTab.value = "calendar";

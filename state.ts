@@ -10,13 +10,13 @@ export const state = {
   openId: signal(""),
   activeDate: signal(today()),
   habitTab: signal("calendar"),
+  habitReturn: signal("overview"),
   monthOffset: signal(0),
   dayReturn: signal("overview"),
   dialog: signal(""),
   rewardId: signal(""),
   entryId: signal(""),
-  expandedId: signal(""),
-  showInactive: signal(false)
+  expandedId: signal("")
 };
 
 export function restorePreferences() {

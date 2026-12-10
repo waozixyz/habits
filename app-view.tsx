@@ -22,7 +22,7 @@ import { localDate, now } from "ziran/time/time";
 import { model } from "./data/client";
 import { initialize } from "./setup";
 import { ReorderPreview } from "./list/reorder-view";
-import { Overview } from "./screens/overview";
+import { Overview, Archive } from "./screens/overview";
 import { HabitDetails } from "./screens/habit-details";
 import { Editor } from "./screens/editor";
 import { EntryDialog } from "./day/entry-dialog";
@@ -98,6 +98,7 @@ export function App(props: { frame?: (time: number) => boolean; children?: unkno
       onKeyDown={(event) => (event.key === "Escape" ? back() : false)}
     >
       <Overview />
+      <Archive />
       <HabitDetails />
       <Editor />
       <Day />

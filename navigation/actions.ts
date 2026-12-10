@@ -5,7 +5,7 @@ import { linkNotice } from "../links/client";
 import { roundActive, cancelRound } from "../links/round-state";
 import { hasUnsaved, save as saveEditor } from "../editor/state";
 import { leavePending, confirmEditor } from "./leave";
-import { overview } from "./overview";
+import { overview, returnToList } from "./overview";
 import { profileProblem } from "../host/client";
 
 export function save(): boolean {
@@ -40,6 +40,8 @@ export function back(): boolean {
     leaveDay();
   } else if (state.screen.value === "purchase-statistics") {
     state.screen.value = "shop";
+  } else if (state.screen.value === "habit") {
+    returnToList();
   } else if (state.screen.value !== "overview" || state.expandedId.value !== "") {
     overview();
   } else {

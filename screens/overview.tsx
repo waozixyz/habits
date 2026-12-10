@@ -8,14 +8,7 @@ import { state } from "../state";
 import { t } from "../locale";
 import { Summary } from "../list/summary";
 import { HabitRow, HabitBadge } from "../list/habit-row";
-import {
-  drag,
-  beginReorder,
-  reorderKey,
-  dropId,
-  dropAtEnd,
-  dropInactive
-} from "../list/reorder";
+import { drag, dropId, dropAtEnd } from "../list/reorder";
 import {
   beginTableRender,
   dayHeadingMeasurements,
@@ -33,6 +26,10 @@ import {
   rowTab
 } from "../list/window";
 import { filled } from "ziran/text/format";
+import { IconButton } from "../components/icon-button";
+import { ArchiveIcon } from "../components/archive-icon";
+import { overview } from "../navigation/overview";
+import { openHistory } from "../history/state";
 
 interface RowInputs {
   habit: HabitRecord;
@@ -118,17 +115,10 @@ function renderInactiveHabit(index: number) {
     <button
       id={`inactive-${inactiveHabits()[index].id}`}
       className="inactive-row"
-      onPointerDown={(event) => beginReorder(inactiveHabits()[index].id, event)}
-      onPointerMove={drag.move}
-      onPointerUp={drag.release}
-      onPointerCancel={drag.cancel}
-      onKeyDown={(event) =>
-        reorderKey(inactiveHabits()[index].id, event) ||
-        rowTab(inactiveHabits()[index], -1, event)
-      }
-      onClick={(event) => {
+      onKeyDown={(event) => rowTab(inactiveHabits()[index], -1, event)}
+      onClick={() => {
         retainHabit(inactiveHabits()[index].id);
-        drag.click(inactiveHabits()[index].id, event);
+        openHistory(inactiveHabits()[index].id);
       }}
     >
       <HabitBadge habit={() => inactiveHabits()[index]} size={28} />
@@ -180,41 +170,35 @@ export function Overview() {
           </p>
         </div>
       </div>
-      <div
-        id="habit-drop-inactive"
-        className={drag.moving.value && dropInactive.value ? "habit-drop-target" : ""}
-        when={inactiveCount() > 0 || drag.moving.value}
-      >
-        <button
-          id="inactive-heading"
-          className="inactive-heading"
-          when={inactiveCount() > 0 || drag.moving.value}
-          aria-expanded={state.showInactive.value || drag.moving.value}
-          onClick={() => {
-            state.showInactive.value = !state.showInactive.value;
-          }}
-        >
-          {state.showInactive.value || drag.moving.value ? "⌄" : "›"}{" "}
-          {filled(t(state.locale.value, "inactive_section"), inactiveCount())}
-        </button>
-        <section
-          className="inactive-habits"
-          when={
-            (state.showInactive.value || drag.moving.value) &&
-            (inactiveCount() > 0 || drag.moving.value)
-          }
-        >
-          <p className="inactive-hint">{t(state.locale.value, "deactivated_hint")}</p>
-          <VirtualList
-            id="habit-inactive-rows"
-            count={() => inactiveHabits().length}
-            rowHeight={52}
-            rowKey={(index) => inactiveHabits()[index].id}
-            retain={() => retainedRows(true, drag.active.value)}
-            rowMemo={inactiveRowMemo}
-            render={renderInactiveHabit}
-          />
-        </section>
+    </section>
+  );
+}
+
+export function Archive() {
+  return (
+    <section id="habit-archive" when={state.screen.value === "archive"}>
+      <div className="screen-titlebar">
+        <IconButton
+          id="archive-back"
+          icon={21}
+          label={() => t(state.locale.value, "back_button")}
+          onClick={overview}
+        />
+        <h1>{filled(t(state.locale.value, "inactive_section"), inactiveCount())}</h1>
+      </div>
+      <div className="archive-list">
+        <div className="archive-empty" when={inactiveHabits().length === 0}>
+          <ArchiveIcon size={48} />
+        </div>
+        <VirtualList
+          id="habit-inactive-rows"
+          count={() => inactiveHabits().length}
+          rowHeight={52}
+          rowKey={(index) => inactiveHabits()[index].id}
+          retain={() => retainedRows(true, "")}
+          rowMemo={inactiveRowMemo}
+          render={renderInactiveHabit}
+        />
       </div>
     </section>
   );

@@ -8,7 +8,7 @@ import { WeeklyHistory } from "../history/weekly";
 import { historyView, positionPending, restorePosition } from "../history/state";
 import { openStatistics } from "../statistics/state";
 import { IconButton } from "../components/icon-button";
-import { overview } from "../navigation/overview";
+import { returnToList } from "../navigation/overview";
 
 export function HabitDetails() {
   return (
@@ -22,7 +22,7 @@ export function HabitDetails() {
           id="habit-details-back"
           icon={21}
           label={() => t(state.locale.value, "back_button")}
-          onClick={overview}
+          onClick={returnToList}
         />
         <h1>{selected().name}</h1>
         <div className="sp" />
