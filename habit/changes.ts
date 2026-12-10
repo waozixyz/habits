@@ -56,7 +56,8 @@ function answerType(type: number): string {
 }
 
 function questionById(rows: Question[], id: number): Question | undefined {
-  for (let i = 0; i < rows.length; i++) {
+  // Original snapshots resolve repeated IDs to the last matching question.
+  for (let i = rows.length - 1; i >= 0; i--) {
     if (rows[i].id === id) {
       return rows[i];
     }
