@@ -50,6 +50,7 @@ interface GoalDrafts {
 export const editor = {
   draft: signal(newHabit("", "", 0)),
   before: signal(""),
+  quick: signal(false),
   error: signal(""),
   target: signal("1"),
   coins: signal("1"),
@@ -86,7 +87,7 @@ export function canAddHabit(): boolean {
   );
 }
 
-export function editHabit(id: string) {
+export function editHabit(id: string, quick = false) {
   const existing = findHabit(id);
   if (
     readStatus.value !== "ok" ||
@@ -106,6 +107,7 @@ export function editHabit(id: string) {
     : newHabit(newId("habit"), "", habits().length);
   editor.draft.value = draft;
   editor.before.value = existing ? JSON.stringify(existing) : "";
+  editor.quick.value = !existing && quick;
   state.openId.value = draft.id;
   editor.target.value = String(draft.counter_target);
   editor.coins.value = String(draft.coin_halves / 2);

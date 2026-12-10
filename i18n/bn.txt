@@ -316,3 +316,5 @@ diary_preview|প্রিভিউ
 diary_gallery|ছবির গ্যালারি
 diary_gallery_insert|ছবি যোগ করুন
 diary_gallery_empty|এই দিনের কোনো ছবি নেই
+quick_add|দ্রুত যোগ
+detailed_add|বিস্তারিতসহ যোগ

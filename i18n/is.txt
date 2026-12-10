@@ -316,3 +316,5 @@ diary_preview|Forskoðun
 diary_gallery|Myndasafn
 diary_gallery_insert|Setja inn mynd
 diary_gallery_empty|Engar myndir fyrir þennan dag
+quick_add|Bæta fljótt við
+detailed_add|Bæta við með nánari upplýsingum

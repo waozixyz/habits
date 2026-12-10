@@ -316,3 +316,5 @@ diary_preview|Урьда хараха
 diary_gallery|Гэрэл зурагуудай галерей
 diary_gallery_insert|Зураг оруулха
 diary_gallery_empty|Энэ үдэрэй гэрэл зурагууд үгы.
+quick_add|Түргөөр нэмэхэ
+detailed_add|Дэлгэрэнгыгээр нэмэхэ

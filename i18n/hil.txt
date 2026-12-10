@@ -316,3 +316,5 @@ diary_preview|Tan-aw anay
 diary_gallery|Galeriya sang litrato
 diary_gallery_insert|Magsulod sang litrato
 diary_gallery_empty|Wala sing mga litrato para sa sini nga adlaw.
+quick_add|Magdugang sing madasig
+detailed_add|Magdugang nga may detalye

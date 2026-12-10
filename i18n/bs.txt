@@ -316,3 +316,5 @@ diary_preview|Pregled
 diary_gallery|Fotogalerija
 diary_gallery_insert|Umetni fotografiju
 diary_gallery_empty|Nema fotografija za ovaj dan
+quick_add|Brzo dodavanje
+detailed_add|Dodavanje s detaljima

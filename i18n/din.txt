@@ -316,3 +316,5 @@ diary_preview|Nhïm
 diary_gallery|Thuraa ke thura
 diary_gallery_insert|Tääu ë thura
 diary_gallery_empty|Acïn thuraa ke ye köölë.
+quick_add|Juëkë apɛi
+detailed_add|Juëkë kek wël cï gät

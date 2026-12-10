@@ -316,3 +316,5 @@ diary_preview|プレビュー
 diary_gallery|ギャラリー
 diary_gallery_insert|写真を挿入
 diary_gallery_empty|この日の写真はありません
+quick_add|クイック追加
+detailed_add|詳細を設定して追加

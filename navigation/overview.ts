@@ -79,7 +79,6 @@ export function overview() {
   state.habitReturn.value = "overview";
   state.dialog.value = "";
   state.openId.value = "";
-  state.expandedId.value = "";
   scrollBy(-2147483648);
 }
 
@@ -91,7 +90,6 @@ export function archive() {
   state.habitReturn.value = "archive";
   state.dialog.value = "";
   state.openId.value = "";
-  state.expandedId.value = "";
   scrollBy(-2147483648);
 }
 

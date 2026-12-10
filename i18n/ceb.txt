@@ -316,3 +316,5 @@ diary_preview|Tan-aw una
 diary_gallery|Galeriya sa mga litrato
 diary_gallery_insert|Isulod ang litrato
 diary_gallery_empty|Walay mga litrato alang niining adlawa
+quick_add|Dali nga pagdugang
+detailed_add|Pagdugang nga may detalye

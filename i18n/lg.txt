@@ -316,3 +316,5 @@ diary_preview|Okulaba
 diary_gallery|Ebifaananyi eby’okulaga
 diary_gallery_insert|Teekamu ekifaananyi
 diary_gallery_empty|Tewali bifaananyi bya lunaku luno.
+quick_add|Yongerako mangu
+detailed_add|Yongerako n'ebikwata ku muze

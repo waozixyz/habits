@@ -316,3 +316,5 @@ diary_preview|ເບິ່ງກ່ອນ
 diary_gallery|ຄັງຮູບພາບ
 diary_gallery_insert|ແຊກຮູບຖ່າຍ
 diary_gallery_empty|ບໍ່ມີຮູບຖ່າຍສຳລັບມື້ນີ້
+quick_add|ເພີ່ມດ່ວນ
+detailed_add|ເພີ່ມພ້ອມລາຍລະອຽດ

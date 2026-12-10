@@ -316,3 +316,5 @@ diary_preview|Pratinjau
 diary_gallery|Galeri foto
 diary_gallery_insert|Masukkon foto
 diary_gallery_empty|Dang adong foto ni ari on.
+quick_add|Tambahon hatop
+detailed_add|Tambahon dohot rincian

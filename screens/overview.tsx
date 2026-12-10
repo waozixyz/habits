@@ -1,12 +1,12 @@
 import type { DayRecord, HabitRecord, Links, Records } from "../data/records";
 import { model } from "../data/client";
-import { expandedHabitId } from "../guide/state";
 import { ago, findDay } from "../habit/selectors";
 import { links } from "../links/client";
 import { ColumnResize, columnResizeVisible } from "../list/resize";
 import { state } from "../state";
 import { t } from "../locale";
 import { Summary } from "../list/summary";
+import { AddMenu, addButtonClearance } from "../list/add-menu";
 import { HabitRow, HabitBadge } from "../list/habit-row";
 import { drag } from "../list/reorder";
 import {
@@ -20,7 +20,6 @@ import { VirtualList } from "ziran/ui/virtual-list";
 import {
   activeHabits,
   inactiveHabits,
-  habitRowHeights,
   retainedRows,
   retainHabit,
   rowTab
@@ -45,7 +44,7 @@ interface RowInputs {
 
 function activeRowInputs(index: number, previous: unknown): RowInputs | undefined {
   const habit = activeHabits()[index];
-  if (drag.active.value || habit.id === expandedHabitId()) {
+  if (drag.active.value) {
     return undefined;
   }
   const cached = previous as RowInputs | undefined;
@@ -130,7 +129,10 @@ function renderInactiveHabit(index: number) {
 export function Overview() {
   const offsets = [0, 1, 2, 3, 4, 5, 6];
   return (
-    <section when={state.screen.value === "overview" && beginTableRender()}>
+    <section
+      when={state.screen.value === "overview" && beginTableRender()}
+      style={`padding-bottom:${addButtonClearance}px`}
+    >
       <Summary />
       <div className="table-heading-measurements">{dayHeadingMeasurements}</div>
       <div id="habit-drop-list" className="habit-table">
@@ -156,7 +158,7 @@ export function Overview() {
           <VirtualList
             id="habit-active-rows"
             count={() => activeHabits().length}
-            rowHeight={habitRowHeights}
+            rowHeight={60}
             rowKey={(index) => activeHabits()[index].id}
             retain={() => retainedRows(false, drag.active.value)}
             rowMemo={activeRowMemo}
@@ -167,6 +169,7 @@ export function Overview() {
           </p>
         </div>
       </div>
+      <AddMenu />
     </section>
   );
 }

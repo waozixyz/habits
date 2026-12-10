@@ -316,3 +316,5 @@ diary_preview|Duba
 diary_gallery|Tarin hotuna
 diary_gallery_insert|Saka hoto
 diary_gallery_empty|Babu hotuna na wannan rana
+quick_add|Ƙara da sauri
+detailed_add|Ƙara tare da cikakken bayani

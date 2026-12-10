@@ -316,3 +316,5 @@ diary_preview|En hmasa
 diary_gallery|Thlalak dahkhawmna
 diary_gallery_insert|Thlalak pakhat dah lut rawh
 diary_gallery_empty|Hemi ni atan hian thlalak a awm lo.
+quick_add|Rang taka belhchhah
+detailed_add|A chipchiar telin belhchhah

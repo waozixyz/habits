@@ -316,3 +316,5 @@ diary_preview|Furschaau
 diary_gallery|Fotogalerii
 diary_gallery_insert|Tuu een foto in richte
 diary_gallery_empty|Es kept khee fotos fer tiise taach.
+quick_add|Schnell debeidue
+detailed_add|Mit Einzelheite debeidue

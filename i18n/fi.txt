@@ -316,3 +316,5 @@ diary_preview|Esikatselu
 diary_gallery|Kuvagalleria
 diary_gallery_insert|Lisää kuva
 diary_gallery_empty|Tälle päivälle ei ole kuvia
+quick_add|Pikalisäys
+detailed_add|Lisää tietojen kanssa

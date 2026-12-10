@@ -316,3 +316,5 @@ diary_preview|Pêşdîtîn
 diary_gallery|Galeriya wêneyan
 diary_gallery_insert|Wêneyek têxe
 diary_gallery_empty|Ji bo vê rojê wêne tune ne
+quick_add|Zêdekirina bilez
+detailed_add|Bi hûrguliyan zêde bike

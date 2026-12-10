@@ -1,4 +1,110 @@
-.habits button.coin-count {
+.summary-heading,
+.summary-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.summary-heading {
+  min-height: 50px;
+  border-bottom: 1px solid var(--mui-divider);
+}
+
+.summary-heading h1 {
+  min-width: 0;
+  margin: 0;
+  font-size: var(--mui-font-22);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.summary-actions {
+  margin: 8px 0;
+}
+
+.summary-progress {
+  flex-grow: 1;
+  min-width: 0;
+  max-width: 220px;
+}
+
+.summary-count {
+  margin: 0 0 4px;
+  font-size: var(--mui-font-14);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.progress-track,
+.progress-fill {
+  height: 4px;
+  border-radius: 2px;
+}
+
+.progress-track {
+  background: var(--mui-divider);
+}
+
+.progress-fill {
+  background: var(--ok);
+}
+
+.habits button.summary-shop {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  gap: 6px;
+  gap: 2px;
+  min-width: 52px;
+  height: 52px;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 12px;
+}
+
+.summary-shop .coin-amount {
+  gap: 3px;
+  font-size: var(--mui-font-12);
+  font-weight: 600;
+}
+
+.habit-add-overlay {
+  background: transparent;
+  pointer-events: none;
+}
+
+.habit-add-overlay button {
+  pointer-events: auto;
+}
+
+.habits button.habit-add-button {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 16px;
+  box-shadow: var(--mui-elevation-5);
+}
+
+.habit-add-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--mui-on-tone);
+}
+
+.habit-add-label p {
+  margin: 0;
+  font-weight: 700;
+}
+
+.habit-add-overlay .mui-menu {
+  pointer-events: auto;
 }

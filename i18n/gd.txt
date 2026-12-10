@@ -316,3 +316,5 @@ diary_preview|Ro-shealladh
 diary_gallery|Gailearaidh dhealbhan
 diary_gallery_insert|Cuir dealbh a-steach
 diary_gallery_empty|Chan eil dealbhan ann airson an latha seo
+quick_add|Cuir ris gu luath
+detailed_add|Cuir ris le mion-fhiosrachadh

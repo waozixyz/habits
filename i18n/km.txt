@@ -316,3 +316,5 @@ diary_preview|មើលជាមុន
 diary_gallery|វិចិត្រសាលរូបថត
 diary_gallery_insert|បញ្ចូលរូបថត
 diary_gallery_empty|មិនមានរូបថតសម្រាប់ថ្ងៃនេះទេ
+quick_add|បន្ថែមរហ័ស
+detailed_add|បន្ថែមជាមួយព័ត៌មានលម្អិត

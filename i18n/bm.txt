@@ -316,3 +316,5 @@ diary_preview|Ka ɲɛ ye
 diary_gallery|Fotow lajɛyɔrɔ
 diary_gallery_insert|Aw bɛ foto dɔ don a kɔnɔ
 diary_gallery_empty|Foto si tɛ yen nin don in na.
+quick_add|A fara ka teli
+detailed_add|A fara ni kunnafoniw ye

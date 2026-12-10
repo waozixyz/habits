@@ -316,3 +316,5 @@ diary_preview|Önizləyin
 diary_gallery|Fotoqalereya
 diary_gallery_insert|Şəkil əlavə et
 diary_gallery_empty|Bu gün üçün foto yoxdur
+quick_add|Sürətli əlavə et
+detailed_add|Təfərrüatlarla əlavə et

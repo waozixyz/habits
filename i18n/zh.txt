@@ -316,3 +316,5 @@ diary_preview|预览
 diary_gallery|图库
 diary_gallery_insert|插入照片
 diary_gallery_empty|这一天没有照片
+quick_add|快速添加
+detailed_add|添加并设置详情

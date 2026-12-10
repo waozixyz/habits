@@ -316,3 +316,5 @@ diary_preview|Икымше ончымаш
 diary_gallery|Фотогалерей
 diary_gallery_insert|Фотом пурто
 diary_gallery_empty|Тиде кечылан фото-влак уке.
+quick_add|Вашке ешараш
+detailed_add|Умылтарыме дене ешараш

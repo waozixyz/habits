@@ -316,3 +316,5 @@ diary_preview|Reeba
 diary_gallery|Ekishengye ky'ebishushani
 diary_gallery_insert|Tamu ekishushani
 diary_gallery_empty|Tihariho bishushani by'ekiro eki.
+quick_add|Yongyeraho juba
+detailed_add|Yongyeraho n'ebirikushoboorora

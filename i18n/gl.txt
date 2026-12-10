@@ -316,3 +316,5 @@ diary_preview|Vista previa
 diary_gallery|Galería de fotos
 diary_gallery_insert|Inserir unha foto
 diary_gallery_empty|Non hai fotos para este día
+quick_add|Engadir rápido
+detailed_add|Engadir con detalles

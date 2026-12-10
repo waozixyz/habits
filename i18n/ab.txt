@@ -316,3 +316,5 @@ diary_preview|Актәи аҭара
 diary_gallery|Афотогалереиа
 diary_gallery_insert|Апатреҭ ҭаргылатәуп
 diary_gallery_empty|Ари амш азы афотосахьақәа ыҟаӡам.
+quick_add|Ирласны ацыҵара
+detailed_add|Абжьагарала ацыҵара

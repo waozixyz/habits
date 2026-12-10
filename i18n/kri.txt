@@ -316,3 +316,5 @@ diary_preview|Luk bifo
 diary_gallery|Fɔto gallery
 diary_gallery_insert|Put wan foto insay
 diary_gallery_empty|No foto nɔ de fɔ dis de.
+quick_add|Ad kwik
+detailed_add|Ad wit ditel

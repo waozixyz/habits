@@ -1,4 +1,4 @@
-import { state, restorePreferences } from "../state";
+import { state } from "../state";
 import { drag } from "../list/reorder";
 import { resetForm } from "../shop/state";
 import {
@@ -16,12 +16,11 @@ import { historyDays } from "../history/state";
 import { measurementSelection } from "../statistics/measurement-state";
 import { newHabit } from "../data/defaults";
 import { today } from "ziran/time/time";
-import { resetGuide } from "../guide/state";
+import { closeAddMenu } from "../list/add-menu";
 
 export function restoreView(screen = "overview") {
   state.screen.value = screen;
   state.openId.value = "";
-  state.expandedId.value = "";
   state.habitReturn.value = "overview";
   state.dialog.value = "";
   state.rewardId.value = "";
@@ -45,6 +44,5 @@ export function restoreView(screen = "overview") {
   editor.before.value = "";
   editor.baseline.value = "";
   editor.error.value = "";
-  resetGuide();
-  restorePreferences();
+  closeAddMenu();
 }

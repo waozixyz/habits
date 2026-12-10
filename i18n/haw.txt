@@ -316,3 +316,5 @@ diary_preview|Nānā mua
 diary_gallery|Waihona kiʻi
 diary_gallery_insert|Hoʻokomo i kahi kiʻi
 diary_gallery_empty|ʻAʻohe kiʻi no kēia lā.
+quick_add|Hoʻohui koke
+detailed_add|Hoʻohui me nā kikoʻī

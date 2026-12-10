@@ -316,3 +316,5 @@ diary_preview|תצוגה מקדימה
 diary_gallery|גלריית תמונות
 diary_gallery_insert|הוספת תמונה
 diary_gallery_empty|אין תמונות ליום זה
+quick_add|הוספה מהירה
+detailed_add|הוספה עם פרטים

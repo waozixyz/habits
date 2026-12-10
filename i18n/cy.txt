@@ -316,3 +316,5 @@ diary_preview|Rhagolwg
 diary_gallery|Oriel luniau
 diary_gallery_insert|Mewnosod llun
 diary_gallery_empty|Dim lluniau ar gyfer y diwrnod hwn
+quick_add|Ychwanegu’n gyflym
+detailed_add|Ychwanegu gyda manylion

@@ -165,47 +165,6 @@ textarea.field {
   height: 72px;
 }
 
-.summary {
-  padding: 16px 0 0;
-}
-.summary-title {
-  margin: 0 0 8px;
-  font-size: var(--mui-font-20);
-  font-weight: 700;
-  overflow-wrap: anywhere;
-}
-.summary-heading {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 44px;
-}
-.summary-heading h1 {
-  min-width: 0;
-  margin: 0;
-  font-size: var(--mui-font-24);
-  font-weight: 700;
-  overflow-wrap: anywhere;
-}
-.summary-heading > button.new-habit {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 48px;
-  min-width: 48px;
-  height: 48px;
-  min-height: 48px;
-  padding: 0;
-  appearance: none;
-  border-radius: 24px;
-  border: 0px solid #000000;
-  background: var(--ok);
-  color: var(--mui-primary-contrast);
-}
-.summary-heading > button.new-habit:focus-visible {
-  outline: var(--mui-focus-width) solid var(--mui-tone);
-}
 .icon-button {
   display: flex;
   align-items: center;
@@ -218,48 +177,6 @@ textarea.field {
   border-radius: 22px;
   background: var(--bg);
   color: var(--fg);
-}
-.summary-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  margin: 6px 0 0;
-}
-.summary-count {
-  min-width: 0;
-  margin: 0;
-  font-size: var(--mui-font-13);
-  overflow-wrap: anywhere;
-}
-.habits button.coin-count,
-.habits button.coin-count:enabled:hover,
-.habits button.coin-count:enabled:active {
-  appearance: none;
-  display: flex;
-  align-items: center;
-  min-width: 0;
-  height: 44px;
-  padding: 0 8px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  color: var(--fg);
-  font-size: var(--mui-font-16);
-  font-weight: 600;
-}
-.progress-track {
-  width: 44%;
-  height: 6px;
-  margin: 0 0 12px;
-  background: var(--mui-divider);
-  border-radius: 3px;
-}
-.progress-fill {
-  height: 6px;
-  background: var(--ok);
-  border-radius: 3px;
 }
 .habit-table {
   padding: 0 12px;
@@ -358,28 +275,6 @@ textarea.field {
 .day-dot p {
   margin: 0;
   font-size: var(--mui-font-16);
-}
-.habit-expanded {
-  margin: 0;
-  padding: 2px 8px;
-}
-.habit-expanded h2 {
-  margin: 0;
-  font-size: var(--mui-body1-size);
-}
-.habit-description,
-.habit-activity {
-  margin: 3px 0 0;
-  font-size: var(--mui-body2-size);
-}
-.habit-activity {
-  color: var(--muted);
-}
-.detail-actions {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin: 2px 0 0;
 }
 .habit-detail-icon {
   display: flex;
@@ -515,6 +410,10 @@ textarea.field {
   min-height: 0;
   flex-grow: 1;
   overflow: auto;
+}
+.quick-habit-form {
+  display: flex;
+  flex-direction: column;
 }
 .editor-content {
   flex-shrink: 0;

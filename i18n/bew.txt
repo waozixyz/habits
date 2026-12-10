@@ -316,3 +316,5 @@ diary_preview|Liat dulu
 diary_gallery|Galeri foto
 diary_gallery_insert|Masukin foto
 diary_gallery_empty|Gak ada foto buat hari ini.
+quick_add|Tambah cepet
+detailed_add|Tambah pake rincian

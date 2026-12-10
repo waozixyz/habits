@@ -316,3 +316,5 @@ diary_preview|आदीं पळोवप
 diary_gallery|फोटो गॅलरी
 diary_gallery_insert|फोटो घालचो
 diary_gallery_empty|ह्या दिसा खातीर फोटो नात.
+quick_add|बेगीन जोडात
+detailed_add|तपशीलासयत जोडात

@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Use a compact Habits header with profile, progress and a combined coin balance
+  and Shop button. Open Quick add or Detailed add from the floating Add menu.
+- Remove the automatic Habits guide and its inline habit expansion.
 - Sync the shop's borrowing allowance across account devices, including existing
   saved values, and keep the shop balance panel concise.
 - Keep the list position stable when returning from a habit in the browser.
@@ -9,11 +12,8 @@
   statistics actions; Back restores the list position.
 - Reorder habits live while dragging, then save the final order on release.
 - Use the current SDK packages and Entity's corrected avatar alignment.
-- Open inactive habits from the Archive icon beside statistics, with history and
-  restore controls in the dedicated list. Remove the bottom dropdown and guide
-  button, and add space inside selected habit controls.
-- Skip the guide after signing in to an existing account. Accounts created on
-  this device still see it.
+- Open inactive habits from the full Entity profile in standalone Habits, with
+  history and restore controls in the dedicated list.
 - Show storage, sync and account feedback in the shared dismissible Snackbar.
 - Use Entity's account language and the system language when no choice is saved;
   migrate an existing Habits language without replacing an Entity preference.

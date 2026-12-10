@@ -316,3 +316,5 @@ diary_preview|Преглед
 diary_gallery|Фотогалерия
 diary_gallery_insert|Вмъкване на снимка
 diary_gallery_empty|Няма снимки за този ден
+quick_add|Бързо добавяне
+detailed_add|Добавяне с подробности

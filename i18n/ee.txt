@@ -316,3 +316,5 @@ diary_preview|Kpɔ
 diary_gallery|Fotowo ƒe ƒuƒoƒo
 diary_gallery_insert|De foto aɖe eme
 diary_gallery_empty|Foto aɖeke meli na ŋkeke sia o.
+quick_add|Tsɔ kpee kaba
+detailed_add|Tsɔ kpee kple nyatakaka

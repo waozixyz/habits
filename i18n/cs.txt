@@ -316,3 +316,5 @@ diary_preview|Náhled
 diary_gallery|Galerie
 diary_gallery_insert|Vložit fotku
 diary_gallery_empty|Pro tento den nejsou žádné fotky
+quick_add|Rychlé přidání
+detailed_add|Přidání s podrobnostmi

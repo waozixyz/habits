@@ -316,3 +316,5 @@ diary_preview|Pratinjau
 diary_gallery|Galeri poto
 diary_gallery_insert|Masukkon sada poto
 diary_gallery_empty|Lang dong foto bani ari on.
+quick_add|Tambahhon hatop
+detailed_add|Tambahhon pakon rincian

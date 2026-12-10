@@ -316,3 +316,5 @@ diary_preview|წინასწარი გადახედვა
 diary_gallery|ფოტოგალერეა
 diary_gallery_insert|ფოტოს ჩასმა
 diary_gallery_empty|ამ დღის ფოტოები არ არის
+quick_add|სწრაფად დამატება
+detailed_add|დეტალებით დამატება

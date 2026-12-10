@@ -8,7 +8,7 @@ import { model, readStatus, recordOwner, writeStatus } from "./data/client";
 import { linkWriteStatus } from "./links/client";
 import { connectInstalledServices } from "./host/installed-client";
 import type { InstalledHabitsScope } from "./host/installed-client";
-import { restorePreferences, setLocale } from "./state";
+import { setLocale } from "./state";
 import type { AccountScope } from "ziran/storage/accounts";
 import { languageCodes } from "ziran/i18n/languages";
 import { filled } from "ziran/text/format";
@@ -122,16 +122,16 @@ export function createHabitsTab(
         connect(installed.host);
         return true;
       }
-      const revision = model.value.revision;
-      const records = writeStatus.value,
+      const revision = model.value.revision,
+        records = writeStatus.value,
         links = linkWriteStatus.value;
       if (changed || records === "pending" || links === "pending") {
         refresh();
-        if (model.value.revision !== revision) {
-          restorePreferences();
-        }
         return (
-          changed || writeStatus.value !== records || linkWriteStatus.value !== links
+          changed ||
+          model.value.revision !== revision ||
+          writeStatus.value !== records ||
+          linkWriteStatus.value !== links
         );
       }
       return false;

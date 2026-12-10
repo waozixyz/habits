@@ -316,3 +316,5 @@ diary_preview|Pratinjau
 diary_gallery|Galeri foto
 diary_gallery_insert|Sisipkan foto
 diary_gallery_empty|Tidak ada foto pada tanggal ini
+quick_add|Tambah cepat
+detailed_add|Tambah dengan perincian

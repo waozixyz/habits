@@ -316,3 +316,5 @@ diary_preview|Anteprima
 diary_gallery|Galeria de foto
 diary_gallery_insert|Inseriss ona foto
 diary_gallery_empty|Gh’è nissuna foto per quest dì.
+quick_add|Sgionta svelt
+detailed_add|Sgionta coi detaj

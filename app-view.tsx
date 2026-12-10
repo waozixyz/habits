@@ -22,6 +22,7 @@ import { localDate, now } from "ziran/time/time";
 import { model } from "./data/client";
 import { initialize } from "./setup";
 import { ReorderPreview } from "./list/reorder-view";
+import { closeAddMenu } from "./list/add-menu";
 import { Overview, Archive } from "./screens/overview";
 import { HabitDetails } from "./screens/habit-details";
 import { Editor } from "./screens/editor";
@@ -30,7 +31,6 @@ import { CountDialog } from "./day/count-dialog";
 import { Day } from "./screens/day";
 import { Shop } from "./screens/shop";
 import { PurchaseStatistics } from "./screens/purchase-statistics";
-import { Guide } from "./guide/view";
 import { Statistics } from "./screens/statistics";
 import { Profile } from "./screens/profile";
 import { StatusNotice } from "./components/status-notice";
@@ -83,13 +83,15 @@ export function App(props: { frame?: (time: number) => boolean; children?: unkno
         const selectionChanged = refreshSelection();
         const timeChanged = clockChanged();
         const noticeChanged = refreshNotifications();
+        const menuChanged = state.screen.value !== "overview" && closeAddMenu();
         return (
           themeChanged ||
           dataChanged ||
           initialized ||
           selectionChanged ||
           timeChanged ||
-          noticeChanged
+          noticeChanged ||
+          menuChanged
         );
       }}
       id={`screen-${state.screen.value}${state.screen.value === "habit" ? "-" + state.openId.value + "-" + state.habitTab.value : ""}`}
@@ -109,7 +111,6 @@ export function App(props: { frame?: (time: number) => boolean; children?: unkno
       <Shop />
       <PurchaseStatistics />
       <Statistics />
-      <Guide />
       <Profile />
       <div when={listPositionPending()} onFrame={restoreListPosition} />
       <ReorderPreview />

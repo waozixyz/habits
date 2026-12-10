@@ -39,8 +39,8 @@ semantics, the original ten languages, public host endpoints and account isolati
 
 | Area | Required behavior | Port status |
 | --- | --- | --- |
-| Navigation | Overview, history, global and per-habit statistics, shop, guide, profile | Overview, details, global/per-habit statistics, shop, automatic four-step guide coachmarks and a language dropdown exist; guide panel taps, rounded focus, original action icons, bounded text fitting and fixed control geometry restored; local profile uses the separate Entity app; browser account creation, sign-out, node switching and encrypted recovery verified; exact theme/raster parity pending |
-| Habit list | Calendar/weekly views, history paging, reorder, resize columns, deactivate/reactivate, planned/completed/running marks | Responsive four-to-seven-day overview, badges, expansion and conditional inactive section; saved pointer/keyboard name-column resize; monthly history calendar, daily history loading in original 31-day increments up to 36,500 days, dated schedules, recorded/running marks and pause/resume; captured mouse/pen reorder, touch hold-to-reorder and early-motion scrolling, edge autoscroll, inactive-area deactivation/reactivation and Alt+Arrow reordering |
+| Navigation | Overview, history, global and per-habit statistics, shop, profile | Overview, details, global/per-habit statistics, shop, and the full Entity profile; browser account creation, sign-out, node switching and encrypted recovery verified; exact theme/raster parity pending |
+| Habit list | Calendar/weekly views, history paging, reorder, resize columns, deactivate/reactivate, planned/completed/running marks | Responsive four-to-seven-day overview, badges, dedicated habit pages and an Archive in Profile; saved pointer/keyboard name-column resize; monthly history calendar, daily history loading in original 31-day increments up to 36,500 days, dated schedules, recorded/running marks and pause/resume; captured mouse/pen reorder, touch hold-to-reorder and early-motion scrolling, edge autoscroll, inactive-area deactivation/reactivation and Alt+Arrow reordering |
 | Habit editor | Description, colors/icons, difficulty/custom coins, counter targets, reminders, deactivation and deletion | Modular editor, original 12-color/84-icon pickers with responsive expansion, four difficulty choices, custom rates, mutually exclusive counter/span tracking, target stepping, reminder setting and confirmed deletion; native/browser dropdowns for recurrence, month mode, answer type, goal and reminder; fixed title/actions with a scrolling form; Android alarms run while the app is closed and cover up to 16 upcoming occurrences per habit |
 | Schedules | Daily/weekly/monthly/yearly/formula/none, every-N, month days, last day, nth weekday, schedule history | Recurrence/formula module, normalization and dated history; all six modes have editor controls |
 | Questions and entries | Text/number/time/yes-no answers, goals, multiple entries, timed spans, editing/deletion, linked sessions and rounds | Original type-specific goal choices/defaults, clock/duration bounds and span start/end question roles; separate entry/count dialogs, bounded text/number fields, clearable yes/no answers, shared clock pickers with clipped pixel scrolling, wheel glide and drag momentum, Save/Skip/Cancel, timestamp-preserving editing, deletion and automatic running spans; linked-practice selection, grouped sessions, bounded round editing, round/session deletion and counter floors; entry headings/actions remain visible while answers scroll |
@@ -456,7 +456,7 @@ while the controlled confirmation offers Save, Discard and Keep editing. Failed
 validation or writes retain the draft and produce `stay`; a successful save or
 discard produces `leave` on the next frame. Switching owners invalidates the old
 confirmation and reply. Save and discard return to the overview, matching the
-original app. `navigation/` owns leave decisions and the Back order for guides,
+original app. `navigation/` owns leave decisions and the Back order for
 notices, dialogs, linked-round editing, habit editing and screens. Escape and
 Android Back use that same navigation after top-layer dismissal.
 
@@ -474,17 +474,5 @@ shown in a dismissible localized dialog. Host changes discard stale replies
 without changing Entity's standalone profile. Standalone Habits continues to
 open its composed Entity profile screen.
 
-`guide/` supplies a four-step onboarding (today's progress, coins and the shop,
-the day grid, and editing a habit) from the original guide content and anchors
-it to the shared [Lumi app](../lumi/README.md). It starts automatically for a
-guest or an account created on this device once there are active habits and
-healthy records and the guide is unfinished. Habits waits for Entity to identify
-the account. Returning accounts skip the guide, including on a new device.
-Use the guide button to restart it. The first habit expands for the edit step,
-and the last button reads Finish. Closing or finishing saves `habits_guide_seen`.
-If the write fails, Back clears the error so you can retry the current step.
-Owner changes reset the guide. Lumi owns progression, replay, the animated
-Lumi sprite, the target outline, panel placement, panel-tap advancement, focus,
-keyboard controls and anchor reveal; nothing shades the app behind the guide.
-Material UI supplies the surfaces, rounded filled/tonal controls and focus style.
-Long paragraphs scroll within the guide panel in short viewports.
+The overview uses a floating Add button. Quick add creates a habit with the
+standard defaults and a name. Detailed add opens the full habit editor.

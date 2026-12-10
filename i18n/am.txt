@@ -316,3 +316,5 @@ diary_preview|ቅድመ እይታ
 diary_gallery|የፎቶ ማዕከለ-ስዕላት
 diary_gallery_insert|ፎቶ አስገባ
 diary_gallery_empty|ለዚህ ቀን ምንም ፎቶዎች የሉም።
+quick_add|በፍጥነት አክል
+detailed_add|ከዝርዝር ጋር አክል

@@ -316,3 +316,5 @@ diary_preview|Алдын ала көру
 diary_gallery|Фотогалерея
 diary_gallery_insert|Фотосурет енгізу
 diary_gallery_empty|Бұл күнге арналған фотосуреттер жоқ
+quick_add|Жылдам қосу
+detailed_add|Егжей-тегжейімен қосу

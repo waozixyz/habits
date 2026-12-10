@@ -316,3 +316,5 @@ diary_preview|Kitaen
 diary_gallery|Galeria ti ladawan
 diary_gallery_insert|Mangikabil iti retrato
 diary_gallery_empty|Awan dagiti retrato para iti daytoy nga aldaw.
+quick_add|Napardas a panangnayon
+detailed_add|Agnayon agraman dagiti detalye

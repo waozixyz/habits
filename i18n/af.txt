@@ -316,3 +316,5 @@ diary_preview|Voorskou
 diary_gallery|Fotogalery
 diary_gallery_insert|Voeg ’n foto in
 diary_gallery_empty|Geen foto’s vir hierdie dag nie
+quick_add|Voeg vinnig by
+detailed_add|Voeg met besonderhede by

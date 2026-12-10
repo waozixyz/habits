@@ -316,3 +316,5 @@ diary_preview|Aurrebista
 diary_gallery|Argazki-galeria
 diary_gallery_insert|Txertatu argazkia
 diary_gallery_empty|Ez dago argazkirik egun honetarako
+quick_add|Gehitu azkar
+detailed_add|Gehitu xehetasunekin

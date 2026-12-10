@@ -1,11 +1,10 @@
-import { bounds, focus, signal } from "ziran";
+import { focus, signal } from "ziran";
 import type { KeyEvent } from "ziran";
 import { model, recordOwner } from "../data/client";
 import type { HabitRecord, Links, Records } from "../data/records";
 import { links } from "../links/client";
 import { habits, ago, count, complete } from "../habit/selectors";
 import { planned } from "../habit/schedules";
-import { expandedHabitId, guideExpanded } from "../guide/state";
 import { layout } from "./layout";
 import { orderPreview } from "./order-preview";
 
@@ -52,28 +51,12 @@ export function retainHabit(id: string) {
 export function retainedRows(paused: boolean, dragging: string): number[] {
   const all = paused ? inactiveHabits() : activeHabits();
   const keep: number[] = [];
-  const expanded = paused ? "" : expandedHabitId();
   for (let i = 0; i < all.length; i++) {
-    if (
-      all[i].id === retained.value ||
-      all[i].id === dragging ||
-      all[i].id === expanded
-    ) {
+    if (all[i].id === retained.value || all[i].id === dragging) {
       keep.push(i);
     }
   }
   return keep;
-}
-
-export function habitRowHeights(): number[] {
-  const all = activeHabits(),
-    expanded = expandedHabitId(),
-    box = expanded ? bounds(`habit-expanded-${expanded}`) : undefined,
-    heights: number[] = [];
-  for (let i = 0; i < all.length; i++) {
-    heights.push(all[i].id === expanded && box ? 60 + box.height : 60);
-  }
-  return heights;
 }
 
 let shownRecords: Records | undefined;
@@ -113,24 +96,16 @@ function lastDay(habit: HabitRecord): number {
 }
 
 // Crossing a virtual window must follow the same tab order as the complete
-// list. Retain the destination before requesting focus, so the host can render
-// and reveal it. Expanded actions remain between this row's days and the next.
-export function rowTab(
-  habit: HabitRecord,
-  control: number | "actions",
-  event: KeyEvent
-): boolean {
+// list. Retain the destination before requesting focus so the host can render
+// and reveal it.
+export function rowTab(habit: HabitRecord, control: number, event: KeyEvent): boolean {
   if (event.key !== "Tab" || event.ctrlKey || event.altKey) {
     return false;
   }
   retainHabit(habit.id);
   const paused = habit.deactivated;
   const back = event.shiftKey && control === -1;
-  const forward =
-    !event.shiftKey &&
-    (paused ||
-      control === "actions" ||
-      (!guideExpanded(habit.id) && control === lastDay(habit)));
+  const forward = !event.shiftKey && (paused || control === lastDay(habit));
   if (!back && !forward) {
     return false;
   }
@@ -148,9 +123,7 @@ export function rowTab(
     let id = paused ? `inactive-${target.id}` : `habit-name-${target.id}`;
     if (back && !paused) {
       const last = lastDay(target);
-      if (guideExpanded(target.id)) {
-        id = `habit-statistics-${target.id}`;
-      } else if (last >= 0) {
+      if (last >= 0) {
         id = `habit-day-${target.id}-${last}`;
       }
     }

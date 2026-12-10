@@ -3,17 +3,12 @@ import { state } from "../state";
 import { t } from "../locale";
 import { HabitIcon } from "../icons/habit-icon";
 import { Icon } from "ziran/icons/icon";
-import { count, complete, ago, total30 } from "../habit/selectors";
+import { count, complete, ago } from "../habit/selectors";
 import { secondaryPress, toggleDay } from "../habit/actions";
-import { openHistory } from "../history/state";
-import { editHabit } from "../editor/state";
 import { dayTargetSize, layout } from "./layout";
 import { habitColor, ink, dayLabel } from "./presentation";
-import { openStatistics } from "../statistics/state";
 import { drag, beginReorder, reorderKey } from "./reorder";
-import { IconButton } from "../components/icon-button";
 import { shownIcon } from "../links/rules";
-import { guideExpanded } from "../guide/state";
 import { hasDay, retainHabit, rowTab } from "./window";
 
 export function HabitBadge(props: { habit: () => HabitRecord; size?: number }) {
@@ -122,43 +117,6 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
             </button>
           </div>
         ))}
-      </div>
-      <div
-        id={`habit-expanded-${props.habit().id}`}
-        className="habit-expanded"
-        when={guideExpanded(props.habit().id)}
-      >
-        <h2>{props.habit().name}</h2>
-        <p className="habit-description" when={props.habit().description !== ""}>
-          {props.habit().description}
-        </p>
-        <p className="habit-activity">
-          {t(state.locale.value, "last_30_days")}: {total30(props.habit().id)}
-        </p>
-        <div className="detail-actions">
-          <IconButton
-            id={`habit-history-${props.habit().id}`}
-            className="mui-icon-button habit-detail-icon"
-            icon={5}
-            label={() => t(state.locale.value, "focus_calendar")}
-            onClick={() => openHistory(props.habit().id)}
-          />
-          <IconButton
-            id={`habit-edit-${props.habit().id}`}
-            className="mui-icon-button habit-detail-icon"
-            icon={39}
-            label={() => t(state.locale.value, "edit_title")}
-            onClick={() => editHabit(props.habit().id)}
-          />
-          <IconButton
-            id={`habit-statistics-${props.habit().id}`}
-            className="mui-icon-button habit-detail-icon"
-            icon={106}
-            label={() => t(state.locale.value, "statistics_title")}
-            onClick={() => openStatistics(props.habit().id)}
-            onKeyDown={(event) => rowTab(props.habit(), "actions", event)}
-          />
-        </div>
       </div>
     </div>
   );

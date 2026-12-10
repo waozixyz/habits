@@ -316,3 +316,5 @@ diary_preview|Hiling
 diary_gallery|Galeriya nin mga retrato
 diary_gallery_insert|Magbugtak nin retrato
 diary_gallery_empty|Mayo nin mga retrato para sa aldaw na ini.
+quick_add|Makaskas na pagdugang
+detailed_add|Magdugang na may detalye

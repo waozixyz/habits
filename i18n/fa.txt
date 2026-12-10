@@ -316,3 +316,5 @@ diary_preview|پیش نمایش
 diary_gallery|گالری عکس
 diary_gallery_insert|درج عکس
 diary_gallery_empty|عکسی برای این روز وجود ندارد
+quick_add|افزودن سریع
+detailed_add|افزودن با جزئیات

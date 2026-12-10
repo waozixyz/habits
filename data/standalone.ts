@@ -30,7 +30,7 @@ import {
 } from "./client";
 import { restoreView } from "../host/view";
 import { syncStatus } from "../host/client";
-import { restorePreferences, state } from "../state";
+import { state } from "../state";
 import { refreshProfileLanguage } from "../account-language";
 import {
   links,
@@ -176,13 +176,8 @@ export function startStandalone() {
         session.current,
         (failed, refreshed) => {
           syncStatus.value = failed ? "failed" : "ok";
-          const before = model.value.revision;
-          if (
-            refreshed &&
-            refreshRecords() === "ok" &&
-            model.value.revision !== before
-          ) {
-            restorePreferences();
+          if (refreshed) {
+            refreshRecords();
           }
         },
         {
@@ -200,9 +195,7 @@ export function startStandalone() {
         records,
         commitResult: store.commitResult,
         committed: () => {
-          if (refreshRecords() === "ok") {
-            restorePreferences();
-          }
+          refreshRecords();
           service.request();
         },
         sync: (operation) => {

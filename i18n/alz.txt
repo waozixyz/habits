@@ -316,3 +316,5 @@ diary_preview|Lero
 diary_gallery|Kabedo mi nyuthu cal
 diary_gallery_insert|Keth cal
 diary_gallery_empty|Cal moko epe pi nindu eni.
+quick_add|Tɛk kɔc yot
+detailed_add|Tɛk kɔc ki lok maber

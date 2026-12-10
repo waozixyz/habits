@@ -1,4 +1,4 @@
-import { editor, setHabitText, cancel } from "../editor/state";
+import { editor, setHabitText, cancel, save } from "../editor/state";
 import { state } from "../state";
 import { t } from "../locale";
 import { Field } from "../components/field";
@@ -16,7 +16,7 @@ export function Editor() {
   return (
     <section
       className="editor-screen"
-      height={editorHeight()}
+      height={editor.quick.value ? undefined : editorHeight()}
       when={state.screen.value === "editor"}
     >
       <div className="editor-titlebar">
@@ -27,17 +27,33 @@ export function Editor() {
           onClick={cancel}
         />
         <h1 className="title">
-          {t(state.locale.value, editor.before.value ? "edit_title" : "new_title")}
+          {t(
+            state.locale.value,
+            editor.quick.value
+              ? "quick_add"
+              : editor.before.value
+                ? "edit_title"
+                : "new_title"
+          )}
         </h1>
       </div>
-      <div className="editor-body" id="editor-body">
+      <form
+        className="quick-habit-form"
+        when={editor.quick.value}
+        onSubmit={() => {
+          save();
+        }}
+      >
+        <div className="editor-body">
+          <div className="editor-content" width={editorWidth()}>
+            <HabitName />
+          </div>
+        </div>
+        <EditorActions submit={true} />
+      </form>
+      <div className="editor-body" id="editor-body" when={!editor.quick.value}>
         <div className="editor-content" width={editorWidth()}>
-          <Field
-            id="edit-name"
-            label={() => t(state.locale.value, "name_label")}
-            value={() => editor.draft.value.name}
-            change={(value) => setHabitText("name", value)}
-          />
+          <HabitName />
           <Field
             id="edit-description"
             multiline
@@ -56,5 +72,16 @@ export function Editor() {
       <EditorActions />
       <EditorConfirmation />
     </section>
+  );
+}
+
+function HabitName() {
+  return (
+    <Field
+      id="edit-name"
+      label={() => t(state.locale.value, "name_label")}
+      value={() => editor.draft.value.name}
+      change={(value) => setHabitText("name", value)}
+    />
   );
 }

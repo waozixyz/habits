@@ -316,3 +316,5 @@ diary_preview|Relnak
 diary_gallery|Hmanthlak chiahnak
 diary_gallery_insert|Hmanthlak pakhat khumh
 diary_gallery_empty|Hi ni caah hmanthlak a um lo.
+quick_add|Rang tein chap
+detailed_add|A chip in chap

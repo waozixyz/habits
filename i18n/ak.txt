@@ -316,3 +316,5 @@ diary_preview|Hwɛ kane
 diary_gallery|Mfonini ahorow a wɔde kyerɛ
 diary_gallery_insert|Fa mfonini bi hyɛ mu
 diary_gallery_empty|Mfonini biara nni hɔ ma da yi.
+quick_add|Fa ka ho ntɛm
+detailed_add|Fa nsɛm a ɛkɔ akyiri ka ho

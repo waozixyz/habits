@@ -316,3 +316,5 @@ diary_preview|Pratinjau
 diary_gallery|Galeri foto
 diary_gallery_insert|Masukken sada foto
 diary_gallery_empty|La lit foto-foto guna wari enda.
+quick_add|Tambahken bagas
+detailed_add|Tambahken ras rincian

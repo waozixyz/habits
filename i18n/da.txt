@@ -316,3 +316,5 @@ diary_preview|Forhåndsvisning
 diary_gallery|Fotogalleri
 diary_gallery_insert|Indsæt foto
 diary_gallery_empty|Ingen fotos for denne dag
+quick_add|Tilføj hurtigt
+detailed_add|Tilføj med detaljer

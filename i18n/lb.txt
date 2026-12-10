@@ -316,3 +316,5 @@ diary_preview|Virschau
 diary_gallery|Fotogalerie
 diary_gallery_insert|Foto afügen
 diary_gallery_empty|Keng Fotoe fir dësen Dag
+quick_add|Séier dobäisetzen
+detailed_add|Mat Detailer dobäisetzen

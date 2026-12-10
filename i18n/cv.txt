@@ -316,3 +316,5 @@ diary_preview|Малтан курни
 diary_gallery|Сӑнӳкерчӗксен галерейи
 diary_gallery_insert|Сӑнӳкерчӗк ларт
 diary_gallery_empty|Ҫак кун валли сӑнӳкерчӗксем ҫук.
+quick_add|Хӑвӑрт хуш
+detailed_add|Туллин хуш

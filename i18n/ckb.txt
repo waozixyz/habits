@@ -316,3 +316,5 @@ diary_preview|پێشبینین
 diary_gallery|گەلەری وێنەکان
 diary_gallery_insert|وێنەیەک دابنێ
 diary_gallery_empty|هیچ وێنەیەک بۆ ئەم ڕۆژە نییە.
+quick_add|زیادکردنی خێرا
+detailed_add|زیادکردن لەگەڵ وردەکاری

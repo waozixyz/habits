@@ -316,3 +316,5 @@ diary_preview|Komona yambo
 diary_gallery|Galerie ya bafɔtɔ́
 diary_gallery_insert|Tyá fɔtɔ́ moko
 diary_gallery_empty|Bafɔtɔ́ pona mokolo oyo eza te.
+quick_add|Bakisá noki
+detailed_add|Bakisá na makambo ya sikisiki

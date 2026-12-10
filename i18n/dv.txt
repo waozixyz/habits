@@ -316,3 +316,5 @@ diary_preview|ކުރިން ބައްލަވާ
 diary_gallery|ފޮޓޯ ގެލެރީ
 diary_gallery_insert|ފޮޓޯއެއް ޖައްސާށެވެ
 diary_gallery_empty|މި ދުވަހަށް އެއްވެސް ފޮޓޯއެއް ނެތެވެ.
+quick_add|އަވަހަށް އިތުރުކުރަން
+detailed_add|ތަފްސީލުއާއެކު އިތުރުކުރަން

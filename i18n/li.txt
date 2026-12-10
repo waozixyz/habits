@@ -316,3 +316,5 @@ diary_preview|Veurkiek
 diary_gallery|Fotogalerie
 diary_gallery_insert|Voeg un foto in
 diary_gallery_empty|D’r zien gein foto’s veur deze daag.
+quick_add|Snel toeveuge
+detailed_add|Touveuge mit details

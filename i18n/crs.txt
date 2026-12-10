@@ -316,3 +316,5 @@ diary_preview|Get avan
 diary_gallery|Galeri portre
 diary_gallery_insert|Met en portre
 diary_gallery_empty|Napa okenn portre pou sa zour.
+quick_add|Azout vit
+detailed_add|Azout avek detay

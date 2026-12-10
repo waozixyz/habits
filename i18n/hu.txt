@@ -316,3 +316,5 @@ diary_preview|Előnézet
 diary_gallery|Fotógaléria
 diary_gallery_insert|Fotó beszúrása
 diary_gallery_empty|Nincsenek fotók ehhez a naphoz
+quick_add|Gyors hozzáadás
+detailed_add|Hozzáadás részletekkel

@@ -316,3 +316,5 @@ diary_preview|Lee anya
 diary_gallery|Ebe ngosi foto
 diary_gallery_insert|Tinye foto
 diary_gallery_empty|Enweghị foto maka ụbọchị a.
+quick_add|Tinye ngwa ngwa
+detailed_add|Tinye ya na nkọwa

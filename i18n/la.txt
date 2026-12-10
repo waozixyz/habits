@@ -316,3 +316,5 @@ diary_preview|Praevisio
 diary_gallery|Imaginum collectio
 diary_gallery_insert|Imaginem insere
 diary_gallery_empty|Nullae imagines huius diei
+quick_add|Celeriter adde
+detailed_add|Cum singulis adde

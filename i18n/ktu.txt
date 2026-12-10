@@ -316,3 +316,5 @@ diary_preview|Kutala
 diary_gallery|Galerie ya bafoto
 diary_gallery_insert|Tula foto
 diary_gallery_empty|Bafoto kele ve sambu na kilumbu yai.
+quick_add|Yika nsualu
+detailed_add|Yika ti bansangu yonso

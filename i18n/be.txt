@@ -316,3 +316,5 @@ diary_preview|Прагляд
 diary_gallery|Фотагалерэя
 diary_gallery_insert|Уставіць фота
 diary_gallery_empty|За гэты дзень няма фота
+quick_add|Хуткае дадаванне
+detailed_add|Дадаванне з падрабязнасцямі

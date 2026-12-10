@@ -1,5 +1,5 @@
 import { state } from "../state";
-import { guideVisible, dismissGuide } from "../guide/state";
+import { closeAddMenu } from "../list/add-menu";
 import { writeStatus } from "../data/client";
 import { linkNotice } from "../links/client";
 import { roundActive, cancelRound } from "../links/round-state";
@@ -24,9 +24,10 @@ export function leaveDay() {
 }
 
 export function back(): boolean {
-  if (guideVisible()) {
-    dismissGuide();
-  } else if (drag.active.value !== "") {
+  if (closeAddMenu()) {
+    return true;
+  }
+  if (drag.active.value !== "") {
     drag.cancel();
   } else if (profileProblem.value !== "") {
     profileProblem.value = "";
@@ -56,7 +57,7 @@ export function back(): boolean {
     cancelEditor();
   } else if (state.screen.value === "statistics") {
     closeStatistics();
-  } else if (state.screen.value !== "overview" || state.expandedId.value !== "") {
+  } else if (state.screen.value !== "overview") {
     overview();
   } else {
     return false;

@@ -316,3 +316,5 @@ diary_preview|Yang'anitsitsa
 diary_gallery|Busena bwazifwoto
 diary_gallery_insert|Bikka mufanikisyo
 diary_gallery_empty|Taakwe zifwoto zyabuzuba obu.
+quick_add|Engetera nekukasira
+detailed_add|Engetera nemashoko akakwana

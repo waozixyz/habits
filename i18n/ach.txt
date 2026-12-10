@@ -316,3 +316,5 @@ diary_preview|Neno
 diary_gallery|Ka gwoko cal
 diary_gallery_insert|Ket cal
 diary_gallery_empty|Pe tye cal mo pi nino eni.
+quick_add|Med oyot
+detailed_add|Med ki lok matut

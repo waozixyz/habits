@@ -316,3 +316,5 @@ diary_preview|Pratinjau
 diary_gallery|Galeri foto
 diary_gallery_insert|Sisipang foto
 diary_gallery_empty|Nénten wénten foto ring rahinané puniki.
+quick_add|Tambah enggal
+detailed_add|Tambah sareng rincian

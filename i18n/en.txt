@@ -316,3 +316,5 @@ diary_preview|Preview
 diary_gallery|Gallery
 diary_gallery_insert|Insert photo
 diary_gallery_empty|No photos for this day
+quick_add|Quick add
+detailed_add|Detailed add

@@ -316,3 +316,5 @@ diary_preview|पूर्वावलोकन करा
 diary_gallery|फोटो गैलरी
 diary_gallery_insert|एक फोटो डालौ
 diary_gallery_empty|ई दिन के लिए कौनो फोटो नाहीं हैं।
+quick_add|जल्दी जोड़ें
+detailed_add|ब्योरा क साथ जोड़ें

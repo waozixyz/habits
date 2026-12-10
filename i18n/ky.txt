@@ -316,3 +316,5 @@ diary_preview|Алдын ала көрүү
 diary_gallery|Сүрөт галереясы
 diary_gallery_insert|Сүрөт кыстаруу
 diary_gallery_empty|Бул күнгө сүрөттөр жок
+quick_add|Тез кошуу
+detailed_add|Чоо-жайы менен кошуу

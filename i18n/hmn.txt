@@ -316,3 +316,5 @@ diary_preview|Saib ua ntej
 diary_gallery|Chaw saib duab
 diary_gallery_insert|Ntxig ib daim duab
 diary_gallery_empty|Tsis muaj duab rau hnub no.
+quick_add|Ntxiv sai
+detailed_add|Ntxiv nrog cov ntsiab lus
