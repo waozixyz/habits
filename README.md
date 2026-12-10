@@ -473,12 +473,14 @@ open its composed Entity profile screen.
 
 `guide/` supplies a four-step onboarding (today's progress, coins and the shop,
 the day grid, and editing a habit) from the original guide content and anchors
-it to the shared [Lumi app](../lumi/README.md). It appears for an unseen guest
-with active habits and healthy records, and can be restarted from the guide
-button. The first habit expands for the edit step, and the last button reads
-Finish. Closing or finishing persists `habits_guide_seen`; a failed write leaves
-the step and dismissal flags unchanged, with Back clearing the write error for
-retry. Owner changes reset the guide. Lumi owns progression, replay, the animated
+it to the shared [Lumi app](../lumi/README.md). It starts automatically for a
+guest or an account created on this device once there are active habits and
+healthy records and the guide is unfinished. Habits waits for Entity to identify
+the account. Returning accounts skip the guide, including on a new device.
+Use the guide button to restart it. The first habit expands for the edit step,
+and the last button reads Finish. Closing or finishing saves `habits_guide_seen`.
+If the write fails, Back clears the error so you can retry the current step.
+Owner changes reset the guide. Lumi owns progression, replay, the animated
 Lumi sprite, the target outline, panel placement, panel-tap advancement, focus,
 keyboard controls and anchor reveal; nothing shades the app behind the guide.
 Material UI supplies the surfaces, rounded filled/tonal controls and focus style.

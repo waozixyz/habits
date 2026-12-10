@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Skip the guide after signing in to an existing account. Accounts created on
+  this device still see it.
 - Show storage, sync and account feedback in the shared dismissible Snackbar.
 - Use Entity's account language and the system language when no choice is saved;
   migrate an existing Habits language without replacing an Entity preference.

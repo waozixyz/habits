@@ -1,4 +1,5 @@
 import { createTour } from "waozi/lumi/guide-tour";
+import { accountOrigin, accountOwner } from "waozi/entity/profile";
 import { state, setGuideSeen } from "../state";
 import { model, readStatus, writeStatus, recordOwner } from "../data/client";
 import type { Records } from "../data/records";
@@ -17,7 +18,9 @@ const tour = createTour({
     state.dialog.value === "" &&
     !linkNotice.value &&
     firstHabit() !== "",
-  automatic: () => account.value.id === "",
+  automatic: () =>
+    account.value.id === "" &&
+    (accountOwner.value === "" || accountOrigin() === "created"),
   seen: () => state.guideSeen.value === 1,
   prepare: overview,
   onStep: (value) => {
