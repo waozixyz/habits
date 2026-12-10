@@ -16,6 +16,31 @@ export function signedInteger(text: string): number {
   return negative ? -value : value;
 }
 
+// Original history records use an 18-digit signed prefix, then an int32 cast.
+// Missing digits leave the current historical rate or difficulty unchanged.
+function historicalInteger(text: string, current: number): number {
+  const negative = text.charAt(0) === "-";
+  const start = negative ? 1 : 0;
+  let at = start,
+    value = 0;
+  while (at < text.length) {
+    const digit = text.charCodeAt(at) - 48;
+    if (digit < 0 || digit > 9) {
+      break;
+    }
+    if (at - start >= 18) {
+      return current;
+    }
+    // Reduce each step so an 18-digit prefix never loses precision in a number.
+    value = (value * 10 + digit) | 0;
+    at++;
+  }
+  if (at === start) {
+    return current;
+  }
+  return negative ? -value | 0 : value;
+}
+
 export function earned(
   habit: HabitRecord,
   day: DayRecord,
@@ -53,14 +78,14 @@ export function earned(
       rateAt = change.changed_at;
       custom = change.old_value.length > 2 && change.old_value.charAt(0) === "1";
       if (custom) {
-        halves = signedInteger(change.old_value.slice(2));
+        halves = historicalInteger(change.old_value.slice(2), halves);
       }
     } else if (
       change.kind === 19 &&
       (difficultyAt === 0 || change.changed_at < difficultyAt)
     ) {
       difficultyAt = change.changed_at;
-      level = signedInteger(change.old_value);
+      level = historicalInteger(change.old_value, level);
     }
   }
   if (!custom) {
