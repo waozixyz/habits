@@ -48,14 +48,18 @@ semantics, the original ten languages, public host endpoints and account isolati
 | Locales | All original strings in English, German, Spanish, Czech, French, Portuguese, Russian, Japanese, Korean and Chinese | All 285 original catalog keys restored verbatim in ten languages, alongside current screen strings; additional complete machine-translated catalogs use the same shared language registry as Entity; original achievement catalogs retained |
 | Embedding | Existing host endpoint contracts, standalone and embedded operation with identical records | Explicit standalone/embedded entries, typed records/account/events/links/sync providers, original endpoint adapters and lifecycle request/reply handling; an embedded native host verified authenticated writes and account-node isolation against two Mesh nodes |
 
-The matched Linux benchmark ran the original app and the current native app on
-the same host, with the same font, locale and counter interactions. It used 1
-and 100 existing records and both fresh and reused app profiles. Across 24
-runs, median startup and peak memory improved in all four workloads. Record
-visibility improved in two workloads and took longer in two. Raw samples and
-toolchain revisions stay with the local benchmark results. The fresh Moto
-installation verified launch, and the Android emulator runs verified the input
-and rendering behavior described here. Comparative timing covers Linux only.
+The matched Linux benchmark compared the original app linked above with
+[Habits `eb3809e`](https://git.waozi.xyz/waozi-apps/habits/commit/eb3809eddd43d032082ddd892c1271e3c89e8efc)
+built with [Tao `d166661`](https://git.waozi.xyz/ziran/tao/commit/d1666618ae58ae6cd4478999532c28e36260b594)
+on the same host, with the same font, locale and counter interactions. It used
+1 and 100 existing habits and both fresh and reused app profiles. Across 24
+runs, the Tao build painted the first named record sooner, made saved counter
+changes visible sooner and used less peak resident memory in all four workloads.
+The fully painted counter editor opened sooner with one habit and took longer
+with 100 habits in both profile modes. Each run verified the same five counter
+changes and the final records and wallet. Raw samples and build hashes stay
+with the local benchmark results. The Moto install verified launch, and the
+Android emulator checks cover the input and rendering behavior described here.
 
 `data/` now implements the original v1 record field ordering, commit SHA-256
 receipts, idempotent retries, revision conflicts, tombstones and unknown-field
