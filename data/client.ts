@@ -3,7 +3,7 @@ import { now } from "ziran/time/time";
 import type { DocumentWrite } from "ziran/storage/documents";
 import { emptyRecords, validate } from "./wire";
 import type { Records, Commit } from "./records";
-import type { RecordStore, Committed } from "./contracts";
+import type { RecordRead, RecordStore, Committed } from "./contracts";
 import type { Status } from "./endpoints";
 
 let store: RecordStore | undefined, committed: Committed | undefined;
@@ -15,6 +15,7 @@ export const recordOwner = signal(0),
 // One accepted commit for the active record store awaits a durable receipt.
 interface PendingCommit {
   write: DocumentWrite;
+  preview?: Records;
   before: Records;
   change: Commit;
   after?: Committed;
@@ -92,7 +93,7 @@ export function settleWrites(): boolean {
   }
   pending = undefined;
   writeStatus.value = status;
-  if (status !== "failed" && held.owner === recordOwner.value) {
+  if (held.owner === recordOwner.value) {
     refreshRecords();
   }
   if (status === "ok" && held.owner === recordOwner.value && held.after !== undefined) {
@@ -114,7 +115,10 @@ export function refreshRecords(): Status {
   if (!active) {
     return "unavailable";
   }
-  const result = active.read();
+  const preview =
+    pending !== undefined && pending.owner === owner ? pending.preview : undefined;
+  const result: RecordRead =
+    preview === undefined ? active.read() : { status: "ok", records: preview };
   if (owner !== recordOwner.value) {
     return "conflict";
   }
@@ -172,8 +176,19 @@ export function commit(
     return false;
   }
   if (result.write !== undefined) {
-    pending = { write: result.write, before, change, after, onDurable, owner };
+    pending = {
+      write: result.write,
+      preview: result.preview,
+      before,
+      change,
+      after,
+      onDurable,
+      owner
+    };
     writeStatus.value = "pending";
+    if (result.preview !== undefined) {
+      refreshRecords();
+    }
     // Success surfaces only when the write is durable (settleWrites).
     return false;
   }

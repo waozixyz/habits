@@ -12,8 +12,8 @@ xyz.waozi.habits.records = 1
 "alarms" = "ziran/host/alarms/service.json"
 
 [dependencies]
-"waozi-apps/entity" = "latest"
-"waozi-apps/lumi" = "latest"
+"waozi/entity" = "latest"
+"waozi/lumi" = "latest"
 "ziran/app" = "latest"
 "ziran/bytes" = "latest"
 "ziran/charts" = "latest"

@@ -13,6 +13,8 @@ export interface RecordReceipt {
   // Present when the change was accepted but is not durable yet. Success is
   // surfaced only after the write settles, so callers must keep polling.
   write?: DocumentWrite;
+  // The accepted local change can be shown before its durable receipt arrives.
+  preview?: Records;
 }
 
 export interface RecordStore {

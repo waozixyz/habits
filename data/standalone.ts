@@ -1,20 +1,22 @@
 import { documents } from "ziran/storage/documents";
+import { accountDocuments } from "ziran/storage/accounts";
 import { now } from "ziran/time/time";
-import { startStandaloneAccounts } from "waozi-apps/entity/profile";
+import { startStandaloneAccounts } from "waozi/entity/profile";
 import {
   accountOwner,
   accountSession,
   accountStatus,
   observeAccounts
-} from "waozi-apps/entity/profile";
-import { profile } from "waozi-apps/entity/profile";
+} from "waozi/entity/profile";
+import { profile } from "waozi/entity/profile";
 import { createStore } from "./store";
+import { documentName } from "./document";
 import { createAccountStore } from "./account";
 import { accountSync } from "ziran/mesh-module/inbe-sync";
 import type { AccountSync } from "ziran/mesh-module/inbe-sync";
 import { collectionIndex, collections } from "./sync/collections";
 import { prototypeRecords } from "./migrate";
-import { migrateAccount } from "./migrate-account";
+import { abandonAccountMigration, migrateAccount } from "./migrate-account";
 import {
   setRecordStore,
   clearRecordStore,
@@ -46,6 +48,8 @@ export function startStandalone() {
   const storage = documents("habits"),
     identity = documents("entity");
   let selected = "";
+  let writeScope = "";
+  let discardWrites: (() => void) | undefined;
   let active: AccountSync | undefined;
   let nextLinkRefresh = 0;
   let current: (() => boolean) | undefined;
@@ -66,12 +70,20 @@ export function startStandalone() {
     setLinkStore({});
     syncStatus.value = "unavailable";
   }
+  function closeWriteScope() {
+    if (discardWrites !== undefined) {
+      discardWrites();
+    }
+    writeScope = "";
+    discardWrites = undefined;
+  }
   function select(owner: string, status: string): boolean {
     if (storage.failed()) {
       if (selected === "invalid") {
         return false;
       }
       stopSync();
+      closeWriteScope();
       selected = "invalid";
       clearRecordStore("failed");
       restoreView();
@@ -87,6 +99,7 @@ export function startStandalone() {
         return false;
       }
       stopSync();
+      closeWriteScope();
       selected = "invalid";
       clearRecordStore("failed");
       restoreView();
@@ -104,6 +117,22 @@ export function startStandalone() {
         ? "profile"
         : "overview";
     stopSync();
+    if (writeScope !== scope) {
+      closeWriteScope();
+      writeScope = scope;
+      if (owner === "") {
+        discardWrites = () => {
+          storage.discard!(documentName);
+        };
+      } else {
+        const account = { owner, node };
+        const scoped = accountDocuments(storage, account);
+        discardWrites = () => {
+          scoped.discard!();
+          abandonAccountMigration(account);
+        };
+      }
+    }
     selected = scope;
     if (owner !== "") {
       const scope = { owner, node };

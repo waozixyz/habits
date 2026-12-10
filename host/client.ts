@@ -19,8 +19,8 @@ import type {
   SyncRead
 } from "./contracts";
 import type { Status } from "../data/endpoints";
-import type { PictureChoice } from "waozi-apps/entity/profile";
-import { pictureFromHost } from "waozi-apps/entity/profile";
+import type { PictureChoice } from "waozi/entity/profile";
+import { pictureFromHost } from "waozi/entity/profile";
 
 let host: HabitsHost | undefined,
   hostOwner = 0,

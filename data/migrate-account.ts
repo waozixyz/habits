@@ -208,6 +208,10 @@ function prepare(snapshot: Record<string, unknown>): Document | undefined {
   return validAccountDocument(document) ? document : undefined;
 }
 
+export function abandonAccountMigration(scope: AccountScope) {
+  pendingMigrations[scope.owner + "\n" + scope.node] = undefined;
+}
+
 export function migrateAccount(
   storage: DocumentStorage,
   scope: AccountScope
@@ -221,6 +225,22 @@ export function migrateAccount(
   if (!current.missing) {
     pendingMigrations[key] = undefined;
     return "ok";
+  }
+  const held = pendingMigrations[key];
+  if (held !== undefined) {
+    if (held.done()) {
+      pendingMigrations[key] = undefined;
+      return "ok";
+    }
+    if (held.failed()) {
+      pendingMigrations[key] = undefined;
+      return "failed";
+    }
+    if (held.conflict()) {
+      pendingMigrations[key] = undefined;
+      return "pending";
+    }
+    return "pending";
   }
   const source = scoped.read(snapshotName);
   if (!source.ok) {
@@ -243,22 +263,6 @@ export function migrateAccount(
   const document = prepare(parsed.value);
   if (document === undefined) {
     return "failed";
-  }
-  const held = pendingMigrations[key];
-  if (held !== undefined) {
-    if (held.done()) {
-      pendingMigrations[key] = undefined;
-      return "ok";
-    }
-    if (held.failed()) {
-      pendingMigrations[key] = undefined;
-      return "failed";
-    }
-    if (held.conflict()) {
-      pendingMigrations[key] = undefined;
-      return "pending";
-    }
-    return "pending";
   }
   const write = scoped.writeIf(documentName, JSON.stringify(document), {
     missing: true

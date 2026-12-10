@@ -1,18 +1,13 @@
 import { isObject } from "ziran/json/json";
 import { sha256 } from "ziran/crypto-module/sha256";
-import type { DocumentStorage, DocumentWrite } from "ziran/storage/documents";
+import type { DocumentStorage } from "ziran/storage/documents";
 import { documentName, keep, load, prepareDocument } from "./document";
 import type { Document, Prepared, Snapshot } from "./document";
 import { mergeRecords } from "./merge";
 import { encodeCommit, validate } from "./wire";
 import type { Records, Commit } from "./records";
 import type { Status } from "./endpoints";
-
-interface Receipt {
-  status: Status;
-  revision: string;
-  write?: DocumentWrite;
-}
+import type { RecordReceipt } from "./contracts";
 
 export function createStore(
   storage: DocumentStorage,
@@ -45,7 +40,7 @@ export function createStore(
     revision: string,
     before: Snapshot,
     guess: boolean
-  ): Receipt | undefined {
+  ): RecordReceipt | undefined {
     if (before.status !== "ok") {
       return guess ? undefined : { status: before.status, revision: "" };
     }
@@ -116,9 +111,9 @@ export function createStore(
       written = owned && last !== undefined;
       return { status: "ok", revision };
     }
-    return { status: "ok", revision, write };
+    return { status: "ok", revision, write, preview: last?.records };
   }
-  function commit(change: Commit): Receipt {
+  function commit(change: Commit): RecordReceipt {
     if (!change.id || !change.base || !validate(change.records, "rows")) {
       return { status: "invalid", revision: "" };
     }

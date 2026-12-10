@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "name": "waozi-apps/habits",
+  "name": "waozi/habits",
   "description": "The Habits view and link contracts for applications with a Habits records provider.",
   "entries": {
     "embedded": {
@@ -13,8 +13,8 @@
     }
   },
   "dependencies": {
-    "waozi-apps/entity": "latest",
-    "waozi-apps/lumi": "latest",
+    "waozi/entity": "latest",
+    "waozi/lumi": "latest",
     "ziran/app": "latest",
     "ziran/bytes": "latest",
     "ziran/charts": "latest",

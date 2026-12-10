@@ -1,5 +1,5 @@
-import { ProfileScreen } from "waozi-apps/entity/profile";
-import { refreshAccount } from "waozi-apps/entity/profile";
+import { ProfileScreen } from "waozi/entity/profile";
+import { refreshAccount } from "waozi/entity/profile";
 import { state } from "../state";
 import { hosted, openHostProfile, profileProblem } from "../host/client";
 import { viewport } from "ziran";

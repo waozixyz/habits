@@ -43,13 +43,13 @@ semantics, the original ten languages, public host endpoints and account isolati
 | Questions and entries | Text/number/time/yes-no answers, goals, multiple entries, timed spans, editing/deletion, linked sessions and rounds | Original type-specific goal choices/defaults, clock/duration bounds and span start/end question roles; separate entry/count dialogs, bounded text/number fields, clearable yes/no answers, shared clock pickers with clipped pixel scrolling, wheel glide and drag momentum, Save/Skip/Cancel, timestamp-preserving editing, deletion and automatic running spans; linked-practice selection, grouped sessions, bounded round editing, round/session deletion and counter floors; entry headings/actions remain visible while answers scroll |
 | Statistics | Streaks, planned completion, trends, answer metrics, hourly activity, global summaries | Separate global/per-habit screens with current/best streaks, last-30-day totals, hourly and weekday distributions, span/answer figures, recent text answers and change history; daily completion lines, grouped numeric/duration bars, clock scatter plots and historical target bands; selectable global counter, duration and numeric/time trends with saved series visibility; linked completion counts, practice durations, mood distribution, weekly/monthly hold rounds with daily averages and global practice trends; shared hover labels, tap-pinned point labels and keyboard selection |
 | Rewards | Full reward management/icons, borrow limit, half-coin accounting, daily claim, purchase history/statistics | Modular reward editor with all 89 original icons, original name/price/count limits, step controls, historical half-coin accounting, daily claim, ten latest earned/spent activities, separate global/per-reward purchase statistics and a shared purchase dialog. Android 15 verified the Shop wallet and borrow-limit coin rendering. Linux and browser verified purchase cancellation, confirmation and durable readback. |
-| Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Profile editing, local account creation and sign-out use `waozi-apps/entity/profile`; standalone records follow the selected owner/server, with separate guest records; durable outbox, original six-collection encoding and encryption, complete-download staging and atomic incoming reconciliation implemented; optional records/account/events/links/sync host adapters with owner-scoped drafts; Entity account identity uses signed Mesh login and device-bound encrypted sync; original SQLite account snapshots can be imported on Linux before first use; standalone Practice sessions and Diary day records use the selected account |
+| Accounts | Entity profile, login/account switching, account-isolated storage, sync inbox/outbox and conflict semantics, links | Profile editing, local account creation and sign-out use `waozi/entity/profile`; standalone records follow the selected owner/server, with separate guest records; durable outbox, original six-collection encoding and encryption, complete-download staging and atomic incoming reconciliation implemented; optional records/account/events/links/sync host adapters with owner-scoped drafts; Entity account identity uses signed Mesh login and device-bound encrypted sync; original SQLite account snapshots can be imported on Linux before first use; standalone Practice sessions and Diary day records use the selected account |
 | UI platform | Full text editing, input attributes and types, clipboard/IME, scrolling, dialogs, icons, accessibility | Verified Adwaita light/dark on Linux and Material light/dark on Android. Android 11 and 15 checks exercised native composing input, clipboard paste and save/reopen. A 320dp Android swipe reached the fourth day through the overview scroll area. Browser checks covered narrow and wide layouts, single-line habit names and 48px day controls. |
 | Locales | All original strings in English, German, Spanish, Czech, French, Portuguese, Russian, Japanese, Korean and Chinese | All 285 original catalog keys restored verbatim in ten languages, alongside current screen strings; additional complete machine-translated catalogs use the same shared language registry as Entity; original achievement catalogs retained |
 | Embedding | Existing host endpoint contracts, standalone and embedded operation with identical records | Explicit standalone/embedded entries, typed records/account/events/links/sync providers, original endpoint adapters and lifecycle request/reply handling; an embedded native host verified authenticated writes and account-node isolation against two Mesh nodes |
 
 The matched Linux benchmark compared the original app linked above with
-[Habits `eb3809e`](https://git.waozi.xyz/waozi-apps/habits/commit/eb3809eddd43d032082ddd892c1271e3c89e8efc)
+[Habits `eb3809e`](https://git.waozi.xyz/waozi/habits/commit/eb3809eddd43d032082ddd892c1271e3c89e8efc)
 built with [Tao `d166661`](https://git.waozi.xyz/ziran/tao/commit/d1666618ae58ae6cd4478999532c28e36260b594)
 on the same host, with the same font, locale and counter interactions. It used
 1 and 100 existing habits and both fresh and reused app profiles. Across 24
@@ -92,7 +92,7 @@ Recovery's option to keep the current profile copies that Entity profile,
 including its node list, into the restored account. Leaving the option off
 retains the restored account's existing local profile.
 
-Private browser checks of [Habits `edbc237`](https://git.waozi.xyz/waozi-apps/habits/commit/edbc2376674bf0cf2093075f17b1174b46062994)
+Private browser checks of [Habits `edbc237`](https://git.waozi.xyz/waozi/habits/commit/edbc2376674bf0cf2093075f17b1174b46062994)
 verified the editor's minimum weekly and monthly selections, including a sole
 last-day selection. They also exercised blank and duplicate-name rejection,
 zero counter targets, signed half-coin rates, counter bounds, eight-question
@@ -363,12 +363,12 @@ Missing or deleted edits cannot open a blank new habit or restore a tombstone.
 Record composition lives in `editor/record.ts`, independently of the UI.
 
 `app.tsx` opens standalone records for the selected Entity account or guest.
-The `waozi-apps/habits/embedded` library exports the Habits view and the host
+The `waozi/habits/embedded` library exports the Habits view and the host
 interface. When a host uses the current Habits installation as its records
 provider, it supplies the selected Entity account, Mesh node and signer.
 
 ```tsx
-import { App, createHabitsTab } from "waozi-apps/habits/embedded";
+import { App, createHabitsTab } from "waozi/habits/embedded";
 
 const habits = createHabitsTab(selectedHabitsScope);
 export default <window title="Habits"><App session={habits} locale={currentLocale} /></window>;
@@ -381,7 +381,7 @@ after its receipt is durable. The host can supply its own records provider
 through the typed interface or the endpoint adapter.
 
 ```tsx
-import {App,connectHost,connectServices,refreshHost} from "waozi-apps/habits/embedded";
+import {App,connectHost,connectServices,refreshHost} from "waozi/habits/embedded";
 connectHost(connectServices(call));
 export default <window title="Habits"><App/></window>;
 // Call refreshHost() after the embedding application's account or sync changes.

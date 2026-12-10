@@ -1,4 +1,4 @@
-import { createTour } from "waozi-apps/lumi/guide-tour";
+import { createTour } from "waozi/lumi/guide-tour";
 import { state, setGuideSeen } from "../state";
 import { model, readStatus, writeStatus, recordOwner } from "../data/client";
 import type { Records } from "../data/records";
