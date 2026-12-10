@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Fill the main screen height and scroll overflowing habits beneath fixed weekday headings.
+- Remove the Measurements last 30 days section from Statistics.
+- Reuse unchanged habit rows while touch gestures pan the list.
 - Repair the Start date field, keep invalid dates in the editor for correction,
   and save Archive changes with the rest of the habit draft.
 - Choose difficulty with the Material slider and center letter habit icons.
@@ -10,8 +13,8 @@
   opening the question dialog. Cancel counting when a press becomes a scroll.
 - Use a compact Habits header with profile, progress and a combined coin balance
   and Shop button. The plus beside today’s progress opens Quick add and Detailed add.
-- Show completions, streaks and activity together in Statistics, with measurements,
-  answers and linked practice details below.
+- Show completions, streaks and activity together in Statistics, with answers
+  and linked practice details below.
 - Archive a habit by dragging it to the bottom target. Remove the reorder and
   deactivate buttons from habit details and hide the overview’s Today heading.
 - Give daily entries individual edit and delete controls and a separate Add entry

@@ -16,6 +16,50 @@
   margin: 14px 14px 2px 14px;
 }
 
+#screen-overview {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.habits-overview {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-height: 0;
+}
+
+.habits-overview > .summary {
+  flex-shrink: 0;
+}
+
+.habits-overview > .habit-table {
+  flex-grow: 1;
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+#habit-table-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+#habit-table-header {
+  flex-shrink: 0;
+}
+
+.habit-list-scroll {
+  flex-grow: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
 .sub {
   font-size: var(--mui-font-13);
   color: var(--muted);

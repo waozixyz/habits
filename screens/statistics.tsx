@@ -1,4 +1,3 @@
-import { MeasurementTrends } from "../statistics/measurement-trends";
 import { CompletionTrend } from "../statistics/charts";
 import { state } from "../state";
 import { t } from "../locale";
@@ -96,7 +95,6 @@ export function Statistics() {
             <WeekdayPattern width={activityWidth} />
           </div>
         </div>
-        <MeasurementTrends />
         <SpanSummary />
         <AnswerSummary />
         <PracticeTime />

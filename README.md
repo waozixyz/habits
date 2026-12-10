@@ -10,10 +10,17 @@ Run `ziran install` in the Habits directory to restore the versions in
 directory to refresh packages from Gitea. Run these commands from the Ziran checkout:
 
 ```sh
+(cd apps/waozi/habits && ../../../ziran link ziran/scroll ../../../modules/scroll && ../../../ziran link ziran/ui ../../../modules/ui)
 npm run check:habits
+python3 apps/waozi/habits/tests/run.py
 ./run-habits.sh
 sh apps/waozi/habits/android/build.sh build
 ```
+
+The bounded overview uses the current source versions of `scroll` and `ui` for
+captured touch scrolling inside the list. Keep these development links active;
+the published versions in `ziran.lock` predate element scrolling. The UI test
+runs the actual screens on a private display with an isolated in-memory fixture.
 
 The Android script writes `build/habits-armeabi-v7a.apk` and
 `build/habits-arm64-v8a.apk` in the Habits directory, with matching

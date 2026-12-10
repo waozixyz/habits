@@ -1,5 +1,6 @@
 import type { ClickEvent, PointerEvent } from "ziran";
 import { pressGesture } from "ziran/ui/press";
+import { scrollBy } from "ziran/scroll/index";
 import { model, readStatus, recordOwner, writeStatus } from "../data/client";
 import type { Records } from "../data/records";
 import { findHabit } from "../habit/selectors";
@@ -43,6 +44,8 @@ function apply(id: string, decrement: boolean) {
 }
 
 const gesture = pressGesture({
+  scrollBy: (pixels) =>
+    scrollBy(pixels, state.screen.value === "overview" ? "habit-drop-list" : undefined),
   tap: (id: string) => apply(id, false),
   hold: (id: string) => apply(id, true)
 });

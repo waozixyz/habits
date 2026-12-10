@@ -1,0 +1,127 @@
+import { bounds, print, viewport } from "ziran";
+import { scrollBy } from "ziran/scroll/index";
+import { appearance } from "../app-view";
+import { Overview } from "../screens/overview";
+import { Statistics } from "../screens/statistics";
+import { statistics } from "../statistics/state";
+import { state } from "../state";
+import { model, readStatus } from "../data/client";
+import { emptyRecords } from "../data/wire";
+import { emptyDay, newHabit } from "../data/defaults";
+import { today } from "ziran/time/time";
+
+function check(ok: boolean, message: string) {
+  if (!ok) {
+    throw message;
+  }
+}
+
+function records(count: number) {
+  const result = emptyRecords("");
+  for (let i = 0; i < count; i++) {
+    const habit = newHabit(`fixture-${i}`, `Habit ${i}`, i);
+    habit.counter_enabled = true;
+    result.habits.push(habit);
+  }
+  const day = emptyDay("fixture-0", today());
+  day.completed = true;
+  day.count = 1;
+  day.completion_minute = 600;
+  result.days.push(day);
+  return result;
+}
+
+model.value = records(1000);
+readStatus.value = "ok";
+let phase = 0;
+let headingTop = 0;
+let listTop = 0;
+let listHeight = 0;
+
+function verify(): boolean {
+  if (phase === 0) {
+    const root = bounds("screen-overview");
+    const list = bounds("habit-drop-list");
+    const header = bounds("habit-table-header");
+    check(root !== undefined && root.height === viewport().height, "full-height root");
+    check(list !== undefined && header !== undefined, "list and headings exist");
+    check(list!.y + list!.height <= viewport().height, "overflow stays in the screen");
+    check(list!.height > 300, "list uses remaining height");
+    check(bounds("habit-row-fixture-999") === undefined, "distant rows are not built");
+    headingTop = header!.y;
+    listTop = list!.y;
+    listHeight = list!.height;
+    check(!scrollBy(10, "missing-list"), "missing scroll target is rejected");
+    check(!scrollBy(1.5, "habit-drop-list"), "fractional scroll is rejected");
+    check(scrollBy(600, "habit-drop-list"), "targeted list scroll accepted");
+    phase++;
+    return true;
+  }
+  if (phase === 1) {
+    const row = bounds("habit-row-fixture-10");
+    check(
+      row !== undefined && row.y >= listTop && row.y < listTop + 100,
+      "visible row window follows the list offset"
+    );
+    check(
+      bounds("habit-row-fixture-999") === undefined,
+      "scroll keeps distant rows unbuilt"
+    );
+    check(
+      bounds("habit-table-header")!.y === headingTop,
+      "weekday headings stay fixed"
+    );
+    check(bounds("habit-drop-list")!.height === listHeight, "scroll keeps list bounds");
+    model.value = records(2);
+    phase++;
+    return true;
+  }
+  if (phase === 2) {
+    const first = bounds("habit-row-fixture-0");
+    const second = bounds("habit-row-fixture-1");
+    check(first !== undefined && second !== undefined, "few habits fit normally");
+    check(
+      first!.y >= listTop && second!.y + second!.height <= listTop + listHeight,
+      "short lists clamp their previous offset"
+    );
+    check(
+      bounds("habit-drop-list")!.height === listHeight,
+      "short list fills available height"
+    );
+    check(statistics().trends.length > 0, "statistics fixture has measurements");
+    state.screen.value = "statistics";
+    phase++;
+    return true;
+  }
+  if (phase === 3) {
+    check(
+      bounds("statistics-measurements") === undefined,
+      "measurement block is absent"
+    );
+    check(bounds("statistics-daily") !== undefined, "completion section remains");
+    check(bounds("statistics-hours") !== undefined, "hourly activity remains");
+    state.openId.value = "fixture-0";
+    phase++;
+    return true;
+  }
+  if (phase === 4) {
+    check(bounds("statistics-weekdays") !== undefined, "weekday activity remains");
+    print("PASS Habits layout, row window, fixed headings and Statistics");
+    phase++;
+  }
+  return false;
+}
+
+export default (
+  <window title="Habits UI tests" w={392} h={760}>
+    <main
+      id={`screen-${state.screen.value}`}
+      className={appearance.className() + " habits"}
+      style={appearance.style() + "padding:0 16px 16px"}
+      onFrame={verify}
+    >
+      <Overview />
+      <Statistics />
+    </main>
+  </window>
+);

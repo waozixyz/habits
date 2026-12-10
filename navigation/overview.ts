@@ -45,7 +45,10 @@ export function restoreListPosition(): boolean {
   if (departureOwner === recordOwner.value) {
     const box = bounds(departureAnchor);
     if (box) {
-      scrollBy(Math.floor(box.y - departureTop + 0.5));
+      scrollBy(
+        Math.floor(box.y - departureTop + 0.5),
+        state.screen.value === "overview" ? "habit-drop-list" : undefined
+      );
     }
   }
   return true;

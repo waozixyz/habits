@@ -43,7 +43,7 @@ interface RowInputs {
 
 function activeRowInputs(index: number, previous: unknown): RowInputs | undefined {
   const habit = activeHabits()[index];
-  if (drag.active.value) {
+  if (drag.moving.value) {
     return undefined;
   }
   const cached = previous as RowInputs | undefined;
@@ -128,15 +128,18 @@ function renderInactiveHabit(index: number) {
 export function Overview() {
   const offsets = [0, 1, 2, 3, 4, 5, 6];
   return (
-    <section when={state.screen.value === "overview" && beginTableRender()}>
+    <section
+      className="habits-overview"
+      when={state.screen.value === "overview" && beginTableRender()}
+    >
       <Summary />
       <div className="table-heading-measurements" aria-hidden={true}>
         {dayHeadingMeasurements}
       </div>
-      <div id="habit-drop-list" className="habit-table">
+      <div className="habit-table">
         <div id="habit-table-viewport" height={0} aria-hidden={true} />
         <div id="habit-table-content" width={tableContentWidth()}>
-          <div className="table-header">
+          <div id="habit-table-header" className="table-header">
             <div
               width={Math.max(0, layout().nameWidth - (columnResizeVisible() ? 16 : 0))}
               style="flex-shrink:0"
@@ -153,18 +156,20 @@ export function Overview() {
               </div>
             ))}
           </div>
-          <VirtualList
-            id="habit-active-rows"
-            count={() => activeHabits().length}
-            rowHeight={60}
-            rowKey={(index) => activeHabits()[index].id}
-            retain={() => retainedRows(false, drag.active.value)}
-            rowMemo={activeRowMemo}
-            render={renderActiveHabit}
-          />
-          <p className="empty-habits" when={activeHabits().length === 0}>
-            {t(state.locale.value, "empty_title")}
-          </p>
+          <div id="habit-drop-list" className="habit-list-scroll">
+            <VirtualList
+              id="habit-active-rows"
+              count={() => activeHabits().length}
+              rowHeight={60}
+              rowKey={(index) => activeHabits()[index].id}
+              retain={() => retainedRows(false, drag.active.value)}
+              rowMemo={activeRowMemo}
+              render={renderActiveHabit}
+            />
+            <p className="empty-habits" when={activeHabits().length === 0}>
+              {t(state.locale.value, "empty_title")}
+            </p>
+          </div>
         </div>
       </div>
     </section>

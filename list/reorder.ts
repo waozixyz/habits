@@ -1,6 +1,7 @@
 import { bounds, signal, viewport } from "ziran";
 import type { PointerEvent, KeyEvent } from "ziran";
 import { dragGesture } from "ziran/ui/drag";
+import { scrollBy } from "ziran/scroll/index";
 import type { DragPoint } from "ziran/ui/drag";
 import { habits, findHabit } from "../habit/selectors";
 import { archiveHabit, reorderHabit } from "../habit/actions";
@@ -70,7 +71,7 @@ function target(id: string, point: DragPoint) {
     point.x < table.x ||
     point.x >= table.x + table.width ||
     point.y < Math.max(0, table.y) ||
-    point.y >= view.height
+    point.y >= Math.min(view.height, table.y + table.height)
   ) {
     return;
   }
@@ -103,6 +104,7 @@ function target(id: string, point: DragPoint) {
 }
 
 const gesture = dragGesture({
+  scrollBy: (pixels) => scrollBy(pixels, "habit-drop-list"),
   tap: (id: string) => {
     const row = findHabit(id);
     if (!row) {
@@ -133,7 +135,7 @@ const gesture = dragGesture({
       ? view.height + 48
       : point.x >= box.x && point.x < box.x + box.width && point.y < box.y
         ? box.y
-        : view.height;
+        : Math.min(view.height, table ? table.y + table.height : view.height);
     return { top: Math.max(0, table ? table.y : 0), bottom };
   }
 });
