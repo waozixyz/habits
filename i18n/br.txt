@@ -321,3 +321,4 @@ detailed_add|Ouzhpennañ gant munudoù
 habit_archive_button|Diweredekaat
 habit_archived|Paouezet
 entry_edit|Aozañ
+schedule_start_invalid|Kregiñ: YYYY-MM-DD

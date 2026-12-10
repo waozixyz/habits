@@ -321,3 +321,4 @@ detailed_add|Ntxiv nrog cov ntsiab lus
 habit_archive_button|TSO
 habit_archived|Nr
 entry_edit|Kho kom raug
+schedule_start_invalid|IB: YYYY-MM-DD

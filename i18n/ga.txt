@@ -321,3 +321,4 @@ detailed_add|Cuir leis le sonraí
 habit_archive_button|Cuir i gcartlann
 habit_archived|Cuireadh an nós i gcartlann
 entry_edit|Cuir an iontráil in eagar
+schedule_start_invalid|Tosaigh: YYYY-MM-DD

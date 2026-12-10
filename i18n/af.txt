@@ -321,3 +321,4 @@ detailed_add|Voeg met besonderhede by
 habit_archive_button|Argiveer
 habit_archived|Gewoonte geargiveer
 entry_edit|Wysig
+schedule_start_invalid|Begin: YYYY-MM-DD

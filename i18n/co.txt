@@ -321,3 +321,4 @@ detailed_add|Aghjunghje cù i ditaglii
 habit_archive_button|Disattivà
 habit_archived|In pausa
 entry_edit|Mudificà
+schedule_start_invalid|Start: YYYY-MM-DD

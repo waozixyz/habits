@@ -321,3 +321,4 @@ detailed_add|Ентекләп өҫтәү
 habit_archive_button|Һүндерергә
 habit_archived|Пауза
 entry_edit|Үҙгәртеү
+schedule_start_invalid|Башланғыс: YYYY-MM-DD

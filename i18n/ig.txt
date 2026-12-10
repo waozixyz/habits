@@ -321,3 +321,4 @@ detailed_add|Tinye ya na nkọwa
 habit_archive_button|Gbanyụọ
 habit_archived|kwụsịtụrụ
 entry_edit|Dezie
+schedule_start_invalid|Malite: YYYY-MM-DD

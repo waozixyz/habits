@@ -321,3 +321,4 @@ detailed_add|ເພີ່ມພ້ອມລາຍລະອຽດ
 habit_archive_button|ປິດໃຊ້ງານ
 habit_archived|ຢຸດຊົ່ວຄາວ
 entry_edit|ແກ້ໄຂບັນທຶກ
+schedule_start_invalid|ເລີ່ມຕົ້ນ: YYYY-MM-DD

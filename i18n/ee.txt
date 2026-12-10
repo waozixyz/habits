@@ -321,3 +321,4 @@ detailed_add|Tsɔ kpee kple nyatakaka
 habit_archive_button|Tsɔe de dɔwɔwɔ nu
 habit_archived|Wotɔ vie
 entry_edit|Trɔ
+schedule_start_invalid|Dze egɔme: YYYY-MM-DD

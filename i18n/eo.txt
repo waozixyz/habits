@@ -321,3 +321,4 @@ detailed_add|Aldoni kun detaloj
 habit_archive_button|Arkivi
 habit_archived|Kutimo arkivita
 entry_edit|Redakti la enskribon
+schedule_start_invalid|Komencu: YYYY-MM-DD

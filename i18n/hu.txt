@@ -321,3 +321,4 @@ detailed_add|Hozzáadás részletekkel
 habit_archive_button|Archiválás
 habit_archived|Szokás archiválva
 entry_edit|Bejegyzés szerkesztése
+schedule_start_invalid|Indul: YYYY-MM-DD

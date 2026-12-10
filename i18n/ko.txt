@@ -321,3 +321,4 @@ detailed_add|세부 설정으로 추가
 habit_archive_button|보관
 habit_archived|습관을 보관했습니다
 entry_edit|기록 수정
+schedule_start_invalid|시작: YYYY-MM-DD

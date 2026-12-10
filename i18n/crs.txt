@@ -321,3 +321,4 @@ detailed_add|Azout avek detay
 habit_archive_button|Deaktive
 habit_archived|Pause
 entry_edit|Modifye
+schedule_start_invalid|konmanse: YYYY-MM-DD

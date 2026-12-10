@@ -321,3 +321,4 @@ detailed_add|إضافة مع التفاصيل
 habit_archive_button|أرشفة
 habit_archived|تمت أرشفة العادة
 entry_edit|تعديل
+schedule_start_invalid|ابدأ: YYYY-MM-DD

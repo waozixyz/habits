@@ -321,3 +321,4 @@ detailed_add|Bæta við með nánari upplýsingum
 habit_archive_button|Setja í safn
 habit_archived|Venja sett í safn
 entry_edit|Breyta færslu
+schedule_start_invalid|Byrja: YYYY-MM-DD

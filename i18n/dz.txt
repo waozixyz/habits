@@ -321,3 +321,4 @@ detailed_add|རྒྱས་བཤད་དང་བཅས་ཁ་སྐོང�
 habit_archive_button|ཤུགས་མེད་བཟོ།
 habit_archived|མཚམས་འཇོག་བྱས།
 entry_edit|ཞུན་དག
+schedule_start_invalid|འགོ་བཙུགས།: YYYY-MM-DD

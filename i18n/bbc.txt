@@ -321,3 +321,4 @@ detailed_add|Tambahon dohot rincian
 habit_archive_button|Manonahon .
 habit_archived|Dipasohot .
 entry_edit|Ubah
+schedule_start_invalid|Mulai .: YYYY-MM-DD

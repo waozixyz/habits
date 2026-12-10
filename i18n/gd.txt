@@ -321,3 +321,4 @@ detailed_add|Cuir ris le mion-fhiosrachadh
 habit_archive_button|Tasglannaich
 habit_archived|Chaidh an cleachdadh a thasglannadh
 entry_edit|Deasaich an innteart
+schedule_start_invalid|Tòisich: YYYY-MM-DD

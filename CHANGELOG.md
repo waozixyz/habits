@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- Repair the Start date field, keep invalid dates in the editor for correction,
+  and save Archive changes with the rest of the habit draft.
+- Choose difficulty with the Material slider and center letter habit icons.
+- Keep editor action labels readable and use Material button appearances.
+- Count directly with a tap to add one or a long press to remove one, without
+  opening the question dialog. Cancel counting when a press becomes a scroll.
 - Use a compact Habits header with profile, progress and a combined coin balance
   and Shop button. The plus beside today’s progress opens Quick add and Detailed add.
 - Show completions, streaks and activity together in Statistics, with measurements,

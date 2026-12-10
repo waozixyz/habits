@@ -321,3 +321,4 @@ detailed_add|Дэлгэрэнгыгээр нэмэхэ
 habit_archive_button|Унтарааха
 habit_archived|Зогсооһон
 entry_edit|Засаха
+schedule_start_invalid|Эхилхэ: YYYY-MM-DD

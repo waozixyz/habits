@@ -321,3 +321,4 @@ detailed_add|Hoʻohui me nā kikoʻī
 habit_archive_button|Hoʻopau
 habit_archived|Hoomaha
 entry_edit|Hoʻoponopono
+schedule_start_invalid|Hoomaka: YYYY-MM-DD

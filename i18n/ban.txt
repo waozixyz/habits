@@ -321,3 +321,4 @@ detailed_add|Tambah sareng rincian
 habit_archive_button|Nonaktifang
 habit_archived|Kajeda
 entry_edit|Uah
+schedule_start_invalid|Ngawit: YYYY-MM-DD

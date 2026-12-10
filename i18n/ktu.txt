@@ -321,3 +321,4 @@ detailed_add|Yika ti bansangu yonso
 habit_archive_button|Kukanga
 habit_archived|Kupema
 entry_edit|Yidika
+schedule_start_invalid|Kuyantika: YYYY-MM-DD

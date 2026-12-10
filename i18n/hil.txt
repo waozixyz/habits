@@ -321,3 +321,4 @@ detailed_add|Magdugang nga may detalye
 habit_archive_button|I-deactivate
 habit_archived|Gin-untat
 entry_edit|Bag-uha
+schedule_start_invalid|Magsugod: YYYY-MM-DD

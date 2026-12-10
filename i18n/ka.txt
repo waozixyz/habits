@@ -321,3 +321,4 @@ detailed_add|დეტალებით დამატება
 habit_archive_button|დაარქივება
 habit_archived|ჩვევა დაარქივდა
 entry_edit|ჩანაწერის რედაქტირება
+schedule_start_invalid|დაწყება: YYYY-MM-DD

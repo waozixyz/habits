@@ -321,3 +321,4 @@ detailed_add|Yongyeraho n'ebirikushoboorora
 habit_archive_button|Okuremesa
 habit_archived|Ekahuumuraho
 entry_edit|Hindura
+schedule_start_invalid|Okutandika: YYYY-MM-DD

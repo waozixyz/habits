@@ -321,3 +321,4 @@ detailed_add|Kɛ fɔ̃ kɛ sane fɛɛ
 habit_archive_button|Gbalamɔ
 habit_archived|Ekpa
 entry_edit|Tsake
+schedule_start_invalid|Shishijee: YYYY-MM-DD

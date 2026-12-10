@@ -321,3 +321,4 @@ detailed_add|Pridėti su išsamia informacija
 habit_archive_button|Archyvuoti
 habit_archived|Įprotis suarchyvuotas
 entry_edit|Redaguoti įrašą
+schedule_start_invalid|Pradžia: YYYY-MM-DD

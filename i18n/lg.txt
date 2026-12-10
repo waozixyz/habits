@@ -321,3 +321,4 @@ detailed_add|Yongerako n'ebikwata ku muze
 habit_archive_button|Okuziyiza okukola
 habit_archived|Kiyimiridde
 entry_edit|Kyusa
+schedule_start_invalid|Tandika: YYYY-MM-DD

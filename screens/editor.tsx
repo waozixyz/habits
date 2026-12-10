@@ -11,6 +11,7 @@ import { TrackingControls } from "../editor/tracking-controls";
 import { EditorActions } from "../editor/actions";
 import { EditorConfirmation } from "../editor/confirmation";
 import { LinkedPractices, PracticePicker } from "../editor/linked-practices";
+import { Switch } from "ziran/mui/switch";
 
 export function Editor() {
   return (
@@ -66,6 +67,22 @@ export function Editor() {
           <LinkedPractices />
           <ScheduleEditor />
           <Questions />
+          <div
+            className="editor-control editor-archive"
+            when={editor.before.value !== ""}
+          >
+            <label htmlFor="edit-archive">
+              {t(state.locale.value, "habit_archive_button")}
+            </label>
+            <Switch
+              id="edit-archive"
+              label={() => t(state.locale.value, "habit_archive_button")}
+              checked={() => editor.draft.value.deactivated}
+              onChange={(checked) => {
+                editor.draft.value.deactivated = checked;
+              }}
+            />
+          </div>
           <PracticePicker />
         </div>
       </div>

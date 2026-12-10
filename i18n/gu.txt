@@ -321,3 +321,4 @@ detailed_add|વિગતો સાથે ઉમેરો
 habit_archive_button|નિષ્ક્રિય કરો
 habit_archived|થોભાવેલ
 entry_edit|નોંધ સંપાદિત કરો
+schedule_start_invalid|પ્રારંભ કરો: YYYY-MM-DD

@@ -321,3 +321,4 @@ detailed_add|Bakisá na makambo ya sikisiki
 habit_archive_button|Kosilisa mosala
 habit_archived|Kopema mwa moke
 entry_edit|Bongisa
+schedule_start_invalid|Kobanda: YYYY-MM-DD

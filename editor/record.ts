@@ -37,11 +37,12 @@ function applyQuestion(draft: Question, current: Question | undefined): Question
   return value;
 }
 
-// The form owns these fields. Pause status, order, coin start date, schedule
-// history and fields supplied by newer peers come from the current record.
+// Preserve order, coin start date, schedule history and newer peer fields.
+// Archive status changes only when explicitly edited from the opening draft.
 export function applyHabitDraft(
   draft: HabitRecord,
-  current: HabitRecord | undefined
+  current: HabitRecord | undefined,
+  original?: HabitRecord
 ): HabitRecord {
   const edited = JSON.parse(JSON.stringify(draft)) as HabitRecord;
   if (!current) {
@@ -51,6 +52,9 @@ export function applyHabitDraft(
   for (let i = 0; i < editedFields.length; i++) {
     const field = editedFields[i];
     value[field] = edited[field];
+  }
+  if (original && edited.deactivated !== original.deactivated) {
+    value.deactivated = edited.deactivated;
   }
   if (edited.linked_targets !== undefined || current.linked_targets !== undefined) {
     value.linked_targets = edited.linked_targets || [];

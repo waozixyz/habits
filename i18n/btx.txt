@@ -321,3 +321,4 @@ detailed_add|Tambahken ras rincian
 habit_archive_button|Nonaktifken .
 habit_archived|Ijedaken .
 entry_edit|Ubah
+schedule_start_invalid|Mulai .: YYYY-MM-DD

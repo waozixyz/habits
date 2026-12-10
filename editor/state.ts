@@ -33,6 +33,7 @@ import { overview } from "../navigation/overview";
 import { rememberPosition } from "../history/state";
 import { hasLinkedTargets } from "../links/targets";
 import { applyHabitDraft } from "./record";
+import { startDateText, startDateValue } from "./start-date";
 import {
   allocateQuestionId,
   reserveQuestions,
@@ -55,6 +56,7 @@ export const editor = {
   target: signal("1"),
   coins: signal("1"),
   reminder: signal(""),
+  start: signal(""),
   rule: signal(fromWeekdays(0)),
   baseline: signal(""),
   moreColors: signal(false),
@@ -69,6 +71,7 @@ function draftText(): string {
     target: editor.target.value,
     coins: editor.coins.value,
     reminder: editor.reminder.value,
+    start: editor.start.value,
     goals: editor.goalFields.value
   });
 }
@@ -113,6 +116,7 @@ export function editHabit(id: string, quick = false) {
   editor.coins.value = String(draft.coin_halves / 2);
   editor.reminder.value = draft.reminder_hour < 0 ? "" : String(draft.reminder_hour);
   editor.rule.value = JSON.parse(JSON.stringify(currentSchedule(draft))) as Schedule;
+  editor.start.value = startDateText(editor.rule.value.start);
   editor.goalFields.value = { span: goalFields("span", 5, draft.span_goal) };
   for (let i = 0; i < draft.questions.length; i++) {
     const question = draft.questions[i];
@@ -279,6 +283,21 @@ export function setSchedule(field: string, value: string | number) {
   schedule()[field] = value;
 }
 
+export function validStartDate(): boolean {
+  return startDateValue(editor.start.value) !== undefined;
+}
+
+export function setStartDate(text: string) {
+  editor.start.value = text;
+  const value = startDateValue(text);
+  if (value !== undefined) {
+    schedule().start = value;
+    if (editor.error.value === "schedule_start_invalid") {
+      editor.error.value = "";
+    }
+  }
+}
+
 export function setScheduleRepeat(repeat: number) {
   const rule = schedule();
   if (repeat === rule.repeat || repeat < 1 || repeat > 6) {
@@ -294,6 +313,7 @@ export function setScheduleRepeat(repeat: number) {
   }
   rule.repeat = repeat;
   normalize(rule, today());
+  editor.start.value = startDateText(rule.start);
   if (editor.error.value === "formula_invalid") {
     editor.error.value = "";
   }
@@ -303,6 +323,7 @@ export function setScheduleEvery(every: number) {
   const rule = schedule();
   rule.every = every;
   normalize(rule, today());
+  editor.start.value = startDateText(rule.start);
 }
 
 export function scheduleAnchor(): number {
@@ -318,6 +339,7 @@ export function setMonthlyWeekday(enabled: boolean) {
   if (!enabled) {
     rule.week_of_month = 0;
     normalize(rule, today());
+    editor.start.value = startDateText(rule.start);
     return;
   }
   const anchor = scheduleAnchor(),
@@ -333,6 +355,7 @@ export function setYearlyScheduleDate(month: number, day: number) {
   const year = Math.floor(scheduleAnchor() / 10000);
   schedule().start =
     year * 10000 + month * 100 + Math.min(day, lastDayOfMonth(year, month));
+  editor.start.value = startDateText(schedule().start);
 }
 
 export function setScheduleFormula(value: string) {
@@ -448,7 +471,11 @@ export function save(onClose?: () => void): boolean {
   }
   const snapshot = draftText(),
     generation = draftGeneration;
-  const value = applyHabitDraft(editor.draft.value, before);
+  const value = applyHabitDraft(
+    editor.draft.value,
+    before,
+    editor.before.value ? (JSON.parse(editor.before.value) as HabitRecord) : undefined
+  );
   value.name = trim(value.name);
   if (!value.name.length) {
     editor.error.value = "name_required";
@@ -517,6 +544,12 @@ export function save(onClose?: () => void): boolean {
     editor.error.value = "reminder_label";
     return false;
   }
+  const start = startDateValue(editor.start.value);
+  if (start === undefined) {
+    editor.error.value = "schedule_start_invalid";
+    return false;
+  }
+  editor.rule.value.start = start;
   if (
     !updateSchedule(
       value,

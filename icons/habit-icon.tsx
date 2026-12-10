@@ -14,9 +14,11 @@ export function HabitIcon(props: {
       height={props.size ?? 28}
     >
       <p
+        className="habit-letter"
         when={props.id() === -1}
+        width={props.size ?? 28}
         height={props.size ?? 28}
-        font-size={props.size ?? 28}
+        font-size={Math.floor((props.size ?? 28) * 0.8)}
         color={props.color ? props.color() : undefined}
       >
         {props.name()

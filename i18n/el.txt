@@ -321,3 +321,4 @@ detailed_add|Προσθήκη με λεπτομέρειες
 habit_archive_button|Αρχειοθέτηση
 habit_archived|Η συνήθεια αρχειοθετήθηκε
 entry_edit|Επεξεργασία καταχώρισης
+schedule_start_invalid|Έναρξη: YYYY-MM-DD

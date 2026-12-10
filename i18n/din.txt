@@ -321,3 +321,4 @@ detailed_add|Juëkë kek wël cï gät
 habit_archive_button|Cɔk thök
 habit_archived|Acï kɔ̈ɔ̈c
 entry_edit|Wɛ̈ɛ̈r
+schedule_start_invalid|Jɔ̈k: YYYY-MM-DD

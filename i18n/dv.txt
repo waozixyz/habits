@@ -321,3 +321,4 @@ detailed_add|ތަފްސީލުއާއެކު އިތުރުކުރަން
 habit_archive_button|ޑިއެކްޓިވޭޓް ކުރުން
 habit_archived|މަޑުޖައްސާލާފައި
 entry_edit|ބަދަލު ކުރަން
+schedule_start_invalid|ފެށުން: YYYY-MM-DD

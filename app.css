@@ -320,6 +320,13 @@ textarea.field {
 .habit-icon p {
   margin: 0;
 }
+.habit-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1;
+}
 .editor-screen {
   display: flex;
   flex-direction: column;
@@ -482,25 +489,28 @@ textarea.field {
 .tracking-controls {
   margin: 12px 0;
 }
-.difficulty-options {
-  display: flex;
-  height: 42px;
-  background: var(--mui-surface-container);
-  border-radius: 8px;
+.difficulty-control {
+  padding: 4px 0;
 }
-.difficulty-option {
-  width: 25%;
-  height: 42px;
-  padding: 0 2px;
-  background: var(--mui-surface-container);
-  color: var(--fg);
-  border: 0px solid #000000;
-  border-radius: 8px;
+.difficulty-control > p {
+  margin: 4px 0;
+  text-align: center;
+  font-size: var(--mui-font-14);
+}
+.difficulty-control input {
+  width: 100%;
+}
+.difficulty-labels {
+  display: flex;
+  justify-content: space-between;
+}
+.difficulty-labels p {
+  margin: 4px 0;
+  color: var(--muted);
   font-size: var(--mui-font-12);
 }
-.difficulty-option.chosen {
-  background: var(--ok);
-  color: var(--mui-primary-contrast);
+.editor-archive {
+  margin: 16px 0;
 }
 .editor-hint {
   margin: 8px 0;
@@ -572,7 +582,8 @@ textarea.field {
   height: 44px;
 }
 .editor-footer .danger {
-  width: 104px;
+  min-width: 104px;
+  width: auto;
   flex-shrink: 0;
 }
 .editor-footer .primary {

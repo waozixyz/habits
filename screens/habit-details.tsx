@@ -5,7 +5,7 @@ import { dateText, today } from "ziran/time/time";
 import { Icon } from "ziran/icons/icon";
 import { t } from "../locale";
 import { selected, findHabit, total30 } from "../habit/selectors";
-import { toggleDay } from "../habit/actions";
+import { dayPress } from "../list/day-press";
 import { editHabit } from "../editor/state";
 import { HistoryCalendar } from "../history/calendar";
 import { HistoryDots } from "../history/dots";
@@ -119,7 +119,14 @@ export function HabitDetails() {
               }
               aria-pressed={todayRecord().complete}
               disabled={!todayRecord().enabled}
-              onClick={() => toggleDay(state.openId.value, today())}
+              onPointerDown={(event) =>
+                dayPress.start(state.openId.value, today(), event)
+              }
+              onPointerMove={dayPress.move}
+              onPointerUp={dayPress.release}
+              onPointerCancel={dayPress.cancel}
+              onClick={(event) => dayPress.click(state.openId.value, today(), event)}
+              onContextMenu={() => selected().counter_enabled}
             >
               <Icon id={() => 6} size={18} label={() => ""} />
               <p>

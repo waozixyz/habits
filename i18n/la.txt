@@ -321,3 +321,4 @@ detailed_add|Cum singulis adde
 habit_archive_button|deactivate
 habit_archived|Paused
 entry_edit|Notam emendare
+schedule_start_invalid|Committitur: YYYY-MM-DD

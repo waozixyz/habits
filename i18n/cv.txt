@@ -321,3 +321,4 @@ detailed_add|Туллин хуш
 habit_archive_button|Деактиваци
 habit_archived|Чарӑннӑ
 entry_edit|Тӳрлет
+schedule_start_invalid|Пуҫламӑш: YYYY-MM-DD

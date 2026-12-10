@@ -321,3 +321,4 @@ detailed_add|Егжей-тегжейімен қосу
 habit_archive_button|Мұрағаттау
 habit_archived|Әдет мұрағатталды
 entry_edit|Жазбаны өзгерту
+schedule_start_invalid|Бастау: YYYY-MM-DD

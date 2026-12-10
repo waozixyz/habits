@@ -321,3 +321,4 @@ detailed_add|Ɓeydu e humpito timmungo
 habit_archive_button|Ko ustude
 habit_archived|Ko joofni
 entry_edit|Waylu
+schedule_start_invalid|Fuɗɗoode: YYYY-MM-DD

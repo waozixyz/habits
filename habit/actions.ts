@@ -92,11 +92,7 @@ export function toggleDay(id: string, date: number, decrement = false) {
     }
   }
   if (habit.counter_enabled) {
-    if (decrement) {
-      stepCount(id, date, -1);
-    } else {
-      state.dialog.value = "count";
-    }
+    stepCount(id, date, decrement ? -1 : 1);
     return;
   }
   if (sessionCount(links.value, habit, date) > 0) {

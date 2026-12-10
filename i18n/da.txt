@@ -321,3 +321,4 @@ detailed_add|Tilføj med detaljer
 habit_archive_button|Arkivér
 habit_archived|Vane arkiveret
 entry_edit|Rediger registrering
+schedule_start_invalid|Start: YYYY-MM-DD

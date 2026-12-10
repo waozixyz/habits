@@ -321,3 +321,4 @@ detailed_add|Magdugang na may detalye
 habit_archive_button|I-deactivate
 habit_archived|Nagpondo
 entry_edit|Baguhon
+schedule_start_invalid|Magpoon: YYYY-MM-DD

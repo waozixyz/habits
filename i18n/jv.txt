@@ -321,3 +321,4 @@ detailed_add|Tambah karo rincian
 habit_archive_button|Arsipna
 habit_archived|Pakulinan diarsipna
 entry_edit|Sunting cathetan
+schedule_start_invalid|Wiwit: YYYY-MM-DD

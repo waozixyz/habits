@@ -321,3 +321,4 @@ detailed_add|Mei details tafoegje
 habit_archive_button|Deaktivearje
 habit_archived|Pauze
 entry_edit|Bewurkje
+schedule_start_invalid|Start: YYYY-MM-DD

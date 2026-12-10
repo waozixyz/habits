@@ -3,9 +3,9 @@ import { state } from "../state";
 import { t } from "../locale";
 import { difficultyHalfCoins } from "../habit/coins";
 import {
-  difficultyOptions,
   difficultyLabel,
-  selectDifficulty,
+  difficultyPosition,
+  setDifficultyPosition,
   toggleCustomCoins,
   toggleCounter,
   toggleSpan,
@@ -14,30 +14,32 @@ import {
 import { GoalFields } from "./goal-fields";
 import { Field } from "../components/field";
 import { hasSpanStart } from "../habit/questions";
+import { Slider } from "ziran/mui/slider";
 
 export function TrackingControls() {
   return (
     <section className="tracking-controls">
       <h2 className="editor-label">{t(state.locale.value, "difficulty_label")}</h2>
-      <div className="difficulty-options">
-        {difficultyOptions.map((level) => (
-          <button
-            id={`difficulty-${level}`}
-            className={
-              !editor.draft.value.custom_coins &&
-              editor.draft.value.difficulty === level
-                ? "difficulty-option chosen"
-                : "difficulty-option"
-            }
-            aria-pressed={
-              !editor.draft.value.custom_coins &&
-              editor.draft.value.difficulty === level
-            }
-            onClick={() => selectDifficulty(level)}
-          >
-            {t(state.locale.value, difficultyLabel(level))}
-          </button>
-        ))}
+      <div className="difficulty-control">
+        <p id="difficulty-value">
+          {t(state.locale.value, difficultyLabel(editor.draft.value.difficulty))}
+        </p>
+        <Slider
+          id="edit-difficulty"
+          label={() => t(state.locale.value, "difficulty_label")}
+          value={difficultyPosition}
+          min={0}
+          max={3}
+          step={1}
+          onChange={setDifficultyPosition}
+          valueText={() =>
+            t(state.locale.value, difficultyLabel(editor.draft.value.difficulty))
+          }
+        />
+        <div className="difficulty-labels">
+          <p>{t(state.locale.value, "difficulty_easy")}</p>
+          <p>{t(state.locale.value, "difficulty_very_hard")}</p>
+        </div>
       </div>
       <p className="editor-hint" when={editor.draft.value.custom_coins}>
         {t(state.locale.value, "coins_signed_hint")}

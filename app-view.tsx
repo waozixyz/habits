@@ -22,6 +22,7 @@ import { localDate, now } from "ziran/time/time";
 import { model } from "./data/client";
 import { initialize } from "./setup";
 import { ReorderPreview } from "./list/reorder-view";
+import { dayPress } from "./list/day-press";
 import { closeAddMenu } from "./list/add-menu";
 import { Overview, Archive } from "./screens/overview";
 import { HabitDetails } from "./screens/habit-details";
@@ -114,6 +115,7 @@ export function App(props: { frame?: (time: number) => boolean; children?: unkno
       <Profile />
       <div when={listPositionPending()} onFrame={restoreListPosition} />
       <ReorderPreview />
+      <div when={dayPress.active.value !== ""} onFrame={dayPress.frame} />
       <EntryDialog />
       <CountDialog />
       <StatusNotice />

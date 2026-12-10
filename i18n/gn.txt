@@ -321,3 +321,4 @@ detailed_add|Embojoapy mbaʼemyesakãndi
 habit_archive_button|Ojedesactiva haguã
 habit_archived|Ojepytu’u
 entry_edit|Emboheko
+schedule_start_invalid|Ñepyrũrã: YYYY-MM-DD

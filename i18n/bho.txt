@@ -321,3 +321,4 @@ detailed_add|ब्योरा के साथ जोड़ीं
 habit_archive_button|निष्क्रिय कर दिहल जाला
 habit_archived|रुक गइल बा
 entry_edit|बदलीं
+schedule_start_invalid|शुरू कइल जाला: YYYY-MM-DD

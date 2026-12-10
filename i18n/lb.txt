@@ -321,3 +321,4 @@ detailed_add|Mat Detailer dobäisetzen
 habit_archive_button|Archivéieren
 habit_archived|Gewunnecht archivéiert
 entry_edit|Andrag änneren
+schedule_start_invalid|Start: YYYY-MM-DD

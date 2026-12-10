@@ -321,3 +321,4 @@ detailed_add|Idagdag na may mga detalye
 habit_archive_button|I-archive
 habit_archived|Na-archive ang gawi
 entry_edit|I-edit ang tala
+schedule_start_invalid|Magsimula: YYYY-MM-DD

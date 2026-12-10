@@ -321,3 +321,4 @@ detailed_add|বিৱৰণসহ যোগ
 habit_archive_button|নিষ্ক্ৰিয় কৰক
 habit_archived|স্থগিত ৰখা হৈছে
 entry_edit|সম্পাদনা কৰক
+schedule_start_invalid|আৰম্ভ কৰক: YYYY-MM-DD

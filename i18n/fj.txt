@@ -321,3 +321,4 @@ detailed_add|Vakacuruma kei na kena matailalai
 habit_archive_button|Vakaoti
 habit_archived|Vakacegu
 entry_edit|Veisautaka
+schedule_start_invalid|Tekivu: YYYY-MM-DD

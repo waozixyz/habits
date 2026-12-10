@@ -321,3 +321,4 @@ detailed_add|Qhananchäwinakampi yapxataña
 habit_archive_button|Jan ch’amanchaña
 habit_archived|Mä juk’a pachataki
 entry_edit|Chhaqtayaña
+schedule_start_invalid|Qalltañataki: YYYY-MM-DD

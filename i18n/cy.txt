@@ -321,3 +321,4 @@ detailed_add|Ychwanegu gyda manylion
 habit_archive_button|Archifo
 habit_archived|Arfer wedi’i archifo
 entry_edit|Golygu’r cofnod
+schedule_start_invalid|Cychwyn: YYYY-MM-DD

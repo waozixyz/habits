@@ -321,3 +321,4 @@ detailed_add|افزودن با جزئیات
 habit_archive_button|بایگانی
 habit_archived|عادت بایگانی شد
 entry_edit|ویرایش ورودی
+schedule_start_invalid|شروع: YYYY-MM-DD

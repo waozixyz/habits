@@ -321,3 +321,4 @@ detailed_add|Добавление с подробностями
 habit_archive_button|В архив
 habit_archived|Привычка перенесена в архив
 entry_edit|Изменить запись
+schedule_start_invalid|Начало: YYYY-MM-DD

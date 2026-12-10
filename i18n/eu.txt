@@ -321,3 +321,4 @@ detailed_add|Gehitu xehetasunekin
 habit_archive_button|Artxibatu
 habit_archived|Ohitura artxibatuta
 entry_edit|Editatu sarrera
+schedule_start_invalid|Hasi: YYYY-MM-DD

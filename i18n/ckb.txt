@@ -321,3 +321,4 @@ detailed_add|زیادکردن لەگەڵ وردەکاری
 habit_archive_button|ناچالاککردن
 habit_archived|وەستان
 entry_edit|دەستکاری
+schedule_start_invalid|دەستپێکردن: YYYY-MM-DD

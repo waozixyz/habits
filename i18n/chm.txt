@@ -321,3 +321,4 @@ detailed_add|Умылтарыме дене ешараш
 habit_archive_button|Деактивироватлаш
 habit_archived|Паузо
 entry_edit|Тӧрлаташ
+schedule_start_invalid|Тӱҥалтыш: YYYY-MM-DD

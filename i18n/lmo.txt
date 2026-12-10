@@ -321,3 +321,4 @@ detailed_add|Sgionta coi detaj
 habit_archive_button|Disattiva
 habit_archived|En pausa
 entry_edit|Modìfica
+schedule_start_invalid|Inizi: YYYY-MM-DD

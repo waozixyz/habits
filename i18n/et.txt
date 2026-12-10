@@ -321,3 +321,4 @@ detailed_add|Lisa koos üksikasjadega
 habit_archive_button|Arhiveeri
 habit_archived|Harjumus arhiveeritud
 entry_edit|Muuda kirjet
+schedule_start_invalid|Algus: YYYY-MM-DD

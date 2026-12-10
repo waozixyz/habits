@@ -7,6 +7,7 @@ import { habitColor, ink } from "../list/presentation";
 import { historyDay } from "./days";
 import { rememberPosition } from "./state";
 import { Icon } from "ziran/icons/icon";
+import { dayPress } from "../list/day-press";
 
 function accent(date: number): string {
   const habit = selected();
@@ -50,11 +51,26 @@ export function HistoryDay(props: { date: () => number; calendar: boolean }) {
       aria-pressed={historyDay(state.openId.value, props.date()).complete}
       bg={color(props.date(), props.calendar)}
       color={foreground(props.date(), props.calendar)}
-      onClick={() => {
+      onPointerDown={(event) => {
         rememberPosition();
-        toggleDay(state.openId.value, props.date());
+        dayPress.start(state.openId.value, props.date(), event);
+      }}
+      onPointerMove={dayPress.move}
+      onPointerUp={dayPress.release}
+      onPointerCancel={dayPress.cancel}
+      onClick={(event) => {
+        if (event.detail === 0) {
+          rememberPosition();
+        }
+        dayPress.click(state.openId.value, props.date(), event);
       }}
       onContextMenu={(event) => {
+        if (
+          selected().counter_enabled &&
+          (dayPress.active.value !== "" || event.pointerType === "touch")
+        ) {
+          return true;
+        }
         if (!secondaryPress(event)) {
           return false;
         }

@@ -321,3 +321,4 @@ detailed_add|Mit Einzelheite debeidue
 habit_archive_button|Deaktiwiire
 habit_archived|Pause
 entry_edit|Bearweide
+schedule_start_invalid|Aanfang: YYYY-MM-DD

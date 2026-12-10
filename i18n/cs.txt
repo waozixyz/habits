@@ -321,3 +321,4 @@ detailed_add|Přidání s podrobnostmi
 habit_archive_button|Archivovat
 habit_archived|Návyk byl archivován
 entry_edit|Upravit záznam
+schedule_start_invalid|Začátek: YYYY-MM-DD

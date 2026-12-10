@@ -321,3 +321,4 @@ detailed_add|Təfərrüatlarla əlavə et
 habit_archive_button|Arxivlə
 habit_archived|Vərdiş arxivləndi
 entry_edit|Redaktə et
+schedule_start_invalid|Başlayın: YYYY-MM-DD

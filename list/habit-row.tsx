@@ -10,6 +10,7 @@ import { habitColor, ink, dayLabel } from "./presentation";
 import { drag, beginReorder, reorderKey } from "./reorder";
 import { shownIcon } from "../links/rules";
 import { hasDay, retainHabit, rowTab } from "./window";
+import { dayPress } from "./day-press";
 
 export function HabitBadge(props: { habit: () => HabitRecord; size?: number }) {
   return (
@@ -70,11 +71,20 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
               aria-label={`${props.habit().name}, ${dayLabel(offset)}, ${ago(offset)}`}
               aria-pressed={complete(props.habit().id, ago(offset))}
               onKeyDown={(event) => rowTab(props.habit(), offset, event)}
-              onClick={() => {
-                retainHabit(props.habit().id);
-                toggleDay(props.habit().id, ago(offset));
-              }}
+              onPointerDown={(event) =>
+                dayPress.start(props.habit().id, ago(offset), event)
+              }
+              onPointerMove={dayPress.move}
+              onPointerUp={dayPress.release}
+              onPointerCancel={dayPress.cancel}
+              onClick={(event) => dayPress.click(props.habit().id, ago(offset), event)}
               onContextMenu={(event) => {
+                if (
+                  props.habit().counter_enabled &&
+                  (dayPress.active.value !== "" || event.pointerType === "touch")
+                ) {
+                  return true;
+                }
                 if (!props.habit().counter_enabled || !secondaryPress(event)) {
                   return false;
                 }

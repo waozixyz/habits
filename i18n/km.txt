@@ -321,3 +321,4 @@ detailed_add|បន្ថែមជាមួយព័ត៌មានលម្អ�
 habit_archive_button|ទុកក្នុងបណ្ណសារ
 habit_archived|ទម្លាប់ត្រូវបានទុកក្នុងបណ្ណសារ
 entry_edit|កែសម្រួលកំណត់ត្រា
+schedule_start_invalid|ចាប់ផ្តើម: YYYY-MM-DD

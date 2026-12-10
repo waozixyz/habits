@@ -321,3 +321,4 @@ detailed_add|Lisää tietojen kanssa
 habit_archive_button|Arkistoi
 habit_archived|Tapa arkistoitu
 entry_edit|Muokkaa merkintää
+schedule_start_invalid|Aloita: YYYY-MM-DD

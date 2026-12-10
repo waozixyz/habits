@@ -321,3 +321,4 @@ detailed_add|Bi hûrguliyan zêde bike
 habit_archive_button|Deaktîv bike
 habit_archived|Rawestiya
 entry_edit|Tomarê biguherîne
+schedule_start_invalid|Destpêk: YYYY-MM-DD

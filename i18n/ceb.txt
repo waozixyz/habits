@@ -321,3 +321,4 @@ detailed_add|Pagdugang nga may detalye
 habit_archive_button|I-deactivate
 habit_archived|Gihunong
 entry_edit|Usba
+schedule_start_invalid|Pagsugod: YYYY-MM-DD

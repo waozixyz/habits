@@ -321,3 +321,4 @@ detailed_add|A chipchiar telin belhchhah
 habit_archive_button|Deactivate theih a ni
 habit_archived|A chawlhsan
 entry_edit|Siam ṭha
+schedule_start_invalid|A bul tanna tur: YYYY-MM-DD

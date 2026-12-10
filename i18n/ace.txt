@@ -321,3 +321,4 @@ detailed_add|Tambah ngon rincian
 habit_archive_button|Peu-aktif
 habit_archived|Geu-jeudah
 entry_edit|Peugöt
+schedule_start_invalid|Mulai: YYYY-MM-DD

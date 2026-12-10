@@ -321,3 +321,4 @@ detailed_add|添加并设置详情
 habit_archive_button|归档
 habit_archived|习惯已归档
 entry_edit|编辑记录
+schedule_start_invalid|开始: YYYY-MM-DD

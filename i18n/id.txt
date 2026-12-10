@@ -321,3 +321,4 @@ detailed_add|Tambah dengan perincian
 habit_archive_button|Arsipkan
 habit_archived|Kebiasaan diarsipkan
 entry_edit|Edit entri
+schedule_start_invalid|Mulai: YYYY-MM-DD

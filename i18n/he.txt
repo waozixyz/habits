@@ -321,3 +321,4 @@ detailed_add|הוספה עם פרטים
 habit_archive_button|העברה לארכיון
 habit_archived|ההרגל הועבר לארכיון
 entry_edit|עריכת רשומה
+schedule_start_invalid|התחל: YYYY-MM-DD

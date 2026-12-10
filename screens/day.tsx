@@ -3,7 +3,7 @@ import { state } from "../state";
 import { t } from "../locale";
 import { selected, findHabit, count, countFloor } from "../habit/selectors";
 import { stepCount } from "../habit/actions";
-import { openEntry } from "../day/entries";
+import { dayPress } from "../list/day-press";
 import { EntryList } from "../day/entry-list";
 import { dateText } from "ziran/time/time";
 import { SessionList } from "../links/session-list";
@@ -50,13 +50,16 @@ export function Day() {
           <button
             id="day-increment"
             className="nav"
-            onClick={() => {
-              if (selected().questions.length) {
-                openEntry("");
-              } else {
-                stepCount(state.openId.value, state.activeDate.value, 1);
-              }
-            }}
+            onPointerDown={(event) =>
+              dayPress.start(state.openId.value, state.activeDate.value, event)
+            }
+            onPointerMove={dayPress.move}
+            onPointerUp={dayPress.release}
+            onPointerCancel={dayPress.cancel}
+            onClick={(event) =>
+              dayPress.click(state.openId.value, state.activeDate.value, event)
+            }
+            onContextMenu={() => true}
           >
             +
           </button>

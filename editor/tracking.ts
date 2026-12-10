@@ -6,6 +6,22 @@ import { integer } from "ziran/text/ascii";
 
 export const difficultyOptions = [3, 0, 1, 2];
 
+export function difficultyPosition(): number {
+  for (let index = 0; index < difficultyOptions.length; index++) {
+    if (difficultyOptions[index] === editor.draft.value.difficulty) {
+      return index;
+    }
+  }
+  return 1;
+}
+
+export function setDifficultyPosition(text: string) {
+  const index = integer(text);
+  if (index >= 0 && index < difficultyOptions.length) {
+    selectDifficulty(difficultyOptions[index]);
+  }
+}
+
 export function difficultyLabel(level: number): string {
   return level === 3
     ? "difficulty_easy"

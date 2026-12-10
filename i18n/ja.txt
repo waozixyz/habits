@@ -321,3 +321,4 @@ detailed_add|詳細を設定して追加
 habit_archive_button|アーカイブ
 habit_archived|習慣をアーカイブしました
 entry_edit|記録を編集
+schedule_start_invalid|開始: YYYY-MM-DD

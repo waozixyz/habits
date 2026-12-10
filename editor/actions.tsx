@@ -18,7 +18,7 @@ export function EditorActions(props: { submit?: boolean }) {
       <div className="editor-footer" width={editorWidth()}>
         <button
           id="delete-habit"
-          className="action danger"
+          className="action danger mui-tonal mui-error"
           when={editor.before.value !== ""}
           disabled={writeStatus.value === "pending"}
           onClick={() => {
@@ -29,7 +29,7 @@ export function EditorActions(props: { submit?: boolean }) {
         </button>
         <button
           id="save-habit"
-          className="action primary"
+          className="action primary mui-filled"
           type={props.submit ? "submit" : "button"}
           disabled={writeStatus.value === "pending"}
           onClick={

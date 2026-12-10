@@ -321,3 +321,4 @@ detailed_add|Чоо-жайы менен кошуу
 habit_archive_button|Архивдөө
 habit_archived|Адат архивделди
 entry_edit|Жазууну түзөтүү
+schedule_start_invalid|Баштоо: YYYY-MM-DD

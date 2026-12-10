@@ -321,3 +321,4 @@ detailed_add|Engetera nemashoko akakwana
 habit_archive_button|Kuzima
 habit_archived|Yakaimikwa
 entry_edit|Gadzirisa
+schedule_start_invalid|Talika: YYYY-MM-DD

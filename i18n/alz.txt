@@ -321,3 +321,4 @@ detailed_add|Tɛk kɔc ki lok maber
 habit_archive_button|Wek tic
 habit_archived|Jujuko
 entry_edit|Yub
+schedule_start_invalid|Caku: YYYY-MM-DD

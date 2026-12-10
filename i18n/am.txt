@@ -321,3 +321,4 @@ detailed_add|ከዝርዝር ጋር አክል
 habit_archive_button|አቦዝን
 habit_archived|ባለበት ቆሟል
 entry_edit|አርትዕ
+schedule_start_invalid|ጀምር: YYYY-MM-DD

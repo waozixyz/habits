@@ -321,3 +321,4 @@ detailed_add|Tambah pake rincian
 habit_archive_button|Nonaktifin
 habit_archived|Dijeda
 entry_edit|Ubah
+schedule_start_invalid|Mulai: YYYY-MM-DD

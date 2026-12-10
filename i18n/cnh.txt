@@ -321,3 +321,4 @@ detailed_add|A chip in chap
 habit_archive_button|Rian phih
 habit_archived|A dinhter
 entry_edit|Remh
+schedule_start_invalid|thawk: YYYY-MM-DD

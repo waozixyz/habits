@@ -321,3 +321,4 @@ detailed_add|Azonzi co-i detalli
 habit_archive_button|Desattiva
 habit_archived|In pausa
 entry_edit|Cangia
+schedule_start_invalid|Commenso: YYYY-MM-DD

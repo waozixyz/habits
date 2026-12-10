@@ -321,3 +321,4 @@ detailed_add|Touveuge mit details
 habit_archive_button|Deactivere
 habit_archived|Gepauzeerd
 entry_edit|Bewirke
+schedule_start_invalid|Begin: YYYY-MM-DD

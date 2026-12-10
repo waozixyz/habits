@@ -321,3 +321,4 @@ detailed_add|ब्योरे कन्नै जोड़ो
 habit_archive_button|निष्क्रिय करना
 habit_archived|रुक गया
 entry_edit|संपादन करो
+schedule_start_invalid|शुरू करना: YYYY-MM-DD

@@ -321,3 +321,4 @@ detailed_add|Dodavanje s detaljima
 habit_archive_button|Arhiviraj
 habit_archived|Navika je arhivirana
 entry_edit|Uredi
+schedule_start_invalid|Start: YYYY-MM-DD

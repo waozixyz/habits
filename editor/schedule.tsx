@@ -7,6 +7,8 @@ import {
   setScheduleFormula,
   setScheduleRepeat,
   setYearlyScheduleDate,
+  setStartDate,
+  validStartDate,
   editor
 } from "./state";
 import { state } from "../state";
@@ -14,7 +16,6 @@ import { t } from "../locale";
 import { clockText } from "ziran/time/time";
 import { lastDayOfMonth } from "ziran/time/calendar";
 import { signedInteger } from "../shop/wallet";
-import { Field } from "../components/field";
 import { authorizeReminders } from "../reminder/reminders";
 import { validFormula } from "../habit/schedules";
 
@@ -98,13 +99,23 @@ export function ScheduleEditor() {
           onInput={(value) => setScheduleEvery(signedInteger(value))}
         />
       </div>
-      <Field
-        id="schedule-start"
-        label={() => t(state.locale.value, "span_start")}
-        value={() => schedule().start || ""}
-        change={(value) => setSchedule("start", signedInteger(value))}
-        type="number"
-      />
+      <div className="field-group">
+        <label htmlFor="schedule-start" className="form-label">
+          {t(state.locale.value, "span_start")}
+        </label>
+        <input
+          id="schedule-start"
+          className="field"
+          type="date"
+          value={editor.start.value}
+          aria-invalid={!validStartDate()}
+          aria-describedby="schedule-start-error"
+          onInput={setStartDate}
+        />
+        <p id="schedule-start-error" role="alert" when={!validStartDate()}>
+          {t(state.locale.value, "schedule_start_invalid")}
+        </p>
+      </div>
       <div className="row" when={schedule().repeat === 3}>
         <select
           id="schedule-month-mode"

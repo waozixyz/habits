@@ -321,3 +321,4 @@ detailed_add|A fara ni kunnafoniw ye
 habit_archive_button|A’ ye baara kɛ
 habit_archived|A bɛ jɔ dɔɔnin
 entry_edit|Falen
+schedule_start_invalid|Daminɛ: YYYY-MM-DD

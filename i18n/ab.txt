@@ -321,3 +321,4 @@ detailed_add|Абжьагарала ацыҵара
 habit_archive_button|Иаҿыхтәуп
 habit_archived|Ааҭгылара
 entry_edit|Аҧсахра
+schedule_start_invalid|Алагара: YYYY-MM-DD

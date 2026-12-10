@@ -321,3 +321,4 @@ detailed_add|Agnayon agraman dagiti detalye
 habit_archive_button|I-deactivate ti
 habit_archived|Nagsardeng
 entry_edit|Urnosen
+schedule_start_invalid|Mangrugi: YYYY-MM-DD

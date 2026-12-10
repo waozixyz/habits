@@ -321,3 +321,4 @@ detailed_add|Fa nsɛm a ɛkɔ akyiri ka ho
 habit_archive_button|Fa wo ho to so
 habit_archived|Wɔagyina hɔ kakra
 entry_edit|Sesa
+schedule_start_invalid|Fi ase: YYYY-MM-DD

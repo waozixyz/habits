@@ -321,3 +321,4 @@ detailed_add|Ajout détaillé
 habit_archive_button|Archiver
 habit_archived|Habitude archivée
 entry_edit|Modifier l’entrée
+schedule_start_invalid|Début: YYYY-MM-DD

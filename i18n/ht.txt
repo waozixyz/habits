@@ -321,3 +321,4 @@ detailed_add|Ajoute ak detay
 habit_archive_button|Achive
 habit_archived|Abitid la achive
 entry_edit|Modifye antre a
+schedule_start_invalid|Kòmanse: YYYY-MM-DD
