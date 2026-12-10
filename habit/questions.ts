@@ -1,5 +1,28 @@
 import type { Goal } from "../data/records";
 
+export function clockAnswerMinute(value: string): number {
+  // Keep the original stored-answer parser, including its last-colon rule.
+  let colon = -1;
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i);
+    if (code === 58) {
+      colon = i;
+    } else if (code < 48 || code > 57) {
+      return -1;
+    }
+  }
+  if (colon < 1 || colon > 2 || value.length - colon !== 3) {
+    return -1;
+  }
+  let hour = 0;
+  for (let i = 0; i < colon; i++) {
+    hour = hour * 10 + value.charCodeAt(i) - 48;
+  }
+  const minute =
+    (value.charCodeAt(colon + 1) - 48) * 10 + value.charCodeAt(colon + 2) - 48;
+  return hour <= 23 && minute <= 59 ? hour * 60 + minute : -1;
+}
+
 export function goalKinds(answerType: number): number[] {
   if (answerType === 1) {
     return [];

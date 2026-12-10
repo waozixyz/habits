@@ -1,5 +1,6 @@
 import { TimePicker } from "ziran/ui/time-picker";
-import { clockMinute, clockText, localMinute, now } from "ziran/time/time";
+import { clockText, localMinute, now } from "ziran/time/time";
+import { clockAnswerMinute } from "../habit/questions";
 import { timeFieldState } from "./state";
 import { state } from "../state";
 import { t } from "../locale";
@@ -19,7 +20,7 @@ export function TimeField(props: TimeFieldProps) {
       state={() => timeFieldState(props.id)}
       id={props.id}
       label={props.label}
-      value={() => clockMinute(props.value())}
+      value={() => clockAnswerMinute(props.value())}
       onChange={(value) => props.onChange(clockText(value))}
       now={() => localMinute(now()) - 1}
       hourLabel={() => props.label() + " · " + t(state.locale.value, "unit_hours")}

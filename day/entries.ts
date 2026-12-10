@@ -30,6 +30,7 @@ import { calendarDate, dayOrdinal } from "ziran/time/calendar";
 import { copyObject } from "ziran/json/json";
 import type { EntryRecord, Answer, DayRecord } from "../data/records";
 import { dayComplete } from "../habit/completion";
+import { clockAnswerMinute } from "../habit/questions";
 
 let draftOwner = -1,
   draftVersion = 0,
@@ -124,15 +125,12 @@ export function openEntry(id: string) {
   entryError.value = false;
   if (habit.span) {
     for (let i = 0; i < answers.length; i++) {
-      if (spanRole(i) === 1 && clockMinute(answers[i].value) >= 0) {
-        entryStart.value = answers[i].value;
+      const minute = clockAnswerMinute(answers[i].value);
+      if (spanRole(i) === 1 && minute >= 0) {
+        entryStart.value = clockText(minute);
       }
-      if (
-        spanRole(i) === 2 &&
-        draft.ended_at > 0 &&
-        clockMinute(answers[i].value) >= 0
-      ) {
-        entryEnd.value = answers[i].value;
+      if (spanRole(i) === 2 && draft.ended_at > 0 && minute >= 0) {
+        entryEnd.value = clockText(minute);
       }
     }
   }
@@ -329,7 +327,7 @@ function writeEntry(keepAnswers: boolean): boolean {
               ? row.ended_at > 0
                 ? entryEnd.value
                 : ""
-              : clockText(clockMinute(row.answers[i].value));
+              : clockText(clockAnswerMinute(row.answers[i].value));
       }
     }
   }

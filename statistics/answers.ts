@@ -1,10 +1,10 @@
 import type { Records, HabitRecord, Goal, ChangeRecord } from "../data/records";
 import { dayOrdinal } from "ziran/time/calendar";
-import { clockMinute, localMinute } from "ziran/time/time";
+import { localMinute } from "ziran/time/time";
 import { average100, appendSample, circularCut } from "ziran/statistics/samples";
 import { fixedGoalMet, averageGoalMet } from "./answer_statistics";
 import { goalAt, goalHistory } from "./goals";
-import { spanRole } from "../habit/questions";
+import { spanRole, clockAnswerMinute } from "../habit/questions";
 
 export interface AnswerPoint {
   slot: number;
@@ -131,9 +131,7 @@ function addAnswer(
     addValue(
       stats,
       slot,
-      stats.type === 3
-        ? clockMinute(value.length === 4 ? "0" + value : value)
-        : answerNumber(value),
+      stats.type === 3 ? clockAnswerMinute(value) : answerNumber(value),
       at
     );
     return;

@@ -1,7 +1,7 @@
-import { spanRole as questionSpanRole } from "../habit/questions";
+import { spanRole as questionSpanRole, clockAnswerMinute } from "../habit/questions";
 import { selected } from "../habit/selectors";
 import { byteLength } from "ziran/text/utf8";
-import { clockMinute } from "ziran/time/time";
+import { clockText } from "ziran/time/time";
 import { entry, entryStart, entryEnd } from "./state";
 
 export function spanRole(index: number): number {
@@ -42,8 +42,12 @@ export function setAnswer(index: number, value: string): void {
   } else if (answer.answer_type === 1 && byteLength(value) > 255) {
     return;
   }
-  if (answer.answer_type === 3 && value !== "" && clockMinute(value) < 0) {
-    return;
+  if (answer.answer_type === 3 && value !== "") {
+    const minute = clockAnswerMinute(value);
+    if (minute < 0) {
+      return;
+    }
+    value = clockText(minute);
   }
   if (answer.answer_type === 4 && value !== "" && value !== "yes" && value !== "no") {
     return;
