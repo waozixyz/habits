@@ -238,6 +238,7 @@ textarea.field {
 .progress-track {
   width: 44%;
   height: 6px;
+  margin: 0 0 12px;
   background: var(--mui-divider);
   border-radius: 3px;
 }
@@ -259,13 +260,13 @@ textarea.field {
 .table-header {
   display: flex;
   align-items: center;
-  min-height: 40px;
+  height: 40px;
 }
 .table-day {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
+  height: 40px;
 }
 .table-day p {
   margin: 0;
