@@ -1,6 +1,10 @@
 import { integer, trim } from "ziran/text/ascii";
 import { byteLength } from "ziran/text/utf8";
 
+export function rewardPrice(price: number): number {
+  return Math.max(1, Math.min(9999, price));
+}
+
 export function rewardIcon(id: number): number {
   return id >= 1 && id <= 89 && id === Math.floor(id) ? id : 38;
 }

@@ -17,7 +17,12 @@ import { balanceOf } from "./wallet";
 import { copyObject } from "ziran/json/json";
 import type { RewardRecord, Records } from "../data/records";
 import { trim } from "ziran/text/ascii";
-import { rewardIcon, savedBorrowLimit, validRewardName } from "./validation";
+import {
+  rewardIcon,
+  rewardPrice,
+  savedBorrowLimit,
+  validRewardName
+} from "./validation";
 
 export function canChangeShop(): boolean {
   return readStatus.value === "ok" && writeStatus.value !== "pending";
@@ -172,7 +177,7 @@ export function saveReward(
         deleted_at: 0
       };
   row.name = trim(name);
-  row.price = Math.max(1, Math.min(9999, price));
+  row.price = rewardPrice(price);
   row.icon = rewardIcon(icon);
   row.updated_at = now();
   const rows = patch();

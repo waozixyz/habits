@@ -10,7 +10,7 @@ import {
   findReward,
   canChangeShop
 } from "./actions";
-import { rewardIcon, validRewardName } from "./validation";
+import { rewardIcon, rewardPrice, validRewardName } from "./validation";
 
 let draftOwner = -1,
   draftVersion = 0;
@@ -59,7 +59,7 @@ export function editReward(id: string) {
   draftOwner = recordOwner.value;
   form.editing.value = id;
   form.name.value = row.name;
-  form.price.value = String(row.price);
+  form.price.value = String(rewardPrice(row.price));
   form.icon.value = rewardIcon(row.icon);
   form.iconsOpen.value = false;
 }
