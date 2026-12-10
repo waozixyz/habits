@@ -141,7 +141,12 @@ export function ScheduleEditor() {
             className={
               (schedule().weekdays & (1 << index)) !== 0 ? "cell on" : "cell off"
             }
-            onClick={() => setSchedule("weekdays", schedule().weekdays ^ (1 << index))}
+            onClick={() => {
+              const mask = schedule().weekdays ^ (1 << index);
+              if (mask !== 0) {
+                setSchedule("weekdays", mask);
+              }
+            }}
           >
             {t(state.locale.value, names[index])}
           </button>
@@ -156,16 +161,24 @@ export function ScheduleEditor() {
             className={
               (schedule().month_days & (1 << (day - 1))) !== 0 ? "cell on" : "cell off"
             }
-            onClick={() =>
-              setSchedule("month_days", schedule().month_days ^ (1 << (day - 1)))
-            }
+            onClick={() => {
+              const mask = schedule().month_days ^ (1 << (day - 1));
+              if (mask !== 0 || schedule().last_day !== 0) {
+                setSchedule("month_days", mask);
+              }
+            }}
           >
             {day}
           </button>
         ))}
         <button
           className={schedule().last_day ? "nav on" : "nav"}
-          onClick={() => setSchedule("last_day", schedule().last_day ? 0 : 1)}
+          onClick={() => {
+            const last = schedule().last_day !== 0;
+            if (!last || schedule().month_days !== 0) {
+              setSchedule("last_day", last ? 0 : 1);
+            }
+          }}
         >
           {t(state.locale.value, "month_last_day")}
         </button>
