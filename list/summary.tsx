@@ -10,6 +10,7 @@ import { openStatistics } from "../statistics/state";
 import { LanguageSelect } from "../components/language-select";
 import { ProfileButton } from "../components/profile-button";
 import { viewport } from "ziran";
+import { Icon } from "ziran/icons/icon";
 import { restartGuide } from "../guide/state";
 
 export function Summary() {
@@ -24,13 +25,12 @@ export function Summary() {
         <button
           id="add-habit"
           className="new-habit mui-filled"
-          style={viewport().width < 480 ? "width:44px;padding:0" : ""}
           aria-label={t(state.locale.value, "new_button")}
           title={t(state.locale.value, "new_button")}
           disabled={!canAddHabit()}
           onClick={() => editHabit("")}
         >
-          {viewport().width < 480 ? "+" : t(state.locale.value, "new_button")}
+          <Icon id={() => 90} size={24} label={() => ""} />
         </button>
         <LanguageSelect />
         <ProfileButton />

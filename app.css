@@ -118,10 +118,8 @@
   flex-grow: 1;
   font-size: var(--mui-font-13);
   color: var(--fg);
-  background: var(--dim);
   border-radius: 7px;
   padding: 4px 8px;
-  border: 0px solid #000000;
 }
 
 .dowrow .title {
@@ -184,15 +182,24 @@ textarea.field {
   font-weight: 700;
   overflow-wrap: anywhere;
 }
-.new-habit {
-  min-width: 44px;
-  height: 42px;
-  padding: 0 20px;
-  border-radius: 99px;
+.summary-heading > button.new-habit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  min-height: 48px;
+  padding: 0;
+  appearance: none;
+  border-radius: 24px;
   border: 0px solid #000000;
   background: var(--ok);
   color: var(--mui-primary-contrast);
-  font-size: var(--mui-font-13);
+}
+.summary-heading > button.new-habit:focus-visible {
+  outline: var(--mui-focus-width) solid var(--mui-tone);
 }
 .icon-button {
   display: flex;
