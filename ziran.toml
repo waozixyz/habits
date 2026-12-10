@@ -2,6 +2,9 @@
 id = "habits"
 source = "app.tsx"
 
+[entries.android]
+"alarms" = "ziran/host/alarms/service.json"
+
 [dependencies]
 "waozi-apps/entity" = "latest"
 "waozi-apps/lumi" = "latest"
