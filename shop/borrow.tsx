@@ -65,8 +65,8 @@ export function BorrowDialog() {
       width={() => Math.min(380, viewport().width - 32)}
       onCancel={close}
     >
-      <h2>{t(state.locale.value, "shop_borrow_label")}</h2>
-      <div className="shop-controls">
+      <h2 className="shop-bank-title">{t(state.locale.value, "shop_borrow_label")}</h2>
+      <div className="shop-controls shop-bank-controls">
         <button
           className="shop-step"
           disabled={integer(draft.value) <= 0}

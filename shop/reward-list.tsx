@@ -47,7 +47,7 @@ export function RewardList() {
                     state.dialog.value = "buy";
                   }}
                 >
-                  {t(state.locale.value, "shop_buy_button")}
+                  <p>{t(state.locale.value, "shop_buy_button")}</p>
                 </button>
               </div>
             </div>
