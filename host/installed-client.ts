@@ -5,7 +5,8 @@ import { isObject } from "ziran/json/json";
 import { sha256 } from "ziran/crypto/sha256";
 import { reply } from "ziran/rpc/reply";
 import { now } from "ziran/time/time";
-import type { AccountScope } from "ziran/storage/accounts";
+import { localHabitsScope, validLegacyUser } from "../legacy-contract";
+import type { LegacyHabitsScope } from "../legacy-contract";
 import type { DocumentWrite } from "ziran/storage/documents";
 import type { RecordRead, RecordReceipt } from "../data/contracts";
 import type { Commit } from "../data/records";
@@ -24,12 +25,12 @@ import {
 } from "./installed-protocol";
 import { decodeAccount, decodeReceipt, decodeRecordsRead, decodeSync } from "./wire";
 
-export interface InstalledHabitsScope extends AccountScope {
-  sign: (message: string) => string | undefined;
+export interface InstalledHabitsScope extends LegacyHabitsScope {
+  sign?: (message: string) => string | undefined;
 }
 
 interface Access {
-  scope: AccountScope;
+  scope: LegacyHabitsScope;
   app: InstalledApi | undefined;
   account: AccountRead;
   records: RecordRead;
@@ -49,11 +50,14 @@ const refreshInterval = 2000,
   receiptTimeout = 30;
 
 function matches(
-  scope: AccountScope,
+  scope: LegacyHabitsScope,
   signer: InstalledHabitsScope | undefined
 ): boolean {
   return (
-    signer !== undefined && signer.owner === scope.owner && signer.node === scope.node
+    signer !== undefined &&
+    signer.owner === scope.owner &&
+    signer.node === scope.node &&
+    signer.localUser === scope.localUser
   );
 }
 
@@ -80,19 +84,21 @@ export function connectInstalledServices(
     if (app === undefined || signer === undefined || !matches(scope, signer)) {
       return undefined;
     }
-    const issued = Math.floor(now());
-    const signature = signer.sign(
-      recordsRequestProof(scope, endpoint, payload, issued)
-    );
-    if (signature === undefined) {
-      return undefined;
+    let envelope: string;
+    if (scope.localUser !== undefined) {
+      envelope = JSON.stringify({ scope, endpoint, request: payload });
+    } else {
+      const issued = Math.floor(now());
+      const sign = signer.sign;
+      const signature = sign === undefined
+        ? undefined
+        : sign(recordsRequestProof(scope, endpoint, payload, issued));
+      if (signature === undefined) {
+        return undefined;
+      }
+      envelope = JSON.stringify({ scope, endpoint, request: payload, issued, signature });
     }
-    return invokeInstalledContract(
-      app,
-      habitsRecordsCapability,
-      habitsRecordsVersion,
-      JSON.stringify({ scope, endpoint, request: payload, issued, signature })
-    );
+    return invokeInstalledContract(app, habitsRecordsCapability, habitsRecordsVersion, envelope);
   }
 
   function installation(): InstalledApi | undefined {
@@ -168,11 +174,14 @@ export function connectInstalledServices(
   function applyAccount(state: Access, text: string | undefined) {
     const account = decodeAccount(text);
     const identity = account.account;
+    const expected = state.scope.localUser === undefined
+      ? state.scope
+      : localHabitsScope(state.scope.localUser);
     const next: AccountRead =
       account.status === "ok" &&
       identity !== undefined &&
-      identity.id === state.scope.owner &&
-      identity.node === state.scope.node
+      identity.id === expected.owner &&
+      identity.node === expected.node
         ? account
         : { status: "unavailable" };
     const nextIdentity = next.account,
@@ -192,7 +201,11 @@ export function connectInstalledServices(
       if (state.links !== undefined) {
         state.links.refresh();
       }
-      if (state.syncRequest === undefined && !state.syncRequested) {
+      if (
+        state.scope.localUser === undefined &&
+        state.syncRequest === undefined &&
+        !state.syncRequested
+      ) {
         state.syncRequest = request(state, endpoints.sync, '{"operation":0}');
       }
     } else {
@@ -217,7 +230,12 @@ export function connectInstalledServices(
   function frame(time: number): boolean {
     const previous = active;
     const selection = selected();
-    if (selection === undefined || !selection.owner || !selection.node) {
+    if (
+      selection === undefined ||
+      (selection.localUser === undefined
+        ? !selection.owner || !selection.node || selection.sign === undefined
+        : selection.owner !== "" || selection.node !== "" || !validLegacyUser(selection.localUser))
+    ) {
       release(previous);
       active = undefined;
       return previous !== undefined;
@@ -225,7 +243,7 @@ export function connectInstalledServices(
     if (previous === undefined || !matches(previous.scope, selection)) {
       release(previous);
       const state: Access = {
-        scope: { owner: selection.owner, node: selection.node },
+        scope: { owner: selection.owner, node: selection.node, localUser: selection.localUser },
         app: undefined,
         account: { status: "unavailable" },
         records: { status: "unavailable", records: emptyRecords("") },
@@ -237,13 +255,15 @@ export function connectInstalledServices(
         linksChanged: false
       };
       active = state;
-      const links = createLinkRegistry(
-        () => available() === state && state.account.status === "ok",
-        () => {
-          state.linksChanged = true;
-        }
-      );
-      state.links = installedLinks(links, state.scope);
+      if (selection.localUser === undefined) {
+        const links = createLinkRegistry(
+          () => available() === state && state.account.status === "ok",
+          () => {
+            state.linksChanged = true;
+          }
+        );
+        state.links = installedLinks(links, state.scope);
+      }
     }
     const state = active!;
     const previousAccount = state.account,
@@ -436,7 +456,7 @@ export function connectInstalledServices(
     profile,
     sync: (operation) => {
       const state = available();
-      if (state === undefined) {
+      if (state === undefined || state.scope.localUser !== undefined) {
         return { status: "unavailable" };
       }
       if (operation === 1) {

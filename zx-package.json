@@ -7,6 +7,10 @@
       "source": "embedded.tsx",
       "kind": "library"
     },
+    "legacy": {
+      "source": "legacy.ts",
+      "kind": "library"
+    },
     "links": {
       "source": "links/service.ts",
       "kind": "library"
@@ -29,6 +33,7 @@
     "ziran/records": "latest",
     "ziran/rpc": "latest",
     "ziran/scroll": "latest",
+    "ziran/sqlite": "latest",
     "ziran/statistics": "latest",
     "ziran/storage": "latest",
     "ziran/sync": "latest",

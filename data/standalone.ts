@@ -44,6 +44,8 @@ import { installedLinks } from "../links/installed";
 import type { InstalledLinks } from "../links/installed";
 import { createInstalledRecordService } from "../host/installed-provider";
 import type { InstalledRecordOwner } from "../host/installed-provider";
+import { createLegacyImporter } from "./legacy-import";
+import { localHabitsScope } from "../legacy-contract";
 
 export function startStandalone() {
   const storage = documents("habits"),
@@ -56,6 +58,7 @@ export function startStandalone() {
   let current: (() => boolean) | undefined;
   let installed: InstalledLinks | undefined;
   let recordAccess: InstalledRecordOwner | undefined;
+  let localAccess: InstalledRecordOwner | undefined;
   const pollAccounts = startStandaloneAccounts();
   function stopSync() {
     if (active !== undefined) {
@@ -68,6 +71,7 @@ export function startStandalone() {
     current = undefined;
     installed = undefined;
     recordAccess = undefined;
+    localAccess = undefined;
     setLinkStore({});
     syncStatus.value = "unavailable";
   }
@@ -194,6 +198,7 @@ export function startStandalone() {
         account: () => ({ id: owner, node, name: profile.value.name }),
         records,
         commitResult: store.commitResult,
+        importLegacy: store.importLegacy,
         committed: () => {
           refreshRecords();
           service.request();
@@ -237,11 +242,40 @@ export function startStandalone() {
     return true;
   }
   observeAccounts(select);
-  const installedRecords = createInstalledRecordService(() => {
-    pollAccounts();
-    select(accountOwner.value, accountStatus.value);
-    return current !== undefined && current() ? recordAccess : undefined;
-  });
+  const installedRecords = createInstalledRecordService(
+    () => {
+      pollAccounts();
+      select(accountOwner.value, accountStatus.value);
+      return current !== undefined && current() ? recordAccess : undefined;
+    },
+    (user) => {
+      pollAccounts();
+      select(accountOwner.value, accountStatus.value);
+      if (
+        selected !== "guest" ||
+        accountStatus.value !== "ok" ||
+        accountOwner.value !== ""
+      ) {
+        return undefined;
+      }
+      if (localAccess === undefined || localAccess.scope.localUser !== user) {
+        const identity = localHabitsScope(user);
+        const scoped = accountDocuments(storage, identity);
+        const store = createStore(scoped);
+        localAccess = {
+          scope: { owner: "", node: "", localUser: user },
+          publicKey: "",
+          account: () => ({ id: identity.owner, node: identity.node, name: "" }),
+          records: store,
+          commitResult: store.commitResult,
+          importLegacy: createLegacyImporter(scoped, false),
+          committed: () => {},
+          sync: () => ({ status: "unavailable" })
+        };
+      }
+      return localAccess;
+    }
+  );
   function frame() {
     const accountChanged = pollAccounts();
     const selectionChanged = select(accountOwner.value, accountStatus.value);

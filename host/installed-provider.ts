@@ -3,7 +3,15 @@ import { isObject } from "ziran/json/json";
 import { sha256 } from "ziran/crypto/sha256";
 import { verify } from "ziran/mldsa44/keys";
 import { now } from "ziran/time/time";
-import type { AccountScope } from "ziran/storage/accounts";
+import { byteLength } from "ziran/text/utf8";
+import type { LegacyImportResult } from "../data/legacy-import";
+import {
+  legacyHabitsBatchBytes,
+  legacyHabitsEndpoint,
+  validLegacyBatch,
+  validLegacyUser
+} from "../legacy-contract";
+import type { LegacyHabitsBatch, LegacyHabitsScope } from "../legacy-contract";
 import { endpoints } from "../data/endpoints";
 import type { RecordReceipt, RecordStore } from "../data/contracts";
 import type { Commit } from "../data/records";
@@ -16,13 +24,14 @@ import {
 } from "./installed-protocol";
 
 export interface InstalledRecordOwner {
-  scope: AccountScope;
+  scope: LegacyHabitsScope;
   publicKey: string;
   account: () => HostAccount;
   records: RecordStore;
   commitResult: (id: string, revision: string) => RecordReceipt;
   sync: (operation: number) => SyncRead;
   committed: () => void;
+  importLegacy?: (batch: LegacyHabitsBatch) => LegacyImportResult;
 }
 
 interface CommitResult {
@@ -45,7 +54,8 @@ function encodeReceipt(receipt: RecordReceipt): string {
 
 /** Serve the selected account from Habits' own store and sync session. */
 export function createInstalledRecordService(
-  current: () => InstalledRecordOwner | undefined
+  current: () => InstalledRecordOwner | undefined,
+  local?: (user: string) => InstalledRecordOwner | undefined
 ) {
   let previous: InstalledRecordOwner | undefined;
   let committing: CommitResult | undefined;
@@ -70,8 +80,10 @@ export function createInstalledRecordService(
     return encodeReceipt(write.receipt);
   }
 
-  function activeOwner() {
-    const owner = current();
+  function activeOwner(user: string | undefined) {
+    const owner = user === undefined
+      ? current()
+      : local === undefined ? undefined : local(user);
     if (owner !== previous) {
       previous = owner;
       committing = undefined;
@@ -145,36 +157,72 @@ export function createInstalledRecordService(
       !isObject(envelope) ||
       !isObject(envelope.scope) ||
       typeof envelope.endpoint !== "string" ||
-      typeof envelope.request !== "string" ||
-      typeof envelope.signature !== "string" ||
-      typeof envelope.issued !== "number" ||
-      Math.floor(envelope.issued) !== envelope.issued ||
-      Math.abs(now() - envelope.issued) > requestLifetime
+      typeof envelope.request !== "string"
     ) {
       return invalid;
     }
-    const owner = activeOwner();
+    const endpoint = envelope.endpoint,
+      request = envelope.request,
+      user = envelope.scope.localUser;
+    if (
+      user !== undefined &&
+      (!validLegacyUser(user) || envelope.scope.owner !== "" || envelope.scope.node !== "")
+    ) {
+      return invalid;
+    }
+    const owner = activeOwner(user as string | undefined);
     if (
       owner === undefined ||
       envelope.scope.owner !== owner.scope.owner ||
-      envelope.scope.node !== owner.scope.node
+      envelope.scope.node !== owner.scope.node ||
+      user !== owner.scope.localUser
     ) {
       return unavailable;
     }
-    const endpoint = envelope.endpoint,
-      request = envelope.request;
-    const proof = verify(
-      owner.publicKey,
-      recordsRequestProof(owner.scope, endpoint, request, envelope.issued),
-      envelope.signature
-    );
-    if (!proof.ok || !proof.valid) {
-      return unavailable;
+    if (user === undefined) {
+      if (
+        typeof envelope.signature !== "string" ||
+        typeof envelope.issued !== "number" ||
+        Math.floor(envelope.issued) !== envelope.issued ||
+        Math.abs(now() - envelope.issued) > requestLifetime
+      ) {
+        return invalid;
+      }
+      const proof = verify(
+        owner.publicKey,
+        recordsRequestProof(owner.scope, endpoint, request, envelope.issued),
+        envelope.signature
+      );
+      if (!proof.ok || !proof.valid) {
+        return unavailable;
+      }
+    }
+    if (endpoint === legacyHabitsEndpoint && byteLength(request) > legacyHabitsBatchBytes) {
+      return invalid;
     }
     const parsed = parseJson(request);
     const payload = parsed.value;
     if (!parsed.ok || !isObject(payload)) {
       return invalid;
+    }
+    if (endpoint === legacyHabitsEndpoint) {
+      if (
+        !validLegacyBatch(payload, request) ||
+        (user !== undefined && user !== payload.sourceUser)
+      ) {
+        return invalid;
+      }
+      if (owner.importLegacy === undefined) {
+        return unavailable;
+      }
+      const imported = owner.importLegacy(payload);
+      if (imported.changed) {
+        snapshot = undefined;
+        owner.committed();
+      }
+      return imported.status === "ok"
+        ? encodeReceipt({ status: "ok", revision: payload.id })
+        : JSON.stringify({ status: imported.status });
     }
     if (endpoint === endpoints.account) {
       return JSON.stringify({ status: "ok", data: owner.account() });

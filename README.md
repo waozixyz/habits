@@ -37,6 +37,32 @@ currently expose the same 109 complete catalogs. The 194-language inventory
 remains incomplete: 85 catalogs await translation. Shared modules such as
 `i18n` and `records` are Ziran packages declared in `ziran.toml`.
 
+## Breeze upgrade import
+
+`waozi/habits/legacy` exposes `readBreezeSnapshot(root, name, sourceUser)`.
+Pass the read-only SQLite snapshot and its explicitly selected `users.id`.
+The reader validates that user and returns ordered `{id, sourceUser, records}`
+batches. The snapshot limit is 100,000 Habits rows and 8 MiB of source row
+JSON. Each batch holds up to 256 rows and 240 KiB after encoding the request
+as a JSON string. A row that exceeds the limit fails the read.
+
+Invoke `legacyHabitsEndpoint` over version 1 of `habitsRecordsCapability`
+with the batch JSON as the envelope's `request`. For a signed-in account,
+pass the selected `{owner, node}`, `issued` in Unix seconds, and a signature
+of `recordsRequestProof(scope, endpoint, request, issued)`. For a device-only
+user, pass `{owner: "", node: "", localUser: sourceUser}` while signed out.
+The device-only scope uses the signed Android installed-app transport and
+has its own Habits document without an upload queue. The embedded tab accepts
+the same `localUser` scope.
+
+Send batches in order and retain the source snapshot until all return `ok`.
+Retry an identical batch after `pending` or a conditional-write `conflict`,
+with a fresh signature for account requests. `unavailable` means the selected
+scope or provider is unavailable. `invalid` means the request cannot be
+applied. An `ok` receipt includes the batch ID as `data.revision`. The receipt
+and imported rows become durable together. Existing IDs, including deleted
+rows, always win over a snapshot copy.
+
 ## Parity required before benchmarking
 
 The current port is incomplete. A working overview is not full app parity.

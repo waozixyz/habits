@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Import original Habits history from Breeze Android upgrade snapshots through
+  scoped, retryable writes that preserve existing destination rows.
+
 - Import a user-selected legacy Breeze export ZIP in the profile, read-only
   and idempotently, keeping every existing habit, day, entry, change, reward,
   coin balance and setting.

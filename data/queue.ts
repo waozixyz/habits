@@ -3,6 +3,7 @@ import type { Outbox, Write } from "ziran/sync/outbox";
 import { indexRows, rowId } from "./merge";
 import { collections, groups } from "./sync/collections";
 import type { Records } from "./records";
+import type { QueuedWrite } from "./sync/uploads";
 import { validBorrowSetting } from "./sync/settings";
 
 // Queue local v1 rows. Conversion to the original encrypted exchange format is
@@ -10,7 +11,8 @@ import { validBorrowSetting } from "./sync/settings";
 export function queueChanges(
   before: Outbox,
   records: Records,
-  changes: Records
+  changes: Records,
+  queuedAt?: number
 ): Outbox | undefined {
   const writes: Write[] = [];
   for (let i = 0; i < collections.length; i++) {
@@ -37,5 +39,14 @@ export function queueChanges(
       });
     }
   }
-  return enqueue(before, writes);
+  const queued = enqueue(before, writes);
+  if (queued !== undefined && queuedAt !== undefined) {
+    for (let i = 0; i < queued.writes.length; i++) {
+      const write = queued.writes[i] as QueuedWrite;
+      if (write.sequence >= before.next) {
+        write.queued_at = queuedAt;
+      }
+    }
+  }
+  return queued;
 }

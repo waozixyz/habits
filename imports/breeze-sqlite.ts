@@ -1,0 +1,180 @@
+import { parseJson } from "ziran";
+import { byteLength } from "ziran/text/utf8";
+import { isObject } from "ziran/json/json";
+import type { Database, SqlRow } from "ziran/sqlite/sqlite";
+import { readSqliteRecords } from "../data/migrate-account";
+import { indexRows, recordGroups } from "../data/merge";
+import type { Records } from "../data/records";
+
+const rowLimit = 100000;
+const textLimit = 8 * 1024 * 1024;
+
+export function requireBreezeTable(database: Database, name: string) {
+  const rows = database.query(
+    "SELECT sql FROM sqlite_master WHERE type='table' AND name=? AND upper(sql) NOT LIKE 'CREATE VIRTUAL TABLE%'",
+    [name]
+  );
+  if (rows.length !== 1 || typeof rows[0].sql !== "string") {
+    throw "breeze.schema";
+  }
+}
+
+function jsonArray(text: unknown) {
+  if (typeof text !== "string") {
+    throw "breeze.records";
+  }
+  if (text === "") {
+    return [];
+  }
+  const value = parseJson(text);
+  if (!value.ok || !Array.isArray(value.value)) {
+    throw "breeze.records";
+  }
+  return value.value;
+}
+
+function contains(values: string[], value: unknown): boolean {
+  for (let i = 0; i < values.length; i++) {
+    if (values[i] === value) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function checkChoices(rows: SqlRow[], field: string, questions: boolean) {
+  const answers = ["text", "number", "time", "yes_no"];
+  const goals = [
+    "",
+    "at_least",
+    "at_most",
+    "between",
+    "yes",
+    "no",
+    "above_average",
+    "below_average"
+  ];
+  for (let i = 0; i < rows.length; i++) {
+    const choices = jsonArray(rows[i][field]);
+    for (let j = 0; j < choices.length; j++) {
+      const choice = choices[j];
+      if (
+        !isObject(choice) ||
+        typeof choice.id !== "number" ||
+        !contains(answers, choice.type) ||
+        (questions &&
+          (typeof choice.text !== "string" ||
+            !contains(goals, choice.goal) ||
+            typeof choice.low !== "number" ||
+            typeof choice.high !== "number")) ||
+        (!questions &&
+          (typeof choice.question !== "string" || typeof choice.value !== "string"))
+      ) {
+        throw "breeze.records";
+      }
+    }
+  }
+}
+
+export function readBreezeDatabase(database: Database, owner: string): Records {
+  database.exec("PRAGMA trusted_schema=OFF; PRAGMA query_only=ON");
+  const integrity = database.query("PRAGMA quick_check", []);
+  if (integrity.length !== 1 || integrity[0].quick_check !== "ok") {
+    throw "breeze.integrity";
+  }
+  const tables = [
+    "habits",
+    "habit_days",
+    "habit_entries",
+    "habit_changes",
+    "habit_rewards",
+    "habit_coins",
+    "settings"
+  ];
+  for (let i = 0; i < tables.length; i++) {
+    requireBreezeTable(database, tables[i]);
+  }
+  const groups: Record<string, unknown> = {};
+  let count = 0;
+  let bytes = 0;
+  for (let i = 0; i < recordGroups.length; i++) {
+    const group = recordGroups[i];
+    const table = tables[i];
+    let sql = "SELECT * FROM " + table + " WHERE user_id=?";
+    let order = " ORDER BY id";
+    if (group === "days") {
+      sql =
+        "SELECT d.* FROM habit_days d JOIN habits h ON h.id=d.habit_id WHERE h.user_id=?";
+      order = " ORDER BY d.habit_id,d.local_date";
+    } else if (group === "settings") {
+      order = " ORDER BY key";
+      sql +=
+        " AND (key IN ('habit_shop_borrow_limit','habits_name_width'," +
+        "'habit_stats_trend_selection','habits_guide_seen') OR key GLOB 'habit_stats_series.?*')";
+    }
+    const rows = database.query(sql + order + " LIMIT " + (rowLimit - count + 1), [owner]);
+    count += rows.length;
+    if (count > rowLimit) {
+      throw "breeze.limit";
+    }
+    for (let j = 0; j < rows.length; j++) {
+      const row: SqlRow = {};
+      const fields = Object.keys(rows[j]);
+      for (let k = 0; k < fields.length; k++) {
+        const field = fields[k];
+        if (field !== "user_id") {
+          row[field] = rows[j][field];
+        }
+      }
+      rows[j] = row;
+    }
+    bytes += byteLength(JSON.stringify(rows));
+    if (bytes > textLimit) {
+      throw "breeze.limit";
+    }
+    if (group === "habits") {
+      checkChoices(rows, "questions", true);
+    } else if (group === "entries") {
+      checkChoices(rows, "answers", false);
+    }
+    if (Object.keys(indexRows(rows, group)).length !== rows.length) {
+      throw "breeze.records";
+    }
+    groups[group] = rows;
+  }
+  const records = readSqliteRecords(groups);
+  if (records === undefined) {
+    throw "breeze.records";
+  }
+  for (let i = 0; i < records.habits.length; i++) {
+    const habit = records.habits[i];
+    const text = String(habit.schedule_text);
+    let rules = 0;
+    let content = false;
+    for (let j = 0; j <= text.length; j++) {
+      if (j === text.length || text.charCodeAt(j) === 10) {
+        if (content) {
+          rules++;
+        }
+        content = false;
+      } else if (text.charCodeAt(j) > 32) {
+        content = true;
+      }
+    }
+    if (rules !== habit.schedules.length) {
+      throw "breeze.records";
+    }
+  }
+  const habits = indexRows(records.habits, "habits");
+  for (let i = 0; i < records.entries.length; i++) {
+    if (habits["$" + records.entries[i].habit_id] === undefined) {
+      throw "breeze.records";
+    }
+  }
+  for (let i = 0; i < records.changes.length; i++) {
+    if (habits["$" + records.changes[i].habit_id] === undefined) {
+      throw "breeze.records";
+    }
+  }
+  return records;
+}

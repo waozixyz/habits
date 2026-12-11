@@ -127,5 +127,18 @@ export function createStore(
     }
     return attempt(change, revision, current(), false)!;
   }
-  return { read, commit };
+  function commitResult(id: string, revision: string): RecordReceipt {
+    const before = load(storage, valid);
+    if (before.status !== "ok") {
+      return { status: before.status, revision: "" };
+    }
+    const saved = before.document.receipts[id];
+    if (saved === undefined) {
+      return { status: "missing", revision: "" };
+    }
+    return saved === revision
+      ? { status: "ok", revision }
+      : { status: "conflict", revision: "" };
+  }
+  return { read, commit, commitResult };
 }

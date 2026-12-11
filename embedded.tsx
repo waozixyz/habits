@@ -9,7 +9,8 @@ import { linkWriteStatus } from "./links/client";
 import { connectInstalledServices } from "./host/installed-client";
 import type { InstalledHabitsScope } from "./host/installed-client";
 import { setLocale } from "./state";
-import type { AccountScope } from "ziran/storage/accounts";
+import { localHabitsScope } from "./legacy-contract";
+import type { LegacyHabitsScope } from "./legacy-contract";
 import { languageCodes } from "ziran/i18n/languages";
 import { filled } from "ziran/text/format";
 import { account, accountStatus, hosted, ownsHost } from "./host/client";
@@ -24,8 +25,8 @@ export type { InstalledHabitsScope } from "./host/installed-client";
 export const HabitsArchiveIcon = ArchiveIcon;
 
 export interface HabitsArchiveAction {
-  /** Available only for this session's current readable account and node. */
-  scope: () => AccountScope | undefined;
+  /** Available only for this session's current readable record scope. */
+  scope: () => LegacyHabitsScope | undefined;
   label: (localeCode: string) => string;
   /** Rechecks availability; the host selects Habits only when this returns true. */
   open: () => boolean;
@@ -61,13 +62,16 @@ export function createHabitsTab(
 ): HabitsTabSession {
   const installed = connectInstalledServices(selected, profile);
   let connected = false;
-  function scope(): AccountScope | undefined {
+  function scope(): LegacyHabitsScope | undefined {
     const owner = recordOwner.value;
     if (!connected || profile === undefined || !ownsHost(installed.host)) {
       return undefined;
     }
     const current = selected(),
       active = account.value;
+    const expected = current === undefined || current.localUser === undefined
+      ? current
+      : localHabitsScope(current.localUser);
     if (
       current === undefined ||
       !hosted.value ||
@@ -75,12 +79,13 @@ export function createHabitsTab(
       owner !== recordOwner.value ||
       accountStatus.value !== "ok" ||
       readStatus.value !== "ok" ||
-      active.id !== current.owner ||
-      active.node !== current.node
+      expected === undefined ||
+      active.id !== expected.owner ||
+      active.node !== expected.node
     ) {
       return undefined;
     }
-    return { owner: current.owner, node: current.node };
+    return { owner: current.owner, node: current.node, localUser: current.localUser };
   }
   return {
     archive: {
@@ -106,7 +111,8 @@ export function createHabitsTab(
           after === undefined ||
           owner !== recordOwner.value ||
           before.owner !== after.owner ||
-          before.node !== after.node
+          before.node !== after.node ||
+          before.localUser !== after.localUser
         ) {
           return false;
         }
