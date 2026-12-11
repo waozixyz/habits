@@ -9,10 +9,14 @@ import { linkWriteStatus } from "./links/client";
 import { connectInstalledServices } from "./host/installed-client";
 import type { InstalledHabitsScope } from "./host/installed-client";
 import { createModuleProvider } from "./host/module";
-import type { HabitsImportReceipt, HabitsModuleOptions, HabitsModuleScope } from "./host/module";
+import type {
+  HabitsImportReceipt,
+  HabitsModuleOptions,
+  HabitsModuleScope
+} from "./host/module";
 import { setLocale } from "./state";
-import { localHabitsScope } from "./legacy-contract";
-import type { LegacyHabitsBatch, LegacyHabitsScope } from "./legacy-contract";
+import { localHabitsScope } from "./imports/breeze-contract";
+import type { LegacyHabitsBatch, LegacyHabitsScope } from "./imports/breeze-contract";
 import { languageCodes } from "ziran/i18n/languages";
 import { filled } from "ziran/text/format";
 import { account, accountStatus, hosted, ownsHost } from "./host/client";
@@ -25,7 +29,11 @@ import { t } from "./locale";
 
 export type HabitsHost = Host;
 export type { InstalledHabitsScope } from "./host/installed-client";
-export type { HabitsImportReceipt, HabitsModuleOptions, HabitsModuleScope } from "./host/module";
+export type {
+  HabitsImportReceipt,
+  HabitsModuleOptions,
+  HabitsModuleScope
+} from "./host/module";
 export const HabitsArchiveIcon = ArchiveIcon;
 
 export interface HabitsArchiveAction {
@@ -43,7 +51,10 @@ export interface HabitsTabSession {
 }
 
 export interface HabitsModuleSession extends HabitsTabSession {
-  importBatch: (scope: LegacyHabitsScope, batch: LegacyHabitsBatch) => HabitsImportReceipt;
+  importBatch: (
+    scope: LegacyHabitsScope,
+    batch: LegacyHabitsBatch
+  ) => HabitsImportReceipt;
   linksChanged: () => void;
 }
 
@@ -70,7 +81,11 @@ export function createHabitsTab(
   profile?: ProfileHost
 ): HabitsTabSession {
   const installed = connectInstalledServices(selected, profile);
-  return createTabSession(installed, () => profile === undefined ? undefined : selected(), false);
+  return createTabSession(
+    installed,
+    () => (profile === undefined ? undefined : selected()),
+    false
+  );
 }
 
 export function createHabitsModule(
@@ -106,9 +121,10 @@ function createTabSession(
     }
     const current = selected(),
       active = account.value;
-    const expected = current === undefined || current.localUser === undefined
-      ? current
-      : localHabitsScope(current.localUser);
+    const expected =
+      current === undefined || current.localUser === undefined
+        ? current
+        : localHabitsScope(current.localUser);
     if (
       current === undefined ||
       !hosted.value ||
@@ -119,9 +135,12 @@ function createTabSession(
     ) {
       return undefined;
     }
-    const identity = expected.owner === "" && expected.node === "" && guest
-      ? accountStatus.value === "missing"
-      : accountStatus.value === "ok" && active.id === expected.owner && active.node === expected.node;
+    const identity =
+      expected.owner === "" && expected.node === "" && guest
+        ? accountStatus.value === "missing"
+        : accountStatus.value === "ok" &&
+          active.id === expected.owner &&
+          active.node === expected.node;
     if (!identity) {
       return undefined;
     }

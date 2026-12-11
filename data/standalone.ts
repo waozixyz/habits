@@ -45,7 +45,7 @@ import type { InstalledLinks } from "../links/installed";
 import { createInstalledRecordService } from "../host/installed-provider";
 import type { InstalledRecordOwner } from "../host/installed-provider";
 import { createLegacyImporter } from "./legacy-import";
-import { localHabitsScope } from "../legacy-contract";
+import { localHabitsScope } from "../imports/breeze-contract";
 
 export function startStandalone() {
   const storage = documents("habits"),

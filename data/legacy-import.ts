@@ -1,7 +1,7 @@
 import { copyObject, isObject } from "ziran/json/json";
 import type { DocumentStorage, DocumentWrite } from "ziran/storage/documents";
 import { breezeImportRows } from "../imports/breeze-rows";
-import type { LegacyHabitsBatch } from "../legacy-contract";
+import type { LegacyHabitsBatch } from "../imports/breeze-contract";
 import { documentName, load } from "./document";
 import type { Document } from "./document";
 import { mergeRecords } from "./merge";
@@ -31,7 +31,10 @@ export function createLegacyImporter(storage: DocumentStorage, account: boolean)
       } else if (held.write.failed() || held.write.conflict()) {
         pending = undefined;
         if (held.id === batch.id) {
-          return { status: held.write.failed() ? "failed" : "conflict", changed: false };
+          return {
+            status: held.write.failed() ? "failed" : "conflict",
+            changed: false
+          };
         }
       } else {
         return { status: "pending", changed: false };
@@ -57,9 +60,10 @@ export function createLegacyImporter(storage: DocumentStorage, account: boolean)
     saved[batch.id] = true;
     next.breezeImportReceipts = saved;
     if (rows !== undefined || before.expected.missing) {
-      const records = rows === undefined
-        ? before.records
-        : orderRecords(mergeRecords(before.records, rows, batch.id));
+      const records =
+        rows === undefined
+          ? before.records
+          : orderRecords(mergeRecords(before.records, rows, batch.id));
       next.records = JSON.stringify(records);
       if (account && batch.syncEnabled !== false && rows !== undefined) {
         const previous = outbox(before.document);
@@ -74,7 +78,8 @@ export function createLegacyImporter(storage: DocumentStorage, account: boolean)
           const write = queued.writes[i];
           if (
             write.sequence >= previous.next &&
-            encodeUpload(write, peers[copyKey(write.collection, write.id)] ?? "") === undefined
+            encodeUpload(write, peers[copyKey(write.collection, write.id)] ?? "") ===
+              undefined
           ) {
             return { status: "invalid", changed: false };
           }

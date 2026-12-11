@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Group Breeze snapshot migration and its batch contract under `imports/`,
+  preserving the public `waozi/habits/legacy` package entry.
+
 - Embed Habits with its normal records, screens and account sync inside the
   host app, including direct import of Breeze Android upgrade history.
 - Import original Habits history from Breeze Android upgrade snapshots through

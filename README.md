@@ -39,6 +39,10 @@ remains incomplete: 85 catalogs await translation. Shared modules such as
 
 ## Breeze upgrade import
 
+Breeze migration code lives in `imports/`: `breeze-snapshot.ts` reads database
+snapshots and `breeze-contract.ts` defines import batches and validation. The
+public `waozi/habits/legacy` package entry resolves to that snapshot reader.
+
 Use `createHabitsModule(selected, options)` from `waozi/habits/embedded` to
 bundle Habits into another app. Pass the returned session to the Habits `App`
 and poll `session.frame(time)` while displaying its Archive action elsewhere.

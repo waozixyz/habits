@@ -4,9 +4,9 @@ import { isObject } from "ziran/json/json";
 import { validId } from "ziran/mesh/inbe-cursor";
 import type { AccountScope } from "ziran/storage/accounts";
 import { byteLength } from "ziran/text/utf8";
-import { indexRows, recordGroups } from "./data/merge";
-import type { Records } from "./data/records";
-import { validate } from "./data/wire";
+import { indexRows, recordGroups } from "../data/merge";
+import type { Records } from "../data/records";
+import { validate } from "../data/wire";
 
 export const legacyHabitsEndpoint = "habits.v1.records.import-legacy";
 export const legacyHabitsBatchRows = 256;
@@ -37,7 +37,10 @@ export function legacyBatchId(sourceUser: string, records: Records): string {
   return sha256(JSON.stringify([sourceUser, records]));
 }
 
-export function validLegacyBatch(value: unknown, request: string): value is LegacyHabitsBatch {
+export function validLegacyBatch(
+  value: unknown,
+  request: string
+): value is LegacyHabitsBatch {
   if (
     !isObject(value) ||
     typeof value.id !== "string" ||
@@ -59,7 +62,11 @@ export function validLegacyBatch(value: unknown, request: string): value is Lega
     }
     count += rows.length;
   }
-  if (count === 0 || count > legacyHabitsBatchRows || !validate(value.records, "rows")) {
+  if (
+    count === 0 ||
+    count > legacyHabitsBatchRows ||
+    !validate(value.records, "rows")
+  ) {
     return false;
   }
   for (let i = 0; i < recordGroups.length; i++) {

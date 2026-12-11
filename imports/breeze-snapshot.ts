@@ -1,23 +1,23 @@
 import { openReadOnly } from "ziran/sqlite/sqlite";
 import { byteLength } from "ziran/text/utf8";
-import { recordGroups } from "./data/merge";
-import type { Records } from "./data/records";
-import { emptyRecords } from "./data/wire";
-import { readBreezeDatabase, requireBreezeTable } from "./imports/breeze-sqlite";
+import { recordGroups } from "../data/merge";
+import type { Records } from "../data/records";
+import { emptyRecords } from "../data/wire";
+import { readBreezeDatabase, requireBreezeTable } from "./breeze-sqlite";
 import {
   legacyBatchId,
   legacyHabitsBatchBytes as batchBytes,
   legacyHabitsBatchRows as batchRows,
   legacyHabitsEndpoint as endpoint,
   validLegacyUser
-} from "./legacy-contract";
-import type { LegacyHabitsBatch } from "./legacy-contract";
+} from "./breeze-contract";
+import type { LegacyHabitsBatch } from "./breeze-contract";
 
 import {
   habitsRecordsCapability as capability,
   habitsRecordsVersion as version,
   recordsRequestProof as proof
-} from "./host/installed-protocol";
+} from "../host/installed-protocol";
 
 export const legacyHabitsBatchBytes = batchBytes;
 export const legacyHabitsBatchRows = batchRows;
@@ -25,7 +25,7 @@ export const legacyHabitsEndpoint = endpoint;
 export const habitsRecordsCapability = capability;
 export const habitsRecordsVersion = version;
 export const recordsRequestProof = proof;
-export type { LegacyHabitsBatch, LegacyHabitsScope } from "./legacy-contract";
+export type { LegacyHabitsBatch, LegacyHabitsScope } from "./breeze-contract";
 
 function batchRecords(): Records {
   const records = emptyRecords("");
@@ -52,7 +52,9 @@ export function readBreezeSnapshot(
     }
     database.exec("PRAGMA trusted_schema=OFF; PRAGMA query_only=ON");
     requireBreezeTable(database, "users");
-    const users = database.query("SELECT id FROM users WHERE id=? LIMIT 2", [sourceUser]);
+    const users = database.query("SELECT id FROM users WHERE id=? LIMIT 2", [
+      sourceUser
+    ]);
     if (users.length !== 1 || users[0].id !== sourceUser) {
       throw "breeze.user";
     }
@@ -65,7 +67,12 @@ export function readBreezeSnapshot(
   let batch = batchRecords();
   // An ASCII hex ID always has the same escaped size as the empty placeholder.
   const upload = syncEnabled === false ? false : undefined;
-  const emptyRequest = JSON.stringify({ id: "", sourceUser, syncEnabled: upload, records: batch });
+  const emptyRequest = JSON.stringify({
+    id: "",
+    sourceUser,
+    syncEnabled: upload,
+    records: batch
+  });
   const overhead = 64 + byteLength(JSON.stringify(emptyRequest));
   let bytes = overhead;
   let count = 0;

@@ -1,9 +1,10 @@
+import { print } from "ziran";
 import { open } from "ziran/sqlite/sqlite";
 import type { Database } from "ziran/sqlite/sqlite";
 import { documents } from "ziran/storage/documents";
 import { createAccountStore } from "../data/account";
 import { readBreezeDatabase } from "../imports/breeze-sqlite";
-import { legacyBatchId, validLegacyBatch } from "../legacy-contract";
+import { legacyBatchId, validLegacyBatch } from "../imports/breeze-contract";
 
 function check(ok: boolean, message: string) {
   if (!ok) {
@@ -45,7 +46,10 @@ try {
   `);
   const sourceUser = "selected-user";
   const records = readBreezeDatabase(database, sourceUser);
-  check(records.habits.length === 0 && records.changes.length === 4, "scoped pruned-habit history");
+  check(
+    records.habits.length === 0 && records.changes.length === 4,
+    "scoped pruned-habit history"
+  );
   check(records.changes[0].source_note === "keep", "unknown audit field retained");
   check(rejected(database, "bad-change"), "empty audit reference must remain invalid");
   check(rejected(database, "bad-entry"), "orphan entry must remain invalid");
@@ -64,8 +68,14 @@ try {
 
   const reopened = createAccountStore(storage, scope);
   const saved = reopened.read();
-  check(saved.status === "ok" && saved.records.habits.length === 0, "no fabricated habit");
-  check(JSON.stringify(saved.records.changes) === JSON.stringify(records.changes), "original audit rows reopened");
+  check(
+    saved.status === "ok" && saved.records.habits.length === 0,
+    "no fabricated habit"
+  );
+  check(
+    JSON.stringify(saved.records.changes) === JSON.stringify(records.changes),
+    "original audit rows reopened"
+  );
   check(reopened.uploads(4).writes.length === 4, "audit changes queued for sync");
   const retry = reopened.importLegacy(batch);
   check(retry.status === "ok" && !retry.changed, "durable batch retry");

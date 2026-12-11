@@ -8,7 +8,7 @@
       "kind": "library"
     },
     "legacy": {
-      "source": "legacy.ts",
+      "source": "imports/breeze-snapshot.ts",
       "kind": "library"
     },
     "links": {

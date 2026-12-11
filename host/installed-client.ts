@@ -5,8 +5,8 @@ import { isObject } from "ziran/json/json";
 import { sha256 } from "ziran/crypto/sha256";
 import { reply } from "ziran/rpc/reply";
 import { now } from "ziran/time/time";
-import { localHabitsScope, validLegacyUser } from "../legacy-contract";
-import type { LegacyHabitsScope } from "../legacy-contract";
+import { localHabitsScope, validLegacyUser } from "../imports/breeze-contract";
+import type { LegacyHabitsScope } from "../imports/breeze-contract";
 import type { DocumentWrite } from "ziran/storage/documents";
 import type { RecordRead, RecordReceipt } from "../data/contracts";
 import type { Commit } from "../data/records";
@@ -90,15 +90,27 @@ export function connectInstalledServices(
     } else {
       const issued = Math.floor(now());
       const sign = signer.sign;
-      const signature = sign === undefined
-        ? undefined
-        : sign(recordsRequestProof(scope, endpoint, payload, issued));
+      const signature =
+        sign === undefined
+          ? undefined
+          : sign(recordsRequestProof(scope, endpoint, payload, issued));
       if (signature === undefined) {
         return undefined;
       }
-      envelope = JSON.stringify({ scope, endpoint, request: payload, issued, signature });
+      envelope = JSON.stringify({
+        scope,
+        endpoint,
+        request: payload,
+        issued,
+        signature
+      });
     }
-    return invokeInstalledContract(app, habitsRecordsCapability, habitsRecordsVersion, envelope);
+    return invokeInstalledContract(
+      app,
+      habitsRecordsCapability,
+      habitsRecordsVersion,
+      envelope
+    );
   }
 
   function installation(): InstalledApi | undefined {
@@ -174,9 +186,10 @@ export function connectInstalledServices(
   function applyAccount(state: Access, text: string | undefined) {
     const account = decodeAccount(text);
     const identity = account.account;
-    const expected = state.scope.localUser === undefined
-      ? state.scope
-      : localHabitsScope(state.scope.localUser);
+    const expected =
+      state.scope.localUser === undefined
+        ? state.scope
+        : localHabitsScope(state.scope.localUser);
     const next: AccountRead =
       account.status === "ok" &&
       identity !== undefined &&
@@ -234,7 +247,9 @@ export function connectInstalledServices(
       selection === undefined ||
       (selection.localUser === undefined
         ? !selection.owner || !selection.node || selection.sign === undefined
-        : selection.owner !== "" || selection.node !== "" || !validLegacyUser(selection.localUser))
+        : selection.owner !== "" ||
+          selection.node !== "" ||
+          !validLegacyUser(selection.localUser))
     ) {
       release(previous);
       active = undefined;
@@ -243,7 +258,11 @@ export function connectInstalledServices(
     if (previous === undefined || !matches(previous.scope, selection)) {
       release(previous);
       const state: Access = {
-        scope: { owner: selection.owner, node: selection.node, localUser: selection.localUser },
+        scope: {
+          owner: selection.owner,
+          node: selection.node,
+          localUser: selection.localUser
+        },
         app: undefined,
         account: { status: "unavailable" },
         records: { status: "unavailable", records: emptyRecords("") },

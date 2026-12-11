@@ -12,8 +12,12 @@ import type { LegacyImportResult } from "../data/legacy-import";
 import { createStore } from "../data/store";
 import { collectionIndex, collections } from "../data/sync/collections";
 import { emptyRecords } from "../data/wire";
-import { localHabitsScope, validLegacyBatch, validLegacyUser } from "../legacy-contract";
-import type { LegacyHabitsBatch, LegacyHabitsScope } from "../legacy-contract";
+import {
+  localHabitsScope,
+  validLegacyBatch,
+  validLegacyUser
+} from "../imports/breeze-contract";
+import type { LegacyHabitsBatch, LegacyHabitsScope } from "../imports/breeze-contract";
 import type { LinkStore } from "../links/contracts";
 import type { HabitsHost, ProfileHost, SyncRead } from "./contracts";
 
@@ -45,21 +49,35 @@ interface ActiveScope {
 }
 
 function sameScope(left: LegacyHabitsScope, right: LegacyHabitsScope): boolean {
-  return left.owner === right.owner && left.node === right.node && left.localUser === right.localUser;
+  return (
+    left.owner === right.owner &&
+    left.node === right.node &&
+    left.localUser === right.localUser
+  );
 }
 
 function validScope(scope: HabitsModuleScope): boolean {
   if (scope.owner === "") {
-    return scope.node === "" && !scope.syncEnabled &&
-      (scope.localUser === undefined || validLegacyUser(scope.localUser));
+    return (
+      scope.node === "" &&
+      !scope.syncEnabled &&
+      (scope.localUser === undefined || validLegacyUser(scope.localUser))
+    );
   }
-  return scope.node !== "" && scope.localUser === undefined &&
-    (!scope.syncEnabled || (scope.keys !== undefined && scope.keys.accountId === scope.owner));
+  return (
+    scope.node !== "" &&
+    scope.localUser === undefined &&
+    (!scope.syncEnabled ||
+      (scope.keys !== undefined && scope.keys.accountId === scope.owner))
+  );
 }
 
 function sameSelection(left: HabitsModuleScope, right: HabitsModuleScope): boolean {
-  return sameScope(left, right) && left.syncEnabled === right.syncEnabled &&
-    (!left.syncEnabled || left.keys?.publicKey === right.keys?.publicKey);
+  return (
+    sameScope(left, right) &&
+    left.syncEnabled === right.syncEnabled &&
+    (!left.syncEnabled || left.keys?.publicKey === right.keys?.publicKey)
+  );
 }
 
 /** Open the ordinary Habits stores in the embedding application's sandbox. */
@@ -74,9 +92,15 @@ export function createModuleProvider(
   let previousStatus: Status = "unavailable";
 
   function available(): ActiveScope | undefined {
-    const held = active, next = selected();
-    return held !== undefined && next !== undefined && sameSelection(held.selection, next) &&
-      held.selection.current() && next.current() ? held : undefined;
+    const held = active,
+      next = selected();
+    return held !== undefined &&
+      next !== undefined &&
+      sameSelection(held.selection, next) &&
+      held.selection.current() &&
+      next.current()
+      ? held
+      : undefined;
   }
 
   function visible(): ActiveScope | undefined {
@@ -87,11 +111,22 @@ export function createModuleProvider(
   function open(selection: HabitsModuleScope): ActiveScope {
     const localUser = selection.localUser;
     if (selection.owner === "") {
-      const scoped = localUser === undefined ? storage : accountDocuments(storage, localHabitsScope(localUser));
-      return { selection, records: createStore(scoped), importLegacy: createLegacyImporter(scoped, false) };
+      const scoped =
+        localUser === undefined
+          ? storage
+          : accountDocuments(storage, localHabitsScope(localUser));
+      return {
+        selection,
+        records: createStore(scoped),
+        importLegacy: createLegacyImporter(scoped, false)
+      };
     }
     const store = createAccountStore(storage, selection, selection.syncEnabled);
-    const state: ActiveScope = { selection, records: store, importLegacy: store.importLegacy };
+    const state: ActiveScope = {
+      selection,
+      records: store,
+      importLegacy: store.importLegacy
+    };
     const keys = selection.keys;
     if (selection.syncEnabled && keys !== undefined) {
       let failed = false;
@@ -122,9 +157,13 @@ export function createModuleProvider(
         const outbox = store.uploads(1);
         return {
           status: outbox.status,
-          data: outbox.status === "ok"
-            ? { pending: outbox.writes.length > 0, revision: store.read().records.revision }
-            : undefined
+          data:
+            outbox.status === "ok"
+              ? {
+                  pending: outbox.writes.length > 0,
+                  revision: store.read().records.revision
+                }
+              : undefined
         };
       };
     }
@@ -133,11 +172,16 @@ export function createModuleProvider(
 
   function reconcile(): Status {
     const selection = selected();
-    const status: Status = selection === undefined || !selection.current()
-      ? "unavailable"
-      : !validScope(selection) ? "invalid"
-      : storage.failed() ? "failed"
-      : storage.ready() ? "ok" : "unavailable";
+    const status: Status =
+      selection === undefined || !selection.current()
+        ? "unavailable"
+        : !validScope(selection)
+          ? "invalid"
+          : storage.failed()
+            ? "failed"
+            : storage.ready()
+              ? "ok"
+              : "unavailable";
     if (status !== previousStatus) {
       previousStatus = status;
       changed = true;
@@ -165,17 +209,21 @@ export function createModuleProvider(
   const links = options.links;
   const linkStore: LinkStore = {};
   if (links !== undefined) {
-    const read = links.read, edit = links.edit, open = links.open;
+    const read = links.read,
+      edit = links.edit,
+      open = links.open;
     if (read !== undefined) {
-      linkStore.read = () => visible() === undefined ? { status: "unavailable" } : read();
+      linkStore.read = () =>
+        visible() === undefined ? { status: "unavailable" } : read();
     }
     if (edit !== undefined) {
-      linkStore.edit = (change) => visible() === undefined
-        ? { status: "unavailable", revision: "" }
-        : edit(change);
+      linkStore.edit = (change) =>
+        visible() === undefined
+          ? { status: "unavailable", revision: "" }
+          : edit(change);
     }
     if (open !== undefined) {
-      linkStore.open = (link) => visible() === undefined ? "unavailable" : open(link);
+      linkStore.open = (link) => (visible() === undefined ? "unavailable" : open(link));
     }
   }
   const host: HabitsHost = {
@@ -186,12 +234,16 @@ export function createModuleProvider(
       if (held === undefined) {
         return { status: previousStatus === "ok" ? "unavailable" : previousStatus };
       }
-      const selection = held.selection, localUser = selection.localUser;
+      const selection = held.selection,
+        localUser = selection.localUser;
       if (selection.owner === "" && localUser === undefined) {
         return { status: "missing" };
       }
       const scope = localUser === undefined ? selection : localHabitsScope(localUser);
-      return { status: "ok", account: { id: scope.owner, node: scope.node, name: selection.name ?? "" } };
+      return {
+        status: "ok",
+        account: { id: scope.owner, node: scope.node, name: selection.name ?? "" }
+      };
     },
     records: {
       read: () => {
@@ -202,7 +254,9 @@ export function createModuleProvider(
       },
       commit: (commit) => {
         const held = visible();
-        return held === undefined ? { status: "unavailable", revision: "" } : held.records.commit(commit);
+        return held === undefined
+          ? { status: "unavailable", revision: "" }
+          : held.records.commit(commit);
       }
     },
     sync: (operation) => {
@@ -212,7 +266,10 @@ export function createModuleProvider(
     }
   };
 
-  function importBatch(scope: LegacyHabitsScope, batch: LegacyHabitsBatch): HabitsImportReceipt {
+  function importBatch(
+    scope: LegacyHabitsScope,
+    batch: LegacyHabitsBatch
+  ): HabitsImportReceipt {
     const status = reconcile();
     if (status !== "ok") {
       return { status } as HabitsImportReceipt;
@@ -222,13 +279,16 @@ export function createModuleProvider(
       return { status: "unavailable" };
     }
     if (
-      (scope.owner === "" && (scope.localUser === undefined || scope.localUser !== batch.sourceUser)) ||
+      (scope.owner === "" &&
+        (scope.localUser === undefined || scope.localUser !== batch.sourceUser)) ||
       !validLegacyBatch(batch, JSON.stringify(batch))
     ) {
       return { status: "invalid" };
     }
     const upload = held.selection.syncEnabled && batch.syncEnabled !== false;
-    const imported = held.importLegacy(upload ? batch : { ...batch, syncEnabled: false });
+    const imported = held.importLegacy(
+      upload ? batch : { ...batch, syncEnabled: false }
+    );
     if (imported.changed) {
       changed = true;
       if (upload && held.service !== undefined) {
@@ -237,7 +297,7 @@ export function createModuleProvider(
     }
     return imported.status === "ok"
       ? { status: "ok", revision: batch.id }
-      : { status: imported.status } as HabitsImportReceipt;
+      : ({ status: imported.status } as HabitsImportReceipt);
   }
 
   return {
@@ -247,7 +307,9 @@ export function createModuleProvider(
       return held === undefined ? undefined : held.selection;
     },
     importBatch,
-    linksChanged: () => { changed = true; },
+    linksChanged: () => {
+      changed = true;
+    },
     frame: (_time: number) => {
       reconcile();
       presented = active;

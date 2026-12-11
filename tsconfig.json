@@ -4,6 +4,7 @@
     "jsx": "preserve", "strict": true, "noEmit": true, "skipLibCheck": false,
     "lib": ["ES2022"], "types": [],
     "paths": {
+      "waozi/entity/profile": ["../entity/profile/api.ts"],
       "ziran/scroll/index": ["../../../modules/scroll/index.ts"],
       "ziran/ui/drag": ["../../../modules/ui/drag.ts"],
       "ziran/ui/press": ["../../../modules/ui/press.ts"],

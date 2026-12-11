@@ -10,8 +10,8 @@ import {
   legacyHabitsEndpoint,
   validLegacyBatch,
   validLegacyUser
-} from "../legacy-contract";
-import type { LegacyHabitsBatch, LegacyHabitsScope } from "../legacy-contract";
+} from "../imports/breeze-contract";
+import type { LegacyHabitsBatch, LegacyHabitsScope } from "../imports/breeze-contract";
 import { endpoints } from "../data/endpoints";
 import type { RecordReceipt, RecordStore } from "../data/contracts";
 import type { Commit } from "../data/records";
@@ -81,9 +81,8 @@ export function createInstalledRecordService(
   }
 
   function activeOwner(user: string | undefined) {
-    const owner = user === undefined
-      ? current()
-      : local === undefined ? undefined : local(user);
+    const owner =
+      user === undefined ? current() : local === undefined ? undefined : local(user);
     if (owner !== previous) {
       previous = owner;
       committing = undefined;
@@ -166,7 +165,9 @@ export function createInstalledRecordService(
       user = envelope.scope.localUser;
     if (
       user !== undefined &&
-      (!validLegacyUser(user) || envelope.scope.owner !== "" || envelope.scope.node !== "")
+      (!validLegacyUser(user) ||
+        envelope.scope.owner !== "" ||
+        envelope.scope.node !== "")
     ) {
       return invalid;
     }
@@ -197,7 +198,10 @@ export function createInstalledRecordService(
         return unavailable;
       }
     }
-    if (endpoint === legacyHabitsEndpoint && byteLength(request) > legacyHabitsBatchBytes) {
+    if (
+      endpoint === legacyHabitsEndpoint &&
+      byteLength(request) > legacyHabitsBatchBytes
+    ) {
       return invalid;
     }
     const parsed = parseJson(request);
