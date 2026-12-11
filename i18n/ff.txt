@@ -322,3 +322,8 @@ habit_archive_button|Ko ustude
 habit_archived|Ko joofni
 entry_edit|Waylu
 schedule_start_invalid|Fuɗɗoode: YYYY-MM-DD
+breeze_import_button|Naatina Breeze keɓe
+breeze_import_confirm|Naatina
+breeze_import_done|Breeze keɓe naatnaama.
+breeze_import_nothing|Keɓe Breeze ɗee ena ngoni e Habits.
+breeze_import_failed|Naatnugol Breeze backup waawaani.

@@ -322,3 +322,8 @@ habit_archive_button|TSO
 habit_archived|Nr
 entry_edit|Kho kom raug
 schedule_start_invalid|IB: YYYY-MM-DD
+breeze_import_button|Nqa Breeze cov ntaub ntawv los
+breeze_import_confirm|Nqa los
+breeze_import_done|Breeze cov ntaub ntawv tau nqa los lawm.
+breeze_import_nothing|Habits twb muaj cov ntaub ntawv Breeze no lawm.
+breeze_import_failed|Tsis tau nqa cov backup Breeze los.

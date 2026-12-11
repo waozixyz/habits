@@ -322,3 +322,8 @@ habit_archive_button|Desattiva
 habit_archived|In pausa
 entry_edit|Cangia
 schedule_start_invalid|Commenso: YYYY-MM-DD
+breeze_import_button|Inporta i dæti de Breeze
+breeze_import_confirm|Inporta
+breeze_import_done|I dæti de Breeze son stæi inportæ.
+breeze_import_nothing|Habits o contegne za sti dæti de Breeze.
+breeze_import_failed|No s'é posciûo inportâ a còpia de sicurezza de Breeze.

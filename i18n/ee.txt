@@ -322,3 +322,8 @@ habit_archive_button|Tsɔe de dɔwɔwɔ nu
 habit_archived|Wotɔ vie
 entry_edit|Trɔ
 schedule_start_invalid|Dze egɔme: YYYY-MM-DD
+breeze_import_button|Dze Breeze gɔmeɖeanyiwo vɛ
+breeze_import_confirm|Dze vɛ
+breeze_import_done|Breeze gɔmeɖeanyiwo va ɖe eme.
+breeze_import_nothing|Breeze gɔmeɖeanyiwo li le Habits me ɖo.
+breeze_import_failed|Mete oɖe Breeze backup vɛ o.

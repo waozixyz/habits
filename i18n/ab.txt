@@ -322,3 +322,8 @@ habit_archive_button|Иаҿыхтәуп
 habit_archived|Ааҭгылара
 entry_edit|Аҧсахра
 schedule_start_invalid|Алагара: YYYY-MM-DD
+breeze_import_button|Импорт Breeze амаҭырқәа
+breeze_import_confirm|Импорт
+breeze_import_done|Breeze амаҭырқәа импорт ҟалеит.
+breeze_import_nothing|Habits аҟны ари Breeze амаҭырқәа иануп.
+breeze_import_failed|Breeze абэкап импорт ҟалом.

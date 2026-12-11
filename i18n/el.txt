@@ -322,3 +322,8 @@ habit_archive_button|Αρχειοθέτηση
 habit_archived|Η συνήθεια αρχειοθετήθηκε
 entry_edit|Επεξεργασία καταχώρισης
 schedule_start_invalid|Έναρξη: YYYY-MM-DD
+breeze_import_button|Εισαγωγή δεδομένων Breeze
+breeze_import_confirm|Εισαγωγή
+breeze_import_done|Τα δεδομένα Breeze εισήχθησαν.
+breeze_import_nothing|Το Habits περιέχει ήδη αυτά τα δεδομένα Breeze.
+breeze_import_failed|Δεν ήταν δυνατή η εισαγωγή του αντιγράφου ασφαλείας Breeze.

@@ -322,3 +322,8 @@ habit_archive_button|Archiválás
 habit_archived|Szokás archiválva
 entry_edit|Bejegyzés szerkesztése
 schedule_start_invalid|Indul: YYYY-MM-DD
+breeze_import_button|Breeze-adatok importálása
+breeze_import_confirm|Importálás
+breeze_import_done|A Breeze-adatok importálva lettek.
+breeze_import_nothing|A Habits már tartalmazza ezeket a Breeze-adatokat.
+breeze_import_failed|A Breeze biztonsági mentést nem sikerült importálni.

@@ -322,3 +322,8 @@ habit_archive_button|Deaktîv bike
 habit_archived|Rawestiya
 entry_edit|Tomarê biguherîne
 schedule_start_invalid|Destpêk: YYYY-MM-DD
+breeze_import_button|Daneyên Breeze împort bike
+breeze_import_confirm|Împort bike
+breeze_import_done|Daneyên Breeze hatin împortkirin.
+breeze_import_nothing|Ev daneyên Breeze berê di Habits de hene.
+breeze_import_failed|Kopîya Breeze nehat împortkirin.

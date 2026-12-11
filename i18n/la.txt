@@ -322,3 +322,8 @@ habit_archive_button|deactivate
 habit_archived|Paused
 entry_edit|Notam emendare
 schedule_start_invalid|Committitur: YYYY-MM-DD
+breeze_import_button|Data Breeze importare
+breeze_import_confirm|Importare
+breeze_import_done|Data Breeze importata sunt.
+breeze_import_nothing|Habits haec data Breeze iam habet.
+breeze_import_failed|Breeze exemplar servatum importare non potuit.

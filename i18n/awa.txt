@@ -322,3 +322,8 @@ habit_archive_button|निष्क्रिय करा
 habit_archived|रोका गा
 entry_edit|बदलव
 schedule_start_invalid|शुरू करा: YYYY-MM-DD
+breeze_import_button|Breeze के डेटा आयात करीं
+breeze_import_confirm|आयात करीं
+breeze_import_done|Breeze के डेटा आयात हो गइल।
+breeze_import_nothing|Habits में ई Breeze डेटा पहिले से बा।
+breeze_import_failed|Breeze के बैकअप आयात ना हो सकल।

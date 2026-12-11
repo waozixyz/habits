@@ -322,3 +322,8 @@ habit_archive_button|Artxibatu
 habit_archived|Ohitura artxibatuta
 entry_edit|Editatu sarrera
 schedule_start_invalid|Hasi: YYYY-MM-DD
+breeze_import_button|Inportatu Breeze datuak
+breeze_import_confirm|Inportatu
+breeze_import_done|Breeze datuak inportatu dira.
+breeze_import_nothing|Habits-ek dagoeneko Breeze datu hauek ditu.
+breeze_import_failed|Ezin izan da Breeze babeskopia inportatu.

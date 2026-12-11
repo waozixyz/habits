@@ -322,3 +322,8 @@ habit_archive_button|I-deactivate
 habit_archived|Nagpondo
 entry_edit|Baguhon
 schedule_start_invalid|Magpoon: YYYY-MM-DD
+breeze_import_button|Mag-import kan datos nin Breeze
+breeze_import_confirm|Mag-import
+breeze_import_done|Nai-import na an datos nin Breeze.
+breeze_import_nothing|Igwa na sa Habits an dati kaining Breeze.
+breeze_import_failed|Dai ma-import an backup kan Breeze.

@@ -322,3 +322,8 @@ habit_archive_button|보관
 habit_archived|습관을 보관했습니다
 entry_edit|기록 수정
 schedule_start_invalid|시작: YYYY-MM-DD
+breeze_import_button|Breeze 데이터 가져오기
+breeze_import_confirm|가져오기
+breeze_import_done|Breeze 데이터를 가져왔습니다.
+breeze_import_nothing|Habits에 이미 이 Breeze 데이터가 있습니다.
+breeze_import_failed|Breeze 백업을 가져오지 못했습니다.

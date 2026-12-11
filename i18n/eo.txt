@@ -322,3 +322,8 @@ habit_archive_button|Arkivi
 habit_archived|Kutimo arkivita
 entry_edit|Redakti la enskribon
 schedule_start_invalid|Komencu: YYYY-MM-DD
+breeze_import_button|Importi Breeze-datumojn
+breeze_import_confirm|Importi
+breeze_import_done|La Breeze-datumoj estas importitaj.
+breeze_import_nothing|Habits jam enhavas ĉi tiujn Breeze-datumojn.
+breeze_import_failed|Ne eblis importi la Breeze-rezervkopion.

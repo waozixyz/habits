@@ -322,3 +322,8 @@ habit_archive_button|Vakaoti
 habit_archived|Vakacegu
 entry_edit|Veisautaka
 schedule_start_invalid|Tekivu: YYYY-MM-DD
+breeze_import_button|Vakau na itukutuku ni Breeze
+breeze_import_confirm|Vakau
+breeze_import_done|Sa vakau ena itukutuku ni Breeze.
+breeze_import_nothing|Sa tiko oqo na itukutuku ni Breeze ena Habits.
+breeze_import_failed|E sega ni rawa ni vakau na backup ni Breeze.

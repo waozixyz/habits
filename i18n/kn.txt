@@ -322,3 +322,8 @@ habit_archive_button|ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ
 habit_archived|ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ
 entry_edit|ನಮೂದನ್ನು ಸಂಪಾದಿಸಿ
 schedule_start_invalid|ಪ್ರಾರಂಭ: YYYY-MM-DD
+breeze_import_button|Breeze ಡೇಟಾವನ್ನು ಆಮದು ಮಾಡಿ
+breeze_import_confirm|ಆಮದು ಮಾಡಿ
+breeze_import_done|Breeze ಡೇಟಾ ಆಮದು ಮಾಡಲಾಗಿದೆ.
+breeze_import_nothing|Habits ನಲ್ಲಿ ಈ Breeze ಡೇಟಾ ಈಗಾಗಲೇ ಇದೆ.
+breeze_import_failed|Breeze ಬ್ಯಾಕಪ್ ಅನ್ನು ಆಮದು ಮಾಡಲಾಗಲಿಲ್ಲ.

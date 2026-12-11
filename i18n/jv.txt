@@ -322,3 +322,8 @@ habit_archive_button|Arsipna
 habit_archived|Pakulinan diarsipna
 entry_edit|Sunting cathetan
 schedule_start_invalid|Wiwit: YYYY-MM-DD
+breeze_import_button|Ngimpor data Breeze
+breeze_import_confirm|Ngimpor
+breeze_import_done|Data Breeze wis diimpor.
+breeze_import_nothing|Habits wis ngemu data Breeze iki.
+breeze_import_failed|Ora bisa ngimpor cadangan Breeze.

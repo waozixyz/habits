@@ -322,3 +322,8 @@ habit_archive_button|Архивдөө
 habit_archived|Адат архивделди
 entry_edit|Жазууну түзөтүү
 schedule_start_invalid|Баштоо: YYYY-MM-DD
+breeze_import_button|Breeze маалыматтарын импорттоо
+breeze_import_confirm|Импорттоо
+breeze_import_done|Breeze маалыматтары импорттолду.
+breeze_import_nothing|Habits ичинде бул Breeze маалыматтары эрте эле бар.
+breeze_import_failed|Breeze резервдик көчүрмөсүн импорттоо мүмкүн болгон жок.

@@ -322,3 +322,8 @@ habit_archive_button|Деактивироватлаш
 habit_archived|Паузо
 entry_edit|Тӧрлаташ
 schedule_start_invalid|Тӱҥалтыш: YYYY-MM-DD
+breeze_import_button|Breeze даннымым импортлаш
+breeze_import_confirm|Импортлаш
+breeze_import_done|Breeze данные импортлалтын.
+breeze_import_nothing|Тиде Breeze данных Habitsыште уло.
+breeze_import_failed|Breeze копийым импортлаш ок лий.

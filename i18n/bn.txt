@@ -322,3 +322,8 @@ habit_archive_button|আর্কাইভ করুন
 habit_archived|অভ্যাস আর্কাইভ করা হয়েছে
 entry_edit|সম্পাদনা করুন
 schedule_start_invalid|শুরু করুন: YYYY-MM-DD
+breeze_import_button|Breeze ডেটা ইম্পোর্ট করুন
+breeze_import_confirm|ইম্পোর্ট করুন
+breeze_import_done|Breeze ডেটা ইম্পোর্ট হয়েছে।
+breeze_import_nothing|Habits-এ এই Breeze ডেটা আগে থেকেই আছে।
+breeze_import_failed|Breeze ব্যাকআপ ইম্পোর্ট করা যায়নি।

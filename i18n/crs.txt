@@ -322,3 +322,8 @@ habit_archive_button|Deaktive
 habit_archived|Pause
 entry_edit|Modifye
 schedule_start_invalid|konmanse: YYYY-MM-DD
+breeze_import_button|Anporte bann donnen Breeze
+breeze_import_confirm|Anporte
+breeze_import_done|Bann donnen Breeze'n anporte.
+breeze_import_nothing|Sa bann donnen Breeze n'enkor dan Habits.
+breeze_import_failed|Pa'n kapab anporte kopi sekirite Breeze.

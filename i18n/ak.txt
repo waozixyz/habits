@@ -322,3 +322,8 @@ habit_archive_button|Fa wo ho to so
 habit_archived|Wɔagyina hɔ kakra
 entry_edit|Sesa
 schedule_start_invalid|Fi ase: YYYY-MM-DD
+breeze_import_button|Import Breeze data
+breeze_import_confirm|Import
+breeze_import_done|Wode Breeze data abɔ mu.
+breeze_import_nothing|Breeze data yi dedaw wɔ Habits mu.
+breeze_import_failed|Yɛantumi annye Breeze backup.

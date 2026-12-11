@@ -322,3 +322,8 @@ habit_archive_button|Arquivar
 habit_archived|Hábito arquivado
 entry_edit|Editar entrada
 schedule_start_invalid|Inicio: YYYY-MM-DD
+breeze_import_button|Importar os datos de Breeze
+breeze_import_confirm|Importar
+breeze_import_done|Importáronse os datos de Breeze.
+breeze_import_nothing|Habits xa conté estes datos de Breeze.
+breeze_import_failed|Non se puido importar a copia de seguranza de Breeze.

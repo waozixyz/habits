@@ -322,3 +322,8 @@ habit_archive_button|ປິດໃຊ້ງານ
 habit_archived|ຢຸດຊົ່ວຄາວ
 entry_edit|ແກ້ໄຂບັນທຶກ
 schedule_start_invalid|ເລີ່ມຕົ້ນ: YYYY-MM-DD
+breeze_import_button|ນຳເຂົ້າຂໍ້ມູນ Breeze
+breeze_import_confirm|ນຳເຂົ້າ
+breeze_import_done|ນຳເຂົ້າຂໍ້ມູນ Breeze ແລ້ວ.
+breeze_import_nothing|Habits ມີຂໍ້ມູນ Breeze ນີ້ຢູ່ແລ້ວ.
+breeze_import_failed|ບໍ່ສາມາດນຳເຂົ້າຂໍ້ມູນສຳຮອງ Breeze ໄດ້.

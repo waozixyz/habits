@@ -322,3 +322,8 @@ habit_archive_button|העברה לארכיון
 habit_archived|ההרגל הועבר לארכיון
 entry_edit|עריכת רשומה
 schedule_start_invalid|התחל: YYYY-MM-DD
+breeze_import_button|ייבוא נתוני Breeze
+breeze_import_confirm|ייבוא
+breeze_import_done|נתוני Breeze יובאו.
+breeze_import_nothing|Habits כבר מכיל את נתוני Breeze האלה.
+breeze_import_failed|לא היה ניתן לייבא את גיבוי Breeze.

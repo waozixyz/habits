@@ -322,3 +322,8 @@ habit_archive_button|Disattivà
 habit_archived|In pausa
 entry_edit|Mudificà
 schedule_start_invalid|Start: YYYY-MM-DD
+breeze_import_button|Impurtà i dati di Breeze
+breeze_import_confirm|Impurtà
+breeze_import_done|I dati di Breeze sò impurtati.
+breeze_import_nothing|Habits cuntene digià sti dati di Breeze.
+breeze_import_failed|Ùn si pò micca impurtà a copia di salvezza di Breeze.

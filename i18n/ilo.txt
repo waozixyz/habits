@@ -322,3 +322,8 @@ habit_archive_button|I-deactivate ti
 habit_archived|Nagsardeng
 entry_edit|Urnosen
 schedule_start_invalid|Mangrugi: YYYY-MM-DD
+breeze_import_button|Ikarga dagiti datos ti Breeze
+breeze_import_confirm|Ikarga
+breeze_import_done|Naikarga dagiti datos ti Breeze.
+breeze_import_nothing|Adda dagidiay datos ti Breeze iti Habits.
+breeze_import_failed|Saan a maikarga ti backup ti Breeze.

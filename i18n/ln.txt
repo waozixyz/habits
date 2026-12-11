@@ -322,3 +322,8 @@ habit_archive_button|Kosilisa mosala
 habit_archived|Kopema mwa moke
 entry_edit|Bongisa
 schedule_start_invalid|Kobanda: YYYY-MM-DD
+breeze_import_button|Kokɔta bansango ya Breeze
+breeze_import_confirm|Kokɔta
+breeze_import_done|Bansango ya Breeze ekɔti.
+breeze_import_nothing|Bansango ya Breeze wana ezali déjà na Habits.
+breeze_import_failed|Ekoki kokɔta bakopo ya Breeze te.

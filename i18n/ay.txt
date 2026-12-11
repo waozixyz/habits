@@ -322,3 +322,8 @@ habit_archive_button|Jan ch’amanchaña
 habit_archived|Mä juk’a pachataki
 entry_edit|Chhaqtayaña
 schedule_start_invalid|Qalltañataki: YYYY-MM-DD
+breeze_import_button|Breeze datos apsuña
+breeze_import_confirm|Apsuña
+breeze_import_done|Breeze datos apsutawa.
+breeze_import_nothing|Habits ukanx akan Breeze datos jankakiw utji.
+breeze_import_failed|Janiw Breeze backup apsuñjamäkiti.

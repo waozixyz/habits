@@ -322,3 +322,8 @@ habit_archive_button|Արխիվացնել
 habit_archived|Սովորությունն արխիվացվեց
 entry_edit|Խմբագրել գրառումը
 schedule_start_invalid|Սկիզբ: YYYY-MM-DD
+breeze_import_button|Ներմուծել Breeze-ի տվյալները
+breeze_import_confirm|Ներմուծել
+breeze_import_done|Breeze-ի տվյալները ներմուծվեցին։
+breeze_import_nothing|Habits-ն արդեն պարունակում է Breeze-ի այս տվյալները։
+breeze_import_failed|Breeze-ի պահուստը հնարավոր չէր ներմուծել։

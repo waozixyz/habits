@@ -322,3 +322,8 @@ habit_archive_button|Kashe
 habit_archived|An Dakata
 entry_edit|Gyara
 schedule_start_invalid|Fara: YYYY-MM-DD
+breeze_import_button|Shigo da bayanan Breeze
+breeze_import_confirm|Shigo da
+breeze_import_done|An shigo da bayanan Breeze.
+breeze_import_nothing|Habits riga yana da waɗannan bayanan Breeze.
+breeze_import_failed|Ba a iya shigo da madadin Breeze.

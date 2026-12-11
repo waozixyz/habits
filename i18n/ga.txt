@@ -322,3 +322,8 @@ habit_archive_button|Cuir i gcartlann
 habit_archived|Cuireadh an nós i gcartlann
 entry_edit|Cuir an iontráil in eagar
 schedule_start_invalid|Tosaigh: YYYY-MM-DD
+breeze_import_button|Iompórtáil sonraí Breeze
+breeze_import_confirm|Iompórtáil
+breeze_import_done|Iompórtáladh sonraí Breeze.
+breeze_import_nothing|Tá na sonraí Breeze seo i Habits cheana.
+breeze_import_failed|Níorbh fhéidir cúltaca Breeze a iompórtáil.

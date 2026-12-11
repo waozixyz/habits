@@ -322,3 +322,8 @@ habit_archive_button|Gbanyụọ
 habit_archived|kwụsịtụrụ
 entry_edit|Dezie
 schedule_start_invalid|Malite: YYYY-MM-DD
+breeze_import_button|Bubata data Breeze
+breeze_import_confirm|Bubata
+breeze_import_done|Ebubatara data Breeze.
+breeze_import_nothing|Data Breeze a dịlarị na Habits.
+breeze_import_failed|Enweghị ike ibubata backup Breeze.

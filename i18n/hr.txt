@@ -322,3 +322,8 @@ habit_archive_button|Arhiviraj
 habit_archived|Navika je arhivirana
 entry_edit|Uredi unos
 schedule_start_invalid|Početak: YYYY-MM-DD
+breeze_import_button|Uvezi Breeze podatke
+breeze_import_confirm|Uvezi
+breeze_import_done|Breeze podaci su uvezeni.
+breeze_import_nothing|Habits već sadrži ove Breeze podatke.
+breeze_import_failed|Nije moguće uvesti Breeze sigurnosnu kopiju.

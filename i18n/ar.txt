@@ -322,3 +322,8 @@ habit_archive_button|أرشفة
 habit_archived|تمت أرشفة العادة
 entry_edit|تعديل
 schedule_start_invalid|ابدأ: YYYY-MM-DD
+breeze_import_button|استيراد بيانات Breeze
+breeze_import_confirm|استيراد
+breeze_import_done|تم استيراد بيانات Breeze.
+breeze_import_nothing|يحتوي Habits على بيانات Breeze هذه بالفعل.
+breeze_import_failed|تعذّر استيراد نسخة Breeze الاحتياطية.

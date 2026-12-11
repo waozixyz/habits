@@ -322,3 +322,8 @@ habit_archive_button|Һүндерергә
 habit_archived|Пауза
 entry_edit|Үҙгәртеү
 schedule_start_invalid|Башланғыс: YYYY-MM-DD
+breeze_import_button|Breeze мәғлүмәттәрен импортлау
+breeze_import_confirm|Импортлау
+breeze_import_done|Breeze мәғлүмәттәре импортланды.
+breeze_import_nothing|Habits был Breeze мәғлүмәттәрен инде үҙ эсенә ала.
+breeze_import_failed|Breeze резервы күсермәһен импортлап булманы.

@@ -322,3 +322,8 @@ habit_archive_button|ޑިއެކްޓިވޭޓް ކުރުން
 habit_archived|މަޑުޖައްސާލާފައި
 entry_edit|ބަދަލު ކުރަން
 schedule_start_invalid|ފެށުން: YYYY-MM-DD
+breeze_import_button|Breeze ޑޭޓާ އިމްޕޯޓް ކުރޭ
+breeze_import_confirm|އިމްޕޯޓް ކުރޭ
+breeze_import_done|Breeze ޑޭޓާ އިމްޕޯޓް ކުރެވިއްޖެ.
+breeze_import_nothing|Habits ގައި މި Breeze ޑޭޓާ ހުންނަނީ ކުރީން.
+breeze_import_failed|Breeze ބެކަޕް އިމްޕޯޓް ކުރެވިފައެއް ނޫން.

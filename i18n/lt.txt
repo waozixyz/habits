@@ -322,3 +322,8 @@ habit_archive_button|Archyvuoti
 habit_archived|Įprotis suarchyvuotas
 entry_edit|Redaguoti įrašą
 schedule_start_invalid|Pradžia: YYYY-MM-DD
+breeze_import_button|Importuoti Breeze duomenis
+breeze_import_confirm|Importuoti
+breeze_import_done|Breeze duomenys importuoti.
+breeze_import_nothing|Habits jau turi šiuos Breeze duomenis.
+breeze_import_failed|Nepavyko importuoti Breeze atsarginės kopijos.

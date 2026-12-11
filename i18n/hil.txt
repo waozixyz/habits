@@ -322,3 +322,8 @@ habit_archive_button|I-deactivate
 habit_archived|Gin-untat
 entry_edit|Bag-uha
 schedule_start_invalid|Magsugod: YYYY-MM-DD
+breeze_import_button|Mag-import sang data halin sa Breeze
+breeze_import_confirm|I-import
+breeze_import_done|Na-import na ang data halin sa Breeze.
+breeze_import_nothing|Ang Habits may ara na sining data halin sa Breeze.
+breeze_import_failed|Indi ma-import ang backup sang Breeze.

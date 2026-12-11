@@ -322,3 +322,8 @@ habit_archive_button|ناچالاککردن
 habit_archived|وەستان
 entry_edit|دەستکاری
 schedule_start_invalid|دەستپێکردن: YYYY-MM-DD
+breeze_import_button|هێنانی داتای Breeze
+breeze_import_confirm|هێنان
+breeze_import_done|داتای Breeze هێنرا.
+breeze_import_nothing|Habits پێشتر ئەم داتای Breeze یان هەیە.
+breeze_import_failed|نەتوانرا باکئاپی Breeze هێنرابێت.

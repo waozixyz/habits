@@ -322,3 +322,8 @@ habit_archive_button|Kuzima
 habit_archived|Yakaimikwa
 entry_edit|Gadzirisa
 schedule_start_invalid|Talika: YYYY-MM-DD
+breeze_import_button|Kubwerezya Breeze data
+breeze_import_confirm|Kubwerezya
+breeze_import_done|Breeze data yungizyidwe.
+breeze_import_nothing|Breeze data ici ili muno Habits.
+breeze_import_failed|Belesya kubwerezya backup ya Breeze.

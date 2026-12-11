@@ -322,3 +322,8 @@ habit_archive_button|Deactivere
 habit_archived|Gepauzeerd
 entry_edit|Bewirke
 schedule_start_invalid|Begin: YYYY-MM-DD
+breeze_import_button|Breeze-gaegeves importere
+breeze_import_confirm|Importere
+breeze_import_done|De Breeze-gaegeves zeen geïmporteerd.
+breeze_import_nothing|Habits bevat dees Breeze-gaegeves al.
+breeze_import_failed|De Breeze-backup koech neet geïmporteerd waere.

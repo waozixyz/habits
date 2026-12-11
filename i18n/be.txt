@@ -322,3 +322,8 @@ habit_archive_button|Архіваваць
 habit_archived|Звычка ў архіве
 entry_edit|Рэдагаваць
 schedule_start_invalid|Пачатак: YYYY-MM-DD
+breeze_import_button|Імпартаваць даныя Breeze
+breeze_import_confirm|Імпартаваць
+breeze_import_done|Даныя Breeze імпартаваны.
+breeze_import_nothing|Habits ужо змяшчае гэтыя даныя Breeze.
+breeze_import_failed|Не ўдалося імпартаваць рэзервовую копію Breeze.

@@ -322,3 +322,8 @@ habit_archive_button|Arhiveeri
 habit_archived|Harjumus arhiveeritud
 entry_edit|Muuda kirjet
 schedule_start_invalid|Algus: YYYY-MM-DD
+breeze_import_button|Impordi Breeze andmed
+breeze_import_confirm|Impordi
+breeze_import_done|Breeze andmed imporditi.
+breeze_import_nothing|Habits sisaldab neid Breeze andmeid juba.
+breeze_import_failed|Breeze varukoopia importimine ei õnnestunud.

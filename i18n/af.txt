@@ -322,3 +322,8 @@ habit_archive_button|Argiveer
 habit_archived|Gewoonte geargiveer
 entry_edit|Wysig
 schedule_start_invalid|Begin: YYYY-MM-DD
+breeze_import_button|Voer Breeze-data in
+breeze_import_confirm|Voer in
+breeze_import_done|Breeze-data is ingevoer.
+breeze_import_nothing|Habits bevat hierdie Breeze-data reeds.
+breeze_import_failed|Die Breeze-rugsteun kon nie ingevoer word nie.

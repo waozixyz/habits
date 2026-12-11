@@ -322,3 +322,8 @@ habit_archive_button|Hoʻopau
 habit_archived|Hoomaha
 entry_edit|Hoʻoponopono
 schedule_start_invalid|Hoomaka: YYYY-MM-DD
+breeze_import_button|Lawe mai i nā ʻikepili Breeze
+breeze_import_confirm|Lawe mai
+breeze_import_done|Ua lawe ʻia mai nā ʻikepili Breeze.
+breeze_import_nothing|Aia ka ʻikepili Breeze mua ma Habits.
+breeze_import_failed|ʻAʻole i lawe ʻia mai ka kope palekana Breeze.

@@ -6,12 +6,41 @@ import { openReadOnly } from "ziran/sqlite/sqlite";
 import type { Database, SqlRow } from "ziran/sqlite/sqlite";
 import { workspace } from "ziran/files/workspace";
 import { readSqliteRecords } from "../data/migrate-account";
-import { indexRows, recordGroups } from "../data/merge";
+import { indexRows, recordGroups, rowId } from "../data/merge";
 import type { Records } from "../data/records";
+import { emptyRecords } from "../data/wire";
 
 export interface BreezeBackup {
   sourceOwner: string;
   records: Records;
+}
+
+/** Rows of a backup that are missing here. An existing row always wins, so
+    importing the same backup again changes nothing and adds no copies. */
+export function breezeImportRows(
+  current: Records,
+  imported: Records
+): Records | undefined {
+  const result = emptyRecords(""),
+    target = result as unknown as Record<string, unknown[]>,
+    before = current as unknown as Record<string, unknown[]>,
+    after = imported as unknown as Record<string, unknown[]>;
+  result.initialized = true;
+  let count = 0;
+  for (let i = 0; i < recordGroups.length; i++) {
+    const group = recordGroups[i],
+      present = indexRows(before[group], group),
+      rows = after[group];
+    for (let j = 0; j < rows.length; j++) {
+      if (
+        present["$" + rowId(rows[j] as Record<string, unknown>, group)] === undefined
+      ) {
+        target[group].push(rows[j]);
+        count++;
+      }
+    }
+  }
+  return count === 0 ? undefined : result;
 }
 
 const rowLimit = 100000;

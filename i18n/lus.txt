@@ -322,3 +322,8 @@ habit_archive_button|Deactivate theih a ni
 habit_archived|A chawlhsan
 entry_edit|Siam ṭha
 schedule_start_invalid|A bul tanna tur: YYYY-MM-DD
+breeze_import_button|Breeze data lak
+breeze_import_confirm|Lak
+breeze_import_done|Breeze data lak a ni.
+breeze_import_nothing|Breeze data hi Habits-ah a awm tawh.
+breeze_import_failed|Breeze backup lak theilo.

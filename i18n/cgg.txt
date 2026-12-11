@@ -322,3 +322,8 @@ habit_archive_button|Okuremesa
 habit_archived|Ekahuumuraho
 entry_edit|Hindura
 schedule_start_invalid|Okutandika: YYYY-MM-DD
+breeze_import_button|Kwoza amakuru ya Breeze
+breeze_import_confirm|Kwoza
+breeze_import_done|Amakuru ya Breeze gahikire.
+breeze_import_nothing|Amakuru ya Breeze ago garimu Habits kakye.
+breeze_import_failed|Tibarikubasha kurunga backup ya Breeze.

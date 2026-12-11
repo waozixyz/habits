@@ -322,3 +322,8 @@ habit_archive_button|Setja í safn
 habit_archived|Venja sett í safn
 entry_edit|Breyta færslu
 schedule_start_invalid|Byrja: YYYY-MM-DD
+breeze_import_button|Flytja inn Breeze-gögn
+breeze_import_confirm|Flytja inn
+breeze_import_done|Breeze-gögnunum var flutt inn.
+breeze_import_nothing|Habits inniheldur þessi Breeze-gögn þegar.
+breeze_import_failed|Ekki tókst að flytja inn Breeze-afritun.

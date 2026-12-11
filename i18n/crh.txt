@@ -322,3 +322,8 @@ habit_archive_button|Сёндюрмек .
 habit_archived|Токътады .
 entry_edit|Deñiştir
 schedule_start_invalid|Башлангъыч .: YYYY-MM-DD
+breeze_import_button|Breeze malümatlarını import et
+breeze_import_confirm|İmport et
+breeze_import_done|Breeze malümatları import etildi.
+breeze_import_nothing|Habits'te bu Breeze malümatları endi bar.
+breeze_import_failed|Breeze yedek kopiyası import etilmedi.

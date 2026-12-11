@@ -322,3 +322,8 @@ habit_archive_button|Унтарааха
 habit_archived|Зогсооһон
 entry_edit|Засаха
 schedule_start_invalid|Эхилхэ: YYYY-MM-DD
+breeze_import_button|Breeze мэдээсэл импортлохо
+breeze_import_confirm|Импортлохо
+breeze_import_done|Breeze мэдээсэл импортлогдобо.
+breeze_import_nothing|Breeze энэ мэдээсэл Habits дотор хамагуйбда.
+breeze_import_failed|Breeze нөөсөө импортлоходо болохогүй.

@@ -322,3 +322,8 @@ habit_archive_button|A’ ye baara kɛ
 habit_archived|A bɛ jɔ dɔɔnin
 entry_edit|Falen
 schedule_start_invalid|Daminɛ: YYYY-MM-DD
+breeze_import_button|Breeze kunnafoniw don
+breeze_import_confirm|Don
+breeze_import_done|Breeze kunnafoniw donna.
+breeze_import_nothing|Breeze kunnafoniw in bɛ Habits kɔnɔ.
+breeze_import_failed|A ma se ka Breeze backup don.

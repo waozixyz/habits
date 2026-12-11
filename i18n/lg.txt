@@ -322,3 +322,8 @@ habit_archive_button|Okuziyiza okukola
 habit_archived|Kiyimiridde
 entry_edit|Kyusa
 schedule_start_invalid|Tandika: YYYY-MM-DD
+breeze_import_button|Yingiza data ya Breeze
+breeze_import_confirm|Yingiza
+breeze_import_done|Data ya Breeze yayingizibwa.
+breeze_import_nothing|Data ya Breeze eno eriwo mu Habits.
+breeze_import_failed|Tetwasobola kuyingiza backup ya Breeze.

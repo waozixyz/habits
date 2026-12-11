@@ -322,3 +322,8 @@ habit_archive_button|Cɔk thök
 habit_archived|Acï kɔ̈ɔ̈c
 entry_edit|Wɛ̈ɛ̈r
 schedule_start_invalid|Jɔ̈k: YYYY-MM-DD
+breeze_import_button|Kueny Breeze data
+breeze_import_confirm|Kueny
+breeze_import_done|Breeze data acï kueny.
+breeze_import_nothing|Breeze data ee Habits muɔɔm.
+breeze_import_failed|Acï lëu bï kueny Breeze data.

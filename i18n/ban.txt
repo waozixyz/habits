@@ -322,3 +322,8 @@ habit_archive_button|Nonaktifang
 habit_archived|Kajeda
 entry_edit|Uah
 schedule_start_invalid|Ngawit: YYYY-MM-DD
+breeze_import_button|Impor data Breeze
+breeze_import_confirm|Impor
+breeze_import_done|Data Breeze sampun kaimpor.
+breeze_import_nothing|Habits sampun madaging data Breeze puniki.
+breeze_import_failed|Ten prasida ngimpor cadangan Breeze.

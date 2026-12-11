@@ -322,3 +322,8 @@ habit_archive_button|Archifo
 habit_archived|Arfer wedi’i archifo
 entry_edit|Golygu’r cofnod
 schedule_start_invalid|Cychwyn: YYYY-MM-DD
+breeze_import_button|Mewnforio data Breeze
+breeze_import_confirm|Mewnforio
+breeze_import_done|Mae data Breeze wedi'i fewnforio.
+breeze_import_nothing|Mae Habits yn cynnwys y data Breeze hwn yn barod.
+breeze_import_failed|Methwyd mewnforio'r wrthgefn Breeze.

@@ -322,3 +322,8 @@ habit_archive_button|Tasglannaich
 habit_archived|Chaidh an cleachdadh a thasglannadh
 entry_edit|Deasaich an innteart
 schedule_start_invalid|Tòisich: YYYY-MM-DD
+breeze_import_button|Ion-phortaich dàta Breeze
+breeze_import_confirm|Ion-phortaich
+breeze_import_done|Chaidh dàta Breeze ion-phortadh.
+breeze_import_nothing|Tha an dàta Breeze seo ann an Habits mu thràth.
+breeze_import_failed|Cha b' urrainn dhuinn an cùl-taic Breeze ion-phortadh.

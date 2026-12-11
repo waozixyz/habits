@@ -322,3 +322,8 @@ habit_archive_button|Deaktivearje
 habit_archived|Pauze
 entry_edit|Bewurkje
 schedule_start_invalid|Start: YYYY-MM-DD
+breeze_import_button|Breeze-gegevens ymportearje
+breeze_import_confirm|Ymportearje
+breeze_import_done|De Breeze-gegevens binne ymportearre.
+breeze_import_nothing|Habits befettet dizze Breeze-gegevens al.
+breeze_import_failed|De Breeze-reservekopy koe net ymportearre wurde.

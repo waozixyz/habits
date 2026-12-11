@@ -322,3 +322,8 @@ habit_archive_button|Achive
 habit_archived|Abitid la achive
 entry_edit|Modifye antre a
 schedule_start_invalid|Kòmanse: YYYY-MM-DD
+breeze_import_button|Enpòte done Breeze
+breeze_import_confirm|Enpòte
+breeze_import_done|Done Breeze yo enpòte.
+breeze_import_nothing|Habits genyen done Breeze sa yo deja.
+breeze_import_failed|Pa te kapab enpòte backup Breeze la.

@@ -322,3 +322,8 @@ habit_archive_button|بایگانی
 habit_archived|عادت بایگانی شد
 entry_edit|ویرایش ورودی
 schedule_start_invalid|شروع: YYYY-MM-DD
+breeze_import_button|درون‌ریزی داده‌های Breeze
+breeze_import_confirm|درون‌ریزی
+breeze_import_done|داده‌های Breeze درون‌ریزی شد.
+breeze_import_nothing|Habits از پیش این داده‌های Breeze را دارد.
+breeze_import_failed|درون‌ریزی نسخه پشتیبان Breeze ممکن نشد.

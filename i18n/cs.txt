@@ -322,3 +322,8 @@ habit_archive_button|Archivovat
 habit_archived|Návyk byl archivován
 entry_edit|Upravit záznam
 schedule_start_invalid|Začátek: YYYY-MM-DD
+breeze_import_button|Importovat data z Breeze
+breeze_import_confirm|Importovat
+breeze_import_done|Data z Breeze byla importována.
+breeze_import_nothing|Habits už tato data z Breeze obsahuje.
+breeze_import_failed|Zálohu Breeze se nepodařilo importovat.

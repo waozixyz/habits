@@ -322,3 +322,8 @@ habit_archive_button|Diweredekaat
 habit_archived|Paouezet
 entry_edit|Aozañ
 schedule_start_invalid|Kregiñ: YYYY-MM-DD
+breeze_import_button|Enporzhiañ roadoù Breeze
+breeze_import_confirm|Enporzhiañ
+breeze_import_done|Roadoù Breeze enporzhiet.
+breeze_import_nothing|Ar roadoù-mañ eus Breeze zo endeo ebarzh e Habits.
+breeze_import_failed|Ne c'haller ket enporzhiañ an eiladur Breeze.

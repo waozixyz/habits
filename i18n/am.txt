@@ -322,3 +322,8 @@ habit_archive_button|አቦዝን
 habit_archived|ባለበት ቆሟል
 entry_edit|አርትዕ
 schedule_start_invalid|ጀምር: YYYY-MM-DD
+breeze_import_button|የBreeze መረጃ አስገባ
+breeze_import_confirm|አስገባ
+breeze_import_done|የBreeze መረጃ ተገብቷል።
+breeze_import_nothing|Habits ይህን የBreeze መረጃ ቀድሞ ይዟል።
+breeze_import_failed|የBreeze መጠባበቂያን ማስገባት አልተቻለም።

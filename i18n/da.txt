@@ -322,3 +322,8 @@ habit_archive_button|Arkivér
 habit_archived|Vane arkiveret
 entry_edit|Rediger registrering
 schedule_start_invalid|Start: YYYY-MM-DD
+breeze_import_button|Importér Breeze-data
+breeze_import_confirm|Importér
+breeze_import_done|Breeze-data er importeret.
+breeze_import_nothing|Habits indeholder allerede disse Breeze-data.
+breeze_import_failed|Breeze-sikkerhedskopien kunne ikke importeres.

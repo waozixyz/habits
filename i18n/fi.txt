@@ -322,3 +322,8 @@ habit_archive_button|Arkistoi
 habit_archived|Tapa arkistoitu
 entry_edit|Muokkaa merkintää
 schedule_start_invalid|Aloita: YYYY-MM-DD
+breeze_import_button|Tuo Breeze-tiedot
+breeze_import_confirm|Tuo
+breeze_import_done|Breeze-tiedot tuotiin.
+breeze_import_nothing|Habits sisältää nämä Breeze-tiedot jo.
+breeze_import_failed|Breeze-varmuuskopiota ei voitu tuoda.

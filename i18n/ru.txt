@@ -322,3 +322,8 @@ habit_archive_button|В архив
 habit_archived|Привычка перенесена в архив
 entry_edit|Изменить запись
 schedule_start_invalid|Начало: YYYY-MM-DD
+breeze_import_button|Импортировать данные Breeze
+breeze_import_confirm|Импортировать
+breeze_import_done|Данные Breeze импортированы.
+breeze_import_nothing|Habits уже содержит эти данные Breeze.
+breeze_import_failed|Не удалось импортировать резервную копию Breeze.

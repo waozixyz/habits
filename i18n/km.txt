@@ -322,3 +322,8 @@ habit_archive_button|ទុកក្នុងបណ្ណសារ
 habit_archived|ទម្លាប់ត្រូវបានទុកក្នុងបណ្ណសារ
 entry_edit|កែសម្រួលកំណត់ត្រា
 schedule_start_invalid|ចាប់ផ្តើម: YYYY-MM-DD
+breeze_import_button|នាំចូលទិន្នន័យ Breeze
+breeze_import_confirm|នាំចូល
+breeze_import_done|បាននាំចូលទិន្នន័យ Breeze។
+breeze_import_nothing|Habits មានទិន្នន័យ Breeze នេះរួចហើយ។
+breeze_import_failed|មិនអាចនាំចូលការបម្រុងទុករបស់ Breeze ទេ។

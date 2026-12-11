@@ -322,3 +322,8 @@ habit_archive_button|নিষ্ক্ৰিয় কৰক
 habit_archived|স্থগিত ৰখা হৈছে
 entry_edit|সম্পাদনা কৰক
 schedule_start_invalid|আৰম্ভ কৰক: YYYY-MM-DD
+breeze_import_button|Breezeৰ তথ্য আমদানি কৰক
+breeze_import_confirm|আমদানি কৰক
+breeze_import_done|Breezeৰ তথ্য আমদানি কৰা হ'ল।
+breeze_import_nothing|Habitsত এই Breezeৰ তথ্য ইতিমধ্যে আছে।
+breeze_import_failed|Breezeৰ বেকআপ আমদানি কৰিব পৰা নগ'ল।

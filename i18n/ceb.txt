@@ -322,3 +322,8 @@ habit_archive_button|I-deactivate
 habit_archived|Gihunong
 entry_edit|Usba
 schedule_start_invalid|Pagsugod: YYYY-MM-DD
+breeze_import_button|I-import ang data sa Breeze
+breeze_import_confirm|I-import
+breeze_import_done|Na-import na ang data sa Breeze.
+breeze_import_nothing|Adunay na kining data sa Breeze ang Habits.
+breeze_import_failed|Wala ma-import ang backup sa Breeze.

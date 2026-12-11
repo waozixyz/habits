@@ -322,3 +322,8 @@ habit_archive_button|アーカイブ
 habit_archived|習慣をアーカイブしました
 entry_edit|記録を編集
 schedule_start_invalid|開始: YYYY-MM-DD
+breeze_import_button|Breezeデータを取り込む
+breeze_import_confirm|取り込む
+breeze_import_done|Breezeデータを取り込みました。
+breeze_import_nothing|HabitsにはこのBreezeデータが既にあります。
+breeze_import_failed|Breezeのバックアップを取り込めませんでした。

@@ -2,6 +2,7 @@ import { App as HabitsView, appearance } from "./app-view";
 import { startStandalone } from "./data/standalone";
 import { restoreView } from "./host/view";
 import { reminderFrame } from "./reminder/reminders";
+import { breezeImportFrame } from "./imports/action";
 
 const habits = startStandalone();
 restoreView();
@@ -20,7 +21,7 @@ export function App() {
       frame={() => {
         const changed = habits.frame();
         reminderFrame();
-        return changed;
+        return breezeImportFrame() || changed;
       }}
     />
   );

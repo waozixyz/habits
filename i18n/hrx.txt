@@ -322,3 +322,8 @@ habit_archive_button|Deaktiwiire
 habit_archived|Pause
 entry_edit|Bearweide
 schedule_start_invalid|Aanfang: YYYY-MM-DD
+breeze_import_button|Breeze-Date impotiere
+breeze_import_confirm|Impotiere
+breeze_import_done|Die Breeze-Date sin impotiert.
+breeze_import_nothing|Habits hod die Breeze-Date schu.
+breeze_import_failed|Die Breeze-Sicherungsdate kon net impotiert weare.

@@ -322,3 +322,8 @@ habit_archive_button|निश्क्रीय करप
 habit_archived|विराम दिल्लें
 entry_edit|नोंद संपादीत करात
 schedule_start_invalid|सुरू करप: YYYY-MM-DD
+breeze_import_button|Breeze डेटा आयात करचो
+breeze_import_confirm|आयात करचो
+breeze_import_done|Breeze डेटा आयात जालो.
+breeze_import_nothing|Habitsांत हो Breeze डेटा आदींच आसा.
+breeze_import_failed|Breeze बैकअप आयात करूंक जालें ना.

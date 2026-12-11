@@ -322,3 +322,8 @@ habit_archive_button|Arsipkan
 habit_archived|Kebiasaan diarsipkan
 entry_edit|Edit entri
 schedule_start_invalid|Mulai: YYYY-MM-DD
+breeze_import_button|Impor data Breeze
+breeze_import_confirm|Impor
+breeze_import_done|Data Breeze berhasil diimpor.
+breeze_import_nothing|Habits sudah berisi data Breeze ini.
+breeze_import_failed|Tidak dapat mengimpor cadangan Breeze.

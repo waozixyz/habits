@@ -322,3 +322,8 @@ habit_archive_button|Gengo
 habit_archived|Ki juku
 entry_edit|Yub
 schedule_start_invalid|Cako: YYYY-MM-DD
+breeze_import_button|Import data pa Breeze
+breeze_import_confirm|Import
+breeze_import_done|Data pa Breeze oketo.
+breeze_import_nothing|Data pa Breeze man dong tye i Habits.
+breeze_import_failed|Pe kitwero keto fail me gwok pa Breeze.

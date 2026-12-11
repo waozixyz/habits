@@ -322,3 +322,8 @@ habit_archive_button|Rian phih
 habit_archived|A dinhter
 entry_edit|Remh
 schedule_start_invalid|thawk: YYYY-MM-DD
+breeze_import_button|Breeze data rak lak
+breeze_import_confirm|Lak
+breeze_import_done|Breeze data lakpi cang.
+breeze_import_nothing|Breeze data hi Habits ah um zo.
+breeze_import_failed|Breeze backup lak khawh a si lo.

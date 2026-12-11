@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Import a user-selected legacy Breeze export ZIP in the profile, read-only
+  and idempotently, keeping every existing habit, day, entry, change, reward,
+  coin balance and setting.
 - Browse Daily completions one calendar year at a time with previous and next arrows.
 - Show each linked practice in habit details and request opening it through the Practice provider.
 - Show habit statistics in Activity, and browse the Week tab one calendar week at a time.

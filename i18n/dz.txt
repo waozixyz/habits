@@ -322,3 +322,8 @@ habit_archive_button|ཤུགས་མེད་བཟོ།
 habit_archived|མཚམས་འཇོག་བྱས།
 entry_edit|ཞུན་དག
 schedule_start_invalid|འགོ་བཙུགས།: YYYY-MM-DD
+breeze_import_button|Breeze གི་གསལ་བཀོད་ནང་འདྲེན་འབད་
+breeze_import_confirm|ནང་འདྲེན་
+breeze_import_done|Breeze གི་གསལ་བཀོད་ནང་འདྲེན་འབད་ཡོད།
+breeze_import_nothing|Habits ནང་ Breeze གི་གསལ་བཀོད་འདི་ཧེ་མ་ལས་འདུག།
+breeze_import_failed|Breeze གི་ཉེན་སྲུང་ནང་འདྲེན་འབད་མ་ཚུགས།

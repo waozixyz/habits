@@ -322,3 +322,8 @@ habit_archive_button|I-archive
 habit_archived|Na-archive ang gawi
 entry_edit|I-edit ang tala
 schedule_start_invalid|Magsimula: YYYY-MM-DD
+breeze_import_button|Mag-import ng data mula sa Breeze
+breeze_import_confirm|I-import
+breeze_import_done|Nai-import na ang data mula sa Breeze.
+breeze_import_nothing|Nasa Habits na ang data mula sa Breeze.
+breeze_import_failed|Hindi na-import ang backup ng Breeze.

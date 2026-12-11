@@ -322,3 +322,8 @@ habit_archive_button|Gbalamɔ
 habit_archived|Ekpa
 entry_edit|Tsake
 schedule_start_invalid|Shishijee: YYYY-MM-DD
+breeze_import_button|Kɛ Breeze tsakemɔi abaa
+breeze_import_confirm|Kɛɛ baa
+breeze_import_done|Breeze tsakemɔi abaa.
+breeze_import_nothing|Breeze tsakemɔi lɛ ato mli Habits kɛkɛ.
+breeze_import_failed|Anyɛɛɛ akɛ Breeze backup lɛ ato.

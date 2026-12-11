@@ -322,3 +322,8 @@ habit_archive_button|Архивиране
 habit_archived|Навикът е архивиран
 entry_edit|Редактиране
 schedule_start_invalid|Начало: YYYY-MM-DD
+breeze_import_button|Импортиране на данни от Breeze
+breeze_import_confirm|Импортиране
+breeze_import_done|Данните от Breeze бяха импортирани.
+breeze_import_nothing|Habits вече съдържа тези данни от Breeze.
+breeze_import_failed|Резервното копие на Breeze не можа да се импортира.

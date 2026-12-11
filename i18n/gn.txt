@@ -322,3 +322,8 @@ habit_archive_button|Ojedesactiva haguã
 habit_archived|Ojepytu’u
 entry_edit|Emboheko
 schedule_start_invalid|Ñepyrũrã: YYYY-MM-DD
+breeze_import_button|Breeze mba'ekuaarã jegueraha
+breeze_import_confirm|Jegueraha
+breeze_import_done|Oñegueraha Breeze mba'ekuaarã.
+breeze_import_nothing|Habits ipype Breeze mba'ekuaarã kóva oĩma.
+breeze_import_failed|Ndaikatúi oñegueraha Breeze backup.

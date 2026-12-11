@@ -13,6 +13,7 @@ import { ArchiveIcon } from "../components/archive-icon";
 import { inactiveCount } from "../list/presentation";
 import { filled } from "ziran/text/format";
 import { t } from "../locale";
+import { BreezeImportAction } from "../imports/action";
 
 export function archiveAvailable(): boolean {
   return (
@@ -47,15 +48,18 @@ export function Profile() {
       locale={() => state.locale.value}
       pictureApp="habits"
       actions={
-        <ProfileAction
-          id="habits-archive"
-          label={() =>
-            filled(t(state.locale.value, "inactive_section"), inactiveCount())
-          }
-          icon={<ArchiveIcon />}
-          onActivate={openArchivedHabits}
-          when={archiveAvailable}
-        />
+        <div className="habits-profile-actions">
+          <ProfileAction
+            id="habits-archive"
+            label={() =>
+              filled(t(state.locale.value, "inactive_section"), inactiveCount())
+            }
+            icon={<ArchiveIcon />}
+            onActivate={openArchivedHabits}
+            when={archiveAvailable}
+          />
+          <BreezeImportAction />
+        </div>
       }
       onBack={() => {
         state.screen.value = "overview";
