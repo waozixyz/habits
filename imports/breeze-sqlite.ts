@@ -64,9 +64,10 @@ function checkChoices(rows: SqlRow[], field: string, questions: boolean) {
         !contains(answers, choice.type) ||
         (questions &&
           (typeof choice.text !== "string" ||
-            !contains(goals, choice.goal) ||
-            typeof choice.low !== "number" ||
-            typeof choice.high !== "number")) ||
+            // Released Breeze omitted the goal fields for questions without a goal.
+            (choice.goal !== undefined && !contains(goals, choice.goal)) ||
+            (choice.low !== undefined && typeof choice.low !== "number") ||
+            (choice.high !== undefined && typeof choice.high !== "number"))) ||
         (!questions &&
           (typeof choice.question !== "string" || typeof choice.value !== "string"))
       ) {
