@@ -172,10 +172,6 @@ export function readBreezeDatabase(database: Database, owner: string): Records {
       throw "breeze.records";
     }
   }
-  for (let i = 0; i < records.changes.length; i++) {
-    if (habits["$" + records.changes[i].habit_id] === undefined) {
-      throw "breeze.records";
-    }
-  }
+  // Released Breeze prunes or merges habits independently of their audit history.
   return records;
 }
