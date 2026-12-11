@@ -8,9 +8,11 @@ import { model, readStatus, recordOwner, writeStatus } from "./data/client";
 import { linkWriteStatus } from "./links/client";
 import { connectInstalledServices } from "./host/installed-client";
 import type { InstalledHabitsScope } from "./host/installed-client";
+import { createModuleProvider } from "./host/module";
+import type { HabitsImportReceipt, HabitsModuleOptions, HabitsModuleScope } from "./host/module";
 import { setLocale } from "./state";
 import { localHabitsScope } from "./legacy-contract";
-import type { LegacyHabitsScope } from "./legacy-contract";
+import type { LegacyHabitsBatch, LegacyHabitsScope } from "./legacy-contract";
 import { languageCodes } from "ziran/i18n/languages";
 import { filled } from "ziran/text/format";
 import { account, accountStatus, hosted, ownsHost } from "./host/client";
@@ -18,10 +20,12 @@ import { archive } from "./navigation/overview";
 import { drag } from "./list/reorder";
 import { inactiveCount } from "./list/presentation";
 import { ArchiveIcon } from "./components/archive-icon";
+import { reminderFrame } from "./reminder/reminders";
 import { t } from "./locale";
 
 export type HabitsHost = Host;
 export type { InstalledHabitsScope } from "./host/installed-client";
+export type { HabitsImportReceipt, HabitsModuleOptions, HabitsModuleScope } from "./host/module";
 export const HabitsArchiveIcon = ArchiveIcon;
 
 export interface HabitsArchiveAction {
@@ -36,6 +40,11 @@ export interface HabitsTabSession {
   /** Keep polling while the host Profile displays the Archive action too. */
   frame: (time: number) => boolean;
   archive: HabitsArchiveAction;
+}
+
+export interface HabitsModuleSession extends HabitsTabSession {
+  importBatch: (scope: LegacyHabitsScope, batch: LegacyHabitsBatch) => HabitsImportReceipt;
+  linksChanged: () => void;
 }
 
 export function connectHost(host: HabitsHost) {
@@ -61,10 +70,38 @@ export function createHabitsTab(
   profile?: ProfileHost
 ): HabitsTabSession {
   const installed = connectInstalledServices(selected, profile);
+  return createTabSession(installed, () => profile === undefined ? undefined : selected(), false);
+}
+
+export function createHabitsModule(
+  selected: () => HabitsModuleScope | undefined,
+  options: HabitsModuleOptions = {}
+): HabitsModuleSession {
+  const provider = createModuleProvider(selected, options);
+  const session = createTabSession(provider, provider.scope, true);
+  return {
+    frame: (time) => {
+      const changed = session.frame(time);
+      if (ownsHost(provider.host)) {
+        reminderFrame();
+      }
+      return changed;
+    },
+    archive: session.archive,
+    importBatch: provider.importBatch,
+    linksChanged: provider.linksChanged
+  };
+}
+
+function createTabSession(
+  provider: { host: HabitsHost; frame: (time: number) => boolean },
+  selected: () => LegacyHabitsScope | undefined,
+  guest: boolean
+): HabitsTabSession {
   let connected = false;
   function scope(): LegacyHabitsScope | undefined {
     const owner = recordOwner.value;
-    if (!connected || profile === undefined || !ownsHost(installed.host)) {
+    if (!connected || !ownsHost(provider.host)) {
       return undefined;
     }
     const current = selected(),
@@ -75,14 +112,17 @@ export function createHabitsTab(
     if (
       current === undefined ||
       !hosted.value ||
-      !ownsHost(installed.host) ||
+      !ownsHost(provider.host) ||
       owner !== recordOwner.value ||
-      accountStatus.value !== "ok" ||
       readStatus.value !== "ok" ||
-      expected === undefined ||
-      active.id !== expected.owner ||
-      active.node !== expected.node
+      expected === undefined
     ) {
+      return undefined;
+    }
+    const identity = expected.owner === "" && expected.node === "" && guest
+      ? accountStatus.value === "missing"
+      : accountStatus.value === "ok" && active.id === expected.owner && active.node === expected.node;
+    if (!identity) {
       return undefined;
     }
     return { owner: current.owner, node: current.node, localUser: current.localUser };
@@ -122,11 +162,14 @@ export function createHabitsTab(
       }
     },
     frame: (time) => {
-      const changed = installed.frame(time);
+      const changed = provider.frame(time);
       if (!connected) {
         connected = true;
-        connect(installed.host);
+        connect(provider.host);
         return true;
+      }
+      if (!ownsHost(provider.host)) {
+        return false;
       }
       const revision = model.value.revision,
         records = writeStatus.value,

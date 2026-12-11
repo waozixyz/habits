@@ -30,7 +30,7 @@ export interface InstalledRecordOwner {
   records: RecordStore;
   commitResult: (id: string, revision: string) => RecordReceipt;
   sync: (operation: number) => SyncRead;
-  committed: () => void;
+  committed: (requestSync?: boolean) => void;
   importLegacy?: (batch: LegacyHabitsBatch) => LegacyImportResult;
 }
 
@@ -218,7 +218,7 @@ export function createInstalledRecordService(
       const imported = owner.importLegacy(payload);
       if (imported.changed) {
         snapshot = undefined;
-        owner.committed();
+        owner.committed(user === undefined && payload.syncEnabled !== false);
       }
       return imported.status === "ok"
         ? encodeReceipt({ status: "ok", revision: payload.id })

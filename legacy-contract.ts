@@ -21,6 +21,7 @@ export interface LegacyHabitsScope extends AccountScope {
 export interface LegacyHabitsBatch {
   id: string;
   sourceUser: string;
+  syncEnabled?: boolean;
   records: Records;
 }
 
@@ -42,6 +43,7 @@ export function validLegacyBatch(value: unknown, request: string): value is Lega
     typeof value.id !== "string" ||
     !isHex(value.id, 64) ||
     !validLegacyUser(value.sourceUser) ||
+    (value.syncEnabled !== undefined && typeof value.syncEnabled !== "boolean") ||
     byteLength(JSON.stringify(request)) > legacyHabitsBatchBytes ||
     !isObject(value.records) ||
     value.records.initialized !== true ||

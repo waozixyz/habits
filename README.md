@@ -30,7 +30,7 @@ For installation, resolve the device through the device registry first, then set
 `ANDROID_SERIAL` and run the same script with `run`.
 
 `app.tsx` initializes standalone storage; `app-view.tsx` composes the shell
-and screens. `embedded.tsx` connects a host without opening standalone storage.
+and screens. `embedded.tsx` exposes the same screens to other applications.
 Screens live in `screens/`; habit, reward and statistics logic lives in the corresponding
 feature directories. Translation catalogs live in `i18n/`. Entity and Habits
 currently expose the same 109 complete catalogs. The 194-language inventory
@@ -39,21 +39,38 @@ remains incomplete: 85 catalogs await translation. Shared modules such as
 
 ## Breeze upgrade import
 
-`waozi/habits/legacy` exposes `readBreezeSnapshot(root, name, sourceUser)`.
+Use `createHabitsModule(selected, options)` from `waozi/habits/embedded` to
+bundle Habits into another app. Pass the returned session to the Habits `App`
+and poll `session.frame(time)` while displaying its Archive action elsewhere.
+The store is owned by the embedding app. `selected()` supplies `{owner, node,
+localUser?, current, syncEnabled, keys?, name?}`. An enabled account needs keys
+for that owner. Use empty owner and node for a device-only user and supply its
+`localUser` when opening that user's migrated records. `options.links` accepts
+the host's Diary or Practice adapter. Call `session.linksChanged()` when its
+data changes outside Habits.
+
+`waozi/habits/legacy` exposes `readBreezeSnapshot(root, name, sourceUser, syncEnabled?)`.
 Pass the read-only SQLite snapshot and its explicitly selected `users.id`.
 The reader validates that user and returns ordered `{id, sourceUser, records}`
 batches. The snapshot limit is 100,000 Habits rows and 8 MiB of source row
 JSON. Each batch holds up to 256 rows and 240 KiB after encoding the request
-as a JSON string. A row that exceeds the limit fails the read.
+as a JSON string. A row that exceeds the limit fails the read. Pass each batch
+directly to `session.importBatch({owner, node, localUser?}, batch)`. An `ok`
+receipt returns the batch ID as `revision`. The normal Habits tab opens those
+same records, including while sync is disabled.
 
-Invoke `legacyHabitsEndpoint` over version 1 of `habitsRecordsCapability`
+For an explicitly installed-app integration, invoke `legacyHabitsEndpoint`
+over version 1 of `habitsRecordsCapability`
 with the batch JSON as the envelope's `request`. For a signed-in account,
 pass the selected `{owner, node}`, `issued` in Unix seconds, and a signature
 of `recordsRequestProof(scope, endpoint, request, issued)`. For a device-only
 user, pass `{owner: "", node: "", localUser: sourceUser}` while signed out.
 The device-only scope uses the signed Android installed-app transport and
 has its own Habits document without an upload queue. The embedded tab accepts
-the same `localUser` scope.
+the same `localUser` scope. If the released account kept an owner and node with
+sync disabled, pass `false` as the fourth reader argument. Its batch keeps the
+signed account scope and saves the rows without enqueuing them or requesting a
+sync. Retrying that batch after enabling sync still returns its existing receipt.
 
 Send batches in order and retain the source snapshot until all return `ok`.
 Retry an identical batch after `pending` or a conditional-write `conflict`,

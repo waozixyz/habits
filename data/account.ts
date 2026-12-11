@@ -21,7 +21,8 @@ import { createExchange } from "./sync/exchange";
 function prepareAccountDocument(
   before: Snapshot,
   change: Commit,
-  revision: string
+  revision: string,
+  enqueue: boolean
 ): Prepared | undefined {
   const prepared = prepareRows(change.records);
   if (prepared === undefined) {
@@ -31,8 +32,8 @@ function prepareAccountDocument(
     mergeRecords(before.records, prepared, revision, Math.floor(Date.now() / 1000))
   );
   const next = prepareDocument(before.document, records, change.records, change.id);
-  if (next === undefined) {
-    return undefined;
+  if (next === undefined || !enqueue) {
+    return next;
   }
   const queued = queueChanges(outbox(before.document), records, change.records);
   if (queued === undefined) {
@@ -43,9 +44,13 @@ function prepareAccountDocument(
 }
 // A store captures one owner/server pair. Account switching creates another
 // store; it never renames, imports or writes the standalone guest document.
-export function createAccountStore(storage: DocumentStorage, scope: AccountScope) {
+export function createAccountStore(storage: DocumentStorage, scope: AccountScope, enqueue = true) {
   const scoped = accountDocuments(storage, scope),
-    store = createStore(scoped, prepareAccountDocument, validAccountDocument);
+    store = createStore(
+      scoped,
+      (before, change, revision) => prepareAccountDocument(before, change, revision, enqueue),
+      validAccountDocument
+    );
   // The outbox acknowledgment write. It is accepted once and polled on the
   // following calls until it is durable.
   let ack: DocumentWrite | undefined;

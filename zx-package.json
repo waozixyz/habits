@@ -1,7 +1,7 @@
 {
   "format": 1,
   "name": "waozi/habits",
-  "description": "The Habits view and link contracts for applications with a Habits records provider.",
+  "description": "The Habits module, records store and link contracts for embedding applications.",
   "entries": {
     "embedded": {
       "source": "embedded.tsx",

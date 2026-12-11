@@ -1,6 +1,6 @@
 import { copyObject, isObject } from "ziran/json/json";
 import type { DocumentStorage, DocumentWrite } from "ziran/storage/documents";
-import { breezeImportRows } from "../imports/breeze";
+import { breezeImportRows } from "../imports/breeze-rows";
 import type { LegacyHabitsBatch } from "../legacy-contract";
 import { documentName, load } from "./document";
 import type { Document } from "./document";
@@ -18,7 +18,7 @@ export interface LegacyImportResult {
 }
 
 /** Import rows, the receipt and any account uploads in one conditional write. */
-export function createLegacyImporter(storage: DocumentStorage, sync: boolean) {
+export function createLegacyImporter(storage: DocumentStorage, account: boolean) {
   let pending: { id: string; write: DocumentWrite; changed: boolean } | undefined;
   return (batch: LegacyHabitsBatch): LegacyImportResult => {
     if (pending !== undefined) {
@@ -37,7 +37,7 @@ export function createLegacyImporter(storage: DocumentStorage, sync: boolean) {
         return { status: "pending", changed: false };
       }
     }
-    const before = load(storage, sync ? validAccountDocument : undefined);
+    const before = load(storage, account ? validAccountDocument : undefined);
     if (before.status !== "ok") {
       return { status: before.status, changed: false };
     }
@@ -61,7 +61,7 @@ export function createLegacyImporter(storage: DocumentStorage, sync: boolean) {
         ? before.records
         : orderRecords(mergeRecords(before.records, rows, batch.id));
       next.records = JSON.stringify(records);
-      if (sync && rows !== undefined) {
+      if (account && batch.syncEnabled !== false && rows !== undefined) {
         const previous = outbox(before.document);
         // Original zero timestamps stay zero on disk. Date their uploads at
         // the first valid second so they cannot outrank newer account edits.

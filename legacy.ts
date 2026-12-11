@@ -38,7 +38,8 @@ function batchRecords(): Records {
 export function readBreezeSnapshot(
   root: string,
   name: string,
-  sourceUser: string
+  sourceUser: string,
+  syncEnabled?: boolean
 ): LegacyHabitsBatch[] {
   if (!validLegacyUser(sourceUser)) {
     throw "breeze.user";
@@ -63,12 +64,18 @@ export function readBreezeSnapshot(
   const batches: LegacyHabitsBatch[] = [];
   let batch = batchRecords();
   // An ASCII hex ID always has the same escaped size as the empty placeholder.
-  const emptyRequest = JSON.stringify({ id: "", sourceUser, records: batch });
+  const upload = syncEnabled === false ? false : undefined;
+  const emptyRequest = JSON.stringify({ id: "", sourceUser, syncEnabled: upload, records: batch });
   const overhead = 64 + byteLength(JSON.stringify(emptyRequest));
   let bytes = overhead;
   let count = 0;
   function finish() {
-    batches.push({ id: legacyBatchId(sourceUser, batch), sourceUser, records: batch });
+    batches.push({
+      id: legacyBatchId(sourceUser, batch),
+      sourceUser,
+      syncEnabled: upload,
+      records: batch
+    });
     batch = batchRecords();
     bytes = overhead;
     count = 0;

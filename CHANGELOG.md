@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Embed Habits with its normal records, screens and account sync inside the
+  host app, including direct import of Breeze Android upgrade history.
 - Import original Habits history from Breeze Android upgrade snapshots through
   scoped, retryable writes that preserve existing destination rows.
 

@@ -8,7 +8,8 @@ import { hosted } from "../host/client";
 import { enqueueNotification } from "../notifications";
 import { state } from "../state";
 import { t } from "../locale";
-import { breezeImportRows, readBreezeBackup } from "./breeze";
+import { readBreezeBackup } from "./breeze";
+import { breezeImportRows } from "./breeze-rows";
 
 // The ZIP reader refuses archives beyond 64 MiB of compressed input, and the
 // released file transfer copies at most 64 MiB, so both bounds agree.

@@ -2,7 +2,7 @@ import { parseJson } from "ziran";
 import { isObject } from "ziran/json/json";
 import type { AccountScope } from "ziran/storage/accounts";
 import { linkEndpoints, validLinkName } from "./contracts";
-import { linkCapability, linkVersion } from "./providers";
+import { createLinkRegistry as registry, linkCapability, linkVersion } from "./providers";
 import {
   decodeLinkRead as readLink,
   decodeLinkReceipt as readReceipt,
@@ -34,6 +34,7 @@ export type {
 
 export const installedLinksContract = { name: linkCapability, version: linkVersion };
 export const installedLinksEndpoints = linkEndpoints;
+export const createLinkRegistry = registry;
 
 export function decodeLinkRead(reply: string | undefined): LinkRead {
   return readLink(reply);

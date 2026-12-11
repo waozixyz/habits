@@ -199,9 +199,11 @@ export function startStandalone() {
         records,
         commitResult: store.commitResult,
         importLegacy: store.importLegacy,
-        committed: () => {
+        committed: (requestSync) => {
           refreshRecords();
-          service.request();
+          if (requestSync !== false) {
+            service.request();
+          }
         },
         sync: (operation) => {
           if (operation === 1) {
