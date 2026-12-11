@@ -17,6 +17,7 @@ import { returnToList } from "../navigation/overview";
 import { HabitBadge } from "../list/habit-row";
 import { historyDay } from "../history/days";
 import { filled } from "ziran/text/format";
+import { PracticeActions } from "../links/practice-actions";
 
 const views = [
   { key: "history", label: "profile_progress_title" },
@@ -91,12 +92,14 @@ export function HabitDetails() {
             label={() => t(state.locale.value, "edit_title")}
             onClick={() => editHabit(state.openId.value)}
           />
-          <IconButton
-            id="habit-details-statistics"
-            icon={106}
-            label={() => t(state.locale.value, "statistics_title")}
-            onClick={() => openStatistics(state.openId.value)}
-          />
+          <div when={state.habitTab.value === "history"}>
+            <IconButton
+              id="habit-details-statistics"
+              icon={106}
+              label={() => t(state.locale.value, "statistics_title")}
+              onClick={() => openStatistics(state.openId.value)}
+            />
+          </div>
         </div>
         <div className="detail-heading">
           <div className="habit-page-identity">
@@ -147,10 +150,11 @@ export function HabitDetails() {
             </button>
           </div>
         </div>
-        <div className="detail-streaks">
+        <div className="detail-streaks" when={state.habitTab.value === "history"}>
           <Streak />
           <Streak best />
         </div>
+        <PracticeActions />
         <div className="detail-views">
           {views.map((view) => (
             <button
@@ -171,7 +175,10 @@ export function HabitDetails() {
           <HistoryCalendar />
           <WeeklyHistory />
         </div>
-        <div className="habit-detail-card detail-recent">
+        <div
+          className="habit-detail-card detail-recent"
+          when={state.habitTab.value === "history"}
+        >
           <h2>{t(state.locale.value, "statistics_title")}</h2>
           <div className="detail-recent-figures">
             <div>

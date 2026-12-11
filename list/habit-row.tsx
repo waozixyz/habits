@@ -33,14 +33,18 @@ export function HabitBadge(props: { habit: () => HabitRecord; size?: number }) {
 
 export function HabitRow(props: { habit: () => HabitRecord }) {
   const offsets = [0, 1, 2, 3, 4, 5, 6];
+  const iconOnly = layout().nameWidth <= 112;
   return (
     <div>
       <div id={`habit-table-row-${props.habit().id}`} className="habit-table-row">
         <button
           id={`habit-name-${props.habit().id}`}
-          className="habit-name mui-text"
+          className={
+            iconOnly ? "habit-name mui-text habit-name-icon" : "habit-name mui-text"
+          }
           width={layout().nameWidth}
           aria-label={props.habit().name}
+          title={props.habit().name}
           aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
           onPointerDown={(event) => beginReorder(props.habit().id, event)}
           onPointerMove={drag.move}
@@ -52,7 +56,7 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
           onClick={(event) => drag.click(props.habit().id, event)}
         >
           <HabitBadge habit={props.habit} size={34} />
-          <p>{props.habit().name}</p>
+          <p when={!iconOnly}>{props.habit().name}</p>
         </button>
         {offsets.map((offset) => (
           <div

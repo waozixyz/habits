@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- Browse Daily completions one calendar year at a time with previous and next arrows.
+- Show each linked practice in habit details and request opening it through the Practice provider.
+- Show habit statistics in Activity, and browse the Week tab one calendar week at a time.
+- Show only habit icons when the name column is narrow.
+- Render rewards in compact rows, chart daily purchases and spending, and page the Shop activity history.
 - Fill the main screen height and scroll overflowing habits beneath fixed weekday headings.
 - Remove the Measurements last 30 days section from Statistics.
 - Reuse unchanged habit rows while touch gestures pan the list.

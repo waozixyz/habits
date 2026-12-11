@@ -11,6 +11,7 @@ import {
   canChangeShop
 } from "./actions";
 import { rewardIcon, rewardPrice, validRewardName } from "./validation";
+import { activityPageSize } from "./activity";
 
 let draftOwner = -1,
   draftVersion = 0;
@@ -21,6 +22,7 @@ export const form = {
   icon: signal(38),
   iconsOpen: signal(false)
 };
+export const activityLimit = signal(activityPageSize);
 
 export function shopWidth(): number {
   return Math.min(520, viewport().width - 32);
@@ -43,6 +45,7 @@ export function resetForm() {
 
 export function openShop() {
   resetForm();
+  activityLimit.value = activityPageSize;
   state.dialog.value = "";
   state.screen.value = "shop";
 }

@@ -1,6 +1,7 @@
 import { state } from "../state";
 import { drag } from "../list/reorder";
-import { resetForm } from "../shop/state";
+import { activityLimit, resetForm } from "../shop/state";
+import { activityPageSize } from "../shop/activity";
 import {
   entry,
   entryStart,
@@ -12,7 +13,7 @@ import {
 import { editor } from "../editor/state";
 import { cancelRound } from "../links/round-state";
 import { previewNameWidth } from "../list/layout";
-import { historyDays } from "../history/state";
+import { completionYear, weekOffset } from "../history/state";
 import { measurementSelection } from "../statistics/measurement-state";
 import { newHabit } from "../data/defaults";
 import { today } from "ziran/time/time";
@@ -31,6 +32,7 @@ export function restoreView(screen = "overview") {
   state.habitTab.value = "calendar";
   drag.cancel();
   resetForm();
+  activityLimit.value = activityPageSize;
   entry.value = emptyEntry();
   entryStart.value = "";
   entryEnd.value = "";
@@ -38,7 +40,8 @@ export function restoreView(screen = "overview") {
   resetTimeFields();
   cancelRound();
   previewNameWidth.value = 0;
-  historyDays.value = 31;
+  weekOffset.value = 0;
+  completionYear.value = 0;
   measurementSelection.value = { id: "", index: -1 };
   editor.draft.value = newHabit("", "", 0);
   editor.before.value = "";

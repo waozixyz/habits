@@ -43,6 +43,7 @@ for abi in $abis; do
         *) echo "unsupported Android ABI: $abi" >&2; exit 1 ;;
     esac
     ZIRAN_ANDROID_ABIS="$abi" \
+    ZIRAN_ANDROID_VERSION_CODE="${ZIRAN_ANDROID_VERSION_CODE:-4}" \
     ZIRAN_ANDROID_BUILD="$work" \
     ZIRAN_ANDROID_MANIFEST="$app/android/AndroidManifest.xml" \
     ZIRAN_ANDROID_RES="$work/res" \

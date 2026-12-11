@@ -100,13 +100,8 @@
 .history-running {
   font-size: var(--mui-font-14);
 }
-.history-load {
-  width: 100%;
-  height: 42px;
-  padding: 0 8px;
-  border: 0px solid #000000;
-  border-radius: 10px;
-  background: var(--dim);
-  color: var(--fg);
-  font-size: var(--mui-font-13);
+.history-week-days {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }

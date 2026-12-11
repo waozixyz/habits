@@ -9,9 +9,35 @@ import { IconButton } from "../components/icon-button";
 import { today, now, dateText } from "ziran/time/time";
 import { gridRows } from "ziran/ui/grid";
 import { VirtualList } from "ziran/ui/virtual-list";
+import { BarChart } from "ziran/charts/bars";
+import { slotDate } from "../statistics/chart-data";
+import type { Records } from "../data/records";
+import type { PurchaseStatistics as PurchaseTotals } from "../shop/statistics";
 
-function stats(id: string) {
-  return purchaseStatistics(model.value, id, today(), now());
+let previousRecords: Records | undefined;
+let previousDate = 0;
+let previousTime = 0;
+let previousTotals: PurchaseTotals | undefined;
+
+function stats(id: string): PurchaseTotals {
+  const records = model.value;
+  const date = today();
+  const at = now();
+  if (id !== "") {
+    return purchaseStatistics(records, id, date, at);
+  }
+  if (
+    previousRecords !== records ||
+    previousDate !== date ||
+    previousTime !== at ||
+    previousTotals === undefined
+  ) {
+    previousRecords = records;
+    previousDate = date;
+    previousTime = at;
+    previousTotals = purchaseStatistics(records, id, date, at);
+  }
+  return previousTotals!;
 }
 
 function value(index: number): number {
@@ -31,6 +57,29 @@ function label(index: number): string {
     ["shop_stats_purchases", "shop_stats_spent", "shop_stats_week", "shop_stats_month"][
       index
     ]
+  );
+}
+
+function PurchaseDiagram(props: { coins?: boolean }) {
+  const title = () => label(props.coins ? 1 : 0);
+  const values = () =>
+    props.coins ? stats("").daily_coins : stats("").daily_purchases;
+  return (
+    <section className="shop-card">
+      <h2>
+        {title()} · {label(3)}
+      </h2>
+      <BarChart
+        id={props.coins ? "purchase-spending-chart" : "purchase-count-chart"}
+        label={title}
+        values={values}
+        labels={() => values().map((_value, index) => slotDate(index))}
+        ticks={() => [slotDate(0), slotDate(29)]}
+        width={() => Math.max(1, shopWidth() - 34)}
+        color={() => "#00864b"}
+        height={104}
+      />
+    </section>
   );
 }
 
@@ -76,6 +125,8 @@ export function PurchaseStatistics() {
               dateText(stats("").last_date)
             )}
           </p>
+          <PurchaseDiagram />
+          <PurchaseDiagram coins />
         </div>
         <VirtualList
           id="reward-statistics-rows"

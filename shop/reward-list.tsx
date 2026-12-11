@@ -4,7 +4,7 @@ import { readStatus } from "../data/client";
 import { t } from "../locale";
 import { VirtualList } from "ziran/ui/virtual-list";
 import { rewards, balance, borrowLimit, canChangeShop } from "./actions";
-import { editReward, shopWidth } from "./state";
+import { editReward } from "./state";
 import { RewardIcon } from "./icons";
 
 export function RewardList() {
@@ -18,15 +18,9 @@ export function RewardList() {
         <VirtualList
           id="reward-rows"
           count={() => rewards().length}
-          rowHeight={shopWidth() < 380 ? 136 : 84}
+          rowHeight={56}
           render={(index) => (
-            <div
-              className={
-                shopWidth() < 380
-                  ? "shop-card reward-row stacked"
-                  : "shop-card reward-row"
-              }
-            >
+            <div className="reward-row">
               <button
                 id={`edit-reward-${rewards()[index].id}`}
                 className="reward-name"
@@ -34,14 +28,15 @@ export function RewardList() {
                 disabled={readStatus.value !== "ok"}
                 onClick={() => editReward(rewards()[index].id)}
               >
-                <RewardIcon id={() => rewards()[index].icon} />
+                <RewardIcon id={() => rewards()[index].icon} size={24} />
                 <p>{rewards()[index].name}</p>
               </button>
               <div className="reward-price">
                 <CoinAmount amount={() => rewards()[index].price} />
                 <button
                   id={`buy-reward-${rewards()[index].id}`}
-                  className="shop-action"
+                  className="shop-action reward-buy"
+                  aria-label={t(state.locale.value, "shop_buy_button")}
                   disabled={
                     !canChangeShop() ||
                     rewards()[index].price * 2 > balance() + borrowLimit() * 2

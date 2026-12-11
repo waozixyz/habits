@@ -148,6 +148,20 @@
   font-weight: 700;
 }
 
+.detail-practice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.habits button.detail-practice-action {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  text-align: start;
+}
+
 #habit-page .detail-history-caption {
   margin: 4px 0 10px;
 }

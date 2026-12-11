@@ -141,20 +141,20 @@
 .reward-row {
   display: flex;
   align-items: center;
-  gap: 12px;
-  height: 74px;
-  margin: 0 0 10px;
-  padding: 12px;
+  gap: 8px;
+  height: 56px;
+  padding: 0 4px;
+  border-bottom: 1px solid var(--mui-divider);
 }
 .reward-name {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   min-width: 0;
   height: var(--shop-control-size);
   flex-grow: 1;
   padding: 0;
-  background: var(--card);
+  background: transparent;
   color: var(--fg);
   border: 0px solid #000000;
 }
@@ -168,17 +168,14 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 12px;
+  flex-shrink: 0;
+  gap: 8px;
 }
-.reward-row.stacked {
-  display: block;
-  height: 126px;
-}
-.reward-row.stacked .reward-name {
-  width: 100%;
-}
-.reward-row.stacked .reward-price {
-  margin-top: 4px;
+.shop-screen .reward-buy {
+  max-width: 112px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .shop-activity-list {
   padding: 0;
@@ -188,10 +185,18 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 56px;
-  padding: 8px 4px;
+  height: 64px;
+  padding: 4px;
   border-bottom: 1px solid var(--mui-divider);
   border-radius: 0;
+}
+.shop-activity-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.shop-screen .shop-activity-more {
+  margin: 8px 0;
 }
 .shop-activity-icon {
   display: flex;

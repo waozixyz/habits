@@ -13,9 +13,11 @@ export interface Activity {
   at: number;
 }
 
-function add(rows: Activity[], row: Activity) {
+export const activityPageSize = 10;
+
+function add(rows: Activity[], row: Activity, limit: number) {
   let at = rows.length;
-  if (at === 10) {
+  if (at === limit) {
     if (rows[at - 1].at >= row.at) {
       return;
     }
@@ -30,7 +32,7 @@ function add(rows: Activity[], row: Activity) {
   rows[at] = row;
 }
 
-export function recentActivity(records: Records): Activity[] {
+export function recentActivity(records: Records, limit = activityPageSize): Activity[] {
   const rows: Activity[] = [];
   for (let i = 0; i < records.wallet.length; i++) {
     const row = records.wallet[i];
@@ -44,14 +46,18 @@ export function recentActivity(records: Records): Activity[] {
         break;
       }
     }
-    add(rows, {
-      id: row.id,
-      name: row.name,
-      icon,
-      halves: (row.kind === 1 ? -2 : 2) * row.coins,
-      date: row.local_date || localDate(row.at),
-      at: row.at
-    });
+    add(
+      rows,
+      {
+        id: row.id,
+        name: row.name,
+        icon,
+        halves: (row.kind === 1 ? -2 : 2) * row.coins,
+        date: row.local_date || localDate(row.at),
+        at: row.at
+      },
+      limit
+    );
   }
   for (let i = 0; i < records.days.length; i++) {
     const day = records.days[i];
@@ -62,14 +68,18 @@ export function recentActivity(records: Records): Activity[] {
       }
       const halves = earned(habit, day, records.changes);
       if (halves !== 0) {
-        add(rows, {
-          id: `habit:${habit.id}:${day.local_date}`,
-          name: habit.name,
-          icon: shownIcon(habit.icon, habit.sync_activity),
-          halves,
-          date: day.local_date,
-          at: day.updated_at
-        });
+        add(
+          rows,
+          {
+            id: `habit:${habit.id}:${day.local_date}`,
+            name: habit.name,
+            icon: shownIcon(habit.icon, habit.sync_activity),
+            halves,
+            date: day.local_date,
+            at: day.updated_at
+          },
+          limit
+        );
       }
       break;
     }

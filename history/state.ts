@@ -4,14 +4,11 @@ import { scrollBy } from "ziran/scroll/index";
 import { state } from "../state";
 import { rememberListPosition } from "../navigation/overview";
 
-export const historyDays = signal(31);
+export const weekOffset = signal(0);
+export const completionYear = signal(0);
 
 const returning = signal(false);
 let departureTop = 0;
-
-export function loadMore() {
-  historyDays.value = Math.min(36500, historyDays.value + 31);
-}
 
 export function openHistory(id: string) {
   if (state.screen.value === "archive" || state.screen.value === "overview") {
@@ -20,6 +17,8 @@ export function openHistory(id: string) {
   state.openId.value = id;
   state.screen.value = "habit";
   state.habitTab.value = "history";
+  completionYear.value = 0;
+  weekOffset.value = 0;
   returning.value = false;
   scrollBy(-2147483648);
 }
