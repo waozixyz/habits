@@ -18,13 +18,14 @@ export function RewardList() {
         <VirtualList
           id="reward-rows"
           count={() => rewards().length}
-          rowHeight={56}
+          rowHeight={64}
           render={(index) => (
             <div className="reward-row">
               <button
                 id={`edit-reward-${rewards()[index].id}`}
                 className="reward-name"
                 aria-label={rewards()[index].name}
+                title={rewards()[index].name}
                 disabled={readStatus.value !== "ok"}
                 onClick={() => editReward(rewards()[index].id)}
               >

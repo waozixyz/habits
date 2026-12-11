@@ -4,6 +4,7 @@ import { shopWidth } from "../shop/state";
 import { ShopSummary } from "../shop/summary";
 import { RewardList } from "../shop/reward-list";
 import { BuyConfirmation } from "../shop/confirmation";
+import { BorrowDialog } from "../shop/borrow";
 import { RewardForm } from "../shop/form";
 import { ActivityList } from "../shop/activity-list";
 import { IconButton } from "../components/icon-button";
@@ -23,6 +24,7 @@ export function Shop() {
           <h1>{t(state.locale.value, "shop_title")}</h1>
         </div>
         <BuyConfirmation />
+        <BorrowDialog />
         <ShopSummary />
         <RewardList />
         <RewardForm />

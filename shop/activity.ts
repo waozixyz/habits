@@ -13,14 +13,11 @@ export interface Activity {
   at: number;
 }
 
-export const activityPageSize = 10;
+export const activityPageSize = 5;
 
 function add(rows: Activity[], row: Activity, limit: number) {
   let at = rows.length;
   if (at === limit) {
-    if (rows[at - 1].at >= row.at) {
-      return;
-    }
     at--;
   } else {
     rows.push(row);
@@ -34,9 +31,10 @@ function add(rows: Activity[], row: Activity, limit: number) {
 
 export function recentActivity(records: Records, limit = activityPageSize): Activity[] {
   const rows: Activity[] = [];
+  const canInclude = (at: number) => rows.length < limit || rows[limit - 1].at < at;
   for (let i = 0; i < records.wallet.length; i++) {
     const row = records.wallet[i];
-    if (row.deleted_at !== 0 || row.kind === 2) {
+    if (row.deleted_at !== 0 || row.kind === 2 || !canInclude(row.at)) {
       continue;
     }
     let icon = 38;
@@ -61,6 +59,9 @@ export function recentActivity(records: Records, limit = activityPageSize): Acti
   }
   for (let i = 0; i < records.days.length; i++) {
     const day = records.days[i];
+    if (!canInclude(day.updated_at)) {
+      continue;
+    }
     for (let j = 0; j < records.habits.length; j++) {
       const habit = records.habits[j];
       if (habit.id !== day.habit_id || habit.deleted_at !== 0) {

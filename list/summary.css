@@ -67,9 +67,14 @@
 }
 
 .summary-shop .coin-amount {
+  height: 20px;
   gap: 3px;
   font-size: var(--mui-font-12);
   font-weight: 600;
+}
+
+.summary-shop .coin-amount p {
+  line-height: 16px;
 }
 
 .habits button.habit-add-button {

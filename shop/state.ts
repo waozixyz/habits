@@ -2,14 +2,8 @@ import { signal } from "ziran";
 import { state } from "../state";
 import { bounds, viewport } from "ziran";
 import { integer } from "ziran/text/ascii";
-import { setSetting, recordOwner, readStatus } from "../data/client";
-import {
-  saveReward,
-  deleteReward,
-  borrowLimit,
-  findReward,
-  canChangeShop
-} from "./actions";
+import { recordOwner, readStatus } from "../data/client";
+import { saveReward, deleteReward, findReward, canChangeShop } from "./actions";
 import { rewardIcon, rewardPrice, validRewardName } from "./validation";
 import { activityPageSize } from "./activity";
 
@@ -119,15 +113,4 @@ export function stepPrice(step: number) {
   form.price.value = String(
     Math.max(1, Math.min(9999, (price === price ? price : 5) + step))
   );
-}
-
-export function changeBorrow(value: string) {
-  const number = integer(value);
-  if (canChangeShop() && number >= 0 && number <= 9999) {
-    setSetting("habit_shop_borrow_limit", String(number));
-  }
-}
-
-export function stepBorrow(step: number) {
-  changeBorrow(String(Math.max(0, Math.min(9999, borrowLimit() + step))));
 }

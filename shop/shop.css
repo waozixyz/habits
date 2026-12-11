@@ -97,6 +97,14 @@
   flex-grow: 1;
   min-width: 0;
 }
+.shop-screen .shop-bank {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--shop-control-size);
+  padding: 0;
+}
 .shop-card.shop-balance-card > .shop-primary {
   flex-shrink: 0;
   width: auto;
@@ -142,9 +150,12 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 56px;
-  padding: 0 4px;
-  border-bottom: 1px solid var(--mui-divider);
+  height: 58px;
+  margin: 0 0 6px;
+  padding: 0 8px;
+  border: 1px solid var(--mui-divider);
+  border-radius: 12px;
+  background: var(--card);
 }
 .reward-name {
   display: flex;
