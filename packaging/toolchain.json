@@ -7,8 +7,11 @@
     "ziran/gltf": "d64d6b4e74119aebf692873f8fd36d607842bf2f",
     "ziran/graphics": "c018ea7d2451785c55b00b378aa5488ea649b62a",
     "ziran/host": "e57f8eab328a2a61b244deef35ed7f96610405d7",
+    "ziran/i18n": "5698d2e60e885ee3c06ee0e00d7d9a067b542093",
     "ziran/text": "726cfd92f015fd47efad7687785cb2ea6ff74f71",
-    "ziran/three": "5b50f30fce84bc550f3f4ddb65889096b539131b"
+    "ziran/theme": "f7fcce7dbc1192d83523dfad5831de74b59bd506",
+    "ziran/three": "5b50f30fce84bc550f3f4ddb65889096b539131b",
+    "ziran/time": "3cc463ce4288266705d60fc2b0b946763f3ec5c9"
   },
   "providers": {
     "waozi/entity": "e07724031cc6c806a12fc57fe53534a27f64b947",
