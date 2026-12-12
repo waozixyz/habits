@@ -53,9 +53,9 @@ export function Statistics() {
           <h1>{t(state.locale.value, "statistics_title")}</h1>
         </header>
         <div className="statistics-scope">
-          <div when={statistics().habit !== undefined}>
+          {statistics().habit !== undefined ? (
             <HabitBadge habit={() => statistics().habit!} size={34} />
-          </div>
+          ) : undefined}
           <p>{statistics().habit?.name ?? t(state.locale.value, "stats_all_habits")}</p>
         </div>
         <div className="statistics-overview">
@@ -95,11 +95,13 @@ export function Statistics() {
             <WeekdayPattern width={activityWidth} />
           </div>
         </div>
-        <SpanSummary />
-        <AnswerSummary />
-        <PracticeTime />
-        <PracticeMood />
-        <PracticeHolds />
+        {statistics().habit?.span ? <SpanSummary /> : undefined}
+        {statistics().habit && statistics().charts.length > 1 ? (
+          <AnswerSummary />
+        ) : undefined}
+        {statistics().practice.linked ? <PracticeTime /> : undefined}
+        {statistics().practice.moodTotal > 0 ? <PracticeMood /> : undefined}
+        {statistics().practice.hasHolds ? <PracticeHolds /> : undefined}
         <Changes />
       </div>
     </section>

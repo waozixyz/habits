@@ -126,8 +126,8 @@ export default (
       style={appearance.style() + "padding:0 16px 16px"}
       onFrame={verify}
     >
-      <Overview />
-      <Statistics />
+      {state.screen.value === "overview" ? <Overview /> : undefined}
+      {state.screen.value === "statistics" ? <Statistics /> : undefined}
     </main>
   </window>
 );

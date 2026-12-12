@@ -17,7 +17,8 @@ import "./history/history.css";
 import "./shop/shop.css";
 import "./statistics/statistics.css";
 import { state } from "./state";
-import { selected } from "./habit/selectors";
+import { findHabit, selected } from "./habit/selectors";
+import { drag } from "./list/reorder";
 import { editor } from "./editor/state";
 import { refreshShortcuts } from "./links/shortcuts";
 import { languageCodes, languageDirections } from "ziran/i18n/languages";
@@ -122,20 +123,30 @@ export function App(props: { frame?: (time: number) => boolean; children?: unkno
       dir={languageDirections[state.locale.value]}
       onKeyDown={(event) => (event.key === "Escape" ? back() : false)}
     >
-      <Overview />
-      <Archive />
-      <HabitDetails />
-      <Editor />
-      <Day />
-      <Shop />
-      <PurchaseStatistics />
-      <Statistics />
-      <Profile />
+      {state.screen.value === "overview" ? <Overview /> : undefined}
+      {state.screen.value === "archive" ? <Archive /> : undefined}
+      {state.screen.value === "habit" && findHabit(state.openId.value) ? (
+        <HabitDetails />
+      ) : undefined}
+      {state.screen.value === "editor" ? <Editor /> : undefined}
+      {state.screen.value === "day" && findHabit(state.openId.value) ? (
+        <Day />
+      ) : undefined}
+      {state.screen.value === "shop" ? <Shop /> : undefined}
+      {state.screen.value === "purchase-statistics" ? (
+        <PurchaseStatistics />
+      ) : undefined}
+      {state.screen.value === "statistics" ? <Statistics /> : undefined}
+      {state.screen.value === "profile" ? <Profile /> : undefined}
       <div when={listPositionPending()} onFrame={restoreListPosition} />
-      <ReorderPreview />
+      {drag.active.value !== "" ? <ReorderPreview /> : undefined}
       <div when={dayPress.active.value !== ""} onFrame={dayPress.frame} />
-      <EntryDialog />
-      <CountDialog />
+      {state.dialog.value === "entry" && findHabit(state.openId.value) ? (
+        <EntryDialog />
+      ) : undefined}
+      {state.dialog.value === "count" && findHabit(state.openId.value) ? (
+        <CountDialog />
+      ) : undefined}
       <StatusNotice />
       {props.children}
     </main>
