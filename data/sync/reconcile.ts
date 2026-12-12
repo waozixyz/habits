@@ -28,6 +28,9 @@ export function remoteIds(
   records: Records,
   incoming: Record<string, unknown>[]
 ): Record<string, string> {
+  if (incoming.length === 0) {
+    return {};
+  }
   const byName: Record<string, string> = {},
     incomingIds: Record<string, boolean> = {},
     mapping: Record<string, string> = {};
@@ -60,7 +63,15 @@ export function remoteIds(
   return mapping;
 }
 
+// Day-only sync events share the immutable habits array. Keep just its last
+// reconciliation result, which mergeIds only reads.
+let checkedHabits: HabitRecord[] | undefined;
+let checkedIds: Record<string, string> = {};
+
 export function duplicateIds(records: Records): Record<string, string> {
+  if (records.habits === checkedHabits) {
+    return checkedIds;
+  }
   const keepers: Record<string, HabitRecord> = {},
     mapping: Record<string, string> = {};
   for (let i = 0; i < records.habits.length; i++) {
@@ -90,6 +101,8 @@ export function duplicateIds(records: Records): Record<string, string> {
       mapping["$" + row.id] = keeper.id;
     }
   }
+  checkedHabits = records.habits;
+  checkedIds = mapping;
   return mapping;
 }
 // Resolve a whole ID map in linear passes. There is no fixed habit-count limit.

@@ -16,6 +16,11 @@ trap 'rm -rf "$work"' EXIT
 ./ziran icons "$app/assets/icon.png" -o "$work/res"
 
 mode=${1:-build}
+# Use the compact native build and compress the app image and library together
+# with the other APK entries. Play bundles are packaged separately by Gradle.
+if [ "${ZIRAN_ANDROID_EDITION:-standard}" != gplay ]; then
+    export ZIRAN_ANDROID_COMPRESSION=${ZIRAN_ANDROID_COMPRESSION:-maximum}
+fi
 case "$mode" in
     build|install|run) ;;
     *) echo 'expected build, install or run' >&2; exit 1 ;;

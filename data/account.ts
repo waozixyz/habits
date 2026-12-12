@@ -7,8 +7,7 @@ import { documentName, load, prepareDocument } from "./document";
 import type { Document, Prepared, Snapshot } from "./document";
 import { createStore } from "./store";
 import { createLegacyImporter } from "./legacy-import";
-import { mergeRecords } from "./merge";
-import { orderRecords } from "./order";
+import { mergeAccountRecords } from "./order";
 import { queueChanges } from "./queue";
 import type { Commit, Records } from "./records";
 import { emptyRecords } from "./wire";
@@ -28,8 +27,11 @@ function prepareAccountDocument(
   if (prepared === undefined) {
     return undefined;
   }
-  const records = orderRecords(
-    mergeRecords(before.records, prepared, revision, Math.floor(Date.now() / 1000))
+  const records = mergeAccountRecords(
+    before.records,
+    prepared,
+    revision,
+    Math.floor(Date.now() / 1000)
   );
   const next = prepareDocument(before.document, records, change.records, change.id);
   if (next === undefined || !enqueue) {
@@ -44,11 +46,16 @@ function prepareAccountDocument(
 }
 // A store captures one owner/server pair. Account switching creates another
 // store; it never renames, imports or writes the standalone guest document.
-export function createAccountStore(storage: DocumentStorage, scope: AccountScope, enqueue = true) {
+export function createAccountStore(
+  storage: DocumentStorage,
+  scope: AccountScope,
+  enqueue = true
+) {
   const scoped = accountDocuments(storage, scope),
     store = createStore(
       scoped,
-      (before, change, revision) => prepareAccountDocument(before, change, revision, enqueue),
+      (before, change, revision) =>
+        prepareAccountDocument(before, change, revision, enqueue),
       validAccountDocument
     );
   // The outbox acknowledgment write. It is accepted once and polled on the

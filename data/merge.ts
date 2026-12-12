@@ -19,6 +19,7 @@ interface DayEdit {
   previous?: DayRecord;
   row: DayRecord;
   index: number;
+  position?: number;
 }
 
 let edit: DayEdit | undefined;
@@ -92,7 +93,8 @@ function mergeRows(
   before: unknown[],
   changes: unknown[],
   group: string,
-  timestamp: number
+  timestamp: number,
+  position?: number
 ): unknown[] {
   if (!changes.length) {
     return before;
@@ -105,7 +107,14 @@ function mergeRows(
   for (let i = 0; i < changes.length; i++) {
     const change = changes[i] as Record<string, unknown>,
       key = positions === undefined ? "" : "$" + rowId(change, group),
-      found = positions === undefined ? scan(rows, change, group) : -1,
+      found =
+        position !== undefined
+          ? position < rows.length && sameRow(rows[position], change, group)
+            ? position
+            : -1
+          : positions === undefined
+            ? scan(rows, change, group)
+            : -1,
       at = positions === undefined ? (found < 0 ? undefined : found) : positions[key];
     const previous = at !== undefined ? rows[at] : {};
     const next = mergeObject(previous, change);
@@ -122,6 +131,7 @@ function mergeRows(
         after: rows as DayRecord[],
         previous: at === undefined ? undefined : (previous as DayRecord),
         row: next as DayRecord,
+        position,
         index: at === undefined ? rows.length : at
       };
     }
@@ -141,7 +151,8 @@ export function mergeRecords(
   before: Records,
   changes: Records,
   revision: string,
-  timestamp = 0
+  timestamp = 0,
+  dayPosition?: number
 ): Records {
   const result = copyObject(before) as Records;
   result.revision = revision;
@@ -152,7 +163,8 @@ export function mergeRecords(
       before[group] as unknown[],
       changes[group] as unknown[],
       group,
-      timestamp
+      timestamp,
+      group === "days" && changes.days.length === 1 ? dayPosition : undefined
     );
   }
   return result;

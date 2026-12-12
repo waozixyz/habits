@@ -62,7 +62,10 @@ error responses share the same types. The overview uses the linked `scroll`
 and `ui` sources for touch scrolling inside the list. The UI test
 runs the actual screens on a private display with an isolated in-memory fixture.
 
-The Android script writes `build/habits-armeabi-v7a.apk` and
+The Android development script requires `7z` for maximum APK compression.
+The default `-Os` build uses Thumb-2 on ARMv7. Set `ZIRAN_ANDROID_COMPRESSION`
+to `standard` for the regular packaging settings.
+The script writes `build/habits-armeabi-v7a.apk` and
 `build/habits-arm64-v8a.apk` in the Habits directory, with matching
 `.symbols.zip` crash symbols. Set `ZIRAN_ANDROID_ABIS` to select architectures.
 Launcher resources are generated from the original PNG for each Android density.

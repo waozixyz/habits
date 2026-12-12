@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Reduce the Android device APK size. Find single check-ins by binary search
+  in ordered account histories and reuse duplicate checks during day-only sync.
+
 - Reuse rows already drawn beyond the viewport during touch scrolling. Skip
   hidden day controls and share repeated lookups within a cell.
 - Trim unused ZX code and resources. The embedded build lets a host
