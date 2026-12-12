@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+    <EmbeddedResource Include="$(HabitsSite)/*" Exclude="$(HabitsSite)/_headers" Condition="'$(HabitsSite)' != ''">
+      <LogicalName>site/%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Target Name="RequireApplication" BeforeTargets="BeforeBuild">
+    <Error Condition="!Exists('$(HabitsSite)/index.html') Or !Exists('$(HabitsSite)/habits-web-web.zx') Or !Exists('$(HabitsSite)/habits-web.wasm')" Text="Provide the compiled HabitsSite directory." />
+  </Target>
+</Project>

@@ -1,0 +1,67 @@
+name: F-Droid compatibility
+
+# Builds calls this on every push and pull request. Also exercise an exact
+# candidate independently and refresh the scanner's verdict every day.
+on:
+  workflow_call:
+    inputs:
+      revision:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Full candidate commit SHA (defaults to this run's commit)
+        type: string
+        required: false
+  schedule:
+    - cron: '23 7 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  rebuild:
+    name: F-Droid source scan, clean build and APK scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    container:
+      image: registry.gitlab.com/fdroid/fdroidserver@sha256:1ea8bef1820bff06c2974e31b4fc4c79c364cd24231b86e71fa4b926797e0dac
+    env:
+      ANDROID_HOME: /opt/android-sdk
+      ANDROID_SDK_ROOT: /opt/android-sdk
+      CANDIDATE: ${{ inputs.revision || github.sha }}
+    steps:
+      - name: Check the revision and prepare fdroidserver
+        shell: bash
+        run: |
+          [[ "$CANDIDATE" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          apt-get update
+          apt-get install -y --no-install-recommends git fdroidserver openjdk-21-jdk-headless
+          update-alternatives --set java /usr/lib/jvm/java-21-openjdk-amd64/bin/java
+          git config --global http.version HTTP/1.1
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          ref: ${{ env.CANDIDATE }}
+          path: build/xyz.waozi.habits
+          persist-credentials: false
+      - name: Provision Android SDK and NDK
+        run: sdkmanager --sdk_root=/opt/android-sdk 'ndk;28.2.13676358' 'build-tools;36.0.0' 'platforms;android-36' 'cmake;3.22.1'
+      - name: Build the exact metadata without cached application sources
+        run: python3 build/xyz.waozi.habits/scripts/fdroid-ci.py
+      - name: Verify the source and APK are Google-free
+        uses: kryonlabs/kryon/.github/actions/google-free@7217475dfa7f462939e47e3f0bc918aef248b179
+        with:
+          source: build/xyz.waozi.habits
+          packages: tmp/*.apk
+      - name: Preserve the unsigned APK, generated metadata and scanner logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fdroid-unsigned
+          path: |
+            tmp/*.apk
+            metadata/
+            logs/
+          if-no-files-found: error
+          retention-days: 14

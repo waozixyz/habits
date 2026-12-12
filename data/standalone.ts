@@ -59,7 +59,7 @@ export function startStandalone() {
   let installed: InstalledLinks | undefined;
   let recordAccess: InstalledRecordOwner | undefined;
   let localAccess: InstalledRecordOwner | undefined;
-  const pollAccounts = startStandaloneAccounts();
+  const pollAccounts = startStandaloneAccounts(identity, "habits");
   function stopSync() {
     if (active !== undefined) {
       active.stop();

@@ -1,0 +1,38 @@
+Categories:
+  - Time
+License: BSD-3-Clause
+AuthorName: Waozi
+WebSite: https://habits.waozi.xyz
+SourceCode: https://github.com/waozixyz/habits
+IssueTracker: https://github.com/waozixyz/habits/issues
+Changelog: https://github.com/waozixyz/habits/blob/master/CHANGELOG.md
+AutoName: Habits
+RepoType: git
+Repo: https://github.com/waozixyz/habits.git
+
+Builds:
+  - versionName: '0.1'
+    versionCode: @SEQUENCE@
+    commit: @COMMIT@
+    sudo:
+      - apt-get update
+      - apt-get install -y --no-install-recommends build-essential ca-certificates curl git xz-utils zip unzip openjdk-21-jdk-headless cmake meson ninja-build pkg-config python3-pil python3-numpy libssl-dev libpng-dev libwebp-dev libsqlite3-dev
+      - curl -fsSL --retry 3 https://nodejs.org/dist/v22.23.5/node-v22.23.5-linux-x64.tar.xz -o /tmp/habits-node.tar.xz
+      - echo 'cdeb8670a0c81f51b4dc4ac61919f9b1ad917b304bf8221eb939570663d240f8  /tmp/habits-node.tar.xz' | sha256sum -c -
+      - mkdir -p /opt/habits-node
+      - tar --no-same-owner -xJf /tmp/habits-node.tar.xz -C /opt/habits-node --strip-components=1
+      - rm /tmp/habits-node.tar.xz
+    output: build/habits-fdroid-unsigned.apk
+    build:
+      - export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+      - export PATH=/opt/habits-node/bin:$JAVA_HOME/bin:$PATH
+      - export ANDROID_NDK_HOME=$$NDK$$
+      - export ZIRAN="$(python3 scripts/toolchain.py --install)"
+      - test -x "$ZIRAN"
+      - bash scripts/android.sh fdroid
+    ndk: 28.2.13676358
+
+AutoUpdateMode: None
+UpdateCheckMode: None
+CurrentVersion: '0.1'
+CurrentVersionCode: @SEQUENCE@

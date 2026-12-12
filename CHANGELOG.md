@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Use your Waozi account in standalone Habits at https://habits.waozi.xyz and keep your profile and habit history in sync.
+
 - Group Breeze snapshot migration and its batch contract under `imports/`,
   preserving the public `waozi/habits/legacy` package entry.
 

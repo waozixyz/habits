@@ -64,7 +64,6 @@ export function Profile() {
       onBack={() => {
         state.screen.value = "overview";
       }}
-      unlocked={(app) => app === "habits"}
     />
   );
 }

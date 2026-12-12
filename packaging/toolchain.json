@@ -1,0 +1,19 @@
+{
+  "compiler": "5955f68761cf12814505bb37930a92f311db7aad",
+  "support": {
+    "ziran/avif": "cc8c7532ae39742598fea23925dfa831a599bd66",
+    "ziran/bytes": "6acc17b6d6a95a54e33507a9752e2dcbc34ff4e1",
+    "ziran/graphics": "c018ea7d2451785c55b00b378aa5488ea649b62a",
+    "ziran/host": "e57f8eab328a2a61b244deef35ed7f96610405d7",
+    "ziran/text": "726cfd92f015fd47efad7687785cb2ea6ff74f71",
+    "ziran/three": "5b50f30fce84bc550f3f4ddb65889096b539131b"
+  },
+  "providers": {
+    "waozi/entity": "e07724031cc6c806a12fc57fe53534a27f64b947",
+    "ziran/charts": "7411f2b4cbbb4910fc8e5cfd0f51bc5da8ee11d4",
+    "ziran/icons": "7fa7c0a379dfb90ed49e562e935a4edf13c4fa22",
+    "ziran/mui": "313672d79711925485db91f53dd6ae56363a3055",
+    "ziran/scroll": "360a28e5943db5fc8e4a63c41d29575cb6008ea7",
+    "ziran/ui": "758e04f37a636daa154c8301a8a9d40ff8d380b9"
+  }
+}

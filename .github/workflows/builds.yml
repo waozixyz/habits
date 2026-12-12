@@ -1,0 +1,193 @@
+name: Habits builds
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: habits-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fdroid:
+    uses: ./.github/workflows/fdroid.yml
+    with:
+      revision: ${{ github.sha }}
+
+  android:
+    name: Android ${{ matrix.edition }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [standard, gplay]
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/toolchain
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        if: matrix.edition == 'gplay'
+        with:
+          gradle-version: '8.13'
+      - name: Install SDK and NDK
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install 'ndk;28.2.13676358' 'build-tools;36.0.0' 'platforms;android-35' 'platforms;android-36' 'cmake;3.22.1'
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358" >> "$GITHUB_ENV"
+      - run: bash scripts/android.sh ${{ matrix.edition }}
+      - name: Check Gradle scopes and APK libraries
+        uses: kryonlabs/kryon/.github/actions/google-free@7217475dfa7f462939e47e3f0bc918aef248b179
+        with:
+          source: .
+          packages: build/*-unsigned.apk
+          expect-google: ${{ matrix.edition == 'gplay' && 'true' || 'false' }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: android-${{ matrix.edition }}
+          path: |
+            build/*-unsigned.apk
+            build/*.symbols.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  sign:
+    name: Sign and verify all three APKs
+    needs: [android, fdroid]
+    if: github.repository == 'waozixyz/habits' && github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/sign.sh
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: android-*
+          merge-multiple: true
+          path: build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: fdroid-unsigned
+          path: fdroid
+      - name: Select only the APK built and scanned by fdroidserver
+        run: |
+          set -- fdroid/tmp/xyz.waozi.habits_*.apk
+          test "$#" = 1 && test -f "$1" || exit 1
+          cp "$1" build/habits-fdroid-unsigned.apk
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install 'build-tools;36.0.0'
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends apksigcopier
+      - name: Sign using the Habits certificate
+        env:
+          KEYSTORE: ${{ secrets.HABITS_ANDROID_KEYSTORE }}
+          PASSWORD: ${{ secrets.HABITS_ANDROID_KEYSTORE_PASSWORD }}
+        run: bash scripts/sign.sh
+      - name: Reconstruct the signed F-Droid APK from the scanned artifact and compare every byte
+        run: |
+          apksigcopier copy build/habits-fdroid.apk fdroid/tmp/*.apk "$RUNNER_TEMP/rebuilt.apk"
+          cmp build/habits-fdroid.apk "$RUNNER_TEMP/rebuilt.apk"
+      - uses: kryonlabs/kryon/.github/actions/google-free@7217475dfa7f462939e47e3f0bc918aef248b179
+        with:
+          source: ''
+          packages: build/habits.apk build/habits-fdroid.apk
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Habits-signed-APKs
+          path: |
+            build/habits.apk
+            build/habits-fdroid.apk
+            build/habits-gplay.apk
+          if-no-files-found: error
+
+  linux:
+    name: Linux AppImage and Debian
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/toolchain
+      - run: sudo apt-get install -y squashfs-tools patchelf xvfb xauth
+      - name: Build and package the native app
+        run: |
+          "$ZIRAN" build app.tsx --target native -o build/habits
+          bash scripts/linux.sh
+          dpkg-deb -x build/habits.deb "$RUNNER_TEMP/deb"
+          binary=$PWD/build/habits.AppImage
+          cd "$RUNNER_TEMP"
+          "$binary" --appimage-extract > /dev/null
+          for executable in "$RUNNER_TEMP/deb/usr/bin/habits" "$RUNNER_TEMP/squashfs-root/AppRun"; do
+            env -u DISPLAY -u WAYLAND_DISPLAY -u XAUTHORITY -u DBUS_SESSION_BUS_ADDRESS HARMONY_DESKTOP_RECOVERY=0 \
+              xvfb-run -a timeout 15 "$executable" && exit 1 || test "$?" = 124
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Habits-linux-x86_64
+          path: |
+            build/habits.AppImage
+            build/habits.deb
+          if-no-files-found: error
+
+  web:
+    name: Standalone web application
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/toolchain
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: '6.0.6'
+      - name: Build Habits and stage the complete web runtime
+        run: |
+          EMCC_CORES=2 "$ZIRAN" build app.tsx --target web -o build/habits-web
+          node --check build/habits-web-native-module.mjs
+          python3 scripts/web.py "$RUNNER_TEMP/site"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Habits-web
+          path: ${{ runner.temp }}/site
+          if-no-files-found: error
+
+  windows:
+    name: Windows x64 standalone executable
+    needs: web
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: Habits-web
+          path: ${{ runner.temp }}/site
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Embed the compiled app and verify it renders in WebView2
+        run: |
+          dotnet publish packaging/windows/Habits.csproj -c Release -r win-x64 -p:HabitsSite="$env:RUNNER_TEMP/site" --artifacts-path "$env:RUNNER_TEMP/obj" -o build
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $app = Start-Process build/Habits.exe -ArgumentList '--smoke-test' -PassThru -Wait
+          exit $app.ExitCode
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Habits-windows-x64
+          path: build/Habits.exe
+          if-no-files-found: error

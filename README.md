@@ -5,8 +5,40 @@ and native hosts. This independent repository retains the original Habits histor
 and is included as a Ziran submodule. The original app is the reference for features,
 behavior, translations and persisted data.
 
+[Open standalone Habits](https://habits.waozi.xyz/) and use the profile to access
+your Waozi account. Local habits also work while signed out.
+
+## Standalone builds
+
+[GitHub Actions](https://github.com/waozixyz/habits/actions/workflows/builds.yml)
+builds the standard, F-Droid and Google Play APKs, Linux AppImage and Debian
+package, Windows x64 executable and web bundle. On `master`, the signing job
+uses the scanned F-Droid APK and verifies the signatures on all three editions.
+The Windows executable embeds the compiled app and requires WebView2 Runtime.
+
+For a standalone checkout on Linux, install the dependencies listed in
+`.github/actions/toolchain/action.yml` and the SDK for the target platform.
+Run these commands from the Habits directory with Node 22 and Python 3.12.
+
+```sh
+ZIRAN=$(python3 scripts/toolchain.py --install)
+export ZIRAN
+bash scripts/android.sh fdroid  # also accepts standard or gplay
+"$ZIRAN" build app.tsx --target native -o build/habits
+bash scripts/linux.sh
+"$ZIRAN" build app.tsx --target web -o build/habits-web
+python3 scripts/web.py build/site
+```
+
+The toolchain script restores `ziran.lock` and links the six source providers
+pinned in `packaging/toolchain.json`. Android builds here are unsigned. Stage
+web assets into an empty directory and deploy only that directory with
+`wrangler deploy --assets build/site`.
+
+## Development in Ziran
+
 Run `ziran install` in the Habits directory to restore the versions in
-`ziran.lock` into its local `modules/` directory. Run `ziran update` from the same
+`ziran.lock` into the local package cache. Run `ziran update` from the same
 directory to refresh packages from Gitea. Run these commands from the Ziran checkout:
 
 ```sh
