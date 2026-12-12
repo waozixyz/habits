@@ -1,4 +1,5 @@
 import { model } from "../data/client";
+import { dayEdit } from "../data/merge";
 import { emptyDay } from "../data/defaults";
 import { state } from "../state";
 import type { HabitRecord, DayRecord, Links, Records } from "../data/records";
@@ -10,10 +11,10 @@ import { now, today } from "ziran/time/time";
 
 type DayView = { count: number; floor: number; complete: boolean };
 
-let indexedRecords: Records | undefined;
+let indexedHabits: HabitRecord[] | undefined;
 let sortedHabits: HabitRecord[] = [];
 let habitsById: Record<string, HabitRecord> = {};
-let bucketRecords: Records | undefined;
+let indexedDays: DayRecord[] | undefined;
 let dayBuckets: Record<string, DayRecord[]> = {};
 let viewRecords: Records | undefined;
 let viewLinks: Links | undefined;
@@ -21,8 +22,8 @@ let dayViews: Record<string, Record<string, DayView>> = {};
 const noDays: DayRecord[] = [];
 
 function indexHabits() {
-  if (indexedRecords !== model.value) {
-    indexedRecords = model.value;
+  if (indexedHabits !== model.value.habits) {
+    indexedHabits = model.value.habits;
     sortedHabits = [];
     habitsById = {};
     for (let i = 0; i < model.value.habits.length; i++) {
@@ -45,19 +46,37 @@ function indexHabits() {
 }
 
 function daysOf(id: string): DayRecord[] {
-  if (bucketRecords !== model.value) {
-    bucketRecords = model.value;
-    dayBuckets = {};
-    const days = model.value.days;
-    for (let i = 0; i < days.length; i++) {
-      const row = days[i];
-      const held = dayBuckets[row.habit_id];
-      if (held === undefined) {
-        dayBuckets[row.habit_id] = [row];
+  const days = model.value.days;
+  if (indexedDays !== days) {
+    const edit = dayEdit(days);
+    if (edit !== undefined && edit.before === indexedDays) {
+      const key = edit.row.habit_id;
+      const bucket = dayBuckets[key];
+      if (bucket === undefined) {
+        dayBuckets[key] = [edit.row];
+      } else if (edit.previous === undefined) {
+        bucket.push(edit.row);
       } else {
-        held.push(row);
+        for (let i = 0; i < bucket.length; i++) {
+          if (bucket[i] === edit.previous) {
+            bucket[i] = edit.row;
+            break;
+          }
+        }
+      }
+    } else {
+      dayBuckets = {};
+      for (let i = 0; i < days.length; i++) {
+        const row = days[i];
+        const held = dayBuckets[row.habit_id];
+        if (held === undefined) {
+          dayBuckets[row.habit_id] = [row];
+        } else {
+          held.push(row);
+        }
       }
     }
+    indexedDays = days;
   }
   const rows = dayBuckets[id];
   return rows === undefined ? noDays : rows;

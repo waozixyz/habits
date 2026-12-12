@@ -9,7 +9,7 @@
   margin: 0 0 8px;
   font-size: var(--mui-font-18);
 }
-.linked-session + .linked-session {
+.linked-session-divider {
   border-top: 1px solid var(--mui-divider);
   margin-top: 12px;
   padding-top: 12px;

@@ -18,6 +18,7 @@ import { dayLabel, inactiveCount } from "../list/presentation";
 import { VirtualList } from "ziran/ui/virtual-list";
 import {
   activeHabits,
+  activeRowHeight,
   inactiveHabits,
   retainedRows,
   retainHabit,
@@ -160,7 +161,7 @@ export function Overview() {
             <VirtualList
               id="habit-active-rows"
               count={() => activeHabits().length}
-              rowHeight={60}
+              rowHeight={activeRowHeight}
               rowKey={(index) => activeHabits()[index].id}
               retain={() => retainedRows(false, drag.active.value)}
               rowMemo={activeRowMemo}

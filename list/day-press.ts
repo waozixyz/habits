@@ -6,7 +6,7 @@ import type { Records } from "../data/records";
 import { findHabit } from "../habit/selectors";
 import { toggleDay } from "../habit/actions";
 import { state } from "../state";
-import { retainHabit } from "./window";
+import { panRows, retainHabit } from "./window";
 
 let owner = -1,
   records: Records | undefined;
@@ -76,8 +76,13 @@ export const dayPress = {
     remember(id, date);
     retainHabit(id);
     gesture.start(target, event, habit.counter_enabled);
+    // Only counters need a frame callback to detect long presses. The other
+    // cells need their pressed style until a tap or a pan changes the list.
+    if (!habit.counter_enabled && state.screen.value === "overview") {
+      return false;
+    }
   },
-  move: gesture.move,
+  move: (event: PointerEvent) => panRows(event, gesture.move),
   release: (event: PointerEvent) => {
     if (!valid()) {
       gesture.cancel();

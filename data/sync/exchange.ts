@@ -1,10 +1,11 @@
+import type { Document } from "../document";
 import { copyObject } from "ziran/json/json";
 import { createInbox } from "ziran/sync/inbox";
 import type { Page } from "ziran/sync/inbox";
 import { acknowledge } from "ziran/sync/outbox";
 import type { DocumentStorage, DocumentWrite } from "ziran/storage/documents";
 import { now, today } from "ziran/time/time";
-import { load, documentName } from "../document";
+import { keep, load, documentName } from "../document";
 import type { Status } from "../endpoints";
 import { validAccountDocument, outbox, copies, serverVersion } from "./state";
 import { preparePage } from "./pages";
@@ -104,14 +105,16 @@ export function createExchange(
     if (serverVersion(current.document) !== since) {
       return "conflict";
     }
-    const pending = acknowledge(outbox(current.document), sequences);
+    const queued = outbox(current.document);
+    const pending = acknowledge(queued, sequences);
     if (pending === undefined) {
       return "failed";
     }
+    const previousCopies = copies(current.document);
     const applied = applyInbox(
       current.records,
       pending,
-      copies(current.document),
+      previousCopies,
       inbox.records(),
       since === 0,
       now(),
@@ -120,18 +123,33 @@ export function createExchange(
     if (applied === undefined) {
       return "failed";
     }
-    const next = copyObject(current.document);
-    next.records = JSON.stringify(applied.records);
+    if (
+      applied.records === current.records &&
+      applied.copies === previousCopies &&
+      applied.outbox === queued &&
+      progress.version === current.document.serverVersion
+    ) {
+      finished = true;
+      return "ok";
+    }
+    const next = copyObject(current.document) as Document;
+    if (applied.records !== current.records) {
+      next.records = JSON.stringify(applied.records);
+    }
     next.outbox = applied.outbox;
     next.syncCopies = applied.copies;
     next.serverVersion = progress.version;
     if (current.expected === undefined) {
       return "failed";
     }
-    const write = storage.writeIf(documentName, JSON.stringify(next), current.expected);
+    const text = JSON.stringify(next);
+    const write = storage.writeIf(documentName, text, current.expected);
     if (write === undefined) {
       return "failed";
     }
+    // load still checks the exact stored bytes before reusing this snapshot,
+    // including when an asynchronous write conflicts or fails.
+    keep(text, validAccountDocument, applied.records, next);
     if (write.done()) {
       finished = true;
       return "ok";

@@ -2,7 +2,7 @@ import { parseJson } from "ziran";
 import { copyObject } from "ziran/json/json";
 import type { Outbox } from "ziran/sync/outbox";
 import type { RemoteWrite } from "ziran/sync/inbox";
-import { indexRows } from "../merge";
+import { dayEdit, indexRows, rowId } from "../merge";
 import { validate } from "../wire";
 import type { Records } from "../records";
 import { collectionIndex, collections, copyKey, groups, schemas } from "./collections";
@@ -12,6 +12,25 @@ import { encodeQuestions, decodeQuestions } from "./choices";
 import { encodeSchedules, decodeSchedules } from "./schedules";
 import { validBorrowSetting } from "./settings";
 
+// Sync visits the same snapshot twice (before and after habit ID repair).
+// Only detach a collection from the snapshot when a row actually changes.
+function writableRows(
+  before: Records,
+  records: Records,
+  group: string
+): Record<string, unknown>[] {
+  const source = records[group] as Record<string, unknown>[];
+  if (source !== before[group]) {
+    return source;
+  }
+  const rows: Record<string, unknown>[] = [];
+  for (let i = 0; i < source.length; i++) {
+    rows.push(source[i]);
+  }
+  records[group] = rows;
+  return rows;
+}
+
 export function applyRows(
   before: Records,
   outbox: Outbox,
@@ -19,19 +38,10 @@ export function applyRows(
   habits: boolean
 ): Records | undefined {
   const records = copyObject(before) as Records,
-    positions: Record<string, number>[] = [],
+    positions: Record<string, Record<string, number>> = {},
     pending: Record<string, boolean> = {};
   for (let i = 0; i < outbox.writes.length; i++) {
     pending[copyKey(outbox.writes[i].collection, outbox.writes[i].id)] = true;
-  }
-  for (let i = 0; i < groups.length; i++) {
-    const source = before[groups[i]] as Record<string, unknown>[],
-      rows: Record<string, unknown>[] = [];
-    for (let j = 0; j < source.length; j++) {
-      rows.push(source[j]);
-    }
-    records[groups[i]] = rows;
-    positions.push(indexRows(rows, groups[i]));
   }
   for (let i = 0; i < incoming.length; i++) {
     const remote = incoming[i],
@@ -39,9 +49,20 @@ export function applyRows(
     if (index < 0 || habits !== (index === 0 && remote.deleted_at === 0)) {
       continue;
     }
-    const rows = records[groups[index]] as Record<string, unknown>[],
-      at = positions[index]["$" + remote.id],
-      previous = at === undefined ? {} : rows[at];
+    const group = groups[index],
+      rows = records[group] as Record<string, unknown>[];
+    const edit =
+      index === 1 && incoming.length === 1 ? dayEdit(records.days) : undefined;
+    let at: number | undefined;
+    if (edit !== undefined && rowId(edit.row, group) === remote.id) {
+      at = edit.index;
+    } else {
+      if (positions[group] === undefined) {
+        positions[group] = indexRows(rows, group);
+      }
+      at = positions[group]["$" + remote.id];
+    }
+    const previous = at === undefined ? {} : rows[at];
     if (remote.deleted_at > 0) {
       const updated = Math.floor(remote.updated_at / 1000);
       if (
@@ -54,7 +75,7 @@ export function applyRows(
         const row = copyObject(previous);
         row.deleted_at = remote.deleted_at;
         row.updated_at = updated;
-        rows[at] = row;
+        writableRows(before, records, group)[at] = row;
       }
       continue;
     }
@@ -89,10 +110,10 @@ export function applyRows(
       continue;
     }
     if (at === undefined) {
-      positions[index]["$" + remote.id] = rows.length;
-      rows.push(row);
-    } else {
-      rows[at] = row;
+      positions[group]["$" + remote.id] = rows.length;
+      writableRows(before, records, group).push(row);
+    } else if (index !== 1 || JSON.stringify(previous) !== JSON.stringify(row)) {
+      writableRows(before, records, group)[at] = row;
     }
   }
   return records;

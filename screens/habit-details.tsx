@@ -35,7 +35,7 @@ function Streak(props: { best?: boolean }) {
     return props.best ? completion.best : completion.current;
   };
   return (
-    <div className="detail-streak">
+    <div className={props.best ? "detail-streak detail-streak-best" : "detail-streak"}>
       <p className="detail-caption">
         {t(
           state.locale.value,

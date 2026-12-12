@@ -1,5 +1,6 @@
-import { focus, signal } from "ziran";
-import type { KeyEvent } from "ziran";
+import { bounds, focus, signal, viewport } from "ziran";
+import { rowWindow } from "ziran/ui/virtual-list";
+import type { KeyEvent, PointerEvent } from "ziran";
 import { model, recordOwner } from "../data/client";
 import type { HabitRecord, Links, Records } from "../data/records";
 import { links } from "../links/client";
@@ -36,6 +37,32 @@ function rows() {
 export function activeHabits(): HabitRecord[] {
   rows();
   return orderPreview.value.length > 0 ? orderPreview.value : active;
+}
+
+export const activeRowHeight = 60;
+
+// A touch pan can reuse the current tree until it needs a new virtual row.
+// The scroll service moves measured bounds immediately on the native host.
+export function panRows(
+  event: PointerEvent,
+  move: (event: PointerEvent) => void | false
+) {
+  const before =
+    event.pointerType === "touch" ? bounds("habit-active-rows") : undefined;
+  const changed = move(event);
+  if (before !== undefined) {
+    const after = bounds("habit-active-rows");
+    if (after !== undefined && before.y !== after.y) {
+      const count = activeHabits().length,
+        height = viewport().height;
+      const from = rowWindow(count, activeRowHeight, before.y, height, 2);
+      const to = rowWindow(count, activeRowHeight, after.y, height, 2);
+      if (from.first === to.first && from.end === to.end) {
+        return false;
+      }
+    }
+  }
+  return changed;
 }
 
 export function inactiveHabits(): HabitRecord[] {

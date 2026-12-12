@@ -1,12 +1,9 @@
 import { rgb } from "ziran/color/rgb";
-import type { HabitRecord, DayRecord, Links, Records } from "../data/records";
+import type { HabitRecord, Links, Records } from "../data/records";
 import { model } from "../data/client";
-import { emptyDay } from "../data/defaults";
-import { habits, ago } from "../habit/selectors";
+import { habits, ago, complete } from "../habit/selectors";
 import { planned } from "../habit/schedules";
-import { dayView } from "../habit/day-view";
 import { links } from "../links/client";
-import { sessionCount } from "../links/counts";
 import { filled } from "ziran/text/format";
 import { dayOrdinal, weekday } from "ziran/time/calendar";
 import { state } from "../state";
@@ -47,29 +44,13 @@ function progress(): { done: number; due: number } {
 }
 
 function countProgress(date: number): { done: number; due: number } {
-  const owners: Record<string, HabitRecord> = {};
-  for (let i = 0; i < model.value.habits.length; i++) {
-    const row = model.value.habits[i];
-    if (row.deleted_at === 0 && owners[row.id] === undefined) {
-      owners[row.id] = row;
-    }
-  }
-  const entries: Record<string, DayRecord> = {};
-  for (let i = 0; i < model.value.days.length; i++) {
-    const row = model.value.days[i];
-    if (row.local_date === date && entries[row.habit_id] === undefined) {
-      entries[row.habit_id] = row;
-    }
-  }
   const rows = habits();
   let done = 0,
     due = 0;
   for (let i = 0; i < rows.length; i++) {
     if (planned(rows[i], date)) {
       due++;
-      const habit = owners[rows[i].id];
-      const entry = entries[rows[i].id] || emptyDay(rows[i].id, date);
-      if (dayView(habit, entry, sessionCount(links.value, habit, date)).complete) {
+      if (complete(rows[i].id, date)) {
         done++;
       }
     }

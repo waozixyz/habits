@@ -96,7 +96,7 @@
   padding: 10px 12px;
 }
 
-.detail-streak + .detail-streak {
+.detail-streak-best {
   border-inline-start: 1px solid var(--mui-divider);
 }
 

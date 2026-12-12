@@ -11,9 +11,10 @@ import {
 import { now, today, localDate } from "ziran/time/time";
 import { state } from "../state";
 import { t } from "../locale";
-import { ago } from "../habit/selectors";
+import { dayEdit } from "../data/merge";
+import { ago, findHabit } from "../habit/selectors";
 import { dailyRewardCoins, dailyRewardDay } from "../habit/coins";
-import { balanceOf } from "./wallet";
+import { balanceOf, earned } from "./wallet";
 import { copyObject } from "ziran/json/json";
 import type { RewardRecord, Records } from "../data/records";
 import { trim } from "ziran/text/ascii";
@@ -33,8 +34,28 @@ let balanceHalves = 0;
 
 export function balance(): number {
   if (balanceRecords !== model.value) {
-    balanceRecords = model.value;
-    balanceHalves = balanceOf(model.value);
+    const next = model.value,
+      edit = dayEdit(next.days);
+    if (
+      edit !== undefined &&
+      balanceRecords !== undefined &&
+      edit.before === balanceRecords.days &&
+      balanceRecords.habits === next.habits &&
+      balanceRecords.changes === next.changes &&
+      balanceRecords.wallet === next.wallet &&
+      balanceRecords.settings === next.settings
+    ) {
+      const habit = findHabit(edit.row.habit_id);
+      if (habit !== undefined) {
+        if (edit.previous !== undefined) {
+          balanceHalves -= earned(habit, edit.previous, next.changes);
+        }
+        balanceHalves += earned(habit, edit.row, next.changes);
+      }
+    } else {
+      balanceHalves = balanceOf(next);
+    }
+    balanceRecords = next;
   }
   return balanceHalves;
 }

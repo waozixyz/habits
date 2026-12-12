@@ -58,7 +58,11 @@ export function SessionList() {
           {group.map((session) => (
             <section
               id={`linked-session-${sessionId(session)}`}
-              className="linked-session"
+              className={
+                session === group[0]
+                  ? "linked-session"
+                  : "linked-session linked-session-divider"
+              }
               key={sessionId(session)}
             >
               <div className="session-heading">

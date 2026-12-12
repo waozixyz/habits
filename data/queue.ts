@@ -1,6 +1,6 @@
 import { enqueue } from "ziran/sync/outbox";
 import type { Outbox, Write } from "ziran/sync/outbox";
-import { indexRows, rowId } from "./merge";
+import { rowFinder, rowId } from "./merge";
 import { collections, groups } from "./sync/collections";
 import type { Records } from "./records";
 import type { QueuedWrite } from "./sync/uploads";
@@ -22,14 +22,14 @@ export function queueChanges(
     if (!patch.length) {
       continue;
     }
-    const positions = indexRows(rows, group);
+    const find = rowFinder(rows, group, patch.length);
     for (let j = 0; j < patch.length; j++) {
       if (group === "settings" && !validBorrowSetting(patch[j])) {
         continue;
       }
       const id = rowId(patch[j], group),
-        at = positions["$" + id];
-      if (at === undefined) {
+        at = find(patch[j]);
+      if (at < 0) {
         return undefined;
       }
       writes.push({

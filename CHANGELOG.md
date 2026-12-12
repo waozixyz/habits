@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Speed up checking off habits and scrolling long lists. Reuse unchanged days,
+  balances and list rows when saving and syncing a check-in.
+
 - Use your Waozi account in standalone Habits at https://habits.waozi.xyz and keep your profile and habit history in sync.
 
 - Group Breeze snapshot migration and its batch contract under `imports/`,

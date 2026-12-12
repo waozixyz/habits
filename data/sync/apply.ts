@@ -13,18 +13,22 @@ import { applyRows, habitFields } from "./rows";
 import type { QueuedWrite } from "./uploads";
 
 function refresh(outbox: Outbox, records: Records): Outbox | undefined {
-  const indices: Record<string, number>[] = [],
-    writes: PendingWrite[] = [];
-  for (let i = 0; i < groups.length; i++) {
-    indices.push(indexRows(records[groups[i]] as unknown[], groups[i]));
+  if (!outbox.writes.length) {
+    return outbox;
   }
+  const indices: Record<string, Record<string, number>> = {},
+    writes: PendingWrite[] = [];
   for (let i = 0; i < outbox.writes.length; i++) {
     const write = outbox.writes[i],
       index = collectionIndex(write.collection);
     if (index < 0) {
       return undefined;
     }
-    const at = indices[index]["$" + write.id];
+    const group = groups[index];
+    if (indices[group] === undefined) {
+      indices[group] = indexRows(records[group] as unknown[], group);
+    }
+    const at = indices[group]["$" + write.id];
     if (at === undefined) {
       return undefined;
     }
@@ -84,15 +88,26 @@ export function applyInbox(
   }
   const records = orderRecords(merged.records),
     outbox = refresh(merged.outbox, records),
-    retained = copyObject(copies) as Record<string, string>;
+    retained: Record<string, string> = incoming.length
+      ? (copyObject(copies) as Record<string, string>)
+      : copies;
   records.initialized = true;
-  if (outbox === undefined || !validate(records, "rows")) {
+  // Acknowledging our own write can move the server cursor without changing
+  // any local row. Keep the validated snapshot and its optimistic revision.
+  let unchanged = before.initialized;
+  for (let i = 0; i < groups.length; i++) {
+    unchanged = unchanged && records[groups[i]] === before[groups[i]];
+  }
+  if (outbox === undefined || (!unchanged && !validate(records, "rows"))) {
     return undefined;
   }
   for (let i = 0; i < incoming.length; i++) {
     if (incoming[i].deleted_at === 0) {
       retained[copyKey(incoming[i].collection, incoming[i].id)] = incoming[i].document;
     }
+  }
+  if (unchanged) {
+    return { records: before, outbox, copies: retained };
   }
   records.revision = sha256(JSON.stringify(canonical(records, "rows")));
   return { records, outbox, copies: retained };

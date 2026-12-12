@@ -1,5 +1,5 @@
 import { copyObject, mergeObject } from "ziran/json/json";
-import type { Records } from "./records";
+import type { DayRecord, Records } from "./records";
 
 export const recordGroups = [
   "habits",
@@ -10,6 +10,22 @@ export const recordGroups = [
   "wallet",
   "settings"
 ];
+
+// Snapshots are immutable. Keep just the last changed day, so validation,
+// the outbox and the overview can reuse the merge's lookup.
+interface DayEdit {
+  before: DayRecord[];
+  after: DayRecord[];
+  previous?: DayRecord;
+  row: DayRecord;
+  index: number;
+}
+
+let edit: DayEdit | undefined;
+
+export function dayEdit(days: DayRecord[]): DayEdit | undefined {
+  return edit !== undefined && edit.after === days ? edit : undefined;
+}
 
 export function rowId(row: Record<string, unknown>, group: string): string {
   return group === "days"
@@ -55,6 +71,13 @@ export function rowFinder(
   group: string,
   lookups: number
 ): (row: unknown) => number {
+  const day = group === "days" ? dayEdit(rows as DayRecord[]) : undefined;
+  if (day !== undefined && lookups === 1) {
+    return (row: unknown) =>
+      sameRow(day.row, row as DayRecord, group)
+        ? day.index
+        : scan(rows, row as DayRecord, group);
+  }
   if (lookups <= scanLimit) {
     return (row: unknown) => scan(rows, row as Record<string, unknown>, group);
   }
@@ -92,6 +115,15 @@ function mergeRows(
         change.updated_at as number,
         at !== undefined ? (previous.updated_at as number) + 1 : 0
       );
+    }
+    if (group === "days" && changes.length === 1) {
+      edit = {
+        before: before as DayRecord[],
+        after: rows as DayRecord[],
+        previous: at === undefined ? undefined : (previous as DayRecord),
+        row: next as DayRecord,
+        index: at === undefined ? rows.length : at
+      };
     }
     if (at !== undefined) {
       rows[at] = next;
