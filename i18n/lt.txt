@@ -135,6 +135,7 @@ keep_editing|Tęsti redagavimą
 habit_link_diary|Dienoraščio įrašas
 link_practices|Nuoroda į
 link_practices_hint|Pasirinkite, kas panaikina šį įprotį: baigta praktika ar diena, kurią rašote dienoraštyje.
+app_shortcuts|Programų spartieji klavišai
 linked_practices_title|Susijusios praktikos
 load_more_button|Įkelti daugiau
 mixed_practice_label|Mišri praktika

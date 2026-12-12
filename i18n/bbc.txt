@@ -135,6 +135,7 @@ keep_editing|Torus ma sunting .
 habit_link_diary|Buku harian .
 link_practices|Tautan tu .
 link_practices_hint|Pillit ma aha na mansohot hasomalan on: sada praktek naung sae, manang sada ari na disurathon ho di Buku Harian.
+app_shortcuts|Aplikasi
 linked_practices_title|Angka ulaon na mardomu .
 load_more_button|Muatan na asing .
 mixed_practice_label|Praktek na marlaok .

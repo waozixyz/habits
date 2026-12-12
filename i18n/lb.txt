@@ -135,6 +135,7 @@ keep_editing|Änneren weider
 habit_link_diary|Tagebuchantrag
 link_practices|Link op
 link_practices_hint|Wielt wat dës Gewunnecht kontrolléiert: eng fäerdeg Praxis oder en Dag deen Dir am Tagebuch schreift.
+app_shortcuts|App-Ofkierzungen
 linked_practices_title|Verknëppelt Praktiken
 load_more_button|Lued méi
 mixed_practice_label|Gemëscht Praxis

@@ -135,6 +135,7 @@ keep_editing|সম্পাদনা কৰি থাকিব
 habit_link_diary|ডায়েৰীত প্ৰৱেশ
 link_practices|লিংকৰ সৈতে
 link_practices_hint|এই অভ্যাসটোক কিহৰ দ্বাৰা চেক অফ কৰে বাছক: এটা সমাপ্ত অভ্যাস, বা আপুনি ডায়েৰীত লিখা এটা দিন।
+app_shortcuts|এপৰ চৰ্টকাট
 linked_practices_title|সংযুক্ত পদ্ধতি
 load_more_button|অধিক লোড কৰক
 mixed_practice_label|মিশ্ৰিত অভ্যাস

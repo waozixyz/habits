@@ -135,6 +135,7 @@ keep_editing|Jatka muokkaamista
 habit_link_diary|Päiväkirjamerkintä
 link_practices|Linkki
 link_practices_hint|Valitse, mikä estää tämän tavan: lopetettu harjoitus vai päivä, jonka kirjoitat päiväkirjaan.
+app_shortcuts|Sovellusten pikakuvakkeet
 linked_practices_title|Yhdistetyt käytännöt
 load_more_button|Lataa lisää
 mixed_practice_label|Sekakäytäntö

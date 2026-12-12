@@ -135,6 +135,7 @@ keep_editing|استمر في التحرير
 habit_link_diary|إدخال اليوميات
 link_practices|رابط ل
 link_practices_hint|اختر ما يزيل هذه العادة: ممارسة مكتملة، أو يوم تكتبه في اليوميات.
+app_shortcuts|اختصارات التطبيقات
 linked_practices_title|الممارسات المرتبطة
 load_more_button|تحميل المزيد
 mixed_practice_label|الممارسة المختلطة

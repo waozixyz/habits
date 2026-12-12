@@ -47,6 +47,8 @@ export interface HabitRecord {
   sync_mode: number;
   sync_activity: number;
   linked_targets?: string[];
+  // Android launcher shortcuts are independent of automatic tracking.
+  linked_apps?: string[];
   counter_enabled: boolean;
   counter_target: number;
   weekdays: number;

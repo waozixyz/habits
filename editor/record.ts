@@ -59,6 +59,9 @@ export function applyHabitDraft(
   if (edited.linked_targets !== undefined || current.linked_targets !== undefined) {
     value.linked_targets = edited.linked_targets || [];
   }
+  if (edited.linked_apps !== undefined) {
+    value.linked_apps = edited.linked_apps;
+  }
   value.span_goal = applyGoal(edited.span_goal, current.span_goal);
   value.questions = [];
   for (let i = 0; i < edited.questions.length; i++) {

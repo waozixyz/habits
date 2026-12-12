@@ -135,6 +135,7 @@ keep_editing|Редакцияны девам этинъиз .
 habit_link_diary|Куньделикке язув .
 link_practices|1-ге багъланты.
 link_practices_hint|Бу алышкъанлыкъны не тешкергенини сечип алынъыз: битирильген мешгъулиет, я да «Куньделик»ке язгъан кунь.
+app_shortcuts|Uyğulama qısqa yolları
 linked_practices_title|Багълы амелиятлар .
 load_more_button|Даа чокъ юкленъиз .
 mixed_practice_label|Къарышыкъ амелият .

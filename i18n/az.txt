@@ -135,6 +135,7 @@ keep_editing|Redaktə etməyə davam edin
 habit_link_diary|Gündəlik qeydi
 link_practices|keçid
 link_practices_hint|Bu vərdişdən nəyin çıxacağını seçin: bitmiş məşq və ya Gündəlikdə yazdığınız bir gün.
+app_shortcuts|Tətbiq qısayolları
 linked_practices_title|Əlaqədar təcrübələr
 load_more_button|Daha çox yükləyin
 mixed_practice_label|Qarışıq təcrübə

@@ -69,3 +69,17 @@
 #practices-done {
   margin-top: 12px;
 }
+
+#app-search {
+  width: 100%;
+  margin-bottom: 8px;
+}
+#app-picker .app-choice {
+  min-height: 48px;
+  border-bottom: 1px solid var(--mui-divider);
+}
+#app-picker .app-choice span {
+  overflow-wrap: anywhere;
+  flex: 1;
+  min-width: 0;
+}

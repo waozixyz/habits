@@ -135,6 +135,7 @@ keep_editing|Yaa nɔ otsake
 habit_link_diary|Wolo mli niŋmaa
 link_practices|Kɛya
 link_practices_hint|Halamɔ nɔ ni jieɔ su nɛɛ kpo: nifeemɔ ko ni agbe naa, loo gbi ko ni oŋmaa yɛ Diary mli.
+app_shortcuts|Apliikeeshinnɛi
 linked_practices_title|Nifeemɔi ni kɛ amɛhe kpaa gbee
 load_more_button|Jatsu babaoo
 mixed_practice_label|Nifeemɔi ni efutu

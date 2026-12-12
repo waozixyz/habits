@@ -135,6 +135,7 @@ keep_editing|Mantene a editazione
 habit_link_diary|Ingressu di ghjurnale
 link_practices|Link à
 link_practices_hint|Sceglie ciò chì cuntrolla sta abitudine: una pratica finita, o un ghjornu chì scrive in Diary.
+app_shortcuts|Accurtatoghji di l’applicazioni
 linked_practices_title|Pratiche ligate
 load_more_button|Carica più
 mixed_practice_label|Pratica mista

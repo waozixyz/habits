@@ -135,6 +135,7 @@ keep_editing|Tansah nyunting
 habit_link_diary|Entri buku harian
 link_practices|Pranala menyang
 link_practices_hint|Pilih sing mriksa pakulinan iki: laku rampung, utawa dina sampeyan nulis ing Diary.
+app_shortcuts|Trabasan aplikasi
 linked_practices_title|Praktek sing digandhengake
 load_more_button|Muat liyane
 mixed_practice_label|Laku campur

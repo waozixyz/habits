@@ -135,6 +135,7 @@ keep_editing|Працягнуць рэдагаванне
 habit_link_diary|Дзённікавы запіс
 link_practices|Спасылка на
 link_practices_hint|Абярыце, што пазначае гэтую звычку: скончаная практыка або дзень, які вы запісваеце ў дзённіку.
+app_shortcuts|Ярлыкі праграм
 linked_practices_title|Звязаныя практыкі
 load_more_button|Загрузіць больш
 mixed_practice_label|Змешаная практыка

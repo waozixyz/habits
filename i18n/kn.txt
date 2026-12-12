@@ -135,6 +135,7 @@ keep_editing|ಸಂಪಾದನೆಯನ್ನು ಮುಂದುವರಿಸಿ
 habit_link_diary|ಡೈರಿ ನಮೂದು
 link_practices|ಲಿಂಕ್
 link_practices_hint|ಈ ಅಭ್ಯಾಸವನ್ನು ಯಾವುದು ಪರಿಶೀಲಿಸುತ್ತದೆ ಎಂಬುದನ್ನು ಆಯ್ಕೆಮಾಡಿ: ಮುಗಿದ ಅಭ್ಯಾಸ, ಅಥವಾ ನೀವು ಡೈರಿಯಲ್ಲಿ ಬರೆಯುವ ದಿನ.
+app_shortcuts|ಆ್ಯಪ್ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು
 linked_practices_title|ಲಿಂಕ್ಡ್ ಅಭ್ಯಾಸಗಳು
 load_more_button|ಹೆಚ್ಚು ಲೋಡ್ ಮಾಡಿ
 mixed_practice_label|ಮಿಶ್ರ ಅಭ್ಯಾಸ

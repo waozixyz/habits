@@ -135,6 +135,7 @@ keep_editing|সম্পাদনা চালিয়ে যান
 habit_link_diary|ডায়েরি এন্ট্রি
 link_practices|লিঙ্ক
 link_practices_hint|বেছে নিন কী এই অভ্যাসটি বন্ধ করে: একটি সমাপ্ত অনুশীলন, বা আপনি ডায়েরিতে লিখতে পারেন এমন একটি দিন।
+app_shortcuts|অ্যাপের শর্টকাট
 linked_practices_title|সংযুক্ত অনুশীলন
 load_more_button|আরও লোড করুন
 mixed_practice_label|মিশ্র অনুশীলন

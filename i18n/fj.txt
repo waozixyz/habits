@@ -135,6 +135,7 @@ keep_editing|Tomana tikoga na kena vakadodonutaki .
 habit_link_diary|Na ivola ni veisiga
 link_practices|Veisemati ki na
 link_practices_hint|Digitaka na cava e vakadeitaka na itovo oqo: e dua na ivalavala sa oti, se dua na siga o vola ena Diary.
+app_shortcuts|Gaunisala lekaleka ni app
 linked_practices_title|Na ivalavala ni veiwekani .
 load_more_button|Vakavodoki tale
 mixed_practice_label|Na ivalavala veiwaki .

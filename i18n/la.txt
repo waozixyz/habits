@@ -135,6 +135,7 @@ keep_editing|Emendo custodite
 habit_link_diary|Diarium ingressum
 link_practices|Link to
 link_practices_hint|Elige quid hunc habitum impediat: praxim perfectam vel diem quod scribis in Diario.
+app_shortcuts|Compendia applicationum
 linked_practices_title|Coniunctae exercitationes
 load_more_button|Onus magis
 mixed_practice_label|Mixta praxi

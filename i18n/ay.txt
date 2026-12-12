@@ -135,6 +135,7 @@ keep_editing|Edición lurañax sarantaskakiwa
 habit_link_diary|Diario ukan qillqt’aña
 link_practices|Uñakipt’añataki
 link_practices_hint|Kunas aka costumbre ukar ch’amanchaski uk ajlliñamawa: mä tukuyat lurawi, jan ukax mä uru Diario ukan qillqt’aña.
+app_shortcuts|Aplicacionanaka
 linked_practices_title|Uñt’ayata lurawinaka
 load_more_button|Juk’ampi cargaña
 mixed_practice_label|Mixta lurawi

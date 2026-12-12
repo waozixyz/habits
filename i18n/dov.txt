@@ -135,6 +135,7 @@ keep_editing|Kozumanana kubamba
 habit_link_diary|Kulemba mubbuku lyamakani
 link_practices|Link to
 link_practices_hint|Sala eecho chikonzya kulesya cilengwa eechi: chiiyo chamana, naakuti buzuba mbolemba mubbuku lyamakani.
+app_shortcuts|Mapulogalamu
 linked_practices_title|Micito iiswaangene
 load_more_button|Bikka zyiingi
 mixed_practice_label|Kuchita zintu zisanganizidwe

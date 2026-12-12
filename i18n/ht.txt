@@ -135,6 +135,7 @@ keep_editing|Kontinye koreksyon
 habit_link_diary|Antre nan jounal pèsonèl
 link_practices|Link nan
 link_practices_hint|Chwazi sa ki tcheke abitid sa a: yon pratik fini, oswa yon jou ou ekri nan Jounal.
+app_shortcuts|Rakousi aplikasyon yo
 linked_practices_title|Pratik ki konekte
 load_more_button|Chaje plis
 mixed_practice_label|Pratik melanje

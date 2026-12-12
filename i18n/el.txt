@@ -135,6 +135,7 @@ keep_editing|Συνεχίστε την επεξεργασία
 habit_link_diary|Καταχώρηση ημερολογίου
 link_practices|Σύνδεσμος προς
 link_practices_hint|Διαλέξτε τι αναιρεί αυτή τη συνήθεια: μια τελειωμένη πρακτική ή μια μέρα που γράφετε στο Ημερολόγιο.
+app_shortcuts|Συντομεύσεις εφαρμογών
 linked_practices_title|Συνδεδεμένες πρακτικές
 load_more_button|Φόρτωση περισσότερων
 mixed_practice_label|Μικτή πρακτική

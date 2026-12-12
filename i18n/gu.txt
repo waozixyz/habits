@@ -135,6 +135,7 @@ keep_editing|સંપાદન કરવાનું ચાલુ રાખો
 habit_link_diary|ડાયરી એન્ટ્રી
 link_practices|માટે લિંક
 link_practices_hint|આ આદતને શું ચેક કરે છે તે પસંદ કરો: સમાપ્ત થયેલ પ્રેક્ટિસ, અથવા તમે ડાયરીમાં લખો તે દિવસ.
+app_shortcuts|ઍપના શૉર્ટકટ
 linked_practices_title|લિંક્ડ પ્રેક્ટિસ
 load_more_button|વધુ લોડ કરો
 mixed_practice_label|મિશ્ર પ્રથા

@@ -135,6 +135,7 @@ keep_editing|Nastavite sa uređivanjem
 habit_link_diary|Dnevnik
 link_practices|Veza na
 link_practices_hint|Odaberite ono što otklanja ovu naviku: završenu praksu ili dan koji zapišete u Dnevnik.
+app_shortcuts|Prečice do aplikacija
 linked_practices_title|Povezane prakse
 load_more_button|Učitajte više
 mixed_practice_label|Mješovita praksa

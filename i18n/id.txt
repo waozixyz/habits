@@ -135,6 +135,7 @@ keep_editing|Lanjutkan penyuntingan
 habit_link_diary|Entri buku harian
 link_practices|Tautan ke
 link_practices_hint|Pilih apa yang menandai kebiasaan ini: latihan yang sudah selesai, atau hari yang Anda tulis di Buku Harian.
+app_shortcuts|Pintasan aplikasi
 linked_practices_title|Praktik terkait
 load_more_button|Muat lebih banyak
 mixed_practice_label|Latihan campuran

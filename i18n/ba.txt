@@ -135,6 +135,7 @@ keep_editing|Мөхәррирләүҙе дауам итегеҙ
 habit_link_diary|Көндәлеккә яҙыу
 link_practices|Һылтанма
 link_practices_hint|Һайлау нимә тикшерә был ғәҙәт: әҙер практика, йәки көн һеҙ яҙаһығыҙ Көндәлек.
+app_shortcuts|Ҡушымталар
 linked_practices_title|Бәйләнешле практика
 load_more_button|Күберәк йөкләү
 mixed_practice_label|Ҡатнаш практика

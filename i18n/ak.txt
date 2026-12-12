@@ -135,6 +135,7 @@ keep_editing|Kɔ so yɛ nsakrae
 habit_link_diary|Da biara da nsɛm a wɔakyerɛw
 link_practices|Nkitahodi a ɛkɔ
 link_practices_hint|Paw nea ɛkyerɛw saa su yi: adeyɛ bi a wɔawie, anaa da a wobɛkyerɛw wɔ Diary mu.
+app_shortcuts|Aplikɛhyɛn ahorow
 linked_practices_title|Nneyɛe a ɛbata ho
 load_more_button|Fa nneɛma pii gu mu
 mixed_practice_label|Adeyɛ a wɔadi afra

@@ -17,6 +17,9 @@ import "./history/history.css";
 import "./shop/shop.css";
 import "./statistics/statistics.css";
 import { state } from "./state";
+import { selected } from "./habit/selectors";
+import { editor } from "./editor/state";
+import { refreshShortcuts } from "./links/shortcuts";
 import { languageCodes, languageDirections } from "ziran/i18n/languages";
 import { localDate, now } from "ziran/time/time";
 import { model } from "./data/client";
@@ -82,10 +85,23 @@ export function App(props: { frame?: (time: number) => boolean; children?: unkno
         const dataChanged = props.frame !== undefined && props.frame(time);
         const initialized = initialize();
         const selectionChanged = refreshSelection();
+        const system = appearance.result.value;
+        const screen = state.screen.value;
+        const shortcutsChanged = refreshShortcuts(
+          system.state === "ready" && system.theme.source === "android",
+          screen,
+          screen === "editor"
+            ? editor.draft.value
+            : screen === "habit"
+              ? selected()
+              : undefined,
+          state.dialog.value === "apps"
+        );
         const timeChanged = clockChanged();
         const noticeChanged = refreshNotifications();
         const menuChanged = state.screen.value !== "overview" && closeAddMenu();
         return (
+          shortcutsChanged ||
           themeChanged ||
           dataChanged ||
           initialized ||

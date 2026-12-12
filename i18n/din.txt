@@ -135,6 +135,7 @@ keep_editing|Keek ë gɛ̈tpiny
 habit_link_diary|Gɛ̈t ë athör
 link_practices|Kë cï rek tënë
 link_practices_hint|Kuany kë ye thɔ̈ɔ̈ŋ ë dhöl kënë yic: luɔi cï thök, wala köl ë gɛ̈t yïn Diary.
+app_shortcuts|Aplikɛ̈ɛ̈thɔn
 linked_practices_title|Kä cï keek rek ke luɔi
 load_more_button|Luɔɔi kä juëc
 mixed_practice_label|Luɔɔi cï liääp

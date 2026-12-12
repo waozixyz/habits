@@ -135,6 +135,7 @@ keep_editing|Kenderc'hel da gemmañ
 habit_link_diary|Enskrivadur en deizlevr
 link_practices|Liamm da
 link_practices_hint|Dibabit ar pezh a vir ouzh ar c'hiz-se : ur pratik echu, pe un devezh a skrivit en Deiziataer.
+app_shortcuts|Berradennoù an arloadoù
 linked_practices_title|Ar pratikoù liammet
 load_more_button|Kargañ muioc'h
 mixed_practice_label|Praktik kemmesk

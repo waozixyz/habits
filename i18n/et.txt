@@ -135,6 +135,7 @@ keep_editing|Jätka toimetamist
 habit_link_diary|Päeviku sissekanne
 link_practices|Link to
 link_practices_hint|Valige, mis selle harjumuse maha võtab: kas lõpetatud praktika või päev, mille kirjutate päevikusse.
+app_shortcuts|Rakenduste otseteed
 linked_practices_title|Seotud tavad
 load_more_button|Laadi rohkem
 mixed_practice_label|Segapraktika

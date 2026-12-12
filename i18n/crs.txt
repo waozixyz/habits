@@ -135,6 +135,7 @@ keep_editing|kontinyen edite
 habit_link_diary|lantre diary
 link_practices|Link to
 link_practices_hint|Swazir kwa ki tyek sa labitid: en pratik fini, oubyen en zour ki ou ekrir dan Diary.
+app_shortcuts|Aplikasyon
 linked_practices_title|bann pratik relye
 load_more_button|Load more
 mixed_practice_label|pratik melanze

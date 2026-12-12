@@ -135,6 +135,7 @@ keep_editing|ສືບຕໍ່ແກ້ໄຂ
 habit_link_diary|ບັນທຶກບັນທຶກ
 link_practices|ການ​ເຊື່ອມ​ຕໍ່​ກັບ
 link_practices_hint|ເລືອກສິ່ງທີ່ກວດເບິ່ງນິໄສນີ້: ການປະຕິບັດສໍາເລັດຮູບ, ຫຼືມື້ທີ່ທ່ານຂຽນໃນ Diary.
+app_shortcuts|ທາງລັດແອັບ
 linked_practices_title|ການປະຕິບັດທີ່ເຊື່ອມໂຍງ
 load_more_button|ໂຫຼດເພີ່ມເຕີມ
 mixed_practice_label|ການປະຕິບັດແບບປະສົມ

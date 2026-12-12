@@ -135,6 +135,7 @@ keep_editing|Panatilihin ang pag-edit
 habit_link_diary|Pagpasok sa talaarawan
 link_practices|Link sa
 link_practices_hint|Piliin kung ano ang sumusuri sa ugali na ito: isang tapos na pagsasanay, o isang araw na isusulat mo sa Diary.
+app_shortcuts|Mga shortcut ng app
 linked_practices_title|Mga nakaugnay na kasanayan
 load_more_button|Mag-load ng higit pa
 mixed_practice_label|Pinaghalong pagsasanay

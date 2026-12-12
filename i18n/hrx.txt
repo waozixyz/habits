@@ -135,6 +135,7 @@ keep_editing|Halt ti redaktsioon wayter
 habit_link_diary|Taache xraypung
 link_practices|Link fer
 link_practices_hint|Raus suuche was tiise kewoonheet wech xaft: en fërtich praksis, ore en taach woos tuu in Taache xraypst.
+app_shortcuts|Apps
 linked_practices_title|Ferklaychte praktixe
 load_more_button|Layt mee
 mixed_practice_label|Mixe praksis

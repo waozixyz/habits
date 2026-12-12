@@ -135,6 +135,7 @@ keep_editing|بەردەوام بە لە دەستکاریکردن
 habit_link_diary|نووسینی ڕۆژنامە
 link_practices|لینکی...
 link_practices_hint|هەڵبژێرە کە چی ئەم خووە دەشکێنێت: پراکتیزەیەکی تەواو، یان ڕۆژێک کە لە یاداشتنامەدا دەنووسیت.
+app_shortcuts|کورتبڕەکانی ئەپ
 linked_practices_title|پراکتیزە بەستراوەکان
 load_more_button|زیاتر بار بکە
 mixed_practice_label|پراکتیکی تێکەڵاو

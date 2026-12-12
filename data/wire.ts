@@ -1,12 +1,12 @@
 import { parseJson } from "ziran";
 import { isObject } from "ziran/json/json";
 import type { Records, Commit } from "./records";
-import { validTargetKeys } from "../links/targets";
+import { validLinkedApps, validTargetKeys } from "../links/targets";
 import { rowFinder } from "./merge";
 
 // Field order is the original v1 encoder order, used by commit receipts.
 // s = string, b = boolean, i = int32, n = integer, m = optional local minute,
-// l = optional list of qualified linked target IDs.
+// l = optional linked target IDs, a = optional launcher package names.
 const descriptors: Record<string, string> = {
   account: "id:s,name:s",
   event: "id:s,kind:i,habit_id:s,reward_id:s,halves:n,local_date:i,at:n",
@@ -17,7 +17,7 @@ const descriptors: Record<string, string> = {
   question: "id:n,answer_type:i,text:s,goal:goal",
   answer: "id:n,answer_type:i,question:s,value:s",
   habit:
-    "schedules:[schedule,questions:[question,id:s,name:s,description:s,color_r:i,color_g:i,color_b:i,sort_order:i,sync_mode:i,sync_activity:i,counter_enabled:b,counter_target:i,weekdays:i,reminder_hour:i,deactivated:b,icon:i,difficulty:i,custom_coins:b,coin_halves:i,coins_from:i,span:b,span_goal:goal,updated_at:n,deleted_at:n,linked_targets:l",
+    "schedules:[schedule,questions:[question,id:s,name:s,description:s,color_r:i,color_g:i,color_b:i,sort_order:i,sync_mode:i,sync_activity:i,counter_enabled:b,counter_target:i,weekdays:i,reminder_hour:i,deactivated:b,icon:i,difficulty:i,custom_coins:b,coin_halves:i,coins_from:i,span:b,span_goal:goal,updated_at:n,deleted_at:n,linked_targets:l,linked_apps:a",
   day: "habit_id:s,local_date:i,completed:b,count:i,session_count:i,updated_at:n,completion_minute:m",
   entry:
     "answers:[answer,id:s,habit_id:s,local_date:i,started_at:n,ended_at:n,start_minute:m,updated_at:n,deleted_at:n",
@@ -137,6 +137,9 @@ function valueValid(value: Record<string, unknown>, field: Field): boolean {
   if (kind === "b") {
     return typeof item === "boolean";
   }
+  if (kind === "a") {
+    return item === undefined || validLinkedApps(item);
+  }
   if (kind === "l") {
     return item === undefined || validTargetKeys(item);
   }
@@ -246,7 +249,10 @@ function canonicalShape(
         item as Record<string, unknown>,
         field.shape as Schema
       );
-    } else if ((kind !== "m" || item !== 0) && (kind !== "l" || item !== undefined)) {
+    } else if (
+      (kind !== "m" || item !== 0) &&
+      ((kind !== "l" && kind !== "a") || item !== undefined)
+    ) {
       result[name] = item;
     }
   }

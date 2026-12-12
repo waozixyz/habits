@@ -135,6 +135,7 @@ keep_editing|Редактироватлымашым умбакыже шуяш
 habit_link_diary|Дневникыш возымаш
 link_practices|Ссылка
 link_practices_hint|Ойырен налза, мо тиде койыш деч кораҥеш: пытартыш практикым, але Дневникыште возымо кече.
+app_shortcuts|Программе-влак
 linked_practices_title|Ушнышо практикым
 load_more_button|Ешартыш пурташ
 mixed_practice_label|Смешанный практикым

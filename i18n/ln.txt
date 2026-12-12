@@ -135,6 +135,7 @@ keep_editing|Koba kobongola makambo
 habit_link_diary|Bokotisi na mokanda ya mokolo na mokolo
 link_practices|Lien na
 link_practices_hint|Pona nini ekitisaka momesano oyo: momesano oyo esilaki, to mokolo oyo okomi na Journal.
+app_shortcuts|Baaplikasyo
 linked_practices_title|Mimeseno oyo ezali na boyokani
 load_more_button|Botia biloko mosusu
 mixed_practice_label|Momesano ya kosangisa

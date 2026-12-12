@@ -135,6 +135,7 @@ keep_editing|Аредакциа ҟашәҵала
 habit_link_diary|Амшынҵа аҭагалара
 link_practices|Азхьарԥш
 link_practices_hint|Иалышәх ари аҟазшьа ԥызҵәо: ихыркәшоу апрактика, ма амшынҵаҿы ишәҩуа амш.
+app_shortcuts|Апрограммақәа
 linked_practices_title|Еидҳәалоу апрактикақәа
 load_more_button|Еиҳаны аҭагалара
 mixed_practice_label|Еилаԥсоу апрактика

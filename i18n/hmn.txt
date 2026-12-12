@@ -135,6 +135,7 @@ keep_editing|Khiav kho
 habit_link_diary|Nr
 link_practices|ZPO
 link_practices_hint|Xaiv qhov kev kuaj xyuas tus cwj pwm no: kev xyaum ua tiav, lossis ib hnub koj sau hauv Diary.
+app_shortcuts|Cov kev luv mus rau app
 linked_practices_title|Kev sib txuas ua ke
 load_more_button|Load more
 mixed_practice_label|Kev sib xyaw ua ke

@@ -135,6 +135,7 @@ keep_editing|Edit chhunzawm zel ang che
 habit_link_diary|Diary-a ziah luh
 link_practices|Link chu
 link_practices_hint|He tih dan hi check off tu thlang rawh: practice zawh tawh, emaw Diary-a i ziah ni khat.
+app_shortcuts|App shortcut-te
 linked_practices_title|Thil tih dan inzawmkhawm
 load_more_button|Load tam zawk
 mixed_practice_label|Thil tih dan inang lo tak tak

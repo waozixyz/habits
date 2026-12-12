@@ -135,6 +135,7 @@ keep_editing|Jokkude feewnude
 habit_link_diary|Naatgol e deftere
 link_practices|Jokkondire e
 link_practices_hint|Suɓo ko ƴeewtotoo ndee aada : gollal timmungal, walla ñalawma mo mbinndataa e Diary.
+app_shortcuts|Jaaɓnirɗe
 linked_practices_title|Golle jokkondirɗe
 load_more_button|Lowre ɓurnde heewde
 mixed_practice_label|Golle jillondirɗe

@@ -135,6 +135,7 @@ keep_editing|Kip fɔ ɛdit
 habit_link_diary|Di ɛntrɛ na di dayari
 link_practices|Link to
 link_practices_hint|Pik wetin de chɛk ɔf dis abit: wan prɛktis we dɔn dɔn, ɔ wan de we yu rayt na Dayari.
+app_shortcuts|App dɛn
 linked_practices_title|Prɔsis dɛn we gɛt fɔ du wit dɛnsɛf
 load_more_button|Lod mɔ
 mixed_practice_label|Miks prɔsis

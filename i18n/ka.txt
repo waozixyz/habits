@@ -135,6 +135,7 @@ keep_editing|გააგრძელეთ რედაქტირება
 habit_link_diary|დღიურის ჩანაწერი
 link_practices|ბმული
 link_practices_hint|აირჩიეთ, რა არღვევს ამ ჩვევას: დასრულებული პრაქტიკა ან დღე, რომელსაც წერთ დღიურში.
+app_shortcuts|აპების მალსახმობები
 linked_practices_title|დაკავშირებული პრაქტიკა
 load_more_button|ჩატვირთეთ მეტი
 mixed_practice_label|შერეული პრაქტიკა

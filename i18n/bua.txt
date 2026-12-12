@@ -135,6 +135,7 @@ keep_editing|Заһабарилжа бай
 habit_link_diary|Дневникэй тэмдэглэл
 link_practices|Холбоо
 link_practices_hint|Энэ заншалые шалгадаг юумые шэлэхэ: дүүргэгдэһэн дасхал гү, али Дневник соо бэшэһэн үдэр.
+app_shortcuts|Программанууд
 linked_practices_title|Холбоотой дүримүүд
 load_more_button|Дэлгэрэнгыгээр ашаглаха
 mixed_practice_label|Холимог практика

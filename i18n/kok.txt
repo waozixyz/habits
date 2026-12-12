@@ -135,6 +135,7 @@ keep_editing|संपादन करत रावचें
 habit_link_diary|डायरी नोंदणी
 link_practices|दुवो
 link_practices_hint|ही संवय कितें चेक ऑफ करता तें निवडात: एक सोंपिल्ली सराव, वा तुमी डायरींत बरयतात तो दीस.
+app_shortcuts|ॲप शॉर्टकट
 linked_practices_title|जोडिल्लीं पद्दतीं
 load_more_button|चड लोड करचें
 mixed_practice_label|मिश्र पद्दत

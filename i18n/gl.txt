@@ -135,6 +135,7 @@ keep_editing|Continuar editando
 habit_link_diary|Entrada do diario
 link_practices|Ligazón a
 link_practices_hint|Escolle o que marca este hábito: unha práctica rematada ou un día que escribes no Diario.
+app_shortcuts|Atallos de aplicacións
 linked_practices_title|Prácticas vinculadas
 load_more_button|Cargar máis
 mixed_practice_label|Práctica mixta

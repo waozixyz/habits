@@ -135,6 +135,7 @@ keep_editing|Remh peng
 habit_link_diary|Cauk cazin
 link_practices|Link to
 link_practices_hint|Hi ziaza a khamtu kha thim: a dih cangmi tuahsernak, asiloah Diary ah na ṭialmi ni.
+app_shortcuts|App pawl
 linked_practices_title|Pehtlaimi tuahsernak
 load_more_button|Tam deuh in lak
 mixed_practice_label|Cawhmi tuahsernak

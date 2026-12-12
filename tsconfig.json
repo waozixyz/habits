@@ -5,6 +5,8 @@
     "lib": ["ES2022"], "types": [],
     "paths": {
       "waozi/entity/profile": ["../entity/profile/api.ts"],
+      "ziran/app/installed": ["../../../modules/app/installed.ts"],
+      "ziran/mesh/device": ["../../../modules/mesh/device.ts"],
       "ziran/mesh/account-request": ["../../../modules/mesh/account-request.ts"],
       "ziran/scroll/index": ["../../../modules/scroll/index.ts"],
       "ziran/ui/drag": ["../../../modules/ui/drag.ts"],

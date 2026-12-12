@@ -135,6 +135,7 @@ keep_editing|Itultuloy ti ag-edit
 habit_link_diary|Panagserrek iti diario
 link_practices|Silpo ti
 link_practices_hint|Pilien no ania ti mang-check off iti daytoy nga ugali: maysa a nalpas nga aramid, wenno maysa nga aldaw nga agsuratka iti Diary.
+app_shortcuts|Dagiti shortcut ti app
 linked_practices_title|Dagiti naisilpo nga aramid
 load_more_button|Ikarga ti ad-adu pay
 mixed_practice_label|Naglaok nga aramid

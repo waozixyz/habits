@@ -26,7 +26,42 @@ export function validTargetKeys(value: unknown): value is string[] {
   return true;
 }
 
-function hasKey(keys: string[], key: string): boolean {
+export function validLinkedApps(value: unknown): value is string[] {
+  if (!Array.isArray(value) || value.length > 64) {
+    return false;
+  }
+  const seen: string[] = [];
+  for (let i = 0; i < value.length; i++) {
+    const name: unknown = value[i];
+    if (
+      typeof name !== "string" ||
+      name.length === 0 ||
+      name.length > 255 ||
+      hasKey(seen, name)
+    ) {
+      return false;
+    }
+    for (let j = 0; j < name.length; j++) {
+      const c = name.charCodeAt(j);
+      if (c === 46) {
+        if (j === 0 || j + 1 === name.length || name.charCodeAt(j - 1) === 46) {
+          return false;
+        }
+      } else if (
+        !(c >= 65 && c <= 90) &&
+        !(c >= 97 && c <= 122) &&
+        !(c >= 48 && c <= 57) &&
+        c !== 95
+      ) {
+        return false;
+      }
+    }
+    seen.push(name);
+  }
+  return true;
+}
+
+export function hasKey(keys: string[], key: string): boolean {
   for (let i = 0; i < keys.length; i++) {
     if (keys[i] === key) {
       return true;

@@ -135,6 +135,7 @@ keep_editing|Medo loko
 habit_link_diary|Diary entry
 link_practices|Link to
 link_practices_hint|Yer ngo ma gengo tim eni: gin ma dong ityeko timo, onyo nino ma i coyo i Diary.
+app_shortcuts|Purugram
 linked_practices_title|Tic ma ki keto kacel
 load_more_button|Med mukene
 mixed_practice_label|Tic ma ki rubu

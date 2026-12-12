@@ -39,6 +39,10 @@ web assets into an empty directory and deploy only that directory with
 
 ## Development in Ziran
 
+For the Android app chooser in a source checkout, link the local installed-app
+module after package installation from `apps/waozi/habits` with
+`../../../ziran link ziran/app "$PWD/../../../modules/app"`.
+
 Run `ziran install` in the Habits directory to restore the versions in
 `ziran.lock` into the local package cache. Run `ziran update` from the same
 directory to refresh packages from Gitea. Run these commands from the Ziran checkout:
@@ -343,6 +347,14 @@ Diary exposes days with authored text or a verified photo. Opening a day
 raises the installed Diary app and uses its day editor, account and outbox.
 Guests can keep their habits locally. Linked practice sessions and Diary
 entries require the matching account in each app.
+
+On Android, use Edit → Link to → App shortcuts to select launchable apps by name.
+Tap a shortcut on the habit to open that app. Only selected package names are
+saved in `linked_apps`. The launcher list and localized labels stay on device.
+A shortcut never sends habit data to the app or grants a check-in. It is
+independent of the linked activity rules, including Diary exclusivity. The
+chooser also lets you remove an app that is no longer installed. Compatible
+activities use the provider's own open operation and account checks.
 
 Session counts are indexed by date and shared by habits with the same practice
 mask. Overview cells, counter limits, entries and completion statistics use the

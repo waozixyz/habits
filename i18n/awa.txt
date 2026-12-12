@@ -135,6 +135,7 @@ keep_editing|संपादन करत रहा
 habit_link_diary|डायरी प्रविष्टि
 link_practices|लिंक से
 link_practices_hint|चुनौ कि ई आदत का का चेक करत है: एक तैयार अभ्यास, या एक दिन जवन आप डायरी मा लिखत हैं।
+app_shortcuts|ऐप के शॉर्टकट
 linked_practices_title|लिंक कीन गा प्रथा
 load_more_button|अउर लोड करा
 mixed_practice_label|मिश्रित अभ्यास

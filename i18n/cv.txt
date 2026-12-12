@@ -135,6 +135,7 @@ keep_editing|Тӳрлетсе пырӑр
 habit_link_diary|Дневник ҫырӑвӗ
 link_practices|Ссылка на
 link_practices_hint|Ҫак йӑлана мӗн сирсе янине суйласа илӗр: туса пӗтернӗ практика е кун ҫинчен ҫырнӑ кун.
+app_shortcuts|Программăсем
 linked_practices_title|Ҫыхӑннӑ практикӑсем
 load_more_button|Ытларах ҫырӑр
 mixed_practice_label|Хутӑш практика

@@ -135,6 +135,7 @@ keep_editing|Ci gaba da gyara
 habit_link_diary|Shigar diary
 link_practices|Haɗin kai zuwa
 link_practices_hint|Zaɓi abin da ke bincika wannan al'ada: gama aikin, ko ranar da kuka rubuta a cikin Diary.
+app_shortcuts|Gajerun hanyoyin manhajoji
 linked_practices_title|Ayyuka masu alaƙa
 load_more_button|Ƙara ƙarin
 mixed_practice_label|Mixed yi

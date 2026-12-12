@@ -135,6 +135,7 @@ keep_editing|Padayon sa pag-edit
 habit_link_diary|Entry sa talaarawan
 link_practices|Link sa
 link_practices_hint|Pilia kon ano ang naga-check off sini nga batasan: isa ka natapos nga praktis, ukon isa ka adlaw nga imo ginasulat sa Diary.
+app_shortcuts|Mga shortcut sang app
 linked_practices_title|Mga naangot nga mga buhat
 load_more_button|Mag-load pa
 mixed_practice_label|Nagsagol nga praktis

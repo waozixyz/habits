@@ -135,6 +135,7 @@ keep_editing|Coinnigh eagarthóireacht
 habit_link_diary|Iontráil dialainne
 link_practices|Nasc le
 link_practices_hint|Roghnaigh cad a sheiceálann an nós seo: cleachtas críochnaithe, nó lá a scríobhann tú sa Dialann.
+app_shortcuts|Aicearraí aipeanna
 linked_practices_title|Cleachtais nasctha
 load_more_button|Luchtaigh níos mó
 mixed_practice_label|Cleachtadh measctha

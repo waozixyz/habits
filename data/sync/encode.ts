@@ -100,6 +100,9 @@ export function encodeRow(
     if (habit.linked_targets !== undefined) {
       result.linked_targets = habit.linked_targets;
     }
+    if (habit.linked_apps !== undefined) {
+      result.linked_apps = habit.linked_apps;
+    }
   } else if (index === 2) {
     const answers = encodeAnswers((row as EntryRecord).answers);
     if (answers === undefined) {

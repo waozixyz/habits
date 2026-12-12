@@ -135,6 +135,7 @@ keep_editing|Totap ma manyunting
 habit_link_diary|Entri buku harian
 link_practices|Tautan hubani
 link_practices_hint|Pilih ma aha na manlanglangi hasomalan on: sada latihan na dob salosei, atap sada ari na isuratkon ham bani Buku Harian.
+app_shortcuts|Aplikasi
 linked_practices_title|Praktek na mardomu
 load_more_button|Muat lobih
 mixed_practice_label|Praktek na marcampur

@@ -135,6 +135,7 @@ keep_editing|Continua a modificar
 habit_link_diary|Votaziun del diari
 link_practices|Collegament a
 link_practices_hint|Scegli quel che cuntrola chesta abitudin: una prategh finida, o un dì che scrivet in del Diario.
+app_shortcuts|Scorciatoie di aplicazion
 linked_practices_title|Pratich culegà
 load_more_button|Carica püsee
 mixed_practice_label|Pratica mista

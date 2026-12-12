@@ -126,6 +126,10 @@ export function createLinkRegistry(current: () => boolean, committed: () => void
       for (let j = 0; j < value.targets.length; j++) {
         const target = copyObject(value.targets[j]) as LinkTarget;
         target.app = registration.provider.id;
+        target.openable =
+          (registration.provider.open !== undefined ||
+            registration.provider.openRemote !== undefined) &&
+          target.openable !== false;
         target.editable =
           registration.provider.edit !== undefined && target.editable !== false;
         targets.push(target);

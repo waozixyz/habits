@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Open linked activities directly from a habit. Android users can also add app
+  shortcuts, which leave check-ins and streaks under manual control.
+
 - Place the daily Claim button to the left of the bank icon in the Shop.
 
 - Reuse unchanged portions of long day histories when saving a check-in and

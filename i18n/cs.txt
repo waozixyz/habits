@@ -135,6 +135,7 @@ keep_editing|Pokračovat v úpravách
 habit_link_diary|Zápis do deníku
 link_practices|Propojit s
 link_practices_hint|Vyberte, co tento návyk splní: dokončené cvičení nebo den, kdy píšete do deníku.
+app_shortcuts|Zástupci aplikací
 linked_practices_title|Propojená cvičení
 load_more_button|Načíst další
 mixed_practice_label|Smíšené cvičení

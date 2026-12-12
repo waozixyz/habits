@@ -135,6 +135,7 @@ keep_editing|Continuer à éditer
 habit_link_diary|Entrée du journal
 link_practices|Lien vers
 link_practices_hint|Choisissez ce qui coche cette habitude : une pratique terminée ou un jour que vous écrivez dans votre journal.
+app_shortcuts|Raccourcis d’applications
 linked_practices_title|Pratiques liées
 load_more_button|Charger plus
 mixed_practice_label|Pratique mixte

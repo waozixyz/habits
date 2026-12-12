@@ -66,6 +66,7 @@ export function validLinks(value: unknown): value is Links {
         row.view !== "duration" &&
         row.view !== "repetitions") ||
       (row.exclusive !== undefined && typeof row.exclusive !== "boolean") ||
+      (row.openable !== undefined && typeof row.openable !== "boolean") ||
       (row.editable !== undefined && typeof row.editable !== "boolean")
     ) {
       return false;

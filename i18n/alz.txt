@@ -135,6 +135,7 @@ keep_editing|Med loko
 habit_link_diary|Diary entry
 link_practices|Link to
 link_practices_hint|Yer ango ma jwigo kura eni: timo ma judaru timo, nyo ceng moko ma igoro i Diary.
+app_shortcuts|Purugram
 linked_practices_title|Timu ma rwate
 load_more_button|Med mukende
 mixed_practice_label|Tic matung tung

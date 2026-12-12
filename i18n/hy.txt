@@ -135,6 +135,7 @@ keep_editing|Շարունակեք խմբագրել
 habit_link_diary|Օրագրի գրառում
 link_practices|Հղում դեպի
 link_practices_hint|Ընտրեք, թե ինչն է ազատում այս սովորությունից՝ ավարտված պրակտիկա կամ օր, երբ գրում եք Օրագրում:
+app_shortcuts|Հավելվածների դյուրանցումներ
 linked_practices_title|Կապակցված պրակտիկա
 load_more_button|Բեռնել ավելին
 mixed_practice_label|Խառը պրակտիկա

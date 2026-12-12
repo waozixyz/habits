@@ -135,6 +135,7 @@ keep_editing|To ka sɛgɛsɛgɛli kɛ
 habit_link_diary|Donkibaru sɛbɛnni
 link_practices|Jɛɲɔgɔnya min bɛ kɛ
 link_practices_hint|Fɛn min bɛ nin delina in bali, o sugandi: wale dafalen dɔ, walima don min bɛ sɛbɛn Diary kɔnɔ.
+app_shortcuts|Porogaramuw
 linked_practices_title|Waleya minnu bɛ tali kɛ ɲɔgɔn na
 load_more_button|Aw bɛ doni caman wɛrɛw doni
 mixed_practice_label|Waleya ɲagaminen

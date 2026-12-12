@@ -135,6 +135,7 @@ keep_editing|ማረምዎን ይቀጥሉ
 habit_link_diary|ማስታወሻ ደብተር መግቢያ
 link_practices|አገናኝ ወደ
 link_practices_hint|ይህንን ልማድ የሚፈታተኑትን ይምረጡ፡ የተጠናቀቀ ልምምድ ወይም በማስታወሻ ደብተር ውስጥ የሚጽፉትን ቀን።
+app_shortcuts|የመተግበሪያ አቋራጮች
 linked_practices_title|የተገናኙ ልምዶች
 load_more_button|ተጨማሪ ጫን
 mixed_practice_label|ድብልቅ ልምምድ

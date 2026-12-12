@@ -135,6 +135,7 @@ keep_editing|Guma noohindura .
 habit_link_diary|Okuhandiika omu kitabo
 link_practices|Okukwatanisa na
 link_practices_hint|Toorana ekirikukyebera omuze ogu: omuze oguhweire, nari eizooba eri orikuhandiika omu Diary.
+app_shortcuts|Apu
 linked_practices_title|Ebikorwa ebiine akakwate
 load_more_button|Taho ebindi
 mixed_practice_label|Enkora etaine rubaju

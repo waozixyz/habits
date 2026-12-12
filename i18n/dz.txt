@@ -135,6 +135,7 @@ keep_editing|ཞུན་དག་འབད་བཞག།
 habit_link_diary|ཉིན་ཐོའི་ཐོ་འགོད།
 link_practices|འབྲེལ་མཐུད།
 link_practices_hint|གོམས་གཤིས་འདི་ག་ཅི་གིས་བརྟག་དཔྱད་འབདཝ་ཨིན་ན་ གདམ་ཁ་རྐྱབས།
+app_shortcuts|ཨེཔ་ཚུ།
 linked_practices_title|འབྲེལ་མཐུད་ལག་ལེན།
 load_more_button|མང་སུ་མངགས།
 mixed_practice_label|སྲེ་སྦྱོར།

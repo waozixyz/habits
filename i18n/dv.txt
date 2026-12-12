@@ -135,6 +135,7 @@ keep_editing|އެޑިޓް ކުރަމުން ގެންދާށެވެ
 habit_link_diary|ޑައިރީ އެންޓްރީ
 link_practices|ލިންކް އަށް
 link_practices_hint|މި އާދަ ޗެކް އޮފް ކުރާ އެއްޗެއް ހޮވާ: ނިމިފައިވާ ޕްރެކްޓިސްއެއް، ނުވަތަ ޑައިރީގައި ލިޔާ ދުވަހެއް.
+app_shortcuts|އެޕްތަކުގެ ޝޯޓްކަޓް
 linked_practices_title|ގުޅިފައިވާ އުސޫލުތައް
 load_more_button|އިތުރަށް ލޯޑްކުރުން
 mixed_practice_label|މިކްސްޑް ޕްރެކްޓިސް

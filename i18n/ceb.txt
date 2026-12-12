@@ -135,6 +135,7 @@ keep_editing|Padayon sa pag-edit
 habit_link_diary|Pagsulod sa talaadlawan
 link_practices|Link sa
 link_practices_hint|Pilia kung unsa ang nagsusi niini nga batasan: usa ka nahuman nga praktis, o usa ka adlaw nga imong gisulat sa Diary.
+app_shortcuts|Mga shortcut sa app
 linked_practices_title|Nalambigit nga mga buhat
 load_more_button|Magkarga ug dugang
 mixed_practice_label|Nagkasagol nga praktis

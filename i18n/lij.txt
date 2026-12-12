@@ -135,6 +135,7 @@ keep_editing|Continuâ à modificâ
 habit_link_diary|Entrata do diäio
 link_practices|Collegamento a
 link_practices_hint|Scegli cöse o controlla st'andio: unna prattica finia, ò un giorno che scrive into Diäio.
+app_shortcuts|Scorciatoie pe-e aplicaçioin
 linked_practices_title|Prattiche ligæ
 load_more_button|Carregâ de ciù
 mixed_practice_label|Prattica mesccia

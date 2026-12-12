@@ -135,6 +135,7 @@ keep_editing|Dal i olygu
 habit_link_diary|Cofnod dyddiadur
 link_practices|Cysylltiad i
 link_practices_hint|Dewiswch beth sy'n atal yr arferiad hwn: arfer gorffenedig, neu ddiwrnod rydych chi'n ei ysgrifennu yn Dyddiadur.
+app_shortcuts|Llwybrau byr apiau
 linked_practices_title|Arferion cyssylltiedig
 load_more_button|Llwyth ychwaneg
 mixed_practice_label|Arfer gymysg

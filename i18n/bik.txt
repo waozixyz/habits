@@ -135,6 +135,7 @@ keep_editing|Padagos na mag-edit
 habit_link_diary|Entry sa talaarawan
 link_practices|Link sa
 link_practices_hint|Pilion kun ano an nakaka-check off sa ugali na ini: sarong tapos nang praktis, o sarong aldaw na ika nagsusurat sa Diary.
+app_shortcuts|Mga app
 linked_practices_title|Mga nakasumpay na gawi
 load_more_button|Magkarga pa
 mixed_practice_label|Halo-halong praktis

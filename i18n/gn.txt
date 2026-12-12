@@ -135,6 +135,7 @@ keep_editing|Oñemotenonde edición
 habit_link_diary|Diario jeike
 link_practices|Ñembojoaju
 link_practices_hint|Eiporavo mba’épa omarka ko jepokuaa: peteĩ jepokuaa oñemohu’ãva, térã peteĩ ára rehaíva Diario-pe.
+app_shortcuts|Tembiporu’i
 linked_practices_title|Tembiaporã ojoajúva
 load_more_button|Ojekarga hetave mba’e
 mixed_practice_label|Jepokuaa oñembojehe’áva

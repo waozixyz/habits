@@ -135,6 +135,7 @@ keep_editing|继续编辑
 habit_link_diary|日记记录
 link_practices|关联到
 link_practices_hint|选择完成此习惯的方式：完成一次练习，或在日记中写下当天的内容。
+app_shortcuts|应用快捷方式
 linked_practices_title|关联的练习
 load_more_button|加载更多
 mixed_practice_label|混合练习

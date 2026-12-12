@@ -135,6 +135,7 @@ keep_editing|Landa kuyidika .
 habit_link_diary|Kusonika na zulunalu
 link_practices|Kukangama na .
 link_practices_hint|Pona yina ke katula kikalulu yai: kikalulu mosi ya me manisa, to kilumbu mosi ya nge ke sonika na Zulunalu.
+app_shortcuts|Ba-aplikasio
 linked_practices_title|Bisalu ya ke wakana .
 load_more_button|Kutula bima mingi
 mixed_practice_label|Kusala mambu ya kuvukisa .

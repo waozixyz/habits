@@ -135,6 +135,7 @@ keep_editing|Haltu áfram að breyta
 habit_link_diary|Dagbókarfærsla
 link_practices|Tengill á
 link_practices_hint|Veldu það sem hakar við þessa vana: lokið æfingu eða dag sem þú skrifar í Dagbók.
+app_shortcuts|Flýtileiðir forrita
 linked_practices_title|Tengdar venjur
 load_more_button|Hlaða meira
 mixed_practice_label|Blönduð æfing

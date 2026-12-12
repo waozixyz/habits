@@ -3,7 +3,7 @@ import { localDate } from "ziran/time/time";
 import { decodeQuestions, decodeAnswers } from "./choices";
 import { decodeSchedules } from "./schedules";
 import { number, text, timestamp } from "./values";
-import { validTargetKeys } from "../../links/targets";
+import { validTargetKeys, validLinkedApps } from "../../links/targets";
 
 function minute(value: unknown): number {
   return typeof value === "number" &&
@@ -41,6 +41,13 @@ export function decodeRow(
     row.deleted_at = number(wire.deleted_at, 0);
   }
   if (index === 0) {
+    if (wire.linked_apps !== undefined) {
+      const apps = wire.linked_apps;
+      if (!validLinkedApps(apps)) {
+        return undefined;
+      }
+      row.linked_apps = apps;
+    }
     if (wire.linked_targets !== undefined) {
       const keys = wire.linked_targets;
       if (!validTargetKeys(keys)) {

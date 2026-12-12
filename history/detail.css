@@ -273,3 +273,23 @@
     border-radius: 9px;
   }
 }
+
+.detail-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.detail-links .detail-practice {
+  align-items: stretch;
+  gap: 4px;
+}
+
+.habits .detail-links button.detail-practice-action {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--mui-surface-container);
+  color: var(--mui-text);
+}

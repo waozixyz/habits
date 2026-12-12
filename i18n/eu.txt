@@ -135,6 +135,7 @@ keep_editing|Jarraitu editatzen
 habit_link_diary|Egunkariko sarrera
 link_practices|Esteka
 link_practices_hint|Aukeratu ohitura hori egiaztatzen duena: amaitutako praktika edo Egunkarian idazten duzun egun bat.
+app_shortcuts|Aplikazioen lasterbideak
 linked_practices_title|Lotutako praktikak
 load_more_button|Gehiago kargatu
 mixed_practice_label|Praktika mistoa

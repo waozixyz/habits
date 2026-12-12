@@ -135,6 +135,7 @@ keep_editing|Hou aan redigeer
 habit_link_diary|Dagboekinskrywing
 link_practices|Skakel na
 link_practices_hint|Kies wat hierdie gewoonte afmerk: 'n voltooide oefening, of 'n dag wat jy in Dagboek skryf.
+app_shortcuts|Appkortpaaie
 linked_practices_title|Gekoppelde praktyke
 load_more_button|Laai meer
 mixed_practice_label|Gemengde praktyk

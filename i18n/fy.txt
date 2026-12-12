@@ -135,6 +135,7 @@ keep_editing|Trochgean mei bewurkjen
 habit_link_diary|Diary yngong
 link_practices|Keppeling nei
 link_practices_hint|Kies wat dizze gewoante kontrolearret: in klear praktyk, of in dei dat jo skriuwe yn Diary.
+app_shortcuts|Fluchtoetsen foar apps
 linked_practices_title|Keppele praktiken
 load_more_button|Laad mear
 mixed_practice_label|Mingde praktyk

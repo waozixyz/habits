@@ -135,6 +135,7 @@ keep_editing|Tetaplah isunting .
 habit_link_diary|Cataten i bas buku harian .
 link_practices|Tauten ku .
 link_practices_hint|Pilihlah kai si ncedai kebiasan enda: sada latihen si enggo dung, ntah sada wari si itulisndu i bas Buku Harian.
+app_shortcuts|Aplikasi
 linked_practices_title|Perbahanen si erkaiten .
 load_more_button|Muat si debanna .
 mixed_practice_label|Praktek si campuren .

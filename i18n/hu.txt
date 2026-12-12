@@ -135,6 +135,7 @@ keep_editing|Folytassa a szerkesztést
 habit_link_diary|Naplóbejegyzés
 link_practices|Link a
 link_practices_hint|Válassza ki, mi akadályozza meg ezt a szokást: egy befejezett gyakorlat, vagy egy nap, amit a Naplóba ír.
+app_shortcuts|Alkalmazásparancsikonok
 linked_practices_title|Kapcsolódó gyakorlatok
 load_more_button|Továbbiak betöltése
 mixed_practice_label|Vegyes gyakorlat

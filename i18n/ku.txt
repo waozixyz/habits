@@ -135,6 +135,7 @@ keep_editing|Berdewam guherandinê
 habit_link_diary|Têketina rojnivîskê
 link_practices|Girêdana bi
 link_practices_hint|Tiştê ku vê adetê ji holê radike hilbijêrin: pratîkek qedandî, an rojek ku hûn di Rojnivîskê de binivîsin.
+app_shortcuts|Kurteriyên sepanan
 linked_practices_title|Pratîkên girêdayî
 load_more_button|Zêdetir bar bike
 mixed_practice_label|Pratîka tevlihev

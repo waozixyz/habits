@@ -135,6 +135,7 @@ keep_editing|Daŭre redaktu
 habit_link_diary|Taglibro-enskribo
 link_practices|Ligo al
 link_practices_hint|Elektu, kio markas ĉi tiun kutimon: finitan praktikon, aŭ tagon, kiun vi skribas en Taglibro.
+app_shortcuts|Aplikaĵaj ŝparvojoj
 linked_practices_title|Ligitaj praktikoj
 load_more_button|Ŝargi pli
 mixed_practice_label|Miksita praktiko

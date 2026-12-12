@@ -135,6 +135,7 @@ keep_editing|Continua a modificare
 habit_link_diary|Annotazione nel diario
 link_practices|Collegamento a
 link_practices_hint|Scegli cosa contraddistingue questa abitudine: una pratica terminata, oppure una giornata da scrivere sul Diario.
+app_shortcuts|Scorciatoie alle app
 linked_practices_title|Pratiche collegate
 load_more_button|Carica altro
 mixed_practice_label|Pratica mista

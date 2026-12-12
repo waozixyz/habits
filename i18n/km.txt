@@ -135,6 +135,7 @@ keep_editing|បន្តកែសម្រួល
 habit_link_diary|ការបញ្ចូលកំណត់ហេតុប្រចាំថ្ងៃ
 link_practices|ភ្ជាប់ទៅ
 link_practices_hint|ជ្រើសរើសអ្វីដែលពិនិត្យមើលទម្លាប់នេះ៖ ការអនុវត្តដែលបានបញ្ចប់ ឬថ្ងៃដែលអ្នកសរសេរក្នុងកំណត់ហេតុប្រចាំថ្ងៃ។
+app_shortcuts|ផ្លូវកាត់កម្មវិធី
 linked_practices_title|ការអនុវត្តដែលបានភ្ជាប់
 load_more_button|ផ្ទុកច្រើនទៀត
 mixed_practice_label|ការអនុវត្តចម្រុះ

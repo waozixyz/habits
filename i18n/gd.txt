@@ -135,6 +135,7 @@ keep_editing|Cùm deasachadh
 habit_link_diary|Inntrigeadh leabhar-latha
 link_practices|Ceangal gu
 link_practices_hint|Tagh dè a chuireas às don chleachdadh seo: cleachdadh crìochnaichte, no latha a sgrìobhas tu ann an Leabhar-latha.
+app_shortcuts|Ath-ghoiridean nan aplacaidean
 linked_practices_title|Cleachdaidhean ceangailte
 load_more_button|Luchdaich barrachd
 mixed_practice_label|Cleachdadh measgaichte

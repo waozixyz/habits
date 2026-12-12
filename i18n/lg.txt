@@ -135,6 +135,7 @@ keep_editing|Sigala ng’olongoosa
 habit_link_diary|Okuyingiza mu diiru
 link_practices|Enkolagana ku
 link_practices_hint|Londa ekikebera omuze guno: enkola ewedde, oba olunaku lw’owandiika mu Diary.
+app_shortcuts|Pulogulaamu
 linked_practices_title|Enkola ezikwatagana
 load_more_button|Tikka ebisingawo
 mixed_practice_label|Enkola etabuddwamu

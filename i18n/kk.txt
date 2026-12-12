@@ -135,6 +135,7 @@ keep_editing|Өңдеуді жалғастырыңыз
 habit_link_diary|Күнделік жазбасы
 link_practices|Сілтеме
 link_practices_hint|Бұл әдеттен нені кетіретінін таңдаңыз: аяқталған жаттығу немесе күнделікке жазатын күн.
+app_shortcuts|Қолданба таңбашалары
 linked_practices_title|Байланысты тәжірибелер
 load_more_button|Көбірек жүктеңіз
 mixed_practice_label|Аралас тәжірибе

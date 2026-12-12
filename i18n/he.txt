@@ -135,6 +135,7 @@ keep_editing|המשך לערוך
 habit_link_diary|רישום ביומן
 link_practices|קישור ל
 link_practices_hint|בחר מה מסדיר את ההרגל הזה: תרגול סיים, או יום שאתה כותב ביומן.
+app_shortcuts|קיצורי דרך לאפליקציות
 linked_practices_title|פרקטיקות מקושרות
 load_more_button|טען עוד
 mixed_practice_label|תרגול מעורב

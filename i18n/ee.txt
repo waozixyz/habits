@@ -135,6 +135,7 @@ keep_editing|Yi edzi nànɔ asitɔtrɔ wɔm
 habit_link_diary|Ŋkekegbalẽ me nyawo ŋɔŋlɔ
 link_practices|Kadodo si yi
 link_practices_hint|Tia nusi xea mɔ na numame sia: nuwɔna aɖe si nèwu enu, alo ŋkeke si nàŋlɔ ɖe Ŋkekegbalẽ me.
+app_shortcuts|Dɔwɔɖoɖowo
 linked_practices_title|Nuwɔna siwo do ƒome kple wo nɔewo
 load_more_button|Tsɔ agba bubuwo de eme
 mixed_practice_label|Nuwɔna si wotsaka

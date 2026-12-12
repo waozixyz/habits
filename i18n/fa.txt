@@ -135,6 +135,7 @@ keep_editing|به ویرایش ادامه دهید
 habit_link_diary|مدخل خاطرات
 link_practices|پیوند به
 link_practices_hint|چیزی را انتخاب کنید که این عادت را از بین می برد: تمرین تمام شده یا روزی که در دفتر خاطرات می نویسید.
+app_shortcuts|میان‌برهای برنامه‌ها
 linked_practices_title|شیوه های مرتبط
 load_more_button|بارگذاری بیشتر
 mixed_practice_label|تمرین ترکیبی

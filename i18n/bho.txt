@@ -135,6 +135,7 @@ keep_editing|संपादन करत रहीं
 habit_link_diary|डायरी में प्रविष्टि के बा
 link_practices|के लिंक दिहल गइल बा
 link_practices_hint|चुनीं कि जवन एह आदत के चेक ऑफ करेला: कवनो तइयार अभ्यास, भा कवनो दिन जवना के रउरा डायरी में लिखत बानी.
+app_shortcuts|ऐप के शॉर्टकट
 linked_practices_title|लिंक कइल गइल प्रथा
 load_more_button|अउरी लोड करीं
 mixed_practice_label|मिश्रित अभ्यास के बा

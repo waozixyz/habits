@@ -135,6 +135,7 @@ keep_editing|Blief bewirke
 habit_link_diary|Dagboekinvoer
 link_practices|Link nao
 link_practices_hint|Kees wat dees gewoonte aafsjloet: ‘n aafgemaakde oefening, of ‘n daag dee geer in ‘n dagboek sjrijf.
+app_shortcuts|Apps
 linked_practices_title|Gekoppelde praktijke
 load_more_button|Meer laad
 mixed_practice_label|Gemengde praktijk

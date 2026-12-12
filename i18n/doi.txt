@@ -135,6 +135,7 @@ keep_editing|संपादन करदे रहो
 habit_link_diary|डायरी प्रविष्टि
 link_practices|लिंक दा
 link_practices_hint|चुनें कि इस आदत गी चेक ऑफ करदा ऐ: इक तैयार अभ्यास, जां इक दिन जेह् ड़ा तुस डायरी च लिखदे ओ।
+app_shortcuts|ऐप शॉर्टकट
 linked_practices_title|जुड़े प्रथाएं
 load_more_button|होर लोड करो
 mixed_practice_label|मिश्रित अभ्यास

@@ -135,6 +135,7 @@ keep_editing|E hoʻomau i ka hoʻoponopono
 habit_link_diary|Ke kakau moolelo
 link_practices|Pili i
 link_practices_hint|E koho i ka mea e nānā ai i kēia maʻamau: he hana i pau, a i ʻole he lā āu e kākau ai ma ka Diary.
+app_shortcuts|Nā ala pōkole polokalamu
 linked_practices_title|Nā hana pili
 load_more_button|Hoouka hou aku
 mixed_practice_label|Hana huikau

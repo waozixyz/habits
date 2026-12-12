@@ -135,6 +135,7 @@ keep_editing|Nọgide na-edezi
 habit_link_diary|Ntinye akwụkwọ akụkọ
 link_practices|Njikọ na
 link_practices_hint|Họrọ ihe na-enyocha àgwà a: omume emechaala, ma ọ bụ ụbọchị ị na-ede n'akwụkwọ akụkọ.
+app_shortcuts|Ụzọ mkpirisi ngwa
 linked_practices_title|Omume ejikọrọ
 load_more_button|Ibu ibu ọzọ
 mixed_practice_label|Omume agwakọta

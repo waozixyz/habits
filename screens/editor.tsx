@@ -10,7 +10,7 @@ import { IconButton } from "../components/icon-button";
 import { TrackingControls } from "../editor/tracking-controls";
 import { EditorActions } from "../editor/actions";
 import { EditorConfirmation } from "../editor/confirmation";
-import { LinkedPractices, PracticePicker } from "../editor/linked-practices";
+import { AppPicker, LinkedPractices, PracticePicker } from "../editor/linked-practices";
 import { Switch } from "ziran/mui/switch";
 
 export function Editor() {
@@ -84,6 +84,7 @@ export function Editor() {
             />
           </div>
           <PracticePicker />
+          {state.dialog.value === "apps" ? <AppPicker /> : undefined}
         </div>
       </div>
       <EditorActions />

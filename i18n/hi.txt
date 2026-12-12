@@ -135,6 +135,7 @@ keep_editing|संपादन जारी रखें
 habit_link_diary|डायरी प्रविष्टि
 link_practices|से लिंक करें
 link_practices_hint|चुनें कि क्या इस आदत को दूर करता है: एक पूर्ण अभ्यास, या एक दिन जब आप डायरी में लिखते हैं।
+app_shortcuts|ऐप्लिकेशन के शॉर्टकट
 linked_practices_title|जुड़ी हुई प्रथाएँ
 load_more_button|अधिक लोड करें
 mixed_practice_label|मिश्रित अभ्यास

@@ -135,6 +135,7 @@ keep_editing|Продължете да редактирате
 habit_link_diary|Запис в дневник
 link_practices|Връзка към
 link_practices_hint|Изберете какво отмята този навик: завършена практика или ден, който записвате в дневника.
+app_shortcuts|Преки пътища към приложения
 linked_practices_title|Свързани практики
 load_more_button|Заредете още
 mixed_practice_label|Смесена практика

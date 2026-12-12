@@ -135,6 +135,7 @@ keep_editing|Түзөтүүнү улантыңыз
 habit_link_diary|Күндөлүк жазуу
 link_practices|Шилтеме
 link_practices_hint|Бул адат эмнеден арыла турганын тандаңыз: аяктаган көнүгүү же күндөлүккө жазган күн.
+app_shortcuts|Колдонмо жарлыктары
 linked_practices_title|Байланышкан практикалар
 load_more_button|Көбүрөөк жүктөө
 mixed_practice_label|Аралаш практика

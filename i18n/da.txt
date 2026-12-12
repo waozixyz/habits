@@ -135,6 +135,7 @@ keep_editing|Fortsæt med at redigere
 habit_link_diary|Dagbogsoptegnelse
 link_practices|Link til
 link_practices_hint|Vælg, hvad der markerer denne vane: en færdig praksis, eller en dag, du skriver i Dagbog.
+app_shortcuts|Appgenveje
 linked_practices_title|Tilknyttede praksisser
 load_more_button|Indlæs mere
 mixed_practice_label|Blandet praksis

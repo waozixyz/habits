@@ -24,6 +24,7 @@ export interface LinkTarget {
   view?: LinkView;
   exclusive?: boolean;
   editable?: boolean;
+  openable?: boolean;
 }
 
 export interface LinkDetails {
