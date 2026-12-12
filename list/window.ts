@@ -15,16 +15,27 @@ let active: HabitRecord[] = [];
 let inactive: HabitRecord[] = [];
 const retained = signal("");
 
+let previousRows: HabitRecord[] | undefined;
+let previousFocus = "";
+let previousDrag = "";
+let previousIndices: number[] = [];
+
 function rows() {
   if (owner !== recordOwner.value) {
     owner = recordOwner.value;
     retained.value = "";
+    previousRows = undefined;
   }
   if (snapshot !== model.value) {
     if (orderPreview.value.length > 0) {
       orderPreview.value = [];
     }
+    const unchanged = snapshot !== undefined && snapshot.habits === model.value.habits;
     snapshot = model.value;
+    if (unchanged) {
+      return;
+    }
+    previousRows = undefined;
     active = [];
     inactive = [];
     const all = habits();
@@ -77,12 +88,24 @@ export function retainHabit(id: string) {
 
 export function retainedRows(paused: boolean, dragging: string): number[] {
   const all = paused ? inactiveHabits() : activeHabits();
+  const focused = retained.value;
+  if (focused === "" && dragging === "") {
+    previousRows = undefined;
+    return [];
+  }
+  if (previousRows === all && previousFocus === focused && previousDrag === dragging) {
+    return previousIndices;
+  }
   const keep: number[] = [];
   for (let i = 0; i < all.length; i++) {
-    if (all[i].id === retained.value || all[i].id === dragging) {
+    if (all[i].id === focused || all[i].id === dragging) {
       keep.push(i);
     }
   }
+  previousRows = all;
+  previousFocus = focused;
+  previousDrag = dragging;
+  previousIndices = keep;
   return keep;
 }
 

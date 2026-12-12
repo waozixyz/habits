@@ -1,5 +1,6 @@
 import type { DayRecord, HabitRecord, Links, Records } from "../data/records";
 import { model } from "../data/client";
+import { dayEdit } from "../data/merge";
 import { ago, findDay } from "../habit/selectors";
 import { links } from "../links/client";
 import { ColumnResize, columnResizeVisible } from "../list/resize";
@@ -62,8 +63,16 @@ function activeRowInputs(index: number, previous: unknown): RowInputs | undefine
     cached.nameWidth === table.nameWidth &&
     cached.dayWidth === table.dayWidth &&
     cached.columns === table.days;
-  if (matchingInputs && cached!.model === recordsModel) {
-    return cached;
+  if (matchingInputs) {
+    const days = cached!.model.days;
+    if (days === recordsModel.days) {
+      return cached;
+    }
+    const edit = dayEdit(recordsModel.days);
+    if (edit !== undefined && edit.before === days && edit.row.habit_id !== habit.id) {
+      cached!.model = recordsModel;
+      return cached;
+    }
   }
 
   // A model update can replace another row's data while preserving these days.

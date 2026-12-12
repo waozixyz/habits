@@ -86,8 +86,14 @@ export function matches(rule: Schedule, date: number): boolean {
   if (hasStart && date < start) {
     return false;
   }
+  const every = Math.max(1, rule.every);
+  if (every === 1 && rule.repeat === 2) {
+    return (rule.weekdays & (1 << weekday(dayOrdinal(date)))) !== 0;
+  }
+  if (every === 1 && rule.repeat === 1) {
+    return true;
+  }
   const values = formulaValues(date, start),
-    every = Math.max(1, rule.every),
     day = date % 100;
   if (rule.repeat === 2) {
     return (

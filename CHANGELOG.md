@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Index days by habit and date and reuse unchanged rows while scrolling or
+  editing a long history.
+
 - Speed up checking off habits and scrolling long lists. Reuse unchanged days,
   balances and list rows when saving and syncing a check-in.
 
