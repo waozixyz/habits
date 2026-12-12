@@ -13,7 +13,6 @@ case "$cache" in
 esac
 work=$(mktemp -d "$cache/android.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT
-./ziran icons "$app/assets/icon.png" -o "$work/res"
 
 mode=${1:-build}
 # Use the compact native build and compress the app image and library together
@@ -48,10 +47,9 @@ for abi in $abis; do
         *) echo "unsupported Android ABI: $abi" >&2; exit 1 ;;
     esac
     ZIRAN_ANDROID_ABIS="$abi" \
-    ZIRAN_ANDROID_VERSION_CODE="${ZIRAN_ANDROID_VERSION_CODE:-4}" \
+    ZIRAN_ANDROID_VERSION_CODE="${ZIRAN_ANDROID_VERSION_CODE:-5}" \
     ZIRAN_ANDROID_BUILD="$work" \
     ZIRAN_ANDROID_MANIFEST="$app/android/AndroidManifest.xml" \
-    ZIRAN_ANDROID_RES="$work/res" \
     ZIRAN_ANDROID_PACKAGE=xyz.waozi.habits \
     ZIRAN_ANDROID_APK="$work/habits-$abi.apk" \
         android/build.sh "$mode" "$app/app.tsx"

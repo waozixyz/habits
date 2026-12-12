@@ -1,3 +1,7 @@
+import { habits, complete } from "./habit/selectors";
+import { toggleDay } from "./habit/actions";
+import { hasDay } from "./list/window";
+import { today } from "ziran/time/time";
 import { App as HabitsView } from "./app-view";
 import { connect, refresh } from "./host/session";
 import { connectServices as services } from "./host/services";
@@ -48,6 +52,60 @@ export interface HabitsTabSession {
   /** Keep polling while the host Profile displays the Archive action too. */
   frame: (time: number) => boolean;
   archive: HabitsArchiveAction;
+}
+
+/** These actions are scoped to the host whose record store is currently readable.
+ * Only single-tap habits can be completed without opening their own editor. */
+export function todayChoices(session: HabitsTabSession): string[] | undefined {
+  if (!session.archive.scope()) {
+    return undefined;
+  }
+  return habits()
+    .filter((item) => !item.deactivated && !item.deleted_at && hasDay(item, 0))
+    .map((item) => item.name);
+}
+
+export function checkInToday(session: HabitsTabSession, name: string): () => string {
+  const owner = recordOwner.value;
+  const date = today();
+  if (!session.archive.scope() || writeStatus.value === "pending") {
+    return () => "unavailable";
+  }
+  const matches = habits().filter(
+    (item) =>
+      !item.deactivated &&
+      !item.deleted_at &&
+      hasDay(item, 0) &&
+      item.name.toLowerCase() === name.toLowerCase()
+  );
+  if (matches.length !== 1) {
+    return () => (matches.length ? "ambiguous" : "not_found");
+  }
+  const item = matches[0];
+  if (complete(item.id, date)) {
+    return () => "habit_completed";
+  }
+  if (
+    item.counter_enabled ||
+    item.span ||
+    item.questions.length ||
+    item.sync_mode ||
+    item.linked_targets?.length
+  ) {
+    return () => "unavailable";
+  }
+  toggleDay(item.id, date);
+  return () => {
+    if (owner !== recordOwner.value || !session.archive.scope()) {
+      return "unavailable";
+    }
+    if (writeStatus.value === "pending") {
+      return "";
+    }
+    return writeStatus.value === "ok" && complete(item.id, date)
+      ? "habit_completed"
+      : "failed";
+  };
 }
 
 export interface HabitsModuleSession extends HabitsTabSession {

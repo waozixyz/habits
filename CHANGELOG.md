@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Build the Android launcher icon from the shared SDK density pipeline.
+
 - Open linked activities directly from a habit. Android users can also add app
   shortcuts, which leave check-ins and streaks under manual control.
 
