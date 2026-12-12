@@ -54,7 +54,7 @@ export function Profile() {
             label={() =>
               filled(t(state.locale.value, "inactive_section"), inactiveCount())
             }
-            icon={<ArchiveIcon />}
+            icon={<ArchiveIcon size={22} />}
             onActivate={openArchivedHabits}
             when={archiveAvailable}
           />

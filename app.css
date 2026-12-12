@@ -709,8 +709,16 @@ textarea.field {
 .habits-profile-actions {
   display: flex;
   flex-direction: column;
-  gap: 8px;
   width: 100%;
+  gap: 1px;
+  background: var(--mui-divider);
+  border-radius: 12px;
+}
+.habits-profile-actions #habits-archive {
+  border-radius: 12px 12px 0 0;
+}
+.habits-profile-actions #habits-breeze-import {
+  border-radius: 0 0 12px 12px;
 }
 .habit-drop-target {
   outline: 2px solid var(--mui-primary-main);

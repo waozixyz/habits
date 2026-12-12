@@ -98,7 +98,9 @@ export function App(props: { frame?: (time: number) => boolean; children?: unkno
       id={`screen-${state.screen.value}${state.screen.value === "habit" ? "-" + state.openId.value + "-" + state.habitTab.value : ""}`}
       style={
         appearance.style() +
-        (state.screen.value === "editor" ? "padding:0" : "padding:0 16px 16px")
+        (state.screen.value === "editor" || state.screen.value === "profile"
+          ? "padding:0"
+          : "padding:0 16px 16px")
       }
       lang={languageCodes[state.locale.value]}
       dir={languageDirections[state.locale.value]}
