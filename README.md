@@ -18,7 +18,9 @@ The Windows executable embeds the compiled app and requires WebView2 Runtime.
 
 For a standalone checkout on Linux, install the dependencies listed in
 `.github/actions/toolchain/action.yml` and the SDK for the target platform.
-Run these commands from the Habits directory with Node 22 and Python 3.12.
+Native Linux builds require OpenSSL 3.5 or newer. The Linux job in
+`.github/workflows/builds.yml` lists the packaging tools for Debian 13.
+Run these commands from the Habits directory with Node 22 and Python 3.12 or newer.
 
 ```sh
 ZIRAN=$(python3 scripts/toolchain.py --install)
@@ -42,16 +44,22 @@ Run `ziran install` in the Habits directory to restore the versions in
 directory to refresh packages from Gitea. Run these commands from the Ziran checkout:
 
 ```sh
-(cd apps/waozi/habits && ../../../ziran link ziran/scroll ../../../modules/scroll && ../../../ziran link ziran/ui ../../../modules/ui)
+(
+  cd apps/waozi/habits || exit 1
+  for module in charts icons mesh mui scroll ui; do
+    ../../../ziran link "ziran/$module" "../../../modules/$module" || exit 1
+  done
+  ../../../ziran link waozi/entity ../entity
+)
 npm run check:habits
 python3 apps/waozi/habits/tests/run.py
 ./run-habits.sh
 sh apps/waozi/habits/android/build.sh build
 ```
 
-The bounded overview uses the current source versions of `scroll` and `ui` for
-captured touch scrolling inside the list. Keep these development links active;
-the published versions in `ziran.lock` predate element scrolling. The UI test
+Use matching local `entity` and `mesh` sources so account requests and their
+error responses share the same types. The overview uses the linked `scroll`
+and `ui` sources for touch scrolling inside the list. The UI test
 runs the actual screens on a private display with an isolated in-memory fixture.
 
 The Android script writes `build/habits-armeabi-v7a.apk` and
