@@ -99,11 +99,8 @@ function mergeRows(
   if (!changes.length) {
     return before;
   }
-  const rows: Record<string, unknown>[] = [],
+  const rows = before.slice(0) as Record<string, unknown>[],
     positions = changes.length > scanLimit ? indexRows(before, group) : undefined;
-  for (let i = 0; i < before.length; i++) {
-    rows.push(before[i] as Record<string, unknown>);
-  }
   for (let i = 0; i < changes.length; i++) {
     const change = changes[i] as Record<string, unknown>,
       key = positions === undefined ? "" : "$" + rowId(change, group),
