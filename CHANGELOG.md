@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Reuse unchanged portions of long day histories when saving a check-in and
+  look up the checkmark artwork once for the whole habit table. Keep the
+  original document format and compare each update against durable storage.
+
 - Center the profile menu labels and size picture previews to fit the window.
   Escape closes the top dialog and keeps the profile open.
 

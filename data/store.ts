@@ -1,8 +1,9 @@
 import { isObject } from "ziran/json/json";
 import { sha256 } from "ziran/crypto/sha256";
 import type { DocumentStorage } from "ziran/storage/documents";
-import { documentName, keep, load, prepareDocument } from "./document";
+import { documentName, keep, latestSnapshot, load, prepareDocument } from "./document";
 import type { Document, Prepared, Snapshot } from "./document";
+import { snapshotEncoder } from "./snapshot";
 import { mergeRecords } from "./merge";
 import { encodeCommit, validate } from "./wire";
 import type { Records, Commit } from "./records";
@@ -18,7 +19,8 @@ export function createStore(
   ) => Prepared | undefined,
   valid?: (document: Document) => boolean
 ) {
-  const owned = prepare === undefined;
+  const owned = prepare === undefined,
+    encodeSnapshot = snapshotEncoder();
   let last: Snapshot | undefined;
   let written = false;
   function current(): Snapshot {
@@ -86,7 +88,7 @@ export function createStore(
     if (before.expected === undefined) {
       return guess ? undefined : { status: "failed", revision: "" };
     }
-    const text = JSON.stringify(next.document),
+    const text = encodeSnapshot(next),
       write = storage.writeIf(documentName, text, before.expected);
     if (write === undefined || write.failed()) {
       last = undefined;
@@ -119,7 +121,7 @@ export function createStore(
     }
     const revision = sha256(encodeCommit(change));
     written = false;
-    if (owned && last !== undefined) {
+    if (last !== undefined && (owned || latestSnapshot(last))) {
       const guessed = attempt(change, revision, last, true);
       if (guessed !== undefined) {
         return guessed;

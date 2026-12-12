@@ -1,6 +1,6 @@
 import type { HabitRecord } from "../data/records";
 import { HabitIcon } from "../icons/habit-icon";
-import { Icon } from "ziran/icons/icon";
+import { icon } from "ziran/icons/catalog";
 import { count, complete, ago } from "../habit/selectors";
 import { secondaryPress, toggleDay } from "../habit/actions";
 import { dayTargetSize, layout } from "./layout";
@@ -9,6 +9,9 @@ import { drag, beginReorder, reorderKey } from "./reorder";
 import { shownIcon } from "../links/rules";
 import { hasDay, retainHabit, rowTab } from "./window";
 import { dayPress } from "./day-press";
+
+// Every completed day uses the same atlas crop. Resolve it once for the table.
+const checkmark = icon(6)!;
 
 export function HabitBadge(props: { habit: () => HabitRecord; size?: number }) {
   return (
@@ -116,7 +119,17 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
                   {habit.counter_enabled ? (
                     <p>{count(habit.id, date) || ""}</p>
                   ) : checked ? (
-                    <Icon id={() => 6} size={18} color={() => ink(habit)} />
+                    <img
+                      src={checkmark.image}
+                      srcX={checkmark.x}
+                      srcY={checkmark.y}
+                      srcWidth={checkmark.width}
+                      srcHeight={checkmark.height}
+                      width={18}
+                      height={18}
+                      imageColor={ink(habit)}
+                      alt={checkmark.name}
+                    />
                   ) : null}
                 </div>
               </button>

@@ -41,6 +41,12 @@ export function keep(
   kept = { status: "ok", records, document, expected: { text } };
 }
 
+// A sync exchange or a different account can replace the shared snapshot.
+// Identity only decides whether to try writeIf, which still checks durable bytes.
+export function latestSnapshot(snapshot: Snapshot): boolean {
+  return kept !== undefined && kept.document === snapshot.document;
+}
+
 export function load(
   storage: DocumentStorage,
   valid?: (document: Document) => boolean
@@ -101,7 +107,7 @@ export function prepareDocument(
     return undefined;
   }
   const next = copyObject(before) as Document;
-  next.records = JSON.stringify(records);
+  // The store encodes the records and outbox together just before writeIf.
   next.receipts = copyObject(before.receipts);
   next.receipts[receiptId] = records.revision;
   return { document: next, records };
