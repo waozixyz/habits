@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Place the daily Claim button to the left of the bank icon in the Shop.
+
 - Reuse unchanged portions of long day histories when saving a check-in and
   look up the checkmark artwork once for the whole habit table. Keep the
   original document format and compare each update against durable storage.

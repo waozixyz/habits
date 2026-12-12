@@ -14,7 +14,6 @@ export function ShopSummary() {
         <div className="shop-balance-text">
           <p className="shop-balance-number">{balance() / 2}</p>
         </div>
-        <BorrowButton />
         <button
           id="shop-daily-claim"
           className="shop-primary"
@@ -24,6 +23,7 @@ export function ShopSummary() {
         >
           {substitute(t(state.locale.value, "shop_daily_claim"), String(dailyCoins()))}
         </button>
+        <BorrowButton />
       </div>
     </div>
   );
