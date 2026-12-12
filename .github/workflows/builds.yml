@@ -123,6 +123,7 @@ jobs:
       - run: sudo apt-get install -y squashfs-tools patchelf xvfb xauth
       - name: Build and package the native app
         run: |
+          mkdir -p build
           "$ZIRAN" build app.tsx --target native -o build/habits
           bash scripts/linux.sh
           dpkg-deb -x build/habits.deb "$RUNNER_TEMP/deb"
@@ -130,7 +131,7 @@ jobs:
           cd "$RUNNER_TEMP"
           "$binary" --appimage-extract > /dev/null
           for executable in "$RUNNER_TEMP/deb/usr/bin/habits" "$RUNNER_TEMP/squashfs-root/AppRun"; do
-            env -u DISPLAY -u WAYLAND_DISPLAY -u XAUTHORITY -u DBUS_SESSION_BUS_ADDRESS HARMONY_DESKTOP_RECOVERY=0 \
+            env -u DISPLAY -u WAYLAND_DISPLAY -u XAUTHORITY -u DBUS_SESSION_BUS_ADDRESS HARMONY_DESKTOP_RECOVERY=0 LC_ALL=C.UTF-8 XMODIFIERS=@im=none \
               xvfb-run -a timeout 15 "$executable" && exit 1 || test "$?" = 124
           done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -155,6 +156,7 @@ jobs:
           version: '6.0.6'
       - name: Build Habits and stage the complete web runtime
         run: |
+          mkdir -p build
           EMCC_CORES=2 "$ZIRAN" build app.tsx --target web -o build/habits-web
           node --check build/habits-web-native-module.mjs
           python3 scripts/web.py "$RUNNER_TEMP/site"

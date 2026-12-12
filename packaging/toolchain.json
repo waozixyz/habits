@@ -3,6 +3,8 @@
   "support": {
     "ziran/avif": "cc8c7532ae39742598fea23925dfa831a599bd66",
     "ziran/bytes": "6acc17b6d6a95a54e33507a9752e2dcbc34ff4e1",
+    "ziran/color": "a084bcc58a6c21e78270d8c28d4eac812291af4d",
+    "ziran/gltf": "d64d6b4e74119aebf692873f8fd36d607842bf2f",
     "ziran/graphics": "c018ea7d2451785c55b00b378aa5488ea649b62a",
     "ziran/host": "e57f8eab328a2a61b244deef35ed7f96610405d7",
     "ziran/text": "726cfd92f015fd47efad7687785cb2ea6ff74f71",

@@ -13,7 +13,7 @@ for name in habits habits-fdroid habits-gplay; do
     src="build/$name-unsigned.apk"
     dest="build/$name.apk"
     "$tools/apksigner" sign --ks "$work/release.p12" --ks-key-alias habits --ks-pass env:PASSWORD \
-        --v4-signing-enabled false --out "$dest" "$src"
+        --alignment-preserved true --v4-signing-enabled false --out "$dest" "$src"
     "$tools/apksigner" verify --verbose --print-certs "$dest" > "$work/cert"
     grep -Fx "Signer #1 certificate SHA-256 digest: $expected" "$work/cert"
     grep -Fx 'Number of signers: 1' "$work/cert"
