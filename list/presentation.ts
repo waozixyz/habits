@@ -1,6 +1,7 @@
 import { rgb } from "ziran/color/rgb";
 import type { HabitRecord, Links, Records } from "../data/records";
 import { model } from "../data/client";
+import { dayEdit } from "../data/merge";
 import { habits, ago, complete } from "../habit/selectors";
 import { planned } from "../habit/schedules";
 import { links } from "../links/client";
@@ -27,30 +28,53 @@ let progressRecords: Records | undefined;
 let progressLinks: Links | undefined;
 let progressDate = 0;
 let progressValue = { done: 0, due: 0 };
+let dueToday: Record<string, boolean> = {};
 
 function progress(): { done: number; due: number } {
-  const date = ago(0);
+  const date = ago(0),
+    next = model.value;
   if (
-    progressRecords !== model.value ||
+    progressRecords === undefined ||
+    progressRecords.habits !== next.habits ||
     progressLinks !== links.value ||
     progressDate !== date
   ) {
-    progressRecords = model.value;
     progressLinks = links.value;
     progressDate = date;
     progressValue = countProgress(date);
+  } else if (progressRecords.days !== next.days) {
+    const edit = dayEdit(next.days);
+    if (edit === undefined || edit.before !== progressRecords.days) {
+      progressValue = countProgress(date);
+    } else if (edit.row.local_date === date) {
+      // With the same schedule and links, only this due habit can change.
+      const id = edit.row.habit_id,
+        key = "$" + id,
+        before = dueToday[key];
+      if (before !== undefined) {
+        const after = complete(id, date);
+        if (after !== before) {
+          progressValue.done += after ? 1 : -1;
+          dueToday[key] = after;
+        }
+      }
+    }
   }
+  progressRecords = next;
   return progressValue;
 }
 
 function countProgress(date: number): { done: number; due: number } {
   const rows = habits();
+  dueToday = {};
   let done = 0,
     due = 0;
   for (let i = 0; i < rows.length; i++) {
     if (planned(rows[i], date)) {
       due++;
-      if (complete(rows[i].id, date)) {
+      const checked = complete(rows[i].id, date);
+      dueToday["$" + rows[i].id] = checked;
+      if (checked) {
         done++;
       }
     }
