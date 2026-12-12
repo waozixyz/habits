@@ -77,6 +77,21 @@ currently expose the same 109 complete catalogs. The 194-language inventory
 remains incomplete: 85 catalogs await translation. Shared modules such as
 `i18n` and `records` are Ziran packages declared in `ziran.toml`.
 
+## Portable builds
+
+From the Ziran checkout, build the standalone application or the library for
+an embedding host with compatible packages.
+
+```sh
+./ziran build apps/waozi/habits/app.tsx -o apps/waozi/habits/build/habits.zx
+./ziran build apps/waozi/habits/embedded.tsx --external-packages -o apps/waozi/habits/build/embedded.zx
+```
+
+Distribute `embedded.zx` with `embedded.zx.d.ts`. The host imports the library
+and supplies the package entries from its own dependency configuration. The
+library keeps Habits screens, translations and app resources. Launch
+`habits.zx` for standalone use.
+
 ## Breeze upgrade import
 
 Breeze migration code lives in `imports/`: `breeze-snapshot.ts` reads database

@@ -1,6 +1,4 @@
 import type { HabitRecord } from "../data/records";
-import { state } from "../state";
-import { t } from "../locale";
 import { HabitIcon } from "../icons/habit-icon";
 import { Icon } from "ziran/icons/icon";
 import { count, complete, ago } from "../habit/selectors";
@@ -58,79 +56,73 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
           <HabitBadge habit={props.habit} size={34} />
           <p when={!iconOnly}>{props.habit().name}</p>
         </button>
-        {offsets.map((offset) => (
-          <div
-            id={`habit-cell-${props.habit().id}-${offset}`}
-            className="day-column"
-            width={layout().dayWidth}
-            key={`day-${offset}`}
-            when={offset < layout().days}
-          >
-            <button
-              id={`habit-day-${props.habit().id}-${offset}`}
-              className="day-target"
-              when={hasDay(props.habit(), offset)}
-              width={layout().dayWidth}
-              height={dayTargetSize}
-              aria-label={`${props.habit().name}, ${dayLabel(offset)}, ${ago(offset)}`}
-              aria-pressed={complete(props.habit().id, ago(offset))}
-              onKeyDown={(event) => rowTab(props.habit(), offset, event)}
-              onPointerDown={(event) =>
-                dayPress.start(props.habit().id, ago(offset), event)
-              }
-              onPointerMove={dayPress.move}
-              onPointerUp={dayPress.release}
-              onPointerCancel={dayPress.cancel}
-              onClick={(event) => dayPress.click(props.habit().id, ago(offset), event)}
-              onContextMenu={(event) => {
-                if (
-                  props.habit().counter_enabled &&
-                  (dayPress.active.value !== "" || event.pointerType === "touch")
-                ) {
-                  return true;
-                }
-                if (!props.habit().counter_enabled || !secondaryPress(event)) {
-                  return false;
-                }
-                retainHabit(props.habit().id);
-                toggleDay(props.habit().id, ago(offset), true);
-                return true;
-              }}
+        {offsets.map((offset) => {
+          const table = layout();
+          if (offset >= table.days) {
+            return null;
+          }
+          const habit = props.habit();
+          const date = ago(offset);
+          const visible = hasDay(habit, offset);
+          const checked = visible && complete(habit.id, date);
+          const color = checked ? habitColor(habit) : "";
+          return (
+            <div
+              id={`habit-cell-${habit.id}-${offset}`}
+              className="day-column"
+              width={table.dayWidth}
+              key={`day-${offset}`}
             >
-              <div
-                className="day-dot"
-                aria-hidden={true}
-                bg={
-                  complete(props.habit().id, ago(offset))
-                    ? habitColor(props.habit())
-                    : ""
+              <button
+                id={`habit-day-${habit.id}-${offset}`}
+                className="day-target"
+                when={visible}
+                width={table.dayWidth}
+                height={dayTargetSize}
+                aria-label={`${habit.name}, ${dayLabel(offset)}, ${date}`}
+                aria-pressed={checked}
+                onKeyDown={(event) => rowTab(props.habit(), offset, event)}
+                onPointerDown={(event) =>
+                  dayPress.start(props.habit().id, ago(offset), event)
                 }
-                border={
-                  complete(props.habit().id, ago(offset))
-                    ? `1px solid ${habitColor(props.habit())}`
-                    : ""
+                onPointerMove={dayPress.move}
+                onPointerUp={dayPress.release}
+                onPointerCancel={dayPress.cancel}
+                onClick={(event) =>
+                  dayPress.click(props.habit().id, ago(offset), event)
                 }
-                color={
-                  complete(props.habit().id, ago(offset)) ? ink(props.habit()) : ""
-                }
-              >
-                <p when={props.habit().counter_enabled}>
-                  {count(props.habit().id, ago(offset)) || ""}
-                </p>
-                <Icon
-                  id={() =>
-                    complete(props.habit().id, ago(offset)) &&
-                    !props.habit().counter_enabled
-                      ? 6
-                      : 0
+                onContextMenu={(event) => {
+                  if (
+                    props.habit().counter_enabled &&
+                    (dayPress.active.value !== "" || event.pointerType === "touch")
+                  ) {
+                    return true;
                   }
-                  size={18}
-                  color={() => ink(props.habit())}
-                />
-              </div>
-            </button>
-          </div>
-        ))}
+                  if (!props.habit().counter_enabled || !secondaryPress(event)) {
+                    return false;
+                  }
+                  retainHabit(props.habit().id);
+                  toggleDay(props.habit().id, ago(offset), true);
+                  return true;
+                }}
+              >
+                <div
+                  className="day-dot"
+                  aria-hidden={true}
+                  bg={color}
+                  border={checked ? `1px solid ${color}` : ""}
+                  color={checked ? ink(habit) : ""}
+                >
+                  {habit.counter_enabled ? (
+                    <p>{count(habit.id, date) || ""}</p>
+                  ) : checked ? (
+                    <Icon id={() => 6} size={18} color={() => ink(habit)} />
+                  ) : null}
+                </div>
+              </button>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

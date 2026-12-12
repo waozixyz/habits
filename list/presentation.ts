@@ -126,13 +126,19 @@ export function dayLabel(offset: number): string {
   return dayLabels[offset];
 }
 
+let countedHabits: HabitRecord[] | undefined;
+let inactive = 0;
+
 export function inactiveCount(): number {
-  const rows = habits();
-  let count = 0;
-  for (let i = 0; i < rows.length; i++) {
-    if (rows[i].deactivated) {
-      count++;
+  if (countedHabits !== model.value.habits) {
+    countedHabits = model.value.habits;
+    inactive = 0;
+    for (let i = 0; i < countedHabits.length; i++) {
+      const habit = countedHabits[i];
+      if (habit.deleted_at === 0 && habit.deactivated) {
+        inactive++;
+      }
     }
   }
-  return count;
+  return inactive;
 }

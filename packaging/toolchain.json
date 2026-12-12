@@ -1,5 +1,5 @@
 {
-  "compiler": "5955f68761cf12814505bb37930a92f311db7aad",
+  "compiler": "ef50aca9997e0e4e79277ad6b32680301b072710",
   "support": {
     "ziran/app": "31ad103d4e68480c579cc762e98fc05d08a240be",
     "ziran/avif": "cc8c7532ae39742598fea23925dfa831a599bd66",
@@ -20,6 +20,6 @@
     "ziran/icons": "7fa7c0a379dfb90ed49e562e935a4edf13c4fa22",
     "ziran/mui": "313672d79711925485db91f53dd6ae56363a3055",
     "ziran/scroll": "360a28e5943db5fc8e4a63c41d29575cb6008ea7",
-    "ziran/ui": "758e04f37a636daa154c8301a8a9d40ff8d380b9"
+    "ziran/ui": "eccaa0763599e775d473a6cc96423f9f023967f8"
   }
 }

@@ -1,5 +1,6 @@
 import { bounds, focus, signal, viewport } from "ziran";
 import { rowWindow } from "ziran/ui/virtual-list";
+import type { RowWindow } from "ziran/ui/virtual-list";
 import type { KeyEvent, PointerEvent } from "ziran";
 import { model, recordOwner } from "../data/client";
 import type { HabitRecord, Links, Records } from "../data/records";
@@ -51,6 +52,7 @@ export function activeHabits(): HabitRecord[] {
 }
 
 export const activeRowHeight = 60;
+let renderedWindow: RowWindow | undefined;
 
 // A touch pan can reuse the current tree until it needs a new virtual row.
 // The scroll service moves measured bounds immediately on the native host.
@@ -64,12 +66,23 @@ export function panRows(
   if (before !== undefined) {
     const after = bounds("habit-active-rows");
     if (after !== undefined && before.y !== after.y) {
-      const count = activeHabits().length,
-        height = viewport().height;
-      const from = rowWindow(count, activeRowHeight, before.y, height, 2);
-      const to = rowWindow(count, activeRowHeight, after.y, height, 2);
-      if (from.first === to.first && from.end === to.end) {
-        return false;
+      const list = bounds("habit-drop-list");
+      if (list !== undefined && list.height > 0) {
+        // Use the overscan of the actual rendered window across successive moves.
+        // A new render invalidates this snapshot when it asks for retained rows.
+        const count = activeHabits().length;
+        const rendered =
+          renderedWindow ??
+          rowWindow(count, activeRowHeight, before.y, viewport().height, 2);
+        renderedWindow = rendered;
+        const top = list.y - after.y;
+        if (
+          (rendered.first === 0 || top >= rendered.first * activeRowHeight) &&
+          (rendered.end === count ||
+            top + list.height <= rendered.end * activeRowHeight)
+        ) {
+          return false;
+        }
       }
     }
   }
@@ -87,6 +100,9 @@ export function retainHabit(id: string) {
 }
 
 export function retainedRows(paused: boolean, dragging: string): number[] {
+  if (!paused) {
+    renderedWindow = undefined;
+  }
   const all = paused ? inactiveHabits() : activeHabits();
   const focused = retained.value;
   if (focused === "" && dragging === "") {

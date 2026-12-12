@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- Reuse rows already drawn beyond the viewport during touch scrolling. Skip
+  hidden day controls and share repeated lookups within a cell.
+- Trim unused ZX code and resources. The embedded build lets a host
+  supply its own package implementations.
+
 - Index days by habit and date and reuse unchanged rows while scrolling or
   editing a long history.
 
