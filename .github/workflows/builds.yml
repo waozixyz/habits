@@ -114,15 +114,21 @@ jobs:
   linux:
     name: Linux AppImage and Debian
     runs-on: ubuntu-24.04
+    # Debian 13 provides the OpenSSL 3.5 API used by the account key providers.
+    container: debian:trixie-slim@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d
     timeout-minutes: 100
     steps:
+      - name: Prepare checkout, Node extraction and desktop packaging
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git xz-utils squashfs-tools patchelf xvfb xauth fonts-dejavu-core
       - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
         with:
           persist-credentials: false
       - uses: ./.github/actions/toolchain
-      - run: sudo apt-get install -y squashfs-tools patchelf xvfb xauth
       - name: Build and package the native app
         run: |
+          pkg-config --atleast-version=3.5.0 libcrypto
           mkdir -p build
           "$ZIRAN" build app.tsx --target native -o build/habits
           bash scripts/linux.sh

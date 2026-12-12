@@ -36,7 +36,7 @@ Version: 0.1-$(python3 -c 'import tomllib;print(tomllib.load(open("ziran.toml","
 Architecture: amd64
 Maintainer: Waozi <waozi@proton.me>
 Description: Standalone Habits tracker with Waozi account sync
-Depends: libc6, libgtk-3-0t64 | libgtk-3-0, libxft2, libxrender1, libxrandr2, libx11-6, libpango-1.0-0, libpangocairo-1.0-0, libcairo2, libglib2.0-0t64 | libglib2.0-0, libgdk-pixbuf-2.0-0, libpng16-16t64 | libpng16-16, libwebp7, libsqlite3-0, libcurl4t64 | libcurl4, libssl3t64 | libssl3
+Depends: libc6, libgtk-3-0t64 | libgtk-3-0, libxft2, libxrender1, libxrandr2, libx11-6, libpango-1.0-0, libpangocairo-1.0-0, libcairo2, libglib2.0-0t64 | libglib2.0-0, libgdk-pixbuf-2.0-0, libpng16-16t64 | libpng16-16, libwebp7, libsqlite3-0, libcurl4t64 | libcurl4, libssl3t64 (>= 3.5.0) | libssl3 (>= 3.5.0)
 CONTROL
 chmod 755 "$deb/DEBIAN"
 chmod 644 "$deb/DEBIAN/control"

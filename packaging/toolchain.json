@@ -1,6 +1,7 @@
 {
   "compiler": "5955f68761cf12814505bb37930a92f311db7aad",
   "support": {
+    "ziran/app": "31ad103d4e68480c579cc762e98fc05d08a240be",
     "ziran/avif": "cc8c7532ae39742598fea23925dfa831a599bd66",
     "ziran/bytes": "6acc17b6d6a95a54e33507a9752e2dcbc34ff4e1",
     "ziran/color": "a084bcc58a6c21e78270d8c28d4eac812291af4d",
