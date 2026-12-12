@@ -1,5 +1,5 @@
 {
-  "compiler": "6963b45842f86db68ca680203d256d4a4d5e452d",
+  "compiler": "50d6c1a79fb6f9a1b5b30d49e95fa8f0239d5b15",
   "support": {
     "ziran/app": "31ad103d4e68480c579cc762e98fc05d08a240be",
     "ziran/avif": "cc8c7532ae39742598fea23925dfa831a599bd66",
@@ -15,10 +15,10 @@
     "ziran/time": "3cc463ce4288266705d60fc2b0b946763f3ec5c9"
   },
   "providers": {
-    "waozi/entity": "b95041c5d24257c24fa0c014d220d7a405bb7972",
+    "waozi/entity": "b31dcdbfa79b46171217ed903e320933673c0e55",
     "ziran/charts": "7411f2b4cbbb4910fc8e5cfd0f51bc5da8ee11d4",
     "ziran/icons": "7fa7c0a379dfb90ed49e562e935a4edf13c4fa22",
-    "ziran/mui": "313672d79711925485db91f53dd6ae56363a3055",
+    "ziran/mui": "d07b5406988306e3d182e10f44bdd89bef7f7307",
     "ziran/scroll": "360a28e5943db5fc8e4a63c41d29575cb6008ea7",
     "ziran/ui": "eccaa0763599e775d473a6cc96423f9f023967f8"
   }

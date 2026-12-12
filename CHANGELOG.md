@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Center the profile menu labels and size picture previews to fit the window.
+  Escape closes the top dialog and keeps the profile open.
+
 - Reduce the Android device APK size. Find single check-ins by binary search
   in ordered account histories and reuse duplicate checks during day-only sync.
 
