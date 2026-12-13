@@ -7,20 +7,18 @@ import { findReward, balance, borrowLimit, buy, canChangeShop } from "./actions"
 import { RewardIcon } from "./icons";
 import { substitute } from "./presentation";
 
-function selected() {
-  return findReward(state.rewardId.value);
-}
-
 export function BuyConfirmation() {
+  if (state.screen.value !== "shop" || state.dialog.value !== "buy") {
+    return undefined;
+  }
+  const reward = findReward(state.rewardId.value);
+  if (!reward || reward.deleted_at !== 0) {
+    return undefined;
+  }
   return (
     <Dialog
       id="buy-confirmation"
-      open={() =>
-        state.screen.value === "shop" &&
-        state.dialog.value === "buy" &&
-        selected() !== undefined &&
-        selected()!.deleted_at === 0
-      }
+      open={() => state.dialog.value === "buy" && state.rewardId.value === reward.id}
       label={() => t(state.locale.value, "shop_buy_title")}
       width={() => Math.min(380, viewport().width - 32)}
       onCancel={() => {
@@ -29,14 +27,14 @@ export function BuyConfirmation() {
     >
       <h2>{t(state.locale.value, "shop_buy_title")}</h2>
       <div className="shop-controls">
-        <RewardIcon id={() => selected()!.icon} />
-        <p>{selected()!.name}</p>
+        <RewardIcon id={() => reward.icon} />
+        <p>{reward.name}</p>
       </div>
-      <CoinAmount amount={() => selected()!.price} />
+      <CoinAmount amount={() => reward.price} />
       <p className="shop-muted">
         {substitute(
           t(state.locale.value, "shop_buy_left"),
-          String(balance() / 2 - selected()!.price)
+          String(balance() / 2 - reward.price)
         )}
       </p>
       <div className="shop-controls purchase-actions">
@@ -54,10 +52,10 @@ export function BuyConfirmation() {
           id="confirm-purchase"
           className="shop-primary"
           disabled={
-            !canChangeShop() || selected()!.price * 2 > balance() + borrowLimit() * 2
+            !canChangeShop() || reward.price * 2 > balance() + borrowLimit() * 2
           }
           onClick={() => {
-            buy(state.rewardId.value);
+            buy(reward.id);
           }}
         >
           {t(state.locale.value, "shop_buy_button")}

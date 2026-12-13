@@ -152,11 +152,35 @@
 .reward-choice.selected {
   background: var(--mui-selected);
 }
+.reward-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8px 0;
+}
+.reward-row .icon-button,
+.reward-header .icon-button {
+  background: transparent;
+}
+.reward-header .icon-button {
+  color: var(--ok);
+}
+.reward-row .icon-button {
+  color: var(--muted);
+}
+.reward-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-bottom: 0;
+}
+.reward-actions .shop-action,
+.reward-actions .shop-primary {
+  padding: 8px;
+}
 .reward-row {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
+  gap: 6px;
   height: 58px;
   margin: 0 0 6px;
   padding: 0 8px;
@@ -164,19 +188,11 @@
   border-radius: 12px;
   background: var(--card);
 }
-.reward-name {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.reward-row .reward-name {
+  flex: 1;
   min-width: 0;
-  height: var(--shop-control-size);
-  padding: 0;
-  background: transparent;
-  color: var(--fg);
-  border: 0px solid #000000;
-}
-.reward-name p {
-  min-width: 0;
+  margin: 0;
+  text-align: left;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

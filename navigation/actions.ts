@@ -1,4 +1,5 @@
 import { state } from "../state";
+import { closeReward } from "../shop/state";
 import { closeAddMenu } from "../list/add-menu";
 import { writeStatus } from "../data/client";
 import { linkNotice } from "../links/client";
@@ -36,7 +37,9 @@ export function back(): boolean {
   } else if (writeStatus.value !== "ok" && writeStatus.value !== "pending") {
     writeStatus.value = "ok";
   } else if (state.dialog.value !== "") {
-    if (leavePending()) {
+    if (state.dialog.value === "reward") {
+      closeReward();
+    } else if (leavePending()) {
       confirmEditor("stay");
     } else {
       state.dialog.value = "";

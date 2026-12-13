@@ -18,6 +18,7 @@ export interface RecordReceipt {
 }
 
 export interface RecordStore {
+  accountScoped?: boolean;
   read: () => RecordRead;
   commit: (change: Commit) => RecordReceipt;
 }

@@ -23,11 +23,11 @@ export function Shop() {
           />
           <h1>{t(state.locale.value, "shop_title")}</h1>
         </div>
-        <BuyConfirmation />
+        {state.dialog.value === "buy" ? BuyConfirmation() : undefined}
         <BorrowDialog />
         <ShopSummary />
         <RewardList />
-        <RewardForm />
+        {state.dialog.value === "reward" ? <RewardForm /> : undefined}
         <ActivityList />
       </div>
     </section>

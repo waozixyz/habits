@@ -191,7 +191,9 @@ export function startStandalone() {
         }
       );
       active = service;
-      const records = { read: store.syncedRead, commit: store.commit };
+      // Account edits are durable locally before the first download. The
+      // exchange fetches the node snapshot before uploading the queued edits.
+      const records = { read: store.read, commit: store.commit, accountScoped: true };
       recordAccess = {
         scope,
         publicKey: saved.keys.publicKey,

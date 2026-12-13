@@ -5,7 +5,7 @@ import {
   refreshAccount
 } from "waozi/entity/profile";
 import { state } from "../state";
-import { hosted, openHostProfile } from "../host/client";
+import { hosted, openHostProfile, syncStatus } from "../host/client";
 import { readStatus } from "../data/client";
 import { archive } from "../navigation/overview";
 import { drag } from "../list/reorder";
@@ -58,6 +58,9 @@ export function Profile() {
             onActivate={openArchivedHabits}
             when={archiveAvailable}
           />
+          <p role="status" when={syncStatus.value === "failed"}>
+            {t(state.locale.value, "sync_unavailable")}
+          </p>
           <BreezeImportAction />
         </div>
       }

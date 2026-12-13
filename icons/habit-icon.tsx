@@ -33,18 +33,19 @@ export function HabitIcon(props: {
               )
           : "-"}
       </p>
-      <img
-        when={props.id() > 0}
-        src={image}
-        srcX={habitIcons[props.id() - 1].x}
-        srcY={habitIcons[props.id() - 1].y}
-        srcWidth={64}
-        srcHeight={64}
-        width={props.size ?? 28}
-        height={props.size ?? 28}
-        imageColor={props.color ? props.color() : "currentColor"}
-        alt={props.name()}
-      />
+      {props.id() > 0 && props.id() <= habitIcons.length ? (
+        <img
+          src={image}
+          srcX={habitIcons[props.id() - 1].x}
+          srcY={habitIcons[props.id() - 1].y}
+          srcWidth={64}
+          srcHeight={64}
+          width={props.size ?? 28}
+          height={props.size ?? 28}
+          imageColor={props.color ? props.color() : "currentColor"}
+          alt={props.name()}
+        />
+      ) : undefined}
     </div>
   );
 }

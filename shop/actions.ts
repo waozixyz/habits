@@ -106,13 +106,21 @@ export function claim() {
   commit(rows);
 }
 
+let rewardRecords: RewardRecord[] | undefined;
+let visibleRewards: RewardRecord[] = [];
+
 export function rewards(): RewardRecord[] {
+  if (rewardRecords === model.value.rewards) {
+    return visibleRewards;
+  }
   const rows: RewardRecord[] = [];
   for (let i = 0; i < model.value.rewards.length; i++) {
     if (model.value.rewards[i].deleted_at === 0) {
       rows.push(model.value.rewards[i]);
     }
   }
+  rewardRecords = model.value.rewards;
+  visibleRewards = rows;
   return rows;
 }
 

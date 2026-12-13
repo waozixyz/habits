@@ -1,4 +1,11 @@
-import { model, commit, patch, readStatus, writeStatus } from "./data/client";
+import {
+  accountScoped,
+  model,
+  commit,
+  patch,
+  readStatus,
+  writeStatus
+} from "./data/client";
 import { starterHabits } from "./habit/starters";
 import { state } from "./state";
 
@@ -7,6 +14,7 @@ export function initialize() {
     readStatus.value !== "ok" ||
     (writeStatus.value !== "ok" && writeStatus.value !== "conflict") ||
     model.value.initialized ||
+    accountScoped() ||
     model.value.habits.length
   ) {
     return false;

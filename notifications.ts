@@ -1,6 +1,6 @@
 import { signal } from "ziran";
 import { readStatus, writeStatus, recordOwner } from "./data/client";
-import { hosted, profileProblem, syncStatus } from "./host/client";
+import { hosted, profileProblem } from "./host/client";
 import { linkNotice } from "./links/client";
 
 export const notification = signal("");
@@ -9,7 +9,6 @@ let owner = -1;
 let pending: string[] = [];
 let readProblem = false;
 let writeProblem = false;
-let syncProblem = false;
 
 export function enqueueNotification(message: string) {
   if (notification.value === message) {
@@ -46,14 +45,11 @@ export function refreshNotifications(): boolean {
     pending = [];
     readProblem = false;
     writeProblem = false;
-    syncProblem = false;
   }
-  const syncFailed = syncStatus.value === "failed";
-  // An account's first download intentionally has no readable snapshot yet.
-  // Opening storage or awaiting that download is not a failed read.
+  // Network retries belong to the profile. Only a local read or write
+  // failure interrupts work on a standalone device.
   const readFailed =
-    readStatus.value !== "ok" &&
-    (readStatus.value !== "unavailable" || hosted.value || syncFailed);
+    readStatus.value !== "ok" && (readStatus.value !== "unavailable" || hosted.value);
   const writeFailed = writeStatus.value !== "ok" && writeStatus.value !== "pending";
   if (readFailed && !readProblem) {
     enqueueNotification("records_unavailable");
@@ -61,12 +57,8 @@ export function refreshNotifications(): boolean {
   if (writeFailed && !writeProblem) {
     enqueueNotification("results_write_failed");
   }
-  if (syncFailed && !syncProblem) {
-    enqueueNotification("sync_unavailable");
-  }
   readProblem = readFailed;
   writeProblem = writeFailed;
-  syncProblem = syncFailed;
   if (profileProblem.value !== "") {
     enqueueNotification(profileProblem.value);
     profileProblem.value = "";

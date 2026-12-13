@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+- Open the Shop without a selected reward. Use the plus and pencil buttons
+  to add and edit rewards in a dialog. Align prices and Buy on the right.
+- Read and edit the account’s local records before its first download. Keep
+  sync retries in the background and show connection issues in Profile.
+
+- Share achievement totals with the host profile. Count linked activity on the
+  matching habit day, including sessions without a manual check-in.
+
 - Build the Android launcher icon from the shared SDK density pipeline.
 
 - Open linked activities directly from a habit. Android users can also add app

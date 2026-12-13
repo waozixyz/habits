@@ -37,6 +37,18 @@ export function resetForm() {
   form.iconsOpen.value = false;
 }
 
+export function addReward() {
+  if (readStatus.value === "ok") {
+    resetForm();
+    state.dialog.value = "reward";
+  }
+}
+
+export function closeReward() {
+  resetForm();
+  state.dialog.value = "";
+}
+
 export function openShop() {
   resetForm();
   activityLimit.value = activityPageSize;
@@ -58,6 +70,7 @@ export function editReward(id: string) {
   form.name.value = row.name;
   form.price.value = String(rewardPrice(row.price));
   form.icon.value = rewardIcon(row.icon);
+  state.dialog.value = "reward";
   form.iconsOpen.value = false;
 }
 
@@ -79,13 +92,14 @@ function savedDraft(): () => void {
     if (
       owner === recordOwner.value &&
       version === draftVersion &&
+      state.dialog.value === "reward" &&
       state.screen.value === "shop" &&
       form.editing.value === editing &&
       form.name.value === name &&
       form.price.value === price &&
       form.icon.value === icon
     ) {
-      resetForm();
+      closeReward();
     }
   };
 }

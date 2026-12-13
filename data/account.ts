@@ -10,7 +10,6 @@ import { createLegacyImporter } from "./legacy-import";
 import { mergeAccountRecords } from "./order";
 import { queueChanges } from "./queue";
 import type { Commit, Records } from "./records";
-import { emptyRecords } from "./wire";
 import type { Status } from "./endpoints";
 import { selectUploads } from "./sync/uploads";
 import type { Upload } from "ziran/mesh/inbe-sync";
@@ -61,13 +60,6 @@ export function createAccountStore(
   // The outbox acknowledgment write. It is accepted once and polled on the
   // following calls until it is durable.
   let ack: DocumentWrite | undefined;
-  function syncedRead(): { status: Status; records: Records } {
-    const before = load(scoped, validAccountDocument);
-    if (before.status === "ok" && before.document.serverVersion === undefined) {
-      return { status: "unavailable", records: emptyRecords("") };
-    }
-    return { status: before.status, records: before.records };
-  }
   function uploads(limit: number): { status: Status; writes: Upload[] } {
     if (Math.floor(limit) !== limit || limit < 0 || limit > 9007199254740991) {
       return { status: "invalid", writes: [] };
@@ -139,7 +131,6 @@ export function createAccountStore(
   }
   return {
     read: store.read,
-    syncedRead,
     commit: store.commit,
     commitResult: store.commitResult,
     importLegacy: createLegacyImporter(scoped, true),

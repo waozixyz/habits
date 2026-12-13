@@ -39,8 +39,13 @@ export function clearRecordStore(status: Status = "unavailable") {
   readStatus.value = status;
 }
 
+export function accountScoped(): boolean {
+  return store?.accountScoped === true;
+}
+
 export function checkedStore(value: RecordStore): RecordStore {
   return {
+    accountScoped: value.accountScoped,
     read: () => {
       const result = value.read();
       if (result.status !== "ok" || result.records === undefined) {

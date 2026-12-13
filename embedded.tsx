@@ -9,7 +9,8 @@ import type { HabitsHost as Host, ProfileHost } from "./host/contracts";
 import { handle } from "./host/protocol";
 import type { Request, Response } from "ziran/app/protocol";
 import { model, readStatus, recordOwner, writeStatus } from "./data/client";
-import { linkWriteStatus } from "./links/client";
+import { habitMetrics } from "./habit/achievements";
+import { links as linkedDays, linkWriteStatus } from "./links/client";
 import { connectInstalledServices } from "./host/installed-client";
 import type { InstalledHabitsScope } from "./host/installed-client";
 import { createModuleProvider } from "./host/module";
@@ -281,4 +282,30 @@ export function App(props: { session?: HabitsTabSession; locale?: () => string }
       }}
     />
   );
+}
+
+// Reuse the current readable projections. No separate history, cursor or IO.
+export function habitAchievementReader(session: HabitsTabSession) {
+  let previous = model.value,
+    previousLinks = linkedDays.value,
+    generation = 0;
+  let snapshot: { revision: string; counts: Record<string, number> } | undefined;
+  return () => {
+    if (
+      session.archive.scope() === undefined ||
+      writeStatus.value !== "ok" ||
+      linkWriteStatus.value === "pending"
+    ) {
+      return undefined;
+    }
+    if (!snapshot || previous !== model.value || previousLinks !== linkedDays.value) {
+      previous = model.value;
+      previousLinks = linkedDays.value;
+      snapshot = {
+        revision: String(++generation),
+        counts: habitMetrics(previous, previousLinks)
+      };
+    }
+    return snapshot;
+  };
 }
