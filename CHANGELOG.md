@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Reuse the last measured table width when returning to the Habits overview.
 - Let an embedding app route Back through Habits when no control has focus.
 - Stop redrawing the embedded Habits tab when the host language is unchanged.
 - Open the Shop without a selected reward. Use the plus and pencil buttons

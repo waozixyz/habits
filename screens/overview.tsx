@@ -135,8 +135,47 @@ function renderInactiveHabit(index: number) {
   );
 }
 
-export function Overview() {
+// Read widths in a child binding, after the heading and viewport probes mount.
+function tableContent() {
   const offsets = [0, 1, 2, 3, 4, 5, 6];
+  return (
+    <div id="habit-table-content" width={tableContentWidth()}>
+      <div id="habit-table-header" className="table-header">
+        <div
+          width={Math.max(0, layout().nameWidth - (columnResizeVisible() ? 16 : 0))}
+          style="flex-shrink:0"
+        />
+        <ColumnResize />
+        {offsets.map((offset) => (
+          <div
+            className="table-day"
+            width={layout().dayWidth}
+            key={`heading-${offset}`}
+            when={offset < layout().days}
+          >
+            <p when={offset !== 0}>{dayLabel(offset)}</p>
+          </div>
+        ))}
+      </div>
+      <div id="habit-drop-list" className="habit-list-scroll">
+        <VirtualList
+          id="habit-active-rows"
+          count={() => activeHabits().length}
+          rowHeight={activeRowHeight}
+          rowKey={(index) => activeHabits()[index].id}
+          retain={() => retainedRows(false, drag.active.value)}
+          rowMemo={activeRowMemo}
+          render={renderActiveHabit}
+        />
+        <p className="empty-habits" when={activeHabits().length === 0}>
+          {t(state.locale.value, "empty_title")}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export function Overview() {
   return (
     <section
       className="habits-overview"
@@ -147,40 +186,13 @@ export function Overview() {
         {dayHeadingMeasurements}
       </div>
       <div className="habit-table">
-        <div id="habit-table-viewport" height={0} aria-hidden={true} />
-        <div id="habit-table-content" width={tableContentWidth()}>
-          <div id="habit-table-header" className="table-header">
-            <div
-              width={Math.max(0, layout().nameWidth - (columnResizeVisible() ? 16 : 0))}
-              style="flex-shrink:0"
-            />
-            <ColumnResize />
-            {offsets.map((offset) => (
-              <div
-                className="table-day"
-                width={layout().dayWidth}
-                key={`heading-${offset}`}
-                when={offset < layout().days}
-              >
-                <p when={offset !== 0}>{dayLabel(offset)}</p>
-              </div>
-            ))}
-          </div>
-          <div id="habit-drop-list" className="habit-list-scroll">
-            <VirtualList
-              id="habit-active-rows"
-              count={() => activeHabits().length}
-              rowHeight={activeRowHeight}
-              rowKey={(index) => activeHabits()[index].id}
-              retain={() => retainedRows(false, drag.active.value)}
-              rowMemo={activeRowMemo}
-              render={renderActiveHabit}
-            />
-            <p className="empty-habits" when={activeHabits().length === 0}>
-              {t(state.locale.value, "empty_title")}
-            </p>
-          </div>
-        </div>
+        <div
+          id="habit-table-viewport"
+          data-ziran-measure="retain"
+          height={0}
+          aria-hidden={true}
+        />
+        {tableContent()}
       </div>
     </section>
   );
