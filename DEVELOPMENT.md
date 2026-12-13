@@ -161,7 +161,7 @@ semantics, the original ten languages, public host endpoints and account isolati
 
 The matched Linux benchmark compared the original app linked above with
 [Habits `eb3809e`](https://git.waozi.xyz/waozi/habits/commit/eb3809eddd43d032082ddd892c1271e3c89e8efc)
-built with [Tao `d166661`](https://git.waozi.xyz/ziran/tao/commit/d1666618ae58ae6cd4478999532c28e36260b594)
+built with [Tao `d166661`](https://git.waozi.xyz/ziran/ziran/commit/d1666618ae58ae6cd4478999532c28e36260b594)
 on the same host, with the same font, locale and counter interactions. It used
 1 and 100 existing habits and both fresh and reused app profiles. Across 24
 runs, the Tao build painted the first named record sooner, made saved counter
