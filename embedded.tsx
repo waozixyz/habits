@@ -19,7 +19,7 @@ import type {
   HabitsModuleOptions,
   HabitsModuleScope
 } from "./host/module";
-import { setLocale } from "./state";
+import { setLocale, state } from "./state";
 import { localHabitsScope } from "./imports/breeze-contract";
 import type { LegacyHabitsBatch, LegacyHabitsScope } from "./imports/breeze-contract";
 import { languageCodes } from "ziran/i18n/languages";
@@ -267,16 +267,16 @@ function createTabSession(
 }
 
 export function App(props: { session?: HabitsTabSession; locale?: () => string } = {}) {
-  let previousLocale: string | undefined;
   return (
     <HabitsView
       frame={(time) => {
         const changed = props.session !== undefined && props.session.frame(time);
         const locale = props.locale === undefined ? undefined : props.locale();
-        if (locale !== undefined && (locale !== previousLocale || changed)) {
-          previousLocale = locale;
+        // A render can replace this callback. Compare with the applied language.
+        const applied = state.locale.value;
+        if (locale !== undefined && locale !== languageCodes[applied]) {
           setLocale(locale);
-          return true;
+          return changed || state.locale.value !== applied;
         }
         return changed;
       }}

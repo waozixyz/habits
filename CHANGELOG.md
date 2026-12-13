@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Stop redrawing the embedded Habits tab when the host language is unchanged.
 - Open the Shop without a selected reward. Use the plus and pencil buttons
   to add and edit rewards in a dialog. Align prices and Buy on the right.
 - Read and edit the account’s local records before its first download. Keep
