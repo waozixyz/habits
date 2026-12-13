@@ -67,6 +67,34 @@ export function todayChoices(session: HabitsTabSession): string[] | undefined {
     .map((item) => item.name);
 }
 
+export interface TodayHabit {
+  name: string;
+  done: boolean;
+  /** False when completing it needs the habit's own editor. */
+  quick: boolean;
+}
+
+/** Today's scheduled habits for host status menus. */
+export function todayHabits(session: HabitsTabSession): TodayHabit[] | undefined {
+  if (!session.archive.scope()) {
+    return undefined;
+  }
+  const date = today();
+  return habits()
+    .filter((item) => !item.deactivated && !item.deleted_at && hasDay(item, 0))
+    .map((item) => ({
+      name: item.name,
+      done: complete(item.id, date),
+      quick: !(
+        item.counter_enabled ||
+        item.span ||
+        item.questions.length ||
+        item.sync_mode ||
+        item.linked_targets?.length
+      )
+    }));
+}
+
 export function checkInToday(session: HabitsTabSession, name: string): () => string {
   const owner = recordOwner.value;
   const date = today();

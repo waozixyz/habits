@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Mark today's habits done from the Breeze tray menu.
 - Track habits offline and sync across devices with your Waozi account.
 - Import Breeze history, open linked activities, and see streaks and achievements.
 - Check in, reorder, and archive habits faster, even with long histories.
