@@ -13,6 +13,7 @@ let departureAnchor = "";
 let departureTop = 0;
 let restoreFocus = false;
 let archiveOwner = -1;
+let archiveFromList = false;
 
 export function rememberListPosition(id: string) {
   destinationFocus.value = "";
@@ -85,8 +86,10 @@ export function overview() {
   scrollBy(-2147483648);
 }
 
-export function archive() {
+// Keep the entry point through visits to individual archived habits.
+export function archive(from: "overview" | "profile" = "profile") {
   archiveOwner = recordOwner.value;
+  archiveFromList = from === "overview";
   returning.value = false;
   destinationFocus.value = "archive-back";
   state.screen.value = "archive";
@@ -98,6 +101,10 @@ export function archive() {
 
 export function closeArchive() {
   overview();
+  if (archiveFromList) {
+    destinationFocus.value = "open-archive";
+    return;
+  }
   if (hosted.value) {
     openHostProfile();
     return;

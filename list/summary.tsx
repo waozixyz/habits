@@ -64,7 +64,7 @@ export function Summary() {
             title={filled(t(state.locale.value, "inactive_section"), inactiveCount())}
             onClick={() => {
               drag.cancel();
-              archive();
+              archive("overview");
             }}
           >
             <ArchiveIcon />
