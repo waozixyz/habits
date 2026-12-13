@@ -10,9 +10,9 @@ import "ziran/mui/progress.css";
 import "ziran/mui/accordion.css";
 import "ziran/mui/platform.css";
 import "./app.css";
-import { systemTheme } from "ziran/mui/system";
+import { profileTheme } from "waozi/entity/profile";
 
-export const appearance = systemTheme();
+export const appearance = profileTheme();
 import "./history/history.css";
 import "./shop/shop.css";
 import "./statistics/statistics.css";
