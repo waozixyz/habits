@@ -33,6 +33,7 @@ import { reminderFrame } from "./reminder/reminders";
 import { t } from "./locale";
 
 export type HabitsHost = Host;
+export { back as habitsBack } from "./navigation/actions";
 export type { InstalledHabitsScope } from "./host/installed-client";
 export type {
   HabitsImportReceipt,
