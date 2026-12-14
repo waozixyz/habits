@@ -2,6 +2,12 @@
 
 ## Standalone builds
 
+[Gitea Actions](https://git.waozi.xyz/waozi/habits/actions) builds the Linux
+packages, web bundle, Windows x64 executable and unsigned Android editions on
+Build. Its F-Droid job uses the preinstalled SDK and runs the recipe and scans
+in a clean workspace. The Linux packages launch under Xvfb. The Windows runtime
+test and APK signing require the GitHub workflow below.
+
 [GitHub Actions](https://github.com/waozixyz/habits/actions/workflows/builds.yml)
 builds the standard, F-Droid and Google Play APKs, Linux AppImage and Debian
 package, Windows x64 executable and web bundle. On `master`, the signing job

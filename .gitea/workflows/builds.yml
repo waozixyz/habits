@@ -1,0 +1,114 @@
+name: Habits builds
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: habits-builds-${{ github.ref }}
+  cancel-in-progress: true
+
+# Share one pinned compiler across targets. The GitHub workflow runs the
+# WebView2 smoke test on Windows and signs the APKs on the public mirror.
+jobs:
+  build:
+    if: github.ref == 'refs/heads/master'
+    runs-on: build-native
+    timeout-minutes: 240
+    env:
+      JAVA_HOME: /usr/lib/jvm/java-21-openjdk-amd64
+      ANDROID_HOME: /usr/local/lib/gitea-native/android-sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/gitea-native/android-sdk
+      ANDROID_NDK_HOME: /usr/local/lib/gitea-native/android-sdk/ndk/28.2.13676358
+      ZIRAN_ANDROID_GRADLE: /usr/local/lib/gitea-native/sdk/gradle-8.13/bin/gradle
+      EM_CONFIG: /usr/local/lib/gitea-native/emscripten-6.0.6/config
+      HARMONY_DESKTOP_RECOVERY: '0'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          github-server-url: http://127.0.0.1:3000
+          persist-credentials: false
+      - name: Select preinstalled SDKs and isolate the build caches
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e ziran.local.toml
+          root=/usr/local/lib/gitea-native
+          printf '%s\n' "$root/sdk/node-v22.23.5/bin" "$JAVA_HOME/bin" "$ANDROID_HOME/build-tools/36.0.0" "$root/emscripten-6.0.6/emscripten" >> "$GITHUB_PATH"
+          work=$(mktemp -d "${RUNNER_TEMP%/}/habits.XXXXXXXX")
+          printf 'WORK=%s\nEM_CACHE=%s/em\nXDG_CACHE_HOME=%s/cache\nGRADLE_USER_HOME=%s/gradle\n' "$work" "$work" "$work" "$work" >> "$GITHUB_ENV"
+      - name: Build the pinned compiler and install the locked packages
+        id: compiler
+        run: |
+          set -euo pipefail
+          test "$(node --version)" = v22.23.5
+          tool=$(python3 scripts/toolchain.py --install)
+          test -x "$tool"
+          echo "ZIRAN=$tool" >> "$GITHUB_ENV"
+          mkdir -p build
+      - name: Package and launch the Debian and AppImage builds
+        run: |
+          set -euo pipefail
+          pkg-config --atleast-version=3.5.0 libcrypto
+          "$ZIRAN" build app.tsx --target native -o build/habits
+          bash scripts/linux.sh
+          dpkg-deb -x build/habits.deb "$WORK/deb"
+          binary=$PWD/build/habits.AppImage
+          cd "$WORK"
+          "$binary" --appimage-extract > /dev/null
+          for app in "$WORK/deb/usr/bin/habits" "$WORK/squashfs-root/AppRun"; do
+            status=0
+            env -u DISPLAY -u WAYLAND_DISPLAY -u XAUTHORITY -u DBUS_SESSION_BUS_ADDRESS \
+              XDG_DATA_HOME="$WORK/data" LC_ALL=C.UTF-8 XMODIFIERS=@im=none xvfb-run -a timeout 15 "$app" || status=$?
+            test "$status" = 124
+          done
+      - name: Build and stage the web application
+        id: web
+        if: ${{ !cancelled() && steps.compiler.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          EMCC_CORES=2 "$ZIRAN" build app.tsx --target web -o build/habits-web
+          node --check build/habits-web-native-module.mjs
+          python3 scripts/web.py build/site
+      - name: Package the web bundle as a Windows x64 executable
+        if: ${{ !cancelled() && steps.web.outcome == 'success' }}
+        env:
+          DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+          DOTNET_ROOT: /usr/local/lib/gitea-native/sdk/dotnet-8.0.428
+        run: |
+          set -euo pipefail
+          export DOTNET_CLI_HOME="$WORK/dotnet" NUGET_PACKAGES="$WORK/nuget"
+          "$DOTNET_ROOT/dotnet" publish packaging/windows/Habits.csproj -c Release -r win-x64 \
+            -p:HabitsSite="$PWD/build/site" --artifacts-path "$WORK/obj" --disable-build-servers -o build/windows
+          file build/windows/Habits.exe | grep -E 'PE32[+] executable.*[(]GUI[)].*x86-64'
+      - name: Build and scan the standard APK
+        if: ${{ !cancelled() && steps.compiler.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          bash scripts/android.sh standard
+          python3 "$(dirname "$ZIRAN")/android/check-google-free.py" --source . build/habits-unsigned.apk
+      - name: Build the Play APK and verify Play Billing
+        if: ${{ !cancelled() && steps.compiler.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          bash scripts/android.sh gplay
+          python3 "$(dirname "$ZIRAN")/android/check-google-free.py" --source . --expect-google build/habits-gplay-unsigned.apk
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Habits-builds
+          path: |
+            build/habits.AppImage
+            build/habits.deb
+            build/site/
+            build/windows/Habits.exe
+            build/*-unsigned.apk
+            build/*.symbols.zip
+          if-no-files-found: error
+          retention-days: 14
+      - name: Remove job-local caches
+        if: always()
+        run: |
+          if [[ ${WORK:-} == "${RUNNER_TEMP%/}"/habits.???????? ]]; then rm -rf -- "$WORK"; fi

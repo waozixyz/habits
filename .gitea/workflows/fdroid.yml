@@ -1,0 +1,66 @@
+name: F-Droid compatibility
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Full commit SHA to verify
+        required: false
+        type: string
+  schedule:
+    - cron: '23 7 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: habits-fdroid-${{ inputs.revision || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rebuild:
+    if: github.ref == 'refs/heads/master'
+    runs-on: build-native
+    timeout-minutes: 150
+    env:
+      ANDROID_HOME: /usr/local/lib/gitea-native/android-sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/gitea-native/android-sdk
+      JAVA_HOME: /usr/lib/jvm/java-21-openjdk-amd64
+      CANDIDATE: ${{ inputs.revision || github.sha }}
+    steps:
+      - name: Select the SDK and recipe tools
+        run: |
+          set -euo pipefail
+          [[ "$CANDIDATE" =~ ^[0-9a-f]{40}$ ]]
+          printf '%s\n' /usr/local/lib/gitea-native/sdk/node-v22.23.5/bin "$JAVA_HOME/bin" "$ANDROID_HOME/build-tools/36.0.0" >> "$GITHUB_PATH"
+          fdroid --version
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          github-server-url: http://127.0.0.1:3000
+          ref: ${{ env.CANDIDATE }}
+          path: build/xyz.waozi.habits
+          persist-credentials: false
+      - name: Scan the source, build the exact recipe and scan the APK
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d "${RUNNER_TEMP%/}/habits-fdroid.XXXXXXXX")
+          trap 'rm -rf -- "$work"' EXIT
+          HOME="$work" python3 build/xyz.waozi.habits/scripts/fdroid-ci.py --prepared-sdk "$ANDROID_SDK_ROOT"
+      - name: Verify the source and APK are Google-free
+        run: |
+          set -euo pipefail
+          scanner="$RUNNER_TEMP/check-google-free.py"
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/kryonlabs/kryon/7217475dfa7f462939e47e3f0bc918aef248b179/scripts/check-google-free.py -o "$scanner"
+          echo "9ad7694317215e356cddb80fa7be975de2460af3a3ecb4f7b0b0386281094d5f  $scanner" | sha256sum -c -
+          python3 "$scanner" --source build/xyz.waozi.habits tmp/*.apk
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fdroid-unsigned
+          path: |
+            tmp/*.apk
+            metadata/
+            logs/
+          if-no-files-found: error
+          retention-days: 14
