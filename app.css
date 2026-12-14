@@ -276,6 +276,9 @@ textarea.field {
   justify-content: center;
 }
 .habit-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 99px;
   flex-shrink: 0;
 }

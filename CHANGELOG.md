@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Center habit icons and initials inside their circular badges at every size.
+
 - Highlight focused habit cells inside the table and let Breeze hide its bottom navigation while dragging to Archive.
 
 - Add a linked daily habit from the first saved practice in Breeze.

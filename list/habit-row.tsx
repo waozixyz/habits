@@ -19,7 +19,6 @@ export function HabitBadge(props: { habit: () => HabitRecord; size?: number }) {
       className="habit-badge"
       width={props.size ?? 34}
       height={props.size ?? 34}
-      padding={Math.floor((props.size ?? 34) * 0.22)}
       bg={habitColor(props.habit())}
     >
       <HabitIcon
