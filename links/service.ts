@@ -32,6 +32,9 @@ export type {
   LinkView
 } from "./contracts";
 
+export { sessionChange, canEditSession } from "./sessions";
+export { roundSeconds } from "./rules";
+
 export const installedLinksContract = { name: linkCapability, version: linkVersion };
 export const installedLinksEndpoints = linkEndpoints;
 export const createLinkRegistry = registry;
