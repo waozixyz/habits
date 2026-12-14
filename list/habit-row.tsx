@@ -109,28 +109,30 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
                   return true;
                 }}
               >
-                <div
-                  className="day-dot"
-                  aria-hidden={true}
-                  bg={color}
-                  border={checked ? `1px solid ${color}` : ""}
-                  color={checked ? ink(habit) : ""}
-                >
-                  {habit.counter_enabled ? (
-                    <p>{count(habit.id, date) || ""}</p>
-                  ) : checked ? (
-                    <img
-                      src={checkmark.image}
-                      srcX={checkmark.x}
-                      srcY={checkmark.y}
-                      srcWidth={checkmark.width}
-                      srcHeight={checkmark.height}
-                      width={18}
-                      height={18}
-                      imageColor={ink(habit)}
-                      alt={checkmark.name}
-                    />
-                  ) : null}
+                <div className="day-focus">
+                  <div
+                    className="day-dot"
+                    aria-hidden={true}
+                    bg={color}
+                    border={checked ? `1px solid ${color}` : ""}
+                    color={checked ? ink(habit) : ""}
+                  >
+                    {habit.counter_enabled ? (
+                      <p>{count(habit.id, date) || ""}</p>
+                    ) : checked ? (
+                      <img
+                        src={checkmark.image}
+                        srcX={checkmark.x}
+                        srcY={checkmark.y}
+                        srcWidth={checkmark.width}
+                        srcHeight={checkmark.height}
+                        width={18}
+                        height={18}
+                        imageColor={ink(habit)}
+                        alt={checkmark.name}
+                      />
+                    ) : null}
+                  </div>
                 </div>
               </button>
             </div>

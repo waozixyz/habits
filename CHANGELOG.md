@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Highlight focused habit cells inside the table and let Breeze hide its bottom navigation while dragging to Archive.
+
 - Add a linked daily habit from the first saved practice in Breeze.
 - Return from Archive to the habit list or profile that opened it.
 - Mark today's habits done from the Breeze tray menu.

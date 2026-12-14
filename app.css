@@ -317,8 +317,35 @@ textarea.field {
 .day-target[aria-pressed="false"]:enabled:active .day-dot {
   background: var(--mui-pressed);
 }
+/* Keep the entire focus cue inside the clipped scrolling table. */
+.habits button.habit-name:focus {
+  outline: none;
+  background: var(--mui-selected);
+  border-radius: 12px;
+}
+.habits button.habit-name:focus-visible {
+  outline: none;
+  background: var(--mui-tone-container);
+  color: var(--mui-on-tone-container);
+}
+.habits button.day-target:focus,
 .habits button.day-target:focus-visible {
-  outline: var(--mui-focus-width) solid var(--mui-tone);
+  outline: none;
+  background: transparent;
+}
+.day-focus {
+  width: 38px;
+  height: 38px;
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.habits button.day-target:focus .day-focus {
+  background: var(--mui-selected);
+}
+.habits button.day-target:focus-visible .day-focus {
+  background: var(--mui-tone-container);
 }
 .day-dot p {
   margin: 0;

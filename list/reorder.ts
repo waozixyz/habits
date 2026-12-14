@@ -34,6 +34,10 @@ function contains(
   );
 }
 
+export function habitArchiveDropVisible(): boolean {
+  return drag.moving.value && state.screen.value === "overview";
+}
+
 export function archiveDropBounds() {
   const view = viewport();
   const width = Math.max(0, Math.min(272, view.width - 32));

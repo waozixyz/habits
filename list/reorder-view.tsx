@@ -4,6 +4,7 @@ import {
   previewWidth,
   previewPosition,
   archiveDropBounds,
+  habitArchiveDropVisible,
   overArchiveDrop
 } from "./reorder";
 import { state } from "../state";
@@ -50,7 +51,7 @@ export function ReorderPreview() {
             : "ziran-popover habit-archive-drop"
         }
         popover="manual"
-        popoverOpen={drag.moving.value && state.screen.value === "overview"}
+        popoverOpen={habitArchiveDropVisible()}
         onDismiss={drag.cancel}
         popoverPlacement="top-start"
         popoverX={archiveDropBounds().x}
