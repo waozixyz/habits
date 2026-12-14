@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Add a linked daily habit from the first saved practice in Breeze.
 - Return from Archive to the habit list or profile that opened it.
 - Mark today's habits done from the Breeze tray menu.
 - Track habits offline and sync across devices with your Waozi account.

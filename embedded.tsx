@@ -32,6 +32,7 @@ import { ArchiveIcon } from "./components/archive-icon";
 import { reminderFrame } from "./reminder/reminders";
 import { t } from "./locale";
 
+export { offerPracticeHabit } from "./habit/practice";
 export type HabitsHost = Host;
 export { back as habitsBack } from "./navigation/actions";
 export type { InstalledHabitsScope } from "./host/installed-client";
