@@ -305,6 +305,7 @@ tutorial_step_progress|Pas %d de %d
 entity_profile|Perfil de l'entitat
 entity_unavailable|L'entitat no està disponible.
 entity_open_failed|No s'ha pogut obrir el perfil de l'entitat.
+syncing|S’està sincronitzant…
 sync_unavailable|La sincronització d'hàbits no està disponible
 start_failed|No s'ha pogut iniciar Habits.
 stats_trend_keyboard|Utilitzeu ←/→ per als punts i ↑/↓ per a les mesures.

@@ -305,6 +305,7 @@ tutorial_step_progress|%d addımdan %d addım
 entity_profile|Müəssisə profili
 entity_unavailable|Müəssisə əlçatan deyil.
 entity_open_failed|Müəssisə profilini açmaq mümkün olmadı.
+syncing|Sinxronlaşdırılır…
 sync_unavailable|Vərdiş sinxronizasiyası mümkün deyil
 start_failed|Vərdişlərə başlamaq mümkün olmadı.
 stats_trend_keyboard|Nöqtələr üçün ←/→, ölçmələr üçün isə ↑/↓ istifadə edin.

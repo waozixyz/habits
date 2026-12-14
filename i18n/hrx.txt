@@ -305,6 +305,7 @@ tutorial_step_progress|Xrit %d fon %d
 entity_profile|Entiteet profiil
 entity_unavailable|Entiteet is nët disponibel.
 entity_open_failed|Konnt net te Entiteet profiil uf mache.
+syncing|Synchronisiere…
 sync_unavailable|Kewoonheet sinkronisatsioon is nët disponibel
 start_failed|Konnt net aanfange Kewoonheete.
 stats_trend_keyboard|Tuu ←/→ fer ti phunkte penutse un ↑/↓ fer ti meechlichkheete.

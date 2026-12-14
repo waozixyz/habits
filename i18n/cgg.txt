@@ -305,6 +305,7 @@ tutorial_step_progress|Eidaara %d rya %d
 entity_profile|Enkora y'ekitongore
 entity_unavailable|Ekitongore tikiriho.
 entity_open_failed|Tibarikubaasa kwiguraho purofayiro y’Ekitongore.
+syncing|Nitukwatanisa…
 sync_unavailable|Okushushanisa emize tikuriho
 start_failed|Tibarikubaasa kutandika Emize.
 stats_trend_keyboard|Koresa ←/→ ahabw’enshonga na ↑/↓ ahabw’ebipimo.

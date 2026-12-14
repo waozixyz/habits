@@ -305,6 +305,7 @@ tutorial_step_progress|चरण %d का %d
 entity_profile|इकाई प्रोफ़ाइल
 entity_unavailable|इकाई अनुपलब्ध है.
 entity_open_failed|निकाय प्रोफ़ाइल नहीं खुल सकी.
+syncing|सिंक हो रहा है…
 sync_unavailable|आदत सिंक अनुपलब्ध
 start_failed|आदतें प्रारंभ नहीं हो सकीं।
 stats_trend_keyboard|बिंदुओं के लिए ←/→ और माप के लिए ↑/↓ का उपयोग करें।

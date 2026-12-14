@@ -305,6 +305,7 @@ tutorial_step_progress|Paŝo %d de %d
 entity_profile|Profilo de ento
 entity_unavailable|Ento ne disponeblas.
 entity_open_failed|Ne eblis malfermi la Entprofilon.
+syncing|Sinkronigado…
 sync_unavailable|Kutima sinkronigo nedisponebla
 start_failed|Ne eblis komenci Kutimojn.
 stats_trend_keyboard|Uzu ←/→ por punktoj kaj ↑/↓ por mezuradoj.

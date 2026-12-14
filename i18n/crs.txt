@@ -305,6 +305,7 @@ tutorial_step_progress|Letap %d of %d
 entity_profile|Profil antite
 entity_unavailable|Antite pa disponib.
 entity_open_failed|Pa ti kapab ouver profil Antite.
+syncing|Senkronizasyon…
 sync_unavailable|senkronizasyon labitid pa disponib
 start_failed|Pa ti kapab konmans Labitid.
 stats_trend_keyboard|servi ←/→ pou bann pwen e ↑/↓ pou bann mezir.

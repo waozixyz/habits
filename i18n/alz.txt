@@ -305,6 +305,7 @@ tutorial_step_progress|Thenge %d pa %d
 entity_profile|Kite pa piny
 entity_unavailable|Piny moko epe.
 entity_open_failed|Ecopu yabo ngo nen pa piny.
+syncing|Ribo…
 sync_unavailable|Habit sync unavailable
 start_failed|Acopo caku timo ngo.
 stats_trend_keyboard|Ti ku ←/→ pi lembe man ↑/↓ pi pimo.

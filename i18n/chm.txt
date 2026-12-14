@@ -305,6 +305,7 @@ tutorial_step_progress|%d гыч %d ошкыл
 entity_profile|Субъект профиль
 entity_unavailable|Субъект доступен огыл.
 entity_open_failed|Entity профильым почаш ок лий.
+syncing|Синхронизаций…
 sync_unavailable|Привычке синхронизаций доступен огыл
 start_failed|Привычке-влакым тӱҥалын кертын огыл.
 stats_trend_keyboard|Точко-влаклан ←/→ да висымашлан ↑/↓ кучылташ.

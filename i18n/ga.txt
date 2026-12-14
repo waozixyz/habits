@@ -305,6 +305,7 @@ tutorial_step_progress|Céim %d de %d
 entity_profile|Próifíl aonáin
 entity_unavailable|Níl aonán ar fáil.
 entity_open_failed|Níorbh fhéidir próifíl an Aonáin a oscailt.
+syncing|Á shioncronú…
 sync_unavailable|Níl fáil ar shioncronú gnáthaimh
 start_failed|Níorbh fhéidir tús a chur le Nósanna.
 stats_trend_keyboard|Úsáid ←/→ le haghaidh pointí agus ↑/↓ le haghaidh tomhais.

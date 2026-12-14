@@ -305,6 +305,7 @@ tutorial_step_progress|%d atanga step %d.
 entity_profile|Entity profile chungchang
 entity_unavailable|Entity a awm lo.
 entity_open_failed|Entity profile a hawng thei lo.
+syncing|Inmilh mek…
 sync_unavailable|Habit sync a awm lo
 start_failed|Habits a tan thei lo.
 stats_trend_keyboard|Point atan ←/→ hmang la, tehna atan ↑/↓ hmang bawk ang che.

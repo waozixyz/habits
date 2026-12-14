@@ -305,6 +305,7 @@ tutorial_step_progress|Stap %d van %d
 entity_profile|Entiteitsprofiel
 entity_unavailable|Entiteit is nie beskikbaar nie.
 entity_open_failed|Kon nie die Entiteitsprofiel oopmaak nie.
+syncing|Sinkroniseer…
 sync_unavailable|Gewoontesinkronisering nie beskikbaar nie
 start_failed|Kon nie Gewoontes begin nie.
 stats_trend_keyboard|Gebruik ←/→ vir punte en ↑/↓ vir metings.

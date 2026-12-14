@@ -305,6 +305,7 @@ tutorial_step_progress|%d/%d-қадам
 entity_profile|Нысан профилі
 entity_unavailable|Нысан қолжетімді емес.
 entity_open_failed|Нысан профилін ашу мүмкін болмады.
+syncing|Синхрондалуда…
 sync_unavailable|Әдеттегі синхрондау қолжетімсіз
 start_failed|Әдеттерді бастау мүмкін болмады.
 stats_trend_keyboard|Нүктелер үшін ←/→ және өлшемдер үшін ↑/↓ пайдаланыңыз.

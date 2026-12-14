@@ -305,6 +305,7 @@ tutorial_step_progress|Tyelo %d me %d
 entity_profile|Kit ma ngat moni tye kwede
 entity_unavailable|Entity pe tye.
 entity_open_failed|Pi twero yabo gin ma ki lwongo ni Entity profile.
+syncing|Tye ka ribo…
 sync_unavailable|Habit sync pe tye
 start_failed|Pe twero cako kit me kwo.
 stats_trend_keyboard|Tii ki ←/→ pi lanyut ki ↑/↓ pi pimo.

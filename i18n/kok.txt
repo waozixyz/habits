@@ -305,6 +305,7 @@ tutorial_step_progress|%d चें पावल %d.
 entity_profile|अस्तित्वाची वळख
 entity_unavailable|अस्तित्व उपलब्ध ना.
 entity_open_failed|अस्तित्व प्रोफायल उगडूंक शकलो ना.
+syncing|सिंक जाता…
 sync_unavailable|संवय समक्रमण उपलब्ध ना
 start_failed|संवय सुरू करूंक शकली ना.
 stats_trend_keyboard|बिंदूखातीर ←/→ आनी मापनाखातीर ↑/↓ वापरात.

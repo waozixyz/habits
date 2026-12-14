@@ -305,6 +305,7 @@ tutorial_step_progress|Hakbang %d ng %d
 entity_profile|Profile ng entidad
 entity_unavailable|Hindi available ang entity.
 entity_open_failed|Hindi mabuksan ang profile ng Entity.
+syncing|Nagsi-sync…
 sync_unavailable|Hindi available ang pag-sync ng ugali
 start_failed|Hindi makapagsimula ng Habits.
 stats_trend_keyboard|Gamitin ang ←/→ para sa mga puntos at ↑/↓ para sa mga sukat.

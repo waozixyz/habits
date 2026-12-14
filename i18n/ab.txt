@@ -305,6 +305,7 @@ tutorial_step_progress|Ашьаҿа %d аҟынтә %d
 entity_profile|Ахаҭара апрофиль
 entity_unavailable|Ахаҭара ыҟаӡам.
 entity_open_failed|Ахаҭара апрофиль аартра ауам.
+syncing|Аинхронтәра…
 sync_unavailable|Аҟазшьа асинхронизациа ыҟаӡам
 start_failed|Аҟазшьақәа ралагара ауам.
 stats_trend_keyboard|Ахәҭақәа рзы ←/→ ахархәара, ашәарақәа рзы ↑/↓ ахархәара.

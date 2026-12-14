@@ -305,6 +305,7 @@ tutorial_step_progress|Passu %d di %d
 entity_profile|Profil d'entità
 entity_unavailable|Entità ùn hè micca dispunibule.
 entity_open_failed|Ùn pudia apre u prufilu Entità.
+syncing|Sincrunizazione…
 sync_unavailable|Sincronizazione di l'abitudine ùn hè micca dispunibule
 start_failed|Ùn pudia principià Habits.
 stats_trend_keyboard|Aduprate ←/→ per i punti è ↑/↓ per e misure.

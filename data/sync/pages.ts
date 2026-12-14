@@ -1,8 +1,9 @@
+import { downloadPageLimit } from "waozi/entity/inbe-wire";
 import { parseJson } from "ziran";
 import { isObject } from "ziran/json/json";
 import { byteLength } from "ziran/text/utf8";
 import type { Page, RemoteWrite } from "ziran/sync/inbox";
-import { validCursor, validId } from "ziran/mesh/inbe-cursor";
+import { validCursor, validId } from "waozi/entity/inbe-cursor";
 import { collectionIndex } from "./collections";
 import { text } from "./values";
 import { borrowLimitKey } from "./settings";
@@ -25,7 +26,7 @@ export function preparePage(page: Page, since: number): Page | undefined {
     typeof page.cursor !== "string" ||
     !validCursor(page.cursor, since) ||
     !Array.isArray(page.records) ||
-    page.records.length > 16
+    page.records.length > downloadPageLimit
   ) {
     return undefined;
   }

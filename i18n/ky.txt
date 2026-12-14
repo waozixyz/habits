@@ -305,6 +305,7 @@ tutorial_step_progress|%d кадамдын %d кадамы
 entity_profile|Субъекттин профили
 entity_unavailable|Объект жеткиликсиз.
 entity_open_failed|Объект профилин ача алган жок.
+syncing|Шайкештирилүүдө…
 sync_unavailable|Адаттарды синхрондоштуруу жеткиликсиз
 start_failed|Адаттарды баштоо мүмкүн эмес.
 stats_trend_keyboard|Упайлар үчүн ←/→ жана өлчөө үчүн ↑/↓ колдонуңуз.

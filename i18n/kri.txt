@@ -305,6 +305,7 @@ tutorial_step_progress|Step %d fɔ %d
 entity_profile|Ɛntiti prɔfayl
 entity_unavailable|Ɛntiti nɔ de.
 entity_open_failed|Nɔ bin ebul fɔ opin di Ɛntiti prɔfayl.
+syncing|De sink…
 sync_unavailable|Habit sink nɔ de
 start_failed|Nɔ bin ebul fɔ stat Abit.
 stats_trend_keyboard|Yuz ←/→ fɔ pɔynt ɛn ↑/↓ fɔ mɛzhɔmɛnt.

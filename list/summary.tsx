@@ -20,7 +20,7 @@ import { hosted } from "../host/client";
 export function Summary() {
   return (
     <header className="summary">
-      <div className="summary-heading">
+      <div className="summary-heading" when={!hosted.value}>
         <h1>{t(state.locale.value, "tab_habits")}</h1>
         <div className="sp" />
         <ProfileButton />

@@ -305,6 +305,7 @@ tutorial_step_progress|Nzọụkwụ %d nke %d
 entity_profile|profaịlụ ụlọ ọrụ Ngwa
 entity_unavailable|adịghị.
 entity_open_failed|Enweghị ike imepe profaịlụ ụlọ ọrụ.
+syncing|Na-emekọrịta…
 sync_unavailable|Mmekọrịta omume adịghị
 start_failed|Enweghị ike ịmalite omume.
 stats_trend_keyboard|Jiri ←/→ maka isi ihe yana ↑/↓ maka nha.

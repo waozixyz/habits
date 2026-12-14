@@ -305,6 +305,7 @@ tutorial_step_progress|પગલું %d માંથી %d
 entity_profile|એન્ટિટી પ્રોફાઇલ
 entity_unavailable|એન્ટિટી અનુપલબ્ધ છે.
 entity_open_failed|એન્ટિટી પ્રોફાઇલ ખોલી શકાઈ નથી.
+syncing|સિંક થઈ રહ્યું છે…
 sync_unavailable|આદત સમન્વયન અનુપલબ્ધ
 start_failed|આદતો શરૂ કરી શકાઈ નથી.
 stats_trend_keyboard|પોઈન્ટ માટે ←/→ અને માપ માટે ↑/↓ નો ઉપયોગ કરો.

@@ -305,6 +305,7 @@ tutorial_step_progress|Mataki %d na %d
 entity_profile|Bayanan martaba
 entity_unavailable|Babu mahaluki.
 entity_open_failed|An kasa buɗe bayanin martabar mahallin.
+syncing|Ana daidaitawa…
 sync_unavailable|Ba a samun daidaitawar al'ada
 start_failed|Ba a iya fara Halaye ba.
 stats_trend_keyboard|Yi amfani da ←/→ don maki da ↑/↓ don ma'auni.

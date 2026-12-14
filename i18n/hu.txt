@@ -305,6 +305,7 @@ tutorial_step_progress|%d/%d. lépés
 entity_profile|Entitásprofil
 entity_unavailable|Az entitás nem elérhető.
 entity_open_failed|Nem sikerült megnyitni az entitásprofilt.
+syncing|Szinkronizálás…
 sync_unavailable|A szokásszinkronizálás nem érhető el
 start_failed|Nem sikerült elindítani a Szokások.
 stats_trend_keyboard|Használja a ←/→ gombot a pontokhoz és a ↑/↓ gombot a mérésekhez.

@@ -305,6 +305,7 @@ tutorial_step_progress|Gbɛ %d kɛjɛ %d
 entity_profile|Nɔ ni yɔɔ mli lɛ he saji
 entity_unavailable|Nɔ ni yɔɔ mli lɛ bɛ.
 entity_open_failed|Enyɛɛɛ egbele Entity lɛ he saji lɛ.
+syncing|Kɛ baa kpe…
 sync_unavailable|Su ni kɛ amɛhe kpãa gbee lɛ bɛ
 start_failed|Enyɛɛɛ eje Sui shishi.
 stats_trend_keyboard|Kɛ ←/→ atsu nii kɛha otii kɛ ↑/↓ kɛha susumɔi.

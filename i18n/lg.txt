@@ -305,6 +305,7 @@ tutorial_step_progress|Omutendera %d gwa %d
 entity_profile|Ebikwata ku kitongole
 entity_unavailable|Ekitongole tekisoboka.
 entity_open_failed|Teyasobodde kuggulawo pulofayilo ya Kitongole.
+syncing|Okukwanaganya…
 sync_unavailable|Okukwatagana kw'emize tekuliiwo
 start_failed|Teyasobodde kutandika Mize.
 stats_trend_keyboard|Kozesa ←/→ ku nsonga ne ↑/↓ ku bipimo.

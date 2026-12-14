@@ -305,6 +305,7 @@ tutorial_step_progress|%d ގެ %d ފިޔަވަޅު
 entity_profile|އެންޓިޓީ ޕްރޮފައިލް
 entity_unavailable|އެންޓިޓީ ނުލިބޭނެއެވެ.
 entity_open_failed|އެންޓިޓީ ޕްރޮފައިލް ހުޅުވޭ ގޮތެއް ނުވިއެވެ.
+syncing|ސިންކް ކުރަނީ…
 sync_unavailable|ހެބިޓް ސިންކް ނުލިބޭ
 start_failed|އާދަތައް ފަށަން ނުކެރުނެވެ.
 stats_trend_keyboard|ޕޮއިންޓްތަކަށް ←/→ އަދި މިންކުރުމަށް ↑/↓ ބޭނުންކުރުން.

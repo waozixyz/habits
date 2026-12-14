@@ -305,6 +305,7 @@ tutorial_step_progress|Etap %d nan %d
 entity_profile|Pwofil antite
 entity_unavailable|Entity pa disponib.
 entity_open_failed|Pa t 'kapab louvri pwofil la antite.
+syncing|Senkronizasyon…
 sync_unavailable|Abitid senkronizasyon pa disponib
 start_failed|Pa t 'kapab kòmanse Abitid.
 stats_trend_keyboard|Sèvi ak ←/→ pou pwen ak ↑/↓ pou mezi.

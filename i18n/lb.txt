@@ -305,6 +305,7 @@ tutorial_step_progress|Schrëtt %d vun %d
 entity_profile|Entitéitsprofil
 entity_unavailable|Entitéit ass net verfügbar.
 entity_open_failed|Konnt den Entitéitsprofil net opmaachen.
+syncing|Synchroniséieren…
 sync_unavailable|Gewunnecht Synchroniséierung net verfügbar
 start_failed|Konnt Gewunnechten net starten.
 stats_trend_keyboard|Benotzt ←/→ fir Punkten an ↑/↓ fir Miessunge.

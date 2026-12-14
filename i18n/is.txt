@@ -305,6 +305,7 @@ tutorial_step_progress|Skref %d af %d
 entity_profile|Einingasnið
 entity_unavailable|Eining er ekki tiltæk.
 entity_open_failed|Gat ekki opnað Entity prófílinn.
+syncing|Samstilli…
 sync_unavailable|Vanasamstilling ekki tiltæk
 start_failed|Gat ekki ræst Venjur.
 stats_trend_keyboard|Notaðu ←/→ fyrir punkta og ↑/↓ fyrir mælingar.

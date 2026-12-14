@@ -305,6 +305,7 @@ tutorial_step_progress|Afɔɖeɖe %d si le %d me.
 entity_profile|Dɔwɔƒe ƒe nɔnɔmetata
 entity_unavailable|Dɔwɔƒea meli o.
 entity_open_failed|Mete ŋu ʋu Entity ƒe nɔnɔmetata o.
+syncing|Le wɔwɔm ɖekae…
 sync_unavailable|Numame ƒe wɔwɔ ɖekae mele dɔ wɔm o
 start_failed|Mete ŋu dze Numamewo gɔme o.
 stats_trend_keyboard|Zã ←/→ na teƒewo eye ↑/↓ na dzidzenuwo.

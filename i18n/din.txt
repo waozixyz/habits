@@ -305,6 +305,7 @@ tutorial_step_progress|Këk %d ë %d
 entity_profile|Kë tɔ̈u thïn
 entity_unavailable|Käk ë thäät ë thäät.
 entity_open_failed|Acï lëu bï thök ë thök ë Entït.
+syncing|Cï riëël…
 sync_unavailable|Aciëëk ke thöŋ acïï tɔ̈u
 start_failed|Acï lëu bï jɔ̈k Ɣät.
 stats_trend_keyboard|Luɔ̈ɔ̈i ←/→ tënë thëm ku ↑/↓ tënë thëm.

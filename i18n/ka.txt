@@ -305,6 +305,7 @@ tutorial_step_progress|ნაბიჯი %d %d-დან
 entity_profile|ერთეულის პროფილი
 entity_unavailable|ერთეული მიუწვდომელია.
 entity_open_failed|პირის პროფილის გახსნა ვერ მოხერხდა.
+syncing|სინქრონიზაცია…
 sync_unavailable|ჩვევების სინქრონიზაცია მიუწვდომელია
 start_failed|ჩვევების დაწყება ვერ მოხერხდა.
 stats_trend_keyboard|გამოიყენეთ ←/→ წერტილებისთვის და ↑/↓ გაზომვებისთვის.

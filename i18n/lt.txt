@@ -305,6 +305,7 @@ tutorial_step_progress|%d veiksmas iš %d
 entity_profile|Subjekto profilis
 entity_unavailable|Subjektas nepasiekiamas.
 entity_open_failed|Nepavyko atidaryti subjekto profilio.
+syncing|Sinchronizuojama…
 sync_unavailable|Įpročių sinchronizavimas nepasiekiamas
 start_failed|Nepavyko pradėti įpročių.
 stats_trend_keyboard|Naudokite ←/→ taškams ir ↑/↓ matavimams.

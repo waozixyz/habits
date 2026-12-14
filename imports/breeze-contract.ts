@@ -1,7 +1,7 @@
 import { isHex } from "ziran/bytes/hex";
 import { sha256 } from "ziran/crypto/sha256";
 import { isObject } from "ziran/json/json";
-import { validId } from "ziran/mesh/inbe-cursor";
+import { validId } from "waozi/entity/inbe-cursor";
 import type { AccountScope } from "ziran/storage/accounts";
 import { byteLength } from "ziran/text/utf8";
 import { indexRows, recordGroups } from "../data/merge";

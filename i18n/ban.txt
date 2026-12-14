@@ -305,6 +305,7 @@ tutorial_step_progress|Langkah %d saking %d
 entity_profile|Profil entitas
 entity_unavailable|Entitas sane nenten wenten.
 entity_open_failed|Tan prasida mukak profil Entitas.
+syncing|Sinkronisasi…
 sync_unavailable|Sinkronisasi kebiasaan nénten wénten
 start_failed|Tan prasida ngawitin Kebiasaan.
 stats_trend_keyboard|Anggen ←/→ antuk titik lan ↑/↓ antuk pangukuran.

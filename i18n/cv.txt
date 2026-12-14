@@ -305,6 +305,7 @@ tutorial_step_progress|%d утӑмӗн %d утӑмӗ
 entity_profile|Субъект профилӗ
 entity_unavailable|Объект ҫук.
 entity_open_failed|Entity профильне уҫма май килмерӗ.
+syncing|Синхронизаци…
 sync_unavailable|Йӑла синхронизацийӗ ҫук
 start_failed|Йӑласене пуҫлама май килмерӗ.
 stats_trend_keyboard|Точкасем валли ←/→ тата виҫевсем валли ↑/↓ усӑ курӑр.

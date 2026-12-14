@@ -10,7 +10,7 @@ import type { Status } from "../endpoints";
 import { validAccountDocument, outbox, copies, serverVersion } from "./state";
 import { preparePage } from "./pages";
 import { selectUploads } from "./uploads";
-import type { Exchange, Request, Upload } from "ziran/mesh/inbe-sync";
+import type { Exchange, Request, Upload } from "waozi/entity/inbe-sync";
 import { applyInbox } from "./apply";
 
 export function createExchange(

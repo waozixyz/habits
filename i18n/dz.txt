@@ -305,6 +305,7 @@ tutorial_step_progress|%d ཡི་རིམ་པ་ %d །
 entity_profile|ངོ་བོའི་གསལ་སྡུད།
 entity_unavailable|ངོ་བོ་འདི་འཐོབ་མི་ཚུགས།
 entity_open_failed|ངོ་བོའི་གསལ་སྡུད་ཁ་ཕྱེ་མ་ཚུགས།
+syncing|མཉམ་འབྱུང་འབད་དོ…
 sync_unavailable|གོམས་གཤིས་མཉམ་འབྱུང་འཐོབ་མི་ཚུགས།
 start_failed|གོམས་གཤིས་ཚུ་འགོ་བཙུགས་མ་ཚུགས།
 stats_trend_keyboard|ས་ཚིགས་ཚུ་གི་དོན་ལུ་ ←/→ དང་ ཚད་འཇལ་གྱི་དོན་ལུ་ ↑/↓ ལག་ལེན་འཐབ།

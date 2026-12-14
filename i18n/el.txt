@@ -305,6 +305,7 @@ tutorial_step_progress|Βήμα %d από %d
 entity_profile|Προφίλ οντότητας
 entity_unavailable|Η οντότητα δεν είναι διαθέσιμη.
 entity_open_failed|Δεν ήταν δυνατό το άνοιγμα του προφίλ οντότητας.
+syncing|Συγχρονισμός…
 sync_unavailable|Ο συγχρονισμός συνήθειας δεν είναι διαθέσιμος
 start_failed|Δεν ήταν δυνατή η εκκίνηση του Habits.
 stats_trend_keyboard|Χρησιμοποιήστε ←/→ για σημεία και ↑/↓ για μετρήσεις.

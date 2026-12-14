@@ -305,6 +305,7 @@ tutorial_step_progress|مرحله %d از %d
 entity_profile|نمایه نهاد
 entity_unavailable|موجودیت در دسترس نیست.
 entity_open_failed|نمایه نهاد باز نشد.
+syncing|در حال همگام‌سازی…
 sync_unavailable|همگام سازی عادت در دسترس نیست
 start_failed|عادت ها شروع نشد.
 stats_trend_keyboard|از ←/→ برای نقاط و ↑/↓ برای اندازه گیری استفاده کنید.

@@ -1,8 +1,8 @@
 import { accountDocuments } from "ziran/storage/accounts";
 import { documents } from "ziran/storage/documents";
 import type { DocumentStorage } from "ziran/storage/documents";
-import { accountSync } from "ziran/mesh/inbe-sync";
-import type { AccountSync } from "ziran/mesh/inbe-sync";
+import { accountSync } from "waozi/entity/inbe-sync";
+import type { AccountSync } from "waozi/entity/inbe-sync";
 import type { AccountKeys } from "ziran/mesh/keys";
 import { createAccountStore } from "../data/account";
 import type { RecordStore } from "../data/contracts";
@@ -130,6 +130,8 @@ export function createModuleProvider(
     const keys = selection.keys;
     if (selection.syncEnabled && keys !== undefined) {
       let failed = false;
+      let pending = true;
+      let progress: number | undefined;
       const service = accountSync(
         selection.node,
         keys,
@@ -138,9 +140,19 @@ export function createModuleProvider(
         () => available() === state,
         (syncFailed) => {
           failed = syncFailed;
+          pending = false;
+          progress = undefined;
           changed = true;
         },
         {
+          progress: (percent) => {
+            if (progress !== percent) {
+              progress = percent;
+              pending = true;
+              failed = false;
+              changed = true;
+            }
+          },
           accepts: (collection) => collectionIndex(collection) >= 0,
           freeNoteCollection: collections[2],
           requirePageEnvelope: false
@@ -149,6 +161,8 @@ export function createModuleProvider(
       state.service = service;
       state.sync = (operation) => {
         if (operation === 1) {
+          failed = false;
+          pending = true;
           service.request();
         }
         if (failed) {
@@ -160,7 +174,8 @@ export function createModuleProvider(
           data:
             outbox.status === "ok"
               ? {
-                  pending: outbox.writes.length > 0,
+                  progress,
+                  pending: pending || outbox.writes.length > 0,
                   revision: store.read().records.revision
                 }
               : undefined

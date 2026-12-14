@@ -305,6 +305,7 @@ tutorial_step_progress|Cam %d o %d
 entity_profile|Proffil endid
 entity_unavailable|Nid yw endid ar gael.
 entity_open_failed|Methu agor y proffil Endid.
+syncing|Wrthi’n cysoni…
 sync_unavailable|Nid yw cysoni arfer ar gael
 start_failed|Methu cychwyn Arferion.
 stats_trend_keyboard|Defnyddiwch ←/→ ar gyfer pwyntiau a ↑/↓ ar gyfer mesuriadau.

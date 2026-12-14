@@ -305,6 +305,7 @@ tutorial_step_progress|Ceum %d de %d
 entity_profile|Pròifil eintiteas
 entity_unavailable|Chan eil eintiteas ri fhaighinn.
 entity_open_failed|Cha b' urrainn dhuinn pròifil an Aonaid fhosgladh.
+syncing|A’ sioncronachadh…
 sync_unavailable|Chan eil sioncronadh cleachdaidh ri fhaighinn
 start_failed|Cha b' urrainn dhuinn cleachdaidhean a thòiseachadh.
 stats_trend_keyboard|Cleachd ←/→ airson puingean agus ↑/↓ airson tomhais.

@@ -1,7 +1,7 @@
 import { signal } from "ziran";
 import type { ClickEvent, KeyEvent } from "ziran";
 import { setSetting, recordOwner } from "../data/client";
-import { canResizeNames, layout, previewNameWidth } from "./layout";
+import { canResizeNames, layout, maximumNameWidth, previewNameWidth } from "./layout";
 import { state } from "../state";
 import { t } from "../locale";
 
@@ -11,7 +11,7 @@ let startX = 0,
   owner = -1;
 
 function width(value: number): number {
-  return Math.max(72, Math.min(320, Math.floor(value + 0.5)));
+  return Math.max(72, Math.min(maximumNameWidth(), Math.floor(value + 0.5)));
 }
 
 function begin(event: ClickEvent) {
@@ -66,7 +66,7 @@ function key(event: KeyEvent): boolean {
   } else if (event.key === "Home") {
     value = 72;
   } else if (event.key === "End") {
-    value = 320;
+    value = maximumNameWidth();
   } else if (event.key === "Escape") {
     cancel();
     return true;
@@ -92,7 +92,7 @@ export function ColumnResize() {
       aria-label={t(state.locale.value, "resize_habit_column")}
       title={t(state.locale.value, "resize_habit_column")}
       aria-valuemin={72}
-      aria-valuemax={320}
+      aria-valuemax={maximumNameWidth()}
       aria-valuenow={layout().nameWidth}
       onPointerDown={begin}
       onPointerMove={move}

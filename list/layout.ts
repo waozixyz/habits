@@ -5,7 +5,6 @@ import { measureTextWidth } from "ziran/ui/text-width";
 import { dayLabel } from "./presentation";
 
 export const dayTargetSize = 48;
-const readableNameWidth = 136;
 export const previewNameWidth = signal(0);
 const dayHeadings = [0, 1, 2, 3, 4, 5, 6].map((offset) =>
   measureTextWidth(`habit-day-label-${offset}`, () => dayLabel(offset))
@@ -18,32 +17,23 @@ export interface TableLayout {
   days: number;
 }
 
-// The table scrolls horizontally when its four-day layout needs more room.
+// Keep today reachable even when the user gives the name column all remaining space.
 export function tableLayout(
   width: number,
   preferred = 150,
   minimumDayWidth = dayTargetSize
 ): TableLayout {
   const minimum = Math.max(dayTargetSize, Math.ceil(minimumDayWidth));
-  const maximum = Math.max(72, minimum);
-  let days = 7;
-  while (days > 4 && width - preferred < days * minimum) {
-    days--;
-  }
-  const dayWidth = Math.min(
-    maximum,
-    Math.max(minimum, Math.floor((width - preferred) / days))
-  );
-  const nameWidth = Math.max(
-    Math.min(preferred, readableNameWidth),
-    width - dayWidth * days
-  );
+  const name = Math.max(0, Math.min(Math.max(72, preferred), width - minimum));
+  const days = Math.max(1, Math.min(7, Math.floor((width - name) / minimum)));
+  const dayWidth = Math.max(minimum, Math.floor((width - name) / days));
+  const nameWidth = Math.max(0, width - dayWidth * days);
   return { nameWidth, dayWidth, days };
 }
 
 export function savedNameWidth(text: string): number {
   const saved = text.length <= 9 ? integer(text) : NaN;
-  return saved >= 72 && saved <= 320 ? saved : 150;
+  return saved >= 72 ? saved : 150;
 }
 
 let renderedLayout: TableLayout | undefined;
@@ -63,16 +53,20 @@ export function layout(): TableLayout {
   return measured;
 }
 
-function measuredLayout(): TableLayout {
+function minimumDayWidth(): number {
   let minimum = dayTargetSize;
   for (let i = 0; i < dayHeadings.length; i++) {
     minimum = Math.max(minimum, dayHeadings[i].width());
   }
+  return Math.ceil(minimum);
+}
+
+function measuredLayout(): TableLayout {
   const available = bounds("habit-table-viewport");
   return tableLayout(
     Math.max(0, available ? available.width : viewport().width - 56),
     previewNameWidth.value || savedNameWidth(setting("habits_name_width")),
-    minimum
+    minimumDayWidth()
   );
 }
 
@@ -81,10 +75,10 @@ export function tableContentWidth(): number {
   return table.nameWidth + table.dayWidth * table.days;
 }
 
+export function maximumNameWidth(): number {
+  return Math.max(72, tableContentWidth() - minimumDayWidth());
+}
+
 export function canResizeNames(): boolean {
-  const table = layout();
-  return (
-    table.nameWidth + table.dayWidth * table.days <
-    320 + 7 * Math.max(72, table.dayWidth)
-  );
+  return maximumNameWidth() > 72;
 }

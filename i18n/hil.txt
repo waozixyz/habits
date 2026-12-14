@@ -305,6 +305,7 @@ tutorial_step_progress|Tikang %d sang %d
 entity_profile|Profile sang entidad
 entity_unavailable|Ang entidad indi matigayon.
 entity_open_failed|Indi mabuksan ang profile sang Entidad.
+syncing|Gina-sync…
 sync_unavailable|Ang pag-sync sang batasan indi matigayon
 start_failed|Indi makasugod sang mga Batasan.
 stats_trend_keyboard|Gamita ang ←/→ para sa mga punto kag ↑/↓ para sa mga pagsukol.

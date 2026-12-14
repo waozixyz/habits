@@ -305,6 +305,7 @@ tutorial_step_progress|ຂັ້ນຕອນ %d ຂອງ %d
 entity_profile|ໂປຣໄຟລ໌ນິຕິບຸກຄົນ
 entity_unavailable|ໜ່ວຍງານບໍ່ສາມາດໃຊ້ໄດ້.
 entity_open_failed|ບໍ່ສາມາດເປີດໂປຣໄຟລ໌ Entity ໄດ້.
+syncing|ກຳລັງຊິງຄ໌…
 sync_unavailable|Habit sync ບໍ່ສາມາດໃຊ້ໄດ້
 start_failed|ບໍ່ສາມາດເລີ່ມນິໄສໄດ້.
 stats_trend_keyboard|ໃຊ້ ←/→ ສໍາລັບຈຸດ ແລະ ↑/↓ ສໍາລັບການວັດແທກ.

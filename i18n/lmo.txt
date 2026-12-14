@@ -305,6 +305,7 @@ tutorial_step_progress|Pass %d de %d
 entity_profile|Profil del entità
 entity_unavailable|L’entità l’è minga dispunibel.
 entity_open_failed|Pudeva minga dervir el profil del Entità.
+syncing|Sincronizzazion…
 sync_unavailable|La sincronizaziun di abitudin minga dispunibel
 start_failed|Pudeva minga cumincià Abitudin.
 stats_trend_keyboard|Duperà ←/→ per i punt e ↑/↓ per i misuraziun.

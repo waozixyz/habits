@@ -305,6 +305,7 @@ tutorial_step_progress|שלב %d מתוך %d
 entity_profile|פרופיל ישות
 entity_unavailable|הישות אינה זמינה.
 entity_open_failed|לא ניתן לפתוח את פרופיל הישות.
+syncing|מתבצע סנכרון…
 sync_unavailable|סנכרון הרגלים אינו זמין
 start_failed|לא ניתן היה להפעיל הרגלים.
 stats_trend_keyboard|השתמש ב-←/→ עבור נקודות ו-↑/↓ עבור מדידות.

@@ -305,6 +305,7 @@ tutorial_step_progress|Paso %d ukax %d ukankiwa.
 entity_profile|Perfil de entidad ukaxa
 entity_unavailable|Entidad ukax janiw utjkiti.
 entity_open_failed|Janiwa perfil de Entidad ukaxa jist’aratäkaspati.
+syncing|Mayachaskiwa…
 sync_unavailable|Habito sincronización ukax janiw utjkiti
 start_failed|Janiw Habitos qalltañjamäkiti.
 stats_trend_keyboard|Puntos ukatakix ←/→ ukat tupuñatakix ↑/↓ ukampiw apnaqañama.

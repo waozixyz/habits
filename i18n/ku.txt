@@ -305,6 +305,7 @@ tutorial_step_progress|Gav %d ji %d
 entity_profile|Profîla Entity
 entity_unavailable|Entity ne berdest e.
 entity_open_failed|Nekarî profîla Entity veke.
+syncing|Hevdengkirin…
 sync_unavailable|Hevdemkirina adetê ne berdest e
 start_failed|Nikaribû Habits dest pê bike.
 stats_trend_keyboard|Ji bo xalan ←/→ û ji bo pîvandinê ↑/↓ bikar bînin.

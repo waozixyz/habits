@@ -305,6 +305,7 @@ tutorial_step_progress|ধাপ %d এর মধ্যে %d
 entity_profile|সত্তা প্রোফাইল
 entity_unavailable|সত্তা অনুপলব্ধ৷
 entity_open_failed|এন্টিটি প্রোফাইল খুলতে পারেনি।
+syncing|সিঙ্ক হচ্ছে…
 sync_unavailable|অভ্যাস সিঙ্ক অনুপলব্ধ৷
 start_failed|অভ্যাস শুরু করা যায়নি।
 stats_trend_keyboard|পয়েন্টের জন্য ←/→ এবং পরিমাপের জন্য ↑/↓ ব্যবহার করুন।

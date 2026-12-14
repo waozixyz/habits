@@ -305,6 +305,7 @@ tutorial_step_progress|Langkah %d nibak %d .
 entity_profile|Profil badan .
 entity_unavailable|Entitas hana teuseudia.
 entity_open_failed|Hana jeuet geubuka profil Entitas.
+syncing|Sinkronisasi…
 sync_unavailable|Sinkronisasi kebiasaan hana tersedia .
 start_failed|Hana jeuet geumulai Kebiasaan.
 stats_trend_keyboard|Pakèk ←/→ keu titék-titék dan ↑/↓ keu ukuran.

@@ -305,6 +305,7 @@ tutorial_step_progress|Стъпка %d от %d
 entity_profile|Профил на субекта
 entity_unavailable|Обектът не е наличен.
 entity_open_failed|Не може да се отвори профилът на обекта.
+syncing|Синхронизиране…
 sync_unavailable|Синхронизирането на навиците не е налично
 start_failed|Не можах да стартирам Навици.
 stats_trend_keyboard|Използвайте ←/→ за точки и ↑/↓ за измервания.

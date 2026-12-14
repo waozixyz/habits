@@ -305,6 +305,7 @@ tutorial_step_progress|Taabolo %d ka %d .
 entity_profile|Jɛkulu ka ɲɛfɔli
 entity_unavailable|Entiti tɛ sɔrɔ.
 entity_open_failed|A ma se ka Entité profil da wuli.
+syncing|Bɛ kɛ ka bɛn…
 sync_unavailable|Habit sync tɛ sɔrɔ
 start_failed|A ma se ka Degunw daminɛ.
 stats_trend_keyboard|Baara kɛ ni ←/→ ye ka ɲɛsin yɔrɔw ma ani ↑/↓ ka kɛ sumanikɛlanw ye.

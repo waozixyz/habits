@@ -305,6 +305,7 @@ tutorial_step_progress|%d нинъ %d адымы
 entity_profile|Объектнинъ профили .
 entity_unavailable|Объект тапылмай.
 entity_open_failed|Объект профилини ачып оламады.
+syncing|Sinhronizatsiya…
 sync_unavailable|Алышкъанлыкъ синхронизациясы ёкъ .
 start_failed|Башлап оламады Алышкъанлыкълар.
 stats_trend_keyboard|Нокъталар ичюн ←/→, ольчюлер ичюн исе ↑/↓ къулланынъыз.

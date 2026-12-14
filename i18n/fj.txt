@@ -305,6 +305,7 @@ tutorial_step_progress|Kalawa %d ni %d
 entity_profile|itukutuku ni kabani
 entity_unavailable|Na kabani e sega ni rawa.
 entity_open_failed|E sega ni rawa ni dolava na itukutuku ni Kabani.
+syncing|Vakatautauvatataki…
 sync_unavailable|E sega ni rawa na veivakaduavatataki ni itovo
 start_failed|E sega ni rawa ni tekivu na itovo.
 stats_trend_keyboard|Vakayagataka na ←/→ me baleta na veitiki kei na ↑/↓ me baleta na veivakarautaki.

@@ -305,6 +305,7 @@ tutorial_step_progress|%d के चरण %d बा।
 entity_profile|इकाई के प्रोफाइल के बारे में बतावल गइल बा
 entity_unavailable|इकाई अनुपलब्ध बा।
 entity_open_failed|इकाई प्रोफाइल ना खोल सकल।
+syncing|सिंक हो रहल बा…
 sync_unavailable|आदत सिंक अनुपलब्ध बा
 start_failed|आदत शुरू ना कर सकल।
 stats_trend_keyboard|बिंदु खातिर ←/→ आ माप खातिर ↑/↓ के प्रयोग करीं।

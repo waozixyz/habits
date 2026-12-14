@@ -305,6 +305,7 @@ tutorial_step_progress|Etape %d ya %d .
 entity_profile|Profil ya entité
 entity_unavailable|Entité ezali te.
 entity_open_failed|Ekokaki te kofungola profil ya Entité.
+syncing|Kosala boyokani…
 sync_unavailable|Sync ya momesano ezali te
 start_failed|Ekokaki te kobanda Mimeseno.
 stats_trend_keyboard|Salelá ←/→ mpo na ba points mpe ↑/↓ mpo na ba mesures.

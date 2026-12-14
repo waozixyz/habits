@@ -5,6 +5,7 @@
     "lib": ["ES2022"], "types": [],
     "paths": {
       "ziran/*": ["../../../modules/*"],
+      "waozi/entity/inbe-*": ["../entity/profile/inbe-*.ts"],
       "waozi/entity/profile": ["../entity/profile/api.ts"]
     }
   },

@@ -305,6 +305,7 @@ tutorial_step_progress|Passaggio %d di %d
 entity_profile|Profilo dell'entità
 entity_unavailable|L'entità non è disponibile.
 entity_open_failed|Impossibile aprire il profilo dell'entità.
+syncing|Sincronizzazione…
 sync_unavailable|Sincronizzazione abitudini non disponibile
 start_failed|Impossibile avviare le abitudini.
 stats_trend_keyboard|Utilizzare ←/→ per i punti e ↑/↓ per le misurazioni.

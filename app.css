@@ -247,6 +247,22 @@ textarea.field {
   margin: 0;
   font-size: var(--mui-font-12);
 }
+.table-day .table-today {
+  color: var(--mui-primary-on-container);
+  font-weight: 700;
+  background: var(--mui-primary-container);
+  border-radius: 12px;
+  padding: 4px 6px;
+}
+.habit-sync {
+  flex-shrink: 0;
+  padding: 8px 14px 12px;
+}
+.habit-sync p {
+  color: var(--muted);
+  font-size: var(--mui-font-12);
+  margin: 0 0 6px;
+}
 .habit-table-row {
   display: flex;
   align-items: center;
@@ -264,6 +280,8 @@ textarea.field {
   border: 0px solid #000000;
 }
 .habit-name p {
+  flex: 1;
+  text-align: left;
   margin: 0;
   min-width: 0;
   overflow: hidden;

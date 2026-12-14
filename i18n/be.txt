@@ -305,6 +305,7 @@ tutorial_step_progress|Крок %d з %d
 entity_profile|Профіль суб'екта
 entity_unavailable|Аб'ект недаступны.
 entity_open_failed|Немагчыма адкрыць профіль Entity.
+syncing|Сінхранізацыя…
 sync_unavailable|Сінхранізацыя звычак недаступная
 start_failed|Немагчыма запусціць Звычкі.
 stats_trend_keyboard|Выкарыстоўвайце ←/→ для пунктаў і ↑/↓ для вымярэнняў.

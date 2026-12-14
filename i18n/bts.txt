@@ -305,6 +305,7 @@ tutorial_step_progress|Langkah %d humbani %d
 entity_profile|Profil badan
 entity_unavailable|Entitas lang tersedia.
 entity_open_failed|Lang boi ibuka profil Entitas.
+syncing|Pasinkronhon…
 sync_unavailable|Sinkronisasi hasomalan lang tersedia
 start_failed|Lang boi mamungkah hasomalan.
 stats_trend_keyboard|Manggunahon ←/→ bani titik pakon ↑/↓ bani pangukuran.

@@ -305,6 +305,7 @@ tutorial_step_progress|Langkah %d sian %d
 entity_profile|Profil ni badan .
 entity_unavailable|Badan na so adong.
 entity_open_failed|Ndang boi dibuka profil ni Badan.
+syncing|Pasinkronhon…
 sync_unavailable|Sinkronisasi hasomalan ndang adong .
 start_failed|Ndang boi mamungka Hasomalan.
 stats_trend_keyboard|Pangke ma ←/→ tu titik jala ↑/↓ tu ukuran.

@@ -305,6 +305,7 @@ tutorial_step_progress|ደረጃ %d ከ %d
 entity_profile|የህጋዊ አካል መገለጫ
 entity_unavailable|አካል የለም።
 entity_open_failed|የድርጅት መገለጫውን መክፈት አልተቻለም።
+syncing|በማመሳሰል ላይ…
 sync_unavailable|ልማድ ማመሳሰል የለም።
 start_failed|ልምዶችን መጀመር አልተቻለም።
 stats_trend_keyboard|←/→ ለነጥቦች እና ↑/↓ ለመለካት ይጠቀሙ።

@@ -305,6 +305,7 @@ tutorial_step_progress|Passo %d de %d
 entity_profile|Profilo de l'entitæ
 entity_unavailable|L'entitæ a no l'é disponibile.
 entity_open_failed|No l'é stæto poscibile arvî o profî de l'Entitæ.
+syncing|Sincronizaçion…
 sync_unavailable|A scincronizzaçion de abitudini no disponibile
 start_failed|No l'é stæto poscibile comensâ Abitudini.
 stats_trend_keyboard|Utilizzâ ←/→ pe-i ponti e ↑/↓ pe-e mesue.

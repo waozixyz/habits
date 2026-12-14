@@ -305,6 +305,7 @@ tutorial_step_progress|Langkah %d dari %d
 entity_profile|Profil entitas
 entity_unavailable|Entitas kagak tersedia.
 entity_open_failed|Gak bisa buka profil Entitas.
+syncing|Lagi nyinkronin…
 sync_unavailable|Sinkronisasi kebiasaan kagak tersedia
 start_failed|Gak bisa mulai kebiasaan.
 stats_trend_keyboard|Pake ←/→ buat titik dan ↑/↓ buat pengukuran.

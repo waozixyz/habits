@@ -305,6 +305,7 @@ tutorial_step_progress|%d ৰ %d পদক্ষেপ
 entity_profile|সত্তাৰ প্ৰফাইল
 entity_unavailable|সত্তা উপলব্ধ নহয়।
 entity_open_failed|সত্তা প্ৰ'ফাইল খোলিব পৰা নগ'ল।
+syncing|ছিংক কৰি আছে…
 sync_unavailable|অভ্যাস ছিংক উপলব্ধ নহয়
 start_failed|অভ্যাস আৰম্ভ কৰিব পৰা নগ'ল।
 stats_trend_keyboard|বিন্দুৰ বাবে ←/→ আৰু জোখৰ বাবে ↑/↓ ব্যৱহাৰ কৰক।

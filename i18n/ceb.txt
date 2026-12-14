@@ -305,6 +305,7 @@ tutorial_step_progress|Lakang %d sa %d
 entity_profile|Profile sa entidad
 entity_unavailable|Dili magamit ang entidad.
 entity_open_failed|Dili maablihan ang profile sa Entity.
+syncing|Nag-sync…
 sync_unavailable|Dili magamit ang pag-sync sa batasan
 start_failed|Dili makasugod ug mga Kinaiya.
 stats_trend_keyboard|Gamita ang ←/→ para sa mga punto ug ↑/↓ para sa mga sukod.

@@ -305,6 +305,7 @@ tutorial_step_progress|Kaʻanuʻu %d o %d
 entity_profile|Hōʻike hui
 entity_unavailable|ʻAʻole i loaʻa ka hui.
 entity_open_failed|ʻAʻole hiki ke wehe i ka moʻolelo Entity.
+syncing|Ke hoʻolōkahi nei…
 sync_unavailable|ʻAʻole loaʻa ka hoʻonohonoho maʻamau
 start_failed|ʻAʻole hiki ke hoʻomaka i ka Habits.
 stats_trend_keyboard|E hoʻohana i ka ←/→ no nā kiko a me ↑/↓ no nā ana.

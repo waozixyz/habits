@@ -129,7 +129,10 @@ export function sync(operation: number): Status {
     next: SyncState = { pending: false, revision: "" };
   if (status === "ok") {
     if (validate(result.data, "sync")) {
-      next = { pending: result.data!.pending, revision: result.data!.revision };
+      const data = result.data!;
+      const progress = data.progress;
+      next = { pending: data.pending, revision: data.revision,
+        progress: typeof progress === "number" && progress >= 0 && progress <= 100 ? progress : undefined };
     } else {
       status = "failed";
     }
@@ -160,7 +163,7 @@ function bindScope(value: HabitsHost, generation: number, identity: string): Sta
   setLinkStore({});
   const owner = recordOwner.value + 1;
   const status: Status = setRecordStore(
-    checkedStore(value.records),
+    checkedStore({ ...value.records, accountScoped: accountStatus.value === "ok" || value.records.accountScoped === true }),
     (before, change) => {
       if (!current(generation, owner)) {
         return;

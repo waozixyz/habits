@@ -305,6 +305,7 @@ tutorial_step_progress|Langkah %d ibas %d nari.
 entity_profile|Profil badan .
 entity_unavailable|Entitas si la lit.
 entity_open_failed|La banci ibuka profil Entitas.
+syncing|Sinkronisasi…
 sync_unavailable|Sinkronisasi kebiasan la lit .
 start_failed|La banci mulai Kebiasan.
 stats_trend_keyboard|Gunaken ←/→ guna titik ras ↑/↓ guna ukuren.

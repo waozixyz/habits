@@ -305,6 +305,7 @@ tutorial_step_progress|Lakdang %d kan %d
 entity_profile|Profile kan entidad
 entity_unavailable|An entidad dai makukua.
 entity_open_failed|Dai nabuksan an profile kan Entidad.
+syncing|Nagsi-sync…
 sync_unavailable|Dai makukua an pag-sync kan ugale
 start_failed|Dai nakapoon nin mga Ugali.
 stats_trend_keyboard|Gamiton an ←/→ para sa mga punto asin ↑/↓ para sa mga sukol.

@@ -305,6 +305,7 @@ tutorial_step_progress|Gradus %d ex %d
 entity_profile|Entity profile
 entity_unavailable|Entitas perpendat.
 entity_open_failed|Entity profile aperire non potuit.
+syncing|Synchronizatio…
 sync_unavailable|Consuetudo sync unavailable .
 start_failed|Habitus incipere non potuit.
 stats_trend_keyboard|Usus / → pro punctis et pro mensuris.

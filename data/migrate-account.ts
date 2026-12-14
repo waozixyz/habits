@@ -13,7 +13,7 @@ import type { Document } from "./document";
 import { indexRows } from "./merge";
 import { validAccountDocument, outbox, copies } from "./sync/state";
 import { collections, collectionIndex, copyKey, groups } from "./sync/collections";
-import { validId } from "ziran/mesh/inbe-cursor";
+import { validId } from "waozi/entity/inbe-cursor";
 import { decodeAnswers, decodeQuestions } from "./sync/choices";
 import { decodeSchedules } from "./sync/schedules";
 import { selectUploads } from "./sync/uploads";

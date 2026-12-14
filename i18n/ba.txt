@@ -305,6 +305,7 @@ tutorial_step_progress|%d-дың %d аҙымы
 entity_profile|Субъект профиле
 entity_unavailable|Субъект доступен түгел.
 entity_open_failed|Субъект профилен аса алманы.
+syncing|Синхронлаштырыу…
 sync_unavailable|Ғәҙәт синхронизацияһы мөмкин түгел
 start_failed|Ғәҙәттәрҙе башлай алманы.
 stats_trend_keyboard|Нөктәләр өсөн ←/→, үлсәүҙәр өсөн ↑/↓ ҡулланығыҙ.

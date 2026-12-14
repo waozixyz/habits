@@ -305,6 +305,7 @@ tutorial_step_progress|Langkah %d saka %d
 entity_profile|Profil entitas
 entity_unavailable|Entitas ora kasedhiya.
 entity_open_failed|Ora bisa mbukak profil Entitas.
+syncing|Nyelarasake…
 sync_unavailable|Sinkronisasi kebiasaan ora kasedhiya
 start_failed|Ora bisa miwiti Kabiasaan.
 stats_trend_keyboard|Gunakake ←/→ kanggo titik lan ↑/↓ kanggo pangukuran.

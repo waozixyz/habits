@@ -305,6 +305,7 @@ tutorial_step_progress|Kauj Ruam %d ntawm %d
 entity_profile|Qhov profile
 entity_unavailable|Qhov chaw tsis muaj.
 entity_open_failed|Tsis tuaj yeem qhib qhov chaw profile.
+syncing|Tab tom sib txuas…
 sync_unavailable|Habit sync tsis muaj
 start_failed|Tsis tuaj yeem pib Habits.
 stats_trend_keyboard|Siv ←/→ rau cov ntsiab lus thiab ↑/↓ rau kev ntsuas.

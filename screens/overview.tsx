@@ -1,3 +1,5 @@
+import { LinearProgress } from "ziran/mui/linear-progress";
+import { hosted, sync, syncState, syncStatus } from "../host/client";
 import type { DayRecord, HabitRecord, Links, Records } from "../data/records";
 import { model } from "../data/client";
 import { dayEdit } from "../data/merge";
@@ -153,7 +155,8 @@ function tableContent() {
             key={`heading-${offset}`}
             when={offset < layout().days}
           >
-            <p when={offset !== 0}>{dayLabel(offset)}</p>
+            <p className={offset === 0 ? "table-today" : ""}
+              aria-label={offset === 0 ? t(state.locale.value, "today") : dayLabel(offset)}>{dayLabel(offset)}</p>
           </div>
         ))}
       </div>
@@ -167,10 +170,29 @@ function tableContent() {
           rowMemo={activeRowMemo}
           render={renderActiveHabit}
         />
-        <p className="empty-habits" when={activeHabits().length === 0}>
+        <p className="empty-habits" when={activeHabits().length === 0 && !syncState.value.pending && syncStatus.value !== "failed"}>
           {t(state.locale.value, "empty_title")}
         </p>
       </div>
+    </div>
+  );
+}
+
+function SyncProgress() {
+  const label = () => t(state.locale.value, "syncing");
+  return (
+    <div className="habit-sync" when={hosted.value && (syncState.value.pending || syncStatus.value === "failed")}>
+      {syncStatus.value === "failed" ? (
+        <button className="mui-text" onClick={() => { sync(1); }}>
+          {t(state.locale.value, "sync_unavailable")} ↻
+        </button>
+      ) : syncState.value.progress === undefined ? (
+        <div><p role="status">{label()}</p>
+        <LinearProgress id="habit-sync-start" label={label} /></div>
+      ) : (
+        <div><p role="status">{label()} {syncState.value.progress}%</p>
+        <LinearProgress id="habit-sync-download" label={label} max={100} value={() => syncState.value.progress ?? 0} /></div>
+      )}
     </div>
   );
 }
@@ -194,6 +216,7 @@ export function Overview() {
         />
         {tableContent()}
       </div>
+      <SyncProgress />
     </section>
   );
 }

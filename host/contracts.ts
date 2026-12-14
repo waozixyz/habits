@@ -14,6 +14,7 @@ export interface AccountRead {
 }
 
 export interface SyncState {
+  progress?: number;
   pending: boolean;
   revision: string;
 }

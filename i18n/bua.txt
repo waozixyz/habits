@@ -305,6 +305,7 @@ tutorial_step_progress|%d-эй %d алхам
 entity_profile|Юрэнхылэгшын профиль
 entity_unavailable|Байгуулга үгы.
 entity_open_failed|Үндэһэтэнэй профиль нээжэ шадаагүй.
+syncing|Синхрон болголго…
 sync_unavailable|Дадал синхронизаци үгы
 start_failed|Дадалнуудые эхилүүлжэ шадаагүй.
 stats_trend_keyboard|Точконуудта ←/→, хэмжүүрнүүдтэ ↑/↓ хэрэглэхэ.

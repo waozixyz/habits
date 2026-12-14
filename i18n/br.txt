@@ -305,6 +305,7 @@ tutorial_step_progress|Pazenn %d eus %d
 entity_profile|Profil an ensavadurioù
 entity_unavailable|N'eo ket hegerz an entite.
 entity_open_failed|N'haller ket digeriñ ar profil Entite.
+syncing|O goubredañ…
 sync_unavailable|Sinkronelaat ar c'hiz n'eo ket hegerz
 start_failed|N'haller ket kregiñ gant ar boazioù.
 stats_trend_keyboard|Implijit ←/→ evit ar poentoù ha ↑/↓ evit ar muzulioù.

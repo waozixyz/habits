@@ -305,6 +305,7 @@ tutorial_step_progress|Ntaamu %d ya %d
 entity_profile|Chiimo chachintu
 entity_unavailable|Chintu tachiliko pe.
 entity_open_failed|Tachikonzeka kujalula mpuwo yaNkamu.
+syncing|Kulundanisa…
 sync_unavailable|Kubamba zilengwa takujaniki pe
 start_failed|Teewakakonzya kutalika zilengwa.
 stats_trend_keyboard|Belesya ←/→ kumapoinzi a ↑/↓ kuzipimyo.

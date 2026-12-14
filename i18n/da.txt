@@ -305,6 +305,7 @@ tutorial_step_progress|Trin %d af %d
 entity_profile|Enhedsprofil
 entity_unavailable|Enheden er ikke tilgængelig.
 entity_open_failed|Kunne ikke åbne Entity-profilen.
+syncing|Synkroniserer…
 sync_unavailable|Vanesynkronisering er ikke tilgængelig
 start_failed|Kunne ikke starte Vaner.
 stats_trend_keyboard|Brug ←/→ til punkter og ↑/↓ til målinger.

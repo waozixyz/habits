@@ -305,6 +305,7 @@ tutorial_step_progress|Քայլ %d %d-ից
 entity_profile|Կազմակերպության պրոֆիլը
 entity_unavailable|Կազմակերպությունն անհասանելի է:
 entity_open_failed|Չհաջողվեց բացել Կազմակերպության պրոֆիլը:
+syncing|Համաժամեցում…
 sync_unavailable|Սովորությունների համաժամացումը անհասանելի է
 start_failed|Չհաջողվեց սկսել սովորությունները:
 stats_trend_keyboard|Օգտագործեք ←/→ կետերի համար և ↑/↓ չափումների համար:

@@ -305,6 +305,7 @@ tutorial_step_progress|Samm %d/%d
 entity_profile|Üksuse profiil
 entity_unavailable|Üksus pole saadaval.
 entity_open_failed|Olemi profiili ei õnnestunud avada.
+syncing|Sünkroonimine…
 sync_unavailable|Harjumuste sünkroonimine pole saadaval
 start_failed|Ei saanud harjumusi käivitada.
 stats_trend_keyboard|Kasutage punktide jaoks ←/→ ja mõõtmiseks ↑/↓.

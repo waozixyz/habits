@@ -305,6 +305,7 @@ tutorial_step_progress|Stap %d vaan %d
 entity_profile|Entiteitsprofiel
 entity_unavailable|Entiteit is neet besjikbaar.
 entity_open_failed|Kon ‘t Entiteitsprofiel neet ope.
+syncing|Synchronisere…
 sync_unavailable|Gewoentesynchronisatie neet besjikbaar
 start_failed|Kon gewoontes neet beginne.
 stats_trend_keyboard|Gebruuk ←/→ veur punte en ↑/↓ veur metinge.

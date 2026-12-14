@@ -305,6 +305,7 @@ tutorial_step_progress|%d chungin %d step
 entity_profile|Bupi sining
 entity_unavailable|Entity cu a um lo.
 entity_open_failed|Entity profile cu on khawh a si lo.
+syncing|Synchronize tuah lio…
 sync_unavailable|Hmanthlak tlukruannak a um lo
 start_failed|Habits thawk khawh a si lo.
 stats_trend_keyboard|Point caah ←/→ hmang law tahnak caah ↑/↓ hmang.

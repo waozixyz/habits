@@ -305,6 +305,7 @@ tutorial_step_progress|هەنگاوی %d لە %d
 entity_profile|پرۆفایلی یەکە
 entity_unavailable|یەکە بەردەست نییە.
 entity_open_failed|نەتوانرا پرۆفایلی یەکە بکرێتەوە.
+syncing|هاوکاتکردن…
 sync_unavailable|هاوکاتکردنی خوو بەردەست نییە
 start_failed|نەتوانرا خووەکان دەستپێبکات.
 stats_trend_keyboard|بۆ خاڵەکان ←/→ و بۆ پێوانەکان ↑/↓ بەکاربهێنە.

@@ -305,6 +305,7 @@ tutorial_step_progress|ជំហាន %d នៃ %d
 entity_profile|ទម្រង់អង្គភាព
 entity_unavailable|អង្គភាពមិនអាចប្រើបានទេ។
 entity_open_failed|មិនអាចបើកទម្រង់អង្គភាពបានទេ។
+syncing|កំពុងធ្វើសមកាលកម្ម…
 sync_unavailable|ការធ្វើសមកាលកម្មទម្លាប់មិនអាចប្រើបានទេ។
 start_failed|មិនអាចចាប់ផ្តើមទម្លាប់បានទេ។
 stats_trend_keyboard|ប្រើ ←/→ សម្រាប់ពិន្ទុ និង ↑/↓ សម្រាប់ការវាស់វែង។

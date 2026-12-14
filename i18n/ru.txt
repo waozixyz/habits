@@ -305,6 +305,7 @@ tutorial_step_progress|Шаг %d из %d
 entity_profile|Профиль Entity
 entity_unavailable|Entity недоступен.
 entity_open_failed|Не удалось открыть профиль Entity.
+syncing|Синхронизация…
 sync_unavailable|Синхронизация привычек недоступна
 start_failed|Не удалось запустить «Привычки».
 stats_trend_keyboard|Используйте ←/→ для выбора точек и ↑/↓ для показателей.

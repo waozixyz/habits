@@ -118,7 +118,7 @@ export function dayLabel(offset: number): string {
       dayLabels.push(
         t(
           state.locale.value,
-          i === 0 ? "today" : weekdayKeys[weekday(dayOrdinal(ago(i)))]
+          weekdayKeys[weekday(dayOrdinal(ago(i)))]
         )
       );
     }

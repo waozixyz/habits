@@ -305,6 +305,7 @@ tutorial_step_progress|%d/%d urratsa
 entity_profile|Entitatearen profila
 entity_unavailable|Entitatea ez dago erabilgarri.
 entity_open_failed|Ezin izan da Entitatearen profila ireki.
+syncing|Sinkronizatzen…
 sync_unavailable|Ohitura sinkronizazioa ez dago erabilgarri
 start_failed|Ezin izan da Ohiturak hasi.
 stats_trend_keyboard|Erabili ←/→ puntuetarako eta ↑/↓ neurrietarako.

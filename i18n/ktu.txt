@@ -305,6 +305,7 @@ tutorial_step_progress|Kitambi ya %d ya %d
 entity_profile|Kifwanisu ya kimvuka
 entity_unavailable|Kimvuka kele ve.
 entity_open_failed|Kukangula ve nsangu ya Kimvuka.
+syncing|Kusanganisa…
 sync_unavailable|Kuwakanisa bikalulu kele ve .
 start_failed|Lenda kubanda ve Bikalulu.
 stats_trend_keyboard|Sadila ←/→ sambu na bapoint mpi ↑/↓ sambu na bitesilu.

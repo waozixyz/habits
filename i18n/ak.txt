@@ -305,6 +305,7 @@ tutorial_step_progress|Anamɔn %d a ɛwɔ %d mu
 entity_profile|Adwumakuw no ho nsɛm
 entity_unavailable|Entity no ntumi nyɛ adwuma.
 entity_open_failed|Entumi mmue Entity profile no.
+syncing|Ɛreka abom…
 sync_unavailable|Habit sync ntumi nyɛ adwuma
 start_failed|Entumi mfi Suban ase.
 stats_trend_keyboard|Fa ←/→ di dwuma ma nsɛntitiriw ne ↑/↓ ma susudua.

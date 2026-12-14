@@ -305,6 +305,7 @@ tutorial_step_progress|Ɗatal %d ngal %d
 entity_profile|Nafoore entitee
 entity_unavailable|Entite ina woodi.
 entity_open_failed|Waawaa udditaade nate Entite.
+syncing|Nana yahda…
 sync_unavailable|Sinkronisaasiyoŋ aadaaji alaa
 start_failed|Waawaa fuɗɗoraade Aadaaji.
 stats_trend_keyboard|Huutoro ←/→ ngam toɓɓe e ↑/↓ ngam fotdeeji.

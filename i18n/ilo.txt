@@ -305,6 +305,7 @@ tutorial_step_progress|Addang %d ti %d .
 entity_profile|Profile ti entidad
 entity_unavailable|Saan a magun-od ti entidad.
 entity_open_failed|Saan a mabalin a luktan ti profile ti Entidad.
+syncing|Agsi-sync…
 sync_unavailable|Saan a magun-od ti habit sync
 start_failed|Saan a mabalin a rugian dagiti Ugali.
 stats_trend_keyboard|Usaren ti ←/→ para kadagiti puntos ken ↑/↓ para kadagiti rukod.

@@ -305,6 +305,7 @@ tutorial_step_progress|Vaihe %d/%d
 entity_profile|Kokonaisprofiili
 entity_unavailable|Entiteetti ei ole käytettävissä.
 entity_open_failed|Entiteettiprofiilia ei voitu avata.
+syncing|Synkronoidaan…
 sync_unavailable|Tapaussynkronointi ei ole käytettävissä
 start_failed|Ei voitu käynnistää Habits.
 stats_trend_keyboard|Käytä ←/→ pisteitä ja ↑/↓ mittauksia.

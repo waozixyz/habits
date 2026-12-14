@@ -12,7 +12,7 @@ import { queueChanges } from "./queue";
 import type { Commit, Records } from "./records";
 import type { Status } from "./endpoints";
 import { selectUploads } from "./sync/uploads";
-import type { Upload } from "ziran/mesh/inbe-sync";
+import type { Upload } from "waozi/entity/inbe-sync";
 import { validAccountDocument, outbox, copies, prepareRows } from "./sync/state";
 import { createExchange } from "./sync/exchange";
 

@@ -305,6 +305,7 @@ tutorial_step_progress|Krok %d ze %d
 entity_profile|Profil Entity
 entity_unavailable|Entity není k dispozici.
 entity_open_failed|Profil Entity se nepodařilo otevřít.
+syncing|Synchronizace…
 sync_unavailable|Synchronizace návyků není dostupná
 start_failed|Návyky se nepodařilo spustit.
 stats_trend_keyboard|Pomocí ←/→ vybírejte body a pomocí ↑/↓ měření.

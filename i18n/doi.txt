@@ -305,6 +305,7 @@ tutorial_step_progress|%d दा कदम %d
 entity_profile|इकाई प्रोफाइल
 entity_unavailable|इकाई अनुपलब्ध ऐ।
 entity_open_failed|इकाई प्रोफाइल नेईं खोल्ली सकेआ।
+syncing|सिंक होआ दा ऐ…
 sync_unavailable|आदत सिंक अनुपलब्ध ऐ
 start_failed|आदतें शुरू नेईं करी सकेआ।
 stats_trend_keyboard|बिंदुएं लेई ←/→ ते मापने लेई ↑/↓ दा इस्तेमाल करो।

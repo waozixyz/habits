@@ -305,6 +305,7 @@ tutorial_step_progress|Paso %d %d rehegua.
 entity_profile|Entidad rehegua perfil
 entity_unavailable|Entidad ndojeguerekói.
 entity_open_failed|Ndaikatúi ojeipe’a Entidad perfil.
+syncing|Oñembojuehe hína…
 sync_unavailable|Jepokuaa sincronización ndojeguerekói
 start_failed|Ndaikatúi oñepyrũ Jepokuaa.
 stats_trend_keyboard|Jaipuru ←/→ umi punto rehegua ha ↑/↓ medida rehegua.

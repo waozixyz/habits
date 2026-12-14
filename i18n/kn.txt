@@ -305,6 +305,7 @@ tutorial_step_progress|ಹಂತ %d ರಲ್ಲಿ %d
 entity_profile|ಘಟಕದ ಪ್ರೊಫೈಲ್
 entity_unavailable|ಘಟಕವು ಲಭ್ಯವಿಲ್ಲ.
 entity_open_failed|ಘಟಕದ ಪ್ರೊಫೈಲ್ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.
+syncing|ಸಿಂಕ್ ಆಗುತ್ತಿದೆ…
 sync_unavailable|ಅಭ್ಯಾಸ ಸಿಂಕ್ ಲಭ್ಯವಿಲ್ಲ
 start_failed|ಅಭ್ಯಾಸಗಳನ್ನು ಪ್ರಾರಂಭಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.
 stats_trend_keyboard|ಅಂಕಗಳಿಗಾಗಿ ←/→ ಮತ್ತು ಅಳತೆಗಳಿಗಾಗಿ ↑/↓ ಬಳಸಿ.

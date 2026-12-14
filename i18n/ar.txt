@@ -305,6 +305,7 @@ tutorial_step_progress|الخطوة %d من %d
 entity_profile|ملف تعريف الكيان
 entity_unavailable|الكيان غير متاح.
 entity_open_failed|لا يمكن فتح ملف تعريف الكيان.
+syncing|جارٍ المزامنة…
 sync_unavailable|مزامنة العادة غير متاحة
 start_failed|لا يمكن بدء العادات.
 stats_trend_keyboard|استخدم ←/→ للنقاط و↑/↓ للقياسات.
