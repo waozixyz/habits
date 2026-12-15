@@ -48,4 +48,4 @@ xyz.waozi.habits.records = 1
 [sources]
 "waozi/entity" = "../entity"
 "waozi/lumi" = "../lumi"
-"ziran/mesh" = "../../../modules/mesh"
+"ziran/mesh" = "../../ziran/modules/mesh"

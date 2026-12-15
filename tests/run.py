@@ -8,14 +8,14 @@ import subprocess
 import tempfile
 import time
 
-root = Path(__file__).resolve().parents[4]
+root = Path(__file__).resolve().parents[3] / "ziran"
 env = dict(os.environ, HARMONY_DESKTOP_RECOVERY="0", XMODIFIERS="@im=none", LC_ALL="C.UTF-8")
 for key in ("DISPLAY", "WAYLAND_DISPLAY", "XAUTHORITY", "DBUS_SESSION_BUS_ADDRESS"):
     env.pop(key, None)
 
 with tempfile.TemporaryDirectory(prefix="habits-breeze-audit-") as data:
     subprocess.run(
-        ["./ziran", "run", "apps/waozi/habits/tests/breeze-audit.ts"],
+        ["./ziran", "run", "../waozi/habits/tests/breeze-audit.ts"],
         cwd=root, env=dict(env, XDG_DATA_HOME=data), check=True, timeout=180,
     )
 
@@ -27,7 +27,7 @@ app = None
 try:
     env["DISPLAY"] = ":" + display.stdout.readline().strip()
     app = subprocess.Popen(
-        ["stdbuf", "-oL", "./ziran", "run", "apps/waozi/habits/tests/ui.tsx"],
+        ["stdbuf", "-oL", "./ziran", "run", "../waozi/habits/tests/ui.tsx"],
         cwd=root, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
         start_new_session=True,
     )

@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
-cd "$(dirname "$0")/../../../.."
-app=apps/waozi/habits
+cd "$(dirname "$0")/../../../ziran"
+app=../waozi/habits
 cache=${XDG_CACHE_HOME:-$HOME/.cache}/ziran/waozi/habits
 output=${ZIRAN_HABITS_ANDROID_OUTPUT:-$app/build}
 mkdir -p "$cache" "$output"
