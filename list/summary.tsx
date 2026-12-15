@@ -7,15 +7,27 @@ import { t } from "../locale";
 import { balance } from "../shop/actions";
 import { openShop } from "../shop/state";
 import { IconButton } from "../components/icon-button";
-import { progressLabel, progressPercent } from "./presentation";
+import { inactiveCount, progressLabel, progressPercent } from "./presentation";
 import { openStatistics } from "../statistics/state";
 import { ProfileButton } from "../components/profile-button";
 import { archive } from "../navigation/overview";
 import { ArchiveIcon } from "../components/archive-icon";
-import { inactiveCount } from "./presentation";
+import { accountStatus, refreshAccount } from "waozi/entity/profile";
+import { readStatus } from "../data/client";
 import { filled } from "ziran/text/format";
 import { drag } from "./reorder";
 import { hosted } from "../host/client";
+
+function openArchive() {
+  if (!hosted.value) {
+    refreshAccount();
+    if (accountStatus.value !== "ok" || readStatus.value !== "ok") {
+      return;
+    }
+  }
+  drag.cancel();
+  archive("overview");
+}
 
 export function Summary() {
   return (
@@ -53,23 +65,18 @@ export function Summary() {
           <ShopBagIcon />
           <CoinAmount amount={() => balance() / 2} size={12} />
         </button>
-        <div when={hosted.value}>
-          <button
-            id="open-archive"
-            className="icon-button"
-            aria-label={filled(
-              t(state.locale.value, "inactive_section"),
-              inactiveCount()
-            )}
-            title={filled(t(state.locale.value, "inactive_section"), inactiveCount())}
-            onClick={() => {
-              drag.cancel();
-              archive("overview");
-            }}
-          >
-            <ArchiveIcon />
-          </button>
-        </div>
+        <button
+          id="open-archive"
+          className="icon-button"
+          aria-label={filled(
+            t(state.locale.value, "inactive_section"),
+            inactiveCount()
+          )}
+          title={filled(t(state.locale.value, "inactive_section"), inactiveCount())}
+          onClick={openArchive}
+        >
+          <ArchiveIcon />
+        </button>
         <IconButton
           id="all-statistics"
           icon={106}

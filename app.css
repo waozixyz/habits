@@ -762,11 +762,8 @@ textarea.field {
   background: var(--mui-divider);
   border-radius: 12px;
 }
-.habits-profile-actions #habits-archive {
-  border-radius: 12px 12px 0 0;
-}
 .habits-profile-actions #habits-breeze-import {
-  border-radius: 0 0 12px 12px;
+  border-radius: 12px;
 }
 .habit-drop-target {
   outline: 2px solid var(--mui-primary-main);

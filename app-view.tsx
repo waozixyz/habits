@@ -10,6 +10,7 @@ import "ziran/mui/progress.css";
 import "ziran/mui/accordion.css";
 import "ziran/mui/platform.css";
 import "./app.css";
+import type { Element } from "ziran";
 import { profileTheme } from "waozi/entity/profile";
 
 export const appearance = profileTheme();
@@ -77,6 +78,18 @@ function clockChanged(): boolean {
   return false;
 }
 
+// Keep the profile's dialog state alive for the duration of one visit.
+let profile: Element | undefined;
+
+function profileView() {
+  if (state.screen.value !== "profile") {
+    profile = undefined;
+  } else if (profile === undefined) {
+    profile = <Profile />;
+  }
+  return profile;
+}
+
 export function App(props: { frame?: (time: number) => boolean; children?: unknown }) {
   return (
     <main
@@ -137,7 +150,7 @@ export function App(props: { frame?: (time: number) => boolean; children?: unkno
         <PurchaseStatistics />
       ) : undefined}
       {state.screen.value === "statistics" ? <Statistics /> : undefined}
-      {state.screen.value === "profile" ? <Profile /> : undefined}
+      {profileView()}
       <div when={listPositionPending()} onFrame={restoreListPosition} />
       {drag.active.value !== "" ? <ReorderPreview /> : undefined}
       <div when={dayPress.active.value !== ""} onFrame={dayPress.frame} />

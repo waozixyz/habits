@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Keep Appearance open when you tap it in Profile.
+- Open inactive habits from the Archive icon beside the Shop on the main screen.
+
 - Center habit icons and initials inside their circular badges at every size.
 
 - Highlight focused habit cells inside the table and let Breeze hide its bottom navigation while dragging to Archive.

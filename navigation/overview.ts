@@ -101,16 +101,11 @@ export function archive(from: "overview" | "profile" = "profile") {
 
 export function closeArchive() {
   overview();
-  if (archiveFromList) {
-    destinationFocus.value = "open-archive";
-    return;
-  }
-  if (hosted.value) {
+  if (!archiveFromList && hosted.value) {
     openHostProfile();
     return;
   }
-  state.screen.value = "profile";
-  destinationFocus.value = "habits-archive";
+  destinationFocus.value = "open-archive";
 }
 
 export function returnToList() {
