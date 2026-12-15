@@ -10,17 +10,18 @@ import { habitColor } from "../list/presentation";
 import { statistics, statisticsWidth } from "./state";
 import { FigurePair } from "./figures";
 import { holdPoints, bestHold, moodAverage } from "./practice-chart";
-import { holdDays, selectedHold, setHoldDays } from "./practice-state";
+import { holdDays, selectedHold, selectHold, setHoldDays } from "./practice-state";
 import type { PracticeStatistics } from "./practices";
-import type { ChartPoint } from "ziran/charts/geometry";
+import type { HoldPoint } from "./practice-chart";
+import { holdList } from "./hold-list";
 
 let previous: PracticeStatistics | undefined,
   previousDays = 0,
   previousDate = 0,
   previousLocale = -1,
-  cached: ChartPoint[] = [];
+  cached: HoldPoint[] = [];
 
-function points(): ChartPoint[] {
+function points(): HoldPoint[] {
   const value = statistics().practice,
     days = holdDays.value,
     date = today(),
@@ -129,11 +130,10 @@ export function PracticeHolds() {
         averages={true}
         slots={() => holdDays.value}
         selected={() => selectedHold.value}
-        onSelect={(index) => {
-          selectedHold.value = index;
-        }}
-        height={144}
+        onSelect={selectHold}
+        height={176}
       />
+      {holdList(points())}
     </section>
   );
 }

@@ -1,11 +1,91 @@
-import { signal } from "ziran";
-import { clearInspection } from "ziran/charts/inspection";
+import { focus, signal } from "ziran";
+import { clearInspection, inspectChart } from "ziran/charts/inspection";
+import { newId } from "../data/client";
+import { links, linkOwner, editLink, linkWriteStatus } from "../links/client";
+import { canEditSession, sessionChange } from "../links/sessions";
+import type { HoldPoint } from "./practice-chart";
 
+interface HoldDraft {
+  point: HoldPoint;
+  owner: number;
+  revision: string;
+  text: string;
+  removing: boolean;
+  error: boolean;
+}
+
+export const holdDraft = signal<HoldDraft | undefined>(undefined);
 export const holdDays = signal(7),
   selectedHold = signal(-1);
 
 export function setHoldDays(days: number) {
   holdDays.value = days;
-  selectedHold.value = -1;
-  clearInspection("statistics-holds", false);
+  selectHold(-1);
+}
+
+export function selectHold(index: number) {
+  holdDraft.value = undefined;
+  selectedHold.value = index;
+  if (index < 0) {
+    clearInspection("statistics-holds", false);
+  } else {
+    inspectChart("statistics-holds", "", index, true);
+  }
+}
+
+export function editHold(point: HoldPoint, index: number) {
+  if (linkWriteStatus.value === "pending") {
+    return;
+  }
+  selectHold(index);
+  const hold = point.hold;
+  if (!canEditSession(links.value, hold.session, true)) {
+    return;
+  }
+  holdDraft.value = {
+    point,
+    owner: linkOwner.value,
+    revision: links.value.revision,
+    text: String(hold.seconds),
+    removing: false,
+    error: false
+  };
+  focus("statistics-hold-seconds");
+}
+
+export function commitHold() {
+  const draft = holdDraft.value;
+  if (!draft || linkWriteStatus.value === "pending") {
+    return;
+  }
+  const hold = draft.point.hold;
+  if (draft.owner !== linkOwner.value || draft.revision !== links.value.revision) {
+    draft.error = true;
+    return;
+  }
+  const change = sessionChange(
+    links.value,
+    hold.session,
+    hold.round,
+    draft.removing ? "delete-round" : "save-round",
+    draft.text,
+    newId("write")
+  );
+  if (!change) {
+    draft.error = true;
+    return;
+  }
+  const status = editLink(change, (result) => {
+    if (holdDraft.value !== draft) {
+      return;
+    }
+    if (result === "ok") {
+      selectHold(draft.removing ? -1 : selectedHold.value);
+    } else {
+      draft.error = true;
+    }
+  });
+  if (status !== "pending" && status !== "ok") {
+    draft.error = true;
+  }
 }

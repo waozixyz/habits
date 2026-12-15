@@ -1,4 +1,4 @@
-import type { HabitRecord, Links, SettingRecord } from "../data/records";
+import type { HabitRecord, LinkDay, Links, SettingRecord } from "../data/records";
 import { practiceSource, withoutRounds, sunSalutation, wimHof } from "../links/rules";
 import { sessionMask, linkLabel } from "../links/sessions";
 import { dayOrdinal } from "ziran/time/calendar";
@@ -13,6 +13,7 @@ import { filled } from "ziran/text/format";
 import { valueText } from "./values";
 
 export interface Hold {
+  session: LinkDay;
   ago: number;
   time: number;
   round: number;
@@ -83,6 +84,7 @@ export function practiceStatistics(
         result.hasHolds = true;
         if (ago >= 0 && ago <= 30 && result.holds.length < 512) {
           result.holds.push({
+            session: value,
             ago,
             time: secondOfDay(value.started_at),
             round,

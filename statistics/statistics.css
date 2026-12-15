@@ -195,3 +195,32 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+.hold-list,
+.hold-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+.hold-editor input,
+.hold-editor button,
+.hold-list .entry-controls button {
+  min-height: 48px;
+}
+.hold-list .hold-row {
+  width: 100%;
+  min-height: 48px;
+  height: auto;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  text-transform: none;
+  white-space: normal;
+}
+.hold-row span {
+  flex-shrink: 1;
+}

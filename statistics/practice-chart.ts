@@ -4,12 +4,18 @@ import { clockText, dateText } from "ziran/time/time";
 import { filled } from "ziran/text/format";
 import type { PracticeStatistics, Hold } from "./practices";
 
+// Keep the source with the mark. Several sessions can share a timestamp,
+// and the chart sorts and filters independently of the provider's day order.
+export interface HoldPoint extends ChartPoint {
+  hold: Hold;
+}
+
 export function holdPoints(
   value: PracticeStatistics,
   days: number,
   date: number,
   locale: (key: string) => string
-): ChartPoint[] {
+): HoldPoint[] {
   const sorted: Hold[] = [],
     last = dayOrdinal(date);
   for (let i = 0; i < value.holds.length; i++) {
@@ -34,10 +40,11 @@ export function holdPoints(
     }
     sorted[at] = hold;
   }
-  const points: ChartPoint[] = [];
+  const points: HoldPoint[] = [];
   for (let i = 0; i < sorted.length; i++) {
     const hold = sorted[i];
     points.push({
+      hold,
       slot: days - 1 - hold.ago,
       value: hold.seconds,
       good: 1,
