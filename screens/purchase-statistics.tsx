@@ -89,7 +89,7 @@ export function PurchaseStatistics() {
       className="shop-screen"
       when={state.screen.value === "purchase-statistics"}
     >
-      <div width={shopWidth()}>
+      <div className="shop-content">
         <div className="screen-titlebar">
           <IconButton
             id="purchase-statistics-back"

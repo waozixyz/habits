@@ -19,7 +19,7 @@ export const form = {
 export const activityLimit = signal(activityPageSize);
 
 export function shopWidth(): number {
-  return Math.min(520, viewport().width - 32);
+  return Math.max(1, viewport().width - 32);
 }
 
 export function iconColumns(): number {

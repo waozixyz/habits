@@ -2,8 +2,13 @@
   --shop-control-size: 48px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: 16px 0;
+  padding: 16px;
+  box-sizing: border-box;
+  width: 100%;
+}
+.shop-content {
+  width: 100%;
+  min-width: 0;
 }
 .shop-screen h1 {
   margin: 12px 0;
