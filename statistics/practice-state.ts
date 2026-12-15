@@ -1,5 +1,6 @@
 import { focus, signal } from "ziran";
 import { clearInspection, inspectChart } from "ziran/charts/inspection";
+import { state } from "../state";
 import { newId } from "../data/client";
 import { links, linkOwner, editLink, linkWriteStatus } from "../links/client";
 import { canEditSession, sessionChange } from "../links/sessions";
@@ -23,8 +24,15 @@ export function setHoldDays(days: number) {
   selectHold(-1);
 }
 
-export function selectHold(index: number) {
+export function closeHold() {
+  if (state.dialog.value === "hold") {
+    state.dialog.value = "";
+  }
   holdDraft.value = undefined;
+}
+
+export function selectHold(index: number) {
+  closeHold();
   selectedHold.value = index;
   if (index < 0) {
     clearInspection("statistics-holds", false);
@@ -50,6 +58,7 @@ export function editHold(point: HoldPoint, index: number) {
     removing: false,
     error: false
   };
+  state.dialog.value = "hold";
   focus("statistics-hold-seconds");
 }
 

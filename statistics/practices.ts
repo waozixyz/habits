@@ -67,18 +67,12 @@ export function practiceStatistics(
       moodSum += value.mood;
       result.moodTotal++;
     }
-    if (value.details.duration_seconds > 0) {
-      result.total += value.details.duration_seconds;
-    }
-    if (!value.rounds.length) {
-      result.best = Math.max(result.best, value.details.duration_seconds);
-    }
+    let sessionSeconds = value.details.duration_seconds;
     const ago = last - dayOrdinal(value.local_date);
     for (let round = 0; round < value.rounds.length; round++) {
       const seconds = value.rounds[round];
-      result.best = Math.max(result.best, seconds);
       if (value.details.duration_seconds <= 0) {
-        result.total += seconds;
+        sessionSeconds += seconds;
       }
       if (mask & wimHof) {
         result.hasHolds = true;
@@ -93,6 +87,8 @@ export function practiceStatistics(
         }
       }
     }
+    result.best = Math.max(result.best, sessionSeconds);
+    result.total += sessionSeconds;
   }
   if (result.moodTotal) {
     result.moodAverage = Math.floor((moodSum * 100) / result.moodTotal);

@@ -9,11 +9,11 @@ import { t } from "../locale";
 import { habitColor } from "../list/presentation";
 import { statistics, statisticsWidth } from "./state";
 import { FigurePair } from "./figures";
-import { holdPoints, bestHold, moodAverage } from "./practice-chart";
+import { holdPoints, bestHold, totalHold, moodAverage } from "./practice-chart";
 import { holdDays, selectedHold, selectHold, setHoldDays } from "./practice-state";
 import type { PracticeStatistics } from "./practices";
 import type { HoldPoint } from "./practice-chart";
-import { holdList } from "./hold-list";
+import { holdList, HoldEditor } from "./hold-list";
 
 let previous: PracticeStatistics | undefined,
   previousDays = 0,
@@ -48,9 +48,9 @@ export function PracticeTime() {
     <section className="statistics-section" when={statistics().practice.linked}>
       <h2>{t(state.locale.value, "stats_practice_time")}</h2>
       <FigurePair
-        firstLabel={() => t(state.locale.value, "stats_best_hold")}
+        firstLabel={() => t(state.locale.value, "stats_longest")}
         first={() => durationText(statistics().practice.best)}
-        secondLabel={() => t(state.locale.value, "stats_total_hold")}
+        secondLabel={() => t(state.locale.value, "stats_total")}
         second={() => durationText(statistics().practice.total)}
       />
     </section>
@@ -109,6 +109,14 @@ export function PracticeHolds() {
           holdDays.value === 31 ? "stats_no_rounds_month" : "stats_no_rounds_week"
         )}
       </p>
+      {points().length > 0 ? (
+        <FigurePair
+          firstLabel={() => t(state.locale.value, "stats_best_hold")}
+          first={() => durationText(bestHold(points()))}
+          secondLabel={() => t(state.locale.value, "stats_total_hold")}
+          second={() => durationText(totalHold(points()))}
+        />
+      ) : undefined}
       <ValueChart
         id="statistics-holds"
         label={() => t(state.locale.value, "stats_wim_hof_hold_rounds")}
@@ -134,6 +142,7 @@ export function PracticeHolds() {
         height={176}
       />
       {holdList(points())}
+      {state.dialog.value === "hold" ? <HoldEditor /> : undefined}
     </section>
   );
 }

@@ -1,3 +1,5 @@
+import { viewport } from "ziran";
+import { Dialog } from "ziran/ui/dialog";
 import { filled } from "ziran/text/format";
 import { Icon } from "ziran/icons/icon";
 import { state } from "../state";
@@ -11,6 +13,7 @@ import {
   selectedHold,
   selectHold,
   editHold,
+  closeHold,
   commitHold
 } from "./practice-state";
 
@@ -18,99 +21,135 @@ const pageSize = 4;
 const pending = () => linkWriteStatus.value === "pending";
 const label = (key: string) => t(state.locale.value, key);
 
-function HoldEditor() {
+function secondsLabel() {
+  const unit = label("results_metric_seconds");
+  return label("answer_time") + " (" + filled(unit, 1) + "–" + filled(unit, 999) + ")";
+}
+
+function cancel() {
+  if (!pending()) {
+    closeHold();
+  }
+}
+
+export function HoldEditor() {
   const draft = holdDraft.value;
   if (!draft) {
-    return <div />;
+    return null;
   }
-  const value = roundSeconds(draft.text);
+  const round = filled(label("round_number_label"), draft.point.hold.round + 1);
+  const invalid = () => {
+    const seconds = roundSeconds(draft.text);
+    return seconds !== seconds;
+  };
   return (
-    <div className="hold-editor">
-      {draft.removing ? (
-        <p>
-          {label("delete_button")} · {draft.point.label}
-          {draft.point.hold.session.rounds.length === 1
-            ? " · " + filled(label("session_count_singular"), 1)
-            : ""}
-          ?
-        </p>
-      ) : (
-        <div className="round-editor">
-          <input
-            id="statistics-hold-seconds"
-            className="field"
-            type="text"
-            inputMode="numeric"
-            maxLength={3}
-            pattern="[0-9]{1,3}"
-            value={draft.text}
-            disabled={pending()}
-            aria-label={draft.point.label}
-            aria-invalid={value !== value}
-            onInput={(text) => {
-              draft.text = text;
-              draft.error = false;
-            }}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" && value === value) {
-                commitHold();
-                return true;
-              }
-              if (event.key === "Escape" && !pending()) {
-                holdDraft.value = undefined;
-                return true;
-              }
-              return false;
-            }}
-          />
-          <button
-            className="mui-filled"
-            id="statistics-hold-save"
-            disabled={pending() || value !== value}
-            onClick={commitHold}
-          >
-            {label("save_button")}
-          </button>
-        </div>
-      )}
-      <div className="entry-controls">
+    <Dialog
+      id="statistics-hold-dialog"
+      open={() => state.dialog.value === "hold"}
+      label={() => round}
+      closeLabel={() => label("close_button")}
+      width={() => Math.min(380, viewport().width - 32)}
+      onCancel={cancel}
+      scrollable
+    >
+      <h2>
+        {draft.removing
+          ? label("delete_button") + " · " + round + "?"
+          : label("entry_edit")}
+      </h2>
+      <div className="hold-editor">
+        <p>{draft.point.label}</p>
         {draft.removing ? (
-          <button
-            className="mui-tonal"
-            id="statistics-hold-confirm"
-            disabled={pending()}
-            onClick={commitHold}
-          >
-            {label("delete_button")}
-          </button>
-        ) : undefined}
-        <button
-          id="statistics-hold-cancel"
-          className="mui-text"
-          disabled={pending()}
-          onClick={() => {
-            holdDraft.value = undefined;
-          }}
-        >
-          {label("cancel_button")}
-        </button>
-        {!draft.removing ? (
-          <button
-            className="mui-text"
-            id="statistics-hold-delete"
-            disabled={pending()}
-            onClick={() => {
-              draft.removing = true;
-            }}
-          >
-            {label("delete_button")}
-          </button>
-        ) : undefined}
+          <div>
+            {draft.point.hold.session.rounds.length === 1 ? (
+              <p>
+                {label("delete_button")} · {filled(label("session_count_singular"), 1)}?
+              </p>
+            ) : undefined}
+            <div className="entry-controls">
+              <button
+                className="mui-filled mui-error"
+                id="statistics-hold-confirm"
+                disabled={pending()}
+                onClick={commitHold}
+              >
+                {label("delete_button")}
+              </button>
+              <button
+                className="mui-text"
+                id="statistics-hold-cancel"
+                disabled={pending()}
+                onClick={cancel}
+              >
+                {label("cancel_button")}
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="hold-fields">
+            <label htmlFor="statistics-hold-seconds">{secondsLabel()}</label>
+            <input
+              id="statistics-hold-seconds"
+              className="field"
+              type="text"
+              inputMode="numeric"
+              maxLength={3}
+              pattern="[0-9]{1,3}"
+              value={draft.text}
+              disabled={pending()}
+              aria-label={secondsLabel()}
+              aria-invalid={invalid()}
+              onInput={(text) => {
+                draft.text = text;
+                draft.error = false;
+              }}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" && !invalid()) {
+                  commitHold();
+                  return true;
+                }
+                if (event.key === "Escape") {
+                  cancel();
+                  return true;
+                }
+                return false;
+              }}
+            />
+            <button
+              className="mui-filled"
+              id="statistics-hold-save"
+              disabled={pending() || invalid()}
+              onClick={commitHold}
+            >
+              {label("save_button")}
+            </button>
+            <div className="entry-controls">
+              <button
+                className="mui-text"
+                id="statistics-hold-cancel"
+                disabled={pending()}
+                onClick={cancel}
+              >
+                {label("cancel_button")}
+              </button>
+              <button
+                className="mui-text mui-error"
+                id="statistics-hold-delete"
+                disabled={pending()}
+                onClick={() => {
+                  draft.removing = true;
+                }}
+              >
+                {label("delete_button")}
+              </button>
+            </div>
+          </div>
+        )}
+        <p className="round-error" role="alert" when={draft.error}>
+          {label("results_write_failed")}
+        </p>
       </div>
-      <p className="round-error" role="alert" when={draft.error}>
-        {label("results_write_failed")}
-      </p>
-    </div>
+    </Dialog>
   );
 }
 
@@ -120,9 +159,6 @@ export function holdList(points: HoldPoint[]) {
   const count = points.length;
   if (!count) {
     return <div />;
-  }
-  if (holdDraft.value) {
-    return <HoldEditor />;
   }
   const selected = selectedHold.value;
   const page =

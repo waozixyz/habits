@@ -197,11 +197,25 @@
 }
 
 .hold-list,
-.hold-editor {
+.hold-editor,
+.hold-fields {
   display: flex;
   flex-direction: column;
   gap: 8px;
   margin-top: 8px;
+}
+.hold-editor .field {
+  box-sizing: border-box;
+  width: 100%;
+  text-align: center;
+  font-size: var(--mui-font-18);
+}
+.hold-editor .mui-filled {
+  width: 100%;
+}
+.hold-editor .entry-controls button {
+  width: auto;
+  flex-basis: 0;
 }
 .hold-editor input,
 .hold-editor button,

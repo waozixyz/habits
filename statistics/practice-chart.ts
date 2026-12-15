@@ -69,6 +69,14 @@ export function bestHold(points: ChartPoint[]): number {
   return best;
 }
 
+export function totalHold(points: ChartPoint[]): number {
+  let total = 0;
+  for (let i = 0; i < points.length; i++) {
+    total += points[i].value;
+  }
+  return total;
+}
+
 export function moodAverage(value: number): string {
   return (
     String(Math.floor(value / 100)) +

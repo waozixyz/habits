@@ -9,6 +9,7 @@ import {
   save as saveEditor,
   cancel as cancelEditor
 } from "../editor/state";
+import { closeHold } from "../statistics/practice-state";
 import { closeStatistics } from "../statistics/state";
 import { leavePending, confirmEditor } from "./leave";
 import { closeArchive, overview, returnToList } from "./overview";
@@ -37,7 +38,9 @@ export function back(): boolean {
   } else if (writeStatus.value !== "ok" && writeStatus.value !== "pending") {
     writeStatus.value = "ok";
   } else if (state.dialog.value !== "") {
-    if (state.dialog.value === "reward") {
+    if (state.dialog.value === "hold") {
+      closeHold();
+    } else if (state.dialog.value === "reward") {
       closeReward();
     } else if (leavePending()) {
       confirmEditor("stay");
