@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Present the app in a concise product-first README and link to developer documentation.
+
 - Use Ziran’s shared app-link protocol for provider registration, wire messages and session edits, preserving installed v1 compatibility.
 
 - Keep Appearance open when you tap it in Profile.
