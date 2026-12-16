@@ -55,17 +55,4 @@ export function shownIcon(icon: number, mask: number): number {
   return icon !== 0 ? icon : linkedIcon(mask);
 }
 
-export function roundSeconds(text: string): number {
-  if (text.length < 1 || text.length > 3) {
-    return NaN;
-  }
-  let value = 0;
-  for (let i = 0; i < text.length; i++) {
-    const digit = text.charCodeAt(i) - 48;
-    if (digit < 0 || digit > 9) {
-      return NaN;
-    }
-    value = value * 10 + digit;
-  }
-  return value > 0 ? value : NaN;
-}
+export { roundSeconds } from "ziran/app/links";

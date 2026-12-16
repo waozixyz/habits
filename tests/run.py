@@ -13,6 +13,11 @@ env = dict(os.environ, HARMONY_DESKTOP_RECOVERY="0", XMODIFIERS="@im=none", LC_A
 for key in ("DISPLAY", "WAYLAND_DISPLAY", "XAUTHORITY", "DBUS_SESSION_BUS_ADDRESS"):
     env.pop(key, None)
 
+subprocess.run(
+    ["./ziran", "run", "../waozi/habits/tests/links-protocol.ts"],
+    cwd=root, env=env, check=True, timeout=180,
+)
+
 with tempfile.TemporaryDirectory(prefix="habits-breeze-audit-") as data:
     subprocess.run(
         ["./ziran", "run", "../waozi/habits/tests/breeze-audit.ts"],

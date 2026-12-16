@@ -18,7 +18,6 @@
   },
   "dependencies": {
     "waozi/entity": "latest",
-    "waozi/lumi": "latest",
     "ziran/app": "latest",
     "ziran/bytes": "latest",
     "ziran/charts": "latest",

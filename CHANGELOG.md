@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Use Ziran’s shared app-link protocol for provider registration, wire messages and session edits, preserving installed v1 compatibility.
+
 - Keep Appearance open when you tap it in Profile.
 - Open inactive habits from the Archive icon beside the Shop on the main screen.
 

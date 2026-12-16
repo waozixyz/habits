@@ -6,8 +6,13 @@ import type {
   HabitRecord,
   LinkView
 } from "../data/records";
-import { diary, withoutRounds, sunSalutation, roundSeconds } from "./rules";
+import { diary, withoutRounds, sunSalutation } from "./rules";
 import { containsTarget, hasLinkedTargets, targetFor } from "./targets";
+import {
+  canEditSession as sdkCanEditSession,
+  sessionChange as sdkSessionChange
+} from "ziran/app/links";
+import { copyObject } from "ziran/json/json";
 import { durationText } from "ziran/time/duration";
 import { clockText, localMinute } from "ziran/time/time";
 import { filled } from "ziran/text/format";
@@ -38,13 +43,20 @@ export function viewOf(target: LinkTarget): LinkView {
         : "rounds";
 }
 
-export function canEditSession(links: Links, row: LinkDay, round: boolean): boolean {
-  const target = targetFor(links, row);
-  if (target === undefined || target.editable === false) {
-    return false;
+// Only Habits interprets historical activity masks. The SDK receives explicit
+// presentation metadata, including for providers predating the view field.
+function sessionLinks(links: Links): Links {
+  const targets: LinkTarget[] = [];
+  for (let i = 0; i < links.targets.length; i++) {
+    const target = copyObject(links.targets[i]) as LinkTarget;
+    target.view = viewOf(target);
+    targets.push(target);
   }
-  const view = viewOf(target);
-  return round ? view === "rounds" : view !== "open";
+  return { revision: links.revision, targets, days: links.days };
+}
+
+export function canEditSession(links: Links, row: LinkDay, round: boolean): boolean {
+  return sdkCanEditSession(sessionLinks(links), row, round);
 }
 
 export function linkedCount(links: Links, habit: HabitRecord, date: number): number {
@@ -187,39 +199,5 @@ export function sessionChange(
   text: string,
   id: string
 ): LinkEdit | undefined {
-  if (
-    value.rounds.length > 256 ||
-    !canEditSession(links, value, action !== "delete-session") ||
-    (action !== "delete-session" &&
-      (round < 0 || round >= value.rounds.length || Math.floor(round) !== round))
-  ) {
-    return undefined;
-  }
-  if (
-    action !== "delete-session" &&
-    action !== "delete-round" &&
-    action !== "save-round"
-  ) {
-    return undefined;
-  }
-  const seconds = roundSeconds(text);
-  if (action === "save-round" && seconds !== seconds) {
-    return undefined;
-  }
-  const rounds: number[] = [];
-  for (let i = 0; i < value.rounds.length; i++) {
-    if (i !== round || action !== "delete-round") {
-      rounds.push(i === round && action === "save-round" ? seconds : value.rounds[i]);
-    }
-  }
-  return {
-    base: links.revision,
-    id,
-    session_id: value.id,
-    source: value.source,
-    app: value.app,
-    rounds,
-    deleted:
-      action === "delete-session" || (action === "delete-round" && rounds.length === 0)
-  };
+  return sdkSessionChange(sessionLinks(links), value, round, action, text, id);
 }

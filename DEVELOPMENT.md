@@ -532,11 +532,27 @@ The native embedding check used one Entity account authenticated to two Mesh
 nodes. Each node received only its own encrypted edit. Switching nodes cleared
 the previous draft and prevented a write from its old view.
 
-Link encoders return `undefined` for malformed requests. Endpoint and installed
-app adapters report `invalid` without contacting the provider. Valid v1 request
-bytes retain their original field order and bounds, including signed 32-bit
-rounds and opening a Diary day without an entry ID. App-qualified links also
-support generic providers with source zero.
+The neutral inter-app link ABI is owned by `ziran/app/links`, not Habits.
+Providers import that SDK module directly. Habits' `links/contracts`,
+`providers`, `wire`, `service`, `installed` and `transport` preserve their existing internal
+export names as thin adapters. Session presentation, target selection and legacy
+activity masks remain Habits policy; session edit validation delegates to the SDK
+after Habits resolves legacy masks to an explicit view.
+
+The installed compatibility names remain `xyz.waozi.habits.links` version 1 and
+`habits.v1.links.describe`, `.read`, `.edit`, `.edit-result`, `.open`. Link encoders
+return `undefined` for malformed requests; adapters report `invalid` before
+contacting a provider. Valid v1 bytes retain field order and bounds, including
+signed 32-bit rounds and opening a historical Diary day without an entry ID.
+Generic providers use source zero and their own app ID; the historical Practice=1
+and Diary=2 mapping exists only in the Habits adapter for persisted records.
+It does not restrict discovery to those apps.
+
+Run the focused SDK consumer/compatibility test from the Ziran checkout:
+
+```sh
+./ziran run ../waozi/habits/tests/links-protocol.ts
+```
 
 `host/` separates provider contracts, wire codecs, endpoint calls, coin events,
 account/sync state, lifecycle requests and view reset. Changing owners replaces the records and link
