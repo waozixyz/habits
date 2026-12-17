@@ -20,6 +20,8 @@ let previousRows: HabitRecord[] | undefined;
 let previousFocus = "";
 let previousDrag = "";
 let previousIndices: number[] = [];
+let previousFirst = 0;
+let previousEnd = 0;
 
 function rows() {
   if (owner !== recordOwner.value) {
@@ -54,6 +56,19 @@ export function activeHabits(): HabitRecord[] {
 export const activeRowHeight = 60;
 let renderedWindow: RowWindow | undefined;
 
+// Keep a screen of rows on each side so a fast pan never reveals rows that
+// the next update has not rendered yet.
+function screenWindow(count: number, top: number): RowWindow {
+  const height = viewport().height;
+  return rowWindow(
+    count,
+    activeRowHeight,
+    top,
+    height,
+    Math.max(2, Math.ceil(height / activeRowHeight))
+  );
+}
+
 // A touch pan can reuse the current tree until it needs a new virtual row.
 // The scroll service moves measured bounds immediately on the native host.
 export function panRows(
@@ -71,16 +86,7 @@ export function panRows(
         // Use the overscan of the actual rendered window across successive moves.
         // A new render invalidates this snapshot when it asks for retained rows.
         const count = activeHabits().length;
-        const height = viewport().height;
-        const rendered =
-          renderedWindow ??
-          rowWindow(
-            count,
-            activeRowHeight,
-            before.y,
-            height,
-            Math.max(2, Math.ceil(height / activeRowHeight))
-          );
+        const rendered = renderedWindow ?? screenWindow(count, before.y);
         renderedWindow = rendered;
         const top = list.y - after.y;
         if (
@@ -112,22 +118,38 @@ export function retainedRows(paused: boolean, dragging: string): number[] {
   }
   const all = paused ? inactiveHabits() : activeHabits();
   const focused = retained.value;
-  if (focused === "" && dragging === "") {
+  let first = 0;
+  let end = 0;
+  if (!paused) {
+    const box = bounds("habit-active-rows");
+    const band = screenWindow(all.length, box === undefined ? 0 : box.y);
+    first = band.first;
+    end = band.end;
+  }
+  if (focused === "" && dragging === "" && first === end) {
     previousRows = undefined;
     return [];
   }
-  if (previousRows === all && previousFocus === focused && previousDrag === dragging) {
+  if (
+    previousRows === all &&
+    previousFocus === focused &&
+    previousDrag === dragging &&
+    previousFirst === first &&
+    previousEnd === end
+  ) {
     return previousIndices;
   }
   const keep: number[] = [];
   for (let i = 0; i < all.length; i++) {
-    if (all[i].id === focused || all[i].id === dragging) {
+    if ((i >= first && i < end) || all[i].id === focused || all[i].id === dragging) {
       keep.push(i);
     }
   }
   previousRows = all;
   previousFocus = focused;
   previousDrag = dragging;
+  previousFirst = first;
+  previousEnd = end;
   previousIndices = keep;
   return keep;
 }
