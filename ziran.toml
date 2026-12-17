@@ -12,7 +12,7 @@ xyz.waozi.habits.records = 1
 "alarms" = "ziran/host/alarms/service.json"
 
 [dependencies]
-"waozi/printing" = "4ba19fa09989682e5158dabbe8d595e9ee90823d"
+"waozi/printing" = "246c6882acbb2f556b4fdd4d6032acfaa161b919"
 "ziran/print" = "68bd2f551edc698ba1befce34b464012c8eb984b"
 "waozi/entity" = "464c1e2b6f7b5af80b0e351d0e57c937efa2b5f7"
 "ziran/app" = "e28b9736e3771ae6f277fb12f45cda7dcf38b074"
