@@ -12,9 +12,8 @@ xyz.waozi.habits.records = 1
 "alarms" = "ziran/host/alarms/service.json"
 
 [dependencies]
-"waozi/printing" = "be75e77dffb5ffdc024b8f725ad5aae48bf7c1a8"
-"ziran/print" = "94234aaab0bcdf265936fc2b434ef437c00fc031"
-"ziran/process" = "333f5d3eb04f2ab828c2c5f465bb9e925bbadf76"
+"waozi/printing" = "4ba19fa09989682e5158dabbe8d595e9ee90823d"
+"ziran/print" = "68bd2f551edc698ba1befce34b464012c8eb984b"
 "waozi/entity" = "464c1e2b6f7b5af80b0e351d0e57c937efa2b5f7"
 "ziran/app" = "e28b9736e3771ae6f277fb12f45cda7dcf38b074"
 "ziran/argon2id" = "005aa8b7d57b9d0c572d4557ee3144875724e9a8"
@@ -32,7 +31,7 @@ xyz.waozi.habits.records = 1
 "ziran/json" = "5bc4e9fa72192e856b294677035b1f18ed32f784"
 "ziran/mesh" = "c811a57528918b8c7a87e5541c22238a7b747bf5"
 "ziran/mldsa44" = "08f747aa29ecf299213f07e389753ffa7cbf3ae4"
-"ziran/mui" = "6f0ff8df55cf6afda24ba7e09c1168263df037f3"
+"ziran/mui" = "1f0f1f8b125427a42544fd3a30cb06f19be12827"
 "ziran/namespace" = "6325b6b6da519c18f081cffa67f872b34a6ea9a9"
 "ziran/oqs" = "5ecee1f31a1e5de1c35d7e2309d0a26e18782163"
 "ziran/qr" = "7f7721aab1512b64267cc935953b0d24e5bdc2c9"
@@ -45,7 +44,7 @@ xyz.waozi.habits.records = 1
 "ziran/storage" = "568f5f1973c848c3b9ccaeee3a256b6501b459b7"
 "ziran/sync" = "d56aab0dcebe10ef8ef5bc0baf572572f58d48bb"
 "ziran/text" = "a1cb6e02531823ff030290934c80c97f9be887eb"
-"ziran/theme" = "c1e93f2a9635f992a687eeb7375dd547992e4c0b"
+"ziran/theme" = "520020ba8f6ed227e777cee9e09abd7de7b193b8"
 "ziran/time" = "d921beb02bdbb6c57f8092a7e1be1ee8b2b041c9"
 "ziran/ui" = "80456bd58075e0f016cad320c7747f944b1501b0"
 "ziran/zip" = "e4344afce30285ba14f9c93067fe4cb1d6ce9cab"
@@ -53,7 +52,6 @@ xyz.waozi.habits.records = 1
 [sources]
 "waozi/printing" = "../printing"
 "ziran/print" = "../../ziran/modules/print"
-"ziran/process" = "../../ziran/modules/process"
 "waozi/entity" = "../entity"
 "ziran/app" = "../../ziran/modules/app"
 "ziran/argon2id" = "../../ziran/modules/argon2id"

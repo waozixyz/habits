@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Use the portable shared booklet output and paper-stock confirmation flow.
 - Add shared Printing for paper diary and habit checkboxes, using all active habits
   from the current readable account and closing previews when that scope changes.
 - Show first-login sync progress in a dismissible dialog and keep later background syncs out of the habit list.
