@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Keep a screen of habits rendered on each side while dragging the list, so
+  rows are already there when they scroll into view.
 - Keep accepted editor input local to the native field when validation does not change; preserve Unicode limits, validation errors and save-before-blur behavior.
 - Use the configure icon for per-app print settings.
 

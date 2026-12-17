@@ -71,9 +71,16 @@ export function panRows(
         // Use the overscan of the actual rendered window across successive moves.
         // A new render invalidates this snapshot when it asks for retained rows.
         const count = activeHabits().length;
+        const height = viewport().height;
         const rendered =
           renderedWindow ??
-          rowWindow(count, activeRowHeight, before.y, viewport().height, 2);
+          rowWindow(
+            count,
+            activeRowHeight,
+            before.y,
+            height,
+            Math.max(2, Math.ceil(height / activeRowHeight))
+          );
         renderedWindow = rendered;
         const top = list.y - after.y;
         if (
