@@ -39,6 +39,7 @@ import { Shop } from "./screens/shop";
 import { PurchaseStatistics } from "./screens/purchase-statistics";
 import { Statistics } from "./screens/statistics";
 import { Profile } from "./screens/profile";
+import { InitialSync } from "./components/initial-sync";
 import { StatusNotice } from "./components/status-notice";
 import { refreshNotifications } from "./notifications";
 import { back } from "./navigation/actions";
@@ -160,6 +161,7 @@ export function App(props: { frame?: (time: number) => boolean; children?: unkno
       {state.dialog.value === "count" && findHabit(state.openId.value) ? (
         <CountDialog />
       ) : undefined}
+      <InitialSync />
       <StatusNotice />
       {props.children}
     </main>

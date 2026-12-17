@@ -14,6 +14,11 @@ for key in ("DISPLAY", "WAYLAND_DISPLAY", "XAUTHORITY", "DBUS_SESSION_BUS_ADDRES
     env.pop(key, None)
 
 subprocess.run(
+    ["./ziran", "run", "../waozi/habits/tests/initial-sync.ts"],
+    cwd=root, env=env, check=True, timeout=180,
+)
+
+subprocess.run(
     ["./ziran", "run", "../waozi/habits/tests/links-protocol.ts"],
     cwd=root, env=env, check=True, timeout=180,
 )

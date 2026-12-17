@@ -1,5 +1,4 @@
-import { LinearProgress } from "ziran/mui/linear-progress";
-import { hosted, sync, syncState, syncStatus } from "../host/client";
+import { syncState, syncStatus } from "../host/client";
 import type { DayRecord, HabitRecord, Links, Records } from "../data/records";
 import { model } from "../data/client";
 import { dayEdit } from "../data/merge";
@@ -178,25 +177,6 @@ function tableContent() {
   );
 }
 
-function SyncProgress() {
-  const label = () => t(state.locale.value, "syncing");
-  return (
-    <div className="habit-sync" when={hosted.value && (syncState.value.pending || syncStatus.value === "failed")}>
-      {syncStatus.value === "failed" ? (
-        <button className="mui-text" onClick={() => { sync(1); }}>
-          {t(state.locale.value, "sync_unavailable")} ↻
-        </button>
-      ) : syncState.value.progress === undefined ? (
-        <div><p role="status">{label()}</p>
-        <LinearProgress id="habit-sync-start" label={label} /></div>
-      ) : (
-        <div><p role="status">{label()} {syncState.value.progress}%</p>
-        <LinearProgress id="habit-sync-download" label={label} max={100} value={() => syncState.value.progress ?? 0} /></div>
-      )}
-    </div>
-  );
-}
-
 export function Overview() {
   return (
     <section
@@ -216,7 +196,6 @@ export function Overview() {
         />
         {tableContent()}
       </div>
-      <SyncProgress />
     </section>
   );
 }

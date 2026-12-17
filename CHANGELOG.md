@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Add shared Printing for paper diary and habit checkboxes, using all active habits
+  from the current readable account and closing previews when that scope changes.
+- Show first-login sync progress in a dismissible dialog and keep later background syncs out of the habit list.
+
 - Present the app in a concise product-first README and link to developer documentation.
 
 - Use Ziran’s shared app-link protocol for provider registration, wire messages and session edits, preserving installed v1 compatibility.

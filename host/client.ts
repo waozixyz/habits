@@ -1,3 +1,4 @@
+import { createInitialSync } from "./initial-sync";
 import { signal } from "ziran";
 import {
   checkedStore,
@@ -32,6 +33,13 @@ export const account = signal<HostAccount>({ id: "", name: "" }),
   entityStatus = signal<Status>("unavailable");
 export const syncState = signal<SyncState>({ pending: false, revision: "" }),
   syncStatus = signal<Status>("unavailable");
+const firstSync = createInitialSync();
+export const initialSync = signal(false);
+export function dismissInitialSync() {
+  firstSync.dismiss();
+  initialSync.value = false;
+}
+
 export const hosted = signal(false),
   hostPicture = signal<PictureChoice | undefined>(undefined),
   profileProblem = signal("");
@@ -139,10 +147,18 @@ export function sync(operation: number): Status {
   }
   syncState.value = next;
   syncStatus.value = status;
+  initialSync.value = firstSync.update(
+    accountStatus.value === "ok"
+      ? JSON.stringify([account.value.id, account.value.node ?? ""])
+      : "",
+    status,
+    next.pending
+  );
   return status;
 }
 
 function resetScopedStatus() {
+  initialSync.value = false;
   hostPicture.value = undefined;
   profileProblem.value = "";
   entityStatus.value = "unavailable";
@@ -192,6 +208,7 @@ function bindScope(value: HabitsHost, generation: number, identity: string): Sta
 }
 
 export function setHost(value: HabitsHost): Status {
+  firstSync.reset();
   host = value;
   hosted.value = true;
   hostOwner++;
