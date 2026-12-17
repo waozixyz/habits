@@ -11,6 +11,8 @@ import "ziran/mui/accordion.css";
 import "ziran/mui/platform.css";
 import "./app.css";
 import type { Element } from "ziran";
+import { PrintPanel } from "waozi/printing/embedded";
+import type { PrintSession } from "waozi/printing/embedded";
 import { profileTheme } from "waozi/entity/profile";
 
 export const appearance = profileTheme();
@@ -91,13 +93,18 @@ function profileView() {
   return profile;
 }
 
-export function App(props: { frame?: (time: number) => boolean; children?: unknown }) {
+export function App(props: {
+  frame?: (time: number) => boolean;
+  children?: unknown;
+  printing?: PrintSession;
+}) {
   return (
     <main
       className={appearance.className() + " habits"}
       onFrame={(time) => {
         const themeChanged = appearance.frame(time);
         const dataChanged = props.frame !== undefined && props.frame(time);
+        const printChanged = props.printing?.frame() ?? false;
         const initialized = initialize();
         const selectionChanged = refreshSelection();
         const system = appearance.result.value;
@@ -119,6 +126,7 @@ export function App(props: { frame?: (time: number) => boolean; children?: unkno
           shortcutsChanged ||
           themeChanged ||
           dataChanged ||
+          printChanged ||
           initialized ||
           selectionChanged ||
           timeChanged ||
@@ -137,7 +145,9 @@ export function App(props: { frame?: (time: number) => boolean; children?: unkno
       dir={languageDirections[state.locale.value]}
       onKeyDown={(event) => (event.key === "Escape" ? back() : false)}
     >
-      {state.screen.value === "overview" ? <Overview /> : undefined}
+      {state.screen.value === "overview" ? (
+        <Overview printing={props.printing} />
+      ) : undefined}
       {state.screen.value === "archive" ? <Archive /> : undefined}
       {state.screen.value === "habit" && findHabit(state.openId.value) ? (
         <HabitDetails />
@@ -163,6 +173,7 @@ export function App(props: { frame?: (time: number) => boolean; children?: unkno
       ) : undefined}
       <InitialSync />
       <StatusNotice />
+      {props.printing ? <PrintPanel session={props.printing} /> : undefined}
       {props.children}
     </main>
   );

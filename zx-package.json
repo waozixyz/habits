@@ -17,6 +17,7 @@
     }
   },
   "dependencies": {
+    "waozi/printing": "latest",
     "waozi/entity": "latest",
     "ziran/app": "latest",
     "ziran/bytes": "latest",

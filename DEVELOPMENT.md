@@ -82,6 +82,15 @@ currently expose the same 109 complete catalogs. The 194-language inventory
 remains incomplete: 85 catalogs await translation. Shared modules such as
 `i18n` and `records` are Ziran packages declared in `ziran.toml`.
 
+`printing.ts` connects the standalone and embedded views to `waozi/printing`.
+`printableHabits(session)` exports the current readable session's active habits
+for future paper diary templates. Archived and deleted habits are excluded;
+today's schedule and completion do not limit future templates. The print snapshot
+closes when the record scope changes and never opens another account store.
+Build `tests/printing.tsx` with `ziran build --target native`, then run
+`python3 tools/check-printing.py /path/to/printing-check` to check the active-habit projection,
+scope lifecycle and saved manual-task isolation with temporary preference storage.
+
 ## Portable builds
 
 From the Ziran checkout, build the standalone application or the library for

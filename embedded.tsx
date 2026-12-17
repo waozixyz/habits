@@ -31,6 +31,8 @@ import { inactiveCount } from "./list/presentation";
 import { ArchiveIcon } from "./components/archive-icon";
 import { reminderFrame } from "./reminder/reminders";
 import { t } from "./locale";
+import { activeHabitPrintLists, createHabitPrinting } from "./printing";
+import type { PrintSession } from "waozi/printing/embedded";
 
 export { habitArchiveDropVisible } from "./list/reorder";
 export { offerPracticeHabit } from "./habit/practice";
@@ -53,6 +55,7 @@ export interface HabitsArchiveAction {
 }
 
 export interface HabitsTabSession {
+  printing?: PrintSession;
   /** Keep polling while the host Profile displays the Archive action too. */
   frame: (time: number) => boolean;
   archive: HabitsArchiveAction;
@@ -67,6 +70,17 @@ export function todayChoices(session: HabitsTabSession): string[] | undefined {
   return habits()
     .filter((item) => !item.deactivated && !item.deleted_at && hasDay(item, 0))
     .map((item) => item.name);
+}
+
+/** Paper templates use all active habits from this session's readable account. */
+export function printableHabits(session: HabitsTabSession) {
+  if (
+    !session.archive.scope() ||
+    readStatus.value !== "ok" ||
+    writeStatus.value === "pending"
+  )
+    return undefined;
+  return activeHabitPrintLists();
 }
 
 export interface TodayHabit {
@@ -185,6 +199,7 @@ export function createHabitsModule(
   const provider = createModuleProvider(selected, options);
   const session = createTabSession(provider, provider.scope, true);
   return {
+    printing: session.printing,
     frame: (time) => {
       const changed = session.frame(time);
       if (ownsHost(provider.host)) {
@@ -234,9 +249,18 @@ function createTabSession(
     if (!identity) {
       return undefined;
     }
-    return { owner: current.owner, node: current.node, localUser: current.localUser };
+    return {
+      owner: current.owner,
+      node: current.node,
+      localUser: current.localUser
+    };
   }
+  const printing = createHabitPrinting(() => {
+    const selected = scope();
+    return selected === undefined ? undefined : JSON.stringify(selected);
+  });
   return {
+    printing,
     archive: {
       scope,
       label: (localeCode) => {
@@ -300,6 +324,7 @@ function createTabSession(
 export function App(props: { session?: HabitsTabSession; locale?: () => string } = {}) {
   return (
     <HabitsView
+      printing={props.session?.printing}
       frame={(time) => {
         const changed = props.session !== undefined && props.session.frame(time);
         const locale = props.locale === undefined ? undefined : props.locale();

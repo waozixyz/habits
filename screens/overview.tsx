@@ -32,6 +32,8 @@ import { ArchiveIcon } from "../components/archive-icon";
 import { closeArchive } from "../navigation/overview";
 import { openHistory } from "../history/state";
 
+import type { PrintSession } from "waozi/printing/embedded";
+
 interface RowInputs {
   habit: HabitRecord;
   model: Records;
@@ -177,13 +179,13 @@ function tableContent() {
   );
 }
 
-export function Overview() {
+export function Overview(props: { printing?: PrintSession } = {}) {
   return (
     <section
       className="habits-overview"
       when={state.screen.value === "overview" && beginTableRender()}
     >
-      <Summary />
+      <Summary printing={props.printing} />
       <div className="table-heading-measurements" aria-hidden={true}>
         {dayHeadingMeasurements}
       </div>
