@@ -56,8 +56,6 @@ export function activeHabits(): HabitRecord[] {
 export const activeRowHeight = 60;
 let renderedWindow: RowWindow | undefined;
 
-// Keep a screen of rows on each side so a fast pan never reveals rows that
-// the next update has not rendered yet.
 function screenWindow(count: number, top: number): RowWindow {
   const height = viewport().height;
   return rowWindow(
