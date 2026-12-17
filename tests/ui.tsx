@@ -37,6 +37,7 @@ let phase = 0;
 let headingTop = 0;
 let listTop = 0;
 let listHeight = 0;
+let scrollStep = 0;
 
 function verify(): boolean {
   if (phase === 0) {
@@ -64,9 +65,11 @@ function verify(): boolean {
     return true;
   }
   if (phase === 1) {
-    const row = bounds("habit-row-fixture-10");
+    const top = bounds("habit-active-rows")!.y;
+    const first = Math.floor((listTop - top) / 60);
+    const row = bounds(`habit-row-fixture-${first}`);
     check(
-      row !== undefined && row.y >= listTop && row.y < listTop + 100,
+      row !== undefined && row.y <= listTop && row.y + row.height > listTop,
       "visible row window follows the list offset"
     );
     check(
@@ -78,6 +81,15 @@ function verify(): boolean {
       "weekday headings stay fixed"
     );
     check(bounds("habit-drop-list")!.height === listHeight, "scroll keeps list bounds");
+    if (scrollStep < 48) {
+      const delta = scrollStep++ < 24 ? 24 : -24;
+      check(scrollBy(delta, "habit-drop-list"), "consecutive scroll accepted");
+      check(
+        bounds("habit-active-rows")!.y === top - delta,
+        "consecutive scroll keeps immediate geometry"
+      );
+      return true;
+    }
     model.value = records(2);
     phase++;
     return true;

@@ -145,15 +145,19 @@ export function setHabitText(field: "name" | "description", value: string) {
   const draft = editor.draft.value;
   const previous = draft[field];
   const next = editText(previous, value, field === "name" ? 39 : 255);
-  if (next === previous) {
-    return;
-  }
   draft[field] = next;
   if (
+    next !== previous &&
     field === "name" &&
     (editor.error.value === "name_required" || editor.error.value === "name_duplicate")
   ) {
     editor.error.value = "";
+    return;
+  }
+  // The native field already paints accepted text. Rebuild for validation or
+  // a rejected edit so the visible error and restored value stay correct.
+  if (next === value) {
+    return { nativeTextOnly: true };
   }
 }
 

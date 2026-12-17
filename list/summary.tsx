@@ -37,7 +37,9 @@ export function Summary(props: { printing?: PrintSession } = {}) {
       <div className="summary-heading" when={!hosted.value}>
         <h1>{t(state.locale.value, "tab_habits")}</h1>
         <div className="sp" />
-        {props.printing ? <PrintButton session={props.printing} /> : undefined}
+        {props.printing ? (
+          <PrintButton session={props.printing} configure />
+        ) : undefined}
         <ProfileButton />
       </div>
       <div className="summary-actions">
@@ -57,7 +59,7 @@ export function Summary(props: { printing?: PrintSession } = {}) {
         </div>
         <div className="sp" />
         {hosted.value && props.printing ? (
-          <PrintButton session={props.printing} />
+          <PrintButton session={props.printing} configure />
         ) : undefined}
         <button
           id="open-shop"
