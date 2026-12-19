@@ -38,51 +38,54 @@ export function Summary() {
         <ProfileButton />
       </div>
       <div className="summary-actions">
-        <AddMenu />
-        <div className="summary-progress">
-          <p id="habit-progress" className="summary-count">
-            {progressLabel()}
-          </p>
-          <div
-            className="progress-track"
-            role="progressbar"
-            aria-labelledby="habit-progress"
-            aria-valuenow={progressPercent()}
-          >
-            <div className="progress-fill" style={`width:${progressPercent()}%`} />
+        <div className="summary-status">
+          <AddMenu />
+          <div className="summary-progress">
+            <p id="habit-progress" className="summary-count">
+              {progressLabel()}
+            </p>
+            <div
+              className="progress-track"
+              role="progressbar"
+              aria-labelledby="habit-progress"
+              aria-valuenow={progressPercent()}
+            >
+              <div className="progress-fill" style={`width:${progressPercent()}%`} />
+            </div>
           </div>
         </div>
-        <div className="sp" />
-        <button
-          id="open-shop"
-          className="mui-tonal summary-shop"
-          aria-label={
-            t(state.locale.value, "shop_button") + ", " + String(balance() / 2)
-          }
-          title={t(state.locale.value, "shop_button")}
-          onClick={openShop}
-        >
-          <ShopBagIcon />
-          <CoinAmount amount={() => balance() / 2} size={12} />
-        </button>
-        <button
-          id="open-archive"
-          className="icon-button"
-          aria-label={filled(
-            t(state.locale.value, "inactive_section"),
-            inactiveCount()
-          )}
-          title={filled(t(state.locale.value, "inactive_section"), inactiveCount())}
-          onClick={openArchive}
-        >
-          <ArchiveIcon />
-        </button>
-        <IconButton
-          id="all-statistics"
-          icon={106}
-          label={() => t(state.locale.value, "statistics_title")}
-          onClick={() => openStatistics("")}
-        />
+        <div className="summary-tools">
+          <button
+            id="open-shop"
+            className="mui-tonal summary-shop"
+            aria-label={
+              t(state.locale.value, "shop_button") + ", " + String(balance() / 2)
+            }
+            title={t(state.locale.value, "shop_button")}
+            onClick={openShop}
+          >
+            <ShopBagIcon />
+            <CoinAmount amount={() => balance() / 2} size={12} />
+          </button>
+          <button
+            id="open-archive"
+            className="icon-button"
+            aria-label={filled(
+              t(state.locale.value, "inactive_section"),
+              inactiveCount()
+            )}
+            title={filled(t(state.locale.value, "inactive_section"), inactiveCount())}
+            onClick={openArchive}
+          >
+            <ArchiveIcon />
+          </button>
+          <IconButton
+            id="all-statistics"
+            icon={106}
+            label={() => t(state.locale.value, "statistics_title")}
+            onClick={() => openStatistics("")}
+          />
+        </div>
       </div>
     </header>
   );

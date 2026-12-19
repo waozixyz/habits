@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Keep the full progress label readable in narrow previews by moving Shop, Archive and Statistics below it.
 - Remove embedded printing and the dependency on Waozi Printing.
 - Keep a screen of habits rendered on each side while dragging the list, so
   rows are already there when they scroll into view.
