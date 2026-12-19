@@ -36,7 +36,7 @@ export function refreshLinks(): Status {
     // Snapshot before validating: normalization must not mutate host-owned data.
     const copy = JSON.parse(JSON.stringify(result.data)) as unknown;
     if (validLinks(copy)) {
-      next = copy;
+      next = copy as Links;
     } else {
       status = "failed";
     }
