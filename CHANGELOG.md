@@ -2,15 +2,11 @@
 
 ## [Unreleased]
 
-- Pin Printing with Android-safe date parsing.
+- Remove embedded printing and the dependency on Waozi Printing.
 - Keep a screen of habits rendered on each side while dragging the list, so
   rows are already there when they scroll into view.
 - Keep accepted editor input local to the native field when validation does not change; preserve Unicode limits, validation errors and save-before-blur behavior.
-- Use the configure icon for per-app print settings.
 
-- Use the portable shared booklet output and paper-stock confirmation flow.
-- Add shared Printing for paper diary and habit checkboxes, using all active habits
-  from the current readable account and closing previews when that scope changes.
 - Show first-login sync progress in a dismissible dialog and keep later background syncs out of the habit list.
 
 - Present the app in a concise product-first README and link to developer documentation.

@@ -11,8 +11,6 @@ import "ziran/mui/accordion.css";
 import "ziran/mui/platform.css";
 import "./app.css";
 import type { Element } from "ziran";
-import { PrintPanel } from "waozi/printing/embedded";
-import type { PrintSession } from "waozi/printing/embedded";
 import { profileTheme } from "waozi/entity/profile";
 
 export const appearance = profileTheme();
@@ -96,7 +94,6 @@ function profileView() {
 export function App(props: {
   frame?: (time: number) => boolean;
   children?: unknown;
-  printing?: PrintSession;
 }) {
   return (
     <main
@@ -104,7 +101,6 @@ export function App(props: {
       onFrame={(time) => {
         const themeChanged = appearance.frame(time);
         const dataChanged = props.frame !== undefined && props.frame(time);
-        const printChanged = props.printing?.frame() ?? false;
         const initialized = initialize();
         const selectionChanged = refreshSelection();
         const system = appearance.result.value;
@@ -126,7 +122,6 @@ export function App(props: {
           shortcutsChanged ||
           themeChanged ||
           dataChanged ||
-          printChanged ||
           initialized ||
           selectionChanged ||
           timeChanged ||
@@ -146,7 +141,7 @@ export function App(props: {
       onKeyDown={(event) => (event.key === "Escape" ? back() : false)}
     >
       {state.screen.value === "overview" ? (
-        <Overview printing={props.printing} />
+        <Overview />
       ) : undefined}
       {state.screen.value === "archive" ? <Archive /> : undefined}
       {state.screen.value === "habit" && findHabit(state.openId.value) ? (
@@ -173,7 +168,6 @@ export function App(props: {
       ) : undefined}
       <InitialSync />
       <StatusNotice />
-      {props.printing ? <PrintPanel session={props.printing} /> : undefined}
       {props.children}
     </main>
   );

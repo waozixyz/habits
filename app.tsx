@@ -3,16 +3,8 @@ import { startStandalone } from "./data/standalone";
 import { restoreView } from "./host/view";
 import { reminderFrame } from "./reminder/reminders";
 import { breezeImportFrame } from "./imports/action";
-import { createHabitPrinting } from "./printing";
-import { accountStatus, accountOwner, profile } from "waozi/entity/profile";
 
 const habits = startStandalone();
-const printing = createHabitPrinting(() => {
-  habits.frame();
-  return accountStatus.value === "ok"
-    ? JSON.stringify([accountOwner.value, profile.value.nodes[profile.value.preferred]])
-    : undefined;
-});
 restoreView();
 
 export function HabitsService(request: string): string {
@@ -26,7 +18,6 @@ export function HabitsServiceFrame(): boolean {
 export function App() {
   return (
     <HabitsView
-      printing={printing}
       frame={() => {
         const changed = habits.frame();
         reminderFrame();

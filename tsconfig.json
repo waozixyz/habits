@@ -4,7 +4,6 @@
     "jsx": "preserve", "strict": true, "noEmit": true, "skipLibCheck": false,
     "lib": ["ES2022"], "types": [],
     "paths": {
-      "waozi/printing/*": ["../printing/*"],
       "ziran/*": ["../../ziran/modules/*"],
       "waozi/entity/inbe-*": ["../entity/profile/inbe-*.ts"],
       "waozi/entity/profile": ["../entity/profile/api.ts"],
