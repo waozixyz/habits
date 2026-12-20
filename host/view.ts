@@ -13,7 +13,7 @@ import {
 import { editor } from "../editor/state";
 import { cancelRound } from "../links/round-state";
 import { previewNameWidth } from "../list/layout";
-import { completionYear, weekOffset } from "../history/state";
+import { weekOffset } from "../history/state";
 import { measurementSelection } from "../statistics/measurement-state";
 import { newHabit } from "../data/defaults";
 import { today } from "ziran/time/time";
@@ -41,7 +41,6 @@ export function restoreView(screen = "overview") {
   cancelRound();
   previewNameWidth.value = 0;
   weekOffset.value = 0;
-  completionYear.value = 0;
   measurementSelection.value = { id: "", index: -1 };
   editor.draft.value = newHabit("", "", 0);
   editor.before.value = "";

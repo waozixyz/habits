@@ -1,4 +1,3 @@
-import { createInitialSync } from "./initial-sync";
 import { signal } from "ziran";
 import {
   checkedStore,
@@ -33,12 +32,6 @@ export const account = signal<HostAccount>({ id: "", name: "" }),
   entityStatus = signal<Status>("unavailable");
 export const syncState = signal<SyncState>({ pending: false, revision: "" }),
   syncStatus = signal<Status>("unavailable");
-const firstSync = createInitialSync();
-export const initialSync = signal(false);
-export function dismissInitialSync() {
-  firstSync.dismiss();
-  initialSync.value = false;
-}
 
 export const hosted = signal(false),
   hostPicture = signal<PictureChoice | undefined>(undefined),
@@ -90,8 +83,14 @@ export function openHostProfile(): boolean {
   return result === "queued";
 }
 
-function refreshAccount(active: HabitsHost, generation: number, owner: number): Status {
-  const result: AccountRead | undefined = active.account ? active.account() : undefined;
+function refreshAccount(
+  active: HabitsHost,
+  generation: number,
+  owner: number
+): Status {
+  const result: AccountRead | undefined = active.account
+    ? active.account()
+    : undefined;
   if (!current(generation, owner)) {
     return "conflict";
   }
@@ -139,26 +138,24 @@ export function sync(operation: number): Status {
     if (validate(result.data, "sync")) {
       const data = result.data!;
       const progress = data.progress;
-      next = { pending: data.pending, revision: data.revision,
-        progress: typeof progress === "number" && progress >= 0 && progress <= 100 ? progress : undefined };
+      next = {
+        pending: data.pending,
+        revision: data.revision,
+        progress:
+          typeof progress === "number" && progress >= 0 && progress <= 100
+            ? progress
+            : undefined
+      };
     } else {
       status = "failed";
     }
   }
   syncState.value = next;
   syncStatus.value = status;
-  initialSync.value = firstSync.update(
-    accountStatus.value === "ok"
-      ? JSON.stringify([account.value.id, account.value.node ?? ""])
-      : "",
-    status,
-    next.pending
-  );
   return status;
 }
 
 function resetScopedStatus() {
-  initialSync.value = false;
   hostPicture.value = undefined;
   profileProblem.value = "";
   entityStatus.value = "unavailable";
@@ -173,20 +170,30 @@ function clearScope(status: Status) {
   setLinkStore({});
 }
 
-function bindScope(value: HabitsHost, generation: number, identity: string): Status {
+function bindScope(
+  value: HabitsHost,
+  generation: number,
+  identity: string
+): Status {
   boundScope = identity;
   resetScopedStatus();
   setLinkStore({});
   const owner = recordOwner.value + 1;
   const status: Status = setRecordStore(
-    checkedStore({ ...value.records, accountScoped: accountStatus.value === "ok" || value.records.accountScoped === true }),
+    checkedStore({
+      ...value.records,
+      accountScoped:
+        accountStatus.value === "ok" || value.records.accountScoped === true
+    }),
     (before, change) => {
       if (!current(generation, owner)) {
         return;
       }
       const events = recordEvents(before, change.records);
       if (events.length) {
-        const delivered: Status = value.entity ? value.entity(events) : "unavailable";
+        const delivered: Status = value.entity
+          ? value.entity(events)
+          : "unavailable";
         if (current(generation, owner)) {
           entityStatus.value = delivered;
         }
@@ -208,7 +215,6 @@ function bindScope(value: HabitsHost, generation: number, identity: string): Sta
 }
 
 export function setHost(value: HabitsHost): Status {
-  firstSync.reset();
   host = value;
   hosted.value = true;
   hostOwner++;

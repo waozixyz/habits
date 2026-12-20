@@ -3,6 +3,7 @@ import { scrollBy } from "ziran/scroll/index";
 import { appearance } from "../app-view";
 import { Overview } from "../screens/overview";
 import { Statistics } from "../screens/statistics";
+import { HabitDetails } from "../screens/habit-details";
 import { statistics } from "../statistics/state";
 import { state } from "../state";
 import { model, readStatus } from "../data/client";
@@ -44,11 +45,23 @@ function verify(): boolean {
     const root = bounds("screen-overview");
     const list = bounds("habit-drop-list");
     const header = bounds("habit-table-header");
-    check(root !== undefined && root.height === viewport().height, "full-height root");
-    check(list !== undefined && header !== undefined, "list and headings exist");
-    check(list!.y + list!.height <= viewport().height, "overflow stays in the screen");
+    check(
+      root !== undefined && root.height === viewport().height,
+      "full-height root"
+    );
+    check(
+      list !== undefined && header !== undefined,
+      "list and headings exist"
+    );
+    check(
+      list!.y + list!.height <= viewport().height,
+      "overflow stays in the screen"
+    );
     check(list!.height > 300, "list uses remaining height");
-    check(bounds("habit-row-fixture-999") === undefined, "distant rows are not built");
+    check(
+      bounds("habit-row-fixture-999") === undefined,
+      "distant rows are not built"
+    );
     headingTop = header!.y;
     listTop = list!.y;
     listHeight = list!.height;
@@ -60,7 +73,10 @@ function verify(): boolean {
       bounds("habit-active-rows")!.y === previousTop - 600,
       "next render receives the pending scroll position immediately"
     );
-    check(bounds("habit-table-header")!.y === headingTop, "scroll moves only contents");
+    check(
+      bounds("habit-table-header")!.y === headingTop,
+      "scroll moves only contents"
+    );
     phase++;
     return true;
   }
@@ -80,7 +96,10 @@ function verify(): boolean {
       bounds("habit-table-header")!.y === headingTop,
       "weekday headings stay fixed"
     );
-    check(bounds("habit-drop-list")!.height === listHeight, "scroll keeps list bounds");
+    check(
+      bounds("habit-drop-list")!.height === listHeight,
+      "scroll keeps list bounds"
+    );
     if (scrollStep < 48) {
       const delta = scrollStep++ < 24 ? 24 : -24;
       check(scrollBy(delta, "habit-drop-list"), "consecutive scroll accepted");
@@ -97,7 +116,10 @@ function verify(): boolean {
   if (phase === 2) {
     const first = bounds("habit-row-fixture-0");
     const second = bounds("habit-row-fixture-1");
-    check(first !== undefined && second !== undefined, "few habits fit normally");
+    check(
+      first !== undefined && second !== undefined,
+      "few habits fit normally"
+    );
     check(
       first!.y >= listTop && second!.y + second!.height <= listTop + listHeight,
       "short lists clamp their previous offset"
@@ -106,7 +128,10 @@ function verify(): boolean {
       bounds("habit-drop-list")!.height === listHeight,
       "short list fills available height"
     );
-    check(statistics().trends.length > 0, "statistics fixture has measurements");
+    check(
+      statistics().trends.length > 0,
+      "statistics fixture has measurements"
+    );
     state.screen.value = "statistics";
     phase++;
     return true;
@@ -116,14 +141,50 @@ function verify(): boolean {
       bounds("statistics-measurements") === undefined,
       "measurement block is absent"
     );
-    check(bounds("statistics-daily") !== undefined, "completion section remains");
+    check(
+      bounds("statistics-daily") !== undefined,
+      "completion section remains"
+    );
     check(bounds("statistics-hours") !== undefined, "hourly activity remains");
     state.openId.value = "fixture-0";
     phase++;
     return true;
   }
   if (phase === 4) {
-    check(bounds("statistics-weekdays") !== undefined, "weekday activity remains");
+    check(
+      bounds("statistics-weekdays") !== undefined,
+      "weekday activity remains"
+    );
+    const fixture = records(1);
+    fixture.days = [
+      { ...emptyDay("fixture-0", 20251231), completed: true },
+      { ...emptyDay("fixture-0", 20260107), completed: true }
+    ];
+    model.value = fixture;
+    state.screen.value = "habit";
+    state.habitTab.value = "history";
+    phase++;
+    return true;
+  }
+  if (phase === 5) {
+    check(bounds("habit-page") !== undefined, "actual habit page renders");
+    const first = bounds("history-dot-20251231");
+    const second = bounds("history-dot-20260101");
+    const last = bounds("history-dot-20260107");
+    check(
+      first !== undefined && second !== undefined && last !== undefined,
+      "cross-year recorded range rendered on narrow page"
+    );
+    check(
+      first!.y === second!.y && first!.x < second!.x,
+      "dates flow chronologically without year reset"
+    );
+    check(
+      bounds("history-dot-20251230") === undefined &&
+        bounds("history-dot-20260108") === undefined &&
+        bounds("completion-year") === undefined,
+      "no leading or trailing date padding"
+    );
     print("PASS Habits layout, row window, fixed headings and Statistics");
     phase++;
   }
@@ -140,6 +201,7 @@ export default (
     >
       {state.screen.value === "overview" ? <Overview /> : undefined}
       {state.screen.value === "statistics" ? <Statistics /> : undefined}
+      {state.screen.value === "habit" ? <HabitDetails /> : undefined}
     </main>
   </window>
 );

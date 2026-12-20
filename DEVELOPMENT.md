@@ -194,8 +194,10 @@ captures the selected owner and preferred node when opening its record store;
 switching scope clears open drafts and restores that scope's preferences.
 Guest records are not copied into an account. Failed account/profile reads stop
 record access rather than selecting guest data. Account creation stores local keys in Entity. With an account selected, Habits
-authenticates to the selected Mesh node, downloads the first complete account
-snapshot, and then synchronizes pending local changes.
+opens that exact owner/node's local records immediately and authenticates to the
+selected Mesh node in the background. The first complete snapshot is downloaded
+before queued local changes are uploaded. Initial sync never opens a progress
+dialog or blocks local editing.
 
 Private browser verification covers account creation, sign-out, recovery and
 record isolation across two real Mesh nodes. After the original browser profile
@@ -249,7 +251,11 @@ from screens. Original calendar fixtures and temporary cross-runtime checks
 cover schedule history, formulas, wire receipts and historical rates; these do
 not establish complete app parity.
 
-`history/` contains the calendar, daily list and their shared day presentation.
+`history/` contains the chronological dots, calendar, daily list and their shared day presentation.
+The habit page's virtualized dots run from the first genuine saved day, entry or
+matching linked-session date through the latest recorded date, excluding future
+activity and empty generated rows. They include every intervening civil date,
+without weekday alignment or year padding. Each dot opens that date's details.
 Month arithmetic and fixed-height list virtualization live in Ziran's `time`
 and `ui` modules. Loading a long history retains the full document height while
 creating only visible day controls. The calendar uses Monday-first weeks,

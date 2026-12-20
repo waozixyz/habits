@@ -2,13 +2,14 @@
 
 ## [Unreleased]
 
+- Keep selected-account local editing available during initial background sync without an automatic progress dialog.
+- Show continuous habit history from the first recorded date through the latest, without year or weekday padding; open the exact date from its dot.
+
 - Keep the full progress label readable in narrow previews by moving Shop, Archive and Statistics below it.
 - Remove embedded printing and the dependency on Waozi Printing.
 - Keep a screen of habits rendered on each side while dragging the list, so
   rows are already there when they scroll into view.
 - Keep accepted editor input local to the native field when validation does not change; preserve Unicode limits, validation errors and save-before-blur behavior.
-
-- Show first-login sync progress in a dismissible dialog and keep later background syncs out of the habit list.
 
 - Present the app in a concise product-first README and link to developer documentation.
 

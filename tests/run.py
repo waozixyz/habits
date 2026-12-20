@@ -14,7 +14,7 @@ for key in ("DISPLAY", "WAYLAND_DISPLAY", "XAUTHORITY", "DBUS_SESSION_BUS_ADDRES
     env.pop(key, None)
 
 subprocess.run(
-    ["./ziran", "run", "../waozi/habits/tests/initial-sync.ts"],
+    ["./ziran", "run", "../waozi/habits/tests/history.ts"],
     cwd=root, env=env, check=True, timeout=180,
 )
 
@@ -24,6 +24,10 @@ subprocess.run(
 )
 
 with tempfile.TemporaryDirectory(prefix="habits-breeze-audit-") as data:
+    subprocess.run(
+        ["./ziran", "run", "../waozi/habits/tests/offline-account.ts"],
+        cwd=root, env=dict(env, XDG_DATA_HOME=data), check=True, timeout=180,
+    )
     subprocess.run(
         ["./ziran", "run", "../waozi/habits/tests/breeze-audit.ts"],
         cwd=root, env=dict(env, XDG_DATA_HOME=data), check=True, timeout=180,

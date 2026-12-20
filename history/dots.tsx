@@ -8,52 +8,36 @@ import { selected } from "../habit/selectors";
 import { links } from "../links/client";
 import { state } from "../state";
 import { t } from "../locale";
-import { completionYear } from "./state";
-import { firstHistoryYear, historyYear, yearCompletions } from "./year";
+import { rememberPosition } from "./state";
+import { openDay } from "../day/navigation";
+import { chronologicalCompletions } from "./chronology";
 
 let previousRecords: Records | undefined;
 let previousLinks: Links | undefined;
 let previousHabit: HabitRecord | undefined;
 let previousDate = 0;
-let previousYear = 0;
 let cached = { first: 0, done: [] as boolean[] };
 const picked = signal({ habitId: "", ordinal: -1 });
-
-function selectedYear(): number {
-  const current = historyYear(today());
-  return completionYear.value === 0 ? current : Math.min(completionYear.value, current);
-}
-
-function changeYear(offset: number) {
-  const year = selectedYear() + offset;
-  if (year >= firstHistoryYear && year <= historyYear(today())) {
-    completionYear.value = year;
-    picked.value = { habitId: "", ordinal: -1 };
-  }
-}
 
 function grid(): { first: number; done: boolean[] } {
   const records = model.value;
   const linked = links.value;
   const habit = selected();
   const date = today();
-  const year = selectedYear();
   if (
     records !== previousRecords ||
     linked !== previousLinks ||
     habit !== previousHabit ||
-    date !== previousDate ||
-    year !== previousYear
+    date !== previousDate
   ) {
     cached =
       habit === undefined
         ? { first: 0, done: [] }
-        : yearCompletions(records, linked, habit, year, date);
+        : chronologicalCompletions(records, linked, habit, date);
     previousRecords = records;
     previousLinks = linked;
     previousHabit = habit;
     previousDate = date;
-    previousYear = year;
   }
   return cached;
 }
@@ -121,8 +105,12 @@ function historyDot(slot: number) {
       onClick={() => {
         picked.value = {
           habitId: state.openId.value,
-          ordinal: activeDot() === ordinal ? -1 : ordinal
+          ordinal
         };
+        rememberPosition();
+        state.activeDate.value = date;
+        state.dayReturn.value = "habit";
+        openDay();
       }}
     />
   );
@@ -132,31 +120,6 @@ export function HistoryDots() {
   return (
     <section className="habit-detail-card detail-chronology">
       <h2>{t(state.locale.value, "stats_daily_completions")}</h2>
-      <div className="month-heading">
-        <button
-          id="previous-completion-year"
-          className="history-arrow"
-          disabled={selectedYear() <= firstHistoryYear}
-          aria-label={`${t(state.locale.value, "back_button")} · ${selectedYear() - 1}`}
-          onClick={() => changeYear(-1)}
-        >
-          ‹
-        </button>
-        <div className="month-title">
-          <h2 id="completion-year" aria-live="polite">
-            {selectedYear()}
-          </h2>
-        </div>
-        <button
-          id="next-completion-year"
-          className="history-arrow"
-          disabled={selectedYear() >= historyYear(today())}
-          aria-label={`${t(state.locale.value, "next_button")} · ${selectedYear() + 1}`}
-          onClick={() => changeYear(1)}
-        >
-          ›
-        </button>
-      </div>
       <p className="detail-history-caption" aria-live="polite">
         {caption()}
       </p>
@@ -164,7 +127,9 @@ export function HistoryDots() {
         id="habit-history-dots"
         count={() => Math.ceil(grid().done.length / rowSize())}
         rowHeight={26}
-        rowKey={(row) => `${state.openId.value}-${selectedYear()}-${rowSize()}-${row}`}
+        rowKey={(row) =>
+          `${state.openId.value}-${grid().first}-${rowSize()}-${row}`
+        }
         render={(row) => (
           <div className="detail-dot-row" height={26}>
             {rowSlots(row).map(historyDot)}
@@ -178,7 +143,10 @@ export function HistoryDots() {
         </div>
         <div
           className="detail-legend-item"
-          when={selectedYear() === historyYear(today())}
+          when={
+            grid().done.length > 0 &&
+            calendarDate(grid().first + grid().done.length - 1) === today()
+          }
         >
           <div className="detail-swatch detail-dot-today" />
           <p>{t(state.locale.value, "today_label")}</p>
