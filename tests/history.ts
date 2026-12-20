@@ -101,6 +101,17 @@ links.days.push({
   local_date: 20260107
 });
 check(grid().done.length === 8, "matching session extends exact bounds");
+links.days.push({ ...links.days[1], id: "future", local_date: 20270101 });
+links.days.push({
+  ...links.days[1],
+  id: "deleted",
+  local_date: 20200101,
+  deleted_at: 1
+});
+check(
+  grid().first === dayOrdinal(20251231) && grid().done.length === 8,
+  "future and tombstoned linked sessions excluded"
+);
 records.days.push({ ...emptyDay(habit.id, 20240228), completed: true });
 const long = grid();
 check(

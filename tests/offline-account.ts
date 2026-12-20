@@ -3,16 +3,12 @@ import { documents } from "ziran/storage/documents";
 import { createAccountStore } from "../data/account";
 import { createStore } from "../data/store";
 import { emptyRecords } from "../data/wire";
-import { newHabit, emptyDay } from "../data/defaults";
-import {
-  commit,
-  model,
-  recordOwner,
-  settleWrites,
-  writeStatus
-} from "../data/client";
+import { newHabit } from "../data/defaults";
+import { model, recordOwner, settleWrites, writeStatus } from "../data/client";
 import { setHost, refreshHost } from "../host/client";
 import { editHabit, editor, hasUnsaved } from "../editor/state";
+import { stepCount } from "../habit/actions";
+import { chronologicalCompletions } from "../history/chronology";
 
 function check(ok: boolean, message: string) {
   if (!ok) throw message;
@@ -22,7 +18,11 @@ const storage = documents("habits-test-offline-account");
 let scope = { owner: "fixture-owner", node: "https://fixture.invalid/one" };
 let store = createAccountStore(storage, scope);
 const seed = emptyRecords("");
-seed.habits.push(newHabit("offline-habit", "Saved locally", 0));
+seed.habits.push({
+  ...newHabit("offline-habit", "Saved locally", 0),
+  counter_enabled: true,
+  counter_target: 0
+});
 const seeded = store.commit({
   base: store.read().records.revision,
   id: "seed",
@@ -73,17 +73,28 @@ check(
   refreshHost() === "ok" && hasUnsaved(),
   "failed pull keeps local editing usable"
 );
-const rows = emptyRecords("");
-rows.days.push({ ...emptyDay("offline-habit", 20260101), completed: true });
-commit(rows, owner);
+// The real counter action records an intentional zero with completed=true.
+stepCount("offline-habit", 20260101, 0);
 for (let i = 0; i < 20000 && writeStatus.value === "pending"; i++)
   settleWrites();
 check(writeStatus.value === "ok", "offline write becomes durable without pull");
 const reopened = createAccountStore(storage, scope);
 check(
   reopened.read().records.days[0].completed &&
+    reopened.read().records.days[0].count === 0 &&
     reopened.uploads(10).writes.length >= 2,
   "reopened selected account retains write and outbox"
+);
+const saved = reopened.read().records;
+const history = chronologicalCompletions(
+  saved,
+  { revision: "", targets: [], days: [] },
+  saved.habits[0],
+  20260320
+);
+check(
+  history.done.length === 1 && history.done[0],
+  "actual durable avoidance-zero action supplies single recorded history dot"
 );
 check(
   createStore(storage).read().records.habits.length === 0,

@@ -44,7 +44,11 @@ export function chronologicalCompletions(
   for (let i = 0; i < links.days.length; i++) {
     const day = links.days[i];
     const target = targetFor(links, day);
-    if (target !== undefined && containsTarget(habit, target)) {
+    if (
+      !day.deleted_at &&
+      target !== undefined &&
+      containsTarget(habit, target)
+    ) {
       include(day.local_date);
       const key = String(day.local_date);
       sessions[key] = (sessions[key] ?? 0) + 1;
