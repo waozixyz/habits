@@ -107,7 +107,7 @@ function historyDot(slot: number) {
           habitId: state.openId.value,
           ordinal
         };
-        rememberPosition();
+        rememberPosition(`history-dot-${date}`);
         state.activeDate.value = date;
         state.dayReturn.value = "habit";
         openDay();

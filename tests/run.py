@@ -73,3 +73,10 @@ finally:
         app.wait(timeout=10)
     display.terminate()
     display.wait(timeout=10)
+
+with tempfile.TemporaryDirectory(prefix="habits-history-interaction-") as artifacts:
+    subprocess.run(
+        ["python3", str(Path(__file__).with_name("history-interaction.py")),
+         "--artifacts", artifacts],
+        cwd=Path(__file__).resolve().parents[1], env=env, check=True, timeout=240,
+    )

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Restore keyboard focus to the selected history date after returning from its details.
+
 - Keep selected-account local editing available during initial background sync without an automatic progress dialog.
 - Show continuous habit history from the first recorded date through the latest, without year or weekday padding; open the exact date from its dot.
 

@@ -63,6 +63,15 @@ Use matching local `entity` and `mesh` sources so account requests and their
 error responses share the same types. The overview uses the linked `scroll`
 and `ui` sources for touch scrolling inside the list. The UI test
 runs the actual screens on a private display with an isolated in-memory fixture.
+It requires Xvfb and xdotool. The history interaction regression uses the
+production `App` with disposable records and actual X-server pointer/keyboard
+input at 392px and 1044px. It checks exact dated entries, Back/Escape navigation,
+and return focus by reopening the same dot with Enter/Space before tabbing to
+the next date. To retain its logs and state receipts outside the checkout, run:
+
+```sh
+python3 tests/history-interaction.py --artifacts /tmp/habits-history-evidence
+```
 
 The Android development script requires `7z` for maximum APK compression.
 The default `-Os` build uses Thumb-2 on ARMv7. Set `ZIRAN_ANDROID_COMPRESSION`
