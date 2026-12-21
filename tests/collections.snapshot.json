@@ -1,0 +1,1 @@
+{"collections":["private.inbe.v1.habits","private.inbe.v1.habit-days","private.inbe.v1.habit-entries","private.inbe.v1.habit-changes","private.inbe.v1.habit-rewards","private.inbe.v1.habit-coins","private.inbe.v1.habit-settings"],"groups":["habits","days","entries","changes","rewards","wallet","settings"],"schemas":["habit","day","entry","change","reward","wallet","setting"]}

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Declare the seven sync collections through Entity’s validated registry, preserving order, with fixed record envelope compatibility vectors. Pin Entity and the Lua-free Host to the verified dependency cohort.
+
 - Restore keyboard focus to the selected history date after returning from its details.
 
 - Keep selected-account local editing available during initial background sync without an automatic progress dialog.

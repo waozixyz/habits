@@ -6,6 +6,8 @@
     "paths": {
       "ziran/*": ["../../ziran/modules/*"],
       "waozi/entity/inbe-*": ["../entity/profile/inbe-*.ts"],
+      "waozi/entity/collections": ["../entity/profile/collections.ts"],
+      "waozi/entity/record": ["../entity/account/encrypted/record.ts"],
       "waozi/entity/profile": ["../entity/profile/api.ts"],
       "waozi/entity/wallet-funding": ["../entity/profile/walt-funding.tsx"]
     }
