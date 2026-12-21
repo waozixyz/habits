@@ -8,13 +8,10 @@ export function EditorActions(props: { submit?: boolean }) {
   return (
     <section
       className="editor-actions"
-      height={editor.error.value ? 92 : 64}
+      height={64}
       when={editor.quick.value === !!props.submit}
     >
       <div className="editor-divider" />
-      <p className="editor-error" role="alert" when={editor.error.value !== ""}>
-        {t(state.locale.value, editor.error.value)}
-      </p>
       <div className="editor-footer" width={editorWidth()}>
         <button
           id="delete-habit"

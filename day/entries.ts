@@ -1,12 +1,6 @@
-import {
-  entry,
-  entryStart,
-  entryEnd,
-  entryError,
-  emptyEntry,
-  resetTimeFields
-} from "./state";
+import { entry, entryStart, entryEnd, emptyEntry, resetTimeFields } from "./state";
 import { spanRole } from "./answers";
+import { enqueueNotification } from "../notifications";
 import {
   model,
   commit,
@@ -33,8 +27,7 @@ import { dayComplete } from "../habit/completion";
 import { clockAnswerMinute } from "../habit/questions";
 
 let draftOwner = -1,
-  draftVersion = 0,
-  submittedDraft = -1;
+  draftVersion = 0;
 let openedMinute = 0,
   originalMinute = 0,
   openedToday = false;
@@ -122,7 +115,6 @@ export function openEntry(id: string) {
     (draft.start_minute || localMinute(draft.started_at)) - 1
   );
   entryEnd.value = draft.ended_at > 0 ? clockText(localMinute(draft.ended_at) - 1) : "";
-  entryError.value = false;
   if (habit.span) {
     for (let i = 0; i < answers.length; i++) {
       const minute = clockAnswerMinute(answers[i].value);
@@ -191,14 +183,9 @@ export function commitEntry(
   return commit(rows, owner, onDurable);
 }
 
-export function entryFailed(): boolean {
-  return (
-    entryError.value ||
-    (draftOwner === recordOwner.value &&
-      submittedDraft === draftVersion &&
-      writeStatus.value !== "ok" &&
-      writeStatus.value !== "pending")
-  );
+function failEntry(): boolean {
+  enqueueNotification("results_write_failed");
+  return false;
 }
 
 function writePending(): boolean {
@@ -230,7 +217,6 @@ function savedEntry(value?: EntryRecord): () => void {
         entryStart.value === start &&
         entryEnd.value === end
       ) {
-        entryError.value = false;
         state.dialog.value = "";
       } else if (value !== undefined) {
         // Keep edits made during the write, but advance their durable base.
@@ -276,22 +262,19 @@ function writeEntry(keepAnswers: boolean): boolean {
     entry.value.local_date !== state.activeDate.value ||
     (state.entryId.value !== "" && currentEntry(state.entryId.value) === undefined)
   ) {
-    entryError.value = true;
-    return false;
+    return failEntry();
   }
   const row = copyObject(entry.value) as EntryRecord;
   const minute = clockMinute(entryStart.value),
     ended = clockMinute(entryEnd.value);
   if (minute < 0 || (habit.span && entryEnd.value !== "" && ended < 0)) {
-    entryError.value = true;
-    return false;
+    return failEntry();
   }
   if (!state.entryId.value || originalMinute !== minute) {
     row.started_at = fromLocalMinute(row.local_date, minute);
   }
   if (row.started_at !== row.started_at) {
-    entryError.value = true;
-    return false;
+    return failEntry();
   }
   if (habit.span) {
     if (ended < 0) {
@@ -302,8 +285,7 @@ function writeEntry(keepAnswers: boolean): boolean {
       row.ended_at = fromLocalMinute(date, ended);
     }
     if (row.ended_at !== row.ended_at) {
-      entryError.value = true;
-      return false;
+      return failEntry();
     }
   } else {
     row.ended_at = row.started_at;
@@ -334,8 +316,6 @@ function writeEntry(keepAnswers: boolean): boolean {
       row.answers.push(answer);
     }
   }
-  submittedDraft = draftVersion;
-  entryError.value = false;
   const result = commitEntry(
     row,
     !state.entryId.value && habit.counter_enabled ? 1 : 0,
@@ -343,7 +323,7 @@ function writeEntry(keepAnswers: boolean): boolean {
     savedEntry(row)
   );
   if (!result && !writePending()) {
-    entryError.value = true;
+    failEntry();
   }
   return result;
 }
@@ -365,11 +345,9 @@ export function removeEntry(): boolean {
   ) {
     return false;
   }
-  submittedDraft = draftVersion;
-  entryError.value = false;
   const result = deleteEntry(state.entryId.value, savedEntry());
   if (!result && !writePending()) {
-    entryError.value = true;
+    failEntry();
   }
   return result;
 }

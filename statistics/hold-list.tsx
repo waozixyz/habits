@@ -101,7 +101,6 @@ export function HoldEditor() {
               aria-invalid={invalid()}
               onInput={(text) => {
                 draft.text = text;
-                draft.error = false;
               }}
               onKeyDown={(event) => {
                 if (event.key === "Enter" && !invalid()) {
@@ -145,9 +144,6 @@ export function HoldEditor() {
             </div>
           </div>
         )}
-        <p className="round-error" role="alert" when={draft.error}>
-          {label("results_write_failed")}
-        </p>
       </div>
     </Dialog>
   );

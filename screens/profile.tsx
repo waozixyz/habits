@@ -1,3 +1,4 @@
+import { Snackbar } from "ziran/mui/snackbar";
 import { ProfileScreen, refreshAccount } from "waozi/entity/profile";
 import { state } from "../state";
 import { hosted, openHostProfile, syncStatus } from "../host/client";
@@ -21,9 +22,12 @@ export function Profile() {
       pictureApp="habits"
       actions={
         <div className="habits-profile-actions">
-          <p role="status" when={syncStatus.value === "failed"}>
-            {t(state.locale.value, "sync_unavailable")}
-          </p>
+          <Snackbar
+            id="habits-sync"
+            open={() => syncStatus.value === "failed"}
+            message={() => t(state.locale.value, "sync_unavailable")}
+            closeLabel={() => t(state.locale.value, "close_button")}
+          />
           <BreezeImportAction />
         </div>
       }

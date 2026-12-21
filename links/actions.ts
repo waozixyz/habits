@@ -1,5 +1,6 @@
 import { focus } from "ziran";
 import { state } from "../state";
+import { enqueueNotification } from "../notifications";
 import { selected } from "../habit/selectors";
 import { newId } from "../data/client";
 import { links, linkOwner, editLink, linkWriteStatus } from "./client";
@@ -29,8 +30,7 @@ export function beginRound(id: string, round: number) {
       base: links.value.revision,
       owner: linkOwner.value,
       habit: state.openId.value,
-      date: state.activeDate.value,
-      error: false
+      date: state.activeDate.value
     };
     focus(roundInput(id, round));
     return;
@@ -74,7 +74,7 @@ export function changeSession(id: string, round: number, action: string): boolea
             return;
           }
           if (result !== "ok") {
-            roundEdit.value.error = true;
+            enqueueNotification("results_write_failed");
             return;
           }
         }

@@ -98,9 +98,6 @@ export function RoundRow(props: { session: () => LinkDay; index: number }) {
           {t(state.locale.value, "cancel_button")}
         </button>
       </div>
-      <p className="round-error" role="alert" when={editing() && roundEdit.value.error}>
-        {t(state.locale.value, "results_write_failed")}
-      </p>
     </div>
   );
 }

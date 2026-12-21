@@ -527,12 +527,6 @@ textarea.field {
   background: var(--mui-divider);
   flex-shrink: 0;
 }
-.editor-error {
-  height: 28px;
-  margin: 0;
-  font-size: var(--mui-font-13);
-  color: var(--mui-error-main);
-}
 .editor-content .field-group {
   margin: 10px 0;
 }

@@ -1,7 +1,7 @@
 import { signal } from "ziran";
 import { readStatus, writeStatus, recordOwner } from "./data/client";
 import { hosted, profileProblem } from "./host/client";
-import { linkNotice } from "./links/client";
+import { linkNotice, linkWriteStatus } from "./links/client";
 
 export const notification = signal("");
 
@@ -9,6 +9,7 @@ let owner = -1;
 let pending: string[] = [];
 let readProblem = false;
 let writeProblem = false;
+let linkProblem = false;
 
 export function enqueueNotification(message: string) {
   if (notification.value === message) {
@@ -45,6 +46,7 @@ export function refreshNotifications(): boolean {
     pending = [];
     readProblem = false;
     writeProblem = false;
+    linkProblem = false;
   }
   // Network retries belong to the profile. Only a local read or write
   // failure interrupts work on a standalone device.
@@ -54,11 +56,17 @@ export function refreshNotifications(): boolean {
   if (readFailed && !readProblem) {
     enqueueNotification("records_unavailable");
   }
-  if (writeFailed && !writeProblem) {
+  const linkFailed =
+    linkWriteStatus.value !== "ok" && linkWriteStatus.value !== "pending";
+  if (
+    (writeFailed && !writeProblem) ||
+    (linkFailed && !linkProblem && !linkNotice.value)
+  ) {
     enqueueNotification("results_write_failed");
   }
   readProblem = readFailed;
   writeProblem = writeFailed;
+  linkProblem = linkFailed;
   if (profileProblem.value !== "") {
     enqueueNotification(profileProblem.value);
     profileProblem.value = "";

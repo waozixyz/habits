@@ -52,10 +52,6 @@
   width: 64px;
   flex-grow: 0;
 }
-.round-error {
-  width: 100%;
-  color: var(--mui-error-main);
-}
 .practice-choice {
   display: flex;
   align-items: center;

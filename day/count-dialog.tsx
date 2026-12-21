@@ -75,12 +75,6 @@ export function CountDialog() {
           +
         </button>
       </div>
-      <p
-        role="alert"
-        when={writeStatus.value !== "ok" && writeStatus.value !== "pending"}
-      >
-        {t(state.locale.value, "results_write_failed")}
-      </p>
       <button
         id="count-entries"
         className="mui-outlined"

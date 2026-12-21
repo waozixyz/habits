@@ -19,8 +19,7 @@ export function emptyEntry(): EntryRecord {
 
 export const entry = signal(emptyEntry());
 export const entryStart = signal(""),
-  entryEnd = signal(""),
-  entryError = signal(false);
+  entryEnd = signal("");
 
 const timeFields = signal<Record<string, TimePickerState>>({});
 

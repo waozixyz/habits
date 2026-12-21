@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Show every status and failure (saving, sync, linked sessions, editor checks) as a dismissible toast at the top right. Remove the messages from page content; hints that belong to one field stay under it.
+
 - Build the Windows executable only in the GitHub workflow, keeping Windows work off the self-hosted Gitea build machines.
 
 - Declare the seven sync collections through Entity’s validated registry, preserving order, with fixed record envelope compatibility vectors. Pin Entity and the Lua-free Host to the verified dependency cohort.

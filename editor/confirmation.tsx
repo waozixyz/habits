@@ -1,6 +1,7 @@
 import { viewport } from "ziran";
 import { Dialog } from "ziran/ui/dialog";
 import { state } from "../state";
+import { enqueueNotification } from "../notifications";
 import { t } from "../locale";
 import { editor } from "./state";
 import { writeStatus } from "../data/client";
@@ -81,10 +82,9 @@ export function EditorConfirmation() {
             className="action danger"
             disabled={writeStatus.value === "pending"}
             onClick={() => {
-              editor.error.value = "";
               if (!deleteHabit() && writeStatus.value !== "pending") {
                 state.dialog.value = "";
-                editor.error.value = "results_write_failed";
+                enqueueNotification("results_write_failed");
               }
             }}
           >

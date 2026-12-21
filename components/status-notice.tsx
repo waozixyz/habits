@@ -9,7 +9,7 @@ export function StatusNotice() {
       id="habits-status"
       open={() => notification.value !== ""}
       message={() => t(state.locale.value, notification.value)}
-      action={() => t(state.locale.value, "done_button")}
+      closeLabel={() => t(state.locale.value, "close_button")}
       onClose={dismissNotification}
     />
   );

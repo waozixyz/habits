@@ -10,8 +10,7 @@ function emptyRound() {
     base: "",
     owner: -1,
     habit: "",
-    date: 0,
-    error: false
+    date: 0
   };
 }
 
@@ -52,5 +51,4 @@ export function setRoundText(text: string) {
     }
   }
   roundEdit.value.text = text;
-  roundEdit.value.error = false;
 }

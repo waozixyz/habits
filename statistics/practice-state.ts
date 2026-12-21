@@ -1,6 +1,7 @@
 import { focus, signal } from "ziran";
 import { clearInspection, inspectChart } from "ziran/charts/inspection";
 import { state } from "../state";
+import { enqueueNotification } from "../notifications";
 import { newId } from "../data/client";
 import { links, linkOwner, editLink, linkWriteStatus } from "../links/client";
 import { canEditSession, sessionChange } from "../links/sessions";
@@ -12,7 +13,6 @@ interface HoldDraft {
   revision: string;
   text: string;
   removing: boolean;
-  error: boolean;
 }
 
 export const holdDraft = signal<HoldDraft | undefined>(undefined);
@@ -55,8 +55,7 @@ export function editHold(point: HoldPoint, index: number) {
     owner: linkOwner.value,
     revision: links.value.revision,
     text: String(hold.seconds),
-    removing: false,
-    error: false
+    removing: false
   };
   state.dialog.value = "hold";
   focus("statistics-hold-seconds");
@@ -69,7 +68,7 @@ export function commitHold() {
   }
   const hold = draft.point.hold;
   if (draft.owner !== linkOwner.value || draft.revision !== links.value.revision) {
-    draft.error = true;
+    enqueueNotification("results_write_failed");
     return;
   }
   const change = sessionChange(
@@ -81,7 +80,7 @@ export function commitHold() {
     newId("write")
   );
   if (!change) {
-    draft.error = true;
+    enqueueNotification("results_write_failed");
     return;
   }
   const status = editLink(change, (result) => {
@@ -91,10 +90,10 @@ export function commitHold() {
     if (result === "ok") {
       selectHold(draft.removing ? -1 : selectedHold.value);
     } else {
-      draft.error = true;
+      enqueueNotification("results_write_failed");
     }
   });
   if (status !== "pending" && status !== "ok") {
-    draft.error = true;
+    enqueueNotification("results_write_failed");
   }
 }

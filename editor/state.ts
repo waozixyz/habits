@@ -2,6 +2,7 @@ import { authorizeReminders } from "../reminder/reminders";
 import { defaultGoal, goalKinds, spanRole } from "../habit/questions";
 import { signal } from "ziran";
 import { state } from "../state";
+import { enqueueNotification } from "../notifications";
 import { newHabit } from "../data/defaults";
 import {
   model,
@@ -52,7 +53,6 @@ export const editor = {
   draft: signal(newHabit("", "", 0)),
   before: signal(""),
   quick: signal(false),
-  error: signal(""),
   target: signal("1"),
   coins: signal("1"),
   reminder: signal(""),
@@ -126,7 +126,6 @@ export function editHabit(id: string, quick = false) {
   editor.baseline.value = draftText();
   editor.moreColors.value = false;
   editor.moreIcons.value = false;
-  editor.error.value = "";
   state.dialog.value = "";
   state.screen.value = "editor";
 }
@@ -146,16 +145,8 @@ export function setHabitText(field: "name" | "description", value: string) {
   const previous = draft[field];
   const next = editText(previous, value, field === "name" ? 39 : 255);
   draft[field] = next;
-  if (
-    next !== previous &&
-    field === "name" &&
-    (editor.error.value === "name_required" || editor.error.value === "name_duplicate")
-  ) {
-    editor.error.value = "";
-    return;
-  }
-  // The native field already paints accepted text. Rebuild for validation or
-  // a rejected edit so the visible error and restored value stay correct.
+  // The native field already paints accepted text. Rebuild for a rejected edit
+  // so the restored value stays correct.
   if (next === value) {
     return { nativeTextOnly: true };
   }
@@ -185,7 +176,7 @@ export function addQuestion() {
   reserveQuestions(reserved, draft.questions);
   const id = allocateQuestionId(reserved, now(), questionScope(draft.id));
   if (id === undefined) {
-    editor.error.value = "results_write_failed";
+    enqueueNotification("results_write_failed");
     return;
   }
   const question = { id, answer_type: 1, text: "", goal: defaultGoal(1) };
@@ -296,9 +287,6 @@ export function setStartDate(text: string) {
   const value = startDateValue(text);
   if (value !== undefined) {
     schedule().start = value;
-    if (editor.error.value === "schedule_start_invalid") {
-      editor.error.value = "";
-    }
   }
 }
 
@@ -318,9 +306,6 @@ export function setScheduleRepeat(repeat: number) {
   rule.repeat = repeat;
   normalize(rule, today());
   editor.start.value = startDateText(rule.start);
-  if (editor.error.value === "formula_invalid") {
-    editor.error.value = "";
-  }
 }
 
 export function setScheduleEvery(every: number) {
@@ -369,9 +354,6 @@ export function setScheduleFormula(value: string) {
     return;
   }
   rule.formula = next;
-  if (editor.error.value === "formula_invalid") {
-    editor.error.value = "";
-  }
 }
 
 function halfCoins(text: string): number {
@@ -456,6 +438,11 @@ function resolveNewQuestionIds(): boolean {
   return true;
 }
 
+function reject(message: string): boolean {
+  enqueueNotification(message);
+  return false;
+}
+
 export function save(onClose?: () => void): boolean {
   if (
     draftOwner !== recordOwner.value ||
@@ -470,8 +457,7 @@ export function save(onClose?: () => void): boolean {
     (editor.before.value !== "" && !before) ||
     !resolveNewQuestionIds()
   ) {
-    editor.error.value = "results_write_failed";
-    return false;
+    return reject("results_write_failed");
   }
   const snapshot = draftText(),
     generation = draftGeneration;
@@ -482,14 +468,12 @@ export function save(onClose?: () => void): boolean {
   );
   value.name = trim(value.name);
   if (!value.name.length) {
-    editor.error.value = "name_required";
-    return false;
+    return reject("name_required");
   }
   const all = habits();
   for (let i = 0; i < all.length; i++) {
     if (all[i].id !== value.id && equalIgnoringCase(all[i].name, value.name)) {
-      editor.error.value = "name_duplicate";
-      return false;
+      return reject("name_duplicate");
     }
   }
   const questions: Question[] = [];
@@ -505,16 +489,14 @@ export function save(onClose?: () => void): boolean {
   const target = integer(editor.target.value),
     validTarget = target === target && target >= 0 && target <= 9999;
   if (value.counter_enabled && !validTarget) {
-    editor.error.value = "counter_target";
-    return false;
+    return reject("counter_target");
   }
   if (validTarget) {
     value.counter_target = target;
   }
   const coins = halfCoins(editor.coins.value);
   if (value.custom_coins && coins !== coins) {
-    editor.error.value = "coins_signed_hint";
-    return false;
+    return reject("coins_signed_hint");
   }
   if (coins === coins) {
     value.coin_halves = coins;
@@ -530,13 +512,11 @@ export function save(onClose?: () => void): boolean {
         fieldsFor("question-" + String(question.id))
       )
     ) {
-      editor.error.value = "goal_invalid";
-      return false;
+      return reject("goal_invalid");
     }
   }
   if (value.span && !validGoal(5, value.span_goal, fieldsFor("span"))) {
-    editor.error.value = "goal_invalid";
-    return false;
+    return reject("goal_invalid");
   }
   value.reminder_hour =
     editor.reminder.value === "" ? -1 : integer(editor.reminder.value);
@@ -545,13 +525,11 @@ export function save(onClose?: () => void): boolean {
     value.reminder_hour < -1 ||
     value.reminder_hour > 23
   ) {
-    editor.error.value = "reminder_label";
-    return false;
+    return reject("reminder_label");
   }
   const start = startDateValue(editor.start.value);
   if (start === undefined) {
-    editor.error.value = "schedule_start_invalid";
-    return false;
+    return reject("schedule_start_invalid");
   }
   editor.rule.value.start = start;
   if (
@@ -563,15 +541,13 @@ export function save(onClose?: () => void): boolean {
       !editor.before.value
     )
   ) {
-    editor.error.value = "formula_invalid";
-    return false;
+    return reject("formula_invalid");
   }
   const rows = patch(),
     at = now();
   value.updated_at = at;
   rows.changes = changesBetween(before, value, at, () => newId("change"));
   rows.habits.push(value);
-  editor.error.value = "";
   const durable = commit(rows, draftOwner, () => {
     if (value.reminder_hour >= 0 && !value.deactivated) {
       authorizeReminders();
@@ -590,7 +566,7 @@ export function save(onClose?: () => void): boolean {
     }
   });
   if (!durable && !savingHabit()) {
-    editor.error.value = "results_write_failed";
+    enqueueNotification("results_write_failed");
   }
   return durable;
 }

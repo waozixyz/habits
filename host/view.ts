@@ -2,14 +2,7 @@ import { state } from "../state";
 import { drag } from "../list/reorder";
 import { activityLimit, resetForm } from "../shop/state";
 import { activityPageSize } from "../shop/activity";
-import {
-  entry,
-  entryStart,
-  entryEnd,
-  entryError,
-  emptyEntry,
-  resetTimeFields
-} from "../day/state";
+import { entry, entryStart, entryEnd, emptyEntry, resetTimeFields } from "../day/state";
 import { editor } from "../editor/state";
 import { cancelRound } from "../links/round-state";
 import { previewNameWidth } from "../list/layout";
@@ -36,7 +29,6 @@ export function restoreView(screen = "overview") {
   entry.value = emptyEntry();
   entryStart.value = "";
   entryEnd.value = "";
-  entryError.value = false;
   resetTimeFields();
   cancelRound();
   previewNameWidth.value = 0;
@@ -45,6 +37,5 @@ export function restoreView(screen = "overview") {
   editor.draft.value = newHabit("", "", 0);
   editor.before.value = "";
   editor.baseline.value = "";
-  editor.error.value = "";
   closeAddMenu();
 }

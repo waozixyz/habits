@@ -6,7 +6,7 @@ import { t } from "../locale";
 import { selected } from "../habit/selectors";
 import { writeStatus } from "../data/client";
 import { entry } from "./state";
-import { saveEntry, skipEntry, removeEntry, entryFailed } from "./entries";
+import { saveEntry, skipEntry, removeEntry } from "./entries";
 import { EntryAnswers } from "./entry-answers";
 import "./day.css";
 
@@ -42,9 +42,6 @@ export function EntryDialog() {
       <DialogBody>
         <EntryAnswers />
       </DialogBody>
-      <p role="alert" when={entryFailed()}>
-        {t(state.locale.value, "results_write_failed")}
-      </p>
       <DialogActions>
         <button
           id="entry-delete"

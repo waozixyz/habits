@@ -237,11 +237,7 @@ export function ScheduleEditor() {
         id="schedule-formula-error"
         className="sub formula-error"
         role="status"
-        when={
-          schedule().repeat === 5 &&
-          editor.error.value !== "formula_invalid" &&
-          !validFormula(schedule().formula)
-        }
+        when={schedule().repeat === 5 && !validFormula(schedule().formula)}
       >
         {t(state.locale.value, "formula_invalid")}
       </p>
