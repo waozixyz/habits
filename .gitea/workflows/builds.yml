@@ -11,8 +11,8 @@ concurrency:
   group: habits-builds-${{ github.ref }}
   cancel-in-progress: true
 
-# Share one pinned compiler across targets. The GitHub workflow runs the
-# WebView2 smoke test on Windows and signs the APKs on the public mirror.
+# Share one pinned compiler across targets. Windows builds and tests run only
+# in the GitHub workflow on the public mirror, which also signs the APKs.
 jobs:
   build:
     if: github.ref == 'refs/heads/master'
@@ -73,17 +73,6 @@ jobs:
           EMCC_CORES=2 "$ZIRAN" build app.tsx --target web -o build/habits-web
           node --check build/habits-web-native-module.mjs
           python3 scripts/web.py build/site
-      - name: Package the web bundle as a Windows x64 executable
-        if: ${{ !cancelled() && steps.web.outcome == 'success' }}
-        env:
-          DOTNET_CLI_TELEMETRY_OPTOUT: '1'
-          DOTNET_ROOT: /usr/local/lib/gitea-native/sdk/dotnet-8.0.428
-        run: |
-          set -euo pipefail
-          export DOTNET_CLI_HOME="$WORK/dotnet" NUGET_PACKAGES="$WORK/nuget"
-          "$DOTNET_ROOT/dotnet" publish packaging/windows/Habits.csproj -c Release -r win-x64 \
-            -p:HabitsSite="$PWD/build/site" --artifacts-path "$WORK/obj" --disable-build-servers -o build/windows
-          file build/windows/Habits.exe | grep -E 'PE32[+] executable.*[(]GUI[)].*x86-64'
       - name: Build and scan the standard APK
         if: ${{ !cancelled() && steps.compiler.outcome == 'success' }}
         run: |
@@ -103,7 +92,6 @@ jobs:
             build/habits.AppImage
             build/habits.deb
             build/site/
-            build/windows/Habits.exe
             build/*-unsigned.apk
             build/*.symbols.zip
           if-no-files-found: error

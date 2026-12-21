@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Build the Windows executable only in the GitHub workflow, keeping Windows work off the self-hosted Gitea build machines.
+
 - Declare the seven sync collections through Entity’s validated registry, preserving order, with fixed record envelope compatibility vectors. Pin Entity and the Lua-free Host to the verified dependency cohort.
 
 - Restore keyboard focus to the selected history date after returning from its details.
