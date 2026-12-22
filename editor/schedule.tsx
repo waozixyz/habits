@@ -16,7 +16,7 @@ import { t } from "../locale";
 import { clockText } from "ziran/time/time";
 import { lastDayOfMonth } from "ziran/time/calendar";
 import { signedInteger } from "../shop/wallet";
-import { askForReminders } from "../reminder/reminders";
+import { askForReminders, remindersBlocked } from "../reminder/reminders";
 import { validFormula } from "../habit/schedules";
 
 export function ScheduleEditor() {
@@ -265,6 +265,19 @@ export function ScheduleEditor() {
               <option value={hour}>{clockText(hour * 60)}</option>
             ))}
           </select>
+        </div>
+        <div when={remindersBlocked.value && editor.reminder.value !== ""}>
+          <p id="reminder-blocked" className="sub" role="status">
+            {t(state.locale.value, "reminder_allow_text")}
+          </p>
+          <button
+            id="reminder-ask"
+            type="button"
+            className="mui-outlined"
+            onClick={askForReminders}
+          >
+            {t(state.locale.value, "reminder_allow")}
+          </button>
         </div>
       </div>
     </section>

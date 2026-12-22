@@ -1,5 +1,4 @@
-import { parseJson } from "ziran";
-import { service } from "ziran";
+import { parseJson, service, signal } from "ziran";
 import { isObject } from "ziran/json/json";
 import { calendarDate, dayOrdinal } from "ziran/time/calendar";
 import { fromLocalMinute, now, today } from "ziran/time/time";
@@ -37,14 +36,20 @@ export function authorizeReminders(): void {
   call({ op: "authorize" });
 }
 
-// Explains the missing permission once the person has chosen a time.
-export function askForReminders(): void {
-  const status = call({ op: "status" });
-  if (
+/** Whether Android still withholds what a reminder needs. */
+export const remindersBlocked = signal(false);
+
+function readBlocked(status: Record<string, unknown> | undefined): boolean {
+  remindersBlocked.value =
     status !== undefined &&
     (status.error === "notifications-disabled" ||
-      status.error === "exact-alarm-permission")
-  ) {
+      status.error === "exact-alarm-permission");
+  return remindersBlocked.value;
+}
+
+// Explains the missing permission once the person has chosen a time.
+export function askForReminders(): void {
+  if (readBlocked(call({ op: "status" }))) {
     state.dialog.value = "reminder";
   }
 }
@@ -132,7 +137,7 @@ function updateReminders(): void {
     available = false;
     return;
   }
-  if (status.state === "ready" && state.dialog.value === "reminder") {
+  if (!readBlocked(status) && state.dialog.value === "reminder") {
     state.dialog.value = "";
   }
   const eligible: HabitRecord[] = [];
@@ -181,9 +186,10 @@ function updateReminders(): void {
   }
 }
 
-/** Returns whether the page changed: the permission dialog closed. */
+/** Returns whether the page changed: a permission came or went. */
 export function reminderFrame(): boolean {
-  const dialog = state.dialog.value;
+  const dialog = state.dialog.value,
+    blocked = remindersBlocked.value;
   updateReminders();
-  return state.dialog.value !== dialog;
+  return state.dialog.value !== dialog || remindersBlocked.value !== blocked;
 }

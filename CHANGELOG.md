@@ -4,6 +4,7 @@
 
 - A habit ticked today no longer reminds today; unticking it brings the reminder back.
 - Choosing a reminder time explains in a dialog which Android permission is missing and leads to its settings page.
+- While Android withholds reminders, the reminder row says so and offers the same dialog.
 - The habit editor shows the days in seven equal, finger-sized columns, with readable letters on Android, and lines up its other fields.
 - A habit reminder says where it leads, so Breeze can open Habits when it is tapped.
 - Reminders are set again after an app update.

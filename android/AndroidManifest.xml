@@ -26,14 +26,5 @@
                 android:value="1" />
             <meta-data android:name="org.ziranlang.installed-ui" android:value="true" />
         </provider>
-        <receiver android:name="com.ziran.modules.AlarmReceiver" android:exported="false" />
-        <receiver android:name="com.ziran.modules.BootReceiver" android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-                <action android:name="android.intent.action.TIME_SET" />
-                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
-            </intent-filter>
-        </receiver>
     </application>
 </manifest>
