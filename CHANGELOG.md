@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Pin Entity 27f62ef, the shared toast and the settled SDK cohort, so builds without local links have the toast and a matching device secret store.
+
 - Show every status and failure (saving, sync, linked sessions, editor checks) as a dismissible toast at the top right. Remove the messages from page content; hints that belong to one field stay under it.
 
 - Build the Windows executable only in the GitHub workflow, keeping Windows work off the self-hosted Gitea build machines.
