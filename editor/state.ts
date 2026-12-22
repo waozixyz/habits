@@ -552,6 +552,9 @@ export function save(onClose?: () => void): boolean {
     if (value.reminder_hour >= 0 && !value.deactivated) {
       authorizeReminders();
     }
+    if (value.deactivated && !before?.deactivated) {
+      enqueueNotification("habit_archived");
+    }
     if (draftGeneration !== generation || state.screen.value !== "editor") {
       return;
     }

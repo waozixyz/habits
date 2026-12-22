@@ -6,7 +6,9 @@ import { emptyRecords } from "../data/wire";
 import { newHabit } from "../data/defaults";
 import { model, recordOwner, settleWrites, writeStatus } from "../data/client";
 import { setHost, refreshHost } from "../host/client";
-import { editHabit, editor, hasUnsaved } from "../editor/state";
+import { editHabit, editor, hasUnsaved, save } from "../editor/state";
+import { dismissNotification, notification } from "../notifications";
+import { state } from "../state";
 import { stepCount } from "../habit/actions";
 import { chronologicalCompletions } from "../history/chronology";
 
@@ -100,6 +102,28 @@ check(
   createStore(storage).read().records.habits.length === 0,
   "guest untouched"
 );
+// Archiving in the editor is confirmed once, after the write is durable.
+function saveArchived(archived: boolean) {
+  state.screen.value = "editor";
+  editHabit("offline-habit");
+  editor.draft.value.deactivated = archived;
+  save();
+  check(notification.value === "", "no confirmation before the durable write");
+  for (let i = 0; i < 20000 && writeStatus.value === "pending"; i++)
+    settleWrites();
+  check(writeStatus.value === "ok", "editor save becomes durable");
+}
+dismissNotification();
+saveArchived(true);
+check(
+  model.value.habits[0].deactivated && notification.value === "habit_archived",
+  "archiving in the editor is confirmed"
+);
+dismissNotification();
+saveArchived(true);
+check(notification.value === "", "an archived habit is not confirmed again");
+saveArchived(false);
+check(notification.value === "", "restoring a habit is not an archive");
 scope = { ...scope, node: "https://fixture.invalid/two" };
 store = createAccountStore(storage, scope);
 check(

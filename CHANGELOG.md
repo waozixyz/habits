@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Confirm archiving from the habit editor with the same toast as dragging a habit to the archive. Keep the back and check-in labels of a habit on one line.
+
 - Pin Entity 27f62ef, the shared toast and the settled SDK cohort, so builds without local links have the toast and a matching device secret store.
 
 - Show every status and failure (saving, sync, linked sessions, editor checks) as a dismissible toast at the top right. Remove the messages from page content; hints that belong to one field stay under it.

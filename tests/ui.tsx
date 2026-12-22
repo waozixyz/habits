@@ -156,6 +156,7 @@ function verify(): boolean {
       "weekday activity remains"
     );
     const fixture = records(1);
+    fixture.habits[0].counter_enabled = false;
     fixture.days = [
       { ...emptyDay("fixture-0", 20251231), completed: true },
       { ...emptyDay("fixture-0", 20260107), completed: true }
@@ -184,6 +185,12 @@ function verify(): boolean {
         bounds("history-dot-20260108") === undefined &&
         bounds("completion-year") === undefined,
       "no leading or trailing date padding"
+    );
+    const back = bounds("habit-details-back");
+    const checkIn = bounds("habit-today");
+    check(
+      back !== undefined && back.height <= 48 && checkIn!.height <= 48,
+      `back and check-in labels stay on one line: ${back?.height}, ${checkIn?.height}`
     );
     print("PASS Habits layout, row window, fixed headings and Statistics");
     phase++;
