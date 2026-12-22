@@ -12,7 +12,7 @@ xyz.waozi.habits.records = 1
 "alarms" = "ziran/host/alarms/service.json"
 
 [dependencies]
-"waozi/entity" = "0c109fa7574a7b19dd936fe0635f8bcd28824b48"
+"waozi/entity" = "a191735322a1c053ed1a3744b52a07761b007c50"
 "ziran/app" = "4bf210a5bc7fc536ac2422e35155b778c773ae78"
 "ziran/argon2id" = "9737070348b074b0806ca5765b80906f63e2e0d8"
 "ziran/bytes" = "0847116f626f56eb972a52086e4a75115bdd0dcc"
@@ -31,7 +31,7 @@ xyz.waozi.habits.records = 1
 "ziran/math" = "37831e2b507552efdfa2994dfc528a33fc081e0b"
 "ziran/mesh" = "5e897b91b4e29e533bb89cb433eaa438bf2b3208"
 "ziran/mldsa44" = "5c3d8fd0740e34fa2b59e52af26bb4bb1e92f3f4"
-"ziran/mui" = "3a39d1f5b26bbf61967eb60bfab8323c2428eae5"
+"ziran/mui" = "75c84dcf12e51e1d4b3bd7df8507695c6afdc4a1"
 "ziran/namespace" = "954df463e7692e606d7912063300d49e5b2ce8b3"
 "ziran/oqs" = "4b05185c033cb1f82f5d6d745e054a2d2851a4ce"
 "ziran/qr" = "27c5b8f428597691e89f0eea6ea1f6c82291ae91"
