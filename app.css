@@ -65,6 +65,9 @@
   color: var(--muted);
   margin: 0 14px 8px 14px;
 }
+#reminder-blocked {
+  margin: 8px 0;
+}
 .formula-error {
   color: var(--mui-error-main);
 }
