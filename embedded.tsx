@@ -30,6 +30,7 @@ import { drag } from "./list/reorder";
 import { inactiveCount } from "./list/presentation";
 import { ArchiveIcon } from "./components/archive-icon";
 import { reminderFrame } from "./reminder/reminders";
+export { reminderOpened } from "./reminder/reminders";
 import { t } from "./locale";
 
 export { habitArchiveDropVisible } from "./list/reorder";

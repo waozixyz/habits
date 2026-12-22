@@ -74,12 +74,20 @@
   overflow-anchor: none;
 }
 
-.dowrow {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
+.dowrow,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 6px;
-  margin: 0 26px 4px 26px;
+  margin: 4px 0;
+}
+.dowrow .cell,
+.calendar-grid .cell {
+  width: 100%;
+  height: 40px;
+}
+.calendar-grid .month-last {
+  grid-column: 1 / 8;
 }
 
 .sp {
@@ -172,9 +180,6 @@
   padding: 4px 8px;
 }
 
-.dowrow .title {
-  margin: 0;
-}
 .coins {
   margin: 0;
 }
@@ -527,6 +532,15 @@ textarea.field {
   width: 100%;
   background: var(--mui-divider);
   flex-shrink: 0;
+}
+.editor-content .row {
+  margin: 6px 0;
+  padding: 8px 0;
+}
+.linked-practices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 .editor-content .field-group {
   margin: 10px 0;

@@ -2,7 +2,11 @@
 
 ## [Unreleased]
 
-- The letters on the weekday buttons are no longer cut off on Android.
+- The habit editor shows the days in seven equal, finger-sized columns, with readable letters on Android, and lines up its other fields.
+
+- A habit reminder says where it leads, so Breeze can open Habits when it is tapped.
+
+- Reminders are set again after an app update.
 
 - An open Habits wakes once a second instead of four times while nothing changes.
 

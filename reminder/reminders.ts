@@ -19,6 +19,7 @@ interface Alarm {
   at: number;
   title: string;
   text: string;
+  open: string;
 }
 
 function call(request: Record<string, unknown>) {
@@ -64,7 +65,8 @@ function upcoming(
             id: prefix + habit.id,
             at: at * 1000,
             title,
-            text: habit.name
+            text: habit.name,
+            open: "habits"
           });
           count++;
         }
@@ -74,10 +76,23 @@ function upcoming(
   return pending;
 }
 
+let available = true;
+let looked = 0;
+
+// Whether a tapped habit reminder just opened the app. Android reports it once.
+export function reminderOpened(): boolean {
+  const current = now();
+  if (!available || looked === current) {
+    return false;
+  }
+  looked = current;
+  const response = call({ op: "opened" });
+  return response !== undefined && response.open === "habits";
+}
+
 let checked = 0;
 let armedScope = -1;
 let applied = "";
-let available = true;
 
 // The Android host confirms the complete set before we mark it applied. The
 // next frame check retries a failed replacement and notices permission changes

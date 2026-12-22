@@ -183,7 +183,7 @@ export function ScheduleEditor() {
           </button>
         ))}
         <button
-          className={schedule().last_day ? "nav on" : "nav"}
+          className={schedule().last_day ? "cell on month-last" : "cell off month-last"}
           onClick={() => {
             const last = schedule().last_day !== 0;
             if (!last || schedule().month_days !== 0) {
