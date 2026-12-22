@@ -140,6 +140,7 @@
   min-width: 0;
   height: 26px;
   min-height: 0;
+  padding: 0;
   font-size: var(--mui-font-12);
   border-radius: 7px;
   border: 0px solid #000000;
