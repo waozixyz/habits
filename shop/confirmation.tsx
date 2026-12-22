@@ -1,7 +1,7 @@
 import { CoinAmount } from "../components/coin-amount";
 import { state } from "../state";
 import { t } from "../locale";
-import { Dialog } from "ziran/ui/dialog";
+import { Dialog, DialogActions, DialogBody } from "ziran/ui/dialog";
 import { viewport } from "ziran";
 import { findReward, balance, borrowLimit, buy, canChangeShop } from "./actions";
 import { RewardIcon } from "./icons";
@@ -18,6 +18,7 @@ export function BuyConfirmation() {
   return (
     <Dialog
       id="buy-confirmation"
+      scrollable
       open={() => state.dialog.value === "buy" && state.rewardId.value === reward.id}
       label={() => t(state.locale.value, "shop_buy_title")}
       width={() => Math.min(380, viewport().width - 32)}
@@ -26,22 +27,24 @@ export function BuyConfirmation() {
       }}
     >
       <h2>{t(state.locale.value, "shop_buy_title")}</h2>
-      <div className="shop-controls">
-        <RewardIcon id={() => reward.icon} />
-        <p>{reward.name}</p>
-      </div>
-      <CoinAmount amount={() => reward.price} />
-      <p className="shop-muted">
-        {substitute(
-          t(state.locale.value, "shop_buy_left"),
-          String(balance() / 2 - reward.price)
-        )}
-      </p>
-      <div className="shop-controls purchase-actions">
+      <DialogBody>
+        <div className="shop-controls">
+          <RewardIcon id={() => reward.icon} />
+          <p>{reward.name}</p>
+        </div>
+        <CoinAmount amount={() => reward.price} />
+        <p className="shop-muted">
+          {substitute(
+            t(state.locale.value, "shop_buy_left"),
+            String(balance() / 2 - reward.price)
+          )}
+        </p>
+      </DialogBody>
+      <DialogActions>
         <button
           id="cancel-purchase"
           autoFocus={true}
-          className="shop-action"
+          className="mui-outlined"
           onClick={() => {
             state.dialog.value = "";
           }}
@@ -50,7 +53,7 @@ export function BuyConfirmation() {
         </button>
         <button
           id="confirm-purchase"
-          className="shop-primary"
+          className="mui-filled"
           disabled={
             !canChangeShop() || reward.price * 2 > balance() + borrowLimit() * 2
           }
@@ -60,7 +63,7 @@ export function BuyConfirmation() {
         >
           {t(state.locale.value, "shop_buy_button")}
         </button>
-      </div>
+      </DialogActions>
     </Dialog>
   );
 }

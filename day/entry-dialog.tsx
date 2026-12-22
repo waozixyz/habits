@@ -22,30 +22,19 @@ export function EntryDialog() {
         state.dialog.value = "";
       }}
     >
-      <div className="entry-header">
-        <h2>{selected().name}</h2>
-        <button
-          id="entry-cancel"
-          className="mui-text"
-          onClick={() => {
-            state.dialog.value = "";
-          }}
-        >
-          {t(state.locale.value, "cancel_button")}
-        </button>
-      </div>
-      <p className="entry-muted">
-        {state.activeDate.value === today()
-          ? t(state.locale.value, "today")
-          : dateText(state.activeDate.value)}
-      </p>
+      <h2>{selected().name}</h2>
       <DialogBody>
+        <p className="entry-muted">
+          {state.activeDate.value === today()
+            ? t(state.locale.value, "today")
+            : dateText(state.activeDate.value)}
+        </p>
         <EntryAnswers />
       </DialogBody>
       <DialogActions>
         <button
           id="entry-delete"
-          className="mui-tonal mui-error"
+          className="mui-outlined mui-error"
           when={state.entryId.value !== ""}
           disabled={writeStatus.value === "pending"}
           onClick={() => {
@@ -56,7 +45,7 @@ export function EntryDialog() {
         </button>
         <button
           id="entry-skip"
-          className="mui-tonal"
+          className="mui-outlined"
           when={state.entryId.value === "" && entry.value.answers.length > 0}
           disabled={writeStatus.value === "pending"}
           onClick={() => {

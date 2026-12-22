@@ -1,4 +1,4 @@
-import { Dialog, DialogBody } from "ziran/ui/dialog";
+import { Dialog, DialogActions, DialogBody } from "ziran/ui/dialog";
 import { Coin } from "ziran/icons/coin";
 import { state } from "../state";
 import { t } from "../locale";
@@ -130,29 +130,28 @@ export function RewardForm() {
           <div className="sp" />
         </div>
       </DialogBody>
-      <div className="shop-controls reward-actions">
+      <DialogActions>
         <button
           id="delete-reward"
-          className="shop-action danger"
+          className="mui-outlined mui-error"
           when={form.editing.value !== ""}
           disabled={!canChangeShop()}
           onClick={removeReward}
         >
           {t(state.locale.value, "delete_button")}
         </button>
-        <div className="sp" />
-        <button id="cancel-reward-edit" className="shop-action" onClick={closeReward}>
+        <button id="cancel-reward-edit" className="mui-outlined" onClick={closeReward}>
           {t(state.locale.value, "cancel_button")}
         </button>
         <button
           id="add-reward"
-          className="shop-primary"
+          className="mui-filled"
           disabled={!canSave()}
           onClick={submitReward}
         >
           {t(state.locale.value, form.editing.value ? "save_button" : "add_button")}
         </button>
-      </div>
+      </DialogActions>
     </Dialog>
   );
 }

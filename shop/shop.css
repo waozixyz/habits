@@ -110,9 +110,6 @@
   width: var(--shop-control-size);
   padding: 0;
 }
-.shop-bank-title {
-  text-align: center;
-}
 .shop-bank-controls {
   justify-content: center;
 }
@@ -172,15 +169,6 @@
 }
 .reward-row .icon-button {
   color: var(--muted);
-}
-.reward-actions {
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  margin-bottom: 0;
-}
-.reward-actions .shop-action,
-.reward-actions .shop-primary {
-  padding: 8px;
 }
 .reward-row {
   display: flex;
@@ -258,10 +246,4 @@
 .purchase-reward {
   height: 146px;
   margin: 0 0 10px;
-}
-.purchase-actions {
-  margin: 18px 0 0;
-}
-.purchase-actions button {
-  flex-grow: 1;
 }

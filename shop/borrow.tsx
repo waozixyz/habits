@@ -1,6 +1,6 @@
 import { signal, viewport } from "ziran";
 import { integer } from "ziran/text/ascii";
-import { Dialog } from "ziran/ui/dialog";
+import { Dialog, DialogActions, DialogBody } from "ziran/ui/dialog";
 import { recordOwner, setSetting } from "../data/client";
 import { borrowLimitKey } from "../data/sync/settings";
 import { t } from "../locale";
@@ -60,46 +60,49 @@ export function BorrowDialog() {
   return (
     <Dialog
       id="shop-bank-dialog"
+      scrollable
       open={() => state.screen.value === "shop" && state.dialog.value === "borrow"}
       label={() => t(state.locale.value, "shop_borrow_label")}
       width={() => Math.min(380, viewport().width - 32)}
       onCancel={close}
     >
-      <h2 className="shop-bank-title">{t(state.locale.value, "shop_borrow_label")}</h2>
-      <div className="shop-controls shop-bank-controls">
-        <button
-          className="shop-step"
-          disabled={integer(draft.value) <= 0}
-          onClick={() => step(-1)}
-        >
-          −
-        </button>
-        <input
-          id="borrow-limit"
-          aria-label={t(state.locale.value, "shop_borrow_label")}
-          className="field shop-number"
-          type="number"
-          min={0}
-          max={9999}
-          value={draft.value}
-          onInput={(value) => {
-            draft.value = value;
-          }}
-        />
-        <button
-          className="shop-step"
-          disabled={integer(draft.value) >= 9999}
-          onClick={() => step(1)}
-        >
-          +
-        </button>
-      </div>
-      <div className="shop-controls purchase-actions">
-        <button className="shop-action" autoFocus={true} onClick={close}>
+      <h2>{t(state.locale.value, "shop_borrow_label")}</h2>
+      <DialogBody>
+        <div className="shop-controls shop-bank-controls">
+          <button
+            className="shop-step"
+            disabled={integer(draft.value) <= 0}
+            onClick={() => step(-1)}
+          >
+            −
+          </button>
+          <input
+            id="borrow-limit"
+            aria-label={t(state.locale.value, "shop_borrow_label")}
+            className="field shop-number"
+            type="number"
+            min={0}
+            max={9999}
+            value={draft.value}
+            onInput={(value) => {
+              draft.value = value;
+            }}
+          />
+          <button
+            className="shop-step"
+            disabled={integer(draft.value) >= 9999}
+            onClick={() => step(1)}
+          >
+            +
+          </button>
+        </div>
+      </DialogBody>
+      <DialogActions>
+        <button className="mui-outlined" autoFocus={true} onClick={close}>
           {t(state.locale.value, "cancel_button")}
         </button>
         <button
-          className="shop-primary"
+          className="mui-filled"
           disabled={!canSave()}
           onClick={() => {
             if (canSave()) {
@@ -118,7 +121,7 @@ export function BorrowDialog() {
         >
           {t(state.locale.value, "save_button")}
         </button>
-      </div>
+      </DialogActions>
     </Dialog>
   );
 }

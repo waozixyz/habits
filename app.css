@@ -683,14 +683,6 @@ textarea.field {
   background: var(--mui-error-container);
   color: var(--mui-error-on-container);
 }
-.editor-confirm-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-top: 16px;
-}
-
 .editor-select {
   width: 160px;
 }
@@ -807,4 +799,8 @@ textarea.field {
 .habit-archive-drop p {
   margin: 0;
   font-weight: 700;
+}
+/* A label on two lines must not leave its neighbours shorter. */
+.habits .ziran-dialog-actions {
+  align-items: stretch;
 }

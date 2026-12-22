@@ -210,15 +210,7 @@
   text-align: center;
   font-size: var(--mui-font-18);
 }
-.hold-editor .mui-filled {
-  width: 100%;
-}
-.hold-editor .entry-controls button {
-  width: auto;
-  flex-basis: 0;
-}
 .hold-editor input,
-.hold-editor button,
 .hold-list .entry-controls button {
   min-height: 48px;
 }

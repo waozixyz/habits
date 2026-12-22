@@ -1,5 +1,5 @@
 import { viewport } from "ziran";
-import { Dialog } from "ziran/ui/dialog";
+import { Dialog, DialogActions, DialogBody } from "ziran/ui/dialog";
 import { state } from "../state";
 import { enqueueNotification } from "../notifications";
 import { t } from "../locale";
@@ -14,6 +14,7 @@ export function EditorConfirmation() {
     <div>
       <Dialog
         id="unsaved-editor"
+        scrollable
         open={() => state.dialog.value === "unsaved"}
         label={() => t(state.locale.value, "unsaved_title")}
         width={width}
@@ -22,12 +23,23 @@ export function EditorConfirmation() {
         }}
       >
         <h2>{t(state.locale.value, "unsaved_title")}</h2>
-        <p>{t(state.locale.value, "unsaved_message")}</p>
-        <div className="editor-confirm-actions">
+        <DialogBody>
+          <p>{t(state.locale.value, "unsaved_message")}</p>
+        </DialogBody>
+        <DialogActions>
+          <button
+            id="discard-editor"
+            className="mui-outlined mui-error"
+            onClick={() => {
+              confirmEditor("discard");
+            }}
+          >
+            {t(state.locale.value, "discard_button")}
+          </button>
           <button
             id="keep-editor"
             autoFocus={true}
-            className="mui-text"
+            className="mui-outlined"
             onClick={() => {
               confirmEditor("stay");
             }}
@@ -44,19 +56,11 @@ export function EditorConfirmation() {
           >
             {t(state.locale.value, "save_button")}
           </button>
-          <button
-            id="discard-editor"
-            className="mui-text"
-            onClick={() => {
-              confirmEditor("discard");
-            }}
-          >
-            {t(state.locale.value, "discard_button")}
-          </button>
-        </div>
+        </DialogActions>
       </Dialog>
       <Dialog
         id="delete-editor"
+        scrollable
         open={() => state.dialog.value === "delete-habit"}
         label={() => t(state.locale.value, "delete_title")}
         width={width}
@@ -65,12 +69,14 @@ export function EditorConfirmation() {
         }}
       >
         <h2>{t(state.locale.value, "delete_title")}</h2>
-        <p>{t(state.locale.value, "delete_message")}</p>
-        <div className="editor-confirm-actions">
+        <DialogBody>
+          <p>{t(state.locale.value, "delete_message")}</p>
+        </DialogBody>
+        <DialogActions>
           <button
             id="cancel-delete-habit"
             autoFocus={true}
-            className="mui-text"
+            className="mui-outlined"
             onClick={() => {
               state.dialog.value = "";
             }}
@@ -79,7 +85,7 @@ export function EditorConfirmation() {
           </button>
           <button
             id="confirm-delete-habit"
-            className="action danger"
+            className="mui-filled mui-error"
             disabled={writeStatus.value === "pending"}
             onClick={() => {
               if (!deleteHabit() && writeStatus.value !== "pending") {
@@ -90,7 +96,7 @@ export function EditorConfirmation() {
           >
             {t(state.locale.value, "delete_button")}
           </button>
-        </div>
+        </DialogActions>
       </Dialog>
     </div>
   );

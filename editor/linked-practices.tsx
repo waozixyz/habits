@@ -106,6 +106,7 @@ export function PracticePicker() {
   return (
     <Dialog
       id="practice-picker"
+      scrollable
       open={() => state.dialog.value === "practices"}
       label={() => t(state.locale.value, "linked_practices_title")}
       width={() => Math.min(400, Math.max(0, viewport().width - 32))}
@@ -114,47 +115,51 @@ export function PracticePicker() {
       }}
     >
       <h2>{t(state.locale.value, "linked_practices_title")}</h2>
-      <p
-        className="entry-muted"
-        when={hasUnresolvedTargets(editor.draft.value, links.value.targets)}
-      >
-        {t(state.locale.value, "links_unavailable")}
-      </p>
-      {links.value.targets.map((target) => (
-        <label className="practice-choice" key={targetKey(target) || target.id}>
-          <input
-            id={`practice-${targetKey(target) || target.id}`}
-            type="checkbox"
-            checked={containsTarget(editor.draft.value, target)}
-            disabled={blocks(target)}
-            onChange={(checked) => {
-              toggleTarget(editor.draft.value, target, checked);
-            }}
-          />
-          <span>{label(target)}</span>
-        </label>
-      ))}
-      <button
-        when={hasUnresolvedTargets(editor.draft.value, links.value.targets)}
-        className="mui-text"
-        onClick={() => {
-          editor.draft.value.sync_activity = 0;
-          if (editor.draft.value.linked_targets !== undefined) {
-            editor.draft.value.linked_targets = [];
-          }
-        }}
-      >
-        {t(state.locale.value, "clear_button")}
-      </button>
-      <button
-        id="practices-done"
-        className="mui-filled"
-        onClick={() => {
-          state.dialog.value = "";
-        }}
-      >
-        {t(state.locale.value, "done_button")}
-      </button>
+      <DialogBody>
+        <p
+          className="entry-muted"
+          when={hasUnresolvedTargets(editor.draft.value, links.value.targets)}
+        >
+          {t(state.locale.value, "links_unavailable")}
+        </p>
+        {links.value.targets.map((target) => (
+          <label className="practice-choice" key={targetKey(target) || target.id}>
+            <input
+              id={`practice-${targetKey(target) || target.id}`}
+              type="checkbox"
+              checked={containsTarget(editor.draft.value, target)}
+              disabled={blocks(target)}
+              onChange={(checked) => {
+                toggleTarget(editor.draft.value, target, checked);
+              }}
+            />
+            <span>{label(target)}</span>
+          </label>
+        ))}
+      </DialogBody>
+      <DialogActions>
+        <button
+          when={hasUnresolvedTargets(editor.draft.value, links.value.targets)}
+          className="mui-outlined"
+          onClick={() => {
+            editor.draft.value.sync_activity = 0;
+            if (editor.draft.value.linked_targets !== undefined) {
+              editor.draft.value.linked_targets = [];
+            }
+          }}
+        >
+          {t(state.locale.value, "clear_button")}
+        </button>
+        <button
+          id="practices-done"
+          className="mui-filled"
+          onClick={() => {
+            state.dialog.value = "";
+          }}
+        >
+          {t(state.locale.value, "done_button")}
+        </button>
+      </DialogActions>
     </Dialog>
   );
 }
