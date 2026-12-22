@@ -173,6 +173,8 @@ new_title|Suban Foforo
 question_add|Fa asɛmmisa ka ho
 question_placeholder|Asɛmmisa bi, s.e. Bere bɛn na mifii ase dii?
 questions_label|Bisa bere a woayɛ
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Kae me wɔ
 reminder_off|Off
 reminder_title|Bere a wɔde yɛ su bi

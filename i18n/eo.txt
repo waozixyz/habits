@@ -173,6 +173,8 @@ new_title|Nova Kutimo
 question_add|Aldonu demandon
 question_placeholder|Demando, ekz. Kiam mi komencis manĝi?
 questions_label|Demandu kiam finite
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Rememorigu min ĉe
 reminder_off|Off
 reminder_title|Tempo por kutimo

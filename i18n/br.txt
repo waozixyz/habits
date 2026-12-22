@@ -173,6 +173,8 @@ new_title|Kustum nevez
 question_add|Ouzhpennañ ur goulenn
 question_placeholder|Ur goulenn, da sk. Pegoulz em eus kroget da zebriñ?
 questions_label|Goulenn pa vo echu
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Lakait ac'hanon da soñjal e
 reminder_off|Diweredekaet
 reminder_title|Amzer evit ur boaz

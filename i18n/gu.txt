@@ -173,6 +173,8 @@ new_title|નવી આદત
 question_add|પ્રશ્ન ઉમેરો
 question_placeholder|એક પ્રશ્ન, દા.ત. મેં ક્યારે ખાવાનું શરૂ કર્યું?
 questions_label|જ્યારે પૂર્ણ થાય ત્યારે પૂછો
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|પર મને યાદ કરાવો
 reminder_off|બંધ
 reminder_title|આદત માટેનો સમય

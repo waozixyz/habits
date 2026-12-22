@@ -173,6 +173,8 @@ new_title|Нов навик
 question_add|Добавете въпрос
 question_placeholder|Въпрос, напр. Кога започнах да ям?
 questions_label|Попитайте, когато сте готови
+reminder_allow|Разреши напомнянията
+reminder_allow_text|Напомнянията се нуждаят от вашето разрешение в Android. Разрешете известията, а след това „Будилници и напомняния“.
 reminder_label|Напомни ми на
 reminder_off|Изкл
 reminder_title|Време за навик

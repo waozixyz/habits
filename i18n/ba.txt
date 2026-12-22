@@ -173,6 +173,8 @@ new_title|Яңы ғәҙәт
 question_add|Һорау өҫтәү
 question_placeholder|Һорау, мәҫ. Мин ҡасан ашай башланым?
 questions_label|Ҡасан эшләнгәнен һорағыҙ
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Иҫегеҙгә төшөрөгөҙ.
 reminder_off|Һүндерелгән
 reminder_title|Ғәҙәт өсөн ваҡыт

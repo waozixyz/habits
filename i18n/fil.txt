@@ -173,6 +173,8 @@ new_title|Bagong Ugali
 question_add|Magdagdag ng tanong
 question_placeholder|Isang tanong, hal. Kailan ako nagsimulang kumain?
 questions_label|Magtanong kapag tapos na
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Paalalahanan ako sa
 reminder_off|Naka-off
 reminder_title|Oras para sa isang ugali

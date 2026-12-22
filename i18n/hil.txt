@@ -173,6 +173,8 @@ new_title|Bag-o nga Batasan
 question_add|Idugang ang pamangkot
 question_placeholder|Isa ka pamangkot, halimbawa San-o ako nagsugod sa pagkaon?
 questions_label|Pamangkuta kon tapos na
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Pahanumduma ako sa
 reminder_off|Off
 reminder_title|Tion para sa isa ka batasan

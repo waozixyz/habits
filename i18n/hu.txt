@@ -173,6 +173,8 @@ new_title|Új szokás
 question_add|Kérdés hozzáadása
 question_placeholder|Kérdés, pl. Mikor kezdtem el enni?
 questions_label|Kérdezze meg, ha kész
+reminder_allow|Emlékeztetők engedélyezése
+reminder_allow_text|Az emlékeztetőkhöz az engedélyed kell az Androidban. Engedélyezd az értesítéseket, majd az „Ébresztések és emlékeztetők” lehetőséget.
 reminder_label|Emlékeztessen itt:
 reminder_off|Ki
 reminder_title|Ideje megszokni

@@ -173,6 +173,8 @@ new_title|ນິໄສໃໝ່
 question_add|ເພີ່ມຄຳຖາມ
 question_placeholder|ຄຳຖາມ, ຕົວຢ່າງ: ຂ້ອຍເລີ່ມກິນອາຫານຕອນໃດ?
 questions_label|ຖາມເມື່ອສໍາເລັດ
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|ເຕືອນຂ້າພະເຈົ້າຢູ່
 reminder_off|ປິດ
 reminder_title|ເວລາສໍາລັບນິໄສ

@@ -173,6 +173,8 @@ new_title|އާ އާދަ
 question_add|ސުވާލު އިތުރުކުރުން
 question_placeholder|ސުވާލެއް، މ. އަހަރެން ކާން ފެށީ ކޮން އިރަކުން ހެއްޔެވެ؟
 questions_label|ނިމުމުން އަހާށެވެ
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|އަޅުގަނޑަށް ހަނދާންކޮށްދެއްވާށެވެ
 reminder_off|އޮފް
 reminder_title|އާދައަކަށް ވަގުތު

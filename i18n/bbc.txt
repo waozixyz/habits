@@ -173,6 +173,8 @@ new_title|Hasomalan na Imbaru .
 question_add|Tambahon sungkun-sungkun .
 question_placeholder|Sada sungkunsungkun, isarana. Andigan do mulai mangan?
 questions_label|Sungkun molo dung sae .
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Paingot au di .
 reminder_off|Mati
 reminder_title|Tingki tu hasomalan .

@@ -173,6 +173,8 @@ new_title|Шэнэ заншал
 question_add|Асуудал нэмэхэ
 question_placeholder|Асуудал, жэшээнь Би хэзээ эдеэлжэ эхилээб?
 questions_label|Хэзээ дүүргэгдэбэб гэжэ асууха
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Намда һануулыт
 reminder_off|Унтарһан
 reminder_title|Дадалтай болохо саг

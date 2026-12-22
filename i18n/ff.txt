@@ -173,6 +173,8 @@ new_title|Aada keso
 question_add|Ɓeydu naamnal
 question_placeholder|Naamnal, yeru. Hol nde puɗɗii-mi ñaamde?
 questions_label|Naamndo nde waɗaama
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Siftor am e
 reminder_off|Ko ɓuuɓɗo
 reminder_title|Wakkati ngam aada

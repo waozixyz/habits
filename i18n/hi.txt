@@ -173,6 +173,8 @@ new_title|नई आदत
 question_add|प्रश्न जोड़ें
 question_placeholder|एक प्रश्न, उदा. मैंने कब खाना शुरू किया?
 questions_label|पूरा होने पर पूछें
+reminder_allow|रिमाइंडर की अनुमति दें
+reminder_allow_text|रिमाइंडर के लिए Android में आपकी अनुमति चाहिए। पहले सूचनाओं की, फिर “अलार्म और रिमाइंडर” की अनुमति दें।
 reminder_label|मुझे याद दिलाएं
 reminder_off|बंद
 reminder_title|आदत का समय

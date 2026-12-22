@@ -173,6 +173,8 @@ new_title|Nou hàbit
 question_add|Afegir una pregunta
 question_placeholder|Una pregunta, p. Quan vaig començar a menjar?
 questions_label|Preguntar quan hagi acabat
+reminder_allow|Permet els recordatoris
+reminder_allow_text|Els recordatoris necessiten el teu permís a Android. Permet les notificacions i després «Alarmes i recordatoris».
 reminder_label|Recorda'm a
 reminder_off|Desactivat
 reminder_title|Temps per un hàbit

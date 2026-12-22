@@ -173,6 +173,8 @@ new_title|У койыш
 question_add|Йодышым ешарыза
 question_placeholder|Йодыш, мутлан, Кунам мый кочкаш тӱҥалынам?
 questions_label|Пытартыш жапыште йодса
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Ушештарена
 reminder_off|Офф
 reminder_title|Привычке жап

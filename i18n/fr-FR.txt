@@ -173,6 +173,8 @@ new_title|Nouvelle habitude
 question_add|Ajouter une question
 question_placeholder|Une question, par ex. Quand ai-je commencé à manger ?
 questions_label|Demander une fois terminé
+reminder_allow|Autoriser les rappels
+reminder_allow_text|Les rappels ont besoin de ton autorisation dans Android. Autorise les notifications, puis « Alarmes et rappels ».
 reminder_label|Rappelez-moi à
 reminder_off|Désactivé
 reminder_title|Il est temps de prendre une habitude

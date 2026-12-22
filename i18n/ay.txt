@@ -173,6 +173,8 @@ new_title|Machaq Sarnaqäwi
 question_add|Jiskt’awi yapxataña
 question_placeholder|Mä jiskt’awi, p.e. ¿Kunapachas manqʼañ qalltawayta?
 questions_label|Kunapachas luratäni uk jiskt’añani
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Amtañani aka
 reminder_off|Ukax mä juk’a pachanakanwa
 reminder_title|Mä costumbre lurañataki pacha

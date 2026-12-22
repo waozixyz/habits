@@ -173,6 +173,8 @@ new_title|Kebiasaan Baru
 question_add|Tambahin pertanyaan
 question_placeholder|Sebuah pertanyaan, misalnya Kapan gue mulai makan?
 questions_label|Tanyain kalo udah selesai
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Ingetin gue di
 reminder_off|Mati
 reminder_title|Waktunye buat jadi kebiasaan

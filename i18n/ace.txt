@@ -173,6 +173,8 @@ new_title|Keubiasaan Barô .
 question_add|Tambah soalan .
 question_placeholder|Saboh peukara, miseuëjih. Pajan lon mulai pajoh bu?
 questions_label|Tanyoeng watee ka lheuh .
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Peuingat bak .
 reminder_off|Hana
 reminder_title|Watèë keu saboh keubiasaan .

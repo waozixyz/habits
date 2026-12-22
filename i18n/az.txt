@@ -173,6 +173,8 @@ new_title|Yeni vərdiş
 question_add|Sual əlavə edin
 question_placeholder|Sual, məs. Mən nə vaxt yeməyə başladım?
 questions_label|Bitirdikdən sonra soruşun
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Mənə xatırlat
 reminder_off|Söndür
 reminder_title|Vərdiş üçün vaxt

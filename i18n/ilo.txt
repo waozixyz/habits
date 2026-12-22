@@ -173,6 +173,8 @@ new_title|Baro nga Ugali
 question_add|Manginayon ti saludsod
 question_placeholder|Maysa a saludsod, e.g. Kaano a nangrugiak a mangan?
 questions_label|Saludsoden no naaramiden
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Ipalagip kaniak iti
 reminder_off|Iddepen
 reminder_title|Panawen para iti ugali

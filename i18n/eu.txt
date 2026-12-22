@@ -173,6 +173,8 @@ new_title|Ohitura berria
 question_add|Gehitu galdera
 question_placeholder|Galdera bat, adibidez. Noiz hasi nintzen jaten?
 questions_label|Eginda dagoenean galdetu
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Gogoratu at
 reminder_off|Desaktibatuta
 reminder_title|Ohitura baten garaia

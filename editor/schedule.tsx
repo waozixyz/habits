@@ -16,7 +16,7 @@ import { t } from "../locale";
 import { clockText } from "ziran/time/time";
 import { lastDayOfMonth } from "ziran/time/calendar";
 import { signedInteger } from "../shop/wallet";
-import { authorizeReminders } from "../reminder/reminders";
+import { askForReminders } from "../reminder/reminders";
 import { validFormula } from "../habit/schedules";
 
 export function ScheduleEditor() {
@@ -253,7 +253,7 @@ export function ScheduleEditor() {
             onInput={(value) => {
               editor.reminder.value = value;
               if (value !== "") {
-                authorizeReminders();
+                askForReminders();
               }
             }}
           >

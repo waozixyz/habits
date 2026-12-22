@@ -173,6 +173,8 @@ new_title|새 습관
 question_add|질문 추가
 question_placeholder|질문 (예: 언제 먹기 시작했나요?)
 questions_label|완료할 때 질문
+reminder_allow|알림 허용
+reminder_allow_text|알림을 받으려면 Android 권한이 필요합니다. 알림을 허용한 다음 ‘알람 및 리마인더’를 허용하세요.
 reminder_label|알림 시간
 reminder_off|끄기
 reminder_title|습관을 실천할 시간이에요

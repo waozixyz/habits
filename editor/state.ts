@@ -1,4 +1,3 @@
-import { authorizeReminders } from "../reminder/reminders";
 import { defaultGoal, goalKinds, spanRole } from "../habit/questions";
 import { signal } from "ziran";
 import { state } from "../state";
@@ -549,9 +548,6 @@ export function save(onClose?: () => void): boolean {
   rows.changes = changesBetween(before, value, at, () => newId("change"));
   rows.habits.push(value);
   const durable = commit(rows, draftOwner, () => {
-    if (value.reminder_hour >= 0 && !value.deactivated) {
-      authorizeReminders();
-    }
     if (value.deactivated && !before?.deactivated) {
       enqueueNotification("habit_archived");
     }

@@ -173,6 +173,8 @@ new_title|New Habit
 question_add|Add question
 question_placeholder|A question, e.g. When did I start eating?
 questions_label|Ask when done
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Remind me at
 reminder_off|Off
 reminder_title|Time for a habit

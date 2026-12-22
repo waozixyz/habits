@@ -173,6 +173,8 @@ new_title|Omuze Omupya
 question_add|Okwongerako ekibuuzo
 question_placeholder|Ekibuuzo, e.g. Natandika ddi okulya?
 questions_label|Buuza nga kiwedde
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Nzijukiza ku
 reminder_off|Okuggyako
 reminder_title|Ekiseera ky’omuze

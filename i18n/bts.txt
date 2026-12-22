@@ -173,6 +173,8 @@ new_title|Hasomalan na Baru
 question_add|Tambahkon sungkun-sungkun
 question_placeholder|Sada sungkun-sungkun, misalni Sadihari do ahu mamungkah mangan?
 questions_label|Sungkun ma anggo domma salosei
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Paingat ham ma ahu bani
 reminder_off|Matei
 reminder_title|Panorang bani sada hasomalan

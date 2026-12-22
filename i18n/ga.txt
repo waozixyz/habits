@@ -173,6 +173,8 @@ new_title|Nós Nua
 question_add|Cuir ceist
 question_placeholder|Ceist, e.g. Cathain a thosaigh mé ag ithe?
 questions_label|Fiafraigh cathain a dhéantar é
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Cuir i gcuimhne dom ag
 reminder_off|Off
 reminder_title|Am don nós

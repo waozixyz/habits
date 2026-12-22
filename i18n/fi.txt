@@ -173,6 +173,8 @@ new_title|Uusi tapa
 question_add|Lisää kysymys
 question_placeholder|Kysymys, esim. Milloin aloin syömään?
 questions_label|Kysy kun olet valmis
+reminder_allow|Salli muistutukset
+reminder_allow_text|Muistutukset tarvitsevat lupasi Androidissa. Salli ilmoitukset ja sitten ”Herätykset ja muistutukset”.
 reminder_label|Muistuta minua osoitteessa
 reminder_off|Pois
 reminder_title|Tottumuksen aika

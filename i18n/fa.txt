@@ -173,6 +173,8 @@ new_title|عادت جدید
 question_add|افزودن سؤال
 question_placeholder|یک سؤال، به عنوان مثال. از کی شروع به خوردن کردم؟
 questions_label|وقتی تمام شد بپرسید
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|به من یادآوری کن در
 reminder_off|خاموش
 reminder_title|زمان عادت است

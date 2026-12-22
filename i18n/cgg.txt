@@ -173,6 +173,8 @@ new_title|Omuze Omusya
 question_add|Yongyeraho ekibuuzo .
 question_placeholder|Ekibuuzo, nk’eky’okureeberaho. Nkatandika ryari kurya?
 questions_label|Buuza obu kyaheza .
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Nyijutsya aha .
 reminder_off|Okwihaho
 reminder_title|Obwire bw’omuze .

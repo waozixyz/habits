@@ -173,6 +173,8 @@ new_title|Nyu Abit
 question_add|Ad kwɛstyɔn
 question_placeholder|Wan kwɛstyɔn, ɛgz. Ustɛm a bigin fɔ it?
 questions_label|Aks we yu dɔn du am
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Mɛmba mi na
 reminder_off|Ɔf
 reminder_title|Taym fɔ wan abit

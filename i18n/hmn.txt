@@ -173,6 +173,8 @@ new_title|New Habit
 question_add|Ntxiv lus nug
 question_placeholder|Ib lo lus nug, e.g. Thaum twg kuv pib noj?
 questions_label|Nug thaum ua tiav
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Remind me at
 reminder_off|ZPO
 reminder_title|Sijhawm rau tus cwj pwm

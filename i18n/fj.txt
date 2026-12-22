@@ -173,6 +173,8 @@ new_title|iTovo Vou .
 question_add|Vakacuruma na taro .
 question_placeholder|E dua na taro, me vaka na. Na gauna cava au sa tekivu kana kina?
 questions_label|Taroga ni sa oti .
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Vakananumi au ena .
 reminder_off|Sa oti
 reminder_title|Gauna ni dua na itovo .

@@ -173,6 +173,8 @@ new_title|Novo hábito
 question_add|Adicionar pergunta
 question_placeholder|Uma pergunta, p. ex. Quando comecei a comer?
 questions_label|Perguntar ao concluir
+reminder_allow|Permitir lembretes
+reminder_allow_text|Os lembretes precisam da sua permissão no Android. Permita as notificações e depois “Alarmes e lembretes”.
 reminder_label|Lembrar-me às
 reminder_off|Desligado
 reminder_title|Hora de um hábito

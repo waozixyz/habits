@@ -173,6 +173,8 @@ new_title|Nova navika
 question_add|Dodajte pitanje
 question_placeholder|Pitanje, npr. Kada sam počela jesti?
 questions_label|Pitaj kada završiš
+reminder_allow|Dopusti podsjetnike
+reminder_allow_text|Podsjetnici trebaju tvoje dopuštenje u Androidu. Dopusti obavijesti, a zatim „Alarmi i podsjetnici“.
 reminder_label|Podsjeti me na
 reminder_off|Odsp
 reminder_title|Vrijeme za naviku

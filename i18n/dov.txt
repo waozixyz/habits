@@ -173,6 +173,8 @@ new_title|Chiyanza Chipya
 question_add|Bikka mubuzyo
 question_placeholder|Mubuzyo, c.a. Ndakatalika lili kulya?
 questions_label|buzya kuti wamana
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Ndiyeezye a
 reminder_off|Kuzima
 reminder_title|Chiindi chakuba achiyanza

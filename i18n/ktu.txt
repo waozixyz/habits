@@ -173,6 +173,8 @@ new_title|Kikalulu ya Mpa .
 question_add|Yika ngiufula .
 question_placeholder|Ngiufula mosi, m.s. Inki ntangu mu bandaka kudia?
 questions_label|Yula ntangu ya nge me manisa
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Yibusa mono na .
 reminder_off|Na nganda
 reminder_title|Ntangu ya kikalulu .

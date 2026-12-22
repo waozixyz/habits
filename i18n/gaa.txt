@@ -173,6 +173,8 @@ new_title|Su Hee
 question_add|Kɛ sanebimɔ afata he
 question_placeholder|Sanebimɔ ko, n.k. Mɛɛ be mibɔi niyeli?
 questions_label|Bi be ni agbe naa
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Kaimɔ mi yɛ
 reminder_off|Ekpa
 reminder_title|Be kɛha su ko

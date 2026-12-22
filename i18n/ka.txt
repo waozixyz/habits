@@ -173,6 +173,8 @@ new_title|ახალი ჩვევა
 question_add|დაამატეთ შეკითხვა
 question_placeholder|შეკითხვა, ე.ი. როდის დავიწყე ჭამა?
 questions_label|იკითხეთ, როცა დასრულდება
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|შემახსენე ზე
 reminder_off|გამორთულია
 reminder_title|ჩვევის დრო

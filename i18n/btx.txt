@@ -173,6 +173,8 @@ new_title|Kebiasan si Mbaru .
 question_add|Tambahken penungkunen .
 question_placeholder|Sada penungkunen, umpamana. Ndigan nge mulai aku man?
 questions_label|Nungkun adi enggo dung .
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Ingetken aku i bas .
 reminder_off|Lanai lit
 reminder_title|Waktu guna sada kebiasan .

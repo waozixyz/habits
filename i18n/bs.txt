@@ -173,6 +173,8 @@ new_title|Nova navika
 question_add|Dodajte pitanje
 question_placeholder|Pitanje, npr. Kada sam počeo da jedem?
 questions_label|Pitajte kada završite
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Podsjeti me na
 reminder_off|Off
 reminder_title|Vrijeme je za naviku

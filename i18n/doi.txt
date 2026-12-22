@@ -173,6 +173,8 @@ new_title|नई आदत
 question_add|सवाल जोड़ना
 question_placeholder|इक सवाल, उदा. मैं कदूं खाना शुरू कीता?
 questions_label|जदूं कीता गेआ तां पुच्छो
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|पर याद दिलाओ
 reminder_off|बंद ऐ
 reminder_title|इक आदत दा वक्त

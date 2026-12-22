@@ -173,6 +173,8 @@ new_title|Gnàths Nuaidh
 question_add|Cuir ceist
 question_placeholder|A question, e.g. Cuin a thòisich mi ag ithe?
 questions_label|Faighnich cuin a bhios tu deiseil
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Cuir an cuimhne mi aig
 reminder_off|dheth
 reminder_title|Ùine airson cleachdadh

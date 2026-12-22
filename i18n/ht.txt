@@ -173,6 +173,8 @@ new_title|Nouvo Abitid
 question_add|Ajoute kesyon
 question_placeholder|Yon kesyon, pa egzanp. Kilè mwen te kòmanse manje?
 questions_label|Mande lè fini
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Fè m sonje nan
 reminder_off|Off
 reminder_title|Tan pou yon abitid

@@ -173,6 +173,8 @@ new_title|Watek anyar
 question_add|Tambah pitakonan
 question_placeholder|Pitakonan, contone. Nalika aku miwiti mangan?
 questions_label|Takon yèn wis rampung
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Elinga ing
 reminder_off|Mati
 reminder_title|Wektu kanggo pakulinan

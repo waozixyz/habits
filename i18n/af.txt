@@ -173,6 +173,8 @@ new_title|Nuwe Gewoonte
 question_add|Voeg vraag by
 question_placeholder|'n Vraag, bv. Wanneer het ek begin eet?
 questions_label|Vra wanneer klaar
+reminder_allow|Laat herinnerings toe
+reminder_allow_text|Herinnerings het jou toestemming in Android nodig. Laat kennisgewings toe en dan “Wekkers en onthounotas”.
 reminder_label|Herinner my by
 reminder_off|Af
 reminder_title|Tyd vir 'n gewoonte

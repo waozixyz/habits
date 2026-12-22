@@ -173,6 +173,8 @@ new_title|Nouvo Labitid
 question_add|azout kestyon
 question_placeholder|En kestyon, e.g. kan ki mon ti konmans manze?
 questions_label|Demann ler in fini
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|fer mwan rapel
 reminder_off|Off
 reminder_title|Letan pou en labitid

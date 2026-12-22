@@ -173,6 +173,8 @@ new_title|Ný venja
 question_add|Bæta við spurningu
 question_placeholder|Spurning, t.d. Hvenær byrjaði ég að borða?
 questions_label|Spyrja þegar búið er
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Minntu mig á
 reminder_off|Slökkt
 reminder_title|Tími fyrir vana

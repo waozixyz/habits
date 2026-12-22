@@ -173,6 +173,8 @@ new_title|Kit manyen
 question_add|Medo lapeny
 question_placeholder|Lapeny, e.g. Acako camo awene?
 questions_label|Peny ka dong ityeko
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Poyo wiya i
 reminder_off|Off
 reminder_title|Kare me timo gin mo

@@ -173,6 +173,8 @@ new_title|নতুন অভ্যাস
 question_add|প্ৰশ্ন যোগ কৰক
 question_placeholder|এটা প্ৰশ্ন, যেনে- কেতিয়া খাবলৈ আৰম্ভ কৰিলোঁ?
 questions_label|কেতিয়া কৰা হয় সুধিব
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|মোক সোঁৱৰাই দিয়ক এ
 reminder_off|বন্ধ
 reminder_title|এটা অভ্যাসৰ বাবে সময়

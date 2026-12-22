@@ -173,6 +173,8 @@ new_title|Nœuva abitudin
 question_add|Aggiungi domanda
 question_placeholder|Una dumanda, par esempi Quand g’ho cumincià a mangà?
 questions_label|Dumanda quand l’è fatt
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Regordami a
 reminder_off|Spent
 reminder_title|Temp per un’abitudin

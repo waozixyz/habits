@@ -173,6 +173,8 @@ new_title|Новая привычка
 question_add|Добавить вопрос
 question_placeholder|Вопрос, например: Когда я начал есть?
 questions_label|Спрашивать при выполнении
+reminder_allow|Разрешить напоминания
+reminder_allow_text|Для напоминаний нужно ваше разрешение в Android. Разрешите уведомления, а затем «Будильники и напоминания».
 reminder_label|Напомнить в
 reminder_off|Выкл.
 reminder_title|Время для привычки

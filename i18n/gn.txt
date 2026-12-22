@@ -173,6 +173,8 @@ new_title|Jepokuaa pyahu
 question_add|Oñemoĩve porandu
 question_placeholder|Peteĩ porandu, p.e. Araka’épa añepyrũ akaru?
 questions_label|Eporandu araka’épa ojejapo
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Chemomandu’a ko’ápe
 reminder_off|Ñembogue
 reminder_title|Aravo peteĩ jepokuaarã

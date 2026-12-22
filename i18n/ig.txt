@@ -173,6 +173,8 @@ new_title|Omume Ọhụrụ
 question_add|Tinye ajụjụ
 question_placeholder|Ajụjụ, dịka ọmụmaatụ. Kedu mgbe m malitere iri nri?
 questions_label|Jụọ mgbe emechara
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Chetara m na
 reminder_off|Gbanyụọ
 reminder_title|Oge maka omume

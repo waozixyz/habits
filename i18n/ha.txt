@@ -173,6 +173,8 @@ new_title|Sabon Al'ada
 question_add|Ƙara tambaya
 question_placeholder|Tambaya, misali. Yaushe na fara ci?
 questions_label|Tambayi lokacin da aka gama
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Tunatar da ni a
 reminder_off|Kashe
 reminder_title|Lokaci don al'ada

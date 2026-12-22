@@ -173,6 +173,8 @@ new_title|Maamau Hou
 question_add|Hoʻohui i ka nīnau
 question_placeholder|He ninau, e. I ka manawa hea wau i hoʻomaka ai e ʻai?
 questions_label|E ninau i ka hana ana
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|E hoomanao mai ia'u ma
 reminder_off|Paʻa
 reminder_title|Manawa no ka hana maa

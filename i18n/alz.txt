@@ -173,6 +173,8 @@ new_title|Tim manyen
 question_add|Med penji
 question_placeholder|Penji, e.g. Acaku camu awene?
 questions_label|Penj ka dong itimo
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Poi ira i
 reminder_off|Off
 reminder_title|Saa mi timo lembe

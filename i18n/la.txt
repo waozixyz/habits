@@ -173,6 +173,8 @@ new_title|Novus habitus
 question_add|Add quaestio
 question_placeholder|Interrogatio, exempli causa. Quando incipit comedere?
 questions_label|Petite cum fieri
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|admone me at
 reminder_off|Off
 reminder_title|Tempus pro habitu

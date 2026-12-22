@@ -173,6 +173,8 @@ new_title|Nuova abitudine
 question_add|Aggiungi domanda
 question_placeholder|Una domanda, ad es. Quando ho iniziato a mangiare?
 questions_label|Chiedi quando hai finito
+reminder_allow|Consenti i promemoria
+reminder_allow_text|I promemoria hanno bisogno del tuo permesso in Android. Consenti le notifiche e poi “Sveglie e promemoria”.
 reminder_label|Ricordamelo a
 reminder_off|Spento
 reminder_title|Tempo di un'abitudine

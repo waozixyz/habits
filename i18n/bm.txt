@@ -173,6 +173,8 @@ new_title|Degun kura
 question_add|Ɲininkali fara a kan
 question_placeholder|Ɲininkali dɔ, misali la. Ne ye dumuni daminɛ tuma jumɛn?
 questions_label|Aw ye ɲininkali kɛ ni a kɛra
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Aw ye n hakili jigin nin yɔrɔ la
 reminder_off|Ka bɔ
 reminder_title|Waati min bɛ kɛ delina dɔ la

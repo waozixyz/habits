@@ -173,6 +173,8 @@ new_title|Thiltih thar
 question_add|Zawhna belh rawh
 question_placeholder|Zawhna pakhat, e.g. Engtik lai khan nge ka ei tan?
 questions_label|A tih zawh hunah zawt rawh
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Min hriat nawn tir rawh
 reminder_off|Off tih a ni
 reminder_title|Thil tih dan tur hun

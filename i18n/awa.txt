@@ -173,6 +173,8 @@ new_title|नई आदत
 question_add|प्रश्न जोड़ौ
 question_placeholder|एक प्रश्न, जइसे हम खाना कब से शुरू किहेन?
 questions_label|जब होइ तब पूछौ
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|मोका याद दिलावा
 reminder_off|बंद
 reminder_title|एक आदत का समय

@@ -173,6 +173,8 @@ new_title|Nový návyk
 question_add|Přidat otázku
 question_placeholder|Otázka, např. Kdy jsem začal jíst?
 questions_label|Zeptat se po splnění
+reminder_allow|Povolit připomínky
+reminder_allow_text|Připomínky potřebují tvé povolení v Androidu. Povol oznámení a potom „Budíky a připomenutí“.
 reminder_label|Připomenout v
 reminder_off|Vypnuto
 reminder_title|Čas na návyk

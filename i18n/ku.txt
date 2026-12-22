@@ -173,6 +173,8 @@ new_title|New Habit
 question_add|Pirs lê zêde bike
 question_placeholder|Pirsek, wek mînak. Min kengî dest bi xwarinê kir?
 questions_label|Dema ku kirin bipirsin
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Bîra min li
 reminder_off|Off
 reminder_title|Dem ji bo adetê

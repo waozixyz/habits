@@ -173,6 +173,8 @@ new_title|Жаңа әдет
 question_add|Сұрақ қосу
 question_placeholder|Сұрақ, мысалы. Мен қашан тамақ жей бастадым?
 questions_label|Орындаған кезде сұраңыз
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Еске салыңыз
 reminder_off|Өшірулі
 reminder_title|Әдеттің уақыты

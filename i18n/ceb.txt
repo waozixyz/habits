@@ -173,6 +173,8 @@ new_title|Bag-ong Kinaiya
 question_add|Pagdugang pangutana
 question_placeholder|Usa ka pangutana, e.g. Kanus-a ko nagsugod sa pagkaon?
 questions_label|Pangutana kung nahuman na
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Pahinumdumi ako sa
 reminder_off|Wala
 reminder_title|Panahon sa usa ka batasan

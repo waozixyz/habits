@@ -173,6 +173,8 @@ new_title|新习惯
 question_add|添加问题
 question_placeholder|问题，例如：我几点开始吃饭？
 questions_label|完成时提问
+reminder_allow|允许提醒
+reminder_allow_text|提醒需要您在 Android 中授权。请先允许通知，再允许“闹钟和提醒”。
 reminder_label|提醒时间
 reminder_off|关闭
 reminder_title|习惯时间到了

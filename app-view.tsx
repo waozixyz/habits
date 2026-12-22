@@ -35,6 +35,7 @@ import { HabitDetails } from "./screens/habit-details";
 import { Editor } from "./screens/editor";
 import { EntryDialog } from "./day/entry-dialog";
 import { CountDialog } from "./day/count-dialog";
+import { ReminderPermission } from "./reminder/permission";
 import { Day } from "./screens/day";
 import { Shop } from "./screens/shop";
 import { PurchaseStatistics } from "./screens/purchase-statistics";
@@ -110,10 +111,7 @@ function profileView() {
   return profile;
 }
 
-export function App(props: {
-  frame?: (time: number) => boolean;
-  children?: unknown;
-}) {
+export function App(props: { frame?: (time: number) => boolean; children?: unknown }) {
   return (
     <main
       className={appearance.className() + " habits"}
@@ -163,9 +161,7 @@ export function App(props: {
       dir={languageDirections[state.locale.value]}
       onKeyDown={(event) => (event.key === "Escape" ? back() : false)}
     >
-      {state.screen.value === "overview" ? (
-        <Overview />
-      ) : undefined}
+      {state.screen.value === "overview" ? <Overview /> : undefined}
       {state.screen.value === "archive" ? <Archive /> : undefined}
       {state.screen.value === "habit" && findHabit(state.openId.value) ? (
         <HabitDetails />
@@ -189,6 +185,7 @@ export function App(props: {
       {state.dialog.value === "count" && findHabit(state.openId.value) ? (
         <CountDialog />
       ) : undefined}
+      {state.dialog.value === "reminder" ? <ReminderPermission /> : undefined}
       <StatusNotice />
       {props.children}
     </main>

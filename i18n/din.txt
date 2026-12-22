@@ -173,6 +173,8 @@ new_title|Ciëŋ yam
 question_add|Juëc thiëc
 question_placeholder|Kë thiëc, cïmën. Ye nɛn yen cï ɣɛn cäm jɔɔk?
 questions_label|Thiëc tɛ̈ cï thök .
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Ɣɛn ë nhom ë .
 reminder_off|Aci jäl
 reminder_title|Thaar ë thää ë thää .

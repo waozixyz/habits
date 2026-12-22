@@ -173,6 +173,8 @@ new_title|Kebiasaan Anyar
 question_add|Wewehin pitaken
 question_placeholder|Pitaken, minakadi. Malih pidan tiang ngawitin ngajeng?
 questions_label|Takenang rikala sampun puput
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Elingang titiang ring
 reminder_off|Mati
 reminder_title|Galah antuk kabiasaan

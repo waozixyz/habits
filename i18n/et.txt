@@ -173,6 +173,8 @@ new_title|Uus harjumus
 question_add|Lisa küsimus
 question_placeholder|Küsimus, nt. Millal ma sööma hakkasin?
 questions_label|Küsi, kui tehtud
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Tuleta meelde kl
 reminder_off|Väljas
 reminder_title|Aeg harjumuseks

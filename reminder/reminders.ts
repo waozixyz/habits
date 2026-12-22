@@ -5,6 +5,7 @@ import { calendarDate, dayOrdinal } from "ziran/time/calendar";
 import { fromLocalMinute, now, today } from "ziran/time/time";
 import { model, readStatus, recordOwner } from "../data/client";
 import type { HabitRecord } from "../data/records";
+import { complete } from "../habit/selectors";
 import { scheduled } from "../habit/schedules";
 import { t } from "../locale";
 import { state } from "../state";
@@ -31,8 +32,21 @@ function call(request: Record<string, unknown>) {
   return parsed.ok && isObject(parsed.value) ? parsed.value : undefined;
 }
 
+// Opens Android's own question or settings page for what is still missing.
 export function authorizeReminders(): void {
   call({ op: "authorize" });
+}
+
+// Explains the missing permission once the person has chosen a time.
+export function askForReminders(): void {
+  const status = call({ op: "status" });
+  if (
+    status !== undefined &&
+    (status.error === "notifications-disabled" ||
+      status.error === "exact-alarm-permission")
+  ) {
+    state.dialog.value = "reminder";
+  }
 }
 
 function enabled(habit: HabitRecord): boolean {
@@ -58,7 +72,8 @@ function upcoming(
     let count = 0;
     for (let day = 0; day < scanDays && count < occurrences; day++) {
       const occurrence = calendarDate(first + day);
-      if (scheduled(habit, occurrence)) {
+      // A habit done for today reminds again on its next day.
+      if (scheduled(habit, occurrence) && (day > 0 || !complete(habit.id, date))) {
         const at = fromLocalMinute(occurrence, habit.reminder_hour * 60);
         if (at > current) {
           pending.push({
@@ -97,10 +112,14 @@ let applied = "";
 // The Android host confirms the complete set before we mark it applied. The
 // next frame check retries a failed replacement and notices permission changes
 // after the user returns from Android settings.
-export function reminderFrame(): void {
+function updateReminders(): void {
   const current = now();
   if (!available || checked === current) {
     return;
+  }
+  if (current < checked) {
+    // The clock was set back, so a time already passed may lie ahead again.
+    applied = "";
   }
   checked = current;
   const owner = recordOwner.value;
@@ -112,6 +131,9 @@ export function reminderFrame(): void {
   if (status === undefined) {
     available = false;
     return;
+  }
+  if (status.state === "ready" && state.dialog.value === "reminder") {
+    state.dialog.value = "";
   }
   const eligible: HabitRecord[] = [];
   if (known) {
@@ -142,7 +164,8 @@ export function reminderFrame(): void {
       habit.reminder_hour,
       habit.weekdays,
       habit.name,
-      habit.schedules
+      habit.schedules,
+      complete(habit.id, date)
     ])
   ]);
   if (key === applied) {
@@ -156,4 +179,11 @@ export function reminderFrame(): void {
     applied = ready || eligible.length === 0 ? key : "";
     armedScope = owner;
   }
+}
+
+/** Returns whether the page changed: the permission dialog closed. */
+export function reminderFrame(): boolean {
+  const dialog = state.dialog.value;
+  updateReminders();
+  return state.dialog.value !== dialog;
 }

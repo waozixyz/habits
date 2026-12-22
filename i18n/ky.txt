@@ -173,6 +173,8 @@ new_title|Жаңы адат
 question_add|Суроо кошуу
 question_placeholder|Суроо, мис. Мен качан жей баштадым?
 questions_label|Бүткөндөн кийин сура
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Эскерткиле
 reminder_off|Өчүк
 reminder_title|Адат үчүн убакыт

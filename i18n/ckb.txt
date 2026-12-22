@@ -173,6 +173,8 @@ new_title|خووی نوێ
 question_add|پرسیار زیاد بکە
 question_placeholder|پرسیارێک، بۆ نموونە. کەی دەستم بە خواردن کرد؟
 questions_label|پرسیار بکە کەی تەواو بوو
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|بیرم بخەرەوە لە
 reminder_off|کوژاوە
 reminder_title|کاتی خوویەک

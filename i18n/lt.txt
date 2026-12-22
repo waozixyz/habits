@@ -173,6 +173,8 @@ new_title|Naujas įprotis
 question_add|Pridėti klausimą
 question_placeholder|Klausimas, pvz. Kada pradejau valgyti?
 questions_label|Paklauskite, kai baigsite
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Priminti man adresu
 reminder_off|Išjungta
 reminder_title|Laikas įpročiui

@@ -173,6 +173,8 @@ new_title|Arfer Newydd
 question_add|Ychwanegu cwestiwn
 question_placeholder|Cwestiwn, e.e. Pryd ddechreuais i fwyta?
 questions_label|Gofyn pa bryd y gwneir
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Atgoffa fi yn
 reminder_off|Off
 reminder_title|Amser i arferiad

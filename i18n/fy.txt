@@ -173,6 +173,8 @@ new_title|Nije gewoante
 question_add|Foegje fraach ta
 question_placeholder|In fraach, bgl. Wannear bin ik begon te iten?
 questions_label|Freegje wannear klear
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Remind my at
 reminder_off|Ut
 reminder_title|Tiid foar in gewoante

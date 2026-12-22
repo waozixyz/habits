@@ -173,6 +173,8 @@ new_title|Neue Gewohnheit
 question_add|Frage hinzufügen
 question_placeholder|Eine Frage, z. B. Wann habe ich angefangen zu essen?
 questions_label|Beim Erledigen fragen
+reminder_allow|Erinnerungen erlauben
+reminder_allow_text|Erinnerungen brauchen deine Erlaubnis in Android. Erlaube Benachrichtigungen und danach „Wecker und Erinnerungen“.
 reminder_label|Erinnere mich um
 reminder_off|Aus
 reminder_title|Zeit für eine Gewohnheit

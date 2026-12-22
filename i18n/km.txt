@@ -173,6 +173,8 @@ new_title|ទម្លាប់ថ្មី។
 question_add|បន្ថែមសំណួរ
 question_placeholder|សំណួរមួយ ឧ. តើខ្ញុំចាប់ផ្តើមញ៉ាំនៅពេលណា?
 questions_label|សួរនៅពេលរួចរាល់
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|រំលឹកខ្ញុំនៅ
 reminder_off|បិទ
 reminder_title|ពេលវេលាសម្រាប់ទម្លាប់

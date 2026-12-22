@@ -173,6 +173,8 @@ new_title|Янъы алышкъанлыкъ .
 question_add|Суаль къош .
 question_placeholder|Суаль, м.с. Мен не вакъыт ашап башладым?
 questions_label|Не вакъыт япылгъаныны сора .
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|10.00-де хатырлатынъыз.
 reminder_off|Сёндюрильген .
 reminder_title|Алышкъанлыкъ ичюн вакъыт .

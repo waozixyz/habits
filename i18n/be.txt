@@ -173,6 +173,8 @@ new_title|Новая звычка
 question_add|Дадаць пытанне
 question_placeholder|Пытанне, напр. Калі я пачаў есці?
 questions_label|Спытайце, калі скончыце
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Нагадаць мне ў
 reminder_off|Выкл
 reminder_title|Час для звычкі

@@ -173,6 +173,8 @@ new_title|Bagong Gawi
 question_add|Magdagdag nin hapot
 question_placeholder|Sarong hapot, halimbawa. Kasuarin ako nagpoon magkakan?
 questions_label|Maghapot kun tapos na
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Pagirumdoma ako sa
 reminder_off|Off
 reminder_title|Panahon para sa sarong ugale

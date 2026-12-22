@@ -173,6 +173,8 @@ new_title|ಹೊಸ ಅಭ್ಯಾಸ
 question_add|ಪ್ರಶ್ನೆಯನ್ನು ಸೇರಿಸಿ
 question_placeholder|ಒಂದು ಪ್ರಶ್ನೆ, ಉದಾ. ನಾನು ಯಾವಾಗ ತಿನ್ನಲು ಪ್ರಾರಂಭಿಸಿದೆ?
 questions_label|ಮಾಡಿದಾಗ ಕೇಳಿ
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|ಇಲ್ಲಿ ನನಗೆ ನೆನಪಿಸಿ
 reminder_off|ಆಫ್
 reminder_title|ಅಭ್ಯಾಸಕ್ಕಾಗಿ ಸಮಯ

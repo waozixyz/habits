@@ -173,6 +173,8 @@ new_title|Ҫӗнӗ йӑла
 question_add|Ыйту хушӑр
 question_placeholder|Ыйту, т. е. Эпӗ хӑҫан ҫиме пуҫларӑм?
 questions_label|Пӗтерсен ыйтӑр
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Аса илтерӗр мана
 reminder_off|Ҫук
 reminder_title|Хӑнӑхма вӑхӑт

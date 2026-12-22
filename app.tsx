@@ -20,8 +20,8 @@ export function App() {
     <HabitsView
       frame={() => {
         const changed = habits.frame();
-        reminderFrame();
-        return breezeImportFrame() || changed;
+        const answered = reminderFrame();
+        return breezeImportFrame() || changed || answered;
       }}
     />
   );

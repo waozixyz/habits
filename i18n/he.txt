@@ -173,6 +173,8 @@ new_title|הרגל חדש
 question_add|הוסף שאלה
 question_placeholder|שאלה, למשל. מתי התחלתי לאכול?
 questions_label|שאל מתי נעשה
+reminder_allow|אישור תזכורות
+reminder_allow_text|תזכורות דורשות את אישורך ב-Android. יש לאשר התראות ואז "שעונים מעוררים ותזכורות".
 reminder_label|הזכר לי ב
 reminder_off|כבוי
 reminder_title|זמן להרגל

@@ -173,6 +173,8 @@ new_title|Ny Vane
 question_add|Tilføj spørgsmål
 question_placeholder|Et spørgsmål, f.eks. Hvornår begyndte jeg at spise?
 questions_label|Spørg når du er færdig
+reminder_allow|Tillad påmindelser
+reminder_allow_text|Påmindelser kræver din tilladelse i Android. Tillad notifikationer og derefter “Alarmer og påmindelser”.
 reminder_label|Mind mig kl
 reminder_off|Fra
 reminder_title|Tid til en vane

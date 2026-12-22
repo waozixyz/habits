@@ -173,6 +173,8 @@ new_title|Nunphung Thar
 question_add|Biahalnak chap
 question_placeholder|Biahalnak, e.g. Zeitikah dah rawl ka ei hram ka thawk?
 questions_label|A dih tik ah hal
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Ka hngalhter ṭhan
 reminder_off|Off
 reminder_title|Ziahnak caah caan

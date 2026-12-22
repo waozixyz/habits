@@ -173,6 +173,8 @@ new_title|Kebiasaan Baru
 question_add|Tambahkan pertanyaan
 question_placeholder|Sebuah pertanyaan, mis. Kapan saya mulai makan?
 questions_label|Tanyakan bila sudah selesai
+reminder_allow|Izinkan pengingat
+reminder_allow_text|Pengingat memerlukan izin Anda di Android. Izinkan notifikasi, lalu “Alarm & pengingat”.
 reminder_label|Ingatkan saya di
 reminder_off|Mati
 reminder_title|Waktunya untuk suatu kebiasaan

@@ -173,6 +173,8 @@ new_title|Numame Yeye
 question_add|Tsɔ nyabiase kpee
 question_placeholder|Nyabiase aɖe, e.g. Ɣekaɣie medze nuɖuɖu gɔme?
 questions_label|Bia ne èwɔe vɔ
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Ðo ŋku edzi nam le
 reminder_off|Tsi
 reminder_title|Ɣeyiɣi na numame aɖe

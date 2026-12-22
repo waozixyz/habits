@@ -173,6 +173,8 @@ new_title|新しい習慣
 question_add|質問を追加
 question_placeholder|質問 (例: 何時に食べ始めた?)
 questions_label|完了時に質問
+reminder_allow|リマインダーを許可
+reminder_allow_text|リマインダーにはAndroidの許可が必要です。通知を許可してから「アラームとリマインダー」を許可してください。
 reminder_label|リマインド時刻
 reminder_off|オフ
 reminder_title|習慣の時間です

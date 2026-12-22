@@ -173,6 +173,8 @@ new_title|Նոր սովորություն
 question_add|Ավելացնել հարց
 question_placeholder|Հարց, օրինակ. Ե՞րբ սկսեցի ուտել:
 questions_label|Հարցրեք, երբ ավարտվեց
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Հիշեցրեք ինձ ժամը
 reminder_off|Անջատված
 reminder_title|Սովորության ժամանակը

@@ -188,10 +188,8 @@ export function createHabitsModule(
   return {
     frame: (time) => {
       const changed = session.frame(time);
-      if (ownsHost(provider.host)) {
-        reminderFrame();
-      }
-      return changed;
+      const answered = ownsHost(provider.host) && reminderFrame();
+      return changed || answered;
     },
     archive: session.archive,
     importBatch: provider.importBatch,

@@ -173,6 +173,8 @@ new_title|Nay kewoonheet
 question_add|Fraach .
 question_placeholder|Een frooch, z.B. Wan hon ich aan kefang se ëse?
 questions_label|Froo wan tas fërtich is
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Eriner mich an
 reminder_off|Aus
 reminder_title|Tsayt fer een kewoonheet .

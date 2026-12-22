@@ -173,6 +173,8 @@ new_title|नया आदत के बारे में बतावल ग�
 question_add|सवाल जोड़ल जाला
 question_placeholder|कवनो सवाल, जइसे कि. हम कब से खाए लगनी?
 questions_label|जब कइल जाला त पूछीं
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|पर याद दिला दीं
 reminder_off|बंद बा
 reminder_title|एगो आदत के समय

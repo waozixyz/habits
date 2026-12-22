@@ -173,6 +173,8 @@ new_title|नवी संवय
 question_add|प्रस्न जोडचो
 question_placeholder|एक प्रस्न, उदा. केन्ना जेवपाक लागलो?
 questions_label|केल्यार विचारप
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|म्हाका याद करून दिवप
 reminder_off|बंद
 reminder_title|एके संवयेचो वेळ

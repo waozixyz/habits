@@ -173,6 +173,8 @@ new_title|አዲስ ልማድ
 question_add|ጥያቄ ጨምር
 question_placeholder|ጥያቄ፣ ለምሳሌ. መብላት የጀመርኩት መቼ ነው?
 questions_label|ሲጨርሱ ይጠይቁ
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|አስታውሰኝ በ
 reminder_off|ጠፍቷል
 reminder_title|ለልማድ ጊዜ

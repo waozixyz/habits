@@ -173,6 +173,8 @@ new_title|Аҵас ҿыц
 question_add|Азҵаара ацҵа
 question_placeholder|Азҵаара, е.г. Ианбалагеи акрыфара?
 questions_label|Ианыҟаҵахо шәазҵаа
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Исгәалашәыршәа
 reminder_off|Иҿыхуп
 reminder_title|Аҵас аамҭа

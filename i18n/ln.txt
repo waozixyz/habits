@@ -173,6 +173,8 @@ new_title|Momeseno ya sika
 question_add|Bakisa motuna
 question_placeholder|Motuna, ndakisa. Ntango nini nabandaki kolya?
 questions_label|Tuna tango nini esalemi
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Kundolisa ngai na
 reminder_off|Kolongolama
 reminder_title|Tango ya momesano

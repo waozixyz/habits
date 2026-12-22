@@ -173,6 +173,8 @@ new_title|Nei Gewunnecht
 question_add|Fro derbäi
 question_placeholder|Eng Fro, z.B. Wéini hunn ech ugefaang ze iessen?
 questions_label|Frot wann et fäerdeg ass
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Erënnert mech un
 reminder_off|Aus
 reminder_title|Zäit fir eng Gewunnecht

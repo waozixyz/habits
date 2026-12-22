@@ -173,6 +173,8 @@ new_title|Νέα Συνήθεια
 question_add|Προσθήκη ερώτησης
 question_placeholder|Μια ερώτηση, π.χ. Πότε άρχισα να τρώω;
 questions_label|Ρωτήστε όταν τελειώσετε
+reminder_allow|Να επιτρέπονται οι υπενθυμίσεις
+reminder_allow_text|Οι υπενθυμίσεις χρειάζονται την άδειά σας στο Android. Επιτρέψτε τις ειδοποιήσεις και μετά «Ξυπνητήρια και υπενθυμίσεις».
 reminder_label|Θύμισέ μου στο
 reminder_off|Ανενεργό
 reminder_title|Ώρα για μια συνήθεια

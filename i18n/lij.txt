@@ -173,6 +173,8 @@ new_title|Neuva abitudine
 question_add|Azzonta domanda
 question_placeholder|Unna domanda, p.e. Quande ò comensou à mangiâ?
 questions_label|Domanda quande l'é fæto
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Regordâme a-o
 reminder_off|Spento
 reminder_title|Tempo pe unn'andio

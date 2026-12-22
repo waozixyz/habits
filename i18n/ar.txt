@@ -173,6 +173,8 @@ new_title|عادة جديدة
 question_add|أضف سؤالا
 question_placeholder|سؤال، على سبيل المثال. متى بدأت الأكل؟
 questions_label|اسأل عند الانتهاء
+reminder_allow|السماح بالتذكيرات
+reminder_allow_text|تحتاج التذكيرات إلى إذنك في Android. اسمح بالإشعارات ثم بـ«المنبهات والتذكيرات».
 reminder_label|ذكرني في
 reminder_off|إيقاف
 reminder_title|وقت العادة

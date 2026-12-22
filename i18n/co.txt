@@ -173,6 +173,8 @@ new_title|New Habitu
 question_add|Add question
 question_placeholder|Una quistione, p.e. Quandu aghju cuminciatu à manghjà ?
 questions_label|Ask quannu fattu
+reminder_allow|Allow reminders
+reminder_allow_text|Reminders need your permission in Android. Allow notifications, then “Alarms & reminders”.
 reminder_label|Ricordatemi à
 reminder_off|Off
 reminder_title|Tempu per un abitudine
