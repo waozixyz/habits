@@ -11,7 +11,7 @@ import "ziran/mui/accordion.css";
 import "ziran/mui/platform.css";
 import "./app.css";
 import type { Element } from "ziran";
-import { profileTheme } from "waozi/entity/profile";
+import { profileTheme, standaloneAccountsDue } from "waozi/entity/profile";
 
 export const appearance = profileTheme();
 import "./history/history.css";
@@ -23,8 +23,9 @@ import { drag } from "./list/reorder";
 import { editor } from "./editor/state";
 import { refreshShortcuts } from "./links/shortcuts";
 import { languageCodes, languageDirections } from "ziran/i18n/languages";
+import { documents } from "ziran/storage/documents";
 import { localDate, now } from "ziran/time/time";
-import { model } from "./data/client";
+import { model, writeStatus } from "./data/client";
 import { initialize } from "./setup";
 import { ReorderPreview } from "./list/reorder-view";
 import { dayPress } from "./list/day-press";
@@ -47,6 +48,25 @@ import {
   listPositionPending,
   restoreListPosition
 } from "./navigation/overview";
+
+// Storage wakes the window when a habit or the account changes. Where it can't, the
+// host keeps asking four times a second.
+const records = documents("habits");
+let quietSince = -1;
+
+function sleep(time: number): { nextFrame: number } | false {
+  if (quietSince < 0 || time < quietSince) {
+    quietSince = time;
+  }
+  // Signing in computes a step per frame, so its accounts are due at once.
+  const wait = Math.min(1000, standaloneAccountsDue() - Date.now());
+  return time - quietSince >= 2000 &&
+    wait > 0 &&
+    writeStatus.value !== "pending" &&
+    records.changes?.() !== undefined
+    ? { nextFrame: time + wait }
+    : false;
+}
 
 let clock = now();
 let date = localDate(clock);
@@ -117,7 +137,7 @@ export function App(props: {
         const timeChanged = clockChanged();
         const noticeChanged = refreshNotifications();
         const menuChanged = state.screen.value !== "overview" && closeAddMenu();
-        return (
+        if (
           shortcutsChanged ||
           themeChanged ||
           dataChanged ||
@@ -126,7 +146,11 @@ export function App(props: {
           timeChanged ||
           noticeChanged ||
           menuChanged
-        );
+        ) {
+          quietSince = -1;
+          return true;
+        }
+        return sleep(time);
       }}
       id={`screen-${state.screen.value}${state.screen.value === "habit" ? "-" + state.openId.value + "-" + state.habitTab.value : ""}`}
       style={

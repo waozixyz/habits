@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- An open Habits wakes once a second instead of four times while nothing changes.
+
 - Every dialog has one title and one close button, scrolls long content and keeps its buttons at the bottom, side by side and the same size. The entry dialog no longer has a second Cancel at the top.
 
 - The unsaved-changes dialog stacks its three buttons, Save first, so long labels fit on narrow screens.
