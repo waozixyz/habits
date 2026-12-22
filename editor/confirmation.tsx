@@ -28,13 +28,14 @@ export function EditorConfirmation() {
         </DialogBody>
         <DialogActions>
           <button
-            id="discard-editor"
-            className="mui-outlined mui-error"
+            id="save-unsaved-editor"
+            className="mui-filled"
+            disabled={writeStatus.value === "pending"}
             onClick={() => {
-              confirmEditor("discard");
+              confirmEditor("save");
             }}
           >
-            {t(state.locale.value, "discard_button")}
+            {t(state.locale.value, "save_button")}
           </button>
           <button
             id="keep-editor"
@@ -47,14 +48,13 @@ export function EditorConfirmation() {
             {t(state.locale.value, "keep_editing")}
           </button>
           <button
-            id="save-unsaved-editor"
-            className="mui-filled"
-            disabled={writeStatus.value === "pending"}
+            id="discard-editor"
+            className="mui-outlined mui-error"
             onClick={() => {
-              confirmEditor("save");
+              confirmEditor("discard");
             }}
           >
-            {t(state.locale.value, "save_button")}
+            {t(state.locale.value, "discard_button")}
           </button>
         </DialogActions>
       </Dialog>

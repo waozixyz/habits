@@ -26,6 +26,15 @@ function canSave(): boolean {
   return owner === recordOwner.value && canChangeShop() && value >= 0 && value <= 9999;
 }
 
+// Opens the bank with the current limit, 0 when none was set.
+export function openBorrow() {
+  if (canChangeShop()) {
+    owner = recordOwner.value;
+    draft.value = String(borrowLimit());
+    state.dialog.value = "borrow";
+  }
+}
+
 export function BorrowButton() {
   return (
     <button
@@ -34,13 +43,7 @@ export function BorrowButton() {
       aria-label={t(state.locale.value, "shop_borrow_label")}
       title={t(state.locale.value, "shop_borrow_label")}
       disabled={!canChangeShop()}
-      onClick={() => {
-        if (canChangeShop()) {
-          owner = recordOwner.value;
-          draft.value = String(borrowLimit());
-          state.dialog.value = "borrow";
-        }
-      }}
+      onClick={openBorrow}
     >
       <svg width={22} height={22} viewBox="0 0 24 24" aria-hidden={true}>
         <path

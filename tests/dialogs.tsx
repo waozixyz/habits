@@ -19,7 +19,7 @@ import { holdDraft } from "../statistics/practice-state";
 import { PracticePicker, AppPicker } from "../editor/linked-practices";
 import { EditorConfirmation } from "../editor/confirmation";
 import { RewardForm } from "../shop/form";
-import { BorrowDialog } from "../shop/borrow";
+import { BorrowDialog, openBorrow } from "../shop/borrow";
 import { BuyConfirmation } from "../shop/confirmation";
 import { addReward } from "../shop/state";
 
@@ -126,9 +126,32 @@ const steps: [string, () => void][] = [
     addReward();
   }],
   ["bank", () => {
-    state.dialog.value = "borrow";
+    openBorrow();
   }],
   ["buy", () => {
+    state.rewardId.value = "fixture-reward";
+    state.dialog.value = "buy";
+  }],
+  // German has some of the longest button labels.
+  ["de-unsaved", () => {
+    state.locale.value = 1;
+    state.screen.value = "editor";
+    state.dialog.value = "unsaved";
+  }],
+  ["de-delete-habit", () => {
+    state.dialog.value = "delete-habit";
+  }],
+  ["de-hold-edit", () => hold(false)],
+  ["de-entry", () => {
+    state.screen.value = "overview";
+    state.openId.value = "fixture-entry";
+    openEntry("");
+  }],
+  ["de-reward-editor", () => {
+    state.screen.value = "shop";
+    addReward();
+  }],
+  ["de-buy", () => {
     state.rewardId.value = "fixture-reward";
     state.dialog.value = "buy";
   }]

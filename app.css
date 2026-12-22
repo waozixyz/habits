@@ -804,3 +804,12 @@ textarea.field {
 .habits .ziran-dialog-actions {
   align-items: stretch;
 }
+/* Three choices never fit side by side in a 380 px dialog: stack them, the
+ * primary one first. */
+#unsaved-editor .ziran-dialog-actions {
+  flex-direction: column;
+}
+#unsaved-editor .ziran-dialog-actions button {
+  flex: none;
+  width: 100%;
+}
