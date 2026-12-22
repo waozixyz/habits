@@ -32,6 +32,10 @@ with tempfile.TemporaryDirectory(prefix="habits-breeze-audit-") as data:
         ["./ziran", "run", "../waozi/habits/tests/breeze-audit.ts"],
         cwd=root, env=dict(env, XDG_DATA_HOME=data), check=True, timeout=180,
     )
+    subprocess.run(
+        ["./ziran", "run", "../waozi/habits/tests/breeze-layouts.ts"],
+        cwd=root, env=dict(env, XDG_DATA_HOME=data), check=True, timeout=180,
+    )
 
 display = subprocess.Popen(
     ["Xvfb", "-displayfd", "1", "-screen", "0", "1280x1024x24", "-nolisten", "tcp"],

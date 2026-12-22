@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Test that the records of all seven sync collections as Breeze 2.2.0 wrote them keep their envelopes and are read and written back unchanged.
+
+- Import habits and their days from Breeze 1.x, 2.0 and 2.1 before 2.1.43, whose databases have no entries, changes, rewards or coins. Only those releases' exact layouts are accepted; newer columns get the values Breeze 2.1 gave them when it upgraded.
+
 - Confirm archiving from the habit editor with the same toast as dragging a habit to the archive. Keep the back and check-in labels of a habit on one line.
 
 - Pin Entity 27f62ef, the shared toast and the settled SDK cohort, so builds without local links have the toast and a matching device secret store.

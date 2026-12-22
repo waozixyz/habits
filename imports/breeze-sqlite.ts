@@ -77,6 +77,104 @@ function checkChoices(rows: SqlRow[], field: string, questions: boolean) {
   }
 }
 
+// Breeze before 2.1.43 (Inner Breeze 1.x, 2.0 and early 2.1) kept habits and
+// their days without the tables added later. Each layout is the exact set of
+// habit columns that release left on disk; the newer columns get the values
+// Breeze 2.1 gave them when it upgraded such a database (its schema_sql.zi):
+// the column defaults, and coins earned from the day of the upgrade.
+const baseColumns =
+  "id,user_id,name,color_r,color_g,color_b,sync_mode,sync_activity,counter_enabled,sort_order,deleted_at,updated_at";
+const olderLayouts = [
+  // 1.4.3 to 1.7.0
+  { columns: baseColumns, missing: "habit_entries,habit_changes,habit_rewards,habit_coins" },
+  // 1.7.1 to 1.9.0
+  { columns: baseColumns + ",description", missing: "habit_entries,habit_changes,habit_rewards,habit_coins" },
+  // 1.9.1 to 1.9.19
+  {
+    columns: baseColumns + ",description,weekdays,reminder_hour",
+    missing: "habit_entries,habit_changes,habit_rewards,habit_coins"
+  },
+  // 2.0.0 to 2.1.31
+  {
+    columns: baseColumns + ",description,counter_target,weekdays,reminder_hour",
+    missing: "habit_entries,habit_changes,habit_rewards,habit_coins"
+  },
+  // 2.1.32 to 2.1.42
+  {
+    columns:
+      baseColumns +
+      ",description,counter_target,weekdays,reminder_hour,deactivated,icon,schedule,questions,span,span_goal,span_low,span_high",
+    missing: "habit_rewards,habit_coins"
+  }
+];
+const upgradedColumns: Record<string, string> = {
+  $description: "''",
+  $counter_target: "1",
+  $weekdays: "0",
+  $reminder_hour: "-1",
+  $deactivated: "0",
+  $icon: "0",
+  $schedule: "''",
+  $questions: "''",
+  $span: "0",
+  $span_goal: "0",
+  $span_low: "0",
+  $span_high: "0",
+  $custom_coins: "0",
+  $coin_halves: "0",
+  $difficulty: "0",
+  $coins_from: "CAST(strftime('%Y%m%d','now','localtime') AS INTEGER)"
+};
+const dayColumns = "habit_id,local_date,completed,count,session_count,updated_at";
+
+function columnNames(database: Database, table: string): string {
+  const rows = database.query("SELECT name FROM pragma_table_info(?) ORDER BY name", [table]);
+  const names: string[] = [];
+  for (let i = 0; i < rows.length; i++) {
+    names.push(String(rows[i].name));
+  }
+  return names.join(",");
+}
+
+function sortedNames(list: string): string {
+  return list.split(",").sort().join(",");
+}
+
+function tablePresent(database: Database, name: string): boolean {
+  return (
+    database.query("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", [name]).length > 0
+  );
+}
+
+// The habit columns an older layout lacks, as SQL that adds their upgraded
+// values, or "" for the current layout. Any other layout is an error.
+function olderLayoutColumns(database: Database, missing: string[]): string {
+  if (missing.length === 0) {
+    return "";
+  }
+  const habits = columnNames(database, "habits");
+  for (let i = 0; i < olderLayouts.length; i++) {
+    const layout = olderLayouts[i];
+    if (
+      habits === sortedNames(layout.columns) &&
+      missing.join(",") === layout.missing &&
+      columnNames(database, "habit_days") === sortedNames(dayColumns)
+    ) {
+      let sql = "";
+      const names = Object.keys(upgradedColumns);
+      const present = "," + layout.columns + ",";
+      for (let j = 0; j < names.length; j++) {
+        const name = names[j].slice(1);
+        if (present.indexOf("," + name + ",") < 0) {
+          sql += "," + upgradedColumns[names[j]] + " AS " + name;
+        }
+      }
+      return sql;
+    }
+  }
+  throw "breeze.schema";
+}
+
 export function readBreezeDatabase(database: Database, owner: string): Records {
   database.exec("PRAGMA trusted_schema=OFF; PRAGMA query_only=ON");
   const integrity = database.query("PRAGMA quick_check", []);
@@ -92,16 +190,27 @@ export function readBreezeDatabase(database: Database, owner: string): Records {
     "habit_coins",
     "settings"
   ];
+  const missing: string[] = [];
   for (let i = 0; i < tables.length; i++) {
-    requireBreezeTable(database, tables[i]);
+    if (i >= 2 && i <= 5 && !tablePresent(database, tables[i])) {
+      missing.push(tables[i]);
+    } else {
+      requireBreezeTable(database, tables[i]);
+    }
   }
+  const upgraded = olderLayoutColumns(database, missing);
   const groups: Record<string, unknown> = {};
   let count = 0;
   let bytes = 0;
   for (let i = 0; i < recordGroups.length; i++) {
     const group = recordGroups[i];
     const table = tables[i];
-    let sql = "SELECT * FROM " + table + " WHERE user_id=?";
+    if (contains(missing, table)) {
+      groups[group] = [];
+      continue;
+    }
+    let sql =
+      "SELECT *" + (group === "habits" ? upgraded : "") + " FROM " + table + " WHERE user_id=?";
     let order = " ORDER BY id";
     if (group === "days") {
       sql =
