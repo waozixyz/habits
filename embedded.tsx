@@ -185,7 +185,7 @@ export function createHabitsModule(
   options: HabitsModuleOptions = {}
 ): HabitsModuleSession {
   const provider = createModuleProvider(selected, options);
-  const session = createTabSession(provider, provider.scope, true);
+  const session = createTabSession(provider, provider.scope, true, true);
   return {
     frame: (time) => {
       const changed = session.frame(time);
@@ -201,7 +201,8 @@ export function createHabitsModule(
 function createTabSession(
   provider: { host: HabitsHost; frame: (time: number) => boolean },
   selected: () => LegacyHabitsScope | undefined,
-  guest: boolean
+  guest: boolean,
+  usesLocalRecords = false
 ): HabitsTabSession {
   let connected = false;
   function scope(): LegacyHabitsScope | undefined {
@@ -278,7 +279,7 @@ function createTabSession(
       const changed = provider.frame(time);
       if (!connected) {
         connected = true;
-        connect(provider.host);
+        connect(provider.host, usesLocalRecords);
         return true;
       }
       if (!ownsHost(provider.host)) {

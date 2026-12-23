@@ -16,6 +16,14 @@ let active: HabitRecord[] = [];
 let inactive: HabitRecord[] = [];
 const retained = signal("");
 
+interface RowIndex {
+  rows?: HabitRecord[];
+  positions: Record<string, number>;
+}
+
+const activeIndex: RowIndex = { positions: {} };
+const inactiveIndex: RowIndex = { positions: {} };
+
 let previousRows: HabitRecord[] | undefined;
 let previousFocus = "";
 let previousDrag = "";
@@ -110,6 +118,21 @@ export function retainHabit(id: string) {
   retained.value = id;
 }
 
+function rowIndex(all: HabitRecord[], paused: boolean): Record<string, number> {
+  const index = paused ? inactiveIndex : activeIndex;
+  if (index.rows !== all) {
+    index.rows = all;
+    index.positions = {};
+    for (let i = 0; i < all.length; i++) {
+      const key = "$" + all[i].id;
+      if (index.positions[key] === undefined) {
+        index.positions[key] = i;
+      }
+    }
+  }
+  return index.positions;
+}
+
 export function retainedRows(paused: boolean, dragging: string): number[] {
   if (!paused) {
     renderedWindow = undefined;
@@ -137,11 +160,28 @@ export function retainedRows(paused: boolean, dragging: string): number[] {
   ) {
     return previousIndices;
   }
+  // The range changes while scrolling. Resolve the exceptional rows only
+  // when needed and rebuild their index when the ordering changes.
+  const positions = focused === "" && dragging === "" ? undefined : rowIndex(all, paused);
+  const focusIndex = positions?.["$" + focused] ?? -1;
+  const dragIndex = positions?.["$" + dragging] ?? -1;
+  const firstExtra = Math.min(focusIndex, dragIndex);
+  const secondExtra = Math.max(focusIndex, dragIndex);
   const keep: number[] = [];
-  for (let i = 0; i < all.length; i++) {
-    if ((i >= first && i < end) || all[i].id === focused || all[i].id === dragging) {
-      keep.push(i);
-    }
+  if (firstExtra >= 0 && firstExtra < first) {
+    keep.push(firstExtra);
+  }
+  if (secondExtra >= 0 && secondExtra < first && secondExtra !== firstExtra) {
+    keep.push(secondExtra);
+  }
+  for (let i = first; i < end; i++) {
+    keep.push(i);
+  }
+  if (firstExtra >= end) {
+    keep.push(firstExtra);
+  }
+  if (secondExtra >= end && secondExtra !== firstExtra) {
+    keep.push(secondExtra);
   }
   previousRows = all;
   previousFocus = focused;

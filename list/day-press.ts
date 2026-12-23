@@ -19,18 +19,27 @@ let screen = "",
   habitTab = "",
   monthOffset = 0;
 
-function valid(): boolean {
+function sameView(): boolean {
   return (
     owner === recordOwner.value &&
-    records === model.value &&
-    readStatus.value === "ok" &&
-    writeStatus.value !== "pending" &&
     state.screen.value === screen &&
     state.openId.value === openId &&
     state.activeDate.value === activeDate &&
     state.habitTab.value === habitTab &&
     state.monthOffset.value === monthOffset &&
-    state.dialog.value === "" &&
+    state.dialog.value === ""
+  );
+}
+
+function writable(): boolean {
+  return readStatus.value === "ok" && writeStatus.value !== "pending";
+}
+
+function valid(): boolean {
+  return (
+    sameView() &&
+    records === model.value &&
+    writable() &&
     findHabit(habitId) !== undefined
   );
 }
@@ -52,7 +61,7 @@ const gesture = pressGesture({
 
 function remember(id: string, date: number) {
   owner = recordOwner.value;
-  records = model.value;
+  records = writable() ? model.value : undefined;
   habitId = id;
   localDate = date;
   target = id + ":" + String(date);
@@ -70,7 +79,7 @@ export const dayPress = {
       return;
     }
     const habit = findHabit(id);
-    if (!habit || readStatus.value !== "ok" || writeStatus.value === "pending") {
+    if (!habit || (state.screen.value !== "overview" && !writable())) {
       return;
     }
     remember(id, date);
@@ -82,9 +91,15 @@ export const dayPress = {
       return false;
     }
   },
-  move: (event: PointerEvent) => panRows(event, gesture.move),
+  move: (event: PointerEvent) => {
+    if (!sameView()) {
+      gesture.cancel();
+      return false;
+    }
+    return panRows(event, gesture.move);
+  },
   release: (event: PointerEvent) => {
-    if (!valid()) {
+    if (!(screen === "overview" ? sameView() : valid())) {
       gesture.cancel();
     }
     gesture.release(event);
@@ -98,7 +113,8 @@ export const dayPress = {
     gesture.click(target, event);
   },
   frame: (time: number): boolean => {
-    if (!valid()) {
+    // A check-in or sync can invalidate this tap without interrupting its pan.
+    if (!(screen === "overview" ? sameView() : valid())) {
       gesture.cancel();
       return false;
     }
