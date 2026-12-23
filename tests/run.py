@@ -38,6 +38,11 @@ subprocess.run(
 )
 
 subprocess.run(
+    ["python3", str(Path(__file__).with_name("older-app.py"))],
+    env=env, check=True, timeout=420,
+)
+
+subprocess.run(
     ["./tools/refuse-user-data", "./ziran", "run", "../waozi/habits/tests/list-rows.ts"],
     cwd=root, env=env, check=True, timeout=180,
 )
