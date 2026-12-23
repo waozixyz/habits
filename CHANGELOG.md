@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Ticking and scrolling are faster when you have many habits, and a save no longer stops a swipe. Thanks to Peter Willemsen.
 - A new, empty profile always starts with its first habits.
 - After signing in, a turning circle shows that your habits are still on their way.
 - A habit ticked today no longer reminds today; unticking it brings the reminder back.

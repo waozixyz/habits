@@ -162,7 +162,8 @@ export function retainedRows(paused: boolean, dragging: string): number[] {
   }
   // The range changes while scrolling. Resolve the exceptional rows only
   // when needed and rebuild their index when the ordering changes.
-  const positions = focused === "" && dragging === "" ? undefined : rowIndex(all, paused);
+  const positions =
+    focused === "" && dragging === "" ? undefined : rowIndex(all, paused);
   const focusIndex = positions?.["$" + focused] ?? -1;
   const dragIndex = positions?.["$" + dragging] ?? -1;
   const firstExtra = Math.min(focusIndex, dragIndex);
