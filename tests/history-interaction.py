@@ -47,7 +47,7 @@ with tempfile.TemporaryDirectory(prefix="habits-history-input-") as data:
             private = dict(environment, DISPLAY=":" + number)
             with (artifacts / "app.log").open("wb") as log:
                 app = subprocess.Popen(
-                    ["stdbuf", "-oL", "../../ziran/ziran", "run", "tests/history-interaction.tsx"],
+                    ["../../ziran/tools/refuse-user-data", "stdbuf", "-oL", "../../ziran/ziran", "run", "tests/history-interaction.tsx"],
                     cwd=project, env=private, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                     start_new_session=True,
                 )

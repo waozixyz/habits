@@ -44,7 +44,7 @@ for width, height, theme in ((360, 640, "light"), (360, 640, "dark"),
     try:
         env["DISPLAY"] = ":" + display.stdout.readline().strip()
         app = subprocess.Popen(
-            ["stdbuf", "-oL", ziran, "run", "tests/dialogs.tsx"], cwd=habits, env=env,
+            ["../../ziran/tools/refuse-user-data", "stdbuf", "-oL", ziran, "run", "tests/dialogs.tsx"], cwd=habits, env=env,
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
         deadline = time.monotonic() + 300
         pending, fitted, shots, done = b"", False, 0, False

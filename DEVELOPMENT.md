@@ -566,7 +566,7 @@ It does not restrict discovery to those apps.
 Run the focused SDK consumer/compatibility test from the Ziran checkout:
 
 ```sh
-./ziran run ../waozi/habits/tests/links-protocol.ts
+tools/private-app ./ziran run ../waozi/habits/tests/links-protocol.ts
 ```
 
 `host/` separates provider contracts, wire codecs, endpoint calls, coin events,
