@@ -108,10 +108,19 @@ function saveArchived(archived: boolean) {
   editHabit("offline-habit");
   editor.draft.value.deactivated = archived;
   save();
-  check(notification.value === "", "no confirmation before the durable write");
+  // A quick store has already written it when save() returns.
+  check(
+    notification.value === "" || writeStatus.value === "ok",
+    `"${notification.value}" shows before the durable write`
+  );
   for (let i = 0; i < 20000 && writeStatus.value === "pending"; i++)
     settleWrites();
   check(writeStatus.value === "ok", "editor save becomes durable");
+  check(
+    createAccountStore(storage, scope).read().records.habits[0].deactivated ===
+      archived,
+    "another store reads the saved habit"
+  );
 }
 dismissNotification();
 saveArchived(true);
