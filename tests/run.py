@@ -12,6 +12,10 @@ root = Path(__file__).resolve().parents[3] / "ziran"
 env = dict(os.environ, HARMONY_DESKTOP_RECOVERY="0", XMODIFIERS="@im=none", LC_ALL="C.UTF-8")
 for key in ("DISPLAY", "WAYLAND_DISPLAY", "XAUTHORITY", "DBUS_SESSION_BUS_ADDRESS"):
     env.pop(key, None)
+# Without folders of its own a test would open the user's records and sync them.
+private = tempfile.TemporaryDirectory(prefix="habits-tests-")
+for key in ("DATA", "CONFIG", "STATE"):
+    env[f"XDG_{key}_HOME"] = f"{private.name}/{key.lower()}"
 
 subprocess.run(
     ["./ziran", "run", "../waozi/habits/tests/history.ts"],
