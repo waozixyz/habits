@@ -29,7 +29,7 @@ import {
   commit
 } from "./client";
 import { restoreView } from "../host/view";
-import { syncStatus } from "../host/client";
+import { syncState, syncStatus } from "../host/client";
 import { state } from "../state";
 import { refreshProfileLanguage } from "../account-language";
 import {
@@ -73,6 +73,7 @@ export function startStandalone() {
     recordAccess = undefined;
     localAccess = undefined;
     setLinkStore({});
+    syncState.value = { pending: false, revision: "" };
     syncStatus.value = "unavailable";
   }
   function closeWriteScope() {
@@ -183,6 +184,7 @@ export function startStandalone() {
           if (refreshed) {
             refreshRecords();
           }
+          syncState.value = { pending: false, revision: "" };
         },
         {
           accepts: (collection) => collectionIndex(collection) >= 0,
@@ -191,6 +193,7 @@ export function startStandalone() {
         }
       );
       active = service;
+      syncState.value = { pending: true, revision: "" };
       // Account edits are durable locally before the first download. The
       // exchange fetches the node snapshot before uploading the queued edits.
       const records = { read: store.read, commit: store.commit, accountScoped: true };

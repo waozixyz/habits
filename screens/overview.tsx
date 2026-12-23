@@ -17,6 +17,7 @@ import {
   tableContentWidth
 } from "../list/layout";
 import { dayLabel, inactiveCount } from "../list/presentation";
+import { CircularProgress } from "ziran/mui/circular-progress";
 import { VirtualList } from "ziran/ui/virtual-list";
 import {
   activeHabits,
@@ -137,6 +138,11 @@ function renderInactiveHabit(index: number) {
   );
 }
 
+// After signing in, until the first download has brought the account's habits.
+function awaitingHabits(): boolean {
+  return syncState.value.pending && model.value.habits.length === 0;
+}
+
 // Read widths in a child binding, after the heading and viewport probes mount.
 function tableContent() {
   const offsets = [0, 1, 2, 3, 4, 5, 6];
@@ -170,6 +176,9 @@ function tableContent() {
           rowMemo={activeRowMemo}
           render={renderActiveHabit}
         />
+        <div className="habits-loading" when={awaitingHabits()}>
+          <CircularProgress id="habits-loading" label={() => t(state.locale.value, "syncing")} />
+        </div>
         <p className="empty-habits" when={activeHabits().length === 0 && !syncState.value.pending && syncStatus.value !== "failed"}>
           {t(state.locale.value, "empty_title")}
         </p>

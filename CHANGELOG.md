@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- After signing in, a turning circle shows that your habits are still on their way.
 - A habit ticked today no longer reminds today; unticking it brings the reminder back.
 - Choosing a reminder time explains in a dialog which Android permission is missing and leads to its settings page.
 - While Android withholds reminders, the reminder row says so and offers the same dialog.

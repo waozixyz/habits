@@ -413,6 +413,11 @@ textarea.field {
   margin: 0;
   font-size: var(--mui-font-13);
 }
+.habits-loading {
+  display: flex;
+  justify-content: center;
+  padding: 48px 0;
+}
 .empty-habits {
   margin: 20px 12px;
   font-size: var(--mui-font-13);
