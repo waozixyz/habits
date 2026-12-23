@@ -467,7 +467,9 @@ function sync(device: Profile, lost = 0): number {
       check(staged === "ok", "page accepted: " + staged);
     }
     let status = exchange.finish();
-    for (let j = 0; j < 100000 && status === "pending"; j++) status = exchange.finish();
+    // By time, not by turns: a busy computer needs longer for a write.
+    const until = Date.now() + 20000;
+    while (status === "pending" && Date.now() < until) status = exchange.finish();
     check(status === "ok", "sync finished: " + status);
     if (store.uploads(1).writes.length === 0 && i > 0) return i + 1;
   }

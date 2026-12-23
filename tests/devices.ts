@@ -102,7 +102,8 @@ export function once(store: Store, answered: boolean) {
   });
   check(staged === "ok", "page accepted: " + staged);
   let status = exchange.finish();
-  for (let i = 0; i < 100000 && status === "pending"; i++) {
+  const until = Date.now() + 20000;
+  while (status === "pending" && Date.now() < until) {
     status = exchange.finish();
   }
   check(status === "ok", "sync finished: " + status);
@@ -129,7 +130,8 @@ export function save(store: Store, change: (rows: Records, now: Records) => void
     records: rows
   });
   check(receipt.status === "ok", "saved: " + receipt.status);
-  for (let i = 0; i < 100000 && receipt.write !== undefined; i++) {
+  const until = Date.now() + 20000;
+  while (receipt.write !== undefined && Date.now() < until) {
     if (receipt.write.done()) {
       return;
     }
