@@ -24,6 +24,7 @@ import { pictureFromHost } from "waozi/entity/profile";
 
 let host: HabitsHost | undefined,
   hostOwner = 0,
+  localRecords = false,
   accountReported = false,
   nodeReported = false,
   boundScope: string | undefined;
@@ -179,12 +180,15 @@ function bindScope(
   resetScopedStatus();
   setLinkStore({});
   const owner = recordOwner.value + 1;
+  const records = {
+    ...value.records,
+    accountScoped: accountStatus.value === "ok" || value.records.accountScoped === true
+  };
+  // The embedded store validates decoded documents and merged rows before
+  // publishing them. Keep its immutable snapshots so check-ins retain the
+  // identity of unchanged rows and the metadata for the edited day.
   const status: Status = setRecordStore(
-    checkedStore({
-      ...value.records,
-      accountScoped:
-        accountStatus.value === "ok" || value.records.accountScoped === true
-    }),
+    localRecords ? records : checkedStore(records),
     (before, change) => {
       if (!current(generation, owner)) {
         return;
@@ -214,8 +218,9 @@ function bindScope(
   return current(generation, owner) ? status : "conflict";
 }
 
-export function setHost(value: HabitsHost): Status {
+export function setHost(value: HabitsHost, usesLocalRecords = false): Status {
   host = value;
+  localRecords = usesLocalRecords;
   hosted.value = true;
   hostOwner++;
   accountReported = false;
