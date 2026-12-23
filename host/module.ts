@@ -26,6 +26,8 @@ import type { HabitsHost, ProfileHost, SyncRead } from "./contracts";
 export interface HabitsModuleScope extends LegacyHabitsScope {
   current: () => boolean;
   syncEnabled: boolean;
+  /** Keep the signed-in outbox while the host pauses network transfers. */
+  syncPaused?: boolean;
   keys?: AccountKeys;
   name?: string;
 }
@@ -84,6 +86,7 @@ function sameSelection(left: HabitsModuleScope, right: HabitsModuleScope): boole
   return (
     sameScope(left, right) &&
     left.syncEnabled === right.syncEnabled &&
+    left.syncPaused === right.syncPaused &&
     (!left.syncEnabled || left.keys?.publicKey === right.keys?.publicKey)
   );
 }
@@ -142,7 +145,7 @@ export function createModuleProvider(
       )
     };
     const keys = selection.keys;
-    if (selection.syncEnabled && keys !== undefined) {
+    if (selection.syncEnabled && !selection.syncPaused && keys !== undefined) {
       let failed = false;
       let pending = true;
       let progress: number | undefined;
