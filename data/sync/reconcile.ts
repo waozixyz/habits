@@ -3,6 +3,7 @@ import { enqueue } from "ziran/sync/outbox";
 import type { Outbox, PendingWrite, Write } from "ziran/sync/outbox";
 import type { Records, DayRecord, HabitRecord } from "../records";
 import { collections, copyKey } from "./collections";
+import { addDay, renameShares } from "./shares";
 import { number } from "./values";
 import type { QueuedWrite } from "./uploads";
 
@@ -146,6 +147,7 @@ export function mergeIds(
     const row = copyObject(at === undefined ? source : days[at]) as DayRecord;
     if (at === undefined) {
       row.habit_id = target;
+      renameShares(row, source.habit_id);
       positions[key] = days.length;
       days.push(row);
       if (source.completed && source.completion_minute > 0) {
@@ -153,7 +155,7 @@ export function mergeIds(
       }
     } else {
       row.completed = row.completed || source.completed;
-      row.count = Math.max(row.count, source.count);
+      addDay(row, source, source.habit_id);
       row.session_count = Math.max(row.session_count, source.session_count);
       row.updated_at = Math.max(row.updated_at, source.updated_at);
       days[at] = row;

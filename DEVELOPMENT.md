@@ -434,6 +434,22 @@ Edits made during download keep their newer sequences. A failed write can be
 retried; a completed exchange is idempotent. An intervening server-version change
 returns a conflict without writing or acknowledging anything.
 
+The server keeps the newer row as a whole, so rows carry what is needed to put
+changes of two devices together. Older apps keep these fields without reading them.
+
+- A counter adds up what each device did. `shares` of a day holds the count of each
+  device with its time (`data/sync/shares.ts`); the rest of `count` comes from
+  before or from an older app, and there the later one stays.
+- Any other day is decided by time: of a tick and an untick, the later one stays.
+- Habits, entries and rewards are joined by parts, such as the name or the color.
+  `times` holds when each part changed (`data/sync/fields.ts`); of two changes to
+  the same part the later one stays.
+- Habits with the same name become one, and so do their counts.
+- `startSync()` looks before it sends: without a download in the last ten seconds
+  it takes no uploads along. The next exchange, which follows at once, sends them.
+
+`tests/two-devices.ts` checks this with several stores and a server in memory.
+
 Incoming reconciliation preserves pending local edits on timestamp ties, uses
 the original deletion and immutable-history rules, repairs first-download habit
 fields and retains earliest coin-start dates. Exact-name ID reconciliation and

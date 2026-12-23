@@ -1,3 +1,4 @@
+import { randomId } from "ziran";
 import { accountDocuments } from "ziran/storage/accounts";
 import type { AccountScope } from "ziran/storage/accounts";
 import type { DocumentStorage, DocumentWrite } from "ziran/storage/documents";
@@ -9,12 +10,56 @@ import { createStore } from "./store";
 import { createLegacyImporter } from "./legacy-import";
 import { mergeAccountRecords } from "./order";
 import { queueChanges } from "./queue";
-import type { Commit, Records } from "./records";
+import type { Commit, DayRecord, Records } from "./records";
+import { dayEdit, rowFinder } from "./merge";
+import { groups } from "./sync/collections";
+import { hasParts, noteTimes } from "./sync/fields";
+import { noteShare } from "./sync/shares";
 import type { Status } from "./endpoints";
 import { selectUploads } from "./sync/uploads";
 import type { Upload } from "waozi/entity/inbe-sync";
 import { validAccountDocument, outbox, copies, prepareRows } from "./sync/state";
 import { createExchange } from "./sync/exchange";
+
+// Mark what this device changed, so that a sync can keep it beside the changes of
+// other devices. The merge made new rows for the changes, so they can be written to.
+function noteChanges(
+  before: Records,
+  records: Records,
+  changes: Records,
+  device: string
+) {
+  for (let index = 0; index < groups.length; index++) {
+    const group = groups[index],
+      patch = changes[group] as Record<string, unknown>[];
+    if (patch.length === 0 || (index !== 1 && !hasParts(index))) {
+      continue;
+    }
+    const rows = records[group] as Record<string, unknown>[],
+      old = before[group] as Record<string, unknown>[],
+      find = rowFinder(rows, group, patch.length),
+      edit = index === 1 ? dayEdit(records.days) : undefined,
+      findOld = edit === undefined ? rowFinder(old, group, patch.length) : undefined;
+    for (const change of patch) {
+      const row = rows[find(change)],
+        at = findOld === undefined ? -1 : findOld(change),
+        previous = edit !== undefined ? edit.previous : at < 0 ? undefined : old[at];
+      if (index !== 1) {
+        noteTimes(previous, row, index);
+        continue;
+      }
+      const day = row as DayRecord,
+        habit =
+          records.habits[rowFinder(records.habits, "habits", 1)({ id: day.habit_id })];
+      noteShare(
+        previous as DayRecord | undefined,
+        day,
+        habit !== undefined && habit.counter_enabled,
+        device
+      );
+    }
+  }
+}
 
 function prepareAccountDocument(
   before: Snapshot,
@@ -32,8 +77,15 @@ function prepareAccountDocument(
     revision,
     Math.floor(Date.now() / 1000)
   );
+  const device =
+    typeof before.document.device === "string" ? before.document.device : randomId();
+  noteChanges(before.records, records, change.records, device);
   const next = prepareDocument(before.document, records, change.records, change.id);
-  if (next === undefined || !enqueue) {
+  if (next === undefined) {
+    return undefined;
+  }
+  next.document.device = device;
+  if (!enqueue) {
     return next;
   }
   const queued = queueChanges(outbox(before.document), records, change.records);
@@ -126,8 +178,26 @@ export function createAccountStore(
     ack = write;
     return "pending";
   }
+  // The server keeps only the newer row, so an upload can replace one from another
+  // device that this one has not seen. Look first; the upload follows at once.
+  let looked = 0;
   function startSync(upload = true) {
-    return createExchange(scoped, upload);
+    const started = createExchange(
+        scoped,
+        upload && Math.abs(Date.now() - looked) < 10000
+      ),
+      exchange = started.exchange;
+    if (exchange === undefined) {
+      return started;
+    }
+    const finish = () => {
+      const status = exchange.finish();
+      if (status === "ok") {
+        looked = Date.now();
+      }
+      return status;
+    };
+    return { status: started.status, exchange: { ...exchange, finish } };
   }
   return {
     read: store.read,

@@ -1,7 +1,8 @@
 import { parseJson } from "ziran";
 import { copyObject } from "ziran/json/json";
 import { sha256 } from "ziran/crypto/sha256";
-import type { Outbox, PendingWrite } from "ziran/sync/outbox";
+import { enqueue } from "ziran/sync/outbox";
+import type { Outbox, PendingWrite, Write } from "ziran/sync/outbox";
 import type { RemoteWrite } from "ziran/sync/inbox";
 import type { Records } from "../records";
 import { canonical, validate } from "../wire";
@@ -69,20 +70,24 @@ export function applyInbox(
       habits.push(parseJson(incoming[i].document).value as Record<string, unknown>);
     }
   }
-  const first = applyRows(before, pending, incoming, false);
-  if (first === undefined) {
+  const days: Write[] = [],
+    first = applyRows(before, pending, incoming, false, days);
+  const queued = first === undefined ? undefined : enqueue(pending, days);
+  if (first === undefined || queued === undefined) {
     return undefined;
   }
-  const renamed = mergeIds(first, pending, remoteIds(first, habits), now);
+  const renamed = mergeIds(first, queued, remoteIds(first, habits), now);
   if (renamed === undefined) {
     return undefined;
   }
-  const second = applyRows(renamed.records, renamed.outbox, incoming, true);
-  if (second === undefined) {
+  const rows: Write[] = [],
+    second = applyRows(renamed.records, renamed.outbox, incoming, true, rows);
+  const waiting = second === undefined ? undefined : enqueue(renamed.outbox, rows);
+  if (second === undefined || waiting === undefined) {
     return undefined;
   }
   const filled = habitFields(second, habits, refill, today),
-    merged = mergeIds(filled, renamed.outbox, duplicateIds(filled), now);
+    merged = mergeIds(filled, waiting, duplicateIds(filled), now);
   if (merged === undefined) {
     return undefined;
   }

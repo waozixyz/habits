@@ -1,16 +1,65 @@
 import { parseJson } from "ziran";
 import { copyObject } from "ziran/json/json";
-import type { Outbox } from "ziran/sync/outbox";
+import type { Outbox, Write } from "ziran/sync/outbox";
 import type { RemoteWrite } from "ziran/sync/inbox";
 import { dayEdit, indexRows, rowId } from "../merge";
 import { validate } from "../wire";
-import type { Records } from "../records";
+import type { DayRecord, Records } from "../records";
 import { collectionIndex, collections, copyKey, groups, schemas } from "./collections";
 import { decodeRow } from "./decode";
 import { number, text, timestamp } from "./values";
 import { encodeQuestions, decodeQuestions } from "./choices";
 import { encodeSchedules, decodeSchedules } from "./schedules";
 import { validBorrowSetting } from "./settings";
+import { hasParts, joinParts } from "./fields";
+import { joinDay } from "./shares";
+
+function bothDays(
+  here: Record<string, unknown>,
+  there: Record<string, unknown>
+): Record<string, unknown> {
+  const mine = here as DayRecord,
+    theirs = there as DayRecord,
+    both = joinDay(mine, theirs);
+  if (both === mine || both === theirs) {
+    return both;
+  }
+  if (sameDay(both, theirs)) {
+    return there;
+  }
+  if (mine.updated_at > theirs.updated_at && sameDay(both, mine)) {
+    return here;
+  }
+  both.updated_at = Math.max(mine.updated_at, theirs.updated_at) + 1;
+  return both;
+}
+
+function sameDay(first: DayRecord, second: DayRecord): boolean {
+  return (
+    first.count === second.count &&
+    first.completed === second.completed &&
+    first.shares === second.shares
+  );
+}
+
+function bothRows(
+  here: Record<string, unknown>,
+  there: Record<string, unknown>,
+  index: number
+): Record<string, unknown> | undefined {
+  const later = (here.updated_at as number) > (there.updated_at as number);
+  if (here.deleted_at !== 0) {
+    return later ? here : there;
+  }
+  const result = joinParts(here, there, index);
+  return result === undefined
+    ? undefined
+    : result.document === undefined
+      ? result.own
+        ? here
+        : there
+      : decodeRow(result.document, index, here);
+}
 
 // Sync visits the same snapshot twice (before and after habit ID repair).
 // Only detach a collection from the snapshot when a row actually changes.
@@ -35,7 +84,8 @@ export function applyRows(
   before: Records,
   outbox: Outbox,
   incoming: RemoteWrite[],
-  habits: boolean
+  habits: boolean,
+  joined: Write[]
 ): Records | undefined {
   const records = copyObject(before) as Records,
     positions: Record<string, Record<string, number>> = {},
@@ -94,14 +144,36 @@ export function applyRows(
     ) {
       continue;
     }
-    const row = decodeRow(wire, index, previous);
+    let row = decodeRow(wire, index, previous);
     if (index === 6 && timestamp(wire.updated_at, NaN) !== row?.updated_at) {
       continue;
     }
     if (row === undefined || !validate(row, schemas[index])) {
       return undefined;
     }
-    if (
+    if (at !== undefined && (index === 1 || hasParts(index))) {
+      // Keep what this device changed beside what the other one did, and send the
+      // result where the other one doesn't have it yet.
+      const waits = pending[copyKey(collections[index], remote.id)] === true;
+      const both =
+        index === 1 ? bothDays(previous, row) : bothRows(previous, row, index);
+      if (both === undefined || !validate(both, schemas[index])) {
+        return undefined;
+      }
+      if (both !== row) {
+        if (both !== previous || !waits) {
+          joined.push({
+            collection: collections[index],
+            id: remote.id,
+            document: JSON.stringify(both)
+          });
+        }
+        if (both === previous) {
+          continue;
+        }
+        row = both;
+      }
+    } else if (
       at !== undefined &&
       ((row.updated_at as number) < (previous.updated_at as number) ||
         (row.updated_at === previous.updated_at &&

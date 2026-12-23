@@ -76,6 +76,12 @@ export function encodeRow(
   if (result.updated_at === "") {
     return undefined;
   }
+  if (index === 1 && row.shares !== undefined) {
+    result.shares = row.shares;
+  }
+  if (row.times !== undefined) {
+    result.times = row.times;
+  }
   if (index === 0) {
     const habit = row as HabitRecord,
       schedule = encodeSchedules(habit.schedules),

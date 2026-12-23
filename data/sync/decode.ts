@@ -2,6 +2,7 @@ import { copyObject } from "ziran/json/json";
 import { localDate } from "ziran/time/time";
 import { decodeQuestions, decodeAnswers } from "./choices";
 import { decodeSchedules } from "./schedules";
+import { sharesText } from "./shares";
 import { number, text, timestamp } from "./values";
 import { validTargetKeys, validLinkedApps } from "../../links/targets";
 
@@ -40,6 +41,8 @@ export function decodeRow(
     row.id = text(wire.id, "");
     row.deleted_at = number(wire.deleted_at, 0);
   }
+  // What the record says about its own parts never carries over from an older one.
+  row.times = typeof wire.times === "string" ? wire.times : undefined;
   if (index === 0) {
     if (wire.linked_apps !== undefined) {
       const apps = wire.linked_apps;
@@ -111,6 +114,7 @@ export function decodeRow(
     row.local_date = number(wire.local_date, 0);
     row.completed = number(wire.completed, 0) !== 0;
     row.count = number(wire.count, row.completed ? 1 : 0);
+    row.shares = sharesText(wire.shares);
     row.session_count = number(before.session_count, 0);
     row.completion_minute = !row.completed
       ? 0
