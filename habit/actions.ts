@@ -3,8 +3,9 @@ import { state } from "../state";
 import { commit, patch, model, newId, recordOwner, writeStatus } from "../data/client";
 import { copyObject } from "ziran/json/json";
 import { now, today, localMinute } from "ziran/time/time";
-import { day, count, countFloor, complete, findHabit, habits } from "./selectors";
+import { day, countFloor, complete, findHabit, habits } from "./selectors";
 import type { DayRecord, HabitRecord } from "../data/records";
+import { dayView } from "./day-view";
 import { changesBetween } from "./changes";
 import { earned } from "../shop/wallet";
 import { dayComplete, completionMinute } from "./completion";
@@ -22,6 +23,13 @@ export function commitDay(row: DayRecord): boolean {
   if (!habit) {
     return false;
   }
+  stampCompletion(row, habit, complete(row.habit_id, row.local_date));
+  const change = patch();
+  change.days.push(row);
+  return commit(change);
+}
+
+function stampCompletion(row: DayRecord, habit: HabitRecord, wasDone: boolean) {
   const done = dayComplete(
     row.count,
     row.session_count,
@@ -30,35 +38,78 @@ export function commitDay(row: DayRecord): boolean {
   );
   row.completion_minute = completionMinute(
     done,
-    complete(row.habit_id, row.local_date),
+    wasDone,
     row.local_date,
     today(),
     localMinute(now()),
     row.completion_minute,
     false
   );
+}
+
+// Apply taps in order to one working row, including target crossings and floors.
+function editDay(
+  row: DayRecord,
+  habit: HabitRecord,
+  step: number | undefined,
+  linked: number
+) {
+  const before = dayView(habit, row, linked);
+  if (step !== undefined) {
+    const next = before.count + step;
+    if (next < before.floor || next > 2147483646) return false;
+    row.count = next;
+    row.completed = next > 0 || habit.counter_target === 0;
+  } else {
+    row.completed = !before.complete;
+    row.count = row.completed ? 1 : 0;
+  }
+  row.updated_at = now();
+  stampCompletion(row, habit, before.complete);
+  return true;
+}
+
+export function stepCount(id: string, date: number, step: number): boolean {
+  const habit = findHabit(id);
+  if (!habit) return false;
+  const row = copyObject(day(id, date)) as DayRecord;
+  const linked = sessionCount(links.value, habit, date);
+  if (row.completed && dayView(habit, row, linked).count + step === row.count) return true;
+  if (!editDay(row, habit, step, linked)) return false;
   const change = patch();
   change.days.push(row);
   return commit(change);
 }
 
-export function stepCount(id: string, date: number, step: number): boolean {
-  const habit = findHabit(id);
-  if (!habit) {
-    return false;
+export interface DayTap {
+  id: string;
+  date: number;
+  decrement: boolean;
+}
+
+// Background saving must not open an editor, follow a link or change selection.
+export function saveDayTaps(taps: DayTap[], owner: number): boolean {
+  const change = patch();
+  for (const tap of taps) {
+    const { id, date } = tap,
+      habit = findHabit(id);
+    if (
+      !habit ||
+      hasUnresolvedTargets(habit, links.value.targets, () => countFloor(id, date)) ||
+      links.value.targets.some(
+        (target) => viewOf(target) === "open" && containsTarget(habit, target)
+      )
+    ) continue;
+    const linked = sessionCount(links.value, habit, date);
+    if (!habit.counter_enabled && (linked > 0 || habit.span || habit.questions.length > 0)) continue;
+    const prior = change.days.find(
+      (row) => row.habit_id === id && row.local_date === date
+    );
+    const row = prior ?? (copyObject(day(id, date)) as DayRecord);
+    const step = habit.counter_enabled ? (tap.decrement ? -1 : 1) : undefined;
+    if (editDay(row, habit, step, linked) && !prior) change.days.push(row);
   }
-  const row = copyObject(day(id, date)) as DayRecord,
-    next = count(id, date) + step;
-  if (next < countFloor(id, date) || next > 2147483646) {
-    return false;
-  }
-  if (next === row.count && row.completed) {
-    return true;
-  }
-  row.count = next;
-  row.completed = next > 0 || habit.counter_target === 0;
-  row.updated_at = now();
-  return commitDay(row);
+  return change.days.length === 0 || commit(change, owner) || writeStatus.value === "pending";
 }
 
 export function secondaryPress(event: PointerEvent): boolean {
@@ -133,10 +184,10 @@ export function toggleDay(id: string, date: number, decrement = false) {
     return;
   }
   const row = copyObject(day(id, date)) as DayRecord;
-  row.completed = !complete(id, date);
-  row.count = row.completed ? 1 : 0;
-  row.updated_at = now();
-  commitDay(row);
+  editDay(row, habit, undefined, 0);
+  const change = patch();
+  change.days.push(row);
+  commit(change);
 }
 
 export function saveHabit(value: HabitRecord): boolean {

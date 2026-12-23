@@ -1,10 +1,12 @@
 import type { ClickEvent, PointerEvent } from "ziran";
 import { pressGesture } from "ziran/ui/press";
 import { scrollBy } from "ziran/scroll/index";
-import { model, readStatus, recordOwner, writeStatus } from "../data/client";
+import { model, readStatus, recordOwner, settleWrites, writeStatus } from "../data/client";
 import type { Records } from "../data/records";
 import { findHabit } from "../habit/selectors";
-import { toggleDay } from "../habit/actions";
+import { onWindowState } from "ziran/react/window-state";
+import { monotonicMilliseconds } from "ziran/time/time";
+import { saveDayTaps, toggleDay, type DayTap } from "../habit/actions";
 import { state } from "../state";
 import { retainHabit } from "./window";
 
@@ -21,11 +23,8 @@ let screen = "",
 
 // Taps in the list while an earlier one is being saved, which takes a moment
 // with a long history. They are saved one after the other.
-interface Tap {
+interface Tap extends DayTap {
   owner: number;
-  id: string;
-  date: number;
-  decrement: boolean;
 }
 let waiting: Tap[] = [];
 
@@ -64,6 +63,7 @@ function apply(id: string, decrement: boolean) {
   if (id !== target) {
     return;
   }
+  if (waiting.length && waiting[0].owner !== recordOwner.value) waiting = [];
   if (waiting.length === 0 && valid()) {
     retainHabit(habitId);
     toggleDay(habitId, localDate, decrement);
@@ -91,6 +91,32 @@ function flush(): boolean {
   return true;
 }
 
+// No further frame is guaranteed. Settle the in-flight write before building
+// one patch against its durable revision. Bound polling if storage stalls.
+function background() {
+  const current = recordOwner.value;
+  if (waiting.length && waiting[0].owner !== current) waiting = [];
+  const deadline = monotonicMilliseconds() + 1000;
+  function settled(): boolean {
+    while (current === recordOwner.value && writeStatus.value === "pending") {
+      if (!settleWrites() && monotonicMilliseconds() >= deadline) return false;
+    }
+    return current === recordOwner.value && writable();
+  }
+  if (!settled() || !waiting.length) return;
+  const taps = waiting;
+  waiting = [];
+  if (!saveDayTaps(taps, current) && current === recordOwner.value) {
+    waiting = taps.concat(waiting);
+    return;
+  }
+  settled();
+}
+
+onWindowState((next) => {
+  if (next === "background") background();
+});
+
 const gesture = pressGesture({
   scrollBy: (pixels) =>
     scrollBy(pixels, state.screen.value === "overview" ? "habit-drop-list" : undefined),
@@ -114,6 +140,7 @@ function remember(id: string, date: number) {
 export const dayPress = {
   active: gesture.active,
   flush,
+  background,
   start: (id: string, date: number, event: PointerEvent) => {
     if (event.button !== 0) {
       return;

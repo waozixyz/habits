@@ -18,10 +18,33 @@ let records = emptyRecords("start");
 for (const id of ["a", "b", "c"]) {
   records.habits.push(newHabit(id, id, records.habits.length));
 }
+records.habits.push({
+  ...newHabit("counter", "Count", 3),
+  counter_enabled: true,
+  counter_target: 10
+});
+function switchAccount() {
+  setRecordStore({
+    read: () => ({ status: "ok", records: { ...records, revision: "other" } }),
+    commit: () => ({ status: "failed", revision: "" })
+  });
+}
+let switchOnPoll = false;
+let staged = records;
+let polls = 0;
 let finished = true;
 let commits = 0;
 const write = {
-  done: () => finished,
+  done: () => {
+    if (switchOnPoll) {
+      switchAccount();
+      return true;
+    }
+    if (!finished && --polls > 0) return false;
+    records = staged;
+    finished = true;
+    return true;
+  },
   failed: () => false,
   conflict: () => false
 } as DocumentWrite;
@@ -30,7 +53,8 @@ setRecordStore({
   commit: (change: Commit) => {
     commits++;
     finished = false;
-    records = mergeRecords(records, change.records, change.id);
+    polls = 12;
+    staged = mergeRecords(records, change.records, change.id);
     return { status: "ok", revision: change.id, write };
   }
 });
@@ -77,13 +101,27 @@ state.screen.value = "overview";
 settle();
 check(done() === "", "the waiting tap is saved back in the list");
 
+const start = commits;
+for (let i = 0; i < 10; i++) dayPress.click("counter", date, click);
+check(commits === start + 1, "nine taps queued");
+state.screen.value = "habit";
+state.openId.value = "a";
+dayPress.background();
+dayPress.background();
+check(commits === start + 2 && writeStatus.value === "ok", "one durable background batch");
+check(records.days.find((row) => row.habit_id === "counter")?.count === 10, "ten saved");
+check(state.openId.value === "a", "background preserves selection");
+state.screen.value = "overview";
 dayPress.click("a", date, click);
 dayPress.click("b", date, click);
-finished = true;
-setRecordStore({
-  read: () => ({ status: "ok", records: emptyRecords("other") }),
-  commit: () => ({ status: "failed", revision: "" })
-});
+dayPress.click("b", date, click);
+dayPress.click("c", date, click);
+dayPress.background();
+check(done() === "accounter", "queued checkboxes preserve order and parity");
+dayPress.click("a", date, click);
+dayPress.click("b", date, click);
+switchOnPoll = true;
+dayPress.background();
 check(
   !dayPress.flush() && writeStatus.value === "ok",
   "never saved to another account"
