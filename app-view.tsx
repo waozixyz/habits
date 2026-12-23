@@ -8,7 +8,6 @@ import "ziran/mui/navigation.css";
 import "ziran/mui/layout.css";
 import "ziran/mui/progress.css";
 import "ziran/mui/accordion.css";
-import "ziran/mui/platform.css";
 import "./app.css";
 import type { Element } from "ziran";
 import { profileTheme, standaloneAccountsDue } from "waozi/entity/profile";
