@@ -14,7 +14,8 @@ import { validBorrowSetting } from "./settings";
 import { hasParts, joinParts } from "./fields";
 import { joinDay } from "./shares";
 
-function bothDays(
+/** The state of a day that is in both: one of the two rows or a new one. */
+export function bothDays(
   here: Record<string, unknown>,
   there: Record<string, unknown>
 ): Record<string, unknown> {
@@ -42,7 +43,8 @@ function sameDay(first: DayRecord, second: DayRecord): boolean {
   );
 }
 
-function bothRows(
+/** The same for a habit, an entry or a reward. */
+export function bothRows(
   here: Record<string, unknown>,
   there: Record<string, unknown>,
   index: number

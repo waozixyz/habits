@@ -9,7 +9,7 @@ import { keep, load, documentName } from "../document";
 import type { Status } from "../endpoints";
 import { validAccountDocument, outbox, copies, serverVersion } from "./state";
 import { preparePage } from "./pages";
-import { selectUploads } from "./uploads";
+import { selectUploads, uploadLimits } from "./uploads";
 import type { Exchange, Request, Upload } from "waozi/entity/inbe-sync";
 import { applyInbox } from "./apply";
 
@@ -29,7 +29,12 @@ export function createExchange(
   const outgoing =
     !upload || before.document.serverVersion === undefined
       ? []
-      : selectUploads(outbox(before.document), copies(before.document), 3);
+      : selectUploads(
+          outbox(before.document),
+          copies(before.document),
+          uploadLimits.records,
+          uploadLimits.bytes
+        );
   if (staging === undefined || outgoing === undefined) {
     return { status: "failed", exchange: undefined };
   }

@@ -16,6 +16,7 @@ import { connectInstalledServices } from "./host/installed-client";
 import type { InstalledHabitsScope } from "./host/installed-client";
 import { createModuleProvider } from "./host/module";
 import type {
+  HabitsBackupSource,
   HabitsImportReceipt,
   HabitsModuleOptions,
   HabitsModuleScope
@@ -41,6 +42,7 @@ export type HabitsHost = Host;
 export { back as habitsBack } from "./navigation/actions";
 export type { InstalledHabitsScope } from "./host/installed-client";
 export type {
+  HabitsBackupSource,
   HabitsImportReceipt,
   HabitsModuleOptions,
   HabitsModuleScope
@@ -149,6 +151,8 @@ export interface HabitsModuleSession extends HabitsTabSession {
     batch: LegacyHabitsBatch
   ) => HabitsImportReceipt;
   linksChanged: () => void;
+  /** For waozi/habits/backup; undefined while no profile is open. */
+  backup: () => HabitsBackupSource | undefined;
 }
 
 export function connectHost(host: HabitsHost) {
@@ -195,7 +199,8 @@ export function createHabitsModule(
     },
     archive: session.archive,
     importBatch: provider.importBatch,
-    linksChanged: provider.linksChanged
+    linksChanged: provider.linksChanged,
+    backup: provider.backup
   };
 }
 

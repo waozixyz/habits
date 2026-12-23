@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Breeze can put all habits with their days into a file and add those of one.
+- Many changes at once reach the account five times as fast.
 - Counts of the same habit on two devices add up, and a habit changed on both keeps both changes. Before, the later one replaced the other.
 - Ticking and scrolling are faster when you have many habits, and a save no longer stops a swipe. Thanks to Peter Willemsen.
 - The habit list no longer shows empty places while you scroll, and glides on wherever you let go.

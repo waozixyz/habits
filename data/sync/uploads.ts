@@ -19,6 +19,8 @@ export interface QueuedWrite extends PendingWrite {
   queued_at?: number;
 }
 
+const largestDocument = 131056;
+
 function noteBytes(document: Record<string, unknown>): number | undefined {
   if (typeof document.answers !== "string") {
     return undefined;
@@ -117,24 +119,35 @@ export function encodeUpload(
     upload.note_bytes = bytes;
   }
   upload.document = JSON.stringify(document);
-  if (byteLength(upload.document) > 131056) {
+  if (byteLength(upload.document) > largestDocument) {
     return undefined;
   }
   return upload;
 }
 
+/** So much goes into one request: 16 records, as many as Entity seals for one, and no
+    more text than three of the largest ones have. */
+export const uploadLimits = { records: 16, bytes: 3 * largestDocument };
+
+/** The next records of the queue, at most LIMIT and about BYTES of them. */
 export function selectUploads(
   pending: Outbox,
   copies: Record<string, string>,
-  limit: number
+  limit: number,
+  bytes = Infinity
 ): Upload[] | undefined {
   const writes: Upload[] = [];
+  let used = 0;
   for (let i = 0; i < pending.writes.length && i < limit; i++) {
     const write = pending.writes[i],
       copy = copies[copyKey(write.collection, write.id)];
     const encoded = encodeUpload(write, copy === undefined ? "" : copy);
     if (encoded === undefined) {
       return undefined;
+    }
+    used += byteLength(encoded.document);
+    if (used > bytes && writes.length > 0) {
+      break;
     }
     writes.push(encoded);
   }

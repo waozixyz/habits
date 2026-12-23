@@ -5,6 +5,8 @@ import { accountSync } from "waozi/entity/inbe-sync";
 import type { AccountSync } from "waozi/entity/inbe-sync";
 import type { AccountKeys } from "ziran/mesh/keys";
 import { createAccountStore } from "../data/account";
+import { createBackupStore } from "../data/backup-store";
+import type { HabitsBackupStore } from "../data/backup-store";
 import type { RecordStore } from "../data/contracts";
 import type { Status } from "../data/endpoints";
 import { createLegacyImporter } from "../data/legacy-import";
@@ -35,6 +37,11 @@ export interface HabitsModuleOptions {
   identity?: DocumentStorage;
 }
 
+/** The records on screen for a backup, until the profile changes. */
+export interface HabitsBackupSource extends HabitsBackupStore {
+  current: () => boolean;
+}
+
 export interface HabitsImportReceipt {
   status: Status | "pending";
   revision?: string;
@@ -44,6 +51,7 @@ interface ActiveScope {
   selection: HabitsModuleScope;
   records: RecordStore;
   importLegacy: (batch: LegacyHabitsBatch) => LegacyImportResult;
+  backup: HabitsBackupStore;
   service?: AccountSync;
   sync?: (operation: number) => SyncRead;
 }
@@ -118,14 +126,20 @@ export function createModuleProvider(
       return {
         selection,
         records: createStore(scoped),
-        importLegacy: createLegacyImporter(scoped, false)
+        importLegacy: createLegacyImporter(scoped, false),
+        backup: createBackupStore(scoped, false, false)
       };
     }
     const store = createAccountStore(storage, selection, selection.syncEnabled);
     const state: ActiveScope = {
       selection,
       records: store,
-      importLegacy: store.importLegacy
+      importLegacy: store.importLegacy,
+      backup: createBackupStore(
+        accountDocuments(storage, selection),
+        true,
+        selection.syncEnabled
+      )
     };
     const keys = selection.keys;
     if (selection.syncEnabled && keys !== undefined) {
@@ -315,8 +329,37 @@ export function createModuleProvider(
       : ({ status: imported.status } as HabitsImportReceipt);
   }
 
+  function backup(): HabitsBackupSource | undefined {
+    const held = reconcile() === "ok" ? available() : undefined;
+    if (held === undefined) {
+      return undefined;
+    }
+    const store = held.backup;
+    return {
+      current: () => available() === held,
+      read: store.read,
+      plan: store.plan,
+      add: (records, restore) => {
+        const write = store.add(records, restore);
+        return {
+          added: write.added,
+          stop: write.stop,
+          step: () => {
+            const state = write.step();
+            if (state === "done") {
+              changed = true;
+              held.service?.request();
+            }
+            return state;
+          }
+        };
+      }
+    };
+  }
+
   return {
     host,
+    backup,
     scope: () => {
       const held = visible();
       return held === undefined ? undefined : held.selection;

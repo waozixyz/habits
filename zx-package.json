@@ -7,6 +7,10 @@
       "source": "embedded.tsx",
       "kind": "library"
     },
+    "backup": {
+      "source": "data/backup-jobs.ts",
+      "kind": "library"
+    },
     "legacy": {
       "source": "imports/breeze-snapshot.ts",
       "kind": "library"

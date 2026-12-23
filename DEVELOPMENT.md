@@ -153,6 +153,25 @@ applied. An `ok` receipt includes the batch ID as `data.revision`. The receipt
 and imported rows become durable together. Existing IDs, including deleted
 rows, always win over a snapshot copy.
 
+## Backup
+
+`waozi/habits/backup` writes everything Habits keeps as `habits.json` into a folder of a
+ZIP and adds such a file to the open profile; Breeze makes the ZIP and shows the dialogs.
+`session.backup()` gives the open profile to `createHabitsBackup`.
+
+- The file has the records as they are, one in a line, without deleted ones. `shares` and
+  `times` go along, as without them a day counted on two devices would be added twice. The
+  `device` of a document never does, and a profile without an account ignores both.
+- An import joins records like a sync does (`bothDays`, `bothRows`) and keeps their own
+  times, so an old file never outranks newer changes in the account. Not through
+  `commit()`, which dates everything now.
+- What was deleted since stays deleted unless the import is asked to bring it back. A
+  habit that returns takes back the coins its deletion had paid out.
+- Untouched habits of a new profile make room for those of the file.
+- Everything is one conditional write with its uploads: all or nothing.
+
+`tests/backup.ts` checks this with made-up habits.
+
 ## Parity required before benchmarking
 
 The current port is incomplete. A working overview is not full app parity.
