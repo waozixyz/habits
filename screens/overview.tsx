@@ -1,3 +1,4 @@
+import type { Element } from "ziran";
 import { syncState, syncStatus } from "../host/client";
 import type { DayRecord, HabitRecord, Links, Records } from "../data/records";
 import { model } from "../data/client";
@@ -138,9 +139,20 @@ function renderInactiveHabit(index: number) {
   );
 }
 
-// After signing in, until the first download has brought the account's habits.
-function awaitingHabits(): boolean {
-  return syncState.value.pending && model.value.habits.length === 0;
+// Shown after signing in, until the first download has brought the habits.
+// Kept between pictures: a new circle would start its turn again each time.
+let circle: Element | undefined;
+function firstDownload(): Element | undefined {
+  if (!syncState.value.pending || model.value.habits.length > 0) {
+    circle = undefined;
+  } else if (circle === undefined) {
+    circle = (
+      <div className="habits-loading">
+        <CircularProgress id="habits-loading" label={() => t(state.locale.value, "syncing")} />
+      </div>
+    );
+  }
+  return circle;
 }
 
 // Read widths in a child binding, after the heading and viewport probes mount.
@@ -176,9 +188,7 @@ function tableContent() {
           rowMemo={activeRowMemo}
           render={renderActiveHabit}
         />
-        <div className="habits-loading" when={awaitingHabits()}>
-          <CircularProgress id="habits-loading" label={() => t(state.locale.value, "syncing")} />
-        </div>
+        {firstDownload()}
         <p className="empty-habits" when={activeHabits().length === 0 && !syncState.value.pending && syncStatus.value !== "failed"}>
           {t(state.locale.value, "empty_title")}
         </p>
