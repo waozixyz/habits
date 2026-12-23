@@ -290,7 +290,7 @@ textarea.field {
 }
 .habit-name p {
   flex: 1;
-  text-align: left;
+  text-align: start;
   margin: 0;
   min-width: 0;
   overflow: hidden;
