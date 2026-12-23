@@ -6,7 +6,8 @@ import { t } from "../locale";
 import { state } from "../state";
 import { drag } from "./reorder";
 
-const open = signal(false);
+/** A host can build the menu while nobody touches the app. */
+export const addMenuOpen = signal(false);
 
 export function AddMenu() {
   return (
@@ -22,9 +23,9 @@ export function AddMenu() {
         { id: "quick", label: t(state.locale.value, "quick_add") },
         { id: "detailed", label: t(state.locale.value, "detailed_add") }
       ]}
-      open={() => open.value}
+      open={() => addMenuOpen.value}
       onOpenChange={(value) => {
-        open.value = value;
+        addMenuOpen.value = value;
       }}
       onSelect={(id) => {
         editHabit("", id === "quick");
@@ -37,8 +38,8 @@ export function AddMenu() {
 }
 
 export function closeAddMenu(): boolean {
-  if (open.value) {
-    open.value = false;
+  if (addMenuOpen.value) {
+    addMenuOpen.value = false;
     return true;
   }
   return false;
