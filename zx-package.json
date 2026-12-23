@@ -17,28 +17,28 @@
     }
   },
   "dependencies": {
-    "waozi/entity": "7837881b15cedfdbce53e7c4b1f06141c81e35e8",
+    "waozi/entity": "97b100be5a18a9c26d15d1ed7515e9940155cf07",
     "ziran/app": "3bdeacced203c5457c2e40cb97b7bf3c39714ae7",
     "ziran/bytes": "4ef57b299299a20fb4e144231c8fa16a2a9242af",
-    "ziran/charts": "8a69dd1be156d1282e21fab2f0e13e25e2067e65",
+    "ziran/charts": "fbe50f8b0dd40775e62fc8a77a5a1abdbb89b0e8",
     "ziran/color": "81b2e49a0b96c761a0f6c72f8b55bca27c954efd",
     "ziran/crypto": "708c9824e9eb3e249191d2e09c99f7085fff7800",
     "ziran/formula": "4d39fcdbf866df08cd1d8d5e917d553db356ebf8",
     "ziran/i18n": "98a28488b9f7c9adf5e6e1b40ad4704a8fd41c48",
-    "ziran/icons": "52e6584a30463d1f5fbce2370b6eccf2c8ed70d7",
-    "ziran/json": "a890e3923a34340d417427054dc966eb69257f3c",
-    "ziran/mesh": "439d77720c0009c42476b4d65138fefd6d6e9d9e",
-    "ziran/mui": "c4605935e80a08a1645f48db41b51c0d261dca13",
+    "ziran/icons": "f8454e1f57e83a3bde9b206bc0869176fdf8a548",
+    "ziran/json": "677d0f77458faa6d0ba06f2d5987693d22ed2285",
+    "ziran/mesh": "ac0768965f4ce8d290fd9e6870f8cd10046bd633",
+    "ziran/mui": "5272ebc3c80b3e0193a217feceda7262fcbc5618",
     "ziran/records": "10fc282961926dbcdfe41922e6259b347cab1035",
     "ziran/rpc": "702accb86dd0ec11960c12aae62f45045f30798b",
-    "ziran/scroll": "7029ef53681760e38f68a24b6104d24d2672b9ea",
+    "ziran/scroll": "0e65abf9e543d1170043fd1bf19727404a605696",
     "ziran/sqlite": "88787cf9ace828520f10e77872b444191c5f4fc7",
     "ziran/statistics": "d3d7acced62c0981c419f5121b1435d72c3b2863",
-    "ziran/storage": "c60157840ddf672f159d638438782f1be4ac064f",
+    "ziran/storage": "8403b26fdbdbaef6afaeeed80edcdc1685370b1f",
     "ziran/sync": "5ebc9eb4b0a0104247c7970a18095eb230d36cce",
     "ziran/text": "a892758422024a31675632ff6cda9876719bf38a",
     "ziran/time": "7da1cf90cdf4523f67a73b18f7b953ba50d33c86",
-    "ziran/ui": "b4a0d1be891d77046f46a721dc8c3e794113c9cc",
-    "ziran/host": "73fe01d000ec68a36561456f87c9a8e29e75181c"
+    "ziran/ui": "715964dff7ea09009823d077d7f60fa2b9377833",
+    "ziran/host": "7fe24022f7665d68cfa998753c47d2e9b774a53a"
   }
 }
