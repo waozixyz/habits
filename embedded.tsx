@@ -1,5 +1,6 @@
 import { habits, complete } from "./habit/selectors";
 import { toggleDay } from "./habit/actions";
+import { dayPress } from "./list/day-press";
 import { hasDay } from "./list/window";
 import { today } from "ziran/time/time";
 import { App as HabitsView } from "./app-view";
@@ -290,8 +291,11 @@ function createTabSession(
         links = linkWriteStatus.value;
       if (changed || records === "pending" || links === "pending") {
         refresh();
+        // The list may be hidden, so its own frame can't do this.
+        const ticked = dayPress.flush();
         return (
           changed ||
+          ticked ||
           model.value.revision !== revision ||
           writeStatus.value !== records ||
           linkWriteStatus.value !== links

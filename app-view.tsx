@@ -117,6 +117,7 @@ export function App(props: { frame?: (time: number) => boolean; children?: unkno
       onFrame={(time) => {
         const themeChanged = appearance.frame(time);
         const dataChanged = props.frame !== undefined && props.frame(time);
+        const ticked = dayPress.flush();
         const initialized = initialize();
         const selectionChanged = refreshSelection();
         const system = appearance.result.value;
@@ -138,6 +139,7 @@ export function App(props: { frame?: (time: number) => boolean; children?: unkno
           shortcutsChanged ||
           themeChanged ||
           dataChanged ||
+          ticked ||
           initialized ||
           selectionChanged ||
           timeChanged ||
