@@ -521,6 +521,25 @@ check(
     String(counted + 1)
 );
 
+// This archive already includes both devices' increments. Restoring it on
+// either contributor or a new device must preserve the same total after sync.
+phone.export("both.zip");
+const both = read("both.zip", phone);
+const restored = new Profile("made-up-1");
+for (const device of [restored, phone, tablet]) {
+  device.import(both);
+  check(device.day("water", 20251223)?.count === counted + 1, "combined total");
+  const original = device.bytes;
+  device.import(both);
+  same("combined counts are idempotent", device.bytes, original);
+  sync(device);
+}
+for (const device of [phone, tablet, restored]) {
+  sync(device);
+  check(device.day("water", 20251223)?.count === counted + 1, "total after sync");
+}
+print("PASS combined counts on both devices and a fresh profile");
+
 // An old backup never outranks what the account got since.
 phone.save((rows) =>
   rows.habits.push({
