@@ -1,7 +1,5 @@
 import { bounds, focus, signal, viewport } from "ziran";
-import { rowWindow } from "ziran/ui/virtual-list";
-import type { RowWindow } from "ziran/ui/virtual-list";
-import type { KeyEvent, PointerEvent } from "ziran";
+import type { KeyEvent, ScrollEvent } from "ziran";
 import { model, recordOwner } from "../data/client";
 import type { HabitRecord, Links, Records } from "../data/records";
 import { links } from "../links/client";
@@ -62,50 +60,104 @@ export function activeHabits(): HabitRecord[] {
 }
 
 export const activeRowHeight = 60;
-let renderedWindow: RowWindow | undefined;
+// The rows that are built. Each picture of a moving list is the last one, moved, as
+// long as they cover it. So nothing here may measure the list while it is drawn.
+const band = signal<RowBand>({ first: 0, end: 0 });
+// So many rows are ready on both sides. More of them make every tick slower.
+const spareRows = 14;
+// So many new rows fit between two pictures of a moving list.
+const rowsAtOnce = 3;
+const fewRows = 6;
+const restTime = 150;
 
-function screenWindow(count: number, top: number): RowWindow {
-  const height = viewport().height;
-  return rowWindow(
-    count,
-    activeRowHeight,
-    top,
-    height,
-    Math.max(2, Math.ceil(height / activeRowHeight))
+interface RowBand {
+  first: number;
+  end: number;
+}
+
+// The host also tells where a scrolling box stands, which the types leave out.
+interface ListBox {
+  y: number;
+  height: number;
+  scrollY: number;
+}
+
+let listTop = 0;
+let listHeight = 0;
+let moved = false;
+let restsAt = -1;
+
+function visibleRows(count: number): RowBand {
+  const height = listHeight || viewport().height;
+  const end = Math.min(count, Math.ceil((listTop + height) / activeRowHeight));
+  return { first: Math.min(end, Math.floor(listTop / activeRowHeight)), end };
+}
+
+function setBand(first: number, end: number): boolean {
+  if (first === band.value.first && end === band.value.end) {
+    return false;
+  }
+  band.value = { first, end };
+  return true;
+}
+
+// The list is about to show another place. Returns whether it needs new rows first.
+export function listScrolled(event: ScrollEvent): boolean {
+  const list = event.currentTarget;
+  const down = list.scrollTop >= listTop;
+  listTop = Math.max(0, list.scrollTop);
+  listHeight = list.clientHeight;
+  moved = true;
+  const count = activeHabits().length;
+  const seen = visibleRows(count);
+  let first = Math.min(band.value.first, count);
+  let end = Math.min(band.value.end, count);
+  if (seen.end <= first || seen.first >= end) {
+    // Jumped to a place without any rows.
+    first = seen.first;
+    end = seen.end;
+  }
+  if (down && end < count && end - seen.end < fewRows) {
+    end = Math.min(count, end + rowsAtOnce);
+  } else if (!down && first > 0 && seen.first - first < fewRows) {
+    first = Math.max(0, first - rowsAtOnce);
+  }
+  first = Math.min(first, seen.first);
+  end = Math.max(end, seen.end);
+  return setBand(
+    Math.max(first, seen.first - 2 * spareRows),
+    Math.min(end, seen.end + 2 * spareRows)
   );
 }
 
-// A touch pan can reuse the current tree until it needs a new virtual row.
-// The scroll service moves measured bounds immediately on the native host.
-export function panRows(
-  event: PointerEvent,
-  move: (event: PointerEvent) => void | false
-) {
-  const before =
-    event.pointerType === "touch" ? bounds("habit-active-rows") : undefined;
-  const changed = move(event);
-  if (before !== undefined) {
-    const after = bounds("habit-active-rows");
-    if (after !== undefined && before.y !== after.y) {
-      const list = bounds("habit-drop-list");
-      if (list !== undefined && list.height > 0) {
-        // Use the overscan of the actual rendered window across successive moves.
-        // A new render invalidates this snapshot when it asks for retained rows.
-        const count = activeHabits().length;
-        const rendered = renderedWindow ?? screenWindow(count, before.y);
-        renderedWindow = rendered;
-        const top = list.y - after.y;
-        if (
-          (rendered.first === 0 || top >= rendered.first * activeRowHeight) &&
-          (rendered.end === count ||
-            top + list.height <= rendered.end * activeRowHeight)
-        ) {
-          return false;
-        }
-      }
-    }
+// Builds rows ahead while nobody touches the list.
+export function buildRowsAhead(time: number, busy: boolean): boolean {
+  if (moved || busy) {
+    moved = false;
+    restsAt = time + restTime;
   }
-  return changed;
+  if (busy || (restsAt >= 0 && time < restsAt)) {
+    return false;
+  }
+  // Its box stays where it is, so asking for it doesn't disturb a moving list.
+  const list = bounds("habit-drop-list") as ListBox | undefined;
+  if (list === undefined) {
+    return false;
+  }
+  listTop = Math.max(0, list.scrollY);
+  listHeight = list.height;
+  const count = activeHabits().length;
+  const seen = visibleRows(count);
+  const from = Math.max(0, seen.first - spareRows);
+  const to = Math.min(count, seen.end + spareRows);
+  const first = Math.min(band.value.first, seen.first);
+  const end = Math.min(count, Math.max(band.value.end, seen.end));
+  if (end < to) {
+    return setBand(first, Math.min(to, end + rowsAtOnce));
+  }
+  return first > from
+    ? setBand(Math.max(from, first - rowsAtOnce), end)
+    : setBand(first, end);
 }
 
 export function inactiveHabits(): HabitRecord[] {
@@ -134,18 +186,14 @@ function rowIndex(all: HabitRecord[], paused: boolean): Record<string, number> {
 }
 
 export function retainedRows(paused: boolean, dragging: string): number[] {
-  if (!paused) {
-    renderedWindow = undefined;
-  }
   const all = paused ? inactiveHabits() : activeHabits();
   const focused = retained.value;
   let first = 0;
   let end = 0;
   if (!paused) {
-    const box = bounds("habit-active-rows");
-    const band = screenWindow(all.length, box === undefined ? 0 : box.y);
-    first = band.first;
-    end = band.end;
+    const built = band.value.end > 0 ? band.value : visibleRows(all.length);
+    first = Math.min(built.first, all.length);
+    end = Math.min(built.end, all.length);
   }
   if (focused === "" && dragging === "" && first === end) {
     previousRows = undefined;

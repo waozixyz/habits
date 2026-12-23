@@ -6,7 +6,7 @@ import type { Records } from "../data/records";
 import { findHabit } from "../habit/selectors";
 import { toggleDay } from "../habit/actions";
 import { state } from "../state";
-import { panRows, retainHabit } from "./window";
+import { retainHabit } from "./window";
 
 let owner = -1,
   records: Records | undefined;
@@ -136,7 +136,7 @@ export const dayPress = {
       gesture.cancel();
       return false;
     }
-    return panRows(event, gesture.move);
+    return gesture.move(event);
   },
   release: (event: PointerEvent) => {
     if (!(screen === "overview" ? sameView() : valid())) {

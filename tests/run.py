@@ -28,6 +28,11 @@ subprocess.run(
 )
 
 subprocess.run(
+    ["./tools/refuse-user-data", "./ziran", "run", "../waozi/habits/tests/list-rows.ts"],
+    cwd=root, env=env, check=True, timeout=180,
+)
+
+subprocess.run(
     ["./tools/refuse-user-data", "./ziran", "run", "../waozi/habits/tests/links-protocol.ts"],
     cwd=root, env=env, check=True, timeout=180,
 )

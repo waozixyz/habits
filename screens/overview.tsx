@@ -24,6 +24,7 @@ import {
   activeHabits,
   activeRowHeight,
   inactiveHabits,
+  listScrolled,
   retainedRows,
   retainHabit,
   rowTab
@@ -120,6 +121,26 @@ function renderActiveHabit(index: number) {
   );
 }
 
+// The list asks for the place of the element with its id whenever it is drawn. The
+// window can move a finished picture only while nobody asks for a place inside it, so
+// the list gets an id here that no element has. list/window.ts chooses the rows.
+const activeList = {
+  id: "",
+  count: () => activeHabits().length,
+  rowHeight: activeRowHeight,
+  rowKey: (index: number) => activeHabits()[index].id,
+  retain: () => retainedRows(false, drag.active.value),
+  rowMemo: activeRowMemo,
+  render: renderActiveHabit
+};
+
+function activeRows(): Element {
+  activeList.id = "";
+  const list = VirtualList(activeList);
+  activeList.id = "habit-rows-unmeasured";
+  return list;
+}
+
 const inactiveRowMemo = { item: (index: number) => inactiveHabits()[index] };
 
 function renderInactiveHabit(index: number) {
@@ -178,16 +199,14 @@ function tableContent() {
           </div>
         ))}
       </div>
-      <div id="habit-drop-list" className="habit-list-scroll">
-        <VirtualList
-          id="habit-active-rows"
-          count={() => activeHabits().length}
-          rowHeight={activeRowHeight}
-          rowKey={(index) => activeHabits()[index].id}
-          retain={() => retainedRows(false, drag.active.value)}
-          rowMemo={activeRowMemo}
-          render={renderActiveHabit}
-        />
+      <div
+        id="habit-drop-list"
+        className="habit-list-scroll"
+        onScroll={listScrolled}
+      >
+        <div id="habit-active-rows">
+          {activeRows()}
+        </div>
         {firstDownload()}
         <p className="empty-habits" when={activeHabits().length === 0 && !syncState.value.pending && syncStatus.value !== "failed"}>
           {t(state.locale.value, "empty_title")}

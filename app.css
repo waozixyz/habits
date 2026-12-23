@@ -35,11 +35,12 @@
   flex-shrink: 0;
 }
 
+/* The list clips itself. Round corners that clip it here would move with its rows and
+ * cut off those that a scrolling finger brings in. */
 .habits-overview > .habit-table {
   flex-grow: 1;
   min-height: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
+  overflow: visible;
 }
 
 #habit-table-content {
@@ -236,7 +237,6 @@ textarea.field {
   background: var(--card);
   border: 1px solid var(--mui-divider);
   border-radius: 14px;
-  overflow-x: auto;
 }
 .table-heading-measurements {
   font-size: var(--mui-font-12);

@@ -8,7 +8,7 @@ import { archiveHabit, reorderHabit } from "../habit/actions";
 import { reorderedHabits } from "../habit/order";
 import { openHistory } from "../history/state";
 import { state } from "../state";
-import { activeHabits, panRows, retainHabit } from "./window";
+import { activeHabits, retainHabit } from "./window";
 import { orderPreview } from "./order-preview";
 import { model, recordOwner, writeStatus } from "../data/client";
 import type { Records } from "../data/records";
@@ -156,7 +156,9 @@ export const drag = {
   moving: gesture.moving,
   point: gesture.point,
   start: gesture.start,
-  move: (event: PointerEvent) => panRows(event, gesture.move),
+  move: gesture.move,
+  // A finger that moves before it holds a habit scrolls the list instead.
+  yields: () => !gesture.moving.value,
   click: gesture.click,
   release: (event: PointerEvent) => {
     gesture.release(event);

@@ -47,6 +47,7 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
           title={props.habit().name}
           aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
           onPointerDown={(event) => beginReorder(props.habit().id, event)}
+          pointerYields={drag.yields}
           onPointerMove={drag.move}
           onPointerUp={drag.release}
           onPointerCancel={drag.cancel}
@@ -87,6 +88,7 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
                 onPointerDown={(event) =>
                   dayPress.start(props.habit().id, ago(offset), event)
                 }
+                pointerYields={true}
                 onPointerMove={dayPress.move}
                 onPointerUp={dayPress.release}
                 onPointerCancel={dayPress.cancel}

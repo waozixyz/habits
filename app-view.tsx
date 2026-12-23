@@ -28,6 +28,7 @@ import { model, writeStatus } from "./data/client";
 import { initialize } from "./setup";
 import { ReorderPreview } from "./list/reorder-view";
 import { dayPress } from "./list/day-press";
+import { buildRowsAhead } from "./list/window";
 import { closeAddMenu } from "./list/add-menu";
 import { Overview, Archive } from "./screens/overview";
 import { HabitDetails } from "./screens/habit-details";
@@ -118,6 +119,12 @@ export function App(props: { frame?: (time: number) => boolean; children?: unkno
         const themeChanged = appearance.frame(time);
         const dataChanged = props.frame !== undefined && props.frame(time);
         const ticked = dayPress.flush();
+        const rowsBuilt =
+          state.screen.value === "overview" &&
+          buildRowsAhead(
+            time,
+            dayPress.active.value !== "" || drag.active.value !== ""
+          );
         const initialized = initialize();
         const selectionChanged = refreshSelection();
         const system = appearance.result.value;
@@ -140,6 +147,7 @@ export function App(props: { frame?: (time: number) => boolean; children?: unkno
           themeChanged ||
           dataChanged ||
           ticked ||
+          rowsBuilt ||
           initialized ||
           selectionChanged ||
           timeChanged ||
