@@ -233,6 +233,9 @@ export function setSetting(
   onDurable?: () => void
 ): boolean {
   const change = patch();
+  // A setting saved first, such as the language, must not keep a new profile
+  // from getting its starter habits.
+  change.initialized = false;
   change.settings.push({ key, value, updated_at: now() });
   return commit(change, recordOwner.value, onDurable);
 }
