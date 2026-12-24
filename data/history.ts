@@ -4,7 +4,7 @@ import { isObject } from "ziran/json/json";
 import type { DocumentStorage, DocumentWrite } from "ziran/storage/documents";
 import type { Prepared, Snapshot } from "./document";
 import type { DayRecord } from "./records";
-import { compact_days } from "./compact-days.c";
+import { escapedDays } from "./compact";
 import { dayEdit } from "./merge";
 import { decodeRecords, validate } from "./wire";
 
@@ -21,6 +21,32 @@ export interface History {
 export const historyLimit = 512;
 export const historyThreshold = 2048;
 export const historyPrefix = "habits-v1.json-days-";
+
+// The same app also runs on providers with ordinary conditional writes.
+// Keep the optional extension structural until every release SDK supplies it.
+type CheckpointCommit = (text: string, digestByteOffset: number) =>
+  (DocumentWrite & { digest?: () => string | undefined }) | undefined;
+interface CheckpointRead {
+  text: string;
+  checkpoint?: (spec: {start: number; end: number; prefix: string; ending: string; suffix: string}) =>
+    CheckpointCommit | undefined;
+}
+
+export interface DayCheckpoint {
+  id: string;
+  commit: CheckpointCommit;
+}
+
+// Only the validated compact decoder can identify a byte-for-byte reusable
+// range. The host streams it into an unpublished generation while the list
+// opens. Its commit function is bound to this exact file and account.
+export function prepareCheckpoint(read: CheckpointRead, before: Prepared): DayCheckpoint | undefined {
+  const span = before.daySpan;
+  if (!span || !read.checkpoint || before.records.days.length < historyThreshold) return undefined;
+  const id = sha256(randomId());
+  const commit = read.checkpoint({start: span.start, end: span.end, prefix: '"[', ending: ']"', suffix: '-days-' + id});
+  return commit ? {id, commit} : undefined;
+}
 
 function hex(value: unknown): value is string {
   if (typeof value !== "string" || value.length !== 64) return false;
@@ -39,7 +65,7 @@ export function restoreHistory(storage: DocumentStorage, value: Record<string, u
   if (!file.ok || file.missing || sha256(file.text) !== h.digest) return undefined;
   let days: DayRecord[] | undefined;
   if (file.text.startsWith('"[') && file.text.endsWith(']"')) {
-    days = compact_days(file.text.slice(2, -2));
+    days = escapedDays(file.text.slice(2, -2));
   } else {
     const parsed = parseJson(file.text);
     if (parsed.ok && Array.isArray(parsed.value) && parsed.value.every(row => validate(row, "day"))) {
@@ -50,7 +76,7 @@ export function restoreHistory(storage: DocumentStorage, value: Record<string, u
   let previous = -1;
   const changes = decoded.records.days;
   for (let i = 0; i < changes.length; i++) {
-    const pos = h.positions[i];
+    const pos: unknown = h.positions[i];
     if (!isObject(pos) || typeof pos.at !== "number" || pos.at !== Math.floor(pos.at) ||
         pos.at <= previous || pos.at > days.length || typeof pos.inserted !== "boolean") return undefined;
     const at = pos.at, row = changes[i];
@@ -80,9 +106,11 @@ export function planHistory(before: Snapshot, next: Prepared) {
   if (days === before.records.days && before.history) return { history: before.history, base: undefined };
   if (!edit || edit.before !== before.records.days || edit.before.length < historyThreshold) return undefined;
   let history = before.history, base: string | undefined;
-  if (!history || history.positions.length >= historyLimit) {
+  if (!history && before.checkpoint) {
+    history = { id: before.checkpoint.id, digest: "0".repeat(64), count: edit.before.length, positions: [] };
+  } else if (!history || history.positions.length >= historyLimit) {
     // The compact reader already proved these exact escaped bytes are the
-    // entire days array. New fields and noncanonical documents use normal JSON.
+    // entire days array. Noncanonical documents use normal JSON.
     const original = before.expected?.text;
     const span = before.daySpan;
     base = span && original ? '"[' + original.slice(span.start, span.end) + ']"' : JSON.stringify(edit.before);

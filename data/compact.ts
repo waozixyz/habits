@@ -2,7 +2,22 @@ import { parseJson } from "ziran";
 import { isObject } from "ziran/json/json";
 import { compact_days } from "./compact-days.c";
 import type { Document, Prepared } from "./document";
-import { decodeRecords } from "./wire";
+import { decodeRecords, validate } from "./wire";
+import type { DayRecord } from "./records";
+
+// Extended day rows still have a reusable array when the framing is exact.
+// Validate both JSON layers and every row before trusting its original bytes.
+export function escapedDays(body: string): DayRecord[] | undefined {
+  const compact = compact_days(body);
+  if (compact) return compact;
+  const outer = parseJson('"[' + body + ']"');
+  if (!outer.ok || typeof outer.value !== "string") return undefined;
+  const rows = parseJson(outer.value);
+  if (rows.ok && Array.isArray(rows.value) && rows.value.every(row => validate(row, "day"))) {
+    return rows.value as DayRecord[];
+  }
+  return undefined;
+}
 
 // Read the ordinary v1 document with its large days array taken out. Prove
 // the exact location by reproducing the entire shell with a null sentinel.
@@ -22,7 +37,7 @@ export function compactSnapshot(text: string): Prepared | undefined {
   const expected = JSON.stringify({ ...shell.value,
     records: JSON.stringify({ ...decoded.records, days: null }) });
   if (expected !== text.slice(0, start - 1) + "null" + text.slice(end + 1)) return undefined;
-  const days = compact_days(text.slice(start, end));
+  const days = escapedDays(text.slice(start, end));
   if (!days) return undefined;
   decoded.records.days = days;
   // As with a paged write, retain the exact original bytes in expected.text.

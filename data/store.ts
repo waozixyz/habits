@@ -27,7 +27,7 @@ export function createStore(
   let readVersion: string | undefined;
   function current(): Snapshot {
     readVersion = undefined;
-    const snapshot = load(storage, valid);
+    const snapshot = load(storage, valid, true);
     last = snapshot.status === "ok" ? snapshot : undefined;
     return snapshot;
   }
@@ -102,8 +102,8 @@ export function createStore(
     }
     // Submitting a bounded edit during dispatch lets storage run alongside
     // drawing. Only full saves and large envelopes need a preview frame.
-    const small = before.history && before.history.positions.length < historyLimit &&
-      (before.expected.text?.length ?? 0) < 262144 && dayEdit(next.records.days)?.before === before.records.days;
+    const small = (before.checkpoint || (before.history && before.history.positions.length < historyLimit &&
+      (before.expected.text?.length ?? 0) < 262144)) && dayEdit(next.records.days)?.before === before.records.days;
     if (previewDay && !small && next.records.days.length >= 128 && change.records.days.length === 1) {
       // Never defer reselecting an owner or merging against a moving model.
       // Only the expensive encoding and conditional submission remain.
@@ -120,6 +120,34 @@ export function createStore(
     const plan = planHistory(before, next);
     if (!plan) return publish(next, revision, before, encodeSnapshot(next, before));
     const text = encodeHistory(next, plan.history);
+    if (before.checkpoint && before.checkpoint.id === plan.history.id) {
+      // The header through the digest contains ASCII metadata only. The
+      // worker fills the digest after streaming, even if the tap arrived
+      // before preparation finished. No more frames are needed to submit.
+      const field = '"digest":"';
+      const at = text.indexOf(field) + field.length;
+      const save = before.checkpoint.commit(text, at);
+      before.checkpoint = undefined;
+      if (!save) return {status: "failed", revision: ""};
+      let completed = false;
+      const write: DocumentWrite = {
+        failed: save.failed, conflict: save.conflict,
+        done: () => {
+          if (completed) return true;
+          if (!save.done()) return false;
+          completed = true;
+          const digest = save.digest?.();
+          if (digest && digest.length === 64 && (!valid || valid(next.document))) {
+            const head = text.slice(0, at) + digest + text.slice(at + 64);
+            plan.history.digest = digest;
+            last = keep(head, valid, next.records, next.document, plan.history, storage);
+            written = owned;
+          } else last = undefined;
+          return true;
+        }
+      };
+      return {status: "ok", revision, write, preview: next.records};
+    }
     if (plan.base === undefined) return publish(next, revision, before, text, plan.history);
 
     // First write after a large v1 import or compaction. An interruption
@@ -168,6 +196,8 @@ export function createStore(
                    history?: History): RecordReceipt {
     readVersion = undefined;
     const retired = before.history?.id === history?.id ? undefined : before.history;
+    // After conversion there is only one small document to replace. Its
+    // atomic conditional write already provides the required durability.
     const write = retireAfter(storage, storage.writeIf(documentName, text, before.expected!), retired);
     if (write === undefined || write.failed()) {
       last = undefined;
@@ -226,7 +256,7 @@ export function createStore(
     return attempt(change, revision, current(), false, previewDay)!;
   }
   function commitResult(id: string, revision: string): RecordReceipt {
-    const before = load(storage, valid);
+    const before = load(storage, valid, true);
     if (before.status !== "ok") {
       return { status: before.status, revision: "" };
     }

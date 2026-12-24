@@ -50,7 +50,15 @@ print("PASS durable day insert, edit, undo, restart and corruption detection");
 // must be an unreachable generation. A second writer still sees all old rows.
 const race = documents("habits-checkpoint-race");
 wait(race.write(documentName, initial));
-const racing = createStore(race);
+// Exercise providers without native checkpoint support as well. Their
+// two-step publish deliberately pauses until the first receipt is polled.
+function portable(files: DocumentStorage): DocumentStorage {
+  return { ...files, read: key => {
+    const {ok, missing, text} = files.read(key);
+    return {ok, missing, text};
+  }};
+}
+const racing = createStore(portable(race));
 const patch = emptyRecords("");
 patch.days.push({ ...emptyDay("a", 20261224), count: 1, completed: true });
 const losing = racing.commit({ base: racing.read().records.revision, id: "loser", records: patch });
@@ -107,7 +115,7 @@ const other = documents("habits-history-new-owner");
 wait(old.write(documentName, initial));
 let staged = 0;
 const delayed: DocumentStorage = {
-  ...old,
+  ...portable(old),
   writeIf: (key, text, expected) => {
     const write = old.writeIf(key, text, expected);
     if (key === documentName || !write) return write;
@@ -152,3 +160,22 @@ const durable = load(documents("habits-checkpoint-race"));
 if (!durable.history || durable.history.id !== won.history?.id || durable.records.days[3000].completed)
   throw "Did not persist the preview against the original history";
 print("PASS repeat tap submits only one small write during dispatch");
+
+// A native first tap must finish without polling a receipt or another frame.
+const background = documents("habits-native-handoff");
+wait(background.write(documentName, initial));
+if ("checkpoint" in background.read(documentName)) {
+  if (load(background).checkpoint) throw "Read-only access prepared a generation";
+  setRecordStore(createStore(background));
+  commit(patch, undefined, undefined, true);
+  setRecordStore(createStore(other));
+  const timeout = Date.now() + 5000;
+  const independent = documents("habits-native-handoff");
+  while (independent.read(documentName).text === initial) {
+    if (Date.now() > timeout) throw "First edit needed another frame";
+  }
+  const saved = load(independent);
+  if (!saved.history || !saved.records.days[3000].completed || !other.read(documentName).missing)
+    throw "Native edit crossed accounts";
+  print("PASS native first save completes on the original account without polling");
+}

@@ -1,4 +1,4 @@
-import { restoreHistory, type History } from "./history";
+import { prepareCheckpoint, restoreHistory, type History, type DayCheckpoint } from "./history";
 import { compactSnapshot } from "./compact";
 import { parseJson } from "ziran";
 import { isObject } from "ziran/json/json";
@@ -26,6 +26,7 @@ export interface Prepared {
 
 export interface Snapshot extends Prepared {
   history?: History;
+  checkpoint?: DayCheckpoint;
   storage?: DocumentStorage;
   status: Status;
   expected?: DocumentVersion;
@@ -57,7 +58,8 @@ export function latestSnapshot(snapshot: Snapshot): boolean {
 
 export function load(
   storage: DocumentStorage,
-  valid?: (document: Document) => boolean
+  valid?: (document: Document) => boolean,
+  editable = false
 ): Snapshot {
   const contents = storage.read(documentName),
     empty: Document = { version: 1, records: "", receipts: {} };
@@ -65,10 +67,14 @@ export function load(
     kept !== undefined &&
     contents.ok &&
     !contents.missing &&
-    (!kept.history || kept.storage === storage) &&
+    ((!kept.history && !kept.daySpan) || kept.storage === storage) &&
     keptValid === valid &&
     keptText === contents.text
   ) {
+    if (editable && kept.daySpan && !kept.checkpoint) {
+      kept.storage = storage;
+      kept.checkpoint = prepareCheckpoint(contents, kept);
+    }
     return kept;
   }
   if (!contents.ok) {
@@ -86,6 +92,8 @@ export function load(
   if (compact && (!valid || valid(compact.document))) {
     const snapshot = keep(contents.text, valid, compact.records, compact.document);
     snapshot.daySpan = compact.daySpan;
+    snapshot.storage = storage;
+    if (editable) snapshot.checkpoint = prepareCheckpoint(contents, compact);
     return snapshot;
   }
   const parsed = parseJson(contents.text);

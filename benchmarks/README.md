@@ -184,3 +184,18 @@ Linux with local package links, three runs per version, microseconds per row
 | ---: | ---: | ---: |
 | 4 | 14, 15, 16 | 5, 5.5, 7 |
 | 7 | 26, 24, 26 | 11.5, 10, 9 |
+
+
+## Preparing large histories on the native storage worker
+
+`benchmarks/tick-rows.ts` starts timing at the tap. The editable store can
+already be preparing the immutable day rows while the list opens. Cold
+receipt times therefore include any remaining preparation and the new head
+transaction, and exclude work completed before the tap. Read-only backups
+never request a checkpoint. The test verifies model updates, storage order,
+rollback and blank rows. It does not measure device frame presentation.
+
+Six alternating Linux runs with 730 days per habit and storage `337b9ac`
+gave first-save receipts of 4, 3 and 3 ms at 60 habits and 5, 9 and 5 ms at
+200 habits. Model visibility took 1–2 and 3–6 ms respectively. All six
+runs passed the ordering, rollback and blank-row checks.
