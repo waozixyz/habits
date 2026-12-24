@@ -125,3 +125,14 @@ verifies the fixture has no network permission and removes it after the run.
 nice -n 15 sh benchmarks/build-upload-phone.sh
 nice -n 15 flock -w 600 ~/.cache/harmony/moto.lock python3 -Bu benchmarks/check-upload-phone.py
 ```
+
+## Achievement check after a tap
+
+Run `benchmarks/achievement-edits.ts` with the same private runner. It compares
+all seven achievement totals after a single inserted day with a fresh recount
+of the resulting history. The timer covers only the award calculation. The
+merge, UI and storage have separate costs. On Linux on 24 December 2026 with
+local package links, a recount took 77 ms for 26,280 days and 243 ms for
+87,600 days. Each incremental update finished within one millisecond clock
+tick. A changed habit, schedule, linked history or skipped revision can still
+require a full recount.

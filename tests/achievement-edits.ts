@@ -44,4 +44,19 @@ links = emptyLinks();
 verify(2, 2, 1, 1);
 records = emptyRecords("other");
 verify(0, 0, 0, 0);
+records.habits.push({ ...a, linked_targets: ["practice/breath"] });
+links = emptyLinks();
+links.targets.push({ app: "practice", id: "breath", source: 1, activity: 1,
+  mask: 0, name: "Breath", name_key: "", icon: 0 });
+links.days.push({ app: "practice", id: "session", source: 1, activity: 1,
+  local_date: 20261224, started_at: 1, updated_at: 1, mood: 0, rounds: [],
+  details: { version: 1, duration_seconds: 1, repetitions: 0, start_seconds: 0,
+    end_seconds: 0, cycles: 0, item: "", title: "" } });
+verify(1, 1, 1, 0);
+set("a", 20261224, 1);
+verify(1, 1, 1, 0);
+set("a", 20261224, 0);
+verify(1, 1, 1, 0);
+links = emptyLinks();
+verify(0, 0, 0, 0);
 print("PASS incremental achievements, shared dates, counters, skipped revisions and reset");
