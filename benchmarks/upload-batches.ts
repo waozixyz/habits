@@ -13,7 +13,7 @@ const alphabet = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789
 const dayCollection = collections[1]
 const entryCollection = collections[2]
 
-function fixture(long: boolean): Outbox {
+export function fixture(long: boolean, days = 7300, entries = 400): Outbox {
   let state = seed
   function random(): number {
     state ^= state << 13
@@ -49,7 +49,7 @@ function fixture(long: boolean): Outbox {
   let year = 2021
   let month = 1
   let day = 1
-  for (let i = 0; i < 7300; i++) {
+  for (let i = 0; i < days; i++) {
     const local_date = year * 10000 + month * 100 + day
     for (let h = 0; h < 6; h++) {
       const habit_id = "bench-habit-" + h
@@ -71,7 +71,7 @@ function fixture(long: boolean): Outbox {
     }
   }
   if (long) {
-    for (let i = 0; i < 400; i++) {
+    for (let i = 0; i < entries; i++) {
       const id = "bench-entry-" + i
       const started_at = 1699956000
       const document = JSON.stringify({
@@ -84,13 +84,13 @@ function fixture(long: boolean): Outbox {
     }
   }
   flush()
-  if (queue.writes.length !== (long ? 44200 : 43800)) {
+  if (queue.writes.length !== days * 6 + (long ? entries : 0)) {
     throw new Error("unexpected fixture size")
   }
   return queue
 }
 
-function drain(queue: Outbox, limit: number) {
+export function drain(queue: Outbox, limit: number) {
   const copies: Record<string, string> = {}
   const owner = "a".repeat(64)
   const key = Array.from({ length: 32 }, (_, i) => i)

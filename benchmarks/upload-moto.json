@@ -1,0 +1,62 @@
+{
+  "days": {
+    "16": {
+      "total_ms": 1641,
+      "select_ms": 235,
+      "seal_ms": 165,
+      "ack_ms": 1244,
+      "records": 1200,
+      "rounds": 75,
+      "plaintext_bytes": 164400,
+      "runs_ms": [
+        1650,
+        1639,
+        1641
+      ]
+    },
+    "200": {
+      "total_ms": 489,
+      "select_ms": 218,
+      "seal_ms": 156,
+      "ack_ms": 118,
+      "records": 1200,
+      "rounds": 6,
+      "plaintext_bytes": 164400,
+      "runs_ms": [
+        489,
+        485,
+        493
+      ]
+    }
+  },
+  "days+long": {
+    "16": {
+      "total_ms": 2378,
+      "select_ms": 644,
+      "seal_ms": 453,
+      "ack_ms": 1305,
+      "records": 1212,
+      "rounds": 78,
+      "plaintext_bytes": 1307618,
+      "runs_ms": [
+        2585,
+        2369,
+        2378
+      ]
+    },
+    "200": {
+      "total_ms": 1185,
+      "select_ms": 625,
+      "seal_ms": 433,
+      "ack_ms": 120,
+      "records": 1212,
+      "rounds": 9,
+      "plaintext_bytes": 1307618,
+      "runs_ms": [
+        1179,
+        1191,
+        1185
+      ]
+    }
+  }
+}

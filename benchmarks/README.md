@@ -1,11 +1,11 @@
 # Upload batch benchmark
 
 Measures Habits upload batching at limits 16 and 200 on synthetic data through the
-real upload path (inner-breeze plan section 2 batch comparison: 16 vs at most 200).
+production upload path.
 
 ## What it measures
 
-- Deterministic fixture, no network, no account, no device: 6 habits x 7,300 days
+- The Linux fixture uses no network or account and contains 6 habits x 7,300 days
   (2021-01-01 onward) = 43,800 habit-day documents (`days`), plus a `days+long`
   scenario that adds 400 entry records with 95,000-character answers (44,200
   records, about 44.1 MB plaintext, bytes-capped batches).
@@ -51,12 +51,24 @@ cd /mnt/storage/Projects/waozi/habits && XDG_CACHE_HOME=/mnt/storage/Projects/zi
 cd /mnt/storage/Projects/ziran && nice -n 15 ./tools/private-app env XDG_CACHE_HOME=$PWD/build/test-cache ./ziran run ../waozi/habits/benchmarks/upload-batches.ts 2>&1 | grep -v 'local package link'
 ```
 
-## Run on the Moto e6 play (ZE2223BQZT)
+## Moto e6 play
 
-Builds the benchmark as a `.zx` image, installs the ZX Runner on the attached Moto
-and opens the image there; results print in the runner's text view. The full run
-takes about as long as on the desktop.
+The offline phone test uses six habits over 200 days. The second fixture adds
+12 answers of 95,000 characters each. Both use the same selection, sealing and
+acknowledgement code as the Linux benchmark. Each limit ran three times in
+alternating order. The [raw totals](upload-moto.json) exclude network time.
+
+| Scenario | Limit | Rounds | Median time in ms |
+| --- | --- | --- | --- |
+| 1,200 days | 16 | 75 | 1,641 |
+| 1,200 days | 200 | 6 | 489 |
+| 1,200 days and 12 long answers | 16 | 78 | 2,378 |
+| 1,200 days and 12 long answers | 200 | 9 | 1,185 |
+
+Run from the Habits checkout. The test refuses to replace an installed package,
+verifies the fixture has no network permission and removes it after the run.
 
 ```sh
-flock -w 600 ~/.cache/harmony/moto.lock sh -c 'set -e; cd /mnt/storage/Projects/ziran; img=../waozi/habits/build/upload-batches.zx; ./ziran build ../waozi/habits/benchmarks/upload-batches.ts -o "$img"; ANDROID_SERIAL=ZE2223BQZT ZIRAN_ANDROID_RUNNER=1 ZIRAN_ANDROID_ABIS="armeabi-v7a" android/build.sh install "$img"; A="adb -s ZE2223BQZT"; "$A" push "$img" /data/local/tmp/upload-batches.zx; "$A" shell am start -n org.ziranlang.runner/com.ziran.app.RunnerActivity -d "file:///data/local/tmp/upload-batches.zx"'
+nice -n 15 sh benchmarks/build-upload-phone.sh
+nice -n 15 flock -w 600 ~/.cache/harmony/moto.lock python3 -Bu benchmarks/check-upload-phone.py
 ```
