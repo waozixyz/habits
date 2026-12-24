@@ -1,7 +1,7 @@
 import type { Database } from "ziran/sqlite/sqlite";
 import type { HabitsBackupSource } from "../host/module";
 import { readBreezeDatabase } from "../imports/breeze-sqlite";
-import { countHabits, readHabitsBackup, writeHabitsBackup } from "./backup";
+import { countHabits, startBackupRead, writeHabitsBackup } from "./backup";
 import type { HabitsPlan } from "./backup";
 import type { Records } from "./records";
 import { emptyRecords } from "./wire";
@@ -30,6 +30,10 @@ export interface BackupJob {
   stop: () => void;
 }
 
+export interface HabitsRead extends BackupJob {
+  result: () => HabitsBackup | undefined;
+}
+
 export interface HabitsImport extends BackupJob {
   added: HabitsPlan;
 }
@@ -39,6 +43,8 @@ export interface HabitsBackupAccess {
   count: () => { habits: number; days: number };
   /** Adds Habits' file under FOLDER, a name that ends in "/". */
   write: (zip: BackupWriter, folder: string) => BackupJob;
+  readJob: (archive: BackupArchive, folder: string) => HabitsRead;
+  planJob: (backup: HabitsBackup, restore: boolean) => HabitsImport;
   /** Undefined for a damaged file. */
   read: (archive: BackupArchive, folder: string) => HabitsBackup | undefined;
   /** What an import would do here. */
@@ -79,20 +85,54 @@ export function createHabitsBackup(source: HabitsBackupSource): HabitsBackupAcce
     };
   }
 
-  function read(archive: BackupArchive, folder: string): HabitsBackup | undefined {
-    const entry = archive.entries().find((item) => item.name === folder + fileName);
-    if (entry === undefined || entry.size > textLimit) {
-      return undefined;
+  function readJob(archive: BackupArchive, folder: string): HabitsRead {
+    let state: BackupState = "working",
+      text: string | undefined,
+      result: HabitsBackup | undefined,
+      reader: ReturnType<typeof startBackupRead>;
+    function step(): BackupState {
+      if (state !== "working") return state;
+      try {
+        if (!source.current()) return (state = "failed");
+        if (reader !== undefined) {
+          state = reader.step();
+          if (state === "done") result = reader.records;
+          if (state !== "working") reader = undefined;
+          return state;
+        }
+        if (text === undefined) {
+          const entry = archive
+            .entries()
+            .find((item) => item.name === folder + fileName);
+          if (entry === undefined || entry.size > textLimit) return (state = "failed");
+          text = archive.readText(entry.name, entry.size);
+        } else {
+          reader = startBackupRead(text);
+          text = undefined;
+          if (reader === undefined) state = "failed";
+        }
+      } catch {
+        state = "failed";
+      }
+      return state;
     }
-    try {
-      return readHabitsBackup(archive.readText(entry.name, entry.size));
-    } catch {
-      return undefined;
-    }
+    return {
+      step,
+      result: () => result,
+      stop: () => {
+        if (state === "working") state = "failed";
+        reader = text = undefined;
+      }
+    };
   }
 
-  function add(backup: HabitsBackup, restore: boolean): HabitsImport {
-    const job = source.add(backup, restore);
+  function read(archive: BackupArchive, folder: string): HabitsBackup | undefined {
+    const job = readJob(archive, folder);
+    while (job.step() === "working") {}
+    return job.result();
+  }
+
+  function guarded(job: HabitsImport): HabitsImport {
     let state: BackupState = "working";
     return {
       added: job.added,
@@ -116,9 +156,11 @@ export function createHabitsBackup(source: HabitsBackupSource): HabitsBackupAcce
     count: () => countHabits(source.read() ?? emptyRecords("")),
     write,
     read,
+    readJob,
+    planJob: (backup, restore) => guarded(source.planJob(backup, restore)),
     plan: (backup, restore) =>
       source.current() ? source.plan(backup, restore) : undefined,
-    add
+    add: (backup, restore) => guarded(source.add(backup, restore))
   };
 }
 

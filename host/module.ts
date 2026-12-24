@@ -342,6 +342,7 @@ export function createModuleProvider(
       current: () => available() === held,
       read: store.read,
       plan: store.plan,
+      planJob: store.planJob,
       add: (records, restore) => {
         const write = store.add(records, restore);
         return {

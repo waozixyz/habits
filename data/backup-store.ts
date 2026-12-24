@@ -2,16 +2,15 @@ import { randomId } from "ziran";
 import { copyObject } from "ziran/json/json";
 import type { DocumentStorage, DocumentWrite } from "ziran/storage/documents";
 import { now } from "ziran/time/time";
-import { mergeHabitsBackup } from "./backup";
+import { backupBatch, startBackupMerge } from "./backup";
 import type { HabitsMerge, HabitsPlan } from "./backup";
-import { documentName, load } from "./document";
+import { documentName, keep, load } from "./document";
 import type { Document, Snapshot } from "./document";
-import { orderRecords } from "./order";
-import { queueChanges } from "./queue";
+import { startOrdering } from "./order";
+import { backupQueue } from "./backup-queue";
+import { backupEncoder } from "./backup-encode";
 import type { Records } from "./records";
-import { copyKey } from "./sync/collections";
 import { copies, outbox, validAccountDocument } from "./sync/state";
-import { encodeUpload } from "./sync/uploads";
 
 export interface HabitsBackupWrite {
   /** What came in, once step() says "done". */
@@ -26,12 +25,10 @@ export interface HabitsBackupStore {
   read: () => Records | undefined;
   /** What adding BACKUP would do. */
   plan: (backup: Records, restore: boolean) => HabitsPlan | undefined;
+  planJob: (backup: Records, restore: boolean) => HabitsBackupWrite;
   /** All or nothing, in one write. */
   add: (backup: Records, restore: boolean) => HabitsBackupWrite;
 }
-
-// So many records are checked for their upload in one step.
-const checkedAtOnce = 500;
 
 /** The records of one person as a backup needs them. UPLOAD queues what comes in. */
 export function createBackupStore(
@@ -45,19 +42,25 @@ export function createBackupStore(
     return before.status === "ok" ? before.records : undefined;
   }
 
-  function add(backup: Records, restore: boolean): HabitsBackupWrite {
+  function add(backup: Records, restore: boolean, preview = false): HabitsBackupWrite {
     const added: HabitsPlan = { habits: 0, days: 0, deleted: 0 };
     let state: "working" | "done" | "failed" = "working",
       before: Snapshot | undefined,
+      joining: ReturnType<typeof startBackupMerge> | undefined,
+      ordering: ReturnType<typeof startOrdering> | undefined,
+      queue: ReturnType<typeof backupQueue> | undefined,
+      encode: ReturnType<typeof backupEncoder> | undefined,
+      encoded: string | undefined,
       merge: HabitsMerge | undefined,
       next: Document | undefined,
-      checked = 0,
       write: DocumentWrite | undefined;
 
-    function again() {
-      merge = next = write = undefined;
+    function clearAttempt() {
+      before = joining = merge = next = write = encoded = undefined;
+      ordering = queue = encode = undefined;
     }
     function fail(): "failed" {
+      clearAttempt();
       state = "failed";
       return state;
     }
@@ -65,88 +68,76 @@ export function createBackupStore(
       if (merge !== undefined) {
         added.habits = merge.habits;
         added.days = merge.days;
-        added.deleted = restore ? merge.deleted : 0;
+        added.deleted = preview || restore ? merge.deleted : 0;
       }
+      clearAttempt();
       state = "done";
       return state;
     }
     function prepare(): "working" | "done" | "failed" {
-      before = load(storage, valid);
-      if (before.status !== "ok") {
-        return before.status === "unavailable" ? "working" : fail();
-      }
-      merge = mergeHabitsBackup(before.records, backup, restore, account, now());
-      if (merge === undefined) {
-        return fail();
-      }
-      if (!merge.changed.initialized) {
-        return finish();
-      }
-      next = copyObject(before.document) as Document;
-      merge.records = orderRecords(merge.records);
-      checked = 0;
-      if (account && upload) {
-        const pending = outbox(before.document),
-          // Records without a time go up with the first valid second, so that they
-          // can't outrank anything.
-          queued = queueChanges(pending, merge.records, merge.changed, 1);
-        if (queued === undefined) {
-          return fail();
+      if (joining === undefined) {
+        before = load(storage, valid);
+        if (before.status !== "ok") {
+          return !preview && before.status === "unavailable" ? "working" : fail();
         }
-        checked = queued.writes.findIndex((item) => item.sequence >= pending.next);
-        if (checked < 0) {
-          checked = queued.writes.length;
-        }
-        next.outbox = queued;
+        joining = startBackupMerge(before.records, backup, restore, account, now());
+        return "working";
       }
+      const status = joining.step();
+      if (status !== "done") return status === "failed" ? fail() : "working";
+      merge = joining.result;
+      joining = undefined;
+      if (preview || !merge.changed.initialized) return finish();
       return "working";
-    }
-    /** True once every new upload is one that the account takes. */
-    function check(document: Document): boolean | undefined {
-      if (!account || !upload) {
-        return true;
-      }
-      const writes = outbox(document).writes,
-        peers = copies(document);
-      for (let i = 0; i < checkedAtOnce && checked < writes.length; i++, checked++) {
-        const item = writes[checked],
-          copy = peers[copyKey(item.collection, item.id)] ?? "";
-        if (encodeUpload(item, copy) === undefined) {
-          return undefined;
-        }
-      }
-      return checked >= writes.length;
     }
     function step(): "working" | "done" | "failed" {
       if (state !== "working") {
         return state;
       }
-      if (merge === undefined || next === undefined) {
-        return prepare();
+      if (merge === undefined) return prepare();
+      if (before?.expected === undefined) return fail();
+      if (next === undefined) {
+        ordering ??= startOrdering(merge.records);
+        if (!ordering.step(backupBatch)) return "working";
+        merge.records = ordering.records;
+        ordering = undefined;
+        next = copyObject(before.document) as Document;
+        return "working";
+      }
+      if (encode === undefined) {
+        if (account && upload) {
+          queue ??= backupQueue(
+            outbox(before.document),
+            merge.changed,
+            copies(before.document)
+          );
+          const status = queue.step();
+          if (status !== "done") return status === "failed" ? fail() : "working";
+          next.outbox = queue.result;
+          queue = undefined;
+        }
+        merge.records.revision = "backup-" + randomId();
+        encode = backupEncoder(next, merge.records);
+        return "working";
+      }
+      if (encoded === undefined) {
+        encoded = encode();
+        return "working";
       }
       if (write === undefined) {
-        const ready = check(next);
-        if (ready !== true) {
-          return ready === undefined ? fail() : "working";
-        }
-        if (before?.expected === undefined) {
-          return fail();
-        }
-        next.records = JSON.stringify({
-          ...merge.records,
-          revision: "backup-" + randomId()
-        });
-        write = storage.writeIf(documentName, JSON.stringify(next), before.expected);
+        write = storage.writeIf(documentName, encoded, before.expected);
       }
       if (write === undefined || write.failed()) {
         return fail();
       }
       if (write.conflict()) {
         // Something else was saved in between: look again and merge anew.
-        again();
+        clearAttempt();
         return "working";
       }
-      return write.done() ? finish() : "working";
+      if (!write.done()) return "working";
+      keep(encoded, valid, merge.records, next);
+      return finish();
     }
     return {
       added,
@@ -161,11 +152,12 @@ export function createBackupStore(
 
   return {
     read,
+    planJob: (backup, restore) => add(backup, restore, true),
     plan: (backup, restore) => {
-      const here = read();
-      return here === undefined
-        ? undefined
-        : mergeHabitsBackup(here, backup, restore, account, now());
+      const job = add(backup, restore, true);
+      let status = job.step();
+      while (status === "working") status = job.step();
+      return status === "done" ? job.added : undefined;
     },
     add
   };

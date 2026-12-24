@@ -3,7 +3,7 @@ import { copyObject, isObject } from "ziran/json/json";
 import { languageCodes } from "ziran/i18n/languages";
 import { validId } from "waozi/entity/inbe-cursor";
 import { starterHabits } from "../habit/starters";
-import { indexRows, recordGroups, rowId } from "./merge";
+import { recordGroups, rowId } from "./merge";
 import type {
   ChangeRecord,
   DayRecord,
@@ -45,20 +45,23 @@ function rowsOf(records: Records, index: number): Row[] {
   return records[recordGroups[index]] as Row[];
 }
 
+function visible(row: Row, index: number, known: Record<string, boolean>): boolean {
+  return (
+    !row.deleted_at &&
+    (index === habits ||
+      index >= rewards ||
+      known["$" + String(row.habit_id)] === true) &&
+    (index !== settings || !ownSettings.includes(String(row.key)))
+  );
+}
+
 /** What is there for a person: no deleted rows and nothing of deleted habits. */
 function living(records: Records): Records {
   const result = emptyRecords(""),
     known: Record<string, boolean> = {};
   result.initialized = true;
   for (let index = 0; index < recordGroups.length; index++) {
-    const rows = rowsOf(records, index).filter(
-      (row) =>
-        !row.deleted_at &&
-        (index === habits ||
-          index >= rewards ||
-          known["$" + String(row.habit_id)] === true) &&
-        (index !== settings || !ownSettings.includes(String(row.key)))
-    );
+    const rows = rowsOf(records, index).filter((row) => visible(row, index, known));
     if (index === habits) {
       for (const row of rows) {
         known["$" + String(row.id)] = true;
@@ -133,30 +136,76 @@ function validRow(row: Row, index: number): boolean {
   );
 }
 
-/** Undefined for anything that writeHabitsBackup() can't have written. */
-export function readHabitsBackup(text: string): Records | undefined {
-  const parsed = parseJson(text);
+export const backupBatch = 500;
+export type BackupState = "working" | "done" | "failed";
+
+/** Validate every row, including hidden ones, before exposing any of the file. */
+export function startBackupRead(text: string) {
+  // The v1 writer puts one complete day per line. A literal newline cannot
+  // occur inside a JSON string. Keep other layouts readable as ordinary JSON.
+  const start = '\n"days": [\n',
+    end = '],\n"entries": [',
+    first = text.indexOf(start),
+    last = text.indexOf(end);
+  const split =
+    first >= 0 &&
+    last > first &&
+    text.lastIndexOf(start) === first &&
+    text.lastIndexOf(end) === last;
+  const parsed = parseJson(
+    split ? text.slice(0, first + start.length) + text.slice(last) : text
+  );
   if (!parsed.ok || !isObject(parsed.value) || parsed.value.version !== 1) {
     return undefined;
   }
-  const read = { ...parsed.value, initialized: true };
-  if (!validate(read, "rows")) {
+  const source = parsed.value,
+    records = emptyRecords("");
+  if (split && (!Array.isArray(source.days) || source.days.length !== 0))
     return undefined;
-  }
-  const records = emptyRecords("");
+  const lines = split ? text.slice(first + start.length, last).split(",\n") : [];
+  let line = 0;
   records.initialized = true;
-  for (let index = 0; index < recordGroups.length; index++) {
-    const group = recordGroups[index],
-      rows = (read as unknown as Record<string, Row[]>)[group];
-    if (
-      !rows.every((row) => validRow(row, index)) ||
-      Object.keys(indexRows(rows, group)).length !== rows.length
-    ) {
-      return undefined;
+  let index = 0,
+    at = 0,
+    seen: Record<string, boolean> = {};
+  const known: Record<string, boolean> = {};
+  function step(): BackupState {
+    let left = backupBatch;
+    while (index < recordGroups.length) {
+      if (left === 0) return "working";
+      const group = recordGroups[index];
+      if (index === days && line < lines.length && at === 0) {
+        const part = parseJson(
+          "[" + lines.slice(line, line + backupBatch).join(",\n") + "]"
+        );
+        if (!part.ok || !Array.isArray(part.value) || part.value.length === 0)
+          return "failed";
+        source.days = part.value;
+        line += backupBatch;
+      }
+      const rows = source[group];
+      if (!Array.isArray(rows)) return "failed";
+      while (at < rows.length) {
+        if (left-- === 0) return "working";
+        const row = rows[at++] as Row;
+        if (!validate(row, schemas[index]) || !validRow(row, index)) return "failed";
+        const key = "$" + rowId(row, group);
+        if (seen[key]) return "failed";
+        seen[key] = true;
+        const value = plain(row, index);
+        if (visible(value, index, known)) {
+          rowsOf(records, index).push(value);
+          if (index === habits) known[key] = true;
+        }
+      }
+      at = 0;
+      if (index === days && line < lines.length) return "working";
+      index++;
+      seen = {};
     }
-    records[group] = rows.map((row) => plain(row, index));
+    return "done";
   }
-  return living(records);
+  return { step, records };
 }
 
 let starters: Record<string, string[]> | undefined;
@@ -182,13 +231,11 @@ function isStarter(habit: HabitRecord): boolean {
 
 /** Without an account a new profile begins with habits that nobody asked for. They go
     where a backup brings the same ones, and all of them while nothing else is here. */
-function withoutStarters(here: Records, from: Records): Records {
-  const used: Record<string, boolean> = {};
-  for (const index of [days, 2]) {
-    for (const row of rowsOf(here, index)) {
-      used["$" + String(row.habit_id)] = true;
-    }
-  }
+function withoutStarters(
+  here: Records,
+  from: Records,
+  used: Record<string, boolean>
+): Records {
   const spare = here.habits.filter(
     (habit) => used["$" + habit.id] === undefined && isStarter(habit)
   );
@@ -260,99 +307,138 @@ function withoutCoins(rows: Row[], returned: HabitRecord[], now: number): Row[] 
 }
 
 /** Adds what the backup has and this profile hasn't. Newer entries here stay as they
-    are. RESTORE brings back what was deleted here since, as a change of now. Undefined
-    if a record can't be joined. */
-export function mergeHabitsBackup(
+    are. RESTORE brings back what was deleted here since, as a change of now. */
+export function startBackupMerge(
   before: Records,
   backup: Records,
   restore: boolean,
   account: boolean,
   now: number
-): HabitsMerge | undefined {
-  const from = living(backup),
-    here = account ? before : withoutStarters(before, from),
-    records = copyObject(here) as Records,
+) {
+  const from = { ...backup, habits: backup.habits.filter((row) => !row.deleted_at) },
+    records = copyObject(before) as Records,
     changed = emptyRecords(""),
     result: HabitsMerge = { records, changed, habits: 0, days: 0, deleted: 0 },
     gone: Record<string, boolean> = {},
     returned: HabitRecord[] = [];
-  for (let index = 0; index < recordGroups.length; index++) {
-    const group = recordGroups[index],
-      source = rowsOf(from, index),
-      rows = rowsOf(here, index).slice(),
-      positions = indexRows(rows, group),
-      edits = rowsOf(changed, index);
-    if (index === wallet && returned.length > 0) {
-      edits.push(...withoutCoins(rows, returned, now));
+  const known: Record<string, boolean> = {},
+    used: Record<string, boolean> = {};
+  let usage = account || !before.habits.some(isStarter) ? changes : days;
+  let index = 0,
+    cursor = 0,
+    indexed = 0,
+    rows: Row[] = [],
+    positions: Record<string, number> = {};
+  function step(): BackupState {
+    let left = backupBatch;
+    while (usage < changes) {
+      const history = rowsOf(before, usage);
+      while (cursor < history.length) {
+        if (left-- === 0) return "working";
+        used["$" + String(history[cursor++].habit_id)] = true;
+      }
+      cursor = 0;
+      usage++;
+      if (usage === changes)
+        records.habits = withoutStarters(before, from, used).habits;
     }
-    for (const found of source) {
-      const there = copyObject(found);
-      if ((there.updated_at as number) > now + daySeconds) {
-        there.updated_at = now;
+    while (index < recordGroups.length) {
+      const group = recordGroups[index],
+        source = rowsOf(from, index),
+        local = rowsOf(records, index),
+        edits = rowsOf(changed, index);
+      while (indexed < local.length) {
+        if (left-- === 0) return "working";
+        const row = local[indexed],
+          key = "$" + rowId(row, group);
+        if (positions[key] === undefined) positions[key] = indexed;
+        rows.push(row);
+        indexed++;
       }
-      if (!account) {
-        delete there.shares;
-        delete there.times;
+      if (index === wallet && cursor === 0 && returned.length > 0) {
+        edits.push(...withoutCoins(rows, returned, now));
       }
-      if (
-        (index === days || index === 2 || index === changes) &&
-        gone["$" + String((there as DayRecord | EntryRecord | ChangeRecord).habit_id)]
-      ) {
-        continue;
-      }
-      const at = positions["$" + rowId(there, group)],
-        old = at === undefined ? undefined : rows[at];
-      let row: Row = there;
-      if (old !== undefined && !old.deleted_at) {
-        const joined = join(old, there, index);
-        if (joined === undefined) {
-          return undefined;
+      while (cursor < source.length) {
+        if (left-- === 0) return "working";
+        const found = source[cursor++];
+        if (!visible(found, index, known)) continue;
+        if (index === habits) known["$" + String(found.id)] = true;
+        const there = copyObject(found);
+        if ((there.updated_at as number) > now + daySeconds) {
+          there.updated_at = now;
         }
-        row = joined;
-        if (index === habits) {
-          // Days from before the start of the coins earn none.
-          const start = (there as HabitRecord).coins_from;
-          if (start > 0 && start < (row as HabitRecord).coins_from) {
-            row = { ...row, coins_from: start };
-          }
+        if (!account) {
+          delete there.shares;
+          delete there.times;
         }
-        if (row === old || same(row, old, index)) {
+        if (
+          (index === days || index === 2 || index === changes) &&
+          gone["$" + String((there as DayRecord | EntryRecord | ChangeRecord).habit_id)]
+        ) {
           continue;
         }
-      } else if (old !== undefined) {
-        if ((there.updated_at as number) <= (old.updated_at as number)) {
-          if (index !== changes && index !== wallet) {
-            result.deleted++;
+        const at = positions["$" + rowId(there, group)],
+          old = at === undefined ? undefined : rows[at];
+        let row: Row = there;
+        if (old !== undefined && !old.deleted_at) {
+          const joined = join(old, there, index);
+          if (joined === undefined) {
+            return "failed";
           }
-          if (!restore) {
-            if (index === habits) {
-              gone["$" + String(old.id)] = true;
+          row = joined;
+          if (index === habits) {
+            // Days from before the start of the coins earn none.
+            const start = (there as HabitRecord).coins_from;
+            if (start > 0 && start < (row as HabitRecord).coins_from) {
+              row = { ...row, coins_from: start };
             }
+          }
+          if (row === old || same(row, old, index)) {
             continue;
           }
-          row = { ...there, updated_at: Math.max(now, (old.updated_at as number) + 1) };
-          delete row.times;
+        } else if (old !== undefined) {
+          if ((there.updated_at as number) <= (old.updated_at as number)) {
+            if (index !== changes && index !== wallet) {
+              result.deleted++;
+            }
+            if (!restore) {
+              if (index === habits) {
+                gone["$" + String(old.id)] = true;
+              }
+              continue;
+            }
+            row = {
+              ...there,
+              updated_at: Math.max(now, (old.updated_at as number) + 1)
+            };
+            delete row.times;
+          }
+          if (index === habits) {
+            returned.push(old as HabitRecord);
+          }
         }
         if (index === habits) {
-          returned.push(old as HabitRecord);
+          result.habits++;
+        } else if (index === days) {
+          result.days++;
         }
+        if (at === undefined) {
+          rows.push(row);
+        } else {
+          rows[at] = row;
+        }
+        edits.push(row);
       }
-      if (index === habits) {
-        result.habits++;
-      } else if (index === days) {
-        result.days++;
+      if (edits.length > 0) {
+        records[group] = rows;
+        records.initialized = changed.initialized = true;
       }
-      if (at === undefined) {
-        rows.push(row);
-      } else {
-        rows[at] = row;
-      }
-      edits.push(row);
+      index++;
+      cursor = indexed = 0;
+      rows = [];
+      positions = {};
     }
-    if (edits.length > 0) {
-      records[group] = rows;
-      records.initialized = changed.initialized = true;
-    }
+    return "done";
   }
-  return result;
+  return { step, result };
 }

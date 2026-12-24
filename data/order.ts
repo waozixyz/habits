@@ -65,38 +65,60 @@ function orderDay(days: DayRecord[]): boolean {
 }
 
 // Match the original SQL snapshot ordering, independently of arrival/page order.
-export function orderRecords(before: Records): Records {
+// A backup can yield while making keys and gathering the sorted rows. Ordinary
+// commits drain the same operation immediately and retain the single-day path.
+export function startOrdering(before: Records) {
   const records = copyObject(before) as Records;
-  for (let i = 0; i < recordGroups.length; i++) {
-    const group = recordGroups[i],
-      source = before[group] as Record<string, unknown>[],
-      keys: string[] = [];
-    if (
-      (ordered !== undefined && source === ordered[group]) ||
-      (group === "days" && orderDay(before.days))
-    ) {
-      continue;
+  let i = 0,
+    keys: string[] = [],
+    sorted = true,
+    indices: number[] | undefined,
+    rows: Record<string, unknown>[] = [];
+  function step(left: number): boolean {
+    while (i < recordGroups.length) {
+      const group = recordGroups[i],
+        source = before[group] as Record<string, unknown>[];
+      if (
+        keys.length === 0 &&
+        ((ordered !== undefined && source === ordered[group]) ||
+          (group === "days" && orderDay(before.days)))
+      ) {
+        i++;
+        continue;
+      }
+      while (keys.length < source.length) {
+        if (left-- === 0) return false;
+        const j = keys.length,
+          row = source[j];
+        const key =
+          group === "days"
+            ? dayKey(row as DayRecord)
+            : String(group === "settings" ? row.key : row.id);
+        sorted = sorted && (j === 0 || keys[j - 1] <= key);
+        keys.push(key);
+      }
+      if (!sorted) {
+        indices ??= orderedIndices(keys);
+        while (rows.length < indices.length) {
+          if (left-- === 0) return false;
+          rows.push(source[indices[rows.length]]);
+        }
+        records[group] = rows;
+      }
+      i++;
+      keys = [];
+      rows = [];
+      indices = undefined;
+      sorted = true;
     }
-    let sorted = true;
-    for (let j = 0; j < source.length; j++) {
-      const row = source[j];
-      const key =
-        group === "days"
-          ? dayKey(row as DayRecord)
-          : String(group === "settings" ? row.key : row.id);
-      sorted = sorted && (j === 0 || keys[j - 1] <= key);
-      keys.push(key);
-    }
-    if (sorted) {
-      continue;
-    }
-    const indices = orderedIndices(keys),
-      rows: Record<string, unknown>[] = [];
-    for (let j = 0; j < indices.length; j++) {
-      rows.push(source[indices[j]]);
-    }
-    records[group] = rows;
+    ordered = records;
+    return true;
   }
-  ordered = records;
-  return records;
+  return { step, records };
+}
+
+export function orderRecords(before: Records): Records {
+  const job = startOrdering(before);
+  job.step(9007199254740991);
+  return job.records;
 }

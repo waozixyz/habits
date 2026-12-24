@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- Breeze can put all habits with their days into a file and add those of one.
+- Breeze can back up habits and their history, and large imports can be cancelled while days are being merged.
 - Many changes at once reach the account five times as fast.
 - Counts of the same habit on two devices add up, and a habit changed on both keeps both changes. Before, the later one replaced the other.
 - Ticking and scrolling are faster when you have many habits, and a save no longer stops a swipe. Thanks to Peter Willemsen.

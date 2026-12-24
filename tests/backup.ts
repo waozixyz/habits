@@ -11,6 +11,7 @@ import { create, open } from "ziran/zip/zip";
 import { createAccountStore } from "../data/account";
 import { createHabitsBackup } from "../data/backup-jobs";
 import type {
+  BackupJob,
   HabitsBackup,
   HabitsBackupAccess,
   HabitsImport
@@ -540,6 +541,32 @@ for (const device of [phone, tablet, restored]) {
 }
 print("PASS combined counts on both devices and a fresh profile");
 
+// A lost reply, a local increment and a remote increment while the import
+// holds an older snapshot. A retry must keep both the new row and both edits.
+const interrupted = restored.backup.add(history(2, 260), false);
+check(
+  interrupted.step() === "working" && interrupted.step() === "working",
+  "partial merge"
+);
+count(phone, 1);
+sync(phone, 1);
+count(restored, 1);
+count(restored, 1);
+sync(restored, 1);
+check(finish(interrupted) === "done", "retry after sync");
+restored.import(both);
+sync(restored);
+sync(phone);
+for (const device of [restored, phone, tablet, restored]) {
+  sync(device);
+  check(
+    device.day("water", 20251223)?.count === counted + 4,
+    "interrupted edits " + JSON.stringify(device.day("water", 20251223))
+  );
+  check(device.day("habit-0", 20240101)?.count === 1, "import after sync");
+}
+print("PASS interrupted sync and import preserve concurrent counts");
+
 // An old backup never outranks what the account got since.
 phone.save((rows) =>
   rows.habits.push({
@@ -624,36 +651,74 @@ print("PASS thousands of days, killed and unanswered");
 // ---- 60 habits with two years ----
 
 const large = history(60, 730);
-let longest = 0;
 function timed(what: string, work: () => void) {
   const begun = Date.now();
   work();
   print(what + " " + String(Date.now() - begun) + " ms");
 }
-function stepped(job: HabitsImport) {
+function stepped(job: BackupJob) {
+  let steps = 0,
+    slowest = 0;
+  let longest = 0;
   let state = "working";
   while (state === "working") {
     const begun = Date.now();
     state = job.step();
-    longest = Math.max(longest, Date.now() - begun);
+    const elapsed = Date.now() - begun;
+    steps++;
+    if (elapsed > 25) print("step " + String(steps) + " took " + String(elapsed));
+    if (elapsed > longest) {
+      longest = elapsed;
+      slowest = steps;
+    }
   }
-  check(state === "done", "large import");
+  check(state === "done" && steps > 10, "large job yields");
+  print(
+    "longest step " +
+      String(longest) +
+      " ms at " +
+      String(slowest) +
+      " of " +
+      String(steps)
+  );
 }
 for (const owner of ["", "made-up-3"]) {
   const big = new Profile(owner),
     empty = new Profile(owner);
-  longest = 0;
   timed(owner + " fill", () => stepped(big.backup.add(large, false)));
-  print("longest step " + String(longest) + " ms");
   timed("export", () => big.export("large.zip"));
-  let from: HabitsBackup = backup;
-  timed("read", () => (from = read("large.zip", big)));
-  timed("plan", () => empty.backup.plan(from, false));
-  longest = 0;
+  const archive = open(files.root(), "large.zip");
+  const stoppedRead = empty.backup.readJob(archive, folder);
+  for (let i = 0; i < 6; i++) check(stoppedRead.step() === "working", "reading");
+  stoppedRead.stop();
+  check(
+    stoppedRead.step() === "failed" && stoppedRead.result() === undefined,
+    "cancel read"
+  );
+  const reader = empty.backup.readJob(archive, folder);
+  timed("read", () => stepped(reader));
+  archive.close();
+  const from = reader.result();
+  if (from === undefined) throw "large archive";
+  const plan = empty.backup.planJob(from, false);
+  timed("plan", () => stepped(plan));
+  check(plan.added.days === 43800 && empty.written === 0, "preview only");
+  const cancelled = empty.backup.add(from, false);
+  for (let i = 0; i < 40; i++) check(cancelled.step() === "working", "joining");
+  cancelled.stop();
+  check(cancelled.step() === "failed" && empty.written === 0, "cancel merge");
   timed("import", () => stepped(empty.backup.add(from, false)));
-  print("longest step " + String(longest) + " ms");
-  same("60 habits", empty.text(), big.text());
-  timed("again", () => empty.import(from));
+  const actual = empty.text();
+  const repeated = empty.backup.add(from, false);
+  timed("again", () => stepped(repeated));
+  check(repeated.added.days === 0 && empty.written === 1, "no repeat write");
+  same("60 habits", actual, big.text());
+  // Reading the other profile evicts the warm snapshot. Verify the actual
+  // serialized records and account queue independently of that cache.
+  const reopened = new Profile(owner, false, empty);
+  same("durable history", reopened.text(), actual);
+  if (owner !== "")
+    check(reopened.account?.uploads(1).writes.length === 1, "durable queue");
 }
 print("PASS 60 habits with two years");
 files.close();
