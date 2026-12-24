@@ -128,15 +128,21 @@ if (previous.history || previous.records.days.length !== 3001 || !previous.recor
   throw "Incomplete handoff";
 print("PASS staged check-in stays with the previous owner on a profile change");
 
-// A small edit also needs a frame to paint before storage can block the UI.
+// Small writes should start immediately, even when the caller allows a preview.
 const current = documents("habits-checkpoint-race");
-const committed = current.read(documentName).text;
-setRecordStore(createStore(current));
+let submissions = 0;
+const counted: DocumentStorage = {
+  ...current,
+  writeIf: (key, text, expected) => {
+    submissions++;
+    return current.writeIf(key, text, expected);
+  }
+};
+setRecordStore(createStore(counted));
 const undo = emptyRecords("");
 undo.days.push(emptyDay("a", 20261224));
 commit(undo, undefined, undefined, true);
-if (model.value.days[3000].completed || settleWrites() || current.read(documentName).text !== committed)
-  throw "Preview did not precede the next write";
+if (model.value.days[3000].completed || submissions !== 1) throw "Delayed repeat edit";
 const expires = Date.now() + 5000;
 while (writeStatus.value === "pending") {
   settleWrites();
@@ -145,4 +151,4 @@ while (writeStatus.value === "pending") {
 const durable = load(documents("habits-checkpoint-race"));
 if (!durable.history || durable.history.id !== won.history?.id || durable.records.days[3000].completed)
   throw "Did not persist the preview against the original history";
-print("PASS repeat tap gets a preview frame before storage submission");
+print("PASS repeat tap submits only one small write during dispatch");
