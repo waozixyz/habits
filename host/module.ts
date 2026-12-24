@@ -347,6 +347,7 @@ export function createModuleProvider(
         const write = store.add(records, restore);
         return {
           added: write.added,
+          progress: write.progress,
           stop: write.stop,
           step: () => {
             const state = write.step();
