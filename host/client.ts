@@ -193,13 +193,13 @@ function bindScope(
       if (!current(generation, owner)) {
         return;
       }
-      const events = recordEvents(before, change.records);
-      if (events.length) {
-        const delivered: Status = value.entity
-          ? value.entity(events)
-          : "unavailable";
-        if (current(generation, owner)) {
-          entityStatus.value = delivered;
+      // An embedded host without an event sink has no award messages to
+      // deliver. Avoid scanning every saved day to construct discarded events.
+      if (value.entity !== undefined) {
+        const events = recordEvents(before, change.records);
+        if (events.length) {
+          const delivered = value.entity(events);
+          if (current(generation, owner)) entityStatus.value = delivered;
         }
       }
       if (current(generation, owner)) {

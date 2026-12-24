@@ -67,76 +67,70 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
           const habit = props.habit();
           const date = ago(offset);
           const visible = hasDay(habit, offset);
-          const checked = visible && complete(habit.id, date);
+          if (!visible) {
+            return <div key={`day-${offset}`} className="day-column" width={table.dayWidth} />;
+          }
+          const checked = complete(habit.id, date);
           const color = checked ? habitColor(habit) : "";
           return (
-            <div
-              id={`habit-cell-${habit.id}-${offset}`}
-              className="day-column"
-              width={table.dayWidth}
+            <button
+              id={`habit-day-${habit.id}-${offset}`}
+              className="day-target"
               key={`day-${offset}`}
-            >
-              <button
-                id={`habit-day-${habit.id}-${offset}`}
-                className="day-target"
-                when={visible}
-                width={table.dayWidth}
-                height={dayTargetSize}
-                aria-label={`${habit.name}, ${dayLabel(offset)}, ${date}`}
-                aria-pressed={checked}
-                onKeyDown={(event) => rowTab(props.habit(), offset, event)}
-                onPointerDown={(event) =>
-                  dayPress.start(props.habit().id, ago(offset), event)
-                }
-                pointerYields={true}
-                onPointerMove={dayPress.move}
-                onPointerUp={dayPress.release}
-                onPointerCancel={dayPress.cancel}
-                onClick={(event) =>
-                  dayPress.click(props.habit().id, ago(offset), event)
-                }
-                onContextMenu={(event) => {
-                  if (
-                    props.habit().counter_enabled &&
-                    (dayPress.active.value !== "" || event.pointerType === "touch")
-                  ) {
-                    return true;
-                  }
-                  if (!props.habit().counter_enabled || !secondaryPress(event)) {
-                    return false;
-                  }
-                  retainHabit(props.habit().id);
-                  toggleDay(props.habit().id, ago(offset), true);
+              width={table.dayWidth}
+              height={dayTargetSize}
+              aria-label={`${habit.name}, ${dayLabel(offset)}, ${date}`}
+              aria-pressed={checked}
+              onKeyDown={(event) => rowTab(props.habit(), offset, event)}
+              onPointerDown={(event) =>
+                dayPress.start(props.habit().id, ago(offset), event)
+              }
+              pointerYields={true}
+              onPointerMove={dayPress.move}
+              onPointerUp={dayPress.release}
+              onPointerCancel={dayPress.cancel}
+              onClick={(event) =>
+                dayPress.click(props.habit().id, ago(offset), event)
+              }
+              onContextMenu={(event) => {
+                if (
+                  props.habit().counter_enabled &&
+                  (dayPress.active.value !== "" || event.pointerType === "touch")
+                ) {
                   return true;
-                }}
+                }
+                if (!props.habit().counter_enabled || !secondaryPress(event)) {
+                  return false;
+                }
+                retainHabit(props.habit().id);
+                toggleDay(props.habit().id, ago(offset), true);
+                return true;
+              }}
+            >
+              <div
+                className="day-dot"
+                aria-hidden={true}
+                bg={color}
+                border={checked ? `1px solid ${color}` : ""}
+                color={checked ? ink(habit) : ""}
               >
-                <div className="day-focus">
-                  <div
-                    className="day-dot"
-                    aria-hidden={true}
-                    bg={color}
-                    border={checked ? `1px solid ${color}` : ""}
-                    color={checked ? ink(habit) : ""}
-                  >
-                    {habit.counter_enabled ? (
-                      <p>{count(habit.id, date) || ""}</p>
-                    ) : checked ? (
-                      <img
-                        src={checkmark.image}
-                        srcX={checkmark.x}
-                        srcY={checkmark.y}
-                        srcWidth={checkmark.width}
-                        srcHeight={checkmark.height}
-                        width={18}
-                        height={18}
-                        imageColor={ink(habit)}
-                        alt={checkmark.name}
-                      />
-                    ) : null}
-                  </div>
-                </div>
-              </button>
-            </div>
+                {habit.counter_enabled ? (
+                  <p>{count(habit.id, date) || ""}</p>
+                ) : checked ? (
+                  <img
+                    src={checkmark.image}
+                    srcX={checkmark.x}
+                    srcY={checkmark.y}
+                    srcWidth={checkmark.width}
+                    srcHeight={checkmark.height}
+                    width={18}
+                    height={18}
+                    imageColor={ink(habit)}
+                    alt={checkmark.name}
+                  />
+                ) : null}
+              </div>
+            </button>
           );
         })}
       </div>

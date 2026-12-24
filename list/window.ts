@@ -66,8 +66,10 @@ const band = signal<RowBand>({ first: 0, end: 0 });
 // So many rows are ready on both sides. More of them make every tick slower.
 const spareRows = 14;
 // So many new rows fit between two pictures of a moving list.
-const rowsAtOnce = 3;
-const fewRows = 6;
+const rowsAtOnce = 5;
+// Refill only near an edge. Rebuilding after *every* short swipe invalidated
+// the settled list several times even with a full viewport still in reserve.
+const fewRows = 3;
 const restTime = 150;
 
 interface RowBand {
@@ -84,6 +86,7 @@ interface ListBox {
 
 let listTop = 0;
 let listHeight = 0;
+let warmedRows: HabitRecord[] | undefined;
 let moved = false;
 let restsAt = -1;
 
@@ -125,8 +128,8 @@ export function listScrolled(event: ScrollEvent): boolean {
   first = Math.min(first, seen.first);
   end = Math.max(end, seen.end);
   return setBand(
-    Math.max(first, seen.first - 2 * spareRows),
-    Math.min(end, seen.end + 2 * spareRows)
+    first < seen.first - 2 * spareRows ? seen.first - spareRows : first,
+    end > seen.end + 2 * spareRows ? seen.end + spareRows : end
   );
 }
 
@@ -150,18 +153,15 @@ export function buildRowsAhead(time: number, busy: boolean): boolean {
   }
   listTop = Math.max(0, list.scrollY);
   listHeight = list.height;
-  const count = activeHabits().length;
-  const seen = visibleRows(count);
-  const from = Math.max(0, seen.first - spareRows);
-  const to = Math.min(count, seen.end + spareRows);
-  const first = Math.min(band.value.first, seen.first);
-  const end = Math.min(count, Math.max(band.value.end, seen.end));
-  if (end < to) {
-    return setBand(first, Math.min(to, end + rowsAtOnce));
+  const all = activeHabits();
+  const seen = visibleRows(all.length);
+  // Seed a new list once. A pan already ensures coverage in listScrolled.
+  // Refilling a stationary list after each swipe invalidates the GPU scene.
+  if (warmedRows === all && band.value.first <= seen.first && band.value.end >= seen.end) {
+    return false;
   }
-  return first > from
-    ? setBand(Math.max(from, first - rowsAtOnce), end)
-    : setBand(first, end);
+  warmedRows = all;
+  return setBand(Math.max(0, seen.first - spareRows), Math.min(all.length, seen.end + spareRows));
 }
 
 export function inactiveHabits(): HabitRecord[] {

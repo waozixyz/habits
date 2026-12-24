@@ -62,6 +62,12 @@ function verify(): boolean {
       bounds("habit-row-fixture-999") === undefined,
       "distant rows are not built"
     );
+    const cell = bounds("habit-day-fixture-0-0");
+    const next = bounds("habit-day-fixture-0-1");
+    check(cell !== undefined && cell.height === 48 && cell.width >= 48,
+      "a day retains its touch area");
+    check(next !== undefined && next.x === cell!.x + cell!.width && next.y === cell!.y,
+      "day controls remain aligned");
     headingTop = header!.y;
     listTop = list!.y;
     listHeight = list!.height;

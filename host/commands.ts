@@ -37,7 +37,7 @@ export function command(value: string): string {
     const rows = habits();
     for (let i = 0; i < rows.length; i++) {
       if (!rows[i].deactivated) {
-        const cell = bounds(`habit-cell-${rows[i].id}-0`);
+        const cell = bounds(`habit-day-${rows[i].id}-0`);
         return cell && cell.width > 0 && cell.height > 0
           ? String(
               value === "web:first-day-x"
