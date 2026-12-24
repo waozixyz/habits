@@ -1,3 +1,52 @@
+# Tick benchmark
+
+`tick-rows.ts` measures the check-in path on synthetic long histories through the
+production tap, merge, snapshot and storage code.
+
+## What it measures
+
+- Six alternating runs of 60 and 200 habits over 730 days each, seeded once through
+  the production commit path (a 200-habit document is about 22 MB and holds 146,000
+  day rows).
+- Twelve alternating ticks on one cell measure how long the tap takes to show the
+  tick (`tickVisible`) and how long the write takes to settle (`tickFinish`).
+- Four further first ticks on untouched cells (`crossVisible`, `crossFinish`) cover
+  checking several habits in one session, where each lookup must avoid the history.
+- Storage ordering holds the first write in flight for a known number of polls while
+  two more taps queue behind it, then checks that a read during the write sees only
+  the accepted tap and that all three land in order.
+- A failed save must show its tick, take it back when the receipt fails and report
+  `results_write_failed` as a toast.
+- A row sweep with the real store must keep `blankRows` at 0.
+
+Targets: `tickVisible` and `crossVisible` medians at most 100 ms, `tickFinish` at
+most 200 ms, `blankRows` 0.
+
+## Latest Linux results (2026-12-24)
+
+Pinned build before the changes: 60 habits 21-24 ms median, 200 habits 118-123 ms
+median, the only failing target. After the merge locality hint, the one-digest write
+path in the storage client and the single escaped snapshot body:
+
+| Habits | Tick visible median | Cross-cell median | Finish median | Blank rows |
+| --- | --- | --- | --- | --- |
+| 60 | 20-23 ms | 21-24 ms | 16-19 ms | 0 |
+| 200 | 91-98 ms | 90-99 ms | 98-104 ms | 0 |
+
+All six runs pass ordering and the failed-save rollback. Remaining gaps, measured but
+not fixed here: the first tap after the store is created pays a cold snapshot encode
+of roughly 575-660 ms at 200 habits, and a lookup for a date far away from the last
+edit falls back to the full scan. These Linux runs are the proxy harness; the
+on-device comparison is a separate task.
+
+## Run on Linux
+
+From the ziran checkout:
+
+```sh
+cd /mnt/storage/Projects/ziran && nice -n 15 ./ziran run ../waozi/habits/benchmarks/tick-rows.ts 2>&1 | grep -v 'local package link'
+```
+
 # Upload batch benchmark
 
 Measures Habits upload batching at limits 16 and 200 on synthetic data through the

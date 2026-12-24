@@ -7,6 +7,7 @@ import { mergeRecords } from "../data/merge";
 import type { Commit } from "../data/records";
 import { emptyRecords } from "../data/wire";
 import { dayPress } from "../list/day-press";
+import { notification, refreshNotifications } from "../notifications";
 import { state } from "../state";
 
 function check(ok: boolean, message: string) {
@@ -126,4 +127,36 @@ check(
   !dayPress.flush() && writeStatus.value === "ok",
   "never saved to another account"
 );
-print("PASS quick ticks are all saved");
+
+// A failed save shows its tick, then takes it back and reports a toast.
+records = emptyRecords("rollback");
+for (const id of ["a", "b"]) {
+  records.habits.push(newHabit(id, id, records.habits.length));
+}
+const rejected: DocumentWrite = {
+  done: () => false,
+  failed: () => true,
+  conflict: () => false
+};
+setRecordStore({
+  read: () => ({ status: "ok", records }),
+  commit: (change: Commit) => ({
+    status: "ok",
+    revision: change.id,
+    preview: mergeRecords(records, change.records, change.id),
+    write: rejected
+  })
+});
+refreshNotifications();
+notification.value = "";
+dayPress.click("a", date, click);
+check(done() === "a", "the accepted tick shows before the failure");
+settleWrites();
+check(writeStatus.value === "failed", "the failed receipt is reported");
+check(done() === "", "the failed tick is taken back");
+refreshNotifications();
+check(
+  (notification.value as string) === "results_write_failed",
+  "the failure is a toast: " + notification.value
+);
+print("PASS quick ticks are saved, failures roll back with a toast");

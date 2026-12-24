@@ -1,5 +1,5 @@
 import { parseJson } from "ziran";
-import { copyObject, isObject } from "ziran/json/json";
+import { isObject } from "ziran/json/json";
 import type { DocumentStorage, DocumentVersion } from "ziran/storage/documents";
 import { decodeRecords, emptyRecords, validMerge } from "./wire";
 import type { Records } from "./records";
@@ -10,7 +10,10 @@ export const documentName = "habits-v1.json";
 export interface Document {
   [key: string]: unknown;
   version: number;
-  records: string;
+  // Loaded documents carry the durable records text. A prepared document may
+  // leave it out: the snapshot encoder writes the records through its own
+  // escaped pages and nothing reads the plain text back off the object.
+  records?: string;
   receipts: Record<string, unknown>;
 }
 
@@ -106,9 +109,11 @@ export function prepareDocument(
   if (!validMerge(records, changes)) {
     return undefined;
   }
-  const next = copyObject(before) as Document;
-  // The store encodes the records and outbox together just before writeIf.
-  next.receipts = copyObject(before.receipts);
+  // Only the receipt map changes for a commit. The records string is
+  // immutable, so the document envelope and its other fields are shared with
+  // the previous snapshot instead of being copied row by row.
+  const next = { ...before } as Document;
+  next.receipts = { ...before.receipts };
   next.receipts[receiptId] = records.revision;
   return { document: next, records };
 }

@@ -82,10 +82,11 @@ export function snapshotEncoder() {
     }
     pages = updatePages(previous, pages, records.days);
     previous = records.days;
-    const plain: string[] = ["{"],
-      quoted: string[] = ['"{'];
+    // Only the escaped body is joined: nothing reads the plain records text
+    // off a prepared document, so assembling it would copy the whole history
+    // again on every check-in and keep its garbage alive for the collector.
+    const quoted: string[] = ['"{'];
     function add(part: Fragment) {
-      plain.push(part.text);
       quoted.push(part.escaped);
     }
     const keys = Object.keys(records);
@@ -95,20 +96,17 @@ export function snapshotEncoder() {
       if (value === undefined) {
         continue;
       }
-      if (plain.length > 1) {
-        plain.push(",");
+      if (quoted.length > 1) {
         quoted.push(",");
       }
       if (key === "days") {
         add(fragment('"days":['));
         for (let j = 0; j < pages.length; j++) {
           if (j > 0) {
-            plain.push(",");
             quoted.push(",");
           }
           add(pages[j].data);
         }
-        plain.push("]");
         quoted.push("]");
       } else {
         const slot = "$" + key;
@@ -119,14 +117,14 @@ export function snapshotEncoder() {
         add(fields[slot]);
       }
     }
-    plain.push("}");
     quoted.push('}"');
-    document.records = plain.join("");
     const names = Object.keys(document),
       output: string[] = ["{"];
     for (let i = 0; i < names.length; i++) {
       const name = names[i];
-      if (document[name] === undefined) {
+      // The records body is always present through the quoted fragments, even
+      // though a prepared document no longer materializes the plain text.
+      if (name !== "records" && document[name] === undefined) {
         continue;
       }
       if (output.length > 1) {

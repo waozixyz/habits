@@ -1,4 +1,4 @@
-import { copyObject, mergeObject } from "ziran/json/json";
+import { mergeObject } from "ziran/json/json";
 import type { DayRecord, Records } from "./records";
 
 export const recordGroups = [
@@ -65,6 +65,52 @@ function scan(rows: unknown[], row: Record<string, unknown>, group: string): num
   return -1;
 }
 
+// Edits cluster: a session taps neighbouring cells, so each merge remembers
+// where its last lookup landed and checks outward from there before paying
+// for a scan of a long history.
+interface Nearby {
+  rows: unknown[];
+  index: number;
+}
+
+const nearby: Record<string, Nearby | undefined> = {},
+  scanWindows = [64, 512, 4096];
+
+function scanWindow(
+  rows: unknown[],
+  row: Record<string, unknown>,
+  group: string,
+  near: number,
+  window: number
+): number {
+  const start = Math.max(0, near - window),
+    end = Math.min(rows.length, near + window + 1);
+  for (let i = start; i < end; i++) {
+    if (sameRow(rows[i] as Record<string, unknown>, row, group)) {
+      return i;
+    }
+  }
+  return -1;
+}
+
+function scanRows(
+  before: unknown[],
+  rows: unknown[],
+  row: Record<string, unknown>,
+  group: string,
+  near: Nearby | undefined
+): number {
+  if (near !== undefined && near.rows === before) {
+    for (let i = 0; i < scanWindows.length; i++) {
+      const at = scanWindow(rows, row, group, near.index, scanWindows[i]);
+      if (at >= 0) {
+        return at;
+      }
+    }
+  }
+  return scan(rows, row, group);
+}
+
 const scanLimit = 8;
 
 export function rowFinder(
@@ -99,6 +145,13 @@ function mergeRows(
   if (!changes.length) {
     return before;
   }
+  // A single-day edit repeats the previous lookup: the last merge knows the
+  // row it changed and where it landed, so the next tap on that day skips
+  // the scan of a long history.
+  const day =
+    group === "days" && changes.length === 1
+      ? dayEdit(before as DayRecord[])
+      : undefined;
   const rows = before.slice(0) as Record<string, unknown>[],
     positions = changes.length > scanLimit ? indexRows(before, group) : undefined;
   for (let i = 0; i < changes.length; i++) {
@@ -109,9 +162,11 @@ function mergeRows(
           ? position < rows.length && sameRow(rows[position], change, group)
             ? position
             : -1
-          : positions === undefined
-            ? scan(rows, change, group)
-            : -1,
+          : day !== undefined && sameRow(day.row, change, group)
+            ? day.index
+            : positions === undefined
+              ? scanRows(before, rows, change, group, nearby[group])
+              : -1,
       at = positions === undefined ? (found < 0 ? undefined : found) : positions[key];
     const previous = at !== undefined ? rows[at] : {};
     const next = mergeObject(previous, change);
@@ -140,6 +195,7 @@ function mergeRows(
       }
       rows.push(next);
     }
+    nearby[group] = { rows, index: at !== undefined ? at : rows.length - 1 };
   }
   return rows;
 }
@@ -151,7 +207,11 @@ export function mergeRecords(
   timestamp = 0,
   dayPosition?: number
 ): Records {
-  const result = copyObject(before) as Records;
+  // Groups are replaced, never mutated: an unchanged group keeps the previous
+  // array and a merged row is a new object, so only the envelope is copied
+  // here. A deep copy of every history row made each check-in pay for the
+  // whole document twice.
+  const result = { ...before } as Records;
   result.revision = revision;
   result.initialized = before.initialized || changes.initialized;
   for (let i = 0; i < recordGroups.length; i++) {
