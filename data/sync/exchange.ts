@@ -5,7 +5,7 @@ import type { Page } from "ziran/sync/inbox";
 import { acknowledge } from "ziran/sync/outbox";
 import type { DocumentStorage, DocumentWrite } from "ziran/storage/documents";
 import { now, today } from "ziran/time/time";
-import { keep, load, documentName } from "../document";
+import { encodeDocument, keep, load, documentName } from "../document";
 import type { Status } from "../endpoints";
 import { validAccountDocument, outbox, copies, serverVersion } from "./state";
 import { preparePage } from "./pages";
@@ -148,7 +148,7 @@ export function createExchange(
     if (current.expected === undefined) {
       return "failed";
     }
-    const text = JSON.stringify(next);
+    const text = encodeDocument(next, applied.records);
     const write = storage.writeIf(documentName, text, current.expected);
     if (write === undefined) {
       return "failed";

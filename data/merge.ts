@@ -28,6 +28,45 @@ export function dayEdit(days: DayRecord[]): DayEdit | undefined {
   return edit !== undefined && edit.after === days ? edit : undefined;
 }
 
+// Share the overview lookup with the merger. Row references stay valid even
+// when an ordered insert moves every later row to a different position.
+let indexedDays: DayRecord[] | undefined;
+let dayBuckets: Record<string, Record<string, DayRecord>> = {};
+
+function indexDay(row: DayRecord, replace: boolean) {
+  let bucket = dayBuckets["$" + row.habit_id];
+  if (bucket === undefined) {
+    bucket = {};
+    dayBuckets["$" + row.habit_id] = bucket;
+  }
+  const key = String(row.local_date);
+  if (replace || bucket[key] === undefined) {
+    bucket[key] = row;
+  }
+}
+
+function indexDays(days: DayRecord[]) {
+  if (indexedDays === days) {
+    return;
+  }
+  const edit = dayEdit(days);
+  if (edit !== undefined && edit.before === indexedDays) {
+    indexDay(edit.row, true);
+  } else {
+    dayBuckets = {};
+    for (let i = 0; i < days.length; i++) {
+      indexDay(days[i], false);
+    }
+  }
+  indexedDays = days;
+}
+
+export function indexedDay(days: DayRecord[], id: string, date: number): DayRecord | undefined {
+  indexDays(days);
+  const bucket = dayBuckets["$" + id];
+  return bucket === undefined ? undefined : bucket[String(date)];
+}
+
 export function rowId(row: Record<string, unknown>, group: string): string {
   return group === "days"
     ? String(row.habit_id) + ":" + String(row.local_date)
@@ -65,50 +104,13 @@ function scan(rows: unknown[], row: Record<string, unknown>, group: string): num
   return -1;
 }
 
-// Edits cluster: a session taps neighbouring cells, so each merge remembers
-// where its last lookup landed and checks outward from there before paying
-// for a scan of a long history.
-interface Nearby {
-  rows: unknown[];
-  index: number;
-}
-
-const nearby: Record<string, Nearby | undefined> = {},
-  scanWindows = [64, 512, 4096];
-
-function scanWindow(
-  rows: unknown[],
-  row: Record<string, unknown>,
-  group: string,
-  near: number,
-  window: number
-): number {
-  const start = Math.max(0, near - window),
-    end = Math.min(rows.length, near + window + 1);
-  for (let i = start; i < end; i++) {
-    if (sameRow(rows[i] as Record<string, unknown>, row, group)) {
-      return i;
-    }
+function findSingle(rows: unknown[], change: Record<string, unknown>, group: string): number {
+  if (group === "days" && indexedDays !== undefined && rows === indexedDays) {
+    const day = change as DayRecord;
+    const known = indexedDay(indexedDays, day.habit_id, day.local_date);
+    return known === undefined ? -1 : rows.indexOf(known);
   }
-  return -1;
-}
-
-function scanRows(
-  before: unknown[],
-  rows: unknown[],
-  row: Record<string, unknown>,
-  group: string,
-  near: Nearby | undefined
-): number {
-  if (near !== undefined && near.rows === before) {
-    for (let i = 0; i < scanWindows.length; i++) {
-      const at = scanWindow(rows, row, group, near.index, scanWindows[i]);
-      if (at >= 0) {
-        return at;
-      }
-    }
-  }
-  return scan(rows, row, group);
+  return scan(rows, change, group);
 }
 
 const scanLimit = 8;
@@ -165,7 +167,9 @@ function mergeRows(
           : day !== undefined && sameRow(day.row, change, group)
             ? day.index
             : positions === undefined
-              ? scanRows(before, rows, change, group, nearby[group])
+              ? changes.length === 1
+                ? findSingle(before, change, group)
+                : scan(rows, change, group)
               : -1,
       at = positions === undefined ? (found < 0 ? undefined : found) : positions[key];
     const previous = at !== undefined ? rows[at] : {};
@@ -195,7 +199,6 @@ function mergeRows(
       }
       rows.push(next);
     }
-    nearby[group] = { rows, index: at !== undefined ? at : rows.length - 1 };
   }
   return rows;
 }

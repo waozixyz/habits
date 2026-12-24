@@ -5,7 +5,7 @@
 - Large habit backups read and merge in steps, preserve restored coins, and honour cancellation after a write conflict.
 - Large changes sync in fewer requests, with smaller batches when the server refuses one.
 - Counts of the same habit on two devices add up, and a habit changed on both keeps both changes. Before, the later one replaced the other.
-- Ticking and scrolling are faster when you have many habits, and a save no longer stops a swipe. Thanks to Peter Willemsen.
+- Large histories save faster, and sync keeps the latest check-in. Scrolling stays responsive during saves. Thanks to Peter Willemsen.
 - The habit list no longer shows empty places while you scroll, and glides on wherever you let go.
 - Quick taps are saved even when you leave the app immediately.
 - A new, empty profile always starts with its first habits.

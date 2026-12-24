@@ -1,17 +1,16 @@
+import { monotonicMilliseconds } from "ziran/time/time";
 import type { Prepared } from "./document";
 import type { DayRecord } from "./records";
 import { dayEdit } from "./merge";
 
-// The v1 document stores records as a JSON string. Keep both representations
-// of immutable rows so a check-in need not stringify and escape the history.
+// Keep escaped pages of immutable rows for the v1 JSON string.
 interface Fragment {
-  text: string;
   escaped: string;
 }
 
 function fragment(text: string): Fragment {
   const quoted = JSON.stringify(text);
-  return { text, escaped: quoted.slice(1, quoted.length - 1) };
+  return { escaped: quoted.slice(1, quoted.length - 1) };
 }
 
 interface Page {
@@ -26,16 +25,44 @@ function page(days: DayRecord[], start: number, count: number): Page {
   return { count, data: fragment(array.slice(1, array.length - 1)) };
 }
 
-function updatePages(
-  previous: DayRecord[] | undefined,
-  pages: Page[],
-  days: DayRecord[]
-) {
-  if (previous === days) {
-    return pages;
+// The visible list and the writer share a single immutable history. Prepare
+// pages in short idle slices. An input never waits for another frame, and a
+// changed owner, sync result or rolled-back edit cannot reuse unrelated pages.
+let previous: DayRecord[] | undefined;
+let pages: Page[] = [];
+let covered = 0;
+
+function buildPages(days: DayRecord[], deadline?: number): boolean {
+  if (previous !== days) {
+    previous = days;
+    pages = [];
+    covered = 0;
   }
+  while (covered < days.length) {
+    const count = Math.min(pageSize, days.length - covered);
+    pages.push(page(days, covered, count));
+    covered += count;
+    if (deadline !== undefined && monotonicMilliseconds() >= deadline) break;
+  }
+  return covered < days.length;
+}
+
+export function prepareHistory(days: DayRecord[]): boolean {
+  if (days.length < pageSize) {
+    if (previous === undefined) return false;
+    previous = undefined;
+    pages = [];
+    covered = 0;
+    return false;
+  }
+  if (previous === days && covered === days.length) return false;
+  return buildPages(days, monotonicMilliseconds() + 3);
+}
+
+function updatePages(days: DayRecord[]) {
   const edit = dayEdit(days);
   if (edit !== undefined && previous === edit.before && pages.length) {
+    buildPages(edit.before);
     let start = 0;
     for (let i = 0; i < pages.length; i++) {
       const count = pages[i].count + (edit.previous === undefined ? 1 : 0);
@@ -57,34 +84,27 @@ function updatePages(
       start += pages[i].count;
     }
   }
-  const result: Page[] = [];
-  for (let start = 0; start < days.length; start += pageSize) {
-    result.push(page(days, start, Math.min(pageSize, days.length - start)));
-  }
-  return result;
+  buildPages(days);
+  return pages;
 }
 
-// One encoder per store. Only reuse data from the exact immutable predecessor,
-// never a revision number, owner, date or guessed write outcome.
+// Cache the remaining fields per store.
 export function snapshotEncoder() {
-  let previous: DayRecord[] | undefined,
-    pages: Page[] = [];
   const fields: Record<string, Fragment> = {},
     values: Record<string, unknown> = {};
   return (next: Prepared): string => {
     const records = next.records,
       document = next.document;
     if (records.days.length < pageSize) {
-      previous = undefined;
-      pages = [];
+      prepareHistory(records.days);
       document.records = JSON.stringify(records);
       return JSON.stringify(document);
     }
-    pages = updatePages(previous, pages, records.days);
+    pages = updatePages(records.days);
+    covered = records.days.length;
     previous = records.days;
-    // Only the escaped body is joined: nothing reads the plain records text
-    // off a prepared document, so assembling it would copy the whole history
-    // again on every check-in and keep its garbage alive for the collector.
+    // Preserve the key for the loop below, but release the old, stale body.
+    document.records = undefined;
     const quoted: string[] = ['"{'];
     function add(part: Fragment) {
       quoted.push(part.escaped);

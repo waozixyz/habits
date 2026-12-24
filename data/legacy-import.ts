@@ -2,7 +2,7 @@ import { copyObject, isObject } from "ziran/json/json";
 import type { DocumentStorage, DocumentWrite } from "ziran/storage/documents";
 import { breezeImportRows } from "../imports/breeze-rows";
 import type { LegacyHabitsBatch } from "../imports/breeze-contract";
-import { documentName, load } from "./document";
+import { encodeDocument, documentName, load } from "./document";
 import type { Document } from "./document";
 import { mergeRecords } from "./merge";
 import { orderRecords } from "./order";
@@ -87,7 +87,7 @@ export function createLegacyImporter(storage: DocumentStorage, account: boolean)
         next.outbox = queued;
       }
     }
-    const write = storage.writeIf(documentName, JSON.stringify(next), before.expected);
+    const write = storage.writeIf(documentName, encodeDocument(next, before.records), before.expected);
     if (write === undefined || write.failed()) {
       return { status: "failed", changed: false };
     }

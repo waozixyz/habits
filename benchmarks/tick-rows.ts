@@ -3,6 +3,7 @@ import type { ClickEvent } from 'ziran';
 import { monotonicMilliseconds, today } from 'ziran/time/time';
 import { documents } from 'ziran/storage/documents';
 import type { DocumentStorage, DocumentVersion, DocumentWrite } from 'ziran/storage/documents';
+import { prepareHistory } from '../data/snapshot';
 import { createStore } from '../data/store';
 import {
   commit,
@@ -128,7 +129,8 @@ function tickTap(id: string, date: number, decrement: boolean): TickResult {
   const visible = monotonicMilliseconds() - start;
   check(complete(id, date) === !decrement, `the cell shows its tap at once for ${id}`);
   check(dayPress.flush() === false, 'nothing waits while the store is idle');
-  const finish = waitSettle(30000);
+  waitSettle(30000);
+  const finish = monotonicMilliseconds() - start;
   check(writeStatus.value === 'ok', 'the tick settles ok');
   return { visible, finish };
 }
@@ -190,7 +192,7 @@ const daysPerHabit = 730;
 const runs: number[] = [60, 200, 60, 200, 60, 200];
 
 print(
-  `BENCH tick-rows pinned habits ${runs.join(',')} x ${daysPerHabit} days, ${runs.length} alternating runs`
+  `BENCH tick-rows habits ${runs.join(',')} x ${daysPerHabit} days, ${runs.length} alternating runs`
 );
 
 for (let run = 0; run < runs.length; run++) {
@@ -214,6 +216,23 @@ for (let run = 0; run < runs.length; run++) {
   check(readStatus.value === 'ok', 'the fixture reads back');
   check(model.value.days.length === count * daysPerHabit, 'the fixture has its rows');
   const documentBytes = documents(namespace).read(documentName).text.length;
+
+  // Reopen to expose first-edit costs separately from warm check-ins.
+  setRecordStore(createStore(storage));
+  prepareHistory([]);
+  const cold = tickTap('bench-0', date, false);
+  tickTap('bench-0', date, true);
+
+  prepareHistory([]);
+  let maxSlice = 0;
+  let more = true;
+  while (more) {
+    const slice = monotonicMilliseconds();
+    more = prepareHistory(model.value.days);
+    maxSlice = Math.max(maxSlice, monotonicMilliseconds() - slice);
+  }
+  const first = tickTap('bench-0', date, false);
+  tickTap('bench-0', date, true);
 
   // Twelve alternating ticks on one cell, the state each tap must show.
   const visible: number[] = [];
@@ -293,6 +312,8 @@ for (let run = 0; run < runs.length; run++) {
   const rows = sweep(count);
   print(
     `RUN ${run} habits=${count} documentBytes=${documentBytes} seedMs=${seedMs} ` +
+      `coldVisible=${cold.visible} coldFinish=${cold.finish} ` +
+      `firstVisible=${first.visible} firstFinish=${first.finish} maxSlice=${maxSlice} ` +
       `tickVisibleMedian=${median(visible)} tickVisibleMax=${Math.max(...visible)} ` +
       `tickFinishMedian=${median(finish)} tickFinishMax=${Math.max(...finish)} ` +
       `crossVisibleMedian=${median(crossVisible)} crossVisibleMax=${Math.max(...crossVisible)} ` +

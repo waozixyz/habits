@@ -4,7 +4,7 @@ import type { AccountScope } from "ziran/storage/accounts";
 import type { DocumentStorage, DocumentWrite } from "ziran/storage/documents";
 import { acknowledge as acknowledgeWrites } from "ziran/sync/outbox";
 import { copyObject } from "ziran/json/json";
-import { documentName, keep, load, prepareDocument } from "./document";
+import { encodeDocument, documentName, keep, load, prepareDocument } from "./document";
 import type { Document, Prepared, Snapshot } from "./document";
 import { createStore } from "./store";
 import { createLegacyImporter } from "./legacy-import";
@@ -160,7 +160,7 @@ export function createAccountStore(
     if (before.expected === undefined) {
       return "failed";
     }
-    const text = JSON.stringify(next),
+    const text = encodeDocument(next, before.records),
       write = scoped.writeIf(documentName, text, before.expected);
     if (write === undefined) {
       return "failed";

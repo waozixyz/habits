@@ -130,13 +130,17 @@ export function listScrolled(event: ScrollEvent): boolean {
   );
 }
 
+export function listAtRest(time: number): boolean {
+  return !moved && (restsAt < 0 || time >= restsAt);
+}
+
 // Builds rows ahead while nobody touches the list.
 export function buildRowsAhead(time: number, busy: boolean): boolean {
   if (moved || busy) {
     moved = false;
     restsAt = time + restTime;
   }
-  if (busy || (restsAt >= 0 && time < restsAt)) {
+  if (busy || !listAtRest(time)) {
     return false;
   }
   // Its box stays where it is, so asking for it doesn't disturb a moving list.

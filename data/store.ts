@@ -113,7 +113,30 @@ export function createStore(
       written = owned && last !== undefined;
       return { status: "ok", revision };
     }
-    return { status: "ok", revision, write, preview: last?.records };
+    const accepted = last;
+    if (!owned || accepted === undefined) {
+      return { status: "ok", revision, write, preview: accepted?.records };
+    }
+    // The receipt confirms these exact bytes. As for synchronous guest writes,
+    // consume the cached result once, only if nothing has superseded it.
+    let settled = false;
+    return {
+      status: "ok",
+      revision,
+      preview: accepted.records,
+      write: {
+        done: () => {
+          if (!write.done()) return false;
+          if (!settled) {
+            settled = true;
+            if (last === accepted && latestSnapshot(accepted)) written = true;
+          }
+          return true;
+        },
+        failed: () => write.failed(),
+        conflict: () => write.conflict()
+      }
+    };
   }
   function commit(change: Commit): RecordReceipt {
     if (!change.id || !change.base || !validate(change.records, "rows")) {

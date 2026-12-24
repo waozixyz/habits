@@ -8,7 +8,7 @@ import type { DocumentStorage, DocumentWrite } from "ziran/storage/documents";
 import { validOutbox, enqueue } from "ziran/sync/outbox";
 import type { Outbox } from "ziran/sync/outbox";
 import { localDate } from "ziran/time/time";
-import { documentName, load } from "./document";
+import { encodeDocument, documentName, load } from "./document";
 import type { Document } from "./document";
 import { indexRows } from "./merge";
 import { validAccountDocument, outbox, copies } from "./sync/state";
@@ -281,7 +281,7 @@ export function migrateAccount(
     }
     next.outbox = updated;
     next.habitSettingsQueued = true;
-    const write = scoped.writeIf(documentName, JSON.stringify(next), before.expected);
+    const write = scoped.writeIf(documentName, encodeDocument(next, before.records), before.expected);
     if (write === undefined || write.failed()) {
       return "failed";
     }

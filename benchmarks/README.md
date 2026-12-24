@@ -8,8 +8,8 @@ production tap, merge, snapshot and storage code.
 - Six alternating runs of 60 and 200 habits over 730 days each, seeded once through
   the production commit path (a 200-habit document is about 22 MB and holds 146,000
   day rows).
-- Twelve alternating ticks on one cell measure how long the tap takes to show the
-  tick (`tickVisible`) and how long the write takes to settle (`tickFinish`).
+- Twelve alternating ticks on one cell measure how long the tap takes to update the
+  model (`tickVisible`) and total time from tap to storage receipt (`tickFinish`).
 - Four further first ticks on untouched cells (`crossVisible`, `crossFinish`) cover
   checking several habits in one session, where each lookup must avoid the history.
 - Storage ordering holds the first write in flight for a known number of polls while
@@ -24,27 +24,29 @@ most 200 ms, `blankRows` 0.
 
 ## Latest Linux results (2026-12-24)
 
-Pinned build before the changes: 60 habits 21-24 ms median, 200 habits 118-123 ms
-median, the only failing target. After the merge locality hint, the one-digest write
-path in the storage client and the single escaped snapshot body:
+These are Linux application timings with linked sources and the shared host,
+including temporary runtime allocation instrumentation. Phone frame timings
+are measured separately. The baseline at a590591 used the earlier timer for
+storage, so only model medians are directly comparable.
 
-| Habits | Tick visible median | Cross-cell median | Finish median | Blank rows |
-| --- | --- | --- | --- | --- |
-| 60 | 20-23 ms | 21-24 ms | 16-19 ms | 0 |
-| 200 | 91-98 ms | 90-99 ms | 98-104 ms | 0 |
+| Habits | Previous model median | Model median | Cross-cell median | Tap to receipt median | Blank rows |
+| --- | --- | --- | --- | --- | --- |
+| 60 | 21–23 ms | 11–13 ms | 11–12 ms | 17–19 ms | 0 |
+| 200 | 93–102 ms | 47–49 ms | 48–73 ms | 65–66 ms | 0 |
 
-All six runs pass ordering and the failed-save rollback. Remaining gaps, measured but
-not fixed here: the first tap after the store is created pays a cold snapshot encode
-of roughly 575-660 ms at 200 habits, and a lookup for a date far away from the last
-edit falls back to the full scan. These Linux runs are the proxy harness; the
-on-device comparison is a separate task.
+All six runs passed ordering and failed-save rollback. With 200 habits the
+first tap after idle preparation updated the model in 40–69 ms and settled in
+57–87 ms. The longest preparation slice took 22 ms. Without any preparation
+the first tap still took 476–491 ms to update the model and 493–508 ms to
+settle. At 60 habits those cold ranges were 146–177 ms and 151–183 ms.
 
 ## Run on Linux
 
-From the ziran checkout:
+From the Habits checkout run
 
 ```sh
-cd /mnt/storage/Projects/ziran && nice -n 15 ./ziran run ../waozi/habits/benchmarks/tick-rows.ts 2>&1 | grep -v 'local package link'
+sdk=../../ziran
+nice -n 15 sh "$sdk/tools/native-env" "$sdk/tools/private-app" env XDG_CACHE_HOME="$sdk/build/test-cache" "$sdk/ziran" run benchmarks/tick-rows.ts
 ```
 
 # Upload batch benchmark

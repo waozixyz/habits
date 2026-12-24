@@ -25,10 +25,11 @@ import { languageCodes, languageDirections } from "ziran/i18n/languages";
 import { documents } from "ziran/storage/documents";
 import { localDate, now } from "ziran/time/time";
 import { model, writeStatus } from "./data/client";
+import { prepareHistory } from "./data/snapshot";
 import { initialize } from "./setup";
 import { ReorderPreview } from "./list/reorder-view";
 import { dayPress } from "./list/day-press";
-import { buildRowsAhead } from "./list/window";
+import { buildRowsAhead, listAtRest } from "./list/window";
 import { closeAddMenu } from "./list/add-menu";
 import { Overview, Archive } from "./screens/overview";
 import { HabitDetails } from "./screens/habit-details";
@@ -156,6 +157,13 @@ export function App(props: { frame?: (time: number) => boolean; children?: unkno
         ) {
           quietSince = -1;
           return true;
+        }
+        if (
+          screen === "overview" &&
+          listAtRest(time) &&
+          prepareHistory(model.value.days)
+        ) {
+          return false;
         }
         return sleep(time);
       }}

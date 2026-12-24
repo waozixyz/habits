@@ -10,9 +10,8 @@ export const documentName = "habits-v1.json";
 export interface Document {
   [key: string]: unknown;
   version: number;
-  // Loaded documents carry the durable records text. A prepared document may
-  // leave it out: the snapshot encoder writes the records through its own
-  // escaped pages and nothing reads the plain text back off the object.
+  // The paged encoder writes escaped records directly. Its cached envelope
+  // has no plain body until a metadata-only write needs one.
   records?: string;
   receipts: Record<string, unknown>;
 }
@@ -98,6 +97,14 @@ export function load(
   }
   keep(contents.text, valid, records.records, parsed.value as Document);
   return kept!;
+}
+
+// Metadata updates must never reuse the body from before a paged edit.
+export function encodeDocument(document: Document, records: Records): string {
+  if (document.records === undefined) {
+    document.records = JSON.stringify(records);
+  }
+  return JSON.stringify(document);
 }
 
 export function prepareDocument(
