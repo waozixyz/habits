@@ -54,7 +54,11 @@ function viewsOf(id: string): Record<string, DayView> {
       dayViews = {};
     } else if (viewRecords.days !== next.days) {
       if (edit !== undefined && edit.before === viewRecords.days) {
-        dayViews[edit.row.habit_id] = {};
+        // Other dates still have the same record, habit and linked sessions.
+        const changed = dayViews[edit.row.habit_id];
+        if (changed !== undefined) {
+          delete changed[String(edit.row.local_date)];
+        }
       } else {
         dayViews = {};
       }

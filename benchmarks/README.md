@@ -167,3 +167,20 @@ The award recount builds the same index the overview uses, so its first lookup
 now fits within one clock tick. The original achievement recount alone took
 69 and 255 ms in an earlier run.
 Disk I/O, app startup and rendering are outside this benchmark.
+
+## Checkmark row selectors
+
+Run `benchmarks/checkmark-row.ts` with the Linux command above in place of
+`benchmarks/tick-rows.ts`. Each iteration merges one alternating check or
+uncheck, then times the date, visibility and completion lookups for one
+scheduled row. Each run discards one warmup batch and reports the median of
+ten batch averages (1,000 rows each). The Linux clock uses whole milliseconds,
+so compare repeated runs. This excludes the merge, storage, JSX and frame
+presentation. It cannot establish tap-to-frame latency on the Moto.
+
+Linux with local package links, three runs per version, microseconds per row
+
+| Columns | `a84cf19` | Invalidate only the edited date |
+| ---: | ---: | ---: |
+| 4 | 14, 15, 16 | 5, 5.5, 7 |
+| 7 | 26, 24, 26 | 11.5, 10, 9 |

@@ -1,9 +1,11 @@
 import { print } from "ziran";
 import type { ScrollEvent } from "ziran";
 import { model } from "../data/client";
-import { newHabit } from "../data/defaults";
+import { mergeRecords } from "../data/merge";
+import { ago, complete, count } from "../habit/selectors";
+import { emptyDay, newHabit } from "../data/defaults";
 import { emptyRecords } from "../data/wire";
-import { activeRowHeight, listScrolled, retainedRows } from "../list/window";
+import { activeRowHeight, hasDay, listScrolled, retainedRows } from "../list/window";
 
 function check(ok: boolean, message: string) {
   if (!ok) throw message;
@@ -58,3 +60,41 @@ for (let i = 0; i < 20; i++) {
 check(drawn <= 4, `a list that hardly moves is drawn ${drawn} times`);
 check(retainedRows(false, "").length < 70, "a long list isn't built as a whole");
 print("PASS no visible row is missing while the list moves");
+
+// An unscheduled counter is visible even below its completion threshold.
+const counter = {
+  ...newHabit("counter", "Counter", 0),
+  weekdays: 128,
+  counter_enabled: true,
+  counter_target: 2
+};
+const start = emptyRecords("start");
+start.habits.push(counter);
+model.value = start;
+function setCount(offset: number, value: number) {
+  const change = emptyRecords("change");
+  change.days.push({ ...emptyDay(counter.id, ago(offset)), count: value });
+  model.value = mergeRecords(model.value, change, "next");
+}
+function checkDay(offset: number, value: number) {
+  check(hasDay(counter, offset) === (value > 0), `visibility at ${offset} for ${value}`);
+  check(count(counter.id, ago(offset)) === value, `count at ${offset} for ${value}`);
+  check(complete(counter.id, ago(offset)) === (value >= 2), `checkmark at ${offset} for ${value}`);
+}
+checkDay(0, 0);
+checkDay(1, 0);
+setCount(1, 2);
+checkDay(1, 2);
+setCount(0, 1);
+checkDay(0, 1);
+checkDay(1, 2);
+const saved = model.value;
+setCount(1, 0);
+checkDay(1, 0);
+model.value = saved;
+checkDay(1, 2);
+setCount(0, 2);
+setCount(1, 0);
+checkDay(0, 2);
+checkDay(1, 0);
+print("PASS day visibility and checkmarks after edits, rollback and skipped snapshots");

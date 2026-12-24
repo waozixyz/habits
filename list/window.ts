@@ -2,6 +2,7 @@ import { bounds, focus, signal, viewport } from "ziran";
 import type { KeyEvent, ScrollEvent } from "ziran";
 import { model, recordOwner } from "../data/client";
 import type { HabitRecord, Links, Records } from "../data/records";
+import { dayEdit } from "../data/merge";
 import { links } from "../links/client";
 import { habits, ago, count, complete } from "../habit/selectors";
 import { planned } from "../habit/schedules";
@@ -252,16 +253,27 @@ let shownDays: Record<string, boolean> = {};
 
 export function hasDay(habit: HabitRecord, offset: number): boolean {
   const date = ago(offset);
+  const next = model.value;
+  const today = ago(0);
   if (
-    shownRecords !== model.value ||
+    shownRecords === undefined ||
+    shownRecords.habits !== next.habits ||
     shownLinks !== links.value ||
-    shownToday !== ago(0)
+    shownToday !== today
   ) {
-    shownRecords = model.value;
     shownLinks = links.value;
-    shownToday = ago(0);
+    shownToday = today;
     shownDays = {};
+  } else if (shownRecords.days !== next.days) {
+    const edit = dayEdit(next.days);
+    if (edit !== undefined && edit.before === shownRecords.days) {
+      // An unscheduled day can appear or disappear when its count changes.
+      delete shownDays[edit.row.habit_id + ":" + edit.row.local_date];
+    } else {
+      shownDays = {};
+    }
   }
+  shownRecords = next;
   const key = habit.id + ":" + date;
   let shown = shownDays[key];
   if (shown === undefined) {
