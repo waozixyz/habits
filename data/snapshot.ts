@@ -1,5 +1,5 @@
 import { monotonicMilliseconds } from "ziran/time/time";
-import type { Prepared } from "./document";
+import type { Prepared, Snapshot } from "./document";
 import type { DayRecord } from "./records";
 import { dayEdit } from "./merge";
 
@@ -59,8 +59,58 @@ export function prepareHistory(days: DayRecord[]): boolean {
   return buildPages(days, monotonicMilliseconds() + 3);
 }
 
-function updatePages(days: DayRecord[]) {
+// A validated v1 document already contains the unchanged days. Recover page
+// boundaries from compact snapshots only. Every day is an object, so without
+// whitespace every row boundary must be `},{`. An extra match (in a string
+// or a nested array) invalidates the shortcut. Never trust offsets from disk.
+function recoverPages(before: Snapshot) {
+  const days = before.records.days;
+  const plain = before.document.records;
+  const text = plain ?? before.expected?.text;
+  if (text === undefined || days.length < pageSize) return;
+  // An envelope without a plain body was emitted by this process. On initial
+  // load use only the validated inner JSON, independent of outer escaping.
+  const empty = JSON.stringify({ ...before.records, days: [] });
+  const shell = plain !== undefined
+    ? empty : JSON.stringify({ ...before.document, records: empty });
+  const key = plain !== undefined ? '"days":[' : '\\"days\\":[';
+  const at = shell.indexOf(key);
+  if (at < 0 || shell.indexOf(key, at + 1) >= 0) return;
+  const start = at + key.length;
+  if (!text.startsWith(shell.slice(0, start)) || !text.endsWith(shell.slice(start))) return;
+  const end = text.length - shell.length + start;
+  if (end <= start) return;
+  const body = text.slice(start, end);
+  // No hidden array close, nested array, or noncompact separator. An escaped
+  // envelope represents whitespace with a backslash and its escape letter.
+  const forbidden = plain !== undefined
+    ? ["[", "]", " ", "\n", "\r", "\t"] : ["[", "]", " ", "\\n", "\\r", "\\t"];
+  for (const ch of forbidden) if (body.indexOf(ch) >= 0) return;
+  const restored: Page[] = [];
+  let offset = 0, from = 0;
+  for (let i = 1; i <= days.length; i++) {
+    const boundary = body.indexOf("},{", offset);
+    if ((boundary < 0) !== (i === days.length)) return;
+    const to = boundary < 0 ? body.length : boundary + 1;
+    if (i % pageSize === 0 || i === days.length) {
+      const part = body.slice(from, to);
+      restored.push({ count: (i - 1) % pageSize + 1,
+        data: plain !== undefined ? fragment(part) : { escaped: part } });
+      from = to + 1;
+    }
+    offset = to + 1;
+  }
+  pages = restored;
+  previous = days;
+  covered = days.length;
+}
+
+function updatePages(days: DayRecord[], before?: Snapshot) {
   const edit = dayEdit(days);
+  if (edit !== undefined && before !== undefined && edit.before === before.records.days &&
+      (previous !== edit.before || covered < edit.before.length / 2)) {
+    recoverPages(before);
+  }
   if (edit !== undefined && previous === edit.before && pages.length) {
     buildPages(edit.before);
     let start = 0;
@@ -92,7 +142,7 @@ function updatePages(days: DayRecord[]) {
 export function snapshotEncoder() {
   const fields: Record<string, Fragment> = {},
     values: Record<string, unknown> = {};
-  return (next: Prepared): string => {
+  return (next: Prepared, before?: Snapshot): string => {
     const records = next.records,
       document = next.document;
     if (records.days.length < pageSize) {
@@ -100,7 +150,7 @@ export function snapshotEncoder() {
       document.records = JSON.stringify(records);
       return JSON.stringify(document);
     }
-    pages = updatePages(records.days);
+    pages = updatePages(records.days, before);
     covered = records.days.length;
     previous = records.days;
     // Preserve the key for the loop below, but release the old, stale body.

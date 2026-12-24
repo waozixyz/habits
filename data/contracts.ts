@@ -15,12 +15,15 @@ export interface RecordReceipt {
   write?: DocumentWrite;
   // The accepted local change can be shown before its durable receipt arrives.
   preview?: Records;
+  // Local overview taps can publish a validated preview before serializing
+  // a large snapshot. The submitter captures the exact store and CAS version.
+  submit?: () => RecordReceipt;
 }
 
 export interface RecordStore {
   accountScoped?: boolean;
   read: () => RecordRead;
-  commit: (change: Commit) => RecordReceipt;
+  commit: (change: Commit, previewDay?: boolean) => RecordReceipt;
 }
 
 export type Committed = (before: Records, change: Commit) => void;

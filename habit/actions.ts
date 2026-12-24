@@ -78,7 +78,7 @@ export function stepCount(id: string, date: number, step: number): boolean {
   if (!editDay(row, habit, step, linked)) return false;
   const change = patch();
   change.days.push(row);
-  return commit(change);
+  return commit(change, recordOwner.value, undefined, state.screen.value === "overview");
 }
 
 export interface DayTap {
@@ -187,7 +187,7 @@ export function toggleDay(id: string, date: number, decrement = false) {
   editDay(row, habit, undefined, 0);
   const change = patch();
   change.days.push(row);
-  commit(change);
+  commit(change, recordOwner.value, undefined, state.screen.value === "overview");
 }
 
 export function saveHabit(value: HabitRecord): boolean {

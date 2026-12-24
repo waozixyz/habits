@@ -160,6 +160,7 @@ export function App(props: { frame?: (time: number) => boolean; children?: unkno
         }
         if (
           screen === "overview" &&
+          writeStatus.value !== "pending" &&
           listAtRest(time) &&
           prepareHistory(model.value.days)
         ) {

@@ -24,22 +24,21 @@ most 200 ms, `blankRows` 0.
 
 ## Latest Linux results (2026-12-24)
 
-Habits e189b3f used the locked packages without local links, the shared
-compiler and a clean ZX runtime. The numbers cover application logic on
-Linux. Android screen presentation is measured separately in Breeze.
-The earlier a590591 run used development links and an earlier storage timer,
-so the only baseline shown is its model update time.
+Six alternating runs used the shared development compiler and local package
+links. Each cold tap follows a disk reload with both snapshot and page caches
+evicted. Model times measure the application state. The Moto benchmark in
+Breeze measures screen updates separately.
 
-| Habits | Earlier model median | Model median | Cross-cell median | Tap to receipt median | Blank rows |
-| --- | --- | --- | --- | --- | --- |
-| 60 | 21–23 ms | 12–13 ms | 13–18 ms | 18–20 ms | 0 |
-| 200 | 93–102 ms | 51–55 ms | 50–78 ms | 72–74 ms | 0 |
+| Habits | Cold model | Cold receipt | Model median | Cross-cell median | Receipt median | Blank rows |
+| --- | --- | --- | --- | --- | --- | --- |
+| 60 | 0–1 ms | 60–106 ms | 0 ms | 0 ms | 19–20 ms | 0 |
+| 200 | 0–1 ms | 167–170 ms | 0 ms | 1 ms | 64–68 ms | 0 |
 
-All six runs passed ordering and failed-save rollback. With 200 habits the
-first tap after idle preparation updated the model in 45–71 ms and settled in
-61–89 ms. The longest preparation slice took 27 ms. Without any preparation
-the first tap still took 489–495 ms to update the model and 508–515 ms to
-settle. At 60 habits those cold ranges were 145–175 ms and 151–182 ms.
+Ordering and failed-save rollback passed in all six runs. The longest
+preparation slice took 26 ms. A time of zero means less than a clock tick.
+For context, e189b3f took 508–515 ms for a cold receipt at 200 habits with
+locked packages and only the page cache cleared. The build inputs and cache
+conditions differ between these measurements.
 
 ## Run on Linux
 

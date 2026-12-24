@@ -217,9 +217,16 @@ for (let run = 0; run < runs.length; run++) {
   check(model.value.days.length === count * daysPerHabit, 'the fixture has its rows');
   const documentBytes = documents(namespace).read(documentName).text.length;
 
-  // Reopen to expose first-edit costs separately from warm check-ins.
+  // Evict the one-snapshot process cache. Reopening the same store alone
+  // reuses the encoder's snapshot and bypasses the real disk decoder.
+  const empty = documents(`habits-bench-evict-${run}`);
+  setRecordStore(createStore(empty));
+  commit(patch());
+  waitSettle(30000);
+  check(writeStatus.value === 'ok', 'the other profile was saved');
   setRecordStore(createStore(storage));
   prepareHistory([]);
+  check(model.value.days.length === count * daysPerHabit, 'all days reloaded');
   const cold = tickTap('bench-0', date, false);
   tickTap('bench-0', date, true);
 
@@ -268,6 +275,7 @@ for (let run = 0; run < runs.length; run++) {
   }
   check(writeStatus.value === 'pending', 'the first tap is still being written');
   check(counterCount(model.value, counter, date) === 1, 'the counter shows its first tap');
+  settleWrites(true); // Submit the preview, keeping the receipt in flight.
   check(counterCount(storedRows(namespace), counter, date) === 1, 'a read during the write shows the accepted tap');
   waitSettle(600000);
   for (let i = 0; i < 50 && dayPress.flush(); i++) {

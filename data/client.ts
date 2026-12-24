@@ -1,9 +1,8 @@
 import { signal, randomId } from "ziran";
 import { now } from "ziran/time/time";
-import type { DocumentWrite } from "ziran/storage/documents";
 import { emptyRecords, validate } from "./wire";
 import type { Records, Commit } from "./records";
-import type { RecordRead, RecordStore, Committed } from "./contracts";
+import type { RecordRead, RecordReceipt, RecordStore, Committed } from "./contracts";
 import type { Status } from "./endpoints";
 
 let store: RecordStore | undefined, committed: Committed | undefined;
@@ -14,7 +13,8 @@ export const recordOwner = signal(0),
 
 // One accepted commit for the active record store awaits a durable receipt.
 interface PendingCommit {
-  write: DocumentWrite;
+  receipt: RecordReceipt;
+  previewFrame: boolean;
   preview?: Records;
   before: Records;
   change: Commit;
@@ -29,7 +29,17 @@ export function newId(prefix: string): string {
   return `${prefix}-${randomId()}`;
 }
 
+function submitPending(held: PendingCommit | undefined) {
+  const submit = held?.receipt.submit;
+  if (held !== undefined && submit !== undefined) {
+    // Clear first, even if a provider re-enters us during an account change.
+    held.receipt.submit = undefined;
+    held.receipt = submit();
+  }
+}
+
 export function clearRecordStore(status: Status = "unavailable") {
+  submitPending(pending);
   pending = undefined;
   store = undefined;
   committed = undefined;
@@ -61,6 +71,7 @@ export function checkedStore(value: RecordStore): RecordStore {
 }
 
 export function setRecordStore(value: RecordStore, after?: Committed): Status {
+  submitPending(pending);
   pending = undefined;
   store = value;
   committed = after;
@@ -73,20 +84,28 @@ export function setRecordStore(value: RecordStore, after?: Committed): Status {
 
 // Polls the accepted commit handle. done() is the only point where the change
 // is reported as written: the document is durable before sync may upload it.
-export function settleWrites(): boolean {
+export function settleWrites(immediate = false): boolean {
   const held = pending;
   if (held === undefined) {
     return false;
   }
-  let status: Status = "ok";
-  if (!held.write.done()) {
+  if (held.previewFrame && !immediate) {
+    held.previewFrame = false;
+    return false;
+  }
+  submitPending(held);
+  if (pending !== held) return false;
+  const receipt = held.receipt;
+  let status: Status = receipt.status;
+  const write = receipt.write;
+  if (write !== undefined && !write.done()) {
     if (pending !== held) {
       return false;
     }
-    if (held.write.failed()) {
+    if (write.failed()) {
       status = "failed";
     } else {
-      if (pending !== held || !held.write.conflict()) {
+      if (pending !== held || !write.conflict()) {
         return false;
       }
       status = "conflict";
@@ -154,7 +173,8 @@ export function patch(): Records {
 export function commit(
   rows: Records,
   owner = recordOwner.value,
-  onDurable?: () => void
+  onDurable?: () => void,
+  previewDay = false
 ): boolean {
   const active = store,
     after = committed,
@@ -176,13 +196,14 @@ export function commit(
     id: newId("write"),
     records: JSON.parse(JSON.stringify(rows)) as Records
   };
-  const result = active.commit(change);
+  const result = active.commit(change, previewDay);
   if (owner !== recordOwner.value) {
     return false;
   }
-  if (result.write !== undefined) {
+  if (result.write !== undefined || result.submit !== undefined) {
     pending = {
-      write: result.write,
+      receipt: result,
+      previewFrame: result.submit !== undefined,
       preview: result.preview,
       before,
       change,

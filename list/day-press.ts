@@ -99,7 +99,7 @@ function background() {
   const deadline = monotonicMilliseconds() + 1000;
   function settled(): boolean {
     while (current === recordOwner.value && writeStatus.value === "pending") {
-      if (!settleWrites() && monotonicMilliseconds() >= deadline) return false;
+      if (!settleWrites(true) && monotonicMilliseconds() >= deadline) return false;
     }
     return current === recordOwner.value && writable();
   }

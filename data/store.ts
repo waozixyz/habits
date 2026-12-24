@@ -41,7 +41,8 @@ export function createStore(
     change: Commit,
     revision: string,
     before: Snapshot,
-    guess: boolean
+    guess: boolean,
+    previewDay: boolean
   ): RecordReceipt | undefined {
     if (before.status !== "ok") {
       return guess ? undefined : { status: before.status, revision: "" };
@@ -88,15 +89,27 @@ export function createStore(
     if (before.expected === undefined) {
       return guess ? undefined : { status: "failed", revision: "" };
     }
-    const text = encodeSnapshot(next),
-      write = storage.writeIf(documentName, text, before.expected);
+    if (previewDay && next.records.days.length >= 128 && change.records.days.length === 1) {
+      // Never defer reselecting an owner or merging against a moving model.
+      // Only the expensive encoding and conditional submission remain.
+      return {
+        status: "ok", revision, preview: next.records,
+        submit: () => submit(next, revision, before)
+      };
+    }
+    const sent = submit(next, revision, before);
+    return guess && sent.status === "conflict" ? undefined : sent;
+  }
+  function submit(next: Prepared, revision: string, before: Snapshot): RecordReceipt {
+    const text = encodeSnapshot(next, before),
+      write = storage.writeIf(documentName, text, before.expected!);
     if (write === undefined || write.failed()) {
       last = undefined;
       return { status: "failed", revision: "" };
     }
     if (write.conflict()) {
       last = undefined;
-      return guess ? undefined : { status: "conflict", revision: "" };
+      return { status: "conflict", revision: "" };
     }
     if (valid === undefined || valid(next.document)) {
       keep(text, valid, next.records, next.document);
@@ -138,19 +151,19 @@ export function createStore(
       }
     };
   }
-  function commit(change: Commit): RecordReceipt {
+  function commit(change: Commit, previewDay = false): RecordReceipt {
     if (!change.id || !change.base || !validate(change.records, "rows")) {
       return { status: "invalid", revision: "" };
     }
     const revision = sha256(encodeCommit(change));
     written = false;
     if (last !== undefined && (owned || latestSnapshot(last))) {
-      const guessed = attempt(change, revision, last, true);
+      const guessed = attempt(change, revision, last, true, previewDay);
       if (guessed !== undefined) {
         return guessed;
       }
     }
-    return attempt(change, revision, current(), false)!;
+    return attempt(change, revision, current(), false, previewDay)!;
   }
   function commitResult(id: string, revision: string): RecordReceipt {
     const before = load(storage, valid);

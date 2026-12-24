@@ -284,11 +284,11 @@ export function createModuleProvider(
           ? { status: "unavailable", records: emptyRecords("") }
           : held.records.read();
       },
-      commit: (commit) => {
+      commit: (commit, previewDay) => {
         const held = visible();
         return held === undefined
           ? { status: "unavailable", revision: "" }
-          : held.records.commit(commit);
+          : held.records.commit(commit, previewDay);
       }
     },
     sync: (operation) => {
