@@ -5,7 +5,7 @@ import type {
   Records,
   Links
 } from "../data/records";
-import { dayEdit } from "../data/merge";
+import { awardDays, dayEdit } from "../data/merge";
 import { dayOrdinal, weekday } from "ziran/time/calendar";
 import { scheduled, validScheduleDate, fromWeekdays } from "./schedules";
 import { sessionCounts } from "../links/counts";
@@ -85,14 +85,7 @@ export function createHabitMetrics() {
     // Repeated weekly schedules share the same small set of calendar days.
     // Resolve the weekday once per distinct date during this recount.
     const weekdays: Record<string, number> = {};
-    const byHabit: Record<string, Record<string, DayRecord>> = {};
-    for (const row of records.days) {
-      const key = "$" + row.habit_id;
-      if (!byHabit[key]) {
-        byHabit[key] = {};
-      }
-      byHabit[key][String(row.local_date)] = row;
-    }
+    const byHabit = awardDays(records.days);
     for (const row of records.changes) {
       if (row.kind !== 8 || row.deleted_at !== 0) {
         continue;

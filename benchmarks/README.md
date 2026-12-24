@@ -147,10 +147,12 @@ One Linux run on 24 December 2026 gave these wall times in milliseconds.
 
 | Habits | Days | General read and validation | Compact read and validation | Awards | Index | Coins |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 60 | 26,280 | 257 | 93 | 12 | 6 | 21 |
-| 200 | 87,600 | 696 | 150 | 49 | 21 | 34 |
+| 60 | 26,280 | 256 | 92 | 13 | <1 | 7 |
+| 200 | 87,600 | 722 | 150 | 45 | <1 | 20 |
 
 The compact reader runs first. Both readers start with the same in-memory
 text. The last three columns run once on the general reader's result.
-The original achievement recount took 69 and 255 ms in an earlier run.
+The award recount builds the same index the overview uses, so its first lookup
+now fits within one clock tick. The original achievement recount alone took
+69 and 255 ms in an earlier run.
 Disk I/O, app startup and rendering are outside this benchmark.

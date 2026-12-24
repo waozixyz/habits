@@ -31,6 +31,7 @@ export function dayEdit(days: DayRecord[]): DayEdit | undefined {
 // Share the overview lookup with the merger. Row references stay valid even
 // when an ordered insert moves every later row to a different position.
 let indexedDays: DayRecord[] | undefined;
+let duplicateDays = false;
 let dayBuckets: Record<string, Record<string, DayRecord>> = {};
 
 function indexDay(row: DayRecord, replace: boolean) {
@@ -42,6 +43,8 @@ function indexDay(row: DayRecord, replace: boolean) {
   const key = String(row.local_date);
   if (replace || bucket[key] === undefined) {
     bucket[key] = row;
+  } else {
+    duplicateDays = true;
   }
 }
 
@@ -54,11 +57,26 @@ function indexDays(days: DayRecord[]) {
     indexDay(edit.row, true);
   } else {
     dayBuckets = {};
+    duplicateDays = false;
     for (let i = 0; i < days.length; i++) {
       indexDay(days[i], false);
     }
   }
   indexedDays = days;
+}
+
+// The overview uses the first saved row for a date. Awards historically use
+// the last. Share the index unless the document actually has duplicate days.
+export function awardDays(days: DayRecord[]) {
+  indexDays(days);
+  if (!duplicateDays) return dayBuckets;
+  const grouped: Record<string, Record<string, DayRecord>> = {};
+  for (const row of days) {
+    const key = "$" + row.habit_id;
+    if (!grouped[key]) grouped[key] = {};
+    grouped[key][String(row.local_date)] = row;
+  }
+  return grouped;
 }
 
 export function indexedDay(days: DayRecord[], id: string, date: number): DayRecord | undefined {

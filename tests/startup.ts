@@ -4,7 +4,8 @@ import { now, today } from "ziran/time/time";
 import { compactSnapshot } from "../data/compact";
 import { emptyDay, newHabit } from "../data/defaults";
 import { encodeDocument, load } from "../data/document";
-import { mergeRecords } from "../data/merge";
+import { createStore } from "../data/store";
+import { indexedDay, mergeRecords } from "../data/merge";
 import { snapshotEncoder } from "../data/snapshot";
 import { validAccountDocument } from "../data/sync/state";
 import { emptyRecords } from "../data/wire";
@@ -78,4 +79,34 @@ for (const mask of [0, 5, 64, 128]) {
   if (result["habit.scheduled.max_days"] !== hits || result["habit.completed.days"] !== 450 ||
       result["habit.completed.count"] !== 450) throw "Weekly recount";
 }
+const duplicates = { ...rows, days: [rows.days[0], { ...rows.days[0], completed: false }] };
+if (createHabitMetrics()(duplicates, emptyLinks())["habit.completed.count"] !== 0 ||
+    !indexedDay(duplicates.days, "test", start)?.completed) throw "Duplicate day order changed";
+
+let reads = 0, contents = text, version: string | undefined = "initial";
+let racing = false;
+const store = createStore({ ...storage, version: () => version,
+  read: () => {
+    reads++;
+    if (racing) version = "during";
+    return { ok: true, missing: false, text: contents };
+  }
+});
+function expectRead(count: number, revision: string) {
+  if (store.read().records.revision !== revision || reads !== count) throw "Unexpected read " + String(reads);
+}
+expectRead(1, "before");
+expectRead(1, "before");
+contents = updated;
+version = "changed";
+expectRead(2, "after");
+version = "changing";
+racing = true;
+expectRead(3, "after");
+racing = false;
+contents = text;
+expectRead(4, "before");
+version = undefined;
+expectRead(5, "before");
+expectRead(6, "before");
 print("PASS startup validation, first edit, account metadata, weekly recount and coins");

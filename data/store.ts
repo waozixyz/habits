@@ -23,7 +23,9 @@ export function createStore(
     encodeSnapshot = snapshotEncoder();
   let last: Snapshot | undefined;
   let written = false;
+  let readVersion: string | undefined;
   function current(): Snapshot {
+    readVersion = undefined;
     const snapshot = load(storage, valid);
     last = snapshot.status === "ok" ? snapshot : undefined;
     return snapshot;
@@ -34,7 +36,15 @@ export function createStore(
       return { status: "ok", records: last.records };
     }
     written = false;
+    // Link changes can refresh the host immediately after connecting. Reuse
+    // only a stable read of this store. Commits always retain their byte CAS.
+    const version = storage.version?.([documentName]);
+    if (version !== undefined && version === readVersion && last && latestSnapshot(last)) {
+      return { status: "ok", records: last.records };
+    }
     const result = current();
+    if (version !== undefined && last && latestSnapshot(last) &&
+        version === storage.version?.([documentName])) readVersion = version;
     return { status: result.status, records: result.records };
   }
   function attempt(
@@ -101,6 +111,7 @@ export function createStore(
     return guess && sent.status === "conflict" ? undefined : sent;
   }
   function submit(next: Prepared, revision: string, before: Snapshot): RecordReceipt {
+    readVersion = undefined;
     const text = encodeSnapshot(next, before),
       write = storage.writeIf(documentName, text, before.expected!);
     if (write === undefined || write.failed()) {

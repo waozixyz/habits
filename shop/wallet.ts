@@ -132,14 +132,17 @@ export function balanceOf(records: Records): number {
     const start = owners[id].coins_from;
     if (validScheduleDate(start)) earliest[id] = calendarDate(dayOrdinal(start) - 6);
   }
+  const calendar: Record<string, boolean> = {};
   let halves = 0;
   for (let i = 0; i < records.days.length; i++) {
     const day = records.days[i],
       habit = owners[day.habit_id];
     if (habit !== undefined) {
       const cutoff = earliest[habit.id];
-      if (cutoff !== undefined && day.local_date < cutoff && validScheduleDate(day.local_date)) {
-        continue;
+      if (cutoff !== undefined && day.local_date < cutoff) {
+        const date = String(day.local_date);
+        if (calendar[date] === undefined) calendar[date] = validScheduleDate(day.local_date);
+        if (calendar[date]) continue;
       }
       const changes = histories[habit.id];
       halves += earned(habit, day, changes === undefined ? none : changes);
