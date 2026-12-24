@@ -23,6 +23,7 @@ export function backupArray(input: string) {
     escaped = false,
     done = false;
   return {
+    scanned: () => at,
     step: (accept: (value: unknown) => boolean): "working" | "done" | "failed" => {
       if (done) return "done";
       if (text.charAt(0) !== "[") return "failed";
@@ -74,6 +75,7 @@ export function backupObject(input: string) {
     afterComma = false;
   return {
     fields,
+    scanned: () => at,
     step: (): "working" | "done" | "failed" => {
       if (text.charAt(0) !== "{") return "failed";
       let left = 32768;

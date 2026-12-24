@@ -833,7 +833,9 @@ function timed(what: string, work: () => void) {
   work();
   print(what + " " + String(Date.now() - begun) + " ms");
 }
-function stepped(job: BackupJob) {
+function stepped(job: BackupJob & { progress: () => number }) {
+  let previous = 0;
+  let changes = 0;
   let steps = 0,
     slowest = 0;
   let longest = 0;
@@ -842,6 +844,10 @@ function stepped(job: BackupJob) {
     const begun = Date.now();
     state = job.step();
     const elapsed = Date.now() - begun;
+    const fraction = job.progress();
+    check(fraction >= previous && fraction <= 1, "bounded, nondecreasing progress");
+    if (fraction > previous) changes++;
+    previous = fraction;
     steps++;
     if (elapsed > 25) print("step " + String(steps) + " took " + String(elapsed));
     if (elapsed > longest) {
@@ -850,6 +856,7 @@ function stepped(job: BackupJob) {
     }
   }
   check(state === "done" && steps > 10, "large job yields");
+  check(previous === 1 && changes > 10, "progress follows large batches");
   print(
     "longest step " +
       String(longest) +

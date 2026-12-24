@@ -20,7 +20,11 @@ function chunk(rows: unknown[], at: number): string {
   );
 }
 
-export function backupEncoder(document: Document, records: Records) {
+export function backupEncoder(
+  document: Document,
+  records: Records,
+  report?: (fraction: number) => void
+) {
   const metadata = { ...records };
   for (const group of recordGroups) delete metadata[group];
   const header = JSON.stringify(metadata).slice(0, -1),
@@ -28,6 +32,13 @@ export function backupEncoder(document: Document, records: Records) {
     quotedParts = [JSON.stringify(header).slice(1, -1)],
     pending = outbox(document),
     parts: string[] = [];
+  const total = recordGroups.reduce((sum, name) => sum + (records[name] as unknown[]).length, 0)
+    + (document.outbox ? pending.writes.length : 0);
+  let serialized = 0;
+  function advance(count: number) {
+    serialized += count;
+    report?.(serialized / Math.max(1, total));
+  }
   let group = 0,
     row = 0,
     write = 0,
@@ -47,6 +58,7 @@ export function backupEncoder(document: Document, records: Records) {
       }
       if (row < rows.length) {
         append(chunk(rows, row));
+        advance(Math.min(backupBatch, rows.length - row));
         row += backupBatch;
         return undefined;
       }
@@ -76,6 +88,7 @@ export function backupEncoder(document: Document, records: Records) {
     }
     if (document.outbox !== undefined && write < pending.writes.length) {
       parts.push(chunk(pending.writes, write));
+      advance(Math.min(backupBatch, pending.writes.length - write));
       write += backupBatch;
       return undefined;
     }

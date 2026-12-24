@@ -142,10 +142,11 @@ export type BackupState = "working" | "done" | "failed";
 /** Validate every row, including hidden ones, before exposing any of the file. */
 export function startBackupRead(
   text: string
-): { step: () => BackupState; records: Records } | undefined {
+): { step: () => BackupState; records: Records; progress: () => number } | undefined {
   const envelope = backupObject(text),
     source = envelope.fields;
-  let scanned = false;
+  let scanned = false, validated = 0;
+  const length = Math.max(1, text.length);
   const records = emptyRecords("");
   records.initialized = true;
   const known: Record<string, boolean> = {};
@@ -186,12 +187,19 @@ export function startBackupRead(
       return true;
     });
     if (status !== "done") return status;
+    validated += source["$" + group].length;
     index++;
     seen = {};
     reader = undefined;
     return index === recordGroups.length ? "done" : "working";
   }
-  return { step, records };
+  // Scan the envelope once, then validate the arrays in bounded passes.
+  function progress() {
+    if (!scanned) return envelope.scanned() / (2 * length);
+    if (index === recordGroups.length) return 1;
+    return (1 + (validated + (reader?.scanned() ?? 0)) / length) / 2;
+  }
+  return { step, records, progress };
 }
 
 let starters: Record<string, string[]> | undefined;
@@ -290,6 +298,11 @@ export function startBackupMerge(
     returned: Record<string, boolean> = {};
   const known: Record<string, boolean> = {},
     used: Record<string, boolean> = {};
+  let visited = 0;
+  let total = 0;
+  for (let group = 0; group < recordGroups.length; group++) {
+    total += rowsOf(before, group).length + rowsOf(from, group).length;
+  }
   let usage = account || !before.habits.some(isStarter) ? changes : days;
   let index = 0,
     cursor = 0,
@@ -316,6 +329,7 @@ export function startBackupMerge(
         edits = rowsOf(changed, index);
       while (indexed < local.length) {
         if (left-- === 0) return "working";
+        visited++;
         const row = local[indexed],
           key = "$" + rowId(row, group);
         if (positions[key] === undefined) positions[key] = indexed;
@@ -338,6 +352,7 @@ export function startBackupMerge(
       }
       while (cursor < source.length) {
         if (left-- === 0) return "working";
+        visited++;
         const found = source[cursor++];
         if (!visible(found, index, known)) continue;
         if (index === habits) known["$" + String(found.id)] = true;
@@ -418,5 +433,5 @@ export function startBackupMerge(
     }
     return "done";
   }
-  return { step, result };
+  return { step, result, progress: () => visited / Math.max(1, total) };
 }

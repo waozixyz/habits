@@ -13,6 +13,8 @@ import type { Records } from "./records";
 import { copies, outbox, validAccountDocument } from "./sync/state";
 
 export interface HabitsBackupWrite {
+  /** Fraction of the current attempt. Only a durable write reaches one. */
+  progress: () => number;
   /** What came in, once step() says "done". */
   added: HabitsPlan;
   /** Call it once per frame until it says something else than "working". */
@@ -54,11 +56,13 @@ export function createBackupStore(
       merge: HabitsMerge | undefined,
       next: Document | undefined,
       write: DocumentWrite | undefined,
-      stopped = false;
+      stopped = false,
+      serialized = 0;
 
     function clearAttempt() {
       before = joining = merge = next = write = encoded = undefined;
       ordering = queue = encode = undefined;
+      serialized = 0;
     }
     function fail(): "failed" {
       clearAttempt();
@@ -118,7 +122,7 @@ export function createBackupStore(
           queue = undefined;
         }
         merge.records.revision = "backup-" + randomId();
-        encode = backupEncoder(next, merge.records);
+        encode = backupEncoder(next, merge.records, (fraction) => { serialized = fraction; });
         return "working";
       }
       if (encoded === undefined) {
@@ -141,7 +145,18 @@ export function createBackupStore(
       keep(encoded, valid, merge.records, next);
       return finish();
     }
+    // Preview only merges. On import, reserve the second half for ordering,
+    // queueing, encoding and the final conditional write.
+    function progress() {
+      if (state === "done") return 1;
+      if (joining) return joining.progress() / (preview ? 1 : 2);
+      if (!merge) return 0;
+      if (!next) return 0.5;
+      if (!encode) return 0.65;
+      return 0.75 + 0.24 * serialized;
+    }
     return {
+      progress,
       added,
       step,
       stop: () => {

@@ -31,10 +31,12 @@ export interface BackupJob {
 }
 
 export interface HabitsRead extends BackupJob {
+  progress: () => number;
   result: () => HabitsBackup | undefined;
 }
 
 export interface HabitsImport extends BackupJob {
+  progress: () => number;
   added: HabitsPlan;
 }
 
@@ -118,6 +120,7 @@ export function createHabitsBackup(source: HabitsBackupSource): HabitsBackupAcce
     }
     return {
       step,
+      progress: () => state === "done" ? 1 : reader?.progress() ?? 0,
       result: () => result,
       stop: () => {
         if (state === "working") state = "failed";
@@ -135,6 +138,7 @@ export function createHabitsBackup(source: HabitsBackupSource): HabitsBackupAcce
   function guarded(job: HabitsImport): HabitsImport {
     let state: BackupState = "working";
     return {
+      progress: job.progress,
       added: job.added,
       stop: job.stop,
       step: () => {
