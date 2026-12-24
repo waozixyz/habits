@@ -1,0 +1,58 @@
+import { compactSnapshot } from "../data/compact";
+import { parseJson, print } from "ziran";
+import { monotonicMilliseconds as clock, now } from "ziran/time/time";
+import { emptyDay, newHabit } from "../data/defaults";
+import { emptyRecords, validate } from "../data/wire";
+import type { Records } from "../data/records";
+import { createHabitMetrics } from "../habit/achievements";
+import { dateAgo } from "../habit/date";
+import { emptyLinks } from "../links/sessions";
+import { indexedDay } from "../data/merge";
+import { balanceOf } from "../shop/wallet";
+
+function fixture(size: number) {
+  const rows = emptyRecords("startup"), stamp = now();
+  rows.initialized = true;
+  for (let i = 0; i < size; i++) {
+    const id = "made" + String(i);
+    rows.habits.push(newHabit(id, "Habit", i));
+    for (let d = 1; d <= 730; d++) {
+      if ((i + d) % 5 < 3) {
+        const day = emptyDay(id, dateAgo(20261224, d));
+        day.completed = true;
+        day.count = 1;
+        day.updated_at = stamp - d * 86400;
+        day.completion_minute = 600;
+        rows.days.push(day);
+      }
+    }
+  }
+  return JSON.stringify({ version: 1, records: JSON.stringify(rows), receipts: {} });
+}
+
+for (const size of [60, 200]) {
+  const text = fixture(size);
+  const begin = clock();
+  const compact = compactSnapshot(text);
+  const start = clock();
+  if (!compact) throw "Missed compact day history";
+  const envelope = parseJson(text);
+  const unpacked = clock();
+  const parsed = parseJson((envelope.value as { records: string }).records);
+  const decoded = clock();
+  if (!parsed.ok || !validate(parsed.value, "records")) throw "Invalid fixture";
+  const validated = clock();
+  const rows = parsed.value as Records;
+  const totals = createHabitMetrics()(rows, emptyLinks());
+  const counted = clock();
+  const row = indexedDay(rows.days, "made0", 20261223);
+  const indexed = clock();
+  const balance = balanceOf(rows);
+  const end = clock();
+  if (!row || totals["habit.completed.count"] !== rows.days.length) throw "Wrong history";
+  if (JSON.stringify(compact.records) !== JSON.stringify(rows)) throw "Day records differ";
+  print(JSON.stringify({ size, compactMs: start - begin, days: rows.days.length, envelopeMs: unpacked - start,
+    parseMs: decoded - unpacked, validateMs: validated - decoded, awardsMs: counted - validated,
+    indexMs: indexed - counted, walletMs: end - indexed, balance, genericDecodeMs: validated - start,
+    compactAndSummariesMs: start - begin + end - validated }));
+}

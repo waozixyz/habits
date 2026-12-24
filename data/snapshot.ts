@@ -68,8 +68,8 @@ function recoverPages(before: Snapshot) {
   const plain = before.document.records;
   const text = plain ?? before.expected?.text;
   if (text === undefined || days.length < pageSize) return;
-  // An envelope without a plain body was emitted by this process. On initial
-  // load use only the validated inner JSON, independent of outer escaping.
+  // An envelope without a plain body was written here or matched exactly on
+  // load. Otherwise use the validated inner JSON, independent of outer escaping.
   const empty = JSON.stringify({ ...before.records, days: [] });
   const shell = plain !== undefined
     ? empty : JSON.stringify({ ...before.document, records: empty });

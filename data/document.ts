@@ -1,3 +1,4 @@
+import { compactSnapshot } from "./compact";
 import { parseJson } from "ziran";
 import { isObject } from "ziran/json/json";
 import type { DocumentStorage, DocumentVersion } from "ziran/storage/documents";
@@ -74,6 +75,11 @@ export function load(
       document: empty,
       expected: { missing: true }
     };
+  }
+  const compact = compactSnapshot(contents.text);
+  if (compact && (!valid || valid(compact.document))) {
+    keep(contents.text, valid, compact.records, compact.document);
+    return kept!;
   }
   const parsed = parseJson(contents.text);
   if (

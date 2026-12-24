@@ -136,3 +136,21 @@ local package links, a recount took 77 ms for 26,280 days and 243 ms for
 87,600 days. Each incremental update finished within one millisecond clock
 tick. A changed habit, schedule, linked history or skipped revision can still
 require a full recount.
+
+## Startup with two years of check-ins
+
+Run `ziran run benchmarks/startup.ts` from Habits. Each generated v1 document
+contains 730 dates per habit with three out of five days checked. The test
+compares every decoded field and verifies the award count and day lookup.
+
+One Linux run on 24 December 2026 gave these wall times in milliseconds.
+
+| Habits | Days | General read and validation | Compact read and validation | Awards | Index | Coins |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 60 | 26,280 | 257 | 93 | 12 | 6 | 21 |
+| 200 | 87,600 | 696 | 150 | 49 | 21 | 34 |
+
+The compact reader runs first. Both readers start with the same in-memory
+text. The last three columns run once on the general reader's result.
+The original achievement recount took 69 and 255 ms in an earlier run.
+Disk I/O, app startup and rendering are outside this benchmark.

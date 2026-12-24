@@ -6,7 +6,8 @@ import type {
   Links
 } from "../data/records";
 import { dayEdit } from "../data/merge";
-import { scheduled } from "./schedules";
+import { dayOrdinal, weekday } from "ziran/time/calendar";
+import { scheduled, validScheduleDate, fromWeekdays } from "./schedules";
 import { sessionCounts } from "../links/counts";
 import { dayComplete } from "./completion";
 
@@ -81,6 +82,9 @@ export function createHabitMetrics() {
     changes = {};
     live = {};
     created = completed = counters = spans = answers = distinct = 0;
+    // Repeated weekly schedules share the same small set of calendar days.
+    // Resolve the weekday once per distinct date during this recount.
+    const weekdays: Record<string, number> = {};
     const byHabit: Record<string, Record<string, DayRecord>> = {};
     for (const row of records.days) {
       const key = "$" + row.habit_id;
@@ -111,12 +115,33 @@ export function createHabitMetrics() {
       const saved: Record<string, DayRecord> = byHabit[key] ?? {};
       const counts = sessionCounts(linked, habit);
       const days = Object.keys(saved);
-      for (const date of Object.keys(counts)) {
+      const linkedDates = Object.keys(counts);
+      matched[key] = 0;
+      if (!habit.counter_enabled && !changes[key] && !habit.schedules.length && !linkedDates.length) {
+        const mask = fromWeekdays(habit.weekdays).weekdays;
+        let hits = 0;
+        for (const date of days) {
+          const row = saved[date];
+          if (!row.completed && row.count <= 0 && row.session_count <= 0) continue;
+          completed++;
+          const before = dates[date] ?? 0;
+          if (!before) distinct++;
+          dates[date] = before + 1;
+          let bit = weekdays[date];
+          if (bit === undefined) {
+            bit = validScheduleDate(row.local_date) ? 1 << weekday(dayOrdinal(row.local_date)) : 0;
+            weekdays[date] = bit;
+          }
+          if (bit & mask) hits++;
+        }
+        matched[key] = hits;
+        continue;
+      }
+      for (const date of linkedDates) {
         if (!saved[date]) {
           days.push(date);
         }
       }
-      matched[key] = 0;
       for (const date of days) account(habit, date, saved[date], counts[date] ?? 0, 1);
     }
     for (const entry of records.entries) {
