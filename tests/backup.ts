@@ -16,6 +16,8 @@ import type {
   HabitsBackupAccess,
   HabitsImport
 } from "../data/backup-jobs";
+import { backupEncoder } from "../data/backup-encode";
+import { startBackupRead, startBackupMerge, writeHabitsBackup } from "../data/backup";
 import { createBackupStore } from "../data/backup-store";
 import { newHabit } from "../data/defaults";
 import { documentName } from "../data/document";
@@ -412,6 +414,33 @@ check(
     victim.day("water", 20251203)?.count === 2,
   "both are there"
 );
+// A Cancel while a conditional write is outstanding must prevent a new
+// attempt if that write conflicts. A committed write still settles whole.
+const cancelledConflictProfile = new Profile();
+const cancelledBytes = cancelledConflictProfile.bytes;
+let attempted = false;
+let reportsConflict = false;
+const conflictStorage = {
+  ...cancelledConflictProfile.scoped,
+  writeIf: () => {
+    attempted = true;
+    return { done: () => false, failed: () => false, conflict: () => reportsConflict };
+  }
+};
+const pendingConflict = createBackupStore(conflictStorage, false, false).add(
+  backup,
+  false
+);
+for (let i = 0; i < 100000 && !attempted; i++) pendingConflict.step();
+check(attempted, "pending conditional write submitted");
+pendingConflict.stop();
+reportsConflict = true;
+check(pendingConflict.step() === "failed", "cancelled conflict never retries");
+same(
+  "cancelled conflict preserves data",
+  cancelledConflictProfile.bytes,
+  cancelledBytes
+);
 print("PASS a damaged or interrupted import changes nothing");
 
 // ---- Between the devices of an account ----
@@ -647,6 +676,154 @@ same("all of them on the other device", laptop.text(), mobile.text());
 mobile.import(thousands);
 check(mobile.account?.uploads(1).writes.length === 0, "nothing goes up twice");
 print("PASS thousands of days, killed and unanswered");
+
+// Restoring many deletion coin events yields without counting their earnings
+// twice. Other wallet entries remain untouched.
+const coinHistory = history(1, 1),
+  coinBackup = history(1, 1);
+coinHistory.habits[0] = {
+  ...coinHistory.habits[0],
+  deleted_at: time + 1,
+  updated_at: time + 1
+};
+for (let i = 0; i < 2000; i++)
+  coinHistory.wallet.push({
+    id: "coin-" + String(i),
+    kind: 2,
+    reward_id: "",
+    name: coinHistory.habits[0].name,
+    coins: 1,
+    at: i < 1000 ? time + 1 : time,
+    local_date: 20240101,
+    updated_at: time + 1,
+    deleted_at: 0
+  });
+const coinMerge = startBackupMerge(coinHistory, coinBackup, true, false, time + 2);
+let coinStatus = coinMerge.step(),
+  coinSteps = 1;
+while (coinStatus === "working") {
+  coinStatus = coinMerge.step();
+  coinSteps++;
+}
+check(coinStatus === "done" && coinSteps > 4, "coin restoration yields");
+check(
+  coinMerge.result.changed.wallet.length === 1000,
+  "only matching deletion coins removed"
+);
+check(
+  coinHistory.wallet.every((row) => row.deleted_at === 0),
+  "coin source immutable"
+);
+check(
+  coinMerge.result.records.wallet.filter((row) => row.deleted_at === 0).length === 1000,
+  "other coins retained"
+);
+print("PASS large wallet restoration preserves unrelated coins");
+
+// Encoding must preserve every collection and unknown document fields while
+// escaping the records string and the already serialized queue payloads once.
+const encodedRows = copyObject(backup) as Records;
+encodedRows.entries = [];
+for (let i = 0; i < 1200; i++)
+  encodedRows.entries.push({
+    ...backup.entries[0],
+    id: "encoded-" + String(i)
+  });
+const encodedDocument = {
+  version: 1,
+  records: "",
+  receipts: {},
+  future: { quoted: '"\\\n[},]' },
+  outbox: {
+    version: 1,
+    next: 1201,
+    writes: encodedRows.entries.map((row, i) => ({
+      sequence: i + 1,
+      collection: "habit-entries",
+      id: row.id,
+      document: JSON.stringify(row)
+    }))
+  }
+};
+const encodeParts = backupEncoder(encodedDocument, encodedRows);
+let encodedText = encodeParts(),
+  encodeTurns = 1;
+while (encodedText === undefined && encodeTurns++ < 10000) encodedText = encodeParts();
+check(encodedText !== undefined && encodeTurns > 10, "all collections encode in steps");
+const encodedValue = parseJson(encodedText ?? "").value as Record<string, unknown>;
+for (const key of Object.keys(encodedDocument)) {
+  same(
+    "encoded document " + key,
+    JSON.stringify(encodedValue[key]),
+    JSON.stringify((encodedDocument as Record<string, unknown>)[key])
+  );
+}
+const encodedRecords = parseJson(encodedDocument.records).value as Records;
+for (const group of Object.keys(encodedRows)) {
+  same(
+    "encoded field " + group,
+    JSON.stringify(encodedRecords[group]),
+    JSON.stringify(encodedRows[group])
+  );
+}
+print("PASS chunked encoding preserves records and future fields");
+
+// Arbitrary JSON whitespace, strings containing punctuation, and records
+// spanning a scan boundary must produce the same result as the v1 writer.
+const formatted = history(2, 260);
+formatted.habits[0].description =
+  'quotes " and slash \\ and comma, [brackets]\n' + "x".repeat(40000);
+function decoded(content: string): Records | undefined {
+  const reader = startBackupRead(content);
+  if (reader === undefined) return undefined;
+  let state = reader.step();
+  for (let i = 0; i < 100000 && state === "working"; i++) state = reader.step();
+  return state === "done" ? reader.records : undefined;
+}
+const standard = writeHabitsBackup(formatted),
+  parsedStandard = parseJson(standard).value as Records;
+for (const layout of [
+  JSON.stringify(parsedStandard),
+  JSON.stringify(parsedStandard, undefined, 2),
+  standard.replace(/\n/g, "\r\n")
+]) {
+  const records = decoded(layout);
+  check(records !== undefined, "reformatted file accepted");
+  if (records !== undefined)
+    same("reformatted records", writeHabitsBackup(records), standard);
+}
+const shuffled = {
+  settings: parsedStandard.settings,
+  wallet: parsedStandard.wallet,
+  rewards: parsedStandard.rewards,
+  changes: parsedStandard.changes,
+  entries: parsedStandard.entries,
+  days: parsedStandard.days,
+  habits: parsedStandard.habits,
+  version: 1
+};
+const shuffledRead = decoded(JSON.stringify(shuffled));
+check(
+  shuffledRead !== undefined && shuffledRead.days.length === 520,
+  "property order independent"
+);
+for (const broken of [
+  standard.replace('"days": [', '"days": [, '),
+  standard.replace('],\n"entries"', ',],\n"entries"'),
+  standard.replace('"version": 1', '"version": 1,'),
+  standard.slice(0, -2) + ",}",
+  standard + "{}",
+  "\u00a0" + standard,
+  standard.replace('"wallet": [', '"wallet": [\v'),
+  standard.replace('"version": 1', '"version": 1, "version": 1'),
+  standard.replace('"version": 1', '"version": 1, "extra": [1,]')
+])
+  check(decoded(broken) === undefined, "invalid JSON refused");
+const duplicate = parseJson(standard).value as Records;
+duplicate.days[510] = duplicate.days[0];
+check(decoded(JSON.stringify(duplicate)) === undefined, "duplicate across batches");
+check(decoded(standard.slice(0, -3)) === undefined, "truncated after history");
+print("PASS formatted JSON, long escaped strings and duplicate detection");
 
 // ---- 60 habits with two years ----
 

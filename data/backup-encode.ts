@@ -1,5 +1,6 @@
 import { backupBatch } from "./backup";
 import type { Document } from "./document";
+import { recordGroups } from "./merge";
 import type { Records } from "./records";
 import { outbox } from "./sync/state";
 
@@ -20,36 +21,65 @@ function chunk(rows: unknown[], at: number): string {
 }
 
 export function backupEncoder(document: Document, records: Records) {
-  const days = [fields(records, "days") + "["],
+  const metadata = { ...records };
+  for (const group of recordGroups) delete metadata[group];
+  const header = JSON.stringify(metadata).slice(0, -1),
+    recordParts = [header],
+    quotedParts = [JSON.stringify(header).slice(1, -1)],
     pending = outbox(document),
     parts: string[] = [];
-  let day = 0,
+  let group = 0,
+    row = 0,
     write = 0,
-    ready = false;
+    ready = false,
+    started = false;
+  function append(text: string) {
+    recordParts.push(text);
+    quotedParts.push(JSON.stringify(text).slice(1, -1));
+  }
   return () => {
-    if (day < records.days.length) {
-      days.push(chunk(records.days, day));
-      day += backupBatch;
+    if (group < recordGroups.length) {
+      const name = recordGroups[group],
+        rows = records[name] as unknown[];
+      if (!started) {
+        append("," + JSON.stringify(name) + ":[");
+        started = true;
+      }
+      if (row < rows.length) {
+        append(chunk(rows, row));
+        row += backupBatch;
+        return undefined;
+      }
+      append("]");
+      group++;
+      row = 0;
+      started = false;
       return undefined;
     }
     if (!ready) {
-      days.push("]}");
-      document.records = days.join("");
-      days.length = 0;
+      append("}");
+      document.records = recordParts.join("");
+      recordParts.length = 0;
       ready = true;
       return undefined;
     }
-    if (document.outbox === undefined) return JSON.stringify(document);
     if (parts.length === 0) {
-      parts.push(fields(document, "outbox"), fields(pending, "writes"), "[");
+      const metadata: Record<string, unknown> = { ...document };
+      delete metadata.records;
+      delete metadata.outbox;
+      const header = JSON.stringify(metadata);
+      parts.push(header.slice(0, -1), ',"records":"', quotedParts.join(""), '"');
+      quotedParts.length = 0;
+      if (document.outbox !== undefined)
+        parts.push(',"outbox":', fields(pending, "writes"), "[");
       return undefined;
     }
-    if (write < pending.writes.length) {
+    if (document.outbox !== undefined && write < pending.writes.length) {
       parts.push(chunk(pending.writes, write));
       write += backupBatch;
       return undefined;
     }
-    parts.push("]}}");
+    parts.push(document.outbox === undefined ? "}" : "]}}");
     return parts.join("");
   };
 }

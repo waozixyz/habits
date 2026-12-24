@@ -1,4 +1,5 @@
 import { parseJson } from "ziran";
+import { backupArray, backupObject } from "./backup-array";
 import { copyObject, isObject } from "ziran/json/json";
 import { languageCodes } from "ziran/i18n/languages";
 import { validId } from "waozi/entity/inbe-cursor";
@@ -9,8 +10,7 @@ import type {
   DayRecord,
   EntryRecord,
   HabitRecord,
-  Records,
-  WalletRecord
+  Records
 } from "./records";
 import { schemas } from "./sync/collections";
 import { bothDays, bothRows } from "./sync/rows";
@@ -140,70 +140,56 @@ export const backupBatch = 500;
 export type BackupState = "working" | "done" | "failed";
 
 /** Validate every row, including hidden ones, before exposing any of the file. */
-export function startBackupRead(text: string) {
-  // The v1 writer puts one complete day per line. A literal newline cannot
-  // occur inside a JSON string. Keep other layouts readable as ordinary JSON.
-  const start = '\n"days": [\n',
-    end = '],\n"entries": [',
-    first = text.indexOf(start),
-    last = text.indexOf(end);
-  const split =
-    first >= 0 &&
-    last > first &&
-    text.lastIndexOf(start) === first &&
-    text.lastIndexOf(end) === last;
-  const parsed = parseJson(
-    split ? text.slice(0, first + start.length) + text.slice(last) : text
-  );
-  if (!parsed.ok || !isObject(parsed.value) || parsed.value.version !== 1) {
-    return undefined;
-  }
-  const source = parsed.value,
-    records = emptyRecords("");
-  if (split && (!Array.isArray(source.days) || source.days.length !== 0))
-    return undefined;
-  const lines = split ? text.slice(first + start.length, last).split(",\n") : [];
-  let line = 0;
+export function startBackupRead(
+  text: string
+): { step: () => BackupState; records: Records } | undefined {
+  const envelope = backupObject(text),
+    source = envelope.fields;
+  let scanned = false;
+  const records = emptyRecords("");
   records.initialized = true;
-  let index = 0,
-    at = 0,
-    seen: Record<string, boolean> = {};
   const known: Record<string, boolean> = {};
+  let index = 0,
+    seen: Record<string, boolean> = {},
+    reader: ReturnType<typeof backupArray> | undefined;
   function step(): BackupState {
-    let left = backupBatch;
-    while (index < recordGroups.length) {
-      if (left === 0) return "working";
-      const group = recordGroups[index];
-      if (index === days && line < lines.length && at === 0) {
-        const part = parseJson(
-          "[" + lines.slice(line, line + backupBatch).join(",\n") + "]"
-        );
-        if (!part.ok || !Array.isArray(part.value) || part.value.length === 0)
+    if (!scanned) {
+      const status = envelope.step();
+      if (status !== "done") return status;
+      if (parseJson(source.$version ?? "").value !== 1) return "failed";
+      for (const key of Object.keys(source)) {
+        if (!recordGroups.includes(key.slice(1)) && !parseJson(source[key]).ok)
           return "failed";
-        source.days = part.value;
-        line += backupBatch;
       }
-      const rows = source[group];
-      if (!Array.isArray(rows)) return "failed";
-      while (at < rows.length) {
-        if (left-- === 0) return "working";
-        const row = rows[at++] as Row;
-        if (!validate(row, schemas[index]) || !validRow(row, index)) return "failed";
-        const key = "$" + rowId(row, group);
-        if (seen[key]) return "failed";
-        seen[key] = true;
-        const value = plain(row, index);
-        if (visible(value, index, known)) {
-          rowsOf(records, index).push(value);
-          if (index === habits) known[key] = true;
-        }
-      }
-      at = 0;
-      if (index === days && line < lines.length) return "working";
-      index++;
-      seen = {};
+      scanned = true;
+      return "working";
     }
-    return "done";
+    if (index === recordGroups.length) return "done";
+    const group = recordGroups[index];
+    if (reader === undefined) {
+      const value = source["$" + group];
+      if (value === undefined) return "failed";
+      reader = backupArray(value);
+    }
+    const status = reader.step((value) => {
+      if (!validate(value, schemas[index])) return false;
+      const row = value as Row;
+      if (!validRow(row, index)) return false;
+      const key = "$" + rowId(row, group);
+      if (seen[key]) return false;
+      seen[key] = true;
+      const plainRow = plain(row, index);
+      if (visible(plainRow, index, known)) {
+        rowsOf(records, index).push(plainRow);
+        if (index === habits) known[key] = true;
+      }
+      return true;
+    });
+    if (status !== "done") return status;
+    index++;
+    seen = {};
+    reader = undefined;
+    return index === recordGroups.length ? "done" : "working";
   }
   return { step, records };
 }
@@ -287,25 +273,6 @@ function join(here: Row, there: Row, index: number): Row | undefined {
   return bothRows(here, there, index);
 }
 
-/** Deleting a habit turned what it had earned into coins. They go when it returns, as
-    its days count again. */
-function withoutCoins(rows: Row[], returned: HabitRecord[], now: number): Row[] {
-  const gone: Row[] = [];
-  for (let i = 0; i < rows.length; i++) {
-    const coin = rows[i] as WalletRecord;
-    if (
-      coin.kind === 2 &&
-      coin.deleted_at === 0 &&
-      returned.some((habit) => habit.deleted_at === coin.at && habit.name === coin.name)
-    ) {
-      const updated = Math.max(now, coin.updated_at + 1);
-      rows[i] = { ...coin, updated_at: updated, deleted_at: updated };
-      gone.push(rows[i]);
-    }
-  }
-  return gone;
-}
-
 /** Adds what the backup has and this profile hasn't. Newer entries here stay as they
     are. RESTORE brings back what was deleted here since, as a change of now. */
 export function startBackupMerge(
@@ -320,7 +287,7 @@ export function startBackupMerge(
     changed = emptyRecords(""),
     result: HabitsMerge = { records, changed, habits: 0, days: 0, deleted: 0 },
     gone: Record<string, boolean> = {},
-    returned: HabitRecord[] = [];
+    returned: Record<string, boolean> = {};
   const known: Record<string, boolean> = {},
     used: Record<string, boolean> = {};
   let usage = account || !before.habits.some(isStarter) ? changes : days;
@@ -352,11 +319,22 @@ export function startBackupMerge(
         const row = local[indexed],
           key = "$" + rowId(row, group);
         if (positions[key] === undefined) positions[key] = indexed;
-        rows.push(row);
+        // Restore coins in the same bounded pass that copies wallet rows.
+        // The key matches the original deletion event, including its name.
+        if (
+          index === wallet &&
+          row.kind === 2 &&
+          row.deleted_at === 0 &&
+          returned[JSON.stringify([row.at, row.name])]
+        ) {
+          const updated = Math.max(now, (row.updated_at as number) + 1),
+            coin = { ...row, updated_at: updated, deleted_at: updated };
+          rows.push(coin);
+          edits.push(coin);
+        } else {
+          rows.push(row);
+        }
         indexed++;
-      }
-      if (index === wallet && cursor === 0 && returned.length > 0) {
-        edits.push(...withoutCoins(rows, returned, now));
       }
       while (cursor < source.length) {
         if (left-- === 0) return "working";
@@ -414,7 +392,7 @@ export function startBackupMerge(
             delete row.times;
           }
           if (index === habits) {
-            returned.push(old as HabitRecord);
+            returned[JSON.stringify([old.deleted_at, old.name])] = true;
           }
         }
         if (index === habits) {

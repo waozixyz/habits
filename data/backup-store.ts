@@ -53,7 +53,8 @@ export function createBackupStore(
       encoded: string | undefined,
       merge: HabitsMerge | undefined,
       next: Document | undefined,
-      write: DocumentWrite | undefined;
+      write: DocumentWrite | undefined,
+      stopped = false;
 
     function clearAttempt() {
       before = joining = merge = next = write = encoded = undefined;
@@ -131,6 +132,7 @@ export function createBackupStore(
         return fail();
       }
       if (write.conflict()) {
+        if (stopped) return fail();
         // Something else was saved in between: look again and merge anew.
         clearAttempt();
         return "working";
@@ -143,6 +145,7 @@ export function createBackupStore(
       added,
       step,
       stop: () => {
+        stopped = true;
         if (state === "working" && write === undefined) {
           fail();
         }
