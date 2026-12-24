@@ -24,28 +24,31 @@ most 200 ms, `blankRows` 0.
 
 ## Latest Linux results (2026-12-24)
 
-These are Linux application timings with linked sources and the shared host,
-including temporary runtime allocation instrumentation. Phone frame timings
-are measured separately. The baseline at a590591 used the earlier timer for
-storage, so only model medians are directly comparable.
+Habits e189b3f used the locked packages without local links, the shared
+compiler and a clean ZX runtime. The numbers cover application logic on
+Linux. Android screen presentation is measured separately in Breeze.
+The earlier a590591 run used development links and an earlier storage timer,
+so the only baseline shown is its model update time.
 
-| Habits | Previous model median | Model median | Cross-cell median | Tap to receipt median | Blank rows |
+| Habits | Earlier model median | Model median | Cross-cell median | Tap to receipt median | Blank rows |
 | --- | --- | --- | --- | --- | --- |
-| 60 | 21–23 ms | 11–13 ms | 11–12 ms | 17–19 ms | 0 |
-| 200 | 93–102 ms | 47–49 ms | 48–73 ms | 65–66 ms | 0 |
+| 60 | 21–23 ms | 12–13 ms | 13–18 ms | 18–20 ms | 0 |
+| 200 | 93–102 ms | 51–55 ms | 50–78 ms | 72–74 ms | 0 |
 
 All six runs passed ordering and failed-save rollback. With 200 habits the
-first tap after idle preparation updated the model in 40–69 ms and settled in
-57–87 ms. The longest preparation slice took 22 ms. Without any preparation
-the first tap still took 476–491 ms to update the model and 493–508 ms to
-settle. At 60 habits those cold ranges were 146–177 ms and 151–183 ms.
+first tap after idle preparation updated the model in 45–71 ms and settled in
+61–89 ms. The longest preparation slice took 27 ms. Without any preparation
+the first tap still took 489–495 ms to update the model and 508–515 ms to
+settle. At 60 habits those cold ranges were 145–175 ms and 151–182 ms.
 
 ## Run on Linux
 
-From the Habits checkout run
+From the Habits checkout, use the SDK dependency cache prepared for private
+apps. For the locked measurement, check that no local links are active.
 
 ```sh
-sdk=../../ziran
+sdk=$(cd ../../ziran && pwd)
+XDG_CACHE_HOME="$sdk/build/test-cache" "$sdk/ziran" install
 nice -n 15 sh "$sdk/tools/native-env" "$sdk/tools/private-app" env XDG_CACHE_HOME="$sdk/build/test-cache" "$sdk/ziran" run benchmarks/tick-rows.ts
 ```
 
