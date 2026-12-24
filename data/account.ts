@@ -181,10 +181,11 @@ export function createAccountStore(
   // The server keeps only the newer row, so an upload can replace one from another
   // device that this one has not seen. Look first; the upload follows at once.
   let looked = 0;
-  function startSync(upload = true) {
+  function startSync(upload = true, limit?: number) {
     const started = createExchange(
         scoped,
-        upload && Math.abs(Date.now() - looked) < 10000
+        upload && Math.abs(Date.now() - looked) < 10000,
+        limit
       ),
       exchange = started.exchange;
     if (exchange === undefined) {

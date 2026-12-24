@@ -15,7 +15,8 @@ import { applyInbox } from "./apply";
 
 export function createExchange(
   storage: DocumentStorage,
-  upload = true
+  upload = true,
+  limit = uploadLimits.records
 ): {
   status: Status;
   exchange: Exchange | undefined;
@@ -32,7 +33,7 @@ export function createExchange(
       : selectUploads(
           outbox(before.document),
           copies(before.document),
-          uploadLimits.records,
+          Math.min(limit, uploadLimits.records),
           uploadLimits.bytes
         );
   if (staging === undefined || outgoing === undefined) {

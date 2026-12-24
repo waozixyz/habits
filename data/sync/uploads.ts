@@ -125,9 +125,8 @@ export function encodeUpload(
   return upload;
 }
 
-/** So much goes into one request: 16 records, as many as Entity seals for one, and no
-    more text than three of the largest ones have. */
-export const uploadLimits = { records: 16, bytes: 3 * largestDocument };
+/** Leave room for the encrypted envelope and metadata on every row. */
+export const uploadLimits = { records: 200, bytes: 3 * largestDocument };
 
 /** The next records of the queue, at most LIMIT and about BYTES of them. */
 export function selectUploads(
