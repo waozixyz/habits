@@ -3,6 +3,17 @@
 `tick-rows.ts` measures the check-in path on synthetic long histories through the
 production tap, merge, snapshot and storage code.
 
+## Large histories
+
+From 2,048 days, the first single-day change stores the existing rows once
+in a separate file in the same account. The main document commits edits,
+receipts and queued sync changes together. Up to 512 distinct edited days
+share a base. A subsequent edit starts a new generation. Reopening from a
+fresh storage handle verifies the digest and replays the edits. Bulk changes
+can replace the entire snapshot. Measure the initial conversion separately
+from later saves. Older builds cannot read a split local document. Exported
+backups still contain all records in the original portable format.
+
 ## What it measures
 
 - Six alternating runs of 60 and 200 habits over 730 days each, seeded once through

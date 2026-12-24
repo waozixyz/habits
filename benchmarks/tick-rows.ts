@@ -1,4 +1,4 @@
-import { print, parseJson } from 'ziran';
+import { print } from 'ziran';
 import type { ClickEvent } from 'ziran';
 import { monotonicMilliseconds, today } from 'ziran/time/time';
 import { documents } from 'ziran/storage/documents';
@@ -19,7 +19,7 @@ import type { Commit, Records } from '../data/records';
 import type { RecordReceipt, RecordStore } from '../data/contracts';
 import { emptyRecords } from '../data/wire';
 import { emptyDay, newHabit } from '../data/defaults';
-import { documentName } from '../data/document';
+import { documentName, load } from '../data/document';
 import { dayPress } from '../list/day-press';
 import { activeRowHeight, listScrolled, retainedRows } from '../list/window';
 import { complete } from '../habit/selectors';
@@ -138,14 +138,8 @@ function tickTap(id: string, date: number, decrement: boolean): TickResult {
 // Reads the durable document straight from storage, so a pending write shows
 // up as the provider's overlay and a finished write as the durable file.
 function storedRows(namespace: string): Records | undefined {
-  const contents = documents(namespace).read(documentName);
-  if (!contents.ok || contents.missing) return undefined;
-  const parsed = parseJson(contents.text);
-  if (!parsed.ok) return undefined;
-  const body = parsed.value as { records?: string };
-  if (typeof body.records !== 'string') return undefined;
-  const rows = parseJson(body.records);
-  return rows.ok ? (rows.value as Records) : undefined;
+  const durable = load(documents(namespace));
+  return durable.status === 'ok' ? durable.records : undefined;
 }
 
 function counterCount(rows: Records | undefined, id: string, date: number): number {

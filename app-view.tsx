@@ -25,6 +25,7 @@ import { languageCodes, languageDirections } from "ziran/i18n/languages";
 import { documents } from "ziran/storage/documents";
 import { localDate, now } from "ziran/time/time";
 import { model, writeStatus } from "./data/client";
+import { historyThreshold } from "./data/history";
 import { prepareHistory } from "./data/snapshot";
 import { initialize } from "./setup";
 import { ReorderPreview } from "./list/reorder-view";
@@ -162,6 +163,7 @@ export function App(props: { frame?: (time: number) => boolean; children?: unkno
           screen === "overview" &&
           writeStatus.value !== "pending" &&
           listAtRest(time) &&
+          model.value.days.length < historyThreshold &&
           prepareHistory(model.value.days)
         ) {
           return false;

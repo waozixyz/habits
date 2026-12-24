@@ -40,6 +40,7 @@ function submitPending(held: PendingCommit | undefined) {
 
 export function clearRecordStore(status: Status = "unavailable") {
   submitPending(pending);
+  pending?.receipt.handoff?.();
   pending = undefined;
   store = undefined;
   committed = undefined;
@@ -72,6 +73,7 @@ export function checkedStore(value: RecordStore): RecordStore {
 
 export function setRecordStore(value: RecordStore, after?: Committed): Status {
   submitPending(pending);
+  pending?.receipt.handoff?.();
   pending = undefined;
   store = value;
   committed = after;

@@ -1,3 +1,4 @@
+import { retireAfter } from "./history";
 import { randomId } from "ziran";
 import { copyObject } from "ziran/json/json";
 import type { DocumentStorage, DocumentWrite } from "ziran/storage/documents";
@@ -130,7 +131,7 @@ export function createBackupStore(
         return "working";
       }
       if (write === undefined) {
-        write = storage.writeIf(documentName, encoded, before.expected);
+        write = retireAfter(storage, storage.writeIf(documentName, encoded, before.expected), before.history);
       }
       if (write === undefined || write.failed()) {
         return fail();

@@ -1,3 +1,4 @@
+import { encodeHistory } from "./history";
 import { parseJson } from "ziran";
 import { isHex } from "ziran/bytes/hex";
 import { sha256 } from "ziran/crypto/sha256";
@@ -281,7 +282,9 @@ export function migrateAccount(
     }
     next.outbox = updated;
     next.habitSettingsQueued = true;
-    const write = scoped.writeIf(documentName, encodeDocument(next, before.records), before.expected);
+    const text = before.history ? encodeHistory({ document: next, records: before.records }, before.history)
+      : encodeDocument(next, before.records);
+    const write = scoped.writeIf(documentName, text, before.expected);
     if (write === undefined || write.failed()) {
       return "failed";
     }

@@ -18,6 +18,8 @@ export interface RecordReceipt {
   // Local overview taps can publish a validated preview before serializing
   // a large snapshot. The submitter captures the exact store and CAS version.
   submit?: () => RecordReceipt;
+  // Finish submitting a staged edit before this owner stops polling.
+  handoff?: () => void;
 }
 
 export interface RecordStore {

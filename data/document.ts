@@ -1,3 +1,4 @@
+import { restoreHistory, type History } from "./history";
 import { compactSnapshot } from "./compact";
 import { parseJson } from "ziran";
 import { isObject } from "ziran/json/json";
@@ -18,14 +19,15 @@ export interface Document {
 }
 
 export interface Prepared {
+  daySpan?: { start: number; end: number };
   document: Document;
   records: Records;
 }
 
-export interface Snapshot {
+export interface Snapshot extends Prepared {
+  history?: History;
+  storage?: DocumentStorage;
   status: Status;
-  records: Records;
-  document: Document;
   expected?: DocumentVersion;
 }
 
@@ -37,11 +39,14 @@ export function keep(
   text: string,
   valid: ((document: Document) => boolean) | undefined,
   records: Records,
-  document: Document
+  document: Document,
+  history?: History,
+  storage?: DocumentStorage
 ) {
   keptText = text;
   keptValid = valid;
-  kept = { status: "ok", records, document, expected: { text } };
+  kept = { status: "ok", records, document, expected: { text }, history, storage };
+  return kept;
 }
 
 // A sync exchange or a different account can replace the shared snapshot.
@@ -60,6 +65,7 @@ export function load(
     kept !== undefined &&
     contents.ok &&
     !contents.missing &&
+    (!kept.history || kept.storage === storage) &&
     keptValid === valid &&
     keptText === contents.text
   ) {
@@ -78,10 +84,18 @@ export function load(
   }
   const compact = compactSnapshot(contents.text);
   if (compact && (!valid || valid(compact.document))) {
-    keep(contents.text, valid, compact.records, compact.document);
-    return kept!;
+    const snapshot = keep(contents.text, valid, compact.records, compact.document);
+    snapshot.daySpan = compact.daySpan;
+    return snapshot;
   }
   const parsed = parseJson(contents.text);
+  if (parsed.ok && isObject(parsed.value) && parsed.value.version === 2) {
+    const restored = restoreHistory(storage, parsed.value);
+    if (restored && (!valid || valid(restored.document as Document))) {
+      return keep(contents.text, valid, restored.records, restored.document as Document, restored.history, storage);
+    }
+    return { status: "failed", records: emptyRecords(""), document: empty };
+  }
   if (
     !parsed.ok ||
     !isObject(parsed.value) ||

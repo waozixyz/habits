@@ -1,3 +1,4 @@
+import { retireAfter } from "./history";
 import { copyObject, isObject } from "ziran/json/json";
 import type { DocumentStorage, DocumentWrite } from "ziran/storage/documents";
 import { breezeImportRows } from "../imports/breeze-rows";
@@ -87,7 +88,8 @@ export function createLegacyImporter(storage: DocumentStorage, account: boolean)
         next.outbox = queued;
       }
     }
-    const write = storage.writeIf(documentName, encodeDocument(next, before.records), before.expected);
+    const write = retireAfter(storage,
+      storage.writeIf(documentName, encodeDocument(next, before.records), before.expected), before.history);
     if (write === undefined || write.failed()) {
       return { status: "failed", changed: false };
     }

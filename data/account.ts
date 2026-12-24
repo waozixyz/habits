@@ -1,3 +1,4 @@
+import { encodeHistory } from "./history";
 import { randomId } from "ziran";
 import { accountDocuments } from "ziran/storage/accounts";
 import type { AccountScope } from "ziran/storage/accounts";
@@ -160,12 +161,14 @@ export function createAccountStore(
     if (before.expected === undefined) {
       return "failed";
     }
-    const text = encodeDocument(next, before.records),
+    const text = before.history
+      ? encodeHistory({ document: next, records: before.records }, before.history)
+      : encodeDocument(next, before.records),
       write = scoped.writeIf(documentName, text, before.expected);
     if (write === undefined) {
       return "failed";
     }
-    keep(text, validAccountDocument, before.records, next);
+    keep(text, validAccountDocument, before.records, next, before.history, scoped);
     if (write.done()) {
       return "ok";
     }

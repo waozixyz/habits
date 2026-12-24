@@ -1,3 +1,4 @@
+import { encodeHistory, retireAfter } from "../history";
 import type { Document } from "../document";
 import { copyObject } from "ziran/json/json";
 import { createInbox } from "ziran/sync/inbox";
@@ -139,7 +140,8 @@ export function createExchange(
       return "ok";
     }
     const next = copyObject(current.document) as Document;
-    if (applied.records !== current.records) {
+    const history = applied.records.days === current.records.days ? current.history : undefined;
+    if (!history && applied.records !== current.records) {
       next.records = JSON.stringify(applied.records);
     }
     next.outbox = applied.outbox;
@@ -148,14 +150,16 @@ export function createExchange(
     if (current.expected === undefined) {
       return "failed";
     }
-    const text = encodeDocument(next, applied.records);
-    const write = storage.writeIf(documentName, text, current.expected);
+    const text = history ? encodeHistory({ document: next, records: applied.records }, history)
+      : encodeDocument(next, applied.records);
+    const write = retireAfter(storage, storage.writeIf(documentName, text, current.expected),
+      history ? undefined : current.history);
     if (write === undefined) {
       return "failed";
     }
     // load still checks the exact stored bytes before reusing this snapshot,
     // including when an asynchronous write conflicts or fails.
-    keep(text, validAccountDocument, applied.records, next);
+    keep(text, validAccountDocument, applied.records, next, history, storage);
     if (write.done()) {
       finished = true;
       return "ok";

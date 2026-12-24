@@ -4,6 +4,20 @@ import { dayEdit, mergeRecords, recordGroups } from "./merge";
 import type { DayRecord, Records } from "./records";
 
 let ordered: Records | undefined;
+let orderedDays: DayRecord[] | undefined;
+
+// A reopened account loses object identity. Verify its actual day order once
+// before using a binary insertion. Other groups still undergo normal sorting.
+function checkDayOrder(days: DayRecord[]) {
+  if (days === orderedDays) return;
+  let previous = "";
+  for (const row of days) {
+    const key = dayKey(row);
+    if (previous > key) return;
+    previous = key;
+  }
+  orderedDays = days;
+}
 
 function dayKey(row: DayRecord): string {
   let date = String(row.local_date);
@@ -36,8 +50,9 @@ export function mergeAccountRecords(
   revision: string,
   timestamp: number
 ): Records {
+  if (changes.days.length === 1) checkDayOrder(before.days);
   const at =
-    ordered !== undefined && before.days === ordered.days && changes.days.length === 1
+    before.days === orderedDays && changes.days.length === 1
       ? dayPosition(before.days, changes.days[0], before.days.length)
       : undefined;
   return orderRecords(mergeRecords(before, changes, revision, timestamp, at));
@@ -47,7 +62,7 @@ export function mergeAccountRecords(
 // the appended row can be out of order when the old snapshot was ordered.
 function orderDay(days: DayRecord[]): boolean {
   const change = dayEdit(days);
-  if (change === undefined || ordered === undefined || ordered.days !== change.before) {
+  if (change === undefined || orderedDays !== change.before) {
     return false;
   }
   if (change.previous === undefined) {
@@ -112,6 +127,7 @@ export function startOrdering(before: Records) {
       sorted = true;
     }
     ordered = records;
+    orderedDays = records.days;
     return true;
   }
   return { step, records };

@@ -1,0 +1,100 @@
+import { print } from "ziran";
+import { documents, type DocumentWrite } from "ziran/storage/documents";
+import { documentName, load } from "../data/document";
+import { emptyDay, newHabit } from "../data/defaults";
+import { historyLimit, historyPrefix } from "../data/history";
+import { createStore } from "../data/store";
+import { emptyRecords } from "../data/wire";
+import { dateAgo } from "../habit/date";
+
+const storage = documents("habits-split-test");
+const seed = emptyRecords("initial");
+seed.habits.push(newHabit("a", "Test", 0));
+for (let i = 0; i < 3000; i++) seed.days.push(emptyDay("a", dateAgo(20261223, i)));
+const initial = JSON.stringify({ version: 1, receipts: {}, records: JSON.stringify(seed) });
+function wait(write?: DocumentWrite) {
+  const until = Date.now() + 10000;
+  while (write && !write.done()) {
+    if (write.failed() || write.conflict() || Date.now() > until) throw "Write failed";
+  }
+}
+wait(storage.write(documentName, initial));
+const store = createStore(storage);
+let sequence = 0;
+function tick(date: number, count: number) {
+  const patch = emptyRecords("");
+  patch.days.push({ ...emptyDay("a", date), count, completed: count > 0 });
+  const receipt = store.commit({ id: String(++sequence), base: store.read().records.revision, records: patch });
+  if (receipt.status !== "ok") throw "Commit rejected";
+  wait(receipt.write);
+  const expected = store.read().records;
+  const file = storage.read(documentName).text;
+  const fresh = load(documents("habits-split-test"));
+  if (!fresh.history || file.length > 8000 || fresh.status !== "ok" ||
+      JSON.stringify(fresh.records) !== JSON.stringify(expected)) throw "History differs after restart";
+  return fresh.history;
+}
+const first = tick(20261224, 1);
+const second = tick(20261224, 0);
+const third = tick(20261221, 1);
+if (first.id !== third.id || second.positions.length !== 1 || third.positions.length !== 2) throw "Excessive work";
+const name = historyPrefix + third.id;
+const original = storage.read(name).text;
+wait(storage.write(name, original.slice(0, -1)));
+if (load(documents("habits-split-test")).status !== "failed") throw "Corrupt history accepted";
+wait(storage.write(name, original));
+print("PASS durable day insert, edit, undo, restart and corruption detection");
+
+// Kill before the main write is submitted. The only durable change so far
+// must be an unreachable generation. A second writer still sees all old rows.
+const race = documents("habits-checkpoint-race");
+wait(race.write(documentName, initial));
+const racing = createStore(race);
+const patch = emptyRecords("");
+patch.days.push({ ...emptyDay("a", 20261224), count: 1, completed: true });
+const losing = racing.commit({ base: racing.read().records.revision, id: "loser", records: patch });
+if (!losing.write || race.read(documentName).text !== initial) throw "Published before checkpoint";
+const winner = createStore(documents("habits-checkpoint-race"));
+const winning = winner.commit({ base: winner.read().records.revision, id: "winner", records: patch });
+wait(winning.write);
+const stop = Date.now() + 5000;
+while (!losing.write.conflict()) {
+  if (losing.write.done() || losing.write.failed() || Date.now() > stop) throw "Expected conflict";
+}
+const won = load(documents("habits-checkpoint-race"));
+if (won.records.revision !== winning.revision || won.document.receipts.loser ||
+    won.document.receipts.winner !== winning.revision) throw "Competing writer lost";
+
+const bulk = emptyRecords("");
+bulk.days.push(emptyDay("a", 20261224), emptyDay("a", 20261222));
+const rewrite = store.commit({ base: store.read().records.revision, id: "bulk", records: bulk });
+wait(rewrite.write);
+const rewritten = load(documents("habits-split-test"));
+if (rewritten.status !== "ok" || rewritten.history || rewritten.records.days.length !== 3001 ||
+    rewritten.records.revision !== rewrite.revision) throw "Full replacement lost history";
+const removedBy = Date.now() + 5000;
+while (!storage.read(name).missing) if (Date.now() > removedBy) throw "Obsolete history left behind";
+print("PASS interruption, competing writers, receipt preservation and checkpoint retirement");
+
+// Fill a generation without issuing hundreds of physical writes.
+const generations = documents("habits-history-limit");
+const head = JSON.parse(race.read(documentName).text);
+const oldName = historyPrefix + head.history.id;
+wait(generations.write(oldName, race.read(oldName).text));
+const changed = seed.days.slice(0, historyLimit).map(row => ({ ...row, count: 3 }));
+head.document.records = JSON.stringify({ ...seed, days: changed });
+head.history.positions = changed.map((row, at) => ({ at, inserted: false }));
+wait(generations.write(documentName, JSON.stringify(head)));
+const full = createStore(generations);
+const next = full.commit({ base: full.read().records.revision, id: "compact", records: patch });
+if (next.status !== "ok") throw "Failed to rotate history";
+wait(next.write);
+const restored = load(documents("habits-history-limit"));
+if (!restored.history || restored.history.id === head.history.id || restored.history.positions.length !== 1 ||
+    restored.records.days.length !== 3001 || restored.records.days[historyLimit - 1].count !== 3 ||
+    !restored.records.days[3000].completed) throw "Compaction lost changes";
+const rotated = JSON.parse(generations.read(documentName).text);
+rotated.history.positions[0].at = 3001;
+wait(generations.write(documentName, JSON.stringify(rotated)));
+if (load(documents("habits-history-limit")).status !== "failed") throw "Invalid edit position accepted";
+print("PASS rotation after 512 changed days and malformed position rejection");

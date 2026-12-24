@@ -29,5 +29,5 @@ export function compactSnapshot(text: string): Prepared | undefined {
   // A metadata-only change will materialize the full records string on demand.
   const document = shell.value as Document;
   document.records = undefined;
-  return { document, records: decoded.records };
+  return { document, records: decoded.records, daySpan: { start, end } };
 }

@@ -1,10 +1,11 @@
+import { encodeHistory, historyLimit, historyPrefix, planHistory, retireAfter, type History } from "./history";
 import { isObject } from "ziran/json/json";
 import { sha256 } from "ziran/crypto/sha256";
-import type { DocumentStorage } from "ziran/storage/documents";
+import type { DocumentStorage, DocumentWrite } from "ziran/storage/documents";
 import { documentName, keep, latestSnapshot, load, prepareDocument } from "./document";
 import type { Document, Prepared, Snapshot } from "./document";
 import { snapshotEncoder } from "./snapshot";
-import { mergeRecords } from "./merge";
+import { dayEdit, mergeRecords } from "./merge";
 import { encodeCommit, validate } from "./wire";
 import type { Records, Commit } from "./records";
 import type { Status } from "./endpoints";
@@ -99,7 +100,9 @@ export function createStore(
     if (before.expected === undefined) {
       return guess ? undefined : { status: "failed", revision: "" };
     }
-    if (previewDay && next.records.days.length >= 128 && change.records.days.length === 1) {
+    const small = before.history && before.history.positions.length < historyLimit &&
+      (before.expected.text?.length ?? 0) < 262144 && dayEdit(next.records.days)?.before === before.records.days;
+    if (previewDay && !small && next.records.days.length >= 128 && change.records.days.length === 1) {
       // Never defer reselecting an owner or merging against a moving model.
       // Only the expensive encoding and conditional submission remain.
       return {
@@ -112,8 +115,58 @@ export function createStore(
   }
   function submit(next: Prepared, revision: string, before: Snapshot): RecordReceipt {
     readVersion = undefined;
-    const text = encodeSnapshot(next, before),
-      write = storage.writeIf(documentName, text, before.expected!);
+    const plan = planHistory(before, next);
+    if (!plan) return publish(next, revision, before, encodeSnapshot(next, before));
+    const text = encodeHistory(next, plan.history);
+    if (plan.base === undefined) return publish(next, revision, before, text, plan.history);
+
+    // First write after a large v1 import or compaction. An interruption
+    // before the second write leaves the original document authoritative.
+    const name = historyPrefix + plan.history.id;
+    const stage = storage.writeIf(name, plan.base, { missing: true });
+    if (!stage) return { status: "failed", revision: "" };
+    let sent: RecordReceipt | undefined, abandoned = false, cleaned = false;
+    function advance(): RecordReceipt | undefined {
+      if (sent || abandoned) return sent;
+      if (stage!.done()) sent = publish(next, revision, before, text, plan!.history);
+      else if (stage!.failed() || stage!.conflict()) sent = { status: "failed", revision: "" };
+      return sent;
+    }
+    const write: DocumentWrite = {
+      done: () => {
+        const result = advance();
+        return result?.status === "ok" && (!result.write || result.write.done());
+      },
+      failed: () => {
+        const result = advance();
+        return result?.status === "failed" || result?.write?.failed() === true;
+      },
+      conflict: () => {
+        const result = advance();
+        const lost = result?.status === "conflict" || result?.write?.conflict() === true;
+        if (lost && !cleaned) {
+          cleaned = true;
+          storage.remove(name);
+        }
+        return lost;
+      }
+    };
+    return { status: "ok", revision, write, preview: next.records,
+      handoff: () => {
+        // No more polls on an owner change. If staging has not finished,
+        // submit a self-contained write to the captured scope instead.
+        if (advance() || abandoned) return;
+        abandoned = true;
+        publish(next, revision, before, encodeSnapshot(next, before));
+        storage.removeIf(name, { text: plan.base });
+      }
+    };
+  }
+  function publish(next: Prepared, revision: string, before: Snapshot, text: string,
+                   history?: History): RecordReceipt {
+    readVersion = undefined;
+    const retired = before.history?.id === history?.id ? undefined : before.history;
+    const write = retireAfter(storage, storage.writeIf(documentName, text, before.expected!), retired);
     if (write === undefined || write.failed()) {
       last = undefined;
       return { status: "failed", revision: "" };
@@ -123,13 +176,7 @@ export function createStore(
       return { status: "conflict", revision: "" };
     }
     if (valid === undefined || valid(next.document)) {
-      keep(text, valid, next.records, next.document);
-      last = {
-        status: "ok",
-        records: next.records,
-        document: next.document,
-        expected: { text }
-      };
+      last = keep(text, valid, next.records, next.document, history, storage);
     } else {
       last = undefined;
     }
