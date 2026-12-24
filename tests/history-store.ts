@@ -1,5 +1,6 @@
 import { print } from "ziran";
-import { documents, type DocumentWrite } from "ziran/storage/documents";
+import { documents, type DocumentStorage, type DocumentWrite } from "ziran/storage/documents";
+import { commit, model, setRecordStore, settleWrites, writeStatus } from "../data/client";
 import { documentName, load } from "../data/document";
 import { emptyDay, newHabit } from "../data/defaults";
 import { historyLimit, historyPrefix } from "../data/history";
@@ -98,3 +99,50 @@ rotated.history.positions[0].at = 3001;
 wait(generations.write(documentName, JSON.stringify(rotated)));
 if (load(documents("habits-history-limit")).status !== "failed") throw "Invalid edit position accepted";
 print("PASS rotation after 512 changed days and malformed position rejection");
+
+// Changing profiles stops polling. Hold the checkpoint receipt so the old
+// profile must receive one complete document, even without a subsequent frame.
+const old = documents("habits-history-handoff");
+const other = documents("habits-history-new-owner");
+wait(old.write(documentName, initial));
+let staged = 0;
+const delayed: DocumentStorage = {
+  ...old,
+  writeIf: (key, text, expected) => {
+    const write = old.writeIf(key, text, expected);
+    if (key === documentName || !write) return write;
+    staged++;
+    return { ...write, done: () => false };
+  }
+};
+setRecordStore(createStore(delayed));
+commit(patch, undefined, undefined, true);
+settleWrites(true);
+if (writeStatus.value !== "pending" || staged !== 1) throw "Checkpoint was not pending";
+setRecordStore(createStore(other));
+if (model.value.days.length || !other.read(documentName).missing) throw "Tap went to the new owner";
+const deadline = Date.now() + 5000;
+while (old.read(documentName).text === initial) if (Date.now() > deadline) throw "Lost edit at handoff";
+const previous = load(documents("habits-history-handoff"));
+if (previous.history || previous.records.days.length !== 3001 || !previous.records.days[3000].completed)
+  throw "Incomplete handoff";
+print("PASS staged check-in stays with the previous owner on a profile change");
+
+// A small edit also needs a frame to paint before storage can block the UI.
+const current = documents("habits-checkpoint-race");
+const committed = current.read(documentName).text;
+setRecordStore(createStore(current));
+const undo = emptyRecords("");
+undo.days.push(emptyDay("a", 20261224));
+commit(undo, undefined, undefined, true);
+if (model.value.days[3000].completed || settleWrites() || current.read(documentName).text !== committed)
+  throw "Preview did not precede the next write";
+const expires = Date.now() + 5000;
+while (writeStatus.value === "pending") {
+  settleWrites();
+  if (Date.now() > expires) throw "Timed out settling preview";
+}
+const durable = load(documents("habits-checkpoint-race"));
+if (!durable.history || durable.history.id !== won.history?.id || durable.records.days[3000].completed)
+  throw "Did not persist the preview against the original history";
+print("PASS repeat tap gets a preview frame before storage submission");

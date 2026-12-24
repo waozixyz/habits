@@ -1,11 +1,11 @@
-import { encodeHistory, historyLimit, historyPrefix, planHistory, retireAfter, type History } from "./history";
+import { encodeHistory, historyPrefix, planHistory, retireAfter, type History } from "./history";
 import { isObject } from "ziran/json/json";
 import { sha256 } from "ziran/crypto/sha256";
 import type { DocumentStorage, DocumentWrite } from "ziran/storage/documents";
 import { documentName, keep, latestSnapshot, load, prepareDocument } from "./document";
 import type { Document, Prepared, Snapshot } from "./document";
 import { snapshotEncoder } from "./snapshot";
-import { dayEdit, mergeRecords } from "./merge";
+import { mergeRecords } from "./merge";
 import { encodeCommit, validate } from "./wire";
 import type { Records, Commit } from "./records";
 import type { Status } from "./endpoints";
@@ -100,9 +100,7 @@ export function createStore(
     if (before.expected === undefined) {
       return guess ? undefined : { status: "failed", revision: "" };
     }
-    const small = before.history && before.history.positions.length < historyLimit &&
-      (before.expected.text?.length ?? 0) < 262144 && dayEdit(next.records.days)?.before === before.records.days;
-    if (previewDay && !small && next.records.days.length >= 128 && change.records.days.length === 1) {
+    if (previewDay && next.records.days.length >= 128 && change.records.days.length === 1) {
       // Never defer reselecting an owner or merging against a moving model.
       // Only the expensive encoding and conditional submission remain.
       return {
