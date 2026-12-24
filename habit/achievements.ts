@@ -5,6 +5,7 @@ import type {
   Records,
   Links
 } from "../data/records";
+import { dayEdit } from "../data/merge";
 import { scheduled } from "./schedules";
 import { sessionCounts } from "../links/counts";
 import { dayComplete } from "./completion";
@@ -49,96 +50,118 @@ function dayTarget(
   return target;
 }
 
-export function habitMetrics(records: Records, linked: Links): Record<string, number> {
-  const byHabit: Record<string, Record<string, DayRecord>> = {};
-  const changes: Record<string, ChangeRecord[]> = {};
-  const dates: Record<string, boolean> = {};
-  let created = 0,
-    completed = 0,
-    counters = 0,
-    best = 0,
-    spans = 0,
-    answers = 0;
-  for (const row of records.days) {
-    const key = "$" + row.habit_id;
-    if (!byHabit[key]) {
-      byHabit[key] = {};
-    }
-    byHabit[key][String(row.local_date)] = row;
-  }
-  for (const row of records.changes) {
-    if (row.kind !== 8 || row.deleted_at !== 0) {
-      continue;
-    }
-    const key = "$" + row.habit_id;
-    if (!changes[key]) {
-      changes[key] = [];
-    }
-    changes[key].push(row);
-  }
-  const live: Record<string, boolean> = {};
-  for (const habit of records.habits) {
+// An award poll runs on the UI thread. Keep only the totals needed to undo
+// one day's contribution, never another index of all the history rows.
+export function createHabitMetrics() {
+  let previous: Records | undefined, previousLinks: Links | undefined;
+  let dates: Record<string, number> = {}, matched: Record<string, number> = {};
+  let changes: Record<string, ChangeRecord[]> = {}, live: Record<string, HabitRecord> = {};
+  let created = 0, completed = 0, counters = 0, spans = 0, answers = 0, distinct = 0;
+
+  function account(habit: HabitRecord, date: string, row: DayRecord | undefined,
+                   sessions: number, delta: number) {
     const key = "$" + habit.id;
-    if (habit.deleted_at !== 0 || live[key]) {
-      continue;
-    }
-    live[key] = true;
-    if (!starterIds.includes(habit.id)) {
-      created++;
-    }
-    const saved: Record<string, DayRecord> = byHabit[key] ?? {};
-    const counts = sessionCounts(linked, habit);
-    const days = Object.keys(saved);
-    for (const date of Object.keys(counts)) {
-      if (!saved[date]) {
-        days.push(date);
+    const target = dayTarget(habit, row, changes[key] ?? []);
+    const floor = Math.max(row?.session_count ?? 0, sessions);
+    if (target === undefined || !dayComplete(
+      Math.max(row?.count ?? 0, floor), floor, row?.completed || floor > 0 ? 1 : 0, target
+    )) return;
+    completed += delta;
+    const before = dates[date] ?? 0;
+    dates[date] = before + delta;
+    if (!before) distinct++;
+    if (!dates[date]) distinct--;
+    if (target >= 0) counters += delta;
+    if (scheduled(habit, Number(date))) matched[key] += delta;
+  }
+
+  function rebuild(records: Records, linked: Links) {
+    dates = {};
+    matched = {};
+    changes = {};
+    live = {};
+    created = completed = counters = spans = answers = distinct = 0;
+    const byHabit: Record<string, Record<string, DayRecord>> = {};
+    for (const row of records.days) {
+      const key = "$" + row.habit_id;
+      if (!byHabit[key]) {
+        byHabit[key] = {};
       }
+      byHabit[key][String(row.local_date)] = row;
     }
-    let matched = 0;
-    for (const date of days) {
-      const row = saved[date];
-      const target = dayTarget(habit, row, changes[key] ?? []);
-      const floor = Math.max(row?.session_count ?? 0, counts[date] ?? 0);
-      if (
-        target === undefined ||
-        !dayComplete(
-          Math.max(row?.count ?? 0, floor),
-          floor,
-          row?.completed || floor > 0 ? 1 : 0,
-          target
-        )
-      ) {
+    for (const row of records.changes) {
+      if (row.kind !== 8 || row.deleted_at !== 0) {
         continue;
       }
-      completed++;
-      dates[date] = true;
-      if (target >= 0) {
-        counters++;
+      const key = "$" + row.habit_id;
+      if (!changes[key]) {
+        changes[key] = [];
       }
-      if (scheduled(habit, Number(date))) {
-        matched++;
+      changes[key].push(row);
+    }
+    for (const habit of records.habits) {
+      const key = "$" + habit.id;
+      if (habit.deleted_at !== 0 || live[key]) {
+        continue;
+      }
+      live[key] = habit;
+      if (!starterIds.includes(habit.id)) {
+        created++;
+      }
+      const saved: Record<string, DayRecord> = byHabit[key] ?? {};
+      const counts = sessionCounts(linked, habit);
+      const days = Object.keys(saved);
+      for (const date of Object.keys(counts)) {
+        if (!saved[date]) {
+          days.push(date);
+        }
+      }
+      matched[key] = 0;
+      for (const date of days) account(habit, date, saved[date], counts[date] ?? 0, 1);
+    }
+    for (const entry of records.entries) {
+      if (entry.deleted_at !== 0 || !live["$" + entry.habit_id]) {
+        continue;
+      }
+      if (entry.started_at > 0 && entry.ended_at > entry.started_at) {
+        spans++;
+      }
+      if (entry.answers.some((answer) => answer.value.trim() !== "")) {
+        answers++;
       }
     }
-    best = Math.max(best, matched);
   }
-  for (const entry of records.entries) {
-    if (entry.deleted_at !== 0 || !live["$" + entry.habit_id]) {
-      continue;
+
+  return (records: Records, linked: Links): Record<string, number> => {
+    const edit = dayEdit(records.days);
+    if (previous && previousLinks === linked && previous.habits === records.habits &&
+        previous.entries === records.entries && previous.changes === records.changes &&
+        (previous.days === records.days || edit?.before === previous.days)) {
+      if (edit && previous.days !== records.days) {
+        const habit = live["$" + edit.row.habit_id];
+        if (habit) {
+          const date = String(edit.row.local_date);
+          const sessions = sessionCounts(linked, habit)[date] ?? 0;
+          // A linked session may already have earned this date before the first manual tick.
+          if (edit.previous || sessions) account(habit, date, edit.previous, sessions, -1);
+          account(habit, date, edit.row, sessions, 1);
+        }
+      }
+    } else {
+      rebuild(records, linked);
     }
-    if (entry.started_at > 0 && entry.ended_at > entry.started_at) {
-      spans++;
-    }
-    if (entry.answers.some((answer) => answer.value.trim() !== "")) {
-      answers++;
-    }
-  }
-  return {
-    "habit.created.count": created,
-    "habit.completed.count": completed,
-    "habit.completed.days": Object.keys(dates).length,
-    "habit.scheduled.max_days": best,
-    "habit.counter.count": counters,
-    "habit.answer.count": answers,
-    "habit.span.count": spans
+    previous = records;
+    previousLinks = linked;
+    let best = 0;
+    for (const key of Object.keys(matched)) best = Math.max(best, matched[key]);
+    return {
+      "habit.created.count": created,
+      "habit.completed.count": completed,
+      "habit.completed.days": distinct,
+      "habit.scheduled.max_days": best,
+      "habit.counter.count": counters,
+      "habit.answer.count": answers,
+      "habit.span.count": spans
+    };
   };
 }

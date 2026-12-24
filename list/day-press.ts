@@ -171,7 +171,11 @@ export const dayPress = {
     }
     gesture.release(event);
   },
-  cancel: gesture.cancel,
+  cancel: () => {
+    gesture.cancel();
+    // A pan before the pressed state appears has nothing to repaint.
+    return false;
+  },
   click: (id: string, date: number, event: ClickEvent) => {
     if (event.detail !== 0) {
       return;
