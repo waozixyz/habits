@@ -7,7 +7,7 @@ import { dayEdit } from "../data/merge";
 import { ago, findHabit } from "../habit/selectors";
 import { onWindowState } from "ziran/react/window-state";
 import { monotonicMilliseconds } from "ziran/time/time";
-import { saveDayTaps, toggleDay, type DayTap } from "../habit/actions";
+import { plainDayTap, saveDayTaps, stepCount, toggleDay, type DayTap } from "../habit/actions";
 import { state } from "../state";
 import { hasDay, retainHabit } from "./window";
 
@@ -22,9 +22,9 @@ let screen = "",
   habitTab = "",
   monthOffset = 0;
 
-// Taps in the list while an earlier one is being saved, which takes a moment
-// with a long history. They are saved one after the other.
+// Day counters can drain without navigating. Overview taps may open an editor.
 interface Tap extends DayTap {
+  day: boolean;
   owner: number;
 }
 let waiting: Tap[] = [];
@@ -60,16 +60,32 @@ function valid(): boolean {
   );
 }
 
+function dayCounter(): boolean {
+  if (screen !== "day" || habitId !== openId || localDate !== activeDate) return false;
+  const habit = findHabit(habitId);
+  return !!habit && habit.counter_enabled && !habit.sync_activity && !habit.linked_targets?.length;
+}
+
+function canFinish(): boolean {
+  return (screen === "overview" || dayCounter()) ? sameView() : valid();
+}
+
 function apply(id: string, decrement: boolean) {
   if (id !== target) {
     return;
   }
   if (waiting.length && waiting[0].owner !== recordOwner.value) waiting = [];
-  if (waiting.length === 0 && valid()) {
+  if (dayCounter() && sameView() && readStatus.value === "ok") {
+    if (waiting.length === 0 && writable()) {
+      stepCount(habitId, localDate, decrement ? -1 : 1);
+    } else {
+      waiting.push({ owner, id: habitId, date: localDate, decrement, day: true });
+    }
+  } else if (waiting.length === 0 && valid()) {
     retainHabit(habitId);
     toggleDay(habitId, localDate, decrement);
   } else if (screen === "overview" && sameView() && readStatus.value === "ok") {
-    waiting.push({ owner, id: habitId, date: localDate, decrement });
+    waiting.push({ owner, id: habitId, date: localDate, decrement, day: false });
   }
 }
 
@@ -82,7 +98,30 @@ function flush(): boolean {
     waiting = [];
     return false;
   }
-  if (state.screen.value !== "overview" || state.dialog.value !== "" || !writable()) {
+  if (!writable()) return false;
+  const overview = state.screen.value === "overview" && state.dialog.value === "";
+  const first = waiting[0];
+  // Different days need distinct incremental writes. Combining them would
+  // turn a bounded history edit into a full document rewrite.
+  let end = 1;
+  if (first.day || (overview && waiting.length > 1 && plainDayTap(first))) {
+    while (end < waiting.length && waiting[end].id === first.id &&
+      waiting[end].date === first.date && waiting[end].day === first.day) end++;
+  }
+  if (first.day || end > 1) {
+    const taps = waiting.slice(0, end);
+    waiting = waiting.slice(end);
+    const last = taps[end - 1];
+    if (!last.day) {
+      retainHabit(last.id);
+      state.dayReturn.value = "overview";
+      state.openId.value = last.id;
+      state.activeDate.value = last.date;
+    }
+    saveDayTaps(taps, first.owner, overview);
+    return true;
+  }
+  if (!overview) {
     return false;
   }
   const tap = waiting[0];
@@ -142,12 +181,17 @@ export const dayPress = {
   active: gesture.active,
   flush,
   background,
+  decrement: () => {
+    remember(state.openId.value, state.activeDate.value);
+    if (dayCounter()) apply(target, true);
+    else stepCount(habitId, localDate, -1);
+  },
   start: (id: string, date: number, event: PointerEvent) => {
     if (event.button !== 0) {
       return;
     }
     const habit = findHabit(id);
-    if (!habit || (state.screen.value !== "overview" && !writable())) {
+    if (!habit || (state.screen.value !== "overview" && state.screen.value !== "day" && !writable())) {
       return;
     }
     remember(id, date);
@@ -167,7 +211,7 @@ export const dayPress = {
     return gesture.move(event);
   },
   release: (event: PointerEvent, offset?: number) => {
-    if (!(screen === "overview" ? sameView() : valid())) {
+    if (!canFinish()) {
       gesture.cancel();
     }
     const before = model.value;
@@ -200,7 +244,7 @@ export const dayPress = {
   },
   frame: (time: number): boolean => {
     // A check-in or sync can invalidate this tap without interrupting its pan.
-    if (!(screen === "overview" ? sameView() : valid())) {
+    if (!canFinish()) {
       gesture.cancel();
       return false;
     }

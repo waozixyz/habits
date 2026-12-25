@@ -2,7 +2,6 @@ import { viewport } from "ziran";
 import { state } from "../state";
 import { t } from "../locale";
 import { selected, findHabit, count, countFloor } from "../habit/selectors";
-import { stepCount } from "../habit/actions";
 import { dayPress } from "../list/day-press";
 import { EntryList } from "../day/entry-list";
 import { dateText } from "ziran/time/time";
@@ -37,9 +36,7 @@ export function Day() {
               count(state.openId.value, state.activeDate.value) <=
               countFloor(state.openId.value, state.activeDate.value)
             }
-            onClick={() => {
-              stepCount(state.openId.value, state.activeDate.value, -1);
-            }}
+            onClick={dayPress.decrement}
           >
             −
           </button>

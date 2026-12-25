@@ -85,16 +85,25 @@ export interface DayTap {
   id: string;
   date: number;
   decrement: boolean;
+  day?: boolean;
 }
 
-// Background saving must not open an editor, follow a link or change selection.
-export function saveDayTaps(taps: DayTap[], owner: number): boolean {
+// Only simple cells can be combined without losing a navigation or link action.
+export function plainDayTap(tap: DayTap): boolean {
+  const habit = findHabit(tap.id);
+  return !!habit && !habit.sync_activity && !habit.linked_targets?.length &&
+    (habit.counter_enabled || (!habit.span && !habit.questions.length &&
+      sessionCount(links.value, habit, tap.date) === 0));
+}
+
+// Saving a batch must not open an editor, follow a link or change selection.
+export function saveDayTaps(taps: DayTap[], owner: number, previewDay = false): boolean {
   const change = patch();
   for (const tap of taps) {
     const { id, date } = tap,
       habit = findHabit(id);
     if (
-      !habit ||
+      !habit || (tap.day && !habit.counter_enabled) ||
       hasUnresolvedTargets(habit, links.value.targets, () => countFloor(id, date)) ||
       links.value.targets.some(
         (target) => viewOf(target) === "open" && containsTarget(habit, target)
@@ -109,7 +118,7 @@ export function saveDayTaps(taps: DayTap[], owner: number): boolean {
     const step = habit.counter_enabled ? (tap.decrement ? -1 : 1) : undefined;
     if (editDay(row, habit, step, linked) && !prior) change.days.push(row);
   }
-  return change.days.length === 0 || commit(change, owner) || writeStatus.value === "pending";
+  return change.days.length === 0 || commit(change, owner, undefined, previewDay) || writeStatus.value === "pending";
 }
 
 export function secondaryPress(event: PointerEvent): boolean {

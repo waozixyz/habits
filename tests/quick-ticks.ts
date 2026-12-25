@@ -84,13 +84,13 @@ dayPress.click("b", date, click);
 dayPress.click("c", date, click);
 check(!dayPress.flush() && commits === 1, "later taps wait for it");
 settle();
-check(done() === "abc" && commits === 3, "all three are saved: " + done());
+check(done() === "abc" && commits === 3, "separate days saved individually: " + done());
 
 dayPress.click("a", date, click);
 dayPress.click("b", date, click);
 dayPress.click("b", date, click);
 settle();
-check(done() === "bc", "two taps on one day undo each other: " + done());
+check(done() === "bc" && commits === 5, "two taps on one day undo each other: " + done());
 
 dayPress.click("b", date, click);
 dayPress.click("c", date, click);
@@ -102,6 +102,30 @@ state.screen.value = "overview";
 settle();
 check(done() === "", "the waiting tap is saved back in the list");
 
+state.screen.value = "day";
+state.openId.value = "counter";
+state.activeDate.value = date;
+const first = commits;
+for (let i = 0; i < 10; i++) dayPress.click("counter", date, click);
+dayPress.decrement();
+check(commits === first + 1, "one day write in flight");
+settle();
+check(records.days.find((row) => row.habit_id === "counter")?.count === 9,
+  "day increments and decrement survive a delayed save");
+check(commits === first + 2, "one ordered batch for waiting day presses");
+for (let i = 0; i < 10; i++) dayPress.decrement();
+dayPress.click("counter", date, click);
+state.screen.value = "habit";
+state.openId.value = "b";
+settle();
+check(records.days.find((row) => row.habit_id === "counter")?.count === 1,
+  "apply the floor before the final increment");
+check(state.openId.value === "b", "settling day edits must not change selection");
+state.screen.value = "day";
+state.openId.value = "counter";
+dayPress.decrement();
+settle();
+state.screen.value = "overview";
 const start = commits;
 for (let i = 0; i < 10; i++) dayPress.click("counter", date, click);
 check(commits === start + 1, "nine taps queued");
