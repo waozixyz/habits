@@ -104,12 +104,13 @@ function prepareRows(count: number, settled: boolean, idle = false): boolean {
   const seen = visibleRows(count);
   const reserve = Math.ceil((listHeight || viewport().height) / activeRowHeight);
   const ahead = reserve + Math.ceil(reserve / 2);
-  // If the two endpoint windows overlap, keep their union after a scroll.
-  // Bound this on tall displays as well. Long lists still recycle their rows.
-  const capacity = reserve + 1 + 2 * ahead;
-  const compact = count <= Math.min(64, 6 * reserve);
-  if (compact && (idle || (band.value.first === 0 && band.value.end === count))) {
-    return setBand(0, count);
+  // Spend idle time on a wider window, shifting any space beyond an
+  // endpoint to the opposite side. Keep ordinary refills small during motion.
+  const capacity = Math.max(reserve + 1 + 2 * ahead, Math.min(64, 6 * reserve));
+  if (idle) {
+    const extra = Math.floor((capacity - (seen.end - seen.first)) / 2);
+    const start = Math.max(0, Math.min(seen.first - extra, count - capacity));
+    return setBand(start, Math.min(count, start + capacity));
   }
   const first = Math.max(0, seen.first - reserve);
   const end = Math.min(count, seen.end + reserve);
