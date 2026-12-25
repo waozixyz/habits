@@ -3,12 +3,13 @@ import { pressGesture } from "ziran/ui/press";
 import { scrollBy } from "ziran/scroll/index";
 import { model, readStatus, recordOwner, settleWrites, writeStatus } from "../data/client";
 import type { Records } from "../data/records";
-import { findHabit } from "../habit/selectors";
+import { dayEdit } from "../data/merge";
+import { ago, findHabit } from "../habit/selectors";
 import { onWindowState } from "ziran/react/window-state";
 import { monotonicMilliseconds } from "ziran/time/time";
 import { saveDayTaps, toggleDay, type DayTap } from "../habit/actions";
 import { state } from "../state";
-import { retainHabit } from "./window";
+import { hasDay, retainHabit } from "./window";
 
 let owner = -1,
   records: Records | undefined;
@@ -165,11 +166,25 @@ export const dayPress = {
     }
     return gesture.move(event);
   },
-  release: (event: PointerEvent) => {
+  release: (event: PointerEvent, offset?: number) => {
     if (!(screen === "overview" ? sameView() : valid())) {
       gesture.cancel();
     }
+    const before = model.value;
+    const previous = writeStatus.value;
     gesture.release(event);
+    // Only a single visible day can be updated locally. Navigation, an
+    // unscheduled day disappearing, and errors need normal reconciliation.
+    if (offset === undefined || screen !== "overview" || !sameView() ||
+        previous !== "ok" || before === model.value || ago(offset) !== localDate ||
+        readStatus.value !== "ok" || model.value.habits !== before.habits) return;
+    const edit = dayEdit(model.value.days);
+    const habit = findHabit(habitId);
+    if (!edit || edit.before !== before.days || edit.row.habit_id !== habitId ||
+        edit.row.local_date !== localDate || !habit || !hasDay(habit, offset)) return;
+    const refreshBindings = [`habit-day-${habitId}-${offset}`, "open-shop"];
+    if (offset === 0) refreshBindings.push("habit-totals");
+    return { refreshBindings };
   },
   cancel: () => {
     gesture.cancel();

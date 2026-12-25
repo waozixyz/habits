@@ -15,6 +15,7 @@ export const recordOwner = signal(0),
 interface PendingCommit {
   receipt: RecordReceipt;
   previewFrame: boolean;
+  previewDay: boolean;
   preview?: Records;
   before: Records;
   change: Commit;
@@ -24,6 +25,13 @@ interface PendingCommit {
 }
 
 let pending: PendingCommit | undefined;
+
+// Only a published day preview can settle without changing visible data.
+export function pendingDayPreview(): Records | undefined {
+  return pending?.previewDay && pending.preview === model.value &&
+    pending.owner === recordOwner.value && pending.onDurable === undefined
+    ? pending.preview : undefined;
+}
 
 export function newId(prefix: string): string {
   return `${prefix}-${randomId()}`;
@@ -205,6 +213,7 @@ export function commit(
   if (result.write !== undefined || result.submit !== undefined) {
     pending = {
       receipt: result,
+      previewDay,
       previewFrame: result.submit !== undefined,
       preview: result.preview,
       before,

@@ -70,8 +70,8 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
           if (!visible) {
             return <div key={`day-${offset}`} className="day-column" width={table.dayWidth} />;
           }
-          const checked = complete(habit.id, date);
-          const color = checked ? habitColor(habit) : "";
+          // Keep these expressions live when the mounted cell is refreshed alone.
+          const checked = () => complete(habit.id, date);
           return (
             <button
               id={`habit-day-${habit.id}-${offset}`}
@@ -80,14 +80,14 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
               width={table.dayWidth}
               height={dayTargetSize}
               aria-label={`${habit.name}, ${dayLabel(offset)}, ${date}`}
-              aria-pressed={checked}
+              aria-pressed={checked()}
               onKeyDown={(event) => rowTab(props.habit(), offset, event)}
               onPointerDown={(event) =>
                 dayPress.start(props.habit().id, ago(offset), event)
               }
               pointerYields={true}
               onPointerMove={dayPress.move}
-              onPointerUp={dayPress.release}
+              onPointerUp={(event) => dayPress.release(event, offset)}
               onPointerCancel={dayPress.cancel}
               onClick={(event) =>
                 dayPress.click(props.habit().id, ago(offset), event)
@@ -110,14 +110,15 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
               <div
                 className="day-dot"
                 aria-hidden={true}
-                bg={color}
-                border={checked ? `1px solid ${color}` : ""}
-                color={checked ? ink(habit) : ""}
+                bg={checked() ? habitColor(habit) : ""}
+                border={checked() ? `1px solid ${habitColor(habit)}` : ""}
+                color={checked() ? ink(habit) : ""}
               >
                 {habit.counter_enabled ? (
                   <p>{count(habit.id, date) || ""}</p>
-                ) : checked ? (
+                ) : (
                   <img
+                    style={checked() ? "" : "display:none"}
                     src={checkmark.image}
                     srcX={checkmark.x}
                     srcY={checkmark.y}
@@ -128,7 +129,7 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
                     imageColor={ink(habit)}
                     alt={checkmark.name}
                   />
-                ) : null}
+                )}
               </div>
             </button>
           );

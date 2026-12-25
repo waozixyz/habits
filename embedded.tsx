@@ -9,7 +9,7 @@ import { connectServices as services } from "./host/services";
 import type { HabitsHost as Host, ProfileHost } from "./host/contracts";
 import { handle } from "./host/protocol";
 import type { Request, Response } from "ziran/app/protocol";
-import { model, readStatus, recordOwner, writeStatus } from "./data/client";
+import { model, pendingDayPreview, readStatus, recordOwner, writeStatus } from "./data/client";
 import { createHabitMetrics } from "./habit/achievements";
 import { links as linkedDays, linkWriteStatus } from "./links/client";
 import { connectInstalledServices } from "./host/installed-client";
@@ -295,9 +295,17 @@ function createTabSession(
         records = writeStatus.value,
         links = linkWriteStatus.value;
       if (changed || records === "pending" || links === "pending") {
+        const preview = pendingDayPreview();
+        const previousLinks = linkedDays.value;
+        const owner = recordOwner.value;
         refresh();
         // The list may be hidden, so its own frame can't do this.
         const ticked = dayPress.flush();
+        if (!changed && !ticked && preview !== undefined && preview === model.value &&
+            owner === recordOwner.value && state.screen.value === "overview" &&
+            state.dialog.value === "" && previousLinks === linkedDays.value &&
+            links === linkWriteStatus.value && readStatus.value === "ok" &&
+            writeStatus.value === "ok") return false;
         return (
           changed ||
           ticked ||

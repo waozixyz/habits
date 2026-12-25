@@ -27,6 +27,7 @@
 .habits-overview {
   display: flex;
   flex-direction: column;
+  flex-basis: 0px;
   flex-grow: 1;
   min-height: 0;
 }
@@ -38,6 +39,7 @@
 /* The list clips itself. Round corners that clip it here would move with its rows and
  * cut off those that a scrolling finger brings in. */
 .habits-overview > .habit-table {
+  flex-basis: 0px;
   flex-grow: 1;
   min-height: 0;
   overflow: visible;
@@ -55,6 +57,7 @@
 }
 
 .habit-list-scroll {
+  flex-basis: 0px;
   flex-grow: 1;
   min-height: 0;
   overflow-x: hidden;

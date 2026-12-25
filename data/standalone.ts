@@ -25,6 +25,7 @@ import {
   refreshRecords,
   readStatus,
   writeStatus,
+  pendingDayPreview,
   settleWrites,
   commit
 } from "./client";
@@ -291,7 +292,13 @@ export function startStandalone() {
       // Guest writes settle on the same frame even without an account sync
       // service: the durable receipt and refreshed snapshot must surface.
       const write = writeStatus.value;
+      const preview = pendingDayPreview();
       const settled = settleWrites();
+      if (settled && preview !== undefined && preview === model.value &&
+          readStatus.value === "ok" && writeStatus.value === "ok" &&
+          state.screen.value === "overview" && state.dialog.value === "") {
+        return accountChanged || selectionChanged || languageChanged;
+      }
       return (
         accountChanged ||
         selectionChanged ||

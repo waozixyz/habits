@@ -40,7 +40,7 @@ export function Summary() {
       <div className="summary-actions">
         <div className="summary-status">
           <AddMenu />
-          <div className="summary-progress">
+          <div id="habit-totals" className="summary-progress">
             <p id="habit-progress" className="summary-count">
               {progressLabel()}
             </p>

@@ -1,6 +1,6 @@
 import { print, type ClickEvent } from "ziran";
 import { documents, type DocumentStorage, type DocumentWrite } from "ziran/storage/documents";
-import { model, setRecordStore, settleWrites, writeStatus } from "../data/client";
+import { model, pendingDayPreview, setRecordStore, settleWrites, writeStatus } from "../data/client";
 import { emptyDay, newHabit } from "../data/defaults";
 import { documentName } from "../data/document";
 import { prepareHistory } from "../data/snapshot";
@@ -60,8 +60,11 @@ for (const text of ["abc", "},{", "inner[]", "padded", "\\\"界🌎"]) {
     const previous = submissions, notices = delivered;
     tap(index);
     check(model.value.days[index].completed && writeStatus.value === "pending", "missing preview");
+    const preview = pendingDayPreview();
+    check(preview === model.value, "day preview must be the visible model");
     check(!settleWrites() && submissions === previous && delivered === notices, "premature save");
     dayPress.background();
+    check(pendingDayPreview() === undefined && preview === model.value, "unchanged receipt replaced preview");
     check(writeStatus.value === "ok" && submissions === previous + 1 && delivered === notices + 1,
           "expected one durable check-in");
     check(JSON.stringify(saved()) === JSON.stringify(model.value), "corrupt page or stale history");
@@ -88,6 +91,7 @@ reject = true;
 tap(3);
 dayPress.background();
 refreshNotifications();
+check(pendingDayPreview() === undefined, "failed preview remained active");
 check(!model.value.days[3].completed && writeStatus.value === "failed" &&
       (notification.value as string) === "results_write_failed", "failed submission did not roll back");
 print("PASS first check-in, page boundaries, escaped data, account switch, conflict and rollback");
