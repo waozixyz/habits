@@ -81,7 +81,7 @@ interface ListBox {
 let listTop = 0;
 let listHeight = 0;
 let moved = false;
-let refillAtRest = false;
+let refillAfter = -1;
 let restsAt = -1;
 
 function visibleRows(count: number): RowBand {
@@ -100,17 +100,16 @@ function setBand(first: number, end: number): boolean {
 
 // The renderer may travel a screen between callbacks, in either direction.
 // Refill half a screen at a time so a small movement doesn't rebuild the list.
-function prepareRows(count: number, settled: boolean): boolean {
+function prepareRows(count: number, settled: boolean, idle = false): boolean {
   const seen = visibleRows(count);
   const reserve = Math.ceil((listHeight || viewport().height) / activeRowHeight);
   const ahead = reserve + Math.ceil(reserve / 2);
-  // Only spend the full middle-of-list budget after movement settles. A
-  // newly opened list keeps its smaller working set for the first check-in.
+  // If the two endpoint windows overlap, keep their union after a scroll.
+  // Bound this on tall displays as well. Long lists still recycle their rows.
   const capacity = reserve + 1 + 2 * ahead;
-  if (settled && refillAtRest) {
-    refillAtRest = false;
-    if (seen.first === 0) return setBand(0, Math.min(count, capacity));
-    if (seen.end === count) return setBand(Math.max(0, count - capacity), count);
+  const compact = count <= Math.min(64, 6 * reserve);
+  if (compact && (idle || (band.value.first === 0 && band.value.end === count))) {
+    return setBand(0, count);
   }
   const first = Math.max(0, seen.first - reserve);
   const end = Math.min(count, seen.end + reserve);
@@ -135,7 +134,6 @@ export function listScrolled(event: ScrollEvent): boolean {
   listTop = Math.max(0, list.scrollTop);
   listHeight = list.clientHeight;
   moved = true;
-  refillAtRest = true;
   return prepareRows(activeHabits().length, false);
 }
 
@@ -145,6 +143,11 @@ export function listAtRest(time: number): boolean {
 
 // Builds rows ahead while nobody touches the list.
 export function buildRowsAhead(time: number, busy: boolean): boolean {
+  // Leave the edge animation alone. Only a real scroll schedules extra rows,
+  // so opening the tab and checking off a day keep their small working set.
+  if (moved || (busy && refillAfter >= 0)) {
+    refillAfter = time + 750;
+  }
   if (moved || busy) {
     moved = false;
     restsAt = time + restTime;
@@ -159,7 +162,9 @@ export function buildRowsAhead(time: number, busy: boolean): boolean {
   }
   listTop = Math.max(0, list.scrollY);
   listHeight = list.height;
-  return prepareRows(activeHabits().length, true);
+  const idle = refillAfter >= 0 && time >= refillAfter;
+  if (idle) refillAfter = -1;
+  return prepareRows(activeHabits().length, true, idle);
 }
 
 export function inactiveHabits(): HabitRecord[] {
