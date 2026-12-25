@@ -100,7 +100,7 @@ function setBand(first: number, end: number): boolean {
 
 // The renderer may travel a screen between callbacks, in either direction.
 // Refill half a screen at a time so a small movement doesn't rebuild the list.
-function prepareRows(count: number, settled: boolean, idle = false): boolean {
+function prepareRows(count: number, settled: boolean, idle = false, travel = 0): boolean {
   const seen = visibleRows(count);
   const reserve = Math.ceil((listHeight || viewport().height) / activeRowHeight);
   const ahead = reserve + Math.ceil(reserve / 2);
@@ -112,8 +112,13 @@ function prepareRows(count: number, settled: boolean, idle = false): boolean {
     const start = Math.max(0, Math.min(seen.first - extra, count - capacity));
     return setBand(start, Math.min(count, start + capacity));
   }
-  const first = Math.max(0, seen.first - reserve);
-  const end = Math.min(count, seen.end + reserve);
+  // Begin the next refill while the previous picture still has room to glide.
+  // Keep a full screen for reversals. At an edge keep the three-screen window
+  // intact for the first screen of travel, including a change of direction.
+  const forward = travel >= activeRowHeight && seen.first > reserve;
+  const backward = travel <= -activeRowHeight && seen.end + reserve < count;
+  const first = Math.max(0, seen.first - (backward ? ahead : reserve));
+  const end = Math.min(count, seen.end + (forward ? ahead : reserve));
   if (
     band.value.first <= first &&
     band.value.end >= end &&
@@ -124,18 +129,21 @@ function prepareRows(count: number, settled: boolean, idle = false): boolean {
   // At an endpoint the clipped side needs no reserve. Keep enough of that
   // space on the other side to reverse a full screen before the next refill.
   const edgeRows = settled ? 0 : 3 * reserve;
-  const start = Math.max(0, Math.min(seen.first - ahead, count - edgeRows));
-  const stop = Math.min(count, Math.max(seen.end + ahead, edgeRows));
+  const before = forward ? reserve + 1 : backward ? 2 * ahead - reserve - 1 : ahead;
+  const after = 2 * ahead - before;
+  const start = Math.max(0, Math.min(seen.first - before, count - edgeRows));
+  const stop = Math.min(count, Math.max(seen.end + after, edgeRows));
   return setBand(start, stop);
 }
 
 // The list is about to show another place. Returns whether it needs new rows first.
 export function listScrolled(event: ScrollEvent): boolean {
   const list = event.currentTarget;
+  const previous = listTop;
   listTop = Math.max(0, list.scrollTop);
   listHeight = list.clientHeight;
   moved = true;
-  return prepareRows(activeHabits().length, false);
+  return prepareRows(activeHabits().length, false, false, listTop - previous);
 }
 
 export function listAtRest(time: number): boolean {

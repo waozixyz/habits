@@ -80,6 +80,19 @@ for (const count of [60, 200]) {
   }
 }
 
+// A large jump should spend more of the same row budget in the direction
+// of travel. A one-pixel correction must not immediately refill again.
+fill(200);
+scrollTo(200, 0);
+scrollTo(200, 6000);
+let ready = retainedRows(false, "");
+check(ready[0] <= 90 && ready[ready.length - 1] >= 128, "forward reserve");
+check(ready.length === 40 && !scrollTo(200, 5999), "forward refill budget");
+scrollTo(200, 3000);
+ready = retainedRows(false, "");
+check(ready[0] <= 31 && ready[ready.length - 1] >= 69, "backward reserve");
+check(ready.length === 40 && !scrollTo(200, 3001), "backward refill budget");
+
 // Within the rows that are there, the window only moves its picture.
 fill(200);
 scrollTo(200, 3000);
