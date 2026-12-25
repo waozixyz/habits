@@ -112,7 +112,12 @@ function prepareRows(count: number): boolean {
   ) {
     return false;
   }
-  return setBand(Math.max(0, seen.first - ahead), Math.min(count, seen.end + ahead));
+  // At an endpoint the clipped side needs no reserve. Keep enough of that
+  // space on the other side to reverse a full screen before the next refill.
+  const edgeRows = 3 * reserve;
+  const start = Math.max(0, Math.min(seen.first - ahead, count - edgeRows));
+  const stop = Math.min(count, Math.max(seen.end + ahead, edgeRows));
+  return setBand(start, stop);
 }
 
 // The list is about to show another place. Returns whether it needs new rows first.

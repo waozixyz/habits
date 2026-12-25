@@ -64,6 +64,22 @@ for (const top of [0, 589, 2304, 1686, 7120, 6991, 11400, 3001, 0]) {
   check(ready.length < 70, `too many rows prepared at ${top}`);
 }
 
+// Returning to an edge must keep enough rows to reverse a full screen
+// without a synchronous refill partway through the next gesture.
+for (const count of [60, 200]) {
+  fill(count);
+  const bottom = count * activeRowHeight - height;
+  for (const edge of [0, bottom]) {
+    scrollTo(count, bottom / 2);
+    scrollTo(count, edge);
+    for (let delta = 0; delta <= height; delta += 30) {
+      check(!scrollTo(count, edge === 0 ? delta : edge - delta),
+        `refill after reversing at ${edge} by ${delta}`);
+    }
+    check(retainedRows(false, "").length <= 41, "edge exceeds the middle row budget");
+  }
+}
+
 // Within the rows that are there, the window only moves its picture.
 fill(200);
 scrollTo(200, 3000);

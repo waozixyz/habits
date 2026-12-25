@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- Fast swipes keep a screen of habits ready in both directions, including after a reversal.
+- Reversing a swipe at either end of the list keeps the next screen of habits ready.
 
 - Rapid check-ins save together, and day counters keep taps made while a save is in progress.
 
