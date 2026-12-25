@@ -81,6 +81,7 @@ interface ListBox {
 let listTop = 0;
 let listHeight = 0;
 let moved = false;
+let refillAtRest = false;
 let restsAt = -1;
 
 function visibleRows(count: number): RowBand {
@@ -99,22 +100,30 @@ function setBand(first: number, end: number): boolean {
 
 // The renderer may travel a screen between callbacks, in either direction.
 // Refill half a screen at a time so a small movement doesn't rebuild the list.
-function prepareRows(count: number): boolean {
+function prepareRows(count: number, settled: boolean): boolean {
   const seen = visibleRows(count);
   const reserve = Math.ceil((listHeight || viewport().height) / activeRowHeight);
   const ahead = reserve + Math.ceil(reserve / 2);
+  // Only spend the full middle-of-list budget after movement settles. A
+  // newly opened list keeps its smaller working set for the first check-in.
+  const capacity = reserve + 1 + 2 * ahead;
+  if (settled && refillAtRest) {
+    refillAtRest = false;
+    if (seen.first === 0) return setBand(0, Math.min(count, capacity));
+    if (seen.end === count) return setBand(Math.max(0, count - capacity), count);
+  }
   const first = Math.max(0, seen.first - reserve);
   const end = Math.min(count, seen.end + reserve);
   if (
     band.value.first <= first &&
     band.value.end >= end &&
-    band.value.end - band.value.first <= reserve + 1 + 2 * ahead
+    band.value.end - band.value.first <= capacity
   ) {
     return false;
   }
   // At an endpoint the clipped side needs no reserve. Keep enough of that
   // space on the other side to reverse a full screen before the next refill.
-  const edgeRows = 3 * reserve;
+  const edgeRows = settled ? 0 : 3 * reserve;
   const start = Math.max(0, Math.min(seen.first - ahead, count - edgeRows));
   const stop = Math.min(count, Math.max(seen.end + ahead, edgeRows));
   return setBand(start, stop);
@@ -126,7 +135,8 @@ export function listScrolled(event: ScrollEvent): boolean {
   listTop = Math.max(0, list.scrollTop);
   listHeight = list.clientHeight;
   moved = true;
-  return prepareRows(activeHabits().length);
+  refillAtRest = true;
+  return prepareRows(activeHabits().length, false);
 }
 
 export function listAtRest(time: number): boolean {
@@ -149,7 +159,7 @@ export function buildRowsAhead(time: number, busy: boolean): boolean {
   }
   listTop = Math.max(0, list.scrollY);
   listHeight = list.height;
-  return prepareRows(activeHabits().length);
+  return prepareRows(activeHabits().length, true);
 }
 
 export function inactiveHabits(): HabitRecord[] {
