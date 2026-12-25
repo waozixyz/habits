@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- Reversing a swipe at either end of the list keeps the next screen of habits ready.
+- Scrolling deep into Habits skips offscreen rows at the top and keeps nearby rows ready for reversals.
 
 - Rapid check-ins save together, and day counters keep taps made while a save is in progress.
 

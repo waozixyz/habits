@@ -74,9 +74,9 @@ function verify(): boolean {
     check(!scrollBy(10, "missing-list"), "missing scroll target is rejected");
     check(!scrollBy(1.5, "habit-drop-list"), "fractional scroll is rejected");
     const previousTop = bounds("habit-active-rows")!.y;
-    check(scrollBy(600, "habit-drop-list"), "targeted list scroll accepted");
+    check(scrollBy(6000, "habit-drop-list"), "targeted list scroll accepted");
     check(
-      bounds("habit-active-rows")!.y === previousTop - 600,
+      bounds("habit-active-rows")!.y === previousTop - 6000,
       "next render receives the pending scroll position immediately"
     );
     check(
@@ -95,7 +95,8 @@ function verify(): boolean {
       "visible row window follows the list offset"
     );
     check(
-      bounds("habit-row-fixture-999") === undefined,
+      bounds("habit-row-fixture-0") === undefined &&
+        bounds("habit-row-fixture-999") === undefined,
       "scroll keeps distant rows unbuilt"
     );
     check(

@@ -121,25 +121,17 @@ function renderActiveHabit(index: number) {
   );
 }
 
-// The list asks for the place of the element with its id whenever it is drawn. The
-// window can move a finished picture only while nobody asks for a place inside it, so
-// the list gets an id here that no element has. list/window.ts chooses the rows.
+// Scroll callbacks own this window. A second viewport measurement would
+// invalidate the moving picture and also mount the first screen on every refill.
 const activeList = {
-  id: "",
+  id: "habit-rows",
   count: () => activeHabits().length,
   rowHeight: activeRowHeight,
   rowKey: (index: number) => activeHabits()[index].id,
-  retain: () => retainedRows(false, drag.active.value),
+  mountedRows: () => retainedRows(false, drag.active.value),
   rowMemo: activeRowMemo,
   render: renderActiveHabit
 };
-
-function activeRows(): Element {
-  activeList.id = "";
-  const list = VirtualList(activeList);
-  activeList.id = "habit-rows-unmeasured";
-  return list;
-}
 
 const inactiveRowMemo = { item: (index: number) => inactiveHabits()[index] };
 
@@ -205,7 +197,7 @@ function tableContent() {
         onScroll={listScrolled}
       >
         <div id="habit-active-rows">
-          {activeRows()}
+          {VirtualList(activeList)}
         </div>
         {firstDownload()}
         <p className="empty-habits" when={activeHabits().length === 0 && !syncState.value.pending && syncStatus.value !== "failed"}>

@@ -200,8 +200,10 @@ export function retainedRows(paused: boolean, dragging: string): number[] {
   let end = 0;
   if (!paused) {
     const built = band.value.end > 0 ? band.value : visibleRows(all.length);
-    first = Math.min(built.first, all.length);
+    // When removals clamp the scroll offset, shift the prepared window back
+    // with it before the next scroll callback. Never leave an empty tail.
     end = Math.min(built.end, all.length);
+    first = Math.max(0, end - (built.end - built.first));
   }
   if (focused === "" && dragging === "" && first === end) {
     previousRows = undefined;
