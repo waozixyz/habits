@@ -50,6 +50,20 @@ for (const count of [5, 60, 200]) {
   }
 }
 
+// A released swipe can travel another screen before the next scroll event.
+// Catch it, reverse it and jump across a window in either direction.
+fill(200);
+for (const top of [0, 589, 2304, 1686, 7120, 6991, 11400, 3001, 0]) {
+  scrollTo(200, top);
+  const ready = retainedRows(false, "");
+  const first = Math.max(0, Math.floor((top - height) / activeRowHeight));
+  const end = Math.min(200, Math.ceil((top + 2 * height) / activeRowHeight));
+  for (let i = first; i < end; i++) {
+    check(ready.indexOf(i) >= 0, `fling at ${top} would expose row ${i}`);
+  }
+  check(ready.length < 70, `too many rows prepared at ${top}`);
+}
+
 // Within the rows that are there, the window only moves its picture.
 fill(200);
 scrollTo(200, 3000);

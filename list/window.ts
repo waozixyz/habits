@@ -64,13 +64,6 @@ export const activeRowHeight = 60;
 // The rows that are built. Each picture of a moving list is the last one, moved, as
 // long as they cover it. So nothing here may measure the list while it is drawn.
 const band = signal<RowBand>({ first: 0, end: 0 });
-// So many rows are ready on both sides. More of them make every tick slower.
-const spareRows = 14;
-// So many new rows fit between two pictures of a moving list.
-const rowsAtOnce = 5;
-// Refill only near an edge. Rebuilding after *every* short swipe invalidated
-// the settled list several times even with a full viewport still in reserve.
-const fewRows = 3;
 const restTime = 150;
 
 interface RowBand {
@@ -87,7 +80,6 @@ interface ListBox {
 
 let listTop = 0;
 let listHeight = 0;
-let warmedRows: HabitRecord[] | undefined;
 let moved = false;
 let restsAt = -1;
 
@@ -105,33 +97,31 @@ function setBand(first: number, end: number): boolean {
   return true;
 }
 
+// The renderer may travel a screen between callbacks, in either direction.
+// Refill half a screen at a time so a small movement doesn't rebuild the list.
+function prepareRows(count: number): boolean {
+  const seen = visibleRows(count);
+  const reserve = Math.ceil((listHeight || viewport().height) / activeRowHeight);
+  const ahead = reserve + Math.ceil(reserve / 2);
+  const first = Math.max(0, seen.first - reserve);
+  const end = Math.min(count, seen.end + reserve);
+  if (
+    band.value.first <= first &&
+    band.value.end >= end &&
+    band.value.end - band.value.first <= reserve + 1 + 2 * ahead
+  ) {
+    return false;
+  }
+  return setBand(Math.max(0, seen.first - ahead), Math.min(count, seen.end + ahead));
+}
+
 // The list is about to show another place. Returns whether it needs new rows first.
 export function listScrolled(event: ScrollEvent): boolean {
   const list = event.currentTarget;
-  const down = list.scrollTop >= listTop;
   listTop = Math.max(0, list.scrollTop);
   listHeight = list.clientHeight;
   moved = true;
-  const count = activeHabits().length;
-  const seen = visibleRows(count);
-  let first = Math.min(band.value.first, count);
-  let end = Math.min(band.value.end, count);
-  if (seen.end <= first || seen.first >= end) {
-    // Jumped to a place without any rows.
-    first = seen.first;
-    end = seen.end;
-  }
-  if (down && end < count && end - seen.end < fewRows) {
-    end = Math.min(count, end + rowsAtOnce);
-  } else if (!down && first > 0 && seen.first - first < fewRows) {
-    first = Math.max(0, first - rowsAtOnce);
-  }
-  first = Math.min(first, seen.first);
-  end = Math.max(end, seen.end);
-  return setBand(
-    first < seen.first - 2 * spareRows ? seen.first - spareRows : first,
-    end > seen.end + 2 * spareRows ? seen.end + spareRows : end
-  );
+  return prepareRows(activeHabits().length);
 }
 
 export function listAtRest(time: number): boolean {
@@ -154,15 +144,7 @@ export function buildRowsAhead(time: number, busy: boolean): boolean {
   }
   listTop = Math.max(0, list.scrollY);
   listHeight = list.height;
-  const all = activeHabits();
-  const seen = visibleRows(all.length);
-  // Seed a new list once. A pan already ensures coverage in listScrolled.
-  // Refilling a stationary list after each swipe invalidates the GPU scene.
-  if (warmedRows === all && band.value.first <= seen.first && band.value.end >= seen.end) {
-    return false;
-  }
-  warmedRows = all;
-  return setBand(Math.max(0, seen.first - spareRows), Math.min(all.length, seen.end + spareRows));
+  return prepareRows(activeHabits().length);
 }
 
 export function inactiveHabits(): HabitRecord[] {

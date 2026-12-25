@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Fast swipes keep a screen of habits ready in both directions, including after a reversal.
+
 - Rapid check-ins save together, and day counters keep taps made while a save is in progress.
 
 - Open Habits faster and prepare years of history in the background so the first check-in saves sooner.
