@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- Scrolling deep into Habits skips offscreen rows at the top and keeps nearby rows ready for reversals.
+- Fast scrolling reuses prepared rows longer, and check-ins do less work per day cell.
 
 - Rapid check-ins save together, and day counters keep taps made while a save is in progress.
 

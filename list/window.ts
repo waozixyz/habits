@@ -99,7 +99,7 @@ function setBand(first: number, end: number): boolean {
 }
 
 // The renderer may travel a screen between callbacks, in either direction.
-// Refill half a screen at a time so a small movement doesn't rebuild the list.
+// Refill only when the next screen in either direction would expose a gap.
 function prepareRows(count: number, settled: boolean, idle = false, travel = 0): boolean {
   const seen = visibleRows(count);
   const reserve = Math.ceil((listHeight || viewport().height) / activeRowHeight);
@@ -117,8 +117,10 @@ function prepareRows(count: number, settled: boolean, idle = false, travel = 0):
   // intact for the first screen of travel, including a change of direction.
   const forward = travel >= activeRowHeight && seen.first > reserve;
   const backward = travel <= -activeRowHeight && seen.end + reserve < count;
-  const first = Math.max(0, seen.first - (backward ? ahead : reserve));
-  const end = Math.min(count, seen.end + (forward ? ahead : reserve));
+  // Travel determines where to put spare rows, never how many existing
+  // rows are usable. A speed change alone must not invalidate the window.
+  const first = Math.max(0, seen.first - reserve);
+  const end = Math.min(count, seen.end + reserve);
   if (
     band.value.first <= first &&
     band.value.end >= end &&

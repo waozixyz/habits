@@ -35,106 +35,107 @@ export function HabitRow(props: { habit: () => HabitRecord }) {
   const offsets = [0, 1, 2, 3, 4, 5, 6];
   const iconOnly = layout().nameWidth <= 112;
   return (
-    <div>
-      <div id={`habit-table-row-${props.habit().id}`} className="habit-table-row">
-        <button
-          id={`habit-name-${props.habit().id}`}
-          className={
-            iconOnly ? "habit-name mui-text habit-name-icon" : "habit-name mui-text"
-          }
-          width={layout().nameWidth}
-          aria-label={props.habit().name}
-          title={props.habit().name}
-          aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
-          onPointerDown={(event) => beginReorder(props.habit().id, event)}
-          pointerYields={drag.yields}
-          onPointerMove={drag.move}
-          onPointerUp={drag.release}
-          onPointerCancel={drag.cancel}
-          onKeyDown={(event) =>
-            reorderKey(props.habit().id, event) || rowTab(props.habit(), -1, event)
-          }
-          onClick={(event) => drag.click(props.habit().id, event)}
-        >
-          <HabitBadge habit={props.habit} size={34} />
-          <p when={!iconOnly}>{props.habit().name}</p>
-        </button>
-        {offsets.map((offset) => {
-          const table = layout();
-          if (offset >= table.days) {
-            return null;
-          }
-          const habit = props.habit();
-          const date = ago(offset);
-          const visible = hasDay(habit, offset);
-          if (!visible) {
-            return <div key={`day-${offset}`} className="day-column" width={table.dayWidth} />;
-          }
-          // Keep these expressions live when the mounted cell is refreshed alone.
-          const checked = () => complete(habit.id, date);
-          return (
-            <button
-              id={`habit-day-${habit.id}-${offset}`}
-              className="day-target"
-              key={`day-${offset}`}
-              width={table.dayWidth}
-              height={dayTargetSize}
-              aria-label={`${habit.name}, ${dayLabel(offset)}, ${date}`}
-              aria-pressed={checked()}
-              onKeyDown={(event) => rowTab(props.habit(), offset, event)}
-              onPointerDown={(event) =>
-                dayPress.start(props.habit().id, ago(offset), event)
-              }
-              pointerYields={true}
-              onPointerMove={dayPress.move}
-              onPointerUp={(event) => dayPress.release(event, offset)}
-              onPointerCancel={dayPress.cancel}
-              onClick={(event) =>
-                dayPress.click(props.habit().id, ago(offset), event)
-              }
-              onContextMenu={(event) => {
-                if (
-                  props.habit().counter_enabled &&
-                  (dayPress.active.value !== "" || event.pointerType === "touch")
-                ) {
-                  return true;
-                }
-                if (!props.habit().counter_enabled || !secondaryPress(event)) {
-                  return false;
-                }
-                retainHabit(props.habit().id);
-                toggleDay(props.habit().id, ago(offset), true);
+    <div
+      id={`habit-row-${props.habit().id}`}
+      className={`habit-item habit-table-row ${drag.moving.value && drag.active.value === props.habit().id ? "habit-reordering" : ""}`}
+    >
+      <button
+        id={`habit-name-${props.habit().id}`}
+        className={
+          iconOnly ? "habit-name mui-text habit-name-icon" : "habit-name mui-text"
+        }
+        width={layout().nameWidth}
+        aria-label={props.habit().name}
+        title={props.habit().name}
+        aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
+        onPointerDown={(event) => beginReorder(props.habit().id, event)}
+        pointerYields={drag.yields}
+        onPointerMove={drag.move}
+        onPointerUp={drag.release}
+        onPointerCancel={drag.cancel}
+        onKeyDown={(event) =>
+          reorderKey(props.habit().id, event) || rowTab(props.habit(), -1, event)
+        }
+        onClick={(event) => drag.click(props.habit().id, event)}
+      >
+        <HabitBadge habit={props.habit} size={34} />
+        <p when={!iconOnly}>{props.habit().name}</p>
+      </button>
+      {offsets.map((offset) => {
+        const table = layout();
+        if (offset >= table.days) {
+          return null;
+        }
+        const habit = props.habit();
+        const date = ago(offset);
+        const visible = hasDay(habit, offset);
+        if (!visible) {
+          return <div key={`day-${offset}`} className="day-column" width={table.dayWidth} />;
+        }
+        // Keep these expressions live when the mounted cell is refreshed alone.
+        const checked = () => complete(habit.id, date);
+        return (
+          <button
+            id={`habit-day-${habit.id}-${offset}`}
+            className="day-target"
+            key={`day-${offset}`}
+            width={table.dayWidth}
+            height={dayTargetSize}
+            aria-label={`${habit.name}, ${dayLabel(offset)}, ${date}`}
+            aria-pressed={checked()}
+            onKeyDown={(event) => rowTab(props.habit(), offset, event)}
+            onPointerDown={(event) =>
+              dayPress.start(props.habit().id, ago(offset), event)
+            }
+            pointerYields={true}
+            onPointerMove={dayPress.move}
+            onPointerUp={(event) => dayPress.release(event, offset)}
+            onPointerCancel={dayPress.cancel}
+            onClick={(event) =>
+              dayPress.click(props.habit().id, ago(offset), event)
+            }
+            onContextMenu={(event) => {
+              if (
+                props.habit().counter_enabled &&
+                (dayPress.active.value !== "" || event.pointerType === "touch")
+              ) {
                 return true;
-              }}
+              }
+              if (!props.habit().counter_enabled || !secondaryPress(event)) {
+                return false;
+              }
+              retainHabit(props.habit().id);
+              toggleDay(props.habit().id, ago(offset), true);
+              return true;
+            }}
+          >
+            <div
+              className="day-dot"
+              aria-hidden={true}
+              bg={checked() ? habitColor(habit) : ""}
+              border={checked() ? `1px solid ${habitColor(habit)}` : ""}
+              color={checked() ? ink(habit) : ""}
             >
-              <div
-                className="day-dot"
-                aria-hidden={true}
-                bg={checked() ? habitColor(habit) : ""}
-                border={checked() ? `1px solid ${habitColor(habit)}` : ""}
-                color={checked() ? ink(habit) : ""}
-              >
-                {habit.counter_enabled ? (
-                  <p>{count(habit.id, date) || ""}</p>
-                ) : (
-                  <img
-                    style={checked() ? "" : "display:none"}
-                    src={checkmark.image}
-                    srcX={checkmark.x}
-                    srcY={checkmark.y}
-                    srcWidth={checkmark.width}
-                    srcHeight={checkmark.height}
-                    width={18}
-                    height={18}
-                    imageColor={ink(habit)}
-                    alt={checkmark.name}
-                  />
-                )}
-              </div>
-            </button>
-          );
-        })}
-      </div>
+              {habit.counter_enabled ? (
+                <p>{count(habit.id, date) || ""}</p>
+              ) : (
+                <img
+                  style={checked() ? "" : "display:none"}
+                  src={checkmark.image}
+                  srcX={checkmark.x}
+                  srcY={checkmark.y}
+                  srcWidth={checkmark.width}
+                  srcHeight={checkmark.height}
+                  width={18}
+                  height={18}
+                  imageColor={ink(habit)}
+                  alt={checkmark.name}
+                />
+              )}
+            </div>
+          </button>
+        );
+      })}
     </div>
   );
 }

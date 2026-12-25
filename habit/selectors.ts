@@ -100,7 +100,17 @@ export function day(id: string, date: number): DayRecord {
   return findDay(id, date) ?? emptyDay(id, date);
 }
 
+// A cell reads the same view for accessibility, fill, border and glyph.
+// Share the last lookup without holding on to an old history per mounted cell.
+let lastView: DayView | undefined;
+let lastId = "";
+let lastDate = 0;
+
 function viewOf(id: string, date: number): DayView {
+  if (lastView !== undefined && id === lastId && date === lastDate &&
+      viewRecords === model.value && viewLinks === links.value) {
+    return lastView;
+  }
   const views = viewsOf(id),
     key = String(date);
   let view = views[key];
@@ -113,6 +123,9 @@ function viewOf(id: string, date: number): DayView {
     );
     views[key] = view;
   }
+  lastId = id;
+  lastDate = date;
+  lastView = view;
   return view;
 }
 

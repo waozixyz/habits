@@ -88,10 +88,13 @@ scrollTo(200, 6000);
 let ready = retainedRows(false, "");
 check(ready[0] <= 90 && ready[ready.length - 1] >= 128, "forward reserve");
 check(ready.length === 40 && !scrollTo(200, 5999), "forward refill budget");
+check(!scrollTo(200, 6480), "forward fling rebuilt with a full screen still mounted");
 scrollTo(200, 3000);
 ready = retainedRows(false, "");
 check(ready[0] <= 31 && ready[ready.length - 1] >= 69, "backward reserve");
 check(ready.length === 40 && !scrollTo(200, 3001), "backward refill budget");
+
+check(!scrollTo(200, 2520), "reverse fling rebuilt with a full screen still mounted");
 
 // Within the rows that are there, the window only moves its picture.
 fill(200);

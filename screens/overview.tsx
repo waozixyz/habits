@@ -111,14 +111,10 @@ const activeRowMemo = {
 };
 
 function renderActiveHabit(index: number) {
-  return (
-    <div
-      id={`habit-row-${activeHabits()[index].id}`}
-      className={`habit-item ${drag.moving.value && drag.active.value === activeHabits()[index].id ? "habit-reordering" : ""}`}
-    >
-      <HabitRow habit={() => activeHabits()[index]} />
-    </div>
-  );
+  // The memo invalidates on identity or index changes. Handlers can keep the
+  // row identity without resolving the entire active list on every binding.
+  const habit = activeHabits()[index];
+  return <HabitRow habit={() => habit} />;
 }
 
 // Scroll callbacks own this window. A second viewport measurement would
