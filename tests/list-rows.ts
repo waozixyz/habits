@@ -5,7 +5,7 @@ import { mergeRecords } from "../data/merge";
 import { ago, complete, count } from "../habit/selectors";
 import { emptyDay, newHabit } from "../data/defaults";
 import { emptyRecords } from "../data/wire";
-import { activeRowHeight, hasDay, listScrolled, retainedRows } from "../list/window";
+import { activeRowHeight, hasDay, listScrolled, prepareRows, retainedRows } from "../list/window";
 
 function check(ok: boolean, message: string) {
   if (!ok) throw message;
@@ -106,6 +106,19 @@ for (let i = 0; i < 20; i++) {
 check(drawn <= 4, `a list that hardly moves is drawn ${drawn} times`);
 check(retainedRows(false, "").length < 70, "a long list isn't built as a whole");
 print("PASS no visible row is missing while the list moves");
+
+// A short scroll must not move the prepared window when its idle timer fires.
+scrollTo(200, 6000);
+check(prepareRows(200, true, true), "initial idle expansion");
+const warm = retainedRows(false, "");
+for (const top of [6060, 5980, 6300, 5700]) {
+  check(!scrollTo(200, top), "short scroll crossed a warm window");
+  check(!prepareRows(200, true, true), `idle recentered at ${top}`);
+  check(retainedRows(false, "") === warm, "idle replaced prepared rows");
+}
+check(!scrollTo(200, 6360), "motion reserve depleted too early");
+check(prepareRows(200, true, true), "idle did not restore the second screen");
+check(!prepareRows(200, true, true), "idle repeated a refill");
 
 // An unscheduled counter is visible even below its completion threshold.
 const counter = {

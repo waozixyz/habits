@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- Fast scrolling reuses prepared rows longer, and check-ins do less work per day cell.
+- Short swipes keep prepared rows in place after scrolling stops, and check-ins do less work per day cell.
 
 - Rapid check-ins save together, and day counters keep taps made while a save is in progress.
 

@@ -100,7 +100,7 @@ function setBand(first: number, end: number): boolean {
 
 // The renderer may travel a screen between callbacks, in either direction.
 // Refill only when the next screen in either direction would expose a gap.
-function prepareRows(count: number, settled: boolean, idle = false, travel = 0): boolean {
+export function prepareRows(count: number, settled: boolean, idle = false, travel = 0): boolean {
   const seen = visibleRows(count);
   const reserve = Math.ceil((listHeight || viewport().height) / activeRowHeight);
   const ahead = reserve + Math.ceil(reserve / 2);
@@ -109,6 +109,18 @@ function prepareRows(count: number, settled: boolean, idle = false, travel = 0):
   const capacity = Math.max(reserve + 1 + 2 * ahead, Math.min(64, 6 * reserve));
   if (idle) {
     const extra = Math.floor((capacity - (seen.end - seen.first)) / 2);
+    // Keep a warm window through small corrections. Recenter only when
+    // a side has less than two screens left, or the viewport changed size.
+    const margin = Math.min(extra, 2 * reserve);
+    const ready = band.value;
+    if (
+      ready.end <= count &&
+      ready.end - ready.first === Math.min(count, capacity) &&
+      ready.first <= Math.max(0, seen.first - margin) &&
+      ready.end >= Math.min(count, seen.end + margin)
+    ) {
+      return false;
+    }
     const start = Math.max(0, Math.min(seen.first - extra, count - capacity));
     return setBand(start, Math.min(count, start + capacity));
   }
