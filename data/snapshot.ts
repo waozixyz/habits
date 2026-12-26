@@ -142,17 +142,21 @@ function updatePages(days: DayRecord[], before?: Snapshot) {
 export function snapshotEncoder() {
   const fields: Record<string, Fragment> = {},
     values: Record<string, unknown> = {};
-  return (next: Prepared, before?: Snapshot): string => {
+  return (next: Prepared, before?: Snapshot, delta?: DayRecord[]): string => {
     const records = next.records,
       document = next.document;
-    if (records.days.length < pageSize) {
+    if (!delta && records.days.length < pageSize) {
       prepareHistory(records.days);
       document.records = JSON.stringify(records);
       return JSON.stringify(document);
     }
-    pages = updatePages(records.days, before);
-    covered = records.days.length;
-    previous = records.days;
+    // A split history writes only the changed days. Reuse the same immutable
+    // fields without replacing the full pages needed by a later handoff.
+    if (!delta) {
+      pages = updatePages(records.days, before);
+      covered = records.days.length;
+      previous = records.days;
+    }
     // Preserve the key for the loop below, but release the old, stale body.
     document.records = undefined;
     const quoted: string[] = ['"{'];
@@ -170,6 +174,10 @@ export function snapshotEncoder() {
         quoted.push(",");
       }
       if (key === "days") {
+        if (delta) {
+          add(fragment('"days":' + JSON.stringify(delta)));
+          continue;
+        }
         add(fragment('"days":['));
         for (let j = 0; j < pages.length; j++) {
           if (j > 0) {

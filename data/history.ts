@@ -94,8 +94,13 @@ export function restoreHistory(storage: DocumentStorage, value: Record<string, u
   return { document, records: decoded.records, history: h as unknown as History };
 }
 
-export function encodeHistory(next: Prepared, history: History) {
+export function encodeHistory(next: Prepared, history: History,
+  encode?: (next: Prepared, before?: Snapshot, delta?: DayRecord[]) => string) {
   const days = history.positions.map(pos => next.records.days[pos.at]);
+  if (encode) {
+    return '{"version":2,"history":' + JSON.stringify(history) +
+      ',"document":' + encode(next, undefined, days) + '}';
+  }
   const records = JSON.stringify({ ...next.records, days });
   next.document.records = undefined;
   return JSON.stringify({ version: 2, history, document: { ...next.document, records } });

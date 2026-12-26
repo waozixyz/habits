@@ -3,7 +3,8 @@ import { documents, type DocumentStorage, type DocumentWrite } from "ziran/stora
 import { commit, model, setRecordStore, settleWrites, writeStatus } from "../data/client";
 import { documentName, load } from "../data/document";
 import { emptyDay, newHabit } from "../data/defaults";
-import { historyLimit, historyPrefix } from "../data/history";
+import { snapshotEncoder } from "../data/snapshot";
+import { encodeHistory, historyLimit, historyPrefix } from "../data/history";
 import { createStore } from "../data/store";
 import { emptyRecords } from "../data/wire";
 import { dateAgo } from "../habit/date";
@@ -12,6 +13,16 @@ const storage = documents("habits-split-test");
 const seed = emptyRecords("initial");
 seed.habits.push(newHabit("a", "Test", 0));
 for (let i = 0; i < 3000; i++) seed.days.push(emptyDay("a", dateAgo(20261223, i)));
+// Require identical wire bytes on repeated saves and after replacing a field.
+const encode = snapshotEncoder();
+const tea = [newHabit("a", 'Tea "杯"\n', 0)];
+for (const habits of [tea, tea, [newHabit("a", "Other \\ name", 0)]]) {
+  const records = { ...seed, habits };
+  const history = { id: "a", digest: "b", count: 3000, positions: [{ at: 1, inserted: false }] };
+  const document = { version: 1, receipts: {}, extra: "杯" };
+  const expected = encodeHistory({ records, document: { ...document } }, history);
+  if (encodeHistory({ records, document }, history, encode) !== expected) throw "Cached history differs";
+}
 const initial = JSON.stringify({ version: 1, receipts: {}, records: JSON.stringify(seed) });
 function wait(write?: DocumentWrite) {
   const until = Date.now() + 10000;

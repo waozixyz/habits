@@ -119,7 +119,7 @@ export function createStore(
     readVersion = undefined;
     const plan = planHistory(before, next);
     if (!plan) return publish(next, revision, before, encodeSnapshot(next, before));
-    const text = encodeHistory(next, plan.history);
+    const text = encodeHistory(next, plan.history, encodeSnapshot);
     if (before.checkpoint && before.checkpoint.id === plan.history.id) {
       // The header through the digest contains ASCII metadata only. The
       // worker fills the digest after streaming, even if the tap arrived
