@@ -38,7 +38,9 @@ if (compactSnapshot(" " + initial, warm)) throw "Noncanonical shell accepted";
 function wait(write?: DocumentWrite) {
   const until = Date.now() + 10000;
   while (write && !write.done()) {
-    if (write.failed() || write.conflict() || Date.now() > until) throw "Write failed";
+    if (write.failed()) throw "History write failed";
+    if (write.conflict()) throw "Unexpected history write conflict";
+    if (Date.now() > until) throw "History write still pending after 10 seconds";
   }
 }
 wait(storage.write(documentName, initial));
