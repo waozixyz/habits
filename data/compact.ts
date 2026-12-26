@@ -46,7 +46,7 @@ export function compactSnapshot(text: string, encode?: SnapshotEncoder): Prepare
   const parsed = escapedDays(text.slice(start, end));
   if (!parsed) return undefined;
   const days = parsed.rows;
-  rememberRuns(days, parsed.starts);
+  rememberRuns(days, parsed.starts, parsed);
   decoded.records.days = days;
   // As with a paged write, retain the exact original bytes in expected.text.
   // A metadata-only change will materialize the full records string on demand.

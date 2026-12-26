@@ -5,7 +5,7 @@ import type {
   Records,
   Links
 } from "../data/records";
-import { dayRuns } from "../data/day-runs";
+import { dayRuns, type DayRuns } from "../data/day-runs";
 import type { DayDelta } from "../data/merge";
 import { awardDays, dayEdit, daySequence } from "../data/merge";
 import { dayOrdinal, weekday } from "ziran/time/calendar";
@@ -90,6 +90,34 @@ export function createHabitMetrics() {
     account(habit, date, row, sessions, 1);
   }
 
+  function weeklyTotals(index: DayRuns, linked: Links) {
+    const { weeks, totals } = index;
+    if (!weeks || !totals || linked.days.length) return false;
+    // The global date counts are exact only if every saved range contributes
+    // once, with no deleted owners, duplicate dates or historical targets.
+    for (const run of index.ordered) {
+      const key = "$" + index.days[run.start].habit_id;
+      const habit = live[key];
+      if (!habit || index.byHabit[key].length !== 1 || habit.counter_enabled ||
+          habit.schedules.length || changes[key]) return false;
+    }
+    for (let i = 0; i < index.ordered.length; i++) {
+      const key = "$" + index.days[index.ordered[i].start].habit_id;
+      const mask = fromWeekdays(live[key].weekdays).weekdays;
+      let hits = 0;
+      for (let j = 0; j < 7; j++) {
+        if (mask & (1 << j)) hits += weeks[i * 7 + j];
+      }
+      matched[key] = hits;
+    }
+    for (let i = 0; i < totals.length; i += 2) {
+      dates[String(totals[i])] = totals[i + 1];
+      completed += totals[i + 1];
+      distinct++;
+    }
+    return true;
+  }
+
   function rebuild(records: Records, linked: Links) {
     dates = {};
     matched = {};
@@ -120,6 +148,11 @@ export function createHabitMetrics() {
       if (!starterIds.includes(habit.id)) {
         created++;
       }
+      matched[key] = 0;
+    }
+    const summarized = index && weeklyTotals(index, linked);
+    for (const key of summarized ? [] : Object.keys(live)) {
+      const habit = live[key];
       const runs = index?.byHabit[key];
       const counts = sessionCounts(linked, habit);
       const linkedDates = Object.keys(counts);
@@ -138,7 +171,6 @@ export function createHabitMetrics() {
         }
       }
       const days = Object.keys(saved);
-      matched[key] = 0;
       if (weekly) {
         const mask = fromWeekdays(habit.weekdays).weekdays;
         let hits = 0;

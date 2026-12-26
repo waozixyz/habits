@@ -42,13 +42,40 @@ static int calendar_day(unsigned date) {
          day <= lengths[month] + (month == 2 && leap);
 }
 
+/* Accumulate the weekly check-in totals while the numeric fields are hot.
+ * Eight calendar years bound the scratch table independently of row count.
+ * A collision only disables the summary, never the ordinary date ranges. */
+typedef struct {
+  unsigned date, count, weekday;
+} DayTotal;
+
+enum { Slots = 8 * 12 * 31 };
+
+static unsigned monday_index(unsigned date) {
+  /* Gregorian month offsets, with January and February in the prior year. */
+  static const unsigned offset[] = {0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4};
+  unsigned month = date / 100 % 100, y = date / 10000 - (month < 3);
+  return (y + y / 4 - y / 100 + y / 400 + offset[month - 1] + date % 100 + 6) %
+         7;
+}
+
+static void flush_week(zx_value weeks, unsigned run, unsigned *week) {
+  for (unsigned i = 0; i < 7; i++) {
+    zxv_set(weeks, zxv_number(run * 7 + i), zxv_number(week[i]));
+    week[i] = 0;
+  }
+}
+
 static zx_value days(const char *p, const char *end) {
   zx_value rows = zxv_array(), id = zxv_undefined();
   const char *previous = NULL;
   size_t previous_length = 0;
   unsigned count = 0, runs = 0, last = 0;
   int direction = 0, ordered = 1;
-  zx_value starts = zxv_array();
+  zx_value starts = zxv_array(), weeks = zxv_array(), totals = zxv_array();
+  DayTotal slots[Slots] = {0};
+  unsigned week[7] = {0};
+  int summarize = 1;
   while (p < end) {
     if (count)
       TAKE(",");
@@ -78,8 +105,11 @@ static zx_value days(const char *p, const char *end) {
         /* Bound metadata even for fully interleaved guest documents. */
         if (runs >= 64 + count / 8)
           ordered = 0;
-        else
+        else {
+          if (summarize && runs)
+            flush_week(weeks, runs - 1, week);
           zxv_set(starts, zxv_number(runs++), zxv_number(count));
+        }
         direction = 0;
       } else {
         direction = step;
@@ -113,12 +143,39 @@ static zx_value days(const char *p, const char *end) {
         return zxv_undefined();
     }
     TAKE("}");
+    if (ordered && summarize && (done || total > 0 || sessions > 0)) {
+      unsigned d = (unsigned)date;
+      unsigned month = d / 10000 % 8 * 12 + d / 100 % 100 - 1;
+      DayTotal *slot = &slots[month * 31 + d % 100 - 1];
+      if (!slot->date) {
+        slot->date = d;
+        slot->weekday = monday_index(d);
+      }
+      if (slot->date != d)
+        summarize = 0;
+      else {
+        slot->count++;
+        week[slot->weekday]++;
+      }
+    }
     zx_value day =
         zxv_record("habit_id", id, "local_date", zxv_number(date), "completed",
                    zxv_boolean(done), "count", zxv_number(total),
                    "session_count", zxv_number(sessions), "updated_at",
                    zxv_number(stamp), "completion_minute", zxv_number(minute));
     zxv_set(rows, zxv_number(count++), day);
+  }
+  if (ordered && summarize && runs) {
+    flush_week(weeks, runs - 1, week);
+    unsigned at = 0;
+    for (unsigned i = 0; i < Slots; i++) {
+      if (!slots[i].count)
+        continue;
+      zxv_set(totals, zxv_number(at++), zxv_number(slots[i].date));
+      zxv_set(totals, zxv_number(at++), zxv_number(slots[i].count));
+    }
+    return zxv_record("rows", rows, "starts", starts, "weeks", weeks, "totals",
+                      totals);
   }
   return zxv_record("rows", rows, "starts", ordered ? starts : zxv_array());
 }

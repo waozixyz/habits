@@ -40,6 +40,12 @@ function read(body: string) {
 const snapshot = read(text);
 if (snapshot.status !== "ok" || snapshot.document.records !== undefined ||
     snapshot.expected?.text !== text || JSON.stringify(snapshot.records) !== envelope.records) throw "Compact read";
+if (dayRuns(snapshot.records.days)?.weeks?.length !== 7) throw "Missing weekday summary";
+for (const mask of [1, 2, 4, 8, 16, 32, 64, 128]) {
+  const habits = [{ ...habit, weekdays: mask }];
+  if (JSON.stringify(createHabitMetrics()({ ...snapshot.records, habits }, emptyLinks())) !==
+      JSON.stringify(createHabitMetrics()({ ...rows, habits }, emptyLinks()))) throw "Weekday summary " + mask;
+}
 const metrics = createHabitMetrics();
 if (JSON.stringify(metrics(snapshot.records, emptyLinks())) !==
     JSON.stringify(createHabitMetrics()(rows, emptyLinks()))) throw "Descending range awards";
@@ -154,3 +160,26 @@ if (indexedDay(revised.days, "test", 20240309)?.count !== 23 ||
 mixed.days[0].local_date = 20230229;
 if (dayRuns(compactMixed().days)) throw "Non-calendar range";
 print("PASS compact date ranges, coin cutoff, duplicate precedence and sparse edits");
+
+const shared = emptyRecords("shared");
+for (const id of ["left", "right"]) {
+  shared.habits.push({ ...habit, id, weekdays: id === "left" ? 5 : 64 });
+  for (let i = 0; i < 400; i++) {
+    shared.days.push({ ...emptyDay(id, dateAgo(20000301, i)), completed: i % 3 !== 1 });
+  }
+}
+function summarySnapshot() {
+  return compactSnapshot(JSON.stringify({ ...envelope, records: JSON.stringify(shared) }))!.records;
+}
+const both = summarySnapshot();
+if (dayRuns(both.days)?.weeks?.length !== 14) throw "Missing second range";
+for (const deleted_at of [0, 1]) {
+  const habits = [shared.habits[0], { ...shared.habits[1], deleted_at }];
+  if (JSON.stringify(createHabitMetrics()({ ...both, habits }, emptyLinks())) !==
+      JSON.stringify(createHabitMetrics()({ ...shared, habits }, emptyLinks()))) throw "Shared date totals";
+}
+shared.days = [...shared.days, { ...emptyDay("right", 19920301), completed: true }];
+const older = summarySnapshot();
+if (dayRuns(older.days)?.weeks || JSON.stringify(createHabitMetrics()(older, emptyLinks())) !==
+    JSON.stringify(createHabitMetrics()(shared, emptyLinks()))) throw "Eight-year date collision";
+print("PASS weekly award summaries, overlapping dates, inactive owners and older histories");

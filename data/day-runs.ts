@@ -4,7 +4,11 @@ import type { DayRecord } from "./records";
 // has each date in hand. Keep only the most recent immutable snapshot. A habit
 // may recur in several stretches, including duplicate dates in file order.
 interface Run { start: number; end: number; ascending: boolean }
-export interface DayRuns {
+export interface WeekTotals {
+  weeks?: number[]; // Seven Monday-first counts per range.
+  totals?: number[]; // Alternating local date and number of completed habits.
+}
+export interface DayRuns extends WeekTotals {
   days: DayRecord[];
   ordered: Run[];
   byHabit: Record<string, Run[]>;
@@ -15,7 +19,7 @@ export function dayRuns(days: DayRecord[]) {
   return latest?.days === days ? latest : undefined;
 }
 
-export function rememberRuns(days: DayRecord[], starts: number[]) {
+export function rememberRuns(days: DayRecord[], starts: number[], summary?: WeekTotals) {
   if (!starts.length) return;
   const ordered: Run[] = [], byHabit: Record<string, Run[]> = {};
   for (let i = 0; i < starts.length; i++) {
@@ -26,7 +30,7 @@ export function rememberRuns(days: DayRecord[], starts: number[]) {
     if (!byHabit[key]) byHabit[key] = [];
     byHabit[key].push(run);
   }
-  latest = { days, ordered, byHabit };
+  latest = { days, ordered, byHabit, weeks: summary?.weeks, totals: summary?.totals };
 }
 
 // First date >= the target in ascending order, or <= in descending order.
