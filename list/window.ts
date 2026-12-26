@@ -176,7 +176,12 @@ export function prepareRows(count: number, settled: boolean, idle = false, trave
   // At an endpoint the clipped side needs no reserve. Keep enough of that
   // space on the other side to reverse a full screen before the next refill.
   const edgeRows = settled ? 0 : 3 * reserve;
-  const far = moving ? lead : 2 * ahead - reserve - 1;
+  // A late reversal can leave less than a full screen of complete rows.
+  // Building the entire directional lead then takes longer than those rows
+  // last. Publish two screens first, retaining enough for a warm follow-up.
+  const remaining = forward ? band.value.end - seen.end : seen.first - band.value.first;
+  const urgent = centered && moving && (forward || backward) && remaining + 1 < reserve;
+  const far = moving ? (urgent ? Math.min(lead, 2 * reserve + 3) : lead) : 2 * ahead - reserve - 1;
   const before = forward ? reserve + 1 : backward ? far : ahead;
   const after = backward ? reserve + 1 : forward ? far : ahead;
   const start = Math.max(0, Math.min(seen.first - before, count - edgeRows));

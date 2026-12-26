@@ -182,6 +182,22 @@ for (const direction of [1, -1]) {
   listScrollPhase({...sample, phase: "rest"});
 }
 
+// Reproduce a delayed callback with nine rows left at the 603px viewport.
+// The previous handoff introduced 27 new rows before showing any of them.
+for (const direction of [1, -1]) {
+  scrollTo(200, 6000, 603);
+  prepareRows(200, true, true);
+  const old = retainedRows(false, "");
+  const top = direction === 1 ? (old[old.length - 1] + 1 - 9) * 60 - 603 : (old[0] + 9) * 60;
+  check(scrollTo(200, top, 603), "late handoff did not start");
+  const partial = retainedRows(false, "");
+  const added = direction === 1 ? partial[partial.length - 1] - old[old.length - 1] : old[0] - partial[0];
+  check(added >= 13 && added <= 16, "late handoff built too many rows or lost its reserve");
+  check(scrollTo(200, top + direction * 660, 603), "second stage did not restore the lead");
+  const next = retainedRows(false, "");
+  check(next.length <= 64 && next.length > partial.length, "second stage did not recover the moving window");
+}
+
 // Replay the first two delayed callbacks of a Moto fling at the top edge.
 scrollTo(200, 0);
 prepareRows(200, true, true);
