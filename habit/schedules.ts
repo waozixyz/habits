@@ -152,12 +152,31 @@ export function planned(habit: HabitRecord, date: number): boolean {
   return scheduled(habit, date);
 }
 
+// A progress count asks the same calendar question for every habit. Keep
+// one validated weekday bit, with zero reserved for invalid dates.
+let previousDate = 0;
+let previousBit = 0;
+function weekdayBit(date: number): number {
+  if (date !== previousDate) {
+    previousBit = validScheduleDate(date) ? 1 << weekday(dayOrdinal(date)) : 0;
+    previousDate = date;
+  }
+  return previousBit;
+}
+
 export function scheduled(habit: HabitRecord, date: number): boolean {
-  let rule = habit.schedules.length ? habit.schedules[0] : fromWeekdays(habit.weekdays);
+  if (!habit.schedules.length) {
+    const mask = habit.weekdays;
+    return (mask & 128) === 0 && (((mask & 127) || 127) & weekdayBit(date)) !== 0;
+  }
+  let rule = habit.schedules[0];
   for (let i = 1; i < habit.schedules.length; i++) {
     if (habit.schedules[i].from <= date) {
       rule = habit.schedules[i];
     }
+  }
+  if (rule.repeat === 2 && rule.every === 1 && rule.start === 0) {
+    return (rule.weekdays & weekdayBit(date)) !== 0;
   }
   return matches(rule, date);
 }

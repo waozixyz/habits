@@ -1,6 +1,7 @@
 import { print } from "ziran";
 import type { ScrollEvent } from "ziran";
 import { model } from "../data/client";
+import { fromWeekdays, matches, scheduled } from "../habit/schedules";
 import { progressPercent } from "../list/presentation";
 import { dayRuns, rememberRuns } from "../data/day-runs";
 import { mergeRecords } from "../data/merge";
@@ -319,3 +320,17 @@ rememberRuns(present.days, [0]);
 model.value = present;
 check(progressPercent() === 100, "today at the descending endpoint counts");
 print("PASS progress from mixed history ranges, first edit and rollback");
+
+const weekly = newHabit("week", "Week", 0);
+for (const date of [0, 20240229, 20240230, 20240301, 20240302, 20240303, 20240304, 20240305, 20240306]) {
+  for (let mask = 0; mask < 256; mask++) {
+    weekly.weekdays = mask;
+    weekly.schedules = [];
+    const rule = fromWeekdays(mask);
+    const expected = matches(rule, date);
+    check(scheduled(weekly, date) === expected, "weekday mask");
+    weekly.schedules = [rule];
+    check(scheduled(weekly, date) === expected, "explicit weekly schedule");
+  }
+}
+print("PASS all weekday masks, disabled schedules, leap day and invalid dates");
