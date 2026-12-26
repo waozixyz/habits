@@ -1,15 +1,8 @@
 import { bounds, signal, viewport } from "ziran";
 import { setting } from "../data/client";
 import { integer } from "ziran/text/ascii";
-import { measureTextWidth } from "ziran/ui/text-width";
-import { dayLabel } from "./presentation";
-
 export const dayTargetSize = 48;
 export const previewNameWidth = signal(0);
-const dayHeadings = [0, 1, 2, 3, 4, 5, 6].map((offset) =>
-  measureTextWidth(`habit-day-label-${offset}`, () => dayLabel(offset))
-);
-export const dayHeadingMeasurements = dayHeadings.map((text) => text.measurements);
 
 export interface TableLayout {
   nameWidth: number;
@@ -43,27 +36,27 @@ export function beginTableRender(): boolean {
   return true;
 }
 
+// Main padding (16), table padding (12) and border (1) on each side.
+export function initialTableWidth(): number {
+  return Math.max(0, viewport().width - 2 * (16 + 12 + 1));
+}
+
 export function layout(): TableLayout {
   const rendered = renderedLayout;
   if (rendered !== undefined) {
     return rendered;
   }
-  const measured = measuredLayout(bounds("habit-table-viewport")?.width ?? viewport().width - 56);
+  const measured = measuredLayout(bounds("habit-table-viewport")?.width ?? initialTableWidth());
   renderedLayout = measured;
   return measured;
 }
 
 function minimumDayWidth(): number {
-  let minimum = dayTargetSize;
-  for (let i = 0; i < dayHeadings.length; i++) {
-    minimum = Math.max(minimum, dayHeadings[i].width());
-  }
-  return Math.ceil(minimum);
+  return Math.max(dayTargetSize, bounds("habit-heading-width")?.width ?? 0);
 }
 
-// A cold mount measures the viewport and day headings together. Ziran
-// resolves that read again before presenting the first frame, so no rows
-// need to be constructed with provisional column widths.
+// Layout verifies the container and all seven headings before painting.
+// A different host width or a wider translation triggers a correction.
 export function measureTable(): boolean {
   const available = bounds("habit-table-viewport");
   if (available === undefined) return false;

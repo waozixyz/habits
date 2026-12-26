@@ -13,8 +13,9 @@ import { HabitRow, HabitBadge } from "../list/habit-row";
 import { drag } from "../list/reorder";
 import {
   beginTableRender,
-  dayHeadingMeasurements,
+  dayTargetSize,
   measureTable,
+  initialTableWidth,
   layout,
   tableContentWidth
 } from "../list/layout";
@@ -166,9 +167,10 @@ function firstDownload(): Element | undefined {
   return circle;
 }
 
+const offsets = [0, 1, 2, 3, 4, 5, 6];
+
 // Read widths in a child binding, after the heading and viewport probes mount.
 function tableContent() {
-  const offsets = [0, 1, 2, 3, 4, 5, 6];
   return (
     <div id="habit-table-content" width={tableContentWidth()}>
       <div id="habit-table-header" className="table-header">
@@ -215,12 +217,20 @@ export function Overview() {
     >
       <Summary />
       <div className="table-heading-measurements" aria-hidden={true}>
-        {dayHeadingMeasurements}
+        <div
+          id="habit-heading-width"
+          data-ziran-measure="width"
+          data-ziran-estimate={dayTargetSize}
+          style={`min-width:${dayTargetSize}px;flex-shrink:0`}
+        >
+          {offsets.map((offset) => <div>{dayLabel(offset)}</div>)}
+        </div>
       </div>
       <div className="habit-table">
         <div
           id="habit-table-viewport"
-          data-ziran-measure="retain"
+          data-ziran-measure="width"
+          data-ziran-estimate={initialTableWidth()}
           height={0}
           aria-hidden={true}
         />

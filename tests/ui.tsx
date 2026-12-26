@@ -1,4 +1,5 @@
-import { bounds, print, viewport } from "ziran";
+import "./heading-width.css";
+import { bounds, print, signal, viewport } from "ziran";
 import { scrollBy } from "ziran/scroll/index";
 import { appearance } from "../app-view";
 import { Overview } from "../screens/overview";
@@ -34,6 +35,7 @@ function records(count: number) {
 
 model.value = records(1000);
 readStatus.value = "ok";
+const wideHeadings = signal(false);
 let phase = 0;
 let headingTop = 0;
 let listTop = 0;
@@ -120,11 +122,17 @@ function verify(): boolean {
       );
       return true;
     }
+    wideHeadings.value = true;
     model.value = records(2);
     phase++;
     return true;
   }
   if (phase === 2) {
+    const headingWidth = bounds("habit-heading-width")!.width;
+    const dayWidth = bounds("habit-day-fixture-0-0")!.width;
+    check(headingWidth > 48 && dayWidth >= headingWidth,
+      `large weekday labels expand the column before paint: ${headingWidth}, ${dayWidth}`);
+    wideHeadings.value = false;
     const first = bounds("habit-row-fixture-0");
     const second = bounds("habit-row-fixture-1");
     check(
@@ -213,7 +221,7 @@ export default (
   <window title="Habits UI tests" w={392} h={760}>
     <main
       id={`screen-${state.screen.value}`}
-      className={appearance.className() + " habits"}
+      className={appearance.className() + " habits" + (wideHeadings.value ? " wide-headings" : "")}
       style={appearance.style() + "padding:0 16px 16px"}
       onFrame={verify}
     >

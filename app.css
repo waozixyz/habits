@@ -242,6 +242,10 @@ textarea.field {
   border-radius: 14px;
 }
 .table-heading-measurements {
+  display: flex;
+  max-height: 0;
+  overflow: clip;
+  pointer-events: none;
   font-size: var(--mui-font-12);
 }
 .table-header {
