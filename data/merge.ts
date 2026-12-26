@@ -1,3 +1,4 @@
+import { dayRuns, lookupRun, type DayRuns } from "./day-runs";
 import { mergeObject } from "ziran/json/json";
 import type { DayRecord, Records } from "./records";
 
@@ -49,6 +50,7 @@ export function dayEdit(days: DayRecord[]): DayEdit | undefined {
 // when an ordered insert moves every later row to a different position.
 let indexedDays: DayRecord[] | undefined;
 let duplicateDays = false;
+let baseRuns: DayRuns | undefined;
 let dayBuckets: Record<string, Record<string, DayRecord>> = {};
 
 function indexDay(row: DayRecord, replace: boolean) {
@@ -75,17 +77,26 @@ function indexDays(days: DayRecord[]) {
   } else {
     dayBuckets = {};
     duplicateDays = false;
-    for (let i = 0; i < days.length; i++) {
-      indexDay(days[i], false);
-    }
+    baseRuns = dayRuns(days);
+    if (!baseRuns) fillDays(days);
   }
   indexedDays = days;
+}
+
+function fillDays(days: DayRecord[]) {
+  for (let i = 0; i < days.length; i++) indexDay(days[i], false);
 }
 
 // The overview uses the first saved row for a date. Awards historically use
 // the last. Share the index unless the document actually has duplicate days.
 export function awardDays(days: DayRecord[]) {
   indexDays(days);
+  if (baseRuns) {
+    // Awards need the entire snapshot, including any intervening edits.
+    baseRuns = undefined;
+    dayBuckets = {};
+    fillDays(days);
+  }
   if (!duplicateDays) return dayBuckets;
   const grouped: Record<string, Record<string, DayRecord>> = {};
   for (const row of days) {
@@ -99,7 +110,8 @@ export function awardDays(days: DayRecord[]) {
 export function indexedDay(days: DayRecord[], id: string, date: number): DayRecord | undefined {
   indexDays(days);
   const bucket = dayBuckets["$" + id];
-  return bucket === undefined ? undefined : bucket[String(date)];
+  const row = bucket === undefined ? undefined : bucket[String(date)];
+  return row === undefined && baseRuns ? lookupRun(baseRuns, id, date) : row;
 }
 
 export function rowId(row: Record<string, unknown>, group: string): string {

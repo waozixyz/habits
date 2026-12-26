@@ -5,6 +5,8 @@ import type { DocumentStorage, DocumentWrite } from "ziran/storage/documents";
 import type { Prepared, Snapshot } from "./document";
 import type { SnapshotEncoder } from "./snapshot";
 import type { DayRecord } from "./records";
+import { rememberRuns } from "./day-runs";
+import { validScheduleDate } from "../habit/schedules";
 import { escapedDays } from "./compact";
 import { dayEdit } from "./merge";
 import { decodeRecords, validate } from "./wire";
@@ -64,9 +66,12 @@ export function restoreHistory(storage: DocumentStorage, value: Record<string, u
   if (!decoded.ok || decoded.records.days.length !== h.positions.length) return undefined;
   const file = storage.read(historyPrefix + h.id);
   if (!file.ok || file.missing || sha256(file.text) !== h.digest) return undefined;
-  let days: DayRecord[] | undefined;
+  let days: DayRecord[] | undefined, starts: number[] = [];
   if (file.text.startsWith('"[') && file.text.endsWith(']"')) {
-    days = escapedDays(file.text.slice(2, -2));
+    const parsed = escapedDays(file.text.slice(2, -2));
+    if (!parsed) return undefined;
+    days = parsed.rows;
+    starts = parsed.starts;
   } else {
     const parsed = parseJson(file.text);
     if (parsed.ok && Array.isArray(parsed.value) && parsed.value.every(row => validate(row, "day"))) {
@@ -74,7 +79,13 @@ export function restoreHistory(storage: DocumentStorage, value: Record<string, u
     }
   }
   if (!days || days.length !== h.count) return undefined;
-  let previous = -1;
+  // Positions are sorted final offsets. Split the original runs around each
+  // insertion, leaving the surrounding dates in their original order.
+  const boundaries: number[] = [];
+  let previous = -1, offset = 0, cursor = 0;
+  function boundary(at: number) {
+    if (!boundaries.length || boundaries[boundaries.length - 1] !== at) boundaries.push(at);
+  }
   const changes = decoded.records.days;
   for (let i = 0; i < changes.length; i++) {
     const pos: unknown = h.positions[i];
@@ -83,12 +94,25 @@ export function restoreHistory(storage: DocumentStorage, value: Record<string, u
     const at = pos.at, row = changes[i];
     previous = at;
     if (pos.inserted) {
+      if (starts.length) {
+        if (!validScheduleDate(row.local_date)) starts = [];
+        else {
+          while (cursor < starts.length && starts[cursor] + offset < at) boundary(starts[cursor++] + offset);
+          boundary(at);
+          if (at < days.length) boundary(at + 1);
+          offset++;
+        }
+      }
       days.splice(at, 0, row);
     } else {
       const old = days[at];
       if (!old || old.habit_id !== row.habit_id || old.local_date !== row.local_date) return undefined;
       days[at] = row;
     }
+  }
+  if (starts.length) {
+    while (cursor < starts.length) boundary(starts[cursor++] + offset);
+    rememberRuns(days, boundaries);
   }
   decoded.records.days = days;
   document.records = undefined;

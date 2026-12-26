@@ -2,10 +2,11 @@ import { print } from "ziran";
 import { documents } from "ziran/storage/documents";
 import { now, today } from "ziran/time/time";
 import { compactSnapshot } from "../data/compact";
+import { dayRuns } from "../data/day-runs";
 import { emptyDay, newHabit } from "../data/defaults";
 import { encodeDocument, load } from "../data/document";
 import { createStore } from "../data/store";
-import { indexedDay, mergeRecords } from "../data/merge";
+import { awardDays, indexedDay, mergeRecords } from "../data/merge";
 import { snapshotEncoder } from "../data/snapshot";
 import { validAccountDocument } from "../data/sync/state";
 import { emptyRecords } from "../data/wire";
@@ -113,3 +114,34 @@ version = undefined;
 expectRead(5, "before");
 expectRead(6, "before");
 print("PASS startup validation, first edit, account metadata, weekly recount and coins");
+
+// One descending run, a reversal, another owner and a repeated date. Compare
+// to the ordinary scan, including the six-day coin boundary and leap day.
+const mixed = emptyRecords("mixed");
+mixed.habits.push({ ...habit, coins_from: 20240306 }, { ...habit, id: "other", coins_from: 20240306 });
+for (let i = 0; i < 600; i++) {
+  const id = i >= 300 && i < 500 ? "other" : "test";
+  const date = dateAgo(20240310, i < 300 ? i : i < 500 ? 500 - i : 900 - i);
+  mixed.days.push({ ...emptyDay(id, date), completed: true, updated_at: 1709812800 });
+}
+mixed.days.push(emptyDay("test", 20240310));
+function compactMixed() {
+  return compactSnapshot(JSON.stringify({ ...envelope, records: JSON.stringify(mixed) }))!.records;
+}
+const packed = compactMixed();
+if (!dayRuns(packed.days) || balanceOf(packed) !== balanceOf(mixed)) throw "Range balance";
+for (let i = 0; i < 600; i++) {
+  const row = packed.days[i];
+  if (indexedDay(packed.days, row.habit_id, row.local_date) !== row) throw "Range position";
+}
+if (indexedDay(packed.days, "other", 20240311) || indexedDay(packed.days, "missing", start)) throw "Range miss";
+const update = emptyRecords("");
+update.days.push({ ...packed.days[1], count: 23 });
+const revised = mergeRecords(packed, update, "changed");
+if (indexedDay(revised.days, "test", 20240309)?.count !== 23 ||
+    indexedDay(revised.days, "test", 20240310) !== packed.days[0] ||
+    awardDays(revised.days)["$test"]["20240310"].completed ||
+    indexedDay(revised.days, "test", 20240310) !== packed.days[0]) throw "Range precedence";
+mixed.days[0].local_date = 20230229;
+if (dayRuns(compactMixed().days)) throw "Non-calendar range";
+print("PASS compact date ranges, coin cutoff, duplicate precedence and sparse edits");

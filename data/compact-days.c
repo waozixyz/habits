@@ -32,11 +32,23 @@ static double decimal(const char **cursor) {
     p += sizeof(literal) - 1;                                                  \
   } while (0)
 
+/* Only skip old wallet entries when every date is a real Gregorian day. */
+static int calendar_day(unsigned date) {
+  static const unsigned lengths[] = {0,  31, 28, 31, 30, 31, 30,
+                                     31, 31, 30, 31, 30, 31};
+  unsigned year = date / 10000, month = date / 100 % 100, day = date % 100;
+  int leap = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
+  return year && year <= 9999 && month && month <= 12 && day &&
+         day <= lengths[month] + (month == 2 && leap);
+}
+
 static zx_value days(const char *p, const char *end) {
   zx_value rows = zxv_array(), id = zxv_undefined();
   const char *previous = NULL;
   size_t previous_length = 0;
-  unsigned count = 0;
+  unsigned count = 0, runs = 0, last = 0;
+  int direction = 0, ordered = 1;
+  zx_value starts = zxv_array();
   while (p < end) {
     if (count)
       TAKE(",");
@@ -49,6 +61,7 @@ static zx_value days(const char *p, const char *end) {
       return zxv_undefined();
     if (length != previous_length || memcmp(previous, start, length)) {
       id = zxv_string_from_utf8(start, (unsigned)length);
+      last = 0;
       previous = start;
       previous_length = length;
     }
@@ -56,6 +69,23 @@ static zx_value days(const char *p, const char *end) {
     double date = decimal(&p);
     if (date < 1 || date > 2147483647)
       return zxv_undefined();
+    if (ordered) {
+      unsigned current = (unsigned)date;
+      int step = (current > last) - (current < last);
+      if (!calendar_day(current)) {
+        ordered = 0;
+      } else if (!last || !step || (direction && step != direction)) {
+        /* Bound metadata even for fully interleaved guest documents. */
+        if (runs >= 64 + count / 8)
+          ordered = 0;
+        else
+          zxv_set(starts, zxv_number(runs++), zxv_number(count));
+        direction = 0;
+      } else {
+        direction = step;
+      }
+      last = current;
+    }
     TAKE(",\\\"completed\\\":");
     int done = *p == 't';
     if (done) {
@@ -90,7 +120,7 @@ static zx_value days(const char *p, const char *end) {
                    zxv_number(stamp), "completion_minute", zxv_number(minute));
     zxv_set(rows, zxv_number(count++), day);
   }
-  return rows;
+  return zxv_record("rows", rows, "starts", ordered ? starts : zxv_array());
 }
 
 zx_value compact_days(zx_value body) {

@@ -1,3 +1,4 @@
+import { dayBoundary, dayRuns } from "../data/day-runs";
 import type { Records, HabitRecord, DayRecord, ChangeRecord } from "../data/records";
 import { difficultyHalfCoins } from "../habit/coins";
 import { validScheduleDate } from "../habit/schedules";
@@ -134,18 +135,35 @@ export function balanceOf(records: Records): number {
   }
   const calendar: Record<string, boolean> = {};
   let halves = 0;
-  for (let i = 0; i < records.days.length; i++) {
-    const day = records.days[i],
-      habit = owners[day.habit_id];
-    if (habit !== undefined) {
-      const cutoff = earliest[habit.id];
-      if (cutoff !== undefined && day.local_date < cutoff) {
-        const date = String(day.local_date);
-        if (calendar[date] === undefined) calendar[date] = validScheduleDate(day.local_date);
-        if (calendar[date]) continue;
+  const ranges = dayRuns(records.days);
+  if (ranges) {
+    // Only valid dates can use the six-day cutoff. Keep the original file
+    // order for qualifying rows, including repeated dates and habit IDs.
+    for (const run of ranges.ordered) {
+      const habit = owners[records.days[run.start].habit_id];
+      if (!habit || habit.coins_from <= 0) continue;
+      const cutoff = earliest[habit.id], changes = histories[habit.id] ?? none;
+      let start = run.start, end = run.end;
+      if (cutoff !== undefined) {
+        if (run.ascending) start = dayBoundary(records.days, run, cutoff);
+        else end = dayBoundary(records.days, run, cutoff - 1);
       }
-      const changes = histories[habit.id];
-      halves += earned(habit, day, changes === undefined ? none : changes);
+      for (let i = start; i < end; i++) halves += earned(habit, records.days[i], changes);
+    }
+  } else {
+    for (let i = 0; i < records.days.length; i++) {
+      const day = records.days[i],
+        habit = owners[day.habit_id];
+      if (habit !== undefined) {
+        const cutoff = earliest[habit.id];
+        if (cutoff !== undefined && day.local_date < cutoff) {
+          const date = String(day.local_date);
+          if (calendar[date] === undefined) calendar[date] = validScheduleDate(day.local_date);
+          if (calendar[date]) continue;
+        }
+        const changes = histories[habit.id];
+        halves += earned(habit, day, changes === undefined ? none : changes);
+      }
     }
   }
   for (let i = 0; i < records.wallet.length; i++) {

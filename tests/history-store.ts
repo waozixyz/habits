@@ -4,6 +4,7 @@ import { commit, model, setRecordStore, settleWrites, writeStatus } from "../dat
 import { documentName, load } from "../data/document";
 import { emptyDay, newHabit } from "../data/defaults";
 import { compactSnapshot } from "../data/compact";
+import { indexedDay } from "../data/merge";
 import { snapshotEncoder } from "../data/snapshot";
 import { encodeHistory, historyLimit, historyPrefix } from "../data/history";
 import { createStore } from "../data/store";
@@ -51,6 +52,7 @@ function tick(date: number, count: number) {
   const fresh = load(documents("habits-split-test"));
   if (!fresh.history || file.length > 8000 || fresh.status !== "ok" ||
       JSON.stringify(fresh.records) !== JSON.stringify(expected)) throw "History differs after restart";
+  if (indexedDay(fresh.records.days, "a", date)?.count !== count) throw "Restored date lookup";
   return fresh.history;
 }
 const first = tick(20261224, 1);
