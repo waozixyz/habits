@@ -13,6 +13,7 @@ export interface WeekTotals {
 }
 export interface DayRuns extends WeekTotals {
   days: DayRecord[];
+  newestDate: number;
   ordered: Run[];
   byHabit: Record<string, Run[]>;
 }
@@ -28,15 +29,17 @@ export function rememberRuns(days: DayRecord[], starts: number[], summary?: Week
 
 function ranges(days: DayRecord[], starts: number[], summary?: WeekTotals): DayRuns {
   const ordered: Run[] = [], byHabit: Record<string, Run[]> = {};
+  let newestDate = 0;
   for (let i = 0; i < starts.length; i++) {
     const start = starts[i], end = starts[i + 1] ?? days.length;
     const key = "$" + days[start].habit_id;
     const run = { start, end, ascending: days[start].local_date <= days[end - 1].local_date };
+    newestDate = Math.max(newestDate, days[run.ascending ? end - 1 : start].local_date);
     ordered.push(run);
     if (!byHabit[key]) byHabit[key] = [];
     byHabit[key].push(run);
   }
-  return { days, ordered, byHabit, weeks: summary?.weeks, totals: summary?.totals,
+  return { days, newestDate, ordered, byHabit, weeks: summary?.weeks, totals: summary?.totals,
     owners: summary?.owners, edits: summary?.edits };
 }
 

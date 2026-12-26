@@ -1,6 +1,8 @@
 import { print } from "ziran";
 import type { ScrollEvent } from "ziran";
 import { model } from "../data/client";
+import { progressPercent } from "../list/presentation";
+import { dayRuns, rememberRuns } from "../data/day-runs";
 import { mergeRecords } from "../data/merge";
 import { ago, complete, count } from "../habit/selectors";
 import { emptyDay, newHabit } from "../data/defaults";
@@ -297,3 +299,23 @@ setCount(1, 0);
 checkDay(0, 2);
 checkDay(1, 0);
 print("PASS day visibility and checkmarks after edits, rollback and skipped snapshots");
+
+const cold = emptyRecords("cold");
+cold.habits.push({ ...counter, weekdays: 127 });
+cold.days.push(emptyDay(counter.id, ago(4)), emptyDay(counter.id, ago(1)),
+  emptyDay("other", ago(2)), emptyDay("other", ago(3)));
+rememberRuns(cold.days, [0, 2]);
+check(dayRuns(cold.days)?.newestDate === ago(1), "both orders contribute to latest date");
+model.value = cold;
+check(progressPercent() === 0, "no check-ins yet today");
+setCount(0, 2);
+check(progressPercent() === 100, "first edit after old history");
+model.value = cold;
+check(progressPercent() === 0, "rollback restores cold total");
+const present = emptyRecords("present");
+present.habits = cold.habits;
+present.days.push({ ...emptyDay(counter.id, ago(0)), count: 2 }, emptyDay(counter.id, ago(1)));
+rememberRuns(present.days, [0]);
+model.value = present;
+check(progressPercent() === 100, "today at the descending endpoint counts");
+print("PASS progress from mixed history ranges, first edit and rollback");

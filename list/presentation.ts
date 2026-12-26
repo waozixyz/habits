@@ -1,6 +1,7 @@
 import { rgb } from "ziran/color/rgb";
 import type { HabitRecord, Links, Records } from "../data/records";
 import { model } from "../data/client";
+import { dayRuns } from "../data/day-runs";
 import { dayEdit } from "../data/merge";
 import { habits, ago, complete } from "../habit/selectors";
 import { planned } from "../habit/schedules";
@@ -66,13 +67,19 @@ function progress(): { done: number; due: number } {
 
 function countProgress(date: number): { done: number; due: number } {
   const rows = habits();
+  // The newest endpoints cover this exact immutable snapshot. A new day
+  // cannot be complete without a record or a linked session. Still record
+  // each due ID so the first edit can update the total incrementally.
+  const days = model.value.days;
+  const emptyDate = links.value.days.length === 0 &&
+    (days.length === 0 || (dayRuns(days)?.newestDate ?? date) < date);
   dueToday = {};
   let done = 0,
     due = 0;
   for (let i = 0; i < rows.length; i++) {
     if (planned(rows[i], date)) {
       due++;
-      const checked = complete(rows[i].id, date);
+      const checked = !emptyDate && complete(rows[i].id, date);
       dueToday["$" + rows[i].id] = checked;
       if (checked) {
         done++;
