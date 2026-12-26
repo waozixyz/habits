@@ -199,3 +199,26 @@ Six alternating Linux runs with 730 days per habit and storage `337b9ac`
 gave first-save receipts of 4, 3 and 3 ms at 60 habits and 5, 9 and 5 ms at
 200 habits. Model visibility took 1–2 and 3–6 ms respectively. All six
 runs passed the ordering, rollback and blank-row checks.
+
+## Split history encoding
+
+Run `./ziran run ../waozi/habits/benchmarks/history-encoding.ts` from the SDK
+checkout. The benchmark holds the day count at 2,048 and alternates the
+original and cached encoders on identical synthetic documents. Each pair
+must produce the same bytes on every edit. The clock covers validation and
+encoding separately. Merging, device storage and rendering are excluded.
+
+Median total milliseconds across five Linux runs with Habits `42bdc4c` are
+shown as original / cached. Each run checks 110 edits per size. The first
+run was slower on both paths. A zero is below the resolution of the sampled
+millisecond clock.
+
+| Habits | 10 validations | 10 first encodes | 100 repeat encodes |
+| ---: | ---: | ---: | ---: |
+| 60 | 40 / 47 | 7 / 0 | 71 / 5 |
+| 200 | 100 / 112 | 24 / 2 | 231 / 15 |
+
+Retaining escaped fields costs time during validation. In these runs the
+extra validation work was smaller than the savings across repeated edits.
+The cache still assembles a complete document on each write. This test
+cannot establish first-frame latency or durability on Android.
