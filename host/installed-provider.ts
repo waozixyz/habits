@@ -31,6 +31,7 @@ export interface InstalledRecordOwner {
   commitResult: (id: string, revision: string) => RecordReceipt;
   sync: (operation: number) => SyncRead;
   committed: (requestSync?: boolean) => void;
+  routineSteps?: (payload: Record<string, unknown>) => string;
   importLegacy?: (batch: LegacyHabitsBatch) => LegacyImportResult;
 }
 
@@ -227,6 +228,9 @@ export function createInstalledRecordService(
       return imported.status === "ok"
         ? encodeReceipt({ status: "ok", revision: payload.id })
         : JSON.stringify({ status: imported.status });
+    }
+    if (endpoint === "habits.v1.routine-steps" && user === undefined) {
+      return owner.routineSteps ? owner.routineSteps(payload) : unavailable;
     }
     if (endpoint === endpoints.account) {
       return JSON.stringify({ status: "ok", data: owner.account() });
