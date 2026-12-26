@@ -121,16 +121,26 @@ check(prepareRows(200, true, true), "idle did not restore the second screen");
 check(!prepareRows(200, true, true), "idle repeated a refill");
 
 // A fast glide can consume the last screen while a warm 60-row window
-// is being replaced. Begin at 1.5 screens, then use the ordinary budget.
+// is being replaced. Keep enough room for a second fast callback.
 for (const direction of [1, -1]) {
   scrollTo(200, 6000);
   prepareRows(200, true, true);
   check(!scrollTo(200, 6000 + direction * 600), "warm window moved too early");
   check(scrollTo(200, 6000 + direction * 720), "late warm-window handoff");
   const moving = retainedRows(false, "");
-  check(moving.length === 40, "warm handoff increased the motion budget");
+  check(moving.length <= 60, "handoff exceeded the idle budget");
+  const lead = direction === 1 ? moving[moving.length - 1] - 121 : 88 - moving[0];
+  check(lead >= 30, "refill shortened the next glide");
   check(!scrollTo(200, 6000 + direction * 721), "handoff immediately repeated");
 }
+
+// Replay the first two delayed callbacks of a Moto fling at the top edge.
+scrollTo(200, 0);
+prepareRows(200, true, true);
+check(scrollTo(200, 1860), "missed fast edge refill");
+check(retainedRows(false, "").indexOf(70) >= 0, "first replacement ended early");
+check(scrollTo(200, 3120), "missed second fast refill");
+check(retainedRows(false, "").indexOf(91) >= 0, "second replacement ended early");
 
 // A quiet host can otherwise sleep through the refill and start it on input.
 scrollTo(200, 6420);

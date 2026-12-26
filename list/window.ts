@@ -129,12 +129,17 @@ export function prepareRows(count: number, settled: boolean, idle = false, trave
   // intact for the first screen of travel, including a change of direction.
   const forward = travel >= activeRowHeight && seen.first > reserve;
   const backward = travel <= -activeRowHeight && seen.end + reserve < count;
-  // A fast glide can use the last screen before a large idle window has
-  // finished shrinking. Start that first handoff half a screen earlier,
-  // only on the leading side. Ordinary refills keep their full stride.
+  // When leaving a warm edge, keep the prepared lead through successive
+  // refills. Merely requesting a smaller band earlier shortens the next
+  // glide by exactly that distance. Never grow past the idle budget.
   const warm = band.value.end - band.value.first > reserve + 1 + 2 * ahead;
-  const first = Math.max(0, seen.first - (warm && backward ? ahead : reserve));
-  const end = Math.min(count, seen.end + (warm && forward ? ahead : reserve));
+  const lead = Math.min(3 * reserve, capacity - 2 * reserve - 2);
+  const moving = warm && lead > 2 * reserve &&
+    seen.first >= band.value.first && seen.end <= band.value.end;
+  const trigger = moving && (band.value.first === 0 || band.value.end === count ||
+    band.value.end - band.value.first < capacity) ? 2 * reserve : ahead;
+  const first = Math.max(0, seen.first - (moving && backward ? trigger : reserve));
+  const end = Math.min(count, seen.end + (moving && forward ? trigger : reserve));
   if (
     band.value.first <= first &&
     band.value.end >= end &&
@@ -145,8 +150,9 @@ export function prepareRows(count: number, settled: boolean, idle = false, trave
   // At an endpoint the clipped side needs no reserve. Keep enough of that
   // space on the other side to reverse a full screen before the next refill.
   const edgeRows = settled ? 0 : 3 * reserve;
-  const before = forward ? reserve + 1 : backward ? 2 * ahead - reserve - 1 : ahead;
-  const after = 2 * ahead - before;
+  const far = moving ? lead : 2 * ahead - reserve - 1;
+  const before = forward ? reserve + 1 : backward ? far : ahead;
+  const after = backward ? reserve + 1 : forward ? far : ahead;
   const start = Math.max(0, Math.min(seen.first - before, count - edgeRows));
   const stop = Math.min(count, Math.max(seen.end + after, edgeRows));
   return setBand(start, stop);
