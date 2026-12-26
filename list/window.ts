@@ -136,10 +136,13 @@ export function prepareRows(count: number, settled: boolean, idle = false, trave
   const lead = Math.min(3 * reserve, capacity - 2 * reserve - 2);
   const moving = warm && lead > 2 * reserve &&
     seen.first >= band.value.first && seen.end <= band.value.end;
-  const trigger = moving && (band.value.first === 0 || band.value.end === count ||
-    band.value.end - band.value.first < capacity) ? 2 * reserve : ahead;
-  const first = Math.max(0, seen.first - (moving && backward ? trigger : reserve));
-  const end = Math.min(count, seen.end + (moving && forward ? trigger : reserve));
+  // A centered idle window already covers a reversal. Spending its extra
+  // margin during release would rebuild rows synchronously under the finger.
+  const centered = band.value.first > 0 && band.value.end < count &&
+    band.value.end - band.value.first === capacity;
+  const trigger = moving && !centered ? 2 * reserve : reserve;
+  const first = Math.max(0, seen.first - (backward ? trigger : reserve));
+  const end = Math.min(count, seen.end + (forward ? trigger : reserve));
   if (
     band.value.first <= first &&
     band.value.end >= end &&

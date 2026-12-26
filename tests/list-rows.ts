@@ -126,12 +126,13 @@ for (const direction of [1, -1]) {
   scrollTo(200, 6000);
   prepareRows(200, true, true);
   check(!scrollTo(200, 6000 + direction * 600), "warm window moved too early");
-  check(scrollTo(200, 6000 + direction * 720), "late warm-window handoff");
+  check(!scrollTo(200, 6000 + direction * 720), "reverse release rebuilt a centered window");
+  check(scrollTo(200, 6000 + direction * 960), "late warm-window handoff");
   const moving = retainedRows(false, "");
   check(moving.length <= 60, "handoff exceeded the idle budget");
-  const lead = direction === 1 ? moving[moving.length - 1] - 121 : 88 - moving[0];
+  const lead = direction === 1 ? moving[moving.length - 1] - 125 : 84 - moving[0];
   check(lead >= 30, "refill shortened the next glide");
-  check(!scrollTo(200, 6000 + direction * 721), "handoff immediately repeated");
+  check(!scrollTo(200, 6000 + direction * 961), "handoff immediately repeated");
 }
 
 // Replay the first two delayed callbacks of a Moto fling at the top edge.
