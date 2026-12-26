@@ -135,8 +135,13 @@ export function prepareRows(count: number, settled: boolean, idle = false, trave
   // Begin the next refill while the previous picture still has room to glide.
   // Keep a full screen for reversals. At an edge keep the three-screen window
   // intact for the first screen of travel, including a change of direction.
-  const forward = travel >= activeRowHeight && seen.first > reserve;
-  const backward = travel <= -activeRowHeight && seen.end + reserve < count;
+  // On the Moto a replacement took eight display intervals. A glide can
+  // exhaust the reserve in that time, even if its first sample is less than
+  // one row past release. A drag or reversal still needs a full row.
+  const fastGlide = glideVelocity * travel > 0 && Math.abs(glideVelocity) * 150 >= reserve * activeRowHeight;
+  const step = fastGlide ? 0 : activeRowHeight;
+  const forward = travel >= step && seen.first > reserve;
+  const backward = travel <= -step && seen.end + reserve < count;
   // When leaving a warm edge, keep the prepared lead through successive
   // refills. Merely requesting a smaller band earlier shortens the next
   // glide by exactly that distance. Never grow past the idle budget.
@@ -158,9 +163,6 @@ export function prepareRows(count: number, settled: boolean, idle = false, trave
   // early enough for a fast reversal without mounting additional rows.
   const margin = Math.floor((capacity - reserve) / 2);
   const reversal = Math.max(reserve, margin - reserve - 2);
-  // At a screen per 100 ms the next update can cross the entire remaining
-  // margin. Once the finger has lifted, spend the drag reserve on preparation.
-  const fastGlide = glideVelocity * travel > 0 && Math.abs(glideVelocity) * 100 >= reserve * activeRowHeight;
   const trigger = !moving ? reserve : centered && !fastGlide ? reversal : 2 * reserve + extraLead;
   const first = Math.max(0, seen.first - (backward ? trigger : reserve));
   const end = Math.min(count, seen.end + (forward ? trigger : reserve));

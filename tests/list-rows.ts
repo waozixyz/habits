@@ -164,6 +164,24 @@ for (const direction of [1, -1]) {
   listScrollPhase({...sample, phase: "rest"});
 }
 
+// The measured return crossed 116px in 17ms and then stalled at the
+// boundary. Start on the first partial row, even at a slightly lower speed.
+for (const direction of [1, -1]) {
+  scrollTo(200, 6000, 603);
+  prepareRows(200, true, true);
+  const top = 6000 + direction * 600;
+  check(!scrollTo(200, top, 603), "drag consumed the glide reserve");
+  const target = {scrollLeft: 0, scrollTop: top, clientWidth: 360, clientHeight: 603,
+    scrollWidth: 360, scrollHeight: 12000};
+  const sample = {currentTarget: target, target, velocityX: 0, velocityY: 6 * direction, distance: 0};
+  check(!listScrollPhase({...sample, phase: "glide"}), "lift rebuilt the list");
+  check(!scrollTo(200, top, 603), "stationary sample rebuilt the list");
+  check(scrollTo(200, top + direction * 24, 603), "first short glide sample was ignored");
+  check(!scrollTo(200, top + direction * 140, 603), "immediate second refill");
+  check(retainedRows(false, "").length <= 64, "oversized glide window");
+  listScrollPhase({...sample, phase: "rest"});
+}
+
 // Replay the first two delayed callbacks of a Moto fling at the top edge.
 scrollTo(200, 0);
 prepareRows(200, true, true);
