@@ -7,7 +7,7 @@
 - New rewards suggest an icon as you type and keep any icon you choose.
 - Standalone and embedded Routines can open dated habit check-ins and see completion for the same account without reading answers.
 
-- Fast flings prepare more rows before reaching the edge of the list window. Short swipes keep prepared rows in place. The list wakes to prepare more rows before the next swipe.
+- Fast flings and reversals prepare rows earlier within the same list window. Short swipes keep prepared rows in place. The list wakes to prepare more rows before the next swipe.
 
 - Rapid check-ins save together, and day counters keep taps made while a save is in progress.
 

@@ -145,7 +145,12 @@ export function prepareRows(count: number, settled: boolean, idle = false, trave
   // margin during release would rebuild rows synchronously under the finger.
   const centered = band.value.first > 0 && band.value.end < count &&
     band.value.end - band.value.first === capacity;
-  const trigger = moving && !centered ? 2 * reserve + extraLead : reserve;
+  // In a centered band leave a screen of travel plus two partial rows for
+  // the drag and lift. Use the rest of that side to start the first refill
+  // early enough for a fast reversal without mounting additional rows.
+  const margin = Math.floor((capacity - reserve) / 2);
+  const reversal = Math.max(reserve, margin - reserve - 2);
+  const trigger = !moving ? reserve : centered ? reversal : 2 * reserve + extraLead;
   const first = Math.max(0, seen.first - (backward ? trigger : reserve));
   const end = Math.min(count, seen.end + (forward ? trigger : reserve));
   if (

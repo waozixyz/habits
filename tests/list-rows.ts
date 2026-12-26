@@ -135,6 +135,16 @@ for (const direction of [1, -1]) {
   check(!scrollTo(200, 6000 + direction * 961), "handoff immediately repeated");
 }
 
+// On the Moto a fast return crossed the centered window while the first
+// replacement was building. Keep the lift cheap but start before the last screen.
+for (const direction of [1, -1]) {
+  scrollTo(200, 6000, 603);
+  prepareRows(200, true, true);
+  check(!scrollTo(200, 6000 + direction * 720, 603), "Moto refill during release");
+  check(scrollTo(200, 6000 + direction * 900, 603), "Moto reversal refill started late");
+  check(retainedRows(false, "").length <= 64, "reversal exceeded the warm budget");
+}
+
 // Replay the first two delayed callbacks of a Moto fling at the top edge.
 scrollTo(200, 0);
 prepareRows(200, true, true);
