@@ -24,6 +24,23 @@ interface DayEdit {
 
 let edit: DayEdit | undefined;
 
+// Award polls can span several taps. Keep only changed rows, never a chain of
+// full history arrays. A different source, bulk edit or overflow breaks the
+// sequence, so consumers can only replay a contiguous, identified suffix.
+export interface DayDelta {
+  previous?: DayRecord;
+  row: DayRecord;
+}
+let sequence: DayDelta[] = [];
+let sequenceDays: DayRecord[] | undefined;
+export function daySequence(days: DayRecord[]) {
+  if (sequenceDays !== days) {
+    sequenceDays = days;
+    sequence = [];
+  }
+  return sequence;
+}
+
 export function dayEdit(days: DayRecord[]): DayEdit | undefined {
   return edit !== undefined && edit.after === days ? edit : undefined;
 }
@@ -200,6 +217,12 @@ function mergeRows(
       );
     }
     if (group === "days" && changes.length === 1) {
+      if (sequenceDays !== before || sequence.length >= 32) sequence = [];
+      sequenceDays = rows as DayRecord[];
+      sequence.push({
+        previous: at === undefined ? undefined : (previous as DayRecord),
+        row: next as DayRecord
+      });
       edit = {
         before: before as DayRecord[],
         after: rows as DayRecord[],

@@ -66,7 +66,10 @@ for (const broken of [day.replace(":1440", ":01440"), day + ",", day.slice(0, -1
 for (const other of [{ ...rows.days[0], extra: "keep" }, { ...rows.days[0], habit_id: "日" }]) {
   const variant = replaceDay(JSON.stringify(other));
   const decoded = read(variant);
-  if (compactSnapshot(variant) || decoded.status !== "ok" ||
+  // Valid extended rows take the general day decoder inside the compact envelope.
+  const compact = compactSnapshot(variant);
+  if (!compact || JSON.stringify(compact.records.days[0]) !== JSON.stringify(other) ||
+      decoded.status !== "ok" || encodeDocument(decoded.document, decoded.records) !== variant ||
       JSON.stringify(decoded.records.days[0]) !== JSON.stringify(other)) throw "Extended or Unicode day";
 }
 for (const mask of [0, 5, 64, 128]) {

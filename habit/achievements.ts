@@ -5,7 +5,8 @@ import type {
   Records,
   Links
 } from "../data/records";
-import { awardDays, dayEdit } from "../data/merge";
+import type { DayDelta } from "../data/merge";
+import { awardDays, dayEdit, daySequence } from "../data/merge";
 import { dayOrdinal, weekday } from "ziran/time/calendar";
 import { scheduled, validScheduleDate, fromWeekdays } from "./schedules";
 import { sessionCounts } from "../links/counts";
@@ -55,6 +56,8 @@ function dayTarget(
 // one day's contribution, never another index of all the history rows.
 export function createHabitMetrics() {
   let previous: Records | undefined, previousLinks: Links | undefined;
+  let sequence: DayDelta[] | undefined;
+  let consumed = 0;
   let dates: Record<string, number> = {}, matched: Record<string, number> = {};
   let changes: Record<string, ChangeRecord[]> = {}, live: Record<string, HabitRecord> = {};
   let created = 0, completed = 0, counters = 0, spans = 0, answers = 0, distinct = 0;
@@ -74,6 +77,16 @@ export function createHabitMetrics() {
     if (!dates[date]) distinct--;
     if (target >= 0) counters += delta;
     if (scheduled(habit, Number(date))) matched[key] += delta;
+  }
+
+  function applyDay(linked: Links, before: DayRecord | undefined, row: DayRecord) {
+    const habit = live["$" + row.habit_id];
+    if (!habit) return;
+    const date = String(row.local_date);
+    const sessions = sessionCounts(linked, habit)[date] ?? 0;
+    // A linked session may have earned this date before the first manual tick.
+    if (before || sessions) account(habit, date, before, sessions, -1);
+    account(habit, date, row, sessions, 1);
   }
 
   function rebuild(records: Records, linked: Links) {
@@ -152,22 +165,29 @@ export function createHabitMetrics() {
 
   return (records: Records, linked: Links): Record<string, number> => {
     const edit = dayEdit(records.days);
-    if (previous && previousLinks === linked && previous.habits === records.habits &&
+    const current = daySequence(records.days);
+    // A new target catalog or award revision with no linked sessions cannot
+    // change a single day's contribution. A real session change still can.
+    const sameSessions = previousLinks === linked ||
+      (previousLinks?.days.length === 0 && linked.days.length === 0);
+    const contiguous = current === sequence && consumed < current.length;
+    if (previous && sameSessions && previous.habits === records.habits &&
         previous.entries === records.entries && previous.changes === records.changes &&
-        (previous.days === records.days || edit?.before === previous.days)) {
+        (previous.days === records.days || edit?.before === previous.days || contiguous)) {
       if (edit && previous.days !== records.days) {
-        const habit = live["$" + edit.row.habit_id];
-        if (habit) {
-          const date = String(edit.row.local_date);
-          const sessions = sessionCounts(linked, habit)[date] ?? 0;
-          // A linked session may already have earned this date before the first manual tick.
-          if (edit.previous || sessions) account(habit, date, edit.previous, sessions, -1);
-          account(habit, date, edit.row, sessions, 1);
+        if (contiguous) {
+          for (let i = consumed; i < current.length; i++) {
+            applyDay(linked, current[i].previous, current[i].row);
+          }
+        } else {
+          applyDay(linked, edit.previous, edit.row);
         }
       }
     } else {
       rebuild(records, linked);
     }
+    sequence = current;
+    consumed = current.length;
     previous = records;
     previousLinks = linked;
     let best = 0;

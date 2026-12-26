@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Achievement checks reuse day totals across rapid taps and link refreshes without sessions.
+
 - New rewards suggest an icon as you type and keep any icon you choose.
 - Standalone and embedded Routines can open dated habit check-ins and see completion for the same account without reading answers.
 

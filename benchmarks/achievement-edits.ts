@@ -24,7 +24,7 @@ for (const size of [60, 200]) {
   patch.days.push({ ...emptyDay("0", 20261224), completed: true });
   const next = mergeRecords(records, patch, "after");
   const start = monotonicMilliseconds();
-  const edited = measure(next, links);
+  const edited = measure(next, emptyLinks());
   const split = monotonicMilliseconds();
   const counted = createHabitMetrics()(next, links);
   const end = monotonicMilliseconds();
