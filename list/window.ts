@@ -92,8 +92,12 @@ export function listScrollPhase(event: ScrollPhaseEvent): boolean {
   return false;
 }
 
+// Even in the embedded view the summary button (44 + two 8px margins)
+// and fixed heading (40) cannot scroll or shrink. Until layout supplies
+// the actual list height, exclude only that guaranteed space. Keep partial
+// rows and the normal scroll reserve once the list has been measured.
 function visibleRows(count: number): RowBand {
-  const height = listHeight || viewport().height;
+  const height = listHeight || Math.max(0, viewport().height - (44 + 2 * 8 + 40));
   const end = Math.min(count, Math.ceil((listTop + height) / activeRowHeight));
   return { first: Math.min(end, Math.floor(listTop / activeRowHeight)), end };
 }

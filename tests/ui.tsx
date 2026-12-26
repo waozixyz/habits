@@ -68,6 +68,11 @@ function verify(): boolean {
       bounds("habit-row-fixture-999") === undefined,
       "distant rows are not built"
     );
+    const last = Math.ceil(list!.height / 60) - 1;
+    check(bounds(`habit-row-fixture-${last}`) !== undefined,
+      "first build includes the partially visible bottom row");
+    check(bounds("habit-row-fixture-11") === undefined,
+      "the fixed controls do not reserve extra rows on first build");
     const cell = bounds("habit-day-fixture-0-0");
     const next = bounds("habit-day-fixture-0-1");
     check(cell !== undefined && cell.height === 48 && cell.width >= 48,
