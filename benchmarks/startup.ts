@@ -36,6 +36,8 @@ for (const size of [60, 200]) {
   const compact = compactSnapshot(text);
   const start = clock();
   if (!compact) throw "Missed compact day history";
+  const compactTotals = createHabitMetrics()(compact.records, emptyLinks());
+  const summarized = clock();
   const envelope = parseJson(text);
   const unpacked = clock();
   const parsed = parseJson((envelope.value as { records: string }).records);
@@ -49,12 +51,13 @@ for (const size of [60, 200]) {
   const indexed = clock();
   const balance = balanceOf(rows);
   const end = clock();
+  if (JSON.stringify(compactTotals) !== JSON.stringify(totals)) throw "Compact awards differ";
   if (!row || totals["habit.completed.count"] !== rows.days.length) throw "Wrong history";
   if (JSON.stringify(compact.records) !== JSON.stringify(rows)) throw "Day records differ";
-  print(JSON.stringify({ size, compactMs: start - begin, days: rows.days.length, envelopeMs: unpacked - start,
+  print(JSON.stringify({ size, compactMs: start - begin, days: rows.days.length, envelopeMs: unpacked - summarized,
     parseMs: decoded - unpacked, validateMs: validated - decoded, awardsMs: counted - validated,
-    indexMs: indexed - counted, walletMs: end - indexed, balance, genericDecodeMs: validated - start,
-    compactAndSummariesMs: start - begin + end - validated }));
+    indexMs: indexed - counted, walletMs: end - indexed, balance, genericDecodeMs: validated - summarized,
+    compactAwardsMs: summarized - start, compactAndAwardsMs: summarized - begin }));
 }
 
 // Isolate the two cold overview reads from parsing, awards and rendering.
@@ -76,8 +79,15 @@ for (const size of [60, 200]) {
   if (!compact) throw "Missing compact history";
   const rows = compact.records;
   const plain = { ...rows, days: rows.days.slice(0) };
+  const start = clock();
+  for (let trial = 0; trial < 100; trial++) {
+    for (const habit of rows.habits) {
+      if (indexedDay(rows.days, habit.id, 20261224)) throw "Unexpected check-in today";
+    }
+  }
+  const missingToday100Ms = clock() - start;
   const ranges = overview(rows);
   const general = overview(plain);
   if (ranges.hits !== general.hits || ranges.balance !== general.balance) throw "Overview differs";
-  print(JSON.stringify({ size, ranges, general }));
+  print(JSON.stringify({ size, missingToday100Ms, ranges, general }));
 }

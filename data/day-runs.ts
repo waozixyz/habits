@@ -55,6 +55,11 @@ export function lookupRun(index: DayRuns, id: string, date: number) {
   const runs = index.byHabit["$" + id];
   if (!runs) return undefined;
   for (const run of runs) {
+    // Today is usually newer than every saved date when the overview opens.
+    // Check the newest endpoint before walking the range for each habit.
+    const newest = index.days[run.ascending ? run.end - 1 : run.start];
+    if (date > newest.local_date) continue;
+    if (date === newest.local_date) return newest;
     const at = dayBoundary(index.days, run, date);
     if (at < run.end && index.days[at].local_date === date) return index.days[at];
   }
