@@ -14,6 +14,7 @@ import { drag } from "../list/reorder";
 import {
   beginTableRender,
   dayHeadingMeasurements,
+  measureTable,
   layout,
   tableContentWidth
 } from "../list/layout";
@@ -221,7 +222,7 @@ export function Overview() {
           height={0}
           aria-hidden={true}
         />
-        {tableContent()}
+        {measureTable() ? tableContent() : undefined}
       </div>
     </section>
   );

@@ -45,6 +45,10 @@ function verify(): boolean {
     const root = bounds("screen-overview");
     const list = bounds("habit-drop-list");
     const header = bounds("habit-table-header");
+    const measured = bounds("habit-table-viewport");
+    const table = bounds("habit-table-content");
+    check(measured !== undefined && table !== undefined && measured.width === table.width,
+      "first frame uses measured column widths");
     check(
       root !== undefined && root.height === viewport().height,
       "full-height root"

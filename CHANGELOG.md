@@ -11,7 +11,7 @@
 
 - Rapid check-ins save together, and day counters keep taps made while a save is in progress.
 
-- Open Habits faster and prepare years of history in the background so the first check-in saves sooner.
+- Measure the table before building its first rows and prepare years of history in the background so the first check-in saves sooner.
 - Large habit backups read and merge in steps, preserve restored coins, and honour cancellation after a write conflict.
 - Large changes sync in fewer requests, with smaller batches when the server refuses one.
 - Counts of the same habit on two devices add up, and a habit changed on both keeps both changes. Before, the later one replaced the other.

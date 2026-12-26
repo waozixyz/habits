@@ -48,7 +48,7 @@ export function layout(): TableLayout {
   if (rendered !== undefined) {
     return rendered;
   }
-  const measured = measuredLayout();
+  const measured = measuredLayout(bounds("habit-table-viewport")?.width ?? viewport().width - 56);
   renderedLayout = measured;
   return measured;
 }
@@ -61,10 +61,19 @@ function minimumDayWidth(): number {
   return Math.ceil(minimum);
 }
 
-function measuredLayout(): TableLayout {
+// A cold mount measures the viewport and day headings together. Ziran
+// resolves that read again before presenting the first frame, so no rows
+// need to be constructed with provisional column widths.
+export function measureTable(): boolean {
   const available = bounds("habit-table-viewport");
+  if (available === undefined) return false;
+  renderedLayout = measuredLayout(available.width);
+  return true;
+}
+
+function measuredLayout(width: number): TableLayout {
   return tableLayout(
-    Math.max(0, available ? available.width : viewport().width - 56),
+    Math.max(0, width),
     previewNameWidth.value || savedNameWidth(setting("habits_name_width")),
     minimumDayWidth()
   );
