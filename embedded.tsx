@@ -1,3 +1,4 @@
+import { routineSteps } from "./host/routine-steps";
 import { habits, complete } from "./habit/selectors";
 import { toggleDay } from "./habit/actions";
 import { dayPress } from "./list/day-press";
@@ -362,4 +363,9 @@ export function habitAchievementReader(session: HabitsTabSession) {
     }
     return snapshot;
   };
+}
+
+/** Use the active module's dated check-in projection without an installed app. */
+export function routineRequest(session: HabitsTabSession, request: Record<string, unknown>): string {
+  return session.archive.scope() ? routineSteps(request) : '{"status":"unavailable"}';
 }
