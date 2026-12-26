@@ -56,3 +56,28 @@ for (const size of [60, 200]) {
     indexMs: indexed - counted, walletMs: end - indexed, balance, genericDecodeMs: validated - start,
     compactAndSummariesMs: start - begin + end - validated }));
 }
+
+// Isolate the two cold overview reads from parsing, awards and rendering.
+// An unregistered array of the same row objects exercises the general path.
+function overview(rows: Records) {
+  const start = clock();
+  let hits = 0;
+  for (const habit of rows.habits) {
+    if (indexedDay(rows.days, habit.id, 20261223)) hits++;
+  }
+  const indexed = clock();
+  const balance = balanceOf(rows);
+  const end = clock();
+  return { hits, balance, lookupMs: indexed - start, balanceMs: end - indexed };
+}
+
+for (const size of [60, 200]) {
+  const compact = compactSnapshot(fixture(size));
+  if (!compact) throw "Missing compact history";
+  const rows = compact.records;
+  const plain = { ...rows, days: rows.days.slice(0) };
+  const ranges = overview(rows);
+  const general = overview(plain);
+  if (ranges.hits !== general.hits || ranges.balance !== general.balance) throw "Overview differs";
+  print(JSON.stringify({ size, ranges, general }));
+}

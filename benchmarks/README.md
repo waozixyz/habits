@@ -166,6 +166,12 @@ text. The last three columns run once on the general reader's result.
 The award recount builds the same index the overview uses, so its first lookup
 now fits within one clock tick. The original achievement recount alone took
 69 and 255 ms in an earlier run.
+The final two results measure the cold overview before awards build an index.
+They compare a compact snapshot with an unindexed array of identical row
+objects, checking the same number of matches and the same wallet balance.
+In one Linux run on 26 December, lookup and balance took 7 and 8 ms at 60
+habits and 19 and 17 ms at 200 on the general path. With date ranges each
+operation measured at most 1 ms. The clock reports whole milliseconds.
 Disk I/O, app startup and rendering are outside this benchmark.
 
 ## Checkmark row selectors
