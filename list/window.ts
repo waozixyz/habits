@@ -133,14 +133,19 @@ export function prepareRows(count: number, settled: boolean, idle = false, trave
   // refills. Merely requesting a smaller band earlier shortens the next
   // glide by exactly that distance. Never grow past the idle budget.
   const warm = band.value.end - band.value.first > reserve + 1 + 2 * ahead;
-  const lead = Math.min(3 * reserve, capacity - 2 * reserve - 2);
+  // Spend the same extra rows on the trigger and the replacement. This
+  // keeps the distance between refills while buying time to build each one.
+  // Leave one slot free so a directional band stays distinct from a centered
+  // idle window even when both ends of the viewport cut through a row.
+  const extraLead = Math.max(0, Math.min(Math.ceil(reserve / 2), capacity - 5 * reserve - 3));
+  const lead = Math.min(3 * reserve + extraLead, capacity - 2 * reserve - 2);
   const moving = warm && lead > 2 * reserve &&
     seen.first >= band.value.first && seen.end <= band.value.end;
   // A centered idle window already covers a reversal. Spending its extra
   // margin during release would rebuild rows synchronously under the finger.
   const centered = band.value.first > 0 && band.value.end < count &&
     band.value.end - band.value.first === capacity;
-  const trigger = moving && !centered ? 2 * reserve : reserve;
+  const trigger = moving && !centered ? 2 * reserve + extraLead : reserve;
   const first = Math.max(0, seen.first - (backward ? trigger : reserve));
   const end = Math.min(count, seen.end + (forward ? trigger : reserve));
   if (

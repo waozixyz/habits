@@ -21,19 +21,19 @@ function fill(count: number) {
 }
 
 // Returns whether the list needs a new picture, which must show every visible row.
-function scrollTo(count: number, top: number): boolean {
+function scrollTo(count: number, top: number, viewportHeight = height): boolean {
   const place = {
     scrollLeft: 0,
     scrollTop: top,
     clientWidth: 360,
-    clientHeight: height,
+    clientHeight: viewportHeight,
     scrollWidth: 360,
     scrollHeight: count * activeRowHeight
   };
   const event: ScrollEvent = { currentTarget: place, target: place };
   const drawn = listScrolled(event);
   const rows = retainedRows(false, "");
-  const end = Math.min(count, Math.ceil((top + height) / activeRowHeight));
+  const end = Math.min(count, Math.ceil((top + viewportHeight) / activeRowHeight));
   for (let i = Math.floor(top / activeRowHeight); i < end; i++) {
     check(rows.indexOf(i) >= 0, `row ${i} of ${count} is missing at ${top}`);
   }
@@ -142,6 +142,25 @@ check(scrollTo(200, 1860), "missed fast edge refill");
 check(retainedRows(false, "").indexOf(70) >= 0, "first replacement ended early");
 check(scrollTo(200, 3120), "missed second fast refill");
 check(retainedRows(false, "").indexOf(91) >= 0, "second replacement ended early");
+
+// The Moto viewport is 603px tall. The first 64 rows reach offset 3237.
+// Leave more than two screens to build the next band, in both directions.
+for (const direction of [1, -1]) {
+  const edge = direction === 1 ? 0 : 200 * activeRowHeight - 603;
+  scrollTo(200, edge, 603);
+  prepareRows(200, true, true);
+  const start = edge + direction * 1740;
+  check(scrollTo(200, start, 603), "refill waited until the two-screen boundary");
+  const first = retainedRows(false, "");
+  check(first.length <= 64, "moving window exceeded idle capacity");
+  check(!scrollTo(200, start + direction * 540, 603), "next refill followed too soon");
+  check(scrollTo(200, start + direction * 780, 603), "second refill missed its lead");
+  const second = retainedRows(false, "");
+  check(second.length <= 64, "second window exceeded idle capacity");
+  const advance = direction === 1 ? second[second.length - 1] - first[first.length - 1]
+                                  : first[0] - second[0];
+  check(advance === 13, "next window shortened the glide");
+}
 
 // A quiet host can otherwise sleep through the refill and start it on input.
 scrollTo(200, 6420);
