@@ -5,7 +5,7 @@ import type { DocumentStorage, DocumentWrite } from "ziran/storage/documents";
 import type { Prepared, Snapshot } from "./document";
 import type { SnapshotEncoder } from "./snapshot";
 import type { DayRecord } from "./records";
-import { rememberRuns } from "./day-runs";
+import { checkpointTotals, rememberRuns, type WeekTotals } from "./day-runs";
 import { validScheduleDate } from "../habit/schedules";
 import { escapedDays } from "./compact";
 import { dayEdit } from "./merge";
@@ -67,11 +67,20 @@ export function restoreHistory(storage: DocumentStorage, value: Record<string, u
   const file = storage.read(historyPrefix + h.id);
   if (!file.ok || file.missing || sha256(file.text) !== h.digest) return undefined;
   let days: DayRecord[] | undefined, starts: number[] = [];
+  let summary: WeekTotals | undefined;
   if (file.text.startsWith('"[') && file.text.endsWith(']"')) {
     const parsed = escapedDays(file.text.slice(2, -2));
     if (!parsed) return undefined;
     days = parsed.rows;
     starts = parsed.starts;
+    if (starts.length) {
+      const positions = h.positions;
+      const inserted = decoded.records.days.filter((_, i) => {
+        const pos = positions[i];
+        return isObject(pos) && pos.inserted === true;
+      });
+      summary = checkpointTotals(days, starts, parsed, inserted);
+    }
   } else {
     const parsed = parseJson(file.text);
     if (parsed.ok && Array.isArray(parsed.value) && parsed.value.every(row => validate(row, "day"))) {
@@ -103,16 +112,18 @@ export function restoreHistory(storage: DocumentStorage, value: Record<string, u
           offset++;
         }
       }
+      summary?.edits?.push({ row });
       days.splice(at, 0, row);
     } else {
       const old = days[at];
       if (!old || old.habit_id !== row.habit_id || old.local_date !== row.local_date) return undefined;
+      summary?.edits?.push({ row, previous: old });
       days[at] = row;
     }
   }
   if (starts.length) {
     while (cursor < starts.length) boundary(starts[cursor++] + offset);
-    rememberRuns(days, boundaries);
+    rememberRuns(days, boundaries, summary);
   }
   decoded.records.days = days;
   document.records = undefined;

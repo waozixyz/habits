@@ -1,3 +1,4 @@
+import type { DayDelta } from "./merge";
 import type { DayRecord } from "./records";
 
 // The compact decoder identifies strictly monotone stretches while it already
@@ -5,6 +6,8 @@ import type { DayRecord } from "./records";
 // may recur in several stretches, including duplicate dates in file order.
 interface Run { start: number; end: number; ascending: boolean }
 export interface WeekTotals {
+  owners?: string[]; // Original range owners before a checkpoint split.
+  edits?: DayDelta[];
   weeks?: number[]; // Seven Monday-first counts per range.
   totals?: number[]; // Alternating local date and number of completed habits.
 }
@@ -20,7 +23,10 @@ export function dayRuns(days: DayRecord[]) {
 }
 
 export function rememberRuns(days: DayRecord[], starts: number[], summary?: WeekTotals) {
-  if (!starts.length) return;
+  if (starts.length) latest = ranges(days, starts, summary);
+}
+
+function ranges(days: DayRecord[], starts: number[], summary?: WeekTotals): DayRuns {
   const ordered: Run[] = [], byHabit: Record<string, Run[]> = {};
   for (let i = 0; i < starts.length; i++) {
     const start = starts[i], end = starts[i + 1] ?? days.length;
@@ -30,7 +36,8 @@ export function rememberRuns(days: DayRecord[], starts: number[], summary?: Week
     if (!byHabit[key]) byHabit[key] = [];
     byHabit[key].push(run);
   }
-  latest = { days, ordered, byHabit, weeks: summary?.weeks, totals: summary?.totals };
+  return { days, ordered, byHabit, weeks: summary?.weeks, totals: summary?.totals,
+    owners: summary?.owners, edits: summary?.edits };
 }
 
 // First date >= the target in ascending order, or <= in descending order.
@@ -52,4 +59,20 @@ export function lookupRun(index: DayRuns, id: string, date: number) {
     if (at < run.end && index.days[at].local_date === date) return index.days[at];
   }
   return undefined;
+}
+
+// Validate inserts against the immutable base before splicing shifts its
+// offsets. A repeated date needs the ordinary last-row-wins recount.
+export function checkpointTotals(days: DayRecord[], starts: number[], summary: WeekTotals,
+                                 inserted: DayRecord[]): WeekTotals | undefined {
+  if (!summary.weeks || !summary.totals) return undefined;
+  const base = ranges(days, starts);
+  const seen: Record<string, boolean> = {};
+  for (const row of inserted) {
+    const key = "$" + row.habit_id + ":" + row.local_date;
+    if (seen[key] || lookupRun(base, row.habit_id, row.local_date)) return undefined;
+    seen[key] = true;
+  }
+  return { weeks: summary.weeks, totals: summary.totals, edits: [],
+    owners: starts.map(start => days[start].habit_id) };
 }

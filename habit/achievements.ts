@@ -95,14 +95,16 @@ export function createHabitMetrics() {
     if (!weeks || !totals || linked.days.length) return false;
     // The global date counts are exact only if every saved range contributes
     // once, with no deleted owners, duplicate dates or historical targets.
-    for (const run of index.ordered) {
-      const key = "$" + index.days[run.start].habit_id;
+    const owners = index.owners ?? index.ordered.map(run => index.days[run.start].habit_id);
+    const seen: Record<string, boolean> = {};
+    for (const id of owners) {
+      const key = "$" + id;
       const habit = live[key];
-      if (!habit || index.byHabit[key].length !== 1 || habit.counter_enabled ||
-          habit.schedules.length || changes[key]) return false;
+      if (!habit || seen[key] || habit.counter_enabled || habit.schedules.length || changes[key]) return false;
+      seen[key] = true;
     }
-    for (let i = 0; i < index.ordered.length; i++) {
-      const key = "$" + index.days[index.ordered[i].start].habit_id;
+    for (let i = 0; i < owners.length; i++) {
+      const key = "$" + owners[i];
       const mask = fromWeekdays(live[key].weekdays).weekdays;
       let hits = 0;
       for (let j = 0; j < 7; j++) {
@@ -115,6 +117,7 @@ export function createHabitMetrics() {
       completed += totals[i + 1];
       distinct++;
     }
+    for (const edit of index.edits ?? []) applyDay(linked, edit.previous, edit.row);
     return true;
   }
 

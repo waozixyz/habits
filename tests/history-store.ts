@@ -4,6 +4,9 @@ import { commit, model, setRecordStore, settleWrites, writeStatus } from "../dat
 import { documentName, load } from "../data/document";
 import { emptyDay, newHabit } from "../data/defaults";
 import { compactSnapshot } from "../data/compact";
+import { createHabitMetrics } from "../habit/achievements";
+import { emptyLinks } from "../links/sessions";
+import { dayRuns } from "../data/day-runs";
 import { indexedDay } from "../data/merge";
 import { snapshotEncoder } from "../data/snapshot";
 import { encodeHistory, historyLimit, historyPrefix } from "../data/history";
@@ -53,6 +56,9 @@ function tick(date: number, count: number) {
   if (!fresh.history || file.length > 8000 || fresh.status !== "ok" ||
       JSON.stringify(fresh.records) !== JSON.stringify(expected)) throw "History differs after restart";
   if (indexedDay(fresh.records.days, "a", date)?.count !== count) throw "Restored date lookup";
+  if (dayRuns(fresh.records.days)?.edits?.length !== fresh.history.positions.length ||
+      JSON.stringify(createHabitMetrics()(fresh.records, emptyLinks())) !==
+      JSON.stringify(createHabitMetrics()(expected, emptyLinks()))) throw "Restored award totals";
   return fresh.history;
 }
 const first = tick(20261224, 1);
