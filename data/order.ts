@@ -70,11 +70,12 @@ function orderDay(days: DayRecord[]): boolean {
       change.position === undefined
         ? dayPosition(days, change.row, change.index)
         : change.position;
-    for (let i = change.index; i > low; i--) {
-      days[i] = days[i - 1];
+    if (low !== change.index) {
+      // The merged row is last. Move the suffix once in the runtime.
+      days.pop();
+      days.splice(low, 0, change.row);
+      change.index = low;
     }
-    days[low] = change.row;
-    change.index = low;
   }
   return true;
 }
