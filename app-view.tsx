@@ -30,7 +30,7 @@ import { prepareHistory } from "./data/snapshot";
 import { initialize } from "./setup";
 import { ReorderPreview } from "./list/reorder-view";
 import { dayPress } from "./list/day-press";
-import { buildRowsAhead, listAtRest } from "./list/window";
+import { buildRowsAhead, listAtRest, listDeadline } from "./list/window";
 import { closeAddMenu } from "./list/add-menu";
 import { Overview, Archive } from "./screens/overview";
 import { HabitDetails } from "./screens/habit-details";
@@ -67,7 +67,7 @@ function sleep(time: number): { nextFrame: number } | false {
     wait > 0 &&
     writeStatus.value !== "pending" &&
     records.changes?.() !== undefined
-    ? { nextFrame: time + wait }
+    ? { nextFrame: state.screen.value === "overview" ? listDeadline(time, time + wait) : time + wait }
     : false;
 }
 

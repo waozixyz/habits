@@ -5,7 +5,7 @@ import { mergeRecords } from "../data/merge";
 import { ago, complete, count } from "../habit/selectors";
 import { emptyDay, newHabit } from "../data/defaults";
 import { emptyRecords } from "../data/wire";
-import { activeRowHeight, hasDay, listScrolled, prepareRows, retainedRows } from "../list/window";
+import { activeRowHeight, buildRowsAhead, hasDay, listDeadline, listScrolled, prepareRows, retainedRows } from "../list/window";
 
 function check(ok: boolean, message: string) {
   if (!ok) throw message;
@@ -119,6 +119,17 @@ for (const top of [6060, 5980, 6300, 5700]) {
 check(!scrollTo(200, 6360), "motion reserve depleted too early");
 check(prepareRows(200, true, true), "idle did not restore the second screen");
 check(!prepareRows(200, true, true), "idle repeated a refill");
+
+// A quiet host can otherwise sleep through the refill and start it on input.
+scrollTo(200, 6420);
+buildRowsAhead(1000, false);
+check(listDeadline(1000, 2000) === 1150, "missed first settled measurement");
+check(listDeadline(1150, 2150) === 1750, "missed idle refill");
+check(listDeadline(1150, 1190) === 1190, "delayed unrelated poll");
+scrollTo(200, 6480);
+buildRowsAhead(1300, false);
+check(listDeadline(1450, 2450) === 2050, "movement did not postpone refill");
+check(listDeadline(2050, 3050) === 3050, "expired deadline kept waking the host");
 
 // An unscheduled counter is visible even below its completion threshold.
 const counter = {

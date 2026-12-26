@@ -164,6 +164,14 @@ export function listAtRest(time: number): boolean {
   return !moved && (restsAt < 0 || time >= restsAt);
 }
 
+// The next ordinary account poll may be a second away. A quiet window
+// must still wake for both the first settled measurement and the refill.
+export function listDeadline(time: number, next: number): number {
+  if (restsAt > time) next = Math.min(next, restsAt);
+  if (refillAfter > time) next = Math.min(next, refillAfter);
+  return next;
+}
+
 // Builds rows ahead while nobody touches the list.
 export function buildRowsAhead(time: number, busy: boolean): boolean {
   // Leave the edge animation alone. Only a real scroll schedules extra rows,
