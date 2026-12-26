@@ -1,5 +1,5 @@
 import { bounds, focus, signal, viewport } from "ziran";
-import type { KeyEvent, ScrollEvent } from "ziran";
+import type { KeyEvent, ScrollEvent, ScrollPhaseEvent } from "ziran";
 import { model, recordOwner } from "../data/client";
 import type { HabitRecord, Links, Records } from "../data/records";
 import { dayEdit } from "../data/merge";
@@ -83,6 +83,14 @@ let listHeight = 0;
 let moved = false;
 let refillAfter = -1;
 let restsAt = -1;
+let glideVelocity = 0;
+
+// A release can be followed by a fast glide or by another drag. Observe
+// the velocity here and wait for actual movement before changing the window.
+export function listScrollPhase(event: ScrollPhaseEvent): boolean {
+  glideVelocity = event.phase === "glide" ? event.velocityY : 0;
+  return false;
+}
 
 function visibleRows(count: number): RowBand {
   const height = listHeight || viewport().height;
@@ -150,7 +158,10 @@ export function prepareRows(count: number, settled: boolean, idle = false, trave
   // early enough for a fast reversal without mounting additional rows.
   const margin = Math.floor((capacity - reserve) / 2);
   const reversal = Math.max(reserve, margin - reserve - 2);
-  const trigger = !moving ? reserve : centered ? reversal : 2 * reserve + extraLead;
+  // At a screen per 100 ms the next update can cross the entire remaining
+  // margin. Once the finger has lifted, spend the drag reserve on preparation.
+  const fastGlide = glideVelocity * travel > 0 && Math.abs(glideVelocity) * 100 >= reserve * activeRowHeight;
+  const trigger = !moving ? reserve : centered && !fastGlide ? reversal : 2 * reserve + extraLead;
   const first = Math.max(0, seen.first - (backward ? trigger : reserve));
   const end = Math.min(count, seen.end + (forward ? trigger : reserve));
   if (

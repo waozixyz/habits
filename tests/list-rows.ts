@@ -5,7 +5,7 @@ import { mergeRecords } from "../data/merge";
 import { ago, complete, count } from "../habit/selectors";
 import { emptyDay, newHabit } from "../data/defaults";
 import { emptyRecords } from "../data/wire";
-import { activeRowHeight, buildRowsAhead, hasDay, listDeadline, listScrolled, prepareRows, retainedRows } from "../list/window";
+import { activeRowHeight, buildRowsAhead, hasDay, listDeadline, listScrolled, listScrollPhase, prepareRows, retainedRows } from "../list/window";
 
 function check(ok: boolean, message: string) {
   if (!ok) throw message;
@@ -143,6 +143,25 @@ for (const direction of [1, -1]) {
   check(!scrollTo(200, 6000 + direction * 720, 603), "Moto refill during release");
   check(scrollTo(200, 6000 + direction * 900, 603), "Moto reversal refill started late");
   check(retainedRows(false, "").length <= 64, "reversal exceeded the warm budget");
+}
+
+// A fast release can consume the entire reversal margin during one refill.
+// A drag, a slow glide and a change of direction still keep the warm rows.
+for (const direction of [1, -1]) {
+  scrollTo(200, 6000, 603);
+  prepareRows(200, true, true);
+  const target = {scrollLeft: 0, scrollTop: 6000, clientWidth: 360, clientHeight: 603,
+    scrollWidth: 360, scrollHeight: 12000};
+  const sample = {currentTarget: target, target, velocityX: 0, velocityY: 8 * direction, distance: 0};
+  check(!listScrollPhase({...sample, phase: "release"}), "release caused a rebuild");
+  check(!scrollTo(200, 6000 + direction * 480, 603), "drag rebuilt");
+  listScrollPhase({...sample, phase: "glide", velocityY: direction});
+  check(!scrollTo(200, 6000 + direction * 600, 603), "slow glide rebuilt");
+  check(!listScrollPhase({...sample, phase: "glide"}), "glide callback rebuilt");
+  check(!scrollTo(200, 6000 + direction * 540, 603), "opposite movement rebuilt");
+  check(scrollTo(200, 6000 + direction * 720, 603), "fast glide waited for the drag threshold");
+  check(retainedRows(false, "").length <= 64, "glide exceeded the warm budget");
+  listScrollPhase({...sample, phase: "rest"});
 }
 
 // Replay the first two delayed callbacks of a Moto fling at the top edge.

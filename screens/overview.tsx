@@ -26,6 +26,7 @@ import {
   activeRowHeight,
   inactiveHabits,
   listScrolled,
+  listScrollPhase,
   retainedRows,
   retainHabit,
   rowTab
@@ -192,6 +193,7 @@ function tableContent() {
         id="habit-drop-list"
         className="habit-list-scroll"
         onScroll={listScrolled}
+        onScrollPhase={listScrollPhase}
       >
         <div id="habit-active-rows">
           {VirtualList(activeList)}
