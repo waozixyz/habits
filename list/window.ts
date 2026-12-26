@@ -71,13 +71,6 @@ interface RowBand {
   end: number;
 }
 
-// The host also tells where a scrolling box stands, which the types leave out.
-interface ListBox {
-  y: number;
-  height: number;
-  scrollY: number;
-}
-
 let listTop = 0;
 let listHeight = 0;
 let moved = false;
@@ -244,8 +237,15 @@ export function buildRowsAhead(time: number, busy: boolean): boolean {
     return false;
   }
   // Its box stays where it is, so asking for it doesn't disturb a moving list.
-  const list = bounds("habit-drop-list") as ListBox | undefined;
+  const list = bounds("habit-drop-list");
   if (list === undefined) {
+    return false;
+  }
+  // At an endpoint the offset stops before the glow or stretch. Leave
+  // urgent coverage to listScrolled and keep the pending refill until a
+  // quiet sample. The deadline also wakes a sleeping host to check again.
+  if (list.scrollEdgeActive) {
+    restsAt = time + restTime;
     return false;
   }
   listTop = Math.max(0, list.scrollY);
