@@ -3,6 +3,7 @@ import { sha256 } from "ziran/crypto/sha256";
 import { isObject } from "ziran/json/json";
 import type { DocumentStorage, DocumentWrite } from "ziran/storage/documents";
 import type { Prepared, Snapshot } from "./document";
+import type { SnapshotEncoder } from "./snapshot";
 import type { DayRecord } from "./records";
 import { escapedDays } from "./compact";
 import { dayEdit } from "./merge";
@@ -95,7 +96,7 @@ export function restoreHistory(storage: DocumentStorage, value: Record<string, u
 }
 
 export function encodeHistory(next: Prepared, history: History,
-  encode?: (next: Prepared, before?: Snapshot, delta?: DayRecord[]) => string) {
+  encode?: SnapshotEncoder) {
   const days = history.positions.map(pos => next.records.days[pos.at]);
   if (encode) {
     return '{"version":2,"history":' + JSON.stringify(history) +

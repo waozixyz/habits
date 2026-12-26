@@ -3,6 +3,7 @@ import { documents, type DocumentStorage, type DocumentWrite } from "ziran/stora
 import { commit, model, setRecordStore, settleWrites, writeStatus } from "../data/client";
 import { documentName, load } from "../data/document";
 import { emptyDay, newHabit } from "../data/defaults";
+import { compactSnapshot } from "../data/compact";
 import { snapshotEncoder } from "../data/snapshot";
 import { encodeHistory, historyLimit, historyPrefix } from "../data/history";
 import { createStore } from "../data/store";
@@ -24,6 +25,12 @@ for (const habits of [tea, tea, [newHabit("a", "Other \\ name", 0)]]) {
   if (encodeHistory({ records, document }, history, encode) !== expected) throw "Cached history differs";
 }
 const initial = JSON.stringify({ version: 1, receipts: {}, records: JSON.stringify(seed) });
+const warm = snapshotEncoder();
+const verified = compactSnapshot(initial, warm);
+if (!verified || verified.records.days.length !== seed.days.length) throw "Compact shell rejected";
+const meta = { id: "a", digest: "b", count: seed.days.length, positions: [{ at: 2, inserted: false }] };
+if (encodeHistory(verified, meta, warm) !== encodeHistory(verified, meta)) throw "First delta differs";
+if (compactSnapshot(" " + initial, warm)) throw "Noncanonical shell accepted";
 function wait(write?: DocumentWrite) {
   const until = Date.now() + 10000;
   while (write && !write.done()) {

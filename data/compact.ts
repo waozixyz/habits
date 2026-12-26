@@ -3,6 +3,7 @@ import { isObject } from "ziran/json/json";
 import { compact_days } from "./compact-days.c";
 import type { Document, Prepared } from "./document";
 import { decodeRecords, validate } from "./wire";
+import type { SnapshotEncoder } from "./snapshot";
 import type { DayRecord } from "./records";
 
 // Extended day rows still have a reusable array when the framing is exact.
@@ -22,7 +23,7 @@ export function escapedDays(body: string): DayRecord[] | undefined {
 // Read the ordinary v1 document with its large days array taken out. Prove
 // the exact location by reproducing the entire shell with a null sentinel.
 // An occurrence in nested metadata or a string cannot pass this comparison.
-export function compactSnapshot(text: string): Prepared | undefined {
+export function compactSnapshot(text: string, encode?: SnapshotEncoder): Prepared | undefined {
   if (text.length < 65536) return undefined;
   const key = '\\"days\\":[';
   const at = text.indexOf(key);
@@ -34,15 +35,18 @@ export function compactSnapshot(text: string): Prepared | undefined {
       !isObject(shell.value.receipts) || typeof shell.value.records !== "string") return undefined;
   const decoded = decodeRecords(shell.value.records);
   if (!decoded.ok || decoded.records.days.length !== 0) return undefined;
-  const expected = JSON.stringify({ ...shell.value,
-    records: JSON.stringify({ ...decoded.records, days: null }) });
+  // Validation already has to reproduce the shell byte for byte. Let the
+  // writable store retain these fields for the first check-in as well.
+  const document = shell.value as Document;
+  const expected = encode
+    ? encode({ document, records: decoded.records }, undefined, null)
+    : JSON.stringify({ ...shell.value, records: JSON.stringify({ ...decoded.records, days: null }) });
   if (expected !== text.slice(0, start - 1) + "null" + text.slice(end + 1)) return undefined;
   const days = escapedDays(text.slice(start, end));
   if (!days) return undefined;
   decoded.records.days = days;
   // As with a paged write, retain the exact original bytes in expected.text.
   // A metadata-only change will materialize the full records string on demand.
-  const document = shell.value as Document;
   document.records = undefined;
   return { document, records: decoded.records, daySpan: { start, end } };
 }

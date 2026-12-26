@@ -138,21 +138,25 @@ function updatePages(days: DayRecord[], before?: Snapshot) {
   return pages;
 }
 
+// Undefined writes the full set of pages. Null reproduces the compact
+// reader's validation sentinel. An array writes a split history delta.
+export type SnapshotEncoder = (next: Prepared, before?: Snapshot, delta?: DayRecord[] | null) => string;
+
 // Cache the remaining fields per store.
-export function snapshotEncoder() {
+export function snapshotEncoder(): SnapshotEncoder {
   const fields: Record<string, Fragment> = {},
     values: Record<string, unknown> = {};
-  return (next: Prepared, before?: Snapshot, delta?: DayRecord[]): string => {
+  return (next: Prepared, before?: Snapshot, delta?: DayRecord[] | null): string => {
     const records = next.records,
       document = next.document;
-    if (!delta && records.days.length < pageSize) {
+    if (delta === undefined && records.days.length < pageSize) {
       prepareHistory(records.days);
       document.records = JSON.stringify(records);
       return JSON.stringify(document);
     }
     // A split history writes only the changed days. Reuse the same immutable
     // fields without replacing the full pages needed by a later handoff.
-    if (!delta) {
+    if (delta === undefined) {
       pages = updatePages(records.days, before);
       covered = records.days.length;
       previous = records.days;
@@ -174,7 +178,7 @@ export function snapshotEncoder() {
         quoted.push(",");
       }
       if (key === "days") {
-        if (delta) {
+        if (delta !== undefined) {
           add(fragment('"days":' + JSON.stringify(delta)));
           continue;
         }

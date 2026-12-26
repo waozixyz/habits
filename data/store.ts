@@ -27,7 +27,7 @@ export function createStore(
   let readVersion: string | undefined;
   function current(): Snapshot {
     readVersion = undefined;
-    const snapshot = load(storage, valid, true);
+    const snapshot = load(storage, valid, true, encodeSnapshot);
     last = snapshot.status === "ok" ? snapshot : undefined;
     return snapshot;
   }
@@ -256,7 +256,7 @@ export function createStore(
     return attempt(change, revision, current(), false, previewDay)!;
   }
   function commitResult(id: string, revision: string): RecordReceipt {
-    const before = load(storage, valid, true);
+    const before = load(storage, valid, true, encodeSnapshot);
     if (before.status !== "ok") {
       return { status: before.status, revision: "" };
     }

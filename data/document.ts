@@ -1,4 +1,5 @@
 import { prepareCheckpoint, restoreHistory, type History, type DayCheckpoint } from "./history";
+import type { SnapshotEncoder } from "./snapshot";
 import { compactSnapshot } from "./compact";
 import { parseJson } from "ziran";
 import { isObject } from "ziran/json/json";
@@ -59,7 +60,8 @@ export function latestSnapshot(snapshot: Snapshot): boolean {
 export function load(
   storage: DocumentStorage,
   valid?: (document: Document) => boolean,
-  editable = false
+  editable = false,
+  encode?: SnapshotEncoder
 ): Snapshot {
   const contents = storage.read(documentName),
     empty: Document = { version: 1, records: "", receipts: {} };
@@ -88,7 +90,7 @@ export function load(
       expected: { missing: true }
     };
   }
-  const compact = compactSnapshot(contents.text);
+  const compact = compactSnapshot(contents.text, encode);
   if (compact && (!valid || valid(compact.document))) {
     const snapshot = keep(contents.text, valid, compact.records, compact.document);
     snapshot.daySpan = compact.daySpan;
