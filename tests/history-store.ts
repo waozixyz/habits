@@ -197,3 +197,35 @@ if ("checkpoint" in background.read(documentName)) {
     throw "Native edit crossed accounts";
   print("PASS native first save completes on the original account without polling");
 }
+
+// A day delta can still have a large header. Keep both checkpoint and
+// subsequent encoding out of the tap, then flush the latter on handoff.
+const wide = documents("habits-wide-header");
+const many = { ...seed, habits: seed.habits.slice() };
+for (let i = 1; i < 100; i++) many.habits.push(newHabit("h" + i, "Habit " + i, i));
+const source = JSON.stringify({ version: 1, receipts: {}, records: JSON.stringify(many) });
+wait(wide.write(documentName, source));
+const wideStore = createStore(wide);
+const base = wideStore.read().records.revision;
+const delayedFirst = wideStore.commit({ base, id: "wide-first", records: patch }, true);
+if (!delayedFirst.submit || !delayedFirst.preview?.days[3000].completed || delayedFirst.write)
+  throw "Large first header was encoded during dispatch";
+const submitted = delayedFirst.submit();
+wait(submitted.write);
+const afterFirst = wideStore.read().records;
+if (!afterFirst.days[3000].completed || afterFirst.habits.length !== 100) throw "Missing first edit";
+const receipt = wideStore.commit({ base: afterFirst.revision, id: "wide-repeat", records: undo }, true);
+if (!receipt.submit || !receipt.preview || receipt.preview.days[3000].completed || receipt.write)
+  throw "Large repeat header was encoded during dispatch";
+wait(receipt.submit().write);
+setRecordStore(createStore(wide));
+commit(patch, undefined, undefined, true);
+if (!model.value.days[3000].completed || settleWrites()) throw "Large header did not preserve preview";
+setRecordStore(createStore(other));
+const end = Date.now() + 5000;
+const reloaded = documents("habits-wide-header");
+while (!load(reloaded).records.days[3000]?.completed) {
+  if (Date.now() > end) throw "Lost large header on account change";
+}
+if (!other.read(documentName).missing) throw "Large header crossed accounts";
+print("PASS large first and repeat headers leave dispatch and flush on handoff");

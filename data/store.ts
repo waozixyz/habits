@@ -11,6 +11,10 @@ import type { Records, Commit } from "./records";
 import type { Status } from "./endpoints";
 import type { RecordReceipt } from "./contracts";
 
+// A one-day delta still copies the escaped habit definitions and receipts.
+// Keep only short headers on the input path, including on the first checkpoint.
+const immediateHeaderLimit = 32 * 1024;
+
 export function createStore(
   storage: DocumentStorage,
   prepare?: (
@@ -100,11 +104,14 @@ export function createStore(
     if (before.expected === undefined) {
       return guess ? undefined : { status: "failed", revision: "" };
     }
-    // Submitting a bounded edit during dispatch lets storage run alongside
-    // drawing. Only full saves and large envelopes need a preview frame.
-    const small = (before.checkpoint || (before.history && before.history.positions.length < historyLimit &&
-      (before.expected.text?.length ?? 0) < 262144)) && dayEdit(next.records.days)?.before === before.records.days;
-    if (previewDay && !small && next.records.days.length >= 128 && change.records.days.length === 1) {
+    // The compact decoder already measured the header without the days.
+    // Avoid inspecting a multi-megabyte source string again during a tap.
+    const small = before.checkpoint
+      ? before.daySpan !== undefined && before.daySpan.headerLength < immediateHeaderLimit
+      : before.history && before.history.positions.length < historyLimit &&
+        (before.expected.text?.length ?? 0) < immediateHeaderLimit;
+    if (previewDay && next.records.days.length >= 128 && change.records.days.length === 1 &&
+        (!small || dayEdit(next.records.days)?.before !== before.records.days)) {
       // Never defer reselecting an owner or merging against a moving model.
       // Only the expensive encoding and conditional submission remain.
       return {

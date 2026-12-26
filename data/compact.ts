@@ -48,5 +48,5 @@ export function compactSnapshot(text: string, encode?: SnapshotEncoder): Prepare
   // As with a paged write, retain the exact original bytes in expected.text.
   // A metadata-only change will materialize the full records string on demand.
   document.records = undefined;
-  return { document, records: decoded.records, daySpan: { start, end } };
+  return { document, records: decoded.records, daySpan: { start, end, headerLength: expected.length } };
 }

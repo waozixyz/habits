@@ -20,7 +20,7 @@ export interface Document {
 }
 
 export interface Prepared {
-  daySpan?: { start: number; end: number };
+  daySpan?: { start: number; end: number; headerLength: number };
   document: Document;
   records: Records;
 }
