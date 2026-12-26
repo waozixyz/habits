@@ -5,8 +5,10 @@ import { integer } from "ziran/text/ascii";
 import { recordOwner, readStatus } from "../data/client";
 import { saveReward, deleteReward, findReward, canChangeShop } from "./actions";
 import { rewardIcon, rewardPrice, validRewardName } from "./validation";
+import { suggestRewardIcon } from "./icon-tags";
 import { activityPageSize } from "./activity";
 
+let iconPicked = false;
 let draftOwner = -1,
   draftVersion = 0;
 export const form = {
@@ -27,7 +29,19 @@ export function iconColumns(): number {
   return Math.max(1, Math.floor((box ? box.width : shopWidth() - 32) / 52));
 }
 
+export function setRewardName(value: string) {
+  form.name.value = value;
+  if (!form.editing.value && !iconPicked) form.icon.value = suggestRewardIcon(value);
+}
+
+export function pickRewardIcon(id: number) {
+  iconPicked = true;
+  form.icon.value = id;
+  form.iconsOpen.value = false;
+}
+
 export function resetForm() {
+  iconPicked = false;
   draftVersion++;
   draftOwner = recordOwner.value;
   form.editing.value = "";

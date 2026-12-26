@@ -7,6 +7,8 @@ import { gridRows } from "ziran/ui/grid";
 import {
   form,
   iconColumns,
+  setRewardName,
+  pickRewardIcon,
   canSave,
   submitReward,
   removeReward,
@@ -62,7 +64,7 @@ export function RewardForm() {
             placeholder={t(state.locale.value, "shop_name_placeholder")}
             value={form.name.value}
             onInput={(value) => {
-              form.name.value = value;
+              setRewardName(value);
             }}
           />
         </div>
@@ -84,8 +86,7 @@ export function RewardForm() {
                   aria-label={iconLabel(id)}
                   aria-pressed={form.icon.value === id}
                   onClick={() => {
-                    form.icon.value = id;
-                    form.iconsOpen.value = false;
+                    pickRewardIcon(id);
                   }}
                 >
                   <RewardIcon id={() => id} size={24} />
