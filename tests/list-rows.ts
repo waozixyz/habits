@@ -120,6 +120,18 @@ check(!scrollTo(200, 6360), "motion reserve depleted too early");
 check(prepareRows(200, true, true), "idle did not restore the second screen");
 check(!prepareRows(200, true, true), "idle repeated a refill");
 
+// A fast glide can consume the last screen while a warm 60-row window
+// is being replaced. Begin at 1.5 screens, then use the ordinary budget.
+for (const direction of [1, -1]) {
+  scrollTo(200, 6000);
+  prepareRows(200, true, true);
+  check(!scrollTo(200, 6000 + direction * 600), "warm window moved too early");
+  check(scrollTo(200, 6000 + direction * 720), "late warm-window handoff");
+  const moving = retainedRows(false, "");
+  check(moving.length === 40, "warm handoff increased the motion budget");
+  check(!scrollTo(200, 6000 + direction * 721), "handoff immediately repeated");
+}
+
 // A quiet host can otherwise sleep through the refill and start it on input.
 scrollTo(200, 6420);
 buildRowsAhead(1000, false);
