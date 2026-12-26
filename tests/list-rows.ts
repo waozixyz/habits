@@ -211,7 +211,14 @@ for (const speed of [0, -7]) {
   check(scrollTo(200, 4980, 603), "missed measured return");
   check(retainedRows(false, "")[0] === (speed ? 58 : 50), "oversized first return batch");
   check(scrollTo(200, 4140, 603), "moving window did not recover");
-  check(retainedRows(false, "")[0] === 30, "moving lead was shortened");
+  const second = retainedRows(false, "")[0];
+  check(second === (speed ? 41 : 33), "second batch exceeded 17 new rows");
+  // Decelerate through the next two batches and regain the full 39-row lead.
+  check(scrollTo(200, (second + 19) * 60, 603), "third batch was late");
+  const third = retainedRows(false, "")[0];
+  check(third === second - 17, "third batch did not keep pace");
+  check(scrollTo(200, (third + 23) * 60, 603), "last batch was late");
+  check(retainedRows(false, "")[0] === third + 23 - 39, "moving lead was shortened");
   listScrollPhase({...sample, phase: "rest"});
 }
 

@@ -163,10 +163,13 @@ export function prepareRows(count: number, settled: boolean, idle = false, trave
   // early enough for a fast reversal without mounting additional rows.
   const margin = Math.floor((capacity - reserve) / 2);
   const reversal = Math.max(reserve, margin - reserve - 2);
-  // A partial first batch needs a little travel before its follow-up.
-  const partial = moving && !centered && band.value.end - band.value.first < lead + 2 * reserve + 1;
+  // Leave three rows of travel after a short batch. Restore the normal
+  // trigger as each successive batch increases the prepared lead.
+  const width = band.value.end - band.value.first;
+  const partial = moving && !centered && width < lead + 2 * reserve + 1;
+  const rolling = 2 * reserve + extraLead;
   const trigger = !moving ? reserve : centered && !fastGlide ? reversal
-    : partial ? 2 * reserve : 2 * reserve + extraLead;
+    : partial ? Math.min(rolling, width - 2 * reserve - 4) : rolling;
   const first = Math.max(0, seen.first - (backward ? trigger : reserve));
   const end = Math.min(count, seen.end + (forward ? trigger : reserve));
   if (
@@ -184,11 +187,14 @@ export function prepareRows(count: number, settled: boolean, idle = false, trave
   // event. Keep three screens then, and split again for a confirmed fast
   // glide or when even the last complete screen has been consumed.
   let far = moving ? lead : 2 * ahead - reserve - 1;
-  if (centered && moving && (forward || backward)) {
+  if ((centered || partial) && moving && (forward || backward)) {
     const remaining = forward ? band.value.end - seen.end : seen.first - band.value.first;
     const urgent = fastGlide || remaining + 1 < reserve;
     const initial = urgent ? Math.max(2 * reserve + 3, remaining + reserve + 2) : 3 * reserve;
-    far = Math.min(lead, initial);
+    // Restoring the whole lead in the second batch only moves the stall
+    // to the next boundary. Limit new rows while the list catches up.
+    const follow = Math.max(2 * reserve + 3, remaining + ahead);
+    far = Math.min(lead, partial ? follow : initial);
   }
   const before = forward ? reserve + 1 : backward ? far : ahead;
   const after = backward ? reserve + 1 : forward ? far : ahead;
