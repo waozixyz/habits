@@ -5,6 +5,7 @@ import type {
   Records,
   Links
 } from "../data/records";
+import { dayRuns } from "../data/day-runs";
 import type { DayDelta } from "../data/merge";
 import { awardDays, dayEdit, daySequence } from "../data/merge";
 import { dayOrdinal, weekday } from "ziran/time/calendar";
@@ -98,7 +99,8 @@ export function createHabitMetrics() {
     // Repeated weekly schedules share the same small set of calendar days.
     // Resolve the weekday once per distinct date during this recount.
     const weekdays: Record<string, number> = {};
-    const byHabit = awardDays(records.days);
+    const index = dayRuns(records.days);
+    const byHabit = index ? undefined : awardDays(records.days);
     for (const row of records.changes) {
       if (row.kind !== 8 || row.deleted_at !== 0) {
         continue;
@@ -118,17 +120,33 @@ export function createHabitMetrics() {
       if (!starterIds.includes(habit.id)) {
         created++;
       }
-      const saved: Record<string, DayRecord> = byHabit[key] ?? {};
+      const runs = index?.byHabit[key];
       const counts = sessionCounts(linked, habit);
-      const days = Object.keys(saved);
       const linkedDates = Object.keys(counts);
+      const weekly = !habit.counter_enabled && !changes[key] && !habit.schedules.length && !linkedDates.length;
+      // One strictly monotone range has no duplicate dates. Read it in place
+      // and leave the overview's sparse edit index intact. Across ranges the
+      // last row wins for awards, unlike the overview's first-row lookup.
+      const direct = weekly && runs?.length === 1 ? runs[0] : undefined;
+      const saved: Record<string, DayRecord> = byHabit?.[key] ?? {};
+      if (runs && !direct) {
+        for (const run of runs) {
+          for (let i = run.start; i < run.end; i++) {
+            const row = records.days[i];
+            saved[String(row.local_date)] = row;
+          }
+        }
+      }
+      const days = Object.keys(saved);
       matched[key] = 0;
-      if (!habit.counter_enabled && !changes[key] && !habit.schedules.length && !linkedDates.length) {
+      if (weekly) {
         const mask = fromWeekdays(habit.weekdays).weekdays;
         let hits = 0;
-        for (const date of days) {
-          const row = saved[date];
+        const end = direct ? direct.end : days.length;
+        for (let i = direct ? direct.start : 0; i < end; i++) {
+          const row = direct ? records.days[i] : saved[days[i]];
           if (!row.completed && row.count <= 0 && row.session_count <= 0) continue;
+          const date = direct ? String(row.local_date) : days[i];
           completed++;
           const before = dates[date] ?? 0;
           if (!before) distinct++;

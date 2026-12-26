@@ -40,9 +40,13 @@ function read(body: string) {
 const snapshot = read(text);
 if (snapshot.status !== "ok" || snapshot.document.records !== undefined ||
     snapshot.expected?.text !== text || JSON.stringify(snapshot.records) !== envelope.records) throw "Compact read";
+const metrics = createHabitMetrics();
+if (JSON.stringify(metrics(snapshot.records, emptyLinks())) !==
+    JSON.stringify(createHabitMetrics()(rows, emptyLinks()))) throw "Descending range awards";
 const patch = emptyRecords("patch");
 patch.days.push({ ...rows.days[0], completed: false });
 const changed = mergeRecords(snapshot.records, patch, "after");
+if (metrics(changed, emptyLinks())["habit.completed.count"] !== 449) throw "Edit after range awards";
 const updated = snapshotEncoder()({ document: { ...snapshot.document }, records: changed }, snapshot);
 if (updated !== JSON.stringify({ ...envelope, records: JSON.stringify(changed) })) throw "First paged edit";
 if (encodeDocument(snapshot.document, snapshot.records) !== text) throw "Metadata lost";
@@ -135,6 +139,11 @@ for (let i = 0; i < 600; i++) {
   if (indexedDay(packed.days, row.habit_id, row.local_date) !== row) throw "Range position";
 }
 if (indexedDay(packed.days, "other", 20240311) || indexedDay(packed.days, "missing", start)) throw "Range miss";
+for (const counter of [false, true]) {
+  const habits = [mixed.habits[0], { ...mixed.habits[1], counter_enabled: counter, counter_target: 2 }];
+  if (JSON.stringify(createHabitMetrics()({ ...packed, habits }, emptyLinks())) !==
+      JSON.stringify(createHabitMetrics()({ ...mixed, habits }, emptyLinks()))) throw "Mixed range awards";
+}
 const update = emptyRecords("");
 update.days.push({ ...packed.days[1], count: 23 });
 const revised = mergeRecords(packed, update, "changed");

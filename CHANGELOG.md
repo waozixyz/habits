@@ -3,7 +3,7 @@
 ## [Unreleased]
 
 - Habits opens large histories using date ranges. Check-ins show the edited day before encoding large saves and insert new account days faster in long histories.
-- Achievement checks reuse day totals across rapid taps and link refreshes without sessions.
+- Achievement checks read weekly histories directly from saved date ranges and reuse day totals across rapid taps and link refreshes without sessions.
 - New rewards suggest an icon as you type and keep any icon you choose.
 - Standalone and embedded Routines can open dated habit check-ins and see completion for the same account without reading answers.
 
