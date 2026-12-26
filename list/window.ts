@@ -163,7 +163,10 @@ export function prepareRows(count: number, settled: boolean, idle = false, trave
   // early enough for a fast reversal without mounting additional rows.
   const margin = Math.floor((capacity - reserve) / 2);
   const reversal = Math.max(reserve, margin - reserve - 2);
-  const trigger = !moving ? reserve : centered && !fastGlide ? reversal : 2 * reserve + extraLead;
+  // A partial first batch needs a little travel before its follow-up.
+  const partial = moving && !centered && band.value.end - band.value.first < lead + 2 * reserve + 1;
+  const trigger = !moving ? reserve : centered && !fastGlide ? reversal
+    : partial ? 2 * reserve : 2 * reserve + extraLead;
   const first = Math.max(0, seen.first - (backward ? trigger : reserve));
   const end = Math.min(count, seen.end + (forward ? trigger : reserve));
   if (
@@ -176,12 +179,17 @@ export function prepareRows(count: number, settled: boolean, idle = false, trave
   // At an endpoint the clipped side needs no reserve. Keep enough of that
   // space on the other side to reverse a full screen before the next refill.
   const edgeRows = settled ? 0 : 3 * reserve;
-  // A late reversal can leave less than a full screen of complete rows.
-  // Building the entire directional lead then takes longer than those rows
-  // last. Publish two screens first, retaining enough for a warm follow-up.
-  const remaining = forward ? band.value.end - seen.end : seen.first - band.value.first;
-  const urgent = centered && moving && (forward || backward) && remaining + 1 < reserve;
-  const far = moving ? (urgent ? Math.min(lead, 2 * reserve + 3) : lead) : 2 * ahead - reserve - 1;
+  // The first refill from a centered window replaces many more rows than
+  // a rolling refill. At release we may still be waiting for the velocity
+  // event. Keep three screens then, and split again for a confirmed fast
+  // glide or when even the last complete screen has been consumed.
+  let far = moving ? lead : 2 * ahead - reserve - 1;
+  if (centered && moving && (forward || backward)) {
+    const remaining = forward ? band.value.end - seen.end : seen.first - band.value.first;
+    const urgent = fastGlide || remaining + 1 < reserve;
+    const initial = urgent ? Math.max(2 * reserve + 3, remaining + reserve + 2) : 3 * reserve;
+    far = Math.min(lead, initial);
+  }
   const before = forward ? reserve + 1 : backward ? far : ahead;
   const after = backward ? reserve + 1 : forward ? far : ahead;
   const start = Math.max(0, Math.min(seen.first - before, count - edgeRows));

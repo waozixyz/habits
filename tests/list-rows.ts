@@ -198,6 +198,23 @@ for (const direction of [1, -1]) {
   check(next.length <= 64 && next.length > partial.length, "second stage did not recover the moving window");
 }
 
+// The real return used rows 71 through 134, with 12 rows left when
+// scrollTop reached 4980. Even before the glide event, avoid a 27-row build.
+for (const speed of [0, -7]) {
+  scrollTo(200, 5820, 603);
+  prepareRows(200, true, true);
+  check(retainedRows(false, "")[0] === 71, "unexpected Moto starting window");
+  const target = {scrollLeft: 0, scrollTop: 4980, clientWidth: 360, clientHeight: 603,
+    scrollWidth: 360, scrollHeight: 12000};
+  const sample = {currentTarget: target, target, velocityX: 0, velocityY: speed, distance: 0};
+  listScrollPhase({...sample, phase: speed ? "glide" : "release"});
+  check(scrollTo(200, 4980, 603), "missed measured return");
+  check(retainedRows(false, "")[0] === (speed ? 58 : 50), "oversized first return batch");
+  check(scrollTo(200, 4140, 603), "moving window did not recover");
+  check(retainedRows(false, "")[0] === 30, "moving lead was shortened");
+  listScrollPhase({...sample, phase: "rest"});
+}
+
 // Replay the first two delayed callbacks of a Moto fling at the top edge.
 scrollTo(200, 0);
 prepareRows(200, true, true);
