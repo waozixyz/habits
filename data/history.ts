@@ -99,8 +99,7 @@ export function encodeHistory(next: Prepared, history: History,
   encode?: SnapshotEncoder) {
   const days = history.positions.map(pos => next.records.days[pos.at]);
   if (encode) {
-    return '{"version":2,"history":' + JSON.stringify(history) +
-      ',"document":' + encode(next, undefined, days) + '}';
+    return encode(next, undefined, { history, days });
   }
   const records = JSON.stringify({ ...next.records, days });
   next.document.records = undefined;

@@ -1,5 +1,6 @@
 import { monotonicMilliseconds } from "ziran/time/time";
 import type { Prepared, Snapshot } from "./document";
+import type { History } from "./history";
 import type { DayRecord } from "./records";
 import { dayEdit } from "./merge";
 
@@ -139,14 +140,19 @@ function updatePages(days: DayRecord[], before?: Snapshot) {
 }
 
 // Undefined writes the full set of pages. Null reproduces the compact
-// reader's validation sentinel. An array writes a split history delta.
-export type SnapshotEncoder = (next: Prepared, before?: Snapshot, delta?: DayRecord[] | null) => string;
+// reader's validation sentinel. Join the split document and its envelope in
+// one pass so a check-in never copies the entire encoded habit list again.
+interface HistoryDelta {
+  history: History;
+  days: DayRecord[];
+}
+export type SnapshotEncoder = (next: Prepared, before?: Snapshot, delta?: HistoryDelta | null) => string;
 
 // Cache the remaining fields per store.
 export function snapshotEncoder(): SnapshotEncoder {
   const fields: Record<string, Fragment> = {},
     values: Record<string, unknown> = {};
-  return (next: Prepared, before?: Snapshot, delta?: DayRecord[] | null): string => {
+  return (next: Prepared, before?: Snapshot, delta?: HistoryDelta | null): string => {
     const records = next.records,
       document = next.document;
     if (delta === undefined && records.days.length < pageSize) {
@@ -179,7 +185,7 @@ export function snapshotEncoder(): SnapshotEncoder {
       }
       if (key === "days") {
         if (delta !== undefined) {
-          add(fragment('"days":' + JSON.stringify(delta)));
+          add(fragment('"days":' + JSON.stringify(delta === null ? null : delta.days)));
           continue;
         }
         add(fragment('"days":['));
@@ -201,7 +207,9 @@ export function snapshotEncoder(): SnapshotEncoder {
     }
     quoted.push('}"');
     const names = Object.keys(document),
-      output: string[] = ["{"];
+      output: string[] = delta
+        ? ['{"version":2,"history":' + JSON.stringify(delta.history) + ',"document":{']
+        : ["{"];
     for (let i = 0; i < names.length; i++) {
       const name = names[i];
       // The records body is always present through the quoted fragments, even
@@ -221,7 +229,7 @@ export function snapshotEncoder(): SnapshotEncoder {
         output.push(JSON.stringify(document[name]));
       }
     }
-    output.push("}");
+    output.push(delta ? "}}" : "}");
     return output.join("");
   };
 }
