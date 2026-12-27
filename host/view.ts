@@ -13,6 +13,7 @@ import { today } from "ziran/time/time";
 import { closeAddMenu } from "../list/add-menu";
 
 export function restoreView(screen = "overview") {
+  state.externalDay = false;
   state.screen.value = screen;
   state.openId.value = "";
   state.habitReturn.value = "overview";

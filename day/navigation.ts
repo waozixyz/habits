@@ -5,6 +5,7 @@ import { cancelRound } from "../links/round-state";
 import { hasLinkedTargets } from "../links/targets";
 
 export function openDay() {
+  state.externalDay = false;
   cancelRound();
   state.dialog.value = "";
   state.screen.value = "day";

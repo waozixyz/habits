@@ -120,3 +120,12 @@ export function routineSteps(payload: Record<string, unknown>): string {
   }
   return JSON.stringify({ status: "ok", rows });
 }
+
+// Only installed calls cross the foreground service boundary. Embedded callers
+// own navigation themselves and continue to receive the domain reply.
+export function installedRoutineSteps(payload: Record<string, unknown>): string {
+  const reply = routineSteps(payload);
+  if (reply !== '{"status":"opened"}') return reply;
+  state.externalDay = true;
+  return '{"status":"ok","opened":true}';
+}

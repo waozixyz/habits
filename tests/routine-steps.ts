@@ -2,7 +2,8 @@ import { print } from "ziran";
 import { today } from "ziran/time/time";
 import { newHabit, emptyDay } from "../data/defaults";
 import { model, readStatus, writeStatus } from "../data/client";
-import { routineSteps } from "../host/routine-steps";
+import { back } from "../navigation/actions";
+import { routineSteps, installedRoutineSteps } from "../host/routine-steps";
 import { state } from "../state";
 const date = today();
 const h = newHabit("water", "Water", 1);
@@ -33,4 +34,12 @@ if (
 )
   throw "open";
 if (!routineSteps({ op: "catalog", date }).includes("Water")) throw "catalog";
-print("PASS routine steps");
+if (!back() || state.screen.value !== "overview") throw "embedded return";
+if (installedRoutineSteps({ op: "open", date, id: h.id }) !== '{"status":"ok","opened":true}')
+  throw "foreground reply";
+state.dialog.value = "entry";
+if (!back() || !state.externalDay || state.dialog.value) throw "dismiss dialog first";
+if (back() || state.externalDay || state.screen.value !== "overview") throw "system return";
+if (installedRoutineSteps({ op: "open", date, id: "gone" }).includes('"ok"') || state.externalDay)
+  throw "unavailable route";
+print("PASS routine steps, installed foreground and Back");

@@ -1,4 +1,4 @@
-import { routineSteps } from "../host/routine-steps";
+import { installedRoutineSteps } from "../host/routine-steps";
 import { documents } from "ziran/storage/documents";
 import { accountDocuments } from "ziran/storage/accounts";
 import { now } from "ziran/time/time";
@@ -201,7 +201,7 @@ export function startStandalone() {
       const records = { read: store.read, commit: store.commit, accountScoped: true };
       recordAccess = {
         scope,
-        routineSteps,
+        routineSteps: installedRoutineSteps,
         publicKey: saved.keys.publicKey,
         account: () => ({ id: owner, node, name: profile.value.name }),
         records,

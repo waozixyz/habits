@@ -10,6 +10,7 @@ export const state = {
   habitTab: signal("calendar"),
   habitReturn: signal("overview"),
   monthOffset: signal(0),
+  externalDay: false,
   dayReturn: signal("overview"),
   dialog: signal(""),
   rewardId: signal(""),

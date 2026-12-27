@@ -1,12 +1,11 @@
 # Changelog
 
 ## [Unreleased]
-
 - Overscrolling waits for the edge animation to finish before preparing extra rows.
 - Habits uses date ranges for large histories and avoids a second layout when table widths match. Check-ins show the edited day before encoding large saves and insert new account days faster in long histories.
 - Achievement checks reuse weekly totals calculated while opening saved histories and reuse day totals across rapid taps and link refreshes without sessions.
 - New rewards suggest an icon as you type and keep any icon you choose.
-- Standalone and embedded Routines can open dated habit check-ins and see completion for the same account without reading answers.
+- Routines opens the dated check-in in front and Back returns to the checklist. Only same-account completion is shared.
 
 - Fast flings prepare rows from the first movement after release and split late reversals into smaller batches. Short swipes keep prepared rows in place. The list wakes to prepare more rows before the next swipe.
 

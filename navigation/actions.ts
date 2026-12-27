@@ -21,6 +21,7 @@ export function save(): boolean {
 }
 
 export function leaveDay() {
+  state.externalDay = false;
   state.dialog.value = "";
   state.screen.value = state.dayReturn.value;
 }
@@ -52,7 +53,10 @@ export function back(): boolean {
   } else if (hasUnsaved()) {
     state.dialog.value = "unsaved";
   } else if (state.screen.value === "day") {
+    const external = state.externalDay;
     leaveDay();
+    // Let the system return to the caller once dialogs and edits are settled.
+    if (external) return false;
   } else if (state.screen.value === "purchase-statistics") {
     state.screen.value = "shop";
   } else if (state.screen.value === "habit") {
