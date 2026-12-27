@@ -36,6 +36,7 @@ import { reminderFrame } from "./reminder/reminders";
 export { reminderOpened } from "./reminder/reminders";
 import { t } from "./locale";
 
+export { routineDayOpen } from "./host/routine-steps";
 export { addMenuOpen } from "./list/add-menu";
 export { habitArchiveDropVisible } from "./list/reorder";
 export { offerPracticeHabit } from "./habit/practice";

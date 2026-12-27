@@ -121,6 +121,11 @@ export function routineSteps(payload: Record<string, unknown>): string {
   return JSON.stringify({ status: "ok", rows });
 }
 
+/** Nested day dialogs keep the host on the dated check-in until Back leaves it. */
+export function routineDayOpen(): boolean {
+  return state.screen.value === "day";
+}
+
 // Only installed calls cross the foreground service boundary. Embedded callers
 // own navigation themselves and continue to receive the domain reply.
 export function installedRoutineSteps(payload: Record<string, unknown>): string {

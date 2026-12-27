@@ -3,7 +3,7 @@ import { today } from "ziran/time/time";
 import { newHabit, emptyDay } from "../data/defaults";
 import { model, readStatus, writeStatus } from "../data/client";
 import { back } from "../navigation/actions";
-import { routineSteps, installedRoutineSteps } from "../host/routine-steps";
+import { routineDayOpen, routineSteps, installedRoutineSteps } from "../host/routine-steps";
 import { state } from "../state";
 const date = today();
 const h = newHabit("water", "Water", 1);
@@ -29,12 +29,15 @@ if (routineSteps(payload).includes("done")) throw "pending";
 writeStatus.value = "ok";
 if (
   !routineSteps({ op: "open", date, id: h.id }).includes("opened") ||
+  !routineDayOpen() ||
   state.activeDate.value !== date ||
   state.openId.value !== h.id
 )
   throw "open";
 if (!routineSteps({ op: "catalog", date }).includes("Water")) throw "catalog";
-if (!back() || state.screen.value !== "overview") throw "embedded return";
+state.dialog.value = "entry";
+if (!back() || !routineDayOpen()) throw "embedded dialog left the check-in";
+if (!back() || routineDayOpen() || state.screen.value !== "overview") throw "embedded return";
 if (installedRoutineSteps({ op: "open", date, id: h.id }) !== '{"status":"ok","opened":true}')
   throw "foreground reply";
 state.dialog.value = "entry";
