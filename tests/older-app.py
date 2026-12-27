@@ -12,7 +12,7 @@ import tarfile
 import tempfile
 
 PROJECT = Path(__file__).resolve().parents[1]
-ZIRAN = PROJECT.parents[1] / "ziran"
+ZIRAN = PROJECT.parents[1] / "ziran/ziran"
 RUN = os.environ.get("ZIRAN", str(ZIRAN / "ziran"))
 # The Habits in Breeze 2.1.67 and in 2.3.2.
 RELEASED = {"v267": "b7c0bdc62fc86fa9ee206756af7ed7fc19e240ee",
@@ -31,7 +31,8 @@ with tempfile.TemporaryDirectory(prefix="habits-older-app-") as folder:
     root = Path(folder)
     habits = root / "waozi/habits"
     habits.mkdir(parents=True)
-    (root / "ziran").symlink_to(ZIRAN)
+    (root / "ziran").mkdir()
+    (root / "ziran/ziran").symlink_to(ZIRAN)
     (root / "waozi/entity").symlink_to(PROJECT.parent / "entity")
     unpack("HEAD", habits)
     # What is not committed yet is tested as well.

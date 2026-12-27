@@ -57,7 +57,7 @@ From the Habits checkout, use the SDK dependency cache prepared for private
 apps. For the locked measurement, check that no local links are active.
 
 ```sh
-sdk=$(cd ../../ziran && pwd)
+sdk=$(cd ../../ziran/ziran && pwd)
 XDG_CACHE_HOME="$sdk/build/test-cache" "$sdk/ziran" install
 nice -n 15 sh "$sdk/tools/native-env" "$sdk/tools/private-app" env XDG_CACHE_HOME="$sdk/build/test-cache" "$sdk/ziran" run benchmarks/tick-rows.ts
 ```
@@ -105,14 +105,15 @@ plus summary, all self-checks passed); the same benchmark under `tools/private-a
 From the ziran checkout:
 
 ```sh
-cd /mnt/storage/Projects/ziran && nice -n 15 ./ziran run ../waozi/habits/benchmarks/upload-batches.ts 2>&1 | grep -v 'local package link'
+nice -n 15 ./ziran run ../../waozi/habits/benchmarks/upload-batches.ts 2>&1 | grep -v 'local package link'
 ```
 
 Inside the private-app sandbox (fill the locked-package cache once first):
 
 ```sh
-cd /mnt/storage/Projects/waozi/habits && XDG_CACHE_HOME=/mnt/storage/Projects/ziran/build/test-cache /mnt/storage/Projects/ziran/ziran install
-cd /mnt/storage/Projects/ziran && nice -n 15 ./tools/private-app env XDG_CACHE_HOME=$PWD/build/test-cache ./ziran run ../waozi/habits/benchmarks/upload-batches.ts 2>&1 | grep -v 'local package link'
+sdk=$PWD
+(cd ../../waozi/habits && XDG_CACHE_HOME="$sdk/build/test-cache" "$sdk/ziran" install)
+nice -n 15 ./tools/private-app env XDG_CACHE_HOME=$PWD/build/test-cache ./ziran run ../../waozi/habits/benchmarks/upload-batches.ts 2>&1 | grep -v 'local package link'
 ```
 
 ## Moto e6 play
@@ -208,7 +209,7 @@ runs passed the ordering, rollback and blank-row checks.
 
 ## Split history encoding
 
-Run `./ziran run ../waozi/habits/benchmarks/history-encoding.ts` from the SDK
+Run `./ziran run ../../waozi/habits/benchmarks/history-encoding.ts` from the SDK
 checkout. The benchmark holds the day count at 2,048 and alternates the
 original and cached encoders on identical synthetic documents. Each pair
 must produce the same bytes on every edit. The clock covers validation and

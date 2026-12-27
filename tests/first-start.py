@@ -13,7 +13,7 @@ import sys
 import tempfile
 
 root = Path(__file__).resolve().parents[1]
-ziran = root.parents[1] / "ziran"
+ziran = root.parents[1] / "ziran/ziran"
 starts = int(sys.argv[1]) if len(sys.argv) > 1 else 24
 with tempfile.TemporaryDirectory(prefix="hf.", dir="/tmp") as folder:
     app = Path(folder, "app")

@@ -4,7 +4,7 @@
     "jsx": "preserve", "strict": true, "noEmit": true, "skipLibCheck": false,
     "lib": ["ES2022"], "types": [],
     "paths": {
-      "ziran/*": ["../../ziran/modules/*"],
+      "ziran/*": ["../../ziran/ziran/modules/*"],
       "waozi/entity/inbe-*": ["../entity/profile/inbe-*.ts"],
       "waozi/entity/collections": ["../entity/profile/collections.ts"],
       "waozi/entity/record": ["../entity/account/encrypted/record.ts"],
@@ -12,6 +12,6 @@
       "waozi/entity/wallet-funding": ["../entity/profile/walt-funding.tsx"]
     }
   },
-  "include": ["**/*.ts", "**/*.tsx", "../../ziran/types/ziran-core.d.ts"],
+  "include": ["**/*.ts", "**/*.tsx", "../../ziran/ziran/types/ziran-core.d.ts"],
   "exclude": ["modules", "build"]
 }

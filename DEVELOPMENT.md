@@ -38,8 +38,8 @@ web assets into an empty directory and deploy only that directory with
 ## Development in Ziran
 
 For the Android app chooser in a source checkout, link the local installed-app
-module after package installation from `../waozi/habits` with
-`../../ziran/ziran link ziran/app "$PWD/../../ziran/modules/app"`.
+module after package installation from `../../waozi/habits` with
+`../../ziran/ziran/ziran link ziran/app "$PWD/../../ziran/ziran/modules/app"`.
 
 Run `ziran install` in the Habits directory to restore the versions in
 `ziran.lock` into the local package cache. Run `ziran update` from the same
@@ -47,16 +47,16 @@ directory to refresh packages from Gitea. Run these commands from the Ziran chec
 
 ```sh
 (
-  cd ../waozi/habits || exit 1
+  cd ../../waozi/habits || exit 1
   for module in charts icons mesh mui scroll ui; do
-    ../../ziran/ziran link "ziran/$module" "../../ziran/modules/$module" || exit 1
+    ../../ziran/ziran/ziran link "ziran/$module" "../../ziran/ziran/modules/$module" || exit 1
   done
-  ../../ziran/ziran link waozi/entity ../entity
+  ../../ziran/ziran/ziran link waozi/entity ../entity
 )
 npm run check:habits
-python3 ../waozi/habits/tests/run.py
+python3 ../../waozi/habits/tests/run.py
 ./run-habits.sh
-sh ../waozi/habits/android/build.sh build
+sh ../../waozi/habits/android/build.sh build
 ```
 
 Use matching local `entity` and `mesh` sources so account requests and their
@@ -97,8 +97,8 @@ From the Ziran checkout, build the standalone application or the library for
 an embedding host with compatible packages.
 
 ```sh
-./ziran build ../waozi/habits/app.tsx -o ../waozi/habits/build/habits.zx
-./ziran build ../waozi/habits/embedded.tsx --external-packages -o ../waozi/habits/build/embedded.zx
+./ziran build ../../waozi/habits/app.tsx -o ../../waozi/habits/build/habits.zx
+./ziran build ../../waozi/habits/embedded.tsx --external-packages -o ../../waozi/habits/build/embedded.zx
 ```
 
 Distribute `embedded.zx` with `embedded.zx.d.ts`. The host imports the library
@@ -254,7 +254,7 @@ Run the exporter with the original account ID and the node URL as stored by the
 original app, before opening that account in Ziran Habits.
 
 ```sh
-python3 ../waozi/habits/tools/export-account.py ACCOUNT_ID NODE_URL
+python3 ../../waozi/habits/tools/export-account.py ACCOUNT_ID NODE_URL
 ```
 
 The exporter reads a consistent SQLite snapshot under the original
@@ -601,7 +601,7 @@ It does not restrict discovery to those apps.
 Run the focused SDK consumer/compatibility test from the Ziran checkout:
 
 ```sh
-tools/private-app ./ziran run ../waozi/habits/tests/links-protocol.ts
+tools/private-app ./ziran run ../../waozi/habits/tests/links-protocol.ts
 ```
 
 `host/` separates provider contracts, wire codecs, endpoint calls, coin events,

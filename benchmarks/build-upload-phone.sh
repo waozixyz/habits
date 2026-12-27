@@ -11,5 +11,5 @@ export ZIRAN_ANDROID_MANIFEST="$work/manifest.xml"
 sed -e 's|<manifest |<manifest xmlns:tools="http://schemas.android.com/tools" |' \
     -e '/<uses-sdk/i\    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />' \
     -e 's/android:label="Ziran"/android:label="Offline upload check"/' \
-    ../../ziran/android/ZxManifest.xml > "$ZIRAN_ANDROID_MANIFEST"
-../../ziran/android/build.sh build ../waozi/habits/benchmarks/upload-phone.tsx
+    ../../ziran/ziran/android/ZxManifest.xml > "$ZIRAN_ANDROID_MANIFEST"
+../../ziran/ziran/android/build.sh build ../../waozi/habits/benchmarks/upload-phone.tsx

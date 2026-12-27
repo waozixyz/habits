@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 import time
 
-root = Path(__file__).resolve().parents[3] / "ziran"
+root = Path(__file__).resolve().parents[3] / "ziran/ziran"
 env = dict(os.environ, HARMONY_DESKTOP_RECOVERY="0", XMODIFIERS="@im=none", LC_ALL="C.UTF-8")
 for key in ("DISPLAY", "WAYLAND_DISPLAY", "XAUTHORITY", "DBUS_SESSION_BUS_ADDRESS"):
     env.pop(key, None)
@@ -19,17 +19,17 @@ for key in ("DATA", "CONFIG", "STATE"):
 
 for test in ("history", "history-store", "history-account", "quick-ticks"):
     subprocess.run(
-        ["./tools/refuse-user-data", "./ziran", "run", f"../waozi/habits/tests/{test}.ts"],
+        ["./tools/refuse-user-data", "./ziran", "run", f"../../waozi/habits/tests/{test}.ts"],
         cwd=root, env=env, check=True, timeout=180,
     )
 
 subprocess.run(
-    ["./tools/refuse-user-data", "./ziran", "run", "../waozi/habits/tests/two-devices.ts"],
+    ["./tools/refuse-user-data", "./ziran", "run", "../../waozi/habits/tests/two-devices.ts"],
     cwd=root, env=env, check=True, timeout=180,
 )
 
 subprocess.run(
-    ["./tools/refuse-user-data", "./ziran", "run", "../waozi/habits/tests/backup.ts"],
+    ["./tools/refuse-user-data", "./ziran", "run", "../../waozi/habits/tests/backup.ts"],
     cwd=root, env=env, check=True, timeout=180,
 )
 
@@ -39,26 +39,26 @@ subprocess.run(
 )
 
 subprocess.run(
-    ["./tools/refuse-user-data", "./ziran", "run", "../waozi/habits/tests/list-rows.ts"],
+    ["./tools/refuse-user-data", "./ziran", "run", "../../waozi/habits/tests/list-rows.ts"],
     cwd=root, env=env, check=True, timeout=180,
 )
 
 subprocess.run(
-    ["./tools/refuse-user-data", "./ziran", "run", "../waozi/habits/tests/links-protocol.ts"],
+    ["./tools/refuse-user-data", "./ziran", "run", "../../waozi/habits/tests/links-protocol.ts"],
     cwd=root, env=env, check=True, timeout=180,
 )
 
 with tempfile.TemporaryDirectory(prefix="habits-breeze-audit-") as data:
     subprocess.run(
-        ["./tools/refuse-user-data", "./ziran", "run", "../waozi/habits/tests/offline-account.ts"],
+        ["./tools/refuse-user-data", "./ziran", "run", "../../waozi/habits/tests/offline-account.ts"],
         cwd=root, env=dict(env, XDG_DATA_HOME=data), check=True, timeout=180,
     )
     subprocess.run(
-        ["./tools/refuse-user-data", "./ziran", "run", "../waozi/habits/tests/breeze-audit.ts"],
+        ["./tools/refuse-user-data", "./ziran", "run", "../../waozi/habits/tests/breeze-audit.ts"],
         cwd=root, env=dict(env, XDG_DATA_HOME=data), check=True, timeout=180,
     )
     subprocess.run(
-        ["./tools/refuse-user-data", "./ziran", "run", "../waozi/habits/tests/breeze-layouts.ts"],
+        ["./tools/refuse-user-data", "./ziran", "run", "../../waozi/habits/tests/breeze-layouts.ts"],
         cwd=root, env=dict(env, XDG_DATA_HOME=data), check=True, timeout=180,
     )
 
@@ -70,7 +70,7 @@ app = None
 try:
     env["DISPLAY"] = ":" + display.stdout.readline().strip()
     app = subprocess.Popen(
-        ["./tools/refuse-user-data", "stdbuf", "-oL", "./ziran", "run", "../waozi/habits/tests/ui.tsx"],
+        ["./tools/refuse-user-data", "stdbuf", "-oL", "./ziran", "run", "../../waozi/habits/tests/ui.tsx"],
         cwd=root, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
         start_new_session=True,
     )

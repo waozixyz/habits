@@ -19,7 +19,7 @@ if len(sys.argv) not in (2, 3):
     raise SystemExit(__doc__)
 out = Path(sys.argv[1]).resolve()
 out.mkdir(parents=True, exist_ok=True)
-ziran = sys.argv[2] if len(sys.argv) == 3 else "ziran"
+ziran = sys.argv[2] if len(sys.argv) == 3 else "../../ziran/ziran/ziran"
 habits = Path(__file__).resolve().parents[1]
 base = dict(os.environ, HARMONY_DESKTOP_RECOVERY="0", XMODIFIERS="@im=none", LC_ALL="C.UTF-8")
 for key in ("DISPLAY", "WAYLAND_DISPLAY", "XAUTHORITY", "DBUS_SESSION_BUS_ADDRESS",
@@ -44,7 +44,7 @@ for width, height, theme in ((360, 640, "light"), (360, 640, "dark"),
     try:
         env["DISPLAY"] = ":" + display.stdout.readline().strip()
         app = subprocess.Popen(
-            ["../../ziran/tools/refuse-user-data", "stdbuf", "-oL", ziran, "run", "tests/dialogs.tsx"], cwd=habits, env=env,
+            ["../../ziran/ziran/tools/refuse-user-data", "stdbuf", "-oL", ziran, "run", "tests/dialogs.tsx"], cwd=habits, env=env,
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
         deadline = time.monotonic() + 300
         pending, fitted, shots, done = b"", False, 0, False

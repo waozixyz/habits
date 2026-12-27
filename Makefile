@@ -1,7 +1,7 @@
-ZIRAN ?= ../../ziran/ziran
+ZIRAN ?= ../../ziran/ziran/ziran
 .PHONY: check test
 check:
-	cd ../../ziran && npm run check:habits
+	cd ../../ziran/ziran && npm run check:habits
 	$(MAKE) test
 test:
 	$(ZIRAN) run tests/reward-icons.ts

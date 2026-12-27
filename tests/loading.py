@@ -11,7 +11,7 @@ import tempfile
 import time
 
 root = Path(__file__).resolve().parents[1]
-ziran = root.parents[1] / "ziran"
+ziran = root.parents[1] / "ziran/ziran"
 with tempfile.TemporaryDirectory(prefix="hl.", dir="/tmp") as folder:
     app = Path(folder, "loading")
     subprocess.run([ziran / "ziran", "build", "tests/loading.tsx", "--target", "native", "-o", app],
