@@ -53,9 +53,11 @@ directory to refresh packages from Gitea. Run these commands from the Ziran chec
   done
   ../../ziran/ziran/ziran link waozi/entity ../entity
 )
-npm run check:habits
+# The cross-version test runs separately with its two historical source trees.
+# python3 ../../waozi/habits/tests/older-app.py
+make -C ../../waozi/habits typecheck
 python3 ../../waozi/habits/tests/run.py
-./run-habits.sh
+make -C ../../waozi/habits run
 sh ../../waozi/habits/android/build.sh build
 ```
 
