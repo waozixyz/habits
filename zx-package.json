@@ -21,28 +21,28 @@
     }
   },
   "dependencies": {
-    "waozi/entity": "3895c9d9bbd078f6defba46b08e552bbd1cb1e30",
+    "waozi/entity": "d013f0d68717049c8d9be3281be05e3d49f94c50",
     "ziran/app": "3bdeacced203c5457c2e40cb97b7bf3c39714ae7",
     "ziran/bytes": "c4f58ca2c8ae17dc8f2f0b802d8868a25685c79c",
-    "ziran/charts": "4ad57f72851f300ea653351b3836a90dba121977",
+    "ziran/charts": "4ae069042aae7f378278ed9fa04f9ff6b9b4f90b",
     "ziran/color": "81b2e49a0b96c761a0f6c72f8b55bca27c954efd",
     "ziran/crypto": "58897e6a95d7dbe372ddc97b9a02170c311575b6",
     "ziran/formula": "6b25779a1a2e1d94f6110144198d94a1a2e4ceee",
     "ziran/i18n": "d81278271c3243d7baece39c8cc832f77e8ac48f",
-    "ziran/icons": "cc02ab5466fc13f8356ebc6d1a874a7e6c570d0b",
+    "ziran/icons": "b168090610f6628d69687f721229932ef5956651",
     "ziran/json": "e08032c50a003dc8671d9569d7e96a2fa93c32f9",
-    "ziran/mesh": "321cd81d73fd302a5203479b0109f0e03ef7551d",
-    "ziran/mui": "9192f8fc716918c1d16bc491bccc735f95e7d132",
+    "ziran/mesh": "a902d6866d08b89c5ba6228069cb47d5b0710552",
+    "ziran/mui": "74a20ad4b48353e0afa6e6410a9780e41d9d3aa0",
     "ziran/records": "10fc282961926dbcdfe41922e6259b347cab1035",
     "ziran/rpc": "702accb86dd0ec11960c12aae62f45045f30798b",
-    "ziran/scroll": "91fc0c97c87baf92d77b6f1373892beec3931629",
+    "ziran/scroll": "0dc4ebb4426be855157d70feb6d1307a362c092d",
     "ziran/sqlite": "87a12d8f26aba3ef3d62efe2310bf18199507514",
     "ziran/statistics": "82a61972596950c05384da79278e3ba83dd0d4b1",
-    "ziran/storage": "023398e4e4e536f49cf29d4ea44ce9d463d12fbe",
+    "ziran/storage": "d2608ee6c34b4a7447b7c923e6cac0a8f4dd7f17",
     "ziran/sync": "5ebc9eb4b0a0104247c7970a18095eb230d36cce",
     "ziran/text": "22cd27196261afe2d3bc5515da2979d1e23b197e",
     "ziran/time": "e693153b6c90eba7c059a03d75d999e2f26265d8",
-    "ziran/ui": "c11b9610e1fcd45518f3c2ade62b7e24f3c43b34",
-    "ziran/host": "2d4d399c3be1ad5fda8ea8bc4ba0510643b5aed9"
+    "ziran/ui": "d1014057223d9687be8455182cb198bb353266f8",
+    "ziran/host": "1dafe191293cf75bc9c271ff72771ea283e443c2"
   }
 }
