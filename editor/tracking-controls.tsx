@@ -12,7 +12,8 @@ import {
   stepTarget
 } from "./tracking";
 import { GoalFields } from "./goal-fields";
-import { Field } from "../components/field";
+import { Switch } from "ziran/mui/switch";
+import { TextField } from "ziran/mui/text-field";
 import { hasSpanStart } from "../habit/questions";
 import { Slider } from "ziran/mui/slider";
 
@@ -67,54 +68,42 @@ export function TrackingControls() {
         {difficultyHalfCoins(editor.draft.value.difficulty) / 2}
       </p>
       <div className="editor-control">
-        <p>{t(state.locale.value, "custom_coins")}</p>
-        <button
+        <label htmlFor="custom-coins">{t(state.locale.value, "custom_coins")}</label>
+        <Switch
           id="custom-coins"
-          className="nav"
-          aria-pressed={editor.draft.value.custom_coins}
-          onClick={toggleCustomCoins}
-        >
-          {t(
-            state.locale.value,
-            editor.draft.value.custom_coins ? "toggle_on" : "toggle_off"
-          )}
-        </button>
+          label={() => t(state.locale.value, "custom_coins")}
+          checked={() => editor.draft.value.custom_coins}
+          onChange={toggleCustomCoins}
+        />
       </div>
       <div when={editor.draft.value.custom_coins}>
-        <Field
+        <TextField
           id="edit-coins"
           label={() => t(state.locale.value, "coins_per_occurrence")}
           value={() => editor.coins.value}
-          change={(value) => {
+          onInput={(value) => {
             editor.coins.value = value;
           }}
         />
       </div>
       <div className="editor-control">
-        <p>{t(state.locale.value, "counter_mode")}</p>
-        <button
+        <label htmlFor="counter-mode">{t(state.locale.value, "counter_mode")}</label>
+        <Switch
           id="counter-mode"
-          className="nav"
-          aria-pressed={editor.draft.value.counter_enabled}
-          onClick={toggleCounter}
-        >
-          {t(
-            state.locale.value,
-            editor.draft.value.counter_enabled ? "toggle_on" : "toggle_off"
-          )}
-        </button>
+          label={() => t(state.locale.value, "counter_mode")}
+          checked={() => editor.draft.value.counter_enabled}
+          onChange={toggleCounter}
+        />
       </div>
       {!editor.before.value ? <TargetControl /> : undefined}
       <div className="editor-control">
-        <p>{t(state.locale.value, "span_mode")}</p>
-        <button
+        <label htmlFor="span-mode">{t(state.locale.value, "span_mode")}</label>
+        <Switch
           id="span-mode"
-          className="nav"
-          aria-pressed={editor.draft.value.span}
-          onClick={toggleSpan}
-        >
-          {t(state.locale.value, editor.draft.value.span ? "toggle_on" : "toggle_off")}
-        </button>
+          label={() => t(state.locale.value, "span_mode")}
+          checked={() => editor.draft.value.span}
+          onChange={toggleSpan}
+        />
       </div>
       <div
         when={editor.draft.value.span && !hasSpanStart(editor.draft.value.questions)}

@@ -1,3 +1,4 @@
+import { editor } from "./editor/state";
 import { routineSteps } from "./host/routine-steps";
 import { habits, complete } from "./habit/selectors";
 import { toggleDay } from "./habit/actions";
@@ -49,6 +50,11 @@ export type {
   HabitsModuleOptions,
   HabitsModuleScope
 } from "./host/module";
+/** The full editor owns its title bar, scrolling area and fixed action bar. */
+export function habitEditorFullscreen(): boolean {
+  return state.screen.value === "editor" && !editor.quick.value;
+}
+
 export const HabitsArchiveIcon = ArchiveIcon;
 
 export interface HabitsArchiveAction {

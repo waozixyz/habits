@@ -49,7 +49,7 @@ export function Appearance() {
                 <button
                   id={`color-${slot}`}
                   key={`color-${slot}`}
-                  className="picker-button"
+                  className="picker-button mui-icon-button"
                   bg={color(slot)}
                   border={`2px solid ${colorSelected(slot) ? "var(--fg)" : color(slot)}`}
                   aria-label={
@@ -78,7 +78,7 @@ export function Appearance() {
               <button
                 id={`icon-${slot}`}
                 key={`icon-${slot}`}
-                className="picker-button"
+                className="picker-button mui-icon-button"
                 bg={slot === editor.draft.value.icon ? "#00864b" : "#f1f1f1"}
                 aria-label={
                   slot === -2

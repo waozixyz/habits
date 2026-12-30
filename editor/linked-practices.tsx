@@ -1,3 +1,4 @@
+import { Checkbox } from "ziran/mui/checkbox";
 import { viewport } from "ziran";
 import { Dialog, DialogBody, DialogActions } from "ziran/ui/dialog";
 import { state } from "../state";
@@ -123,18 +124,17 @@ export function PracticePicker() {
           {t(state.locale.value, "links_unavailable")}
         </p>
         {links.value.targets.map((target) => (
-          <label className="practice-choice" key={targetKey(target) || target.id}>
-            <input
+          <div className="practice-choice" key={targetKey(target) || target.id}>
+            <Checkbox
               id={`practice-${targetKey(target) || target.id}`}
-              type="checkbox"
-              checked={containsTarget(editor.draft.value, target)}
-              disabled={blocks(target)}
+              label={() => label(target)}
+              checked={() => containsTarget(editor.draft.value, target)}
+              disabled={() => blocks(target)}
               onChange={(checked) => {
                 toggleTarget(editor.draft.value, target, checked);
               }}
             />
-            <span>{label(target)}</span>
-          </label>
+          </div>
         ))}
       </DialogBody>
       <DialogActions>
@@ -193,18 +193,17 @@ export function AppPicker() {
       />
       <DialogBody>
         {choices(editor.draft.value).map((app) => (
-          <label className="practice-choice app-choice" key={app.packageName}>
-            <input
-              type="checkbox"
+          <div className="practice-choice app-choice" key={app.packageName}>
+            <Checkbox
+              label={() => app.label}
               id={"shortcut-" + app.packageName}
-              checked={hasKey(names(), app.packageName)}
-              disabled={names().length >= 64 && !hasKey(names(), app.packageName)}
+              checked={() => hasKey(names(), app.packageName)}
+              disabled={() => names().length >= 64 && !hasKey(names(), app.packageName)}
               onChange={(checked) =>
                 toggleShortcut(editor.draft.value, app.packageName, checked)
               }
             />
-            <span>{app.label}</span>
-          </label>
+          </div>
         ))}
       </DialogBody>
       <DialogActions>

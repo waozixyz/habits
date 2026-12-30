@@ -1,3 +1,4 @@
+import { TextField } from "ziran/mui/text-field";
 import {
   editor,
   addQuestion,
@@ -17,11 +18,10 @@ export function Questions() {
       <h2 className="editor-label">{t(state.locale.value, "questions_label")}</h2>
       {editor.draft.value.questions.map((question, index) => (
         <div className="question-card" key={String(question.id)}>
-          <input
+          <TextField
             id={`question-${question.id}`}
-            className="field question-prompt"
-            value={question.text}
-            aria-label={t(state.locale.value, "question_placeholder")}
+            value={() => question.text}
+            label={() => t(state.locale.value, "question_placeholder")}
             onInput={(value) => setQuestionText(question, value)}
           />
           <div className="editor-control">
@@ -51,7 +51,7 @@ export function Questions() {
             </select>
             <button
               id={`question-${question.id}-remove`}
-              className="nav"
+              className="nav mui-icon-button"
               onClick={() => removeQuestion(index)}
               aria-label={t(state.locale.value, "delete_button")}
             >
@@ -86,7 +86,7 @@ export function Questions() {
       ))}
       <button
         id="add-question"
-        className="nav add-question"
+        className="nav add-question mui-outlined"
         disabled={editor.draft.value.questions.length >= 8}
         onClick={addQuestion}
       >

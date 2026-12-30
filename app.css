@@ -544,6 +544,7 @@ textarea.field {
   flex-direction: column;
   gap: 8px;
 }
+.editor-content .mui-field,
 .editor-content .field-group {
   margin: 10px 0;
 }
@@ -659,9 +660,6 @@ textarea.field {
   margin: 8px 0;
   border: 1px solid var(--mui-divider);
   border-radius: 12px;
-}
-.question-prompt {
-  width: 100%;
 }
 .goal-bound {
   display: flex;

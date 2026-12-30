@@ -1,6 +1,7 @@
 import { editor, setHabitText, cancel, save, backToDetails } from "../editor/state";
 import { state } from "../state";
 import { t } from "../locale";
+import { TextField } from "ziran/mui/text-field";
 import { Field } from "../components/field";
 import { Questions } from "../editor/questions";
 import { ScheduleEditor } from "../editor/schedule";
@@ -90,11 +91,11 @@ export function Editor() {
 
 function HabitName() {
   return (
-    <Field
+    <TextField
       id="edit-name"
       label={() => t(state.locale.value, "name_label")}
       value={() => editor.draft.value.name}
-      change={(value) => setHabitText("name", value)}
+      onInput={(value) => setHabitText("name", value)}
     />
   );
 }
