@@ -55,6 +55,7 @@ export const editor = {
   before: signal(""),
   quick: signal(false),
   section: signal<EditSection>(""),
+  revealSection: signal(false),
   target: signal("1"),
   coins: signal("1"),
   reminder: signal(""),
@@ -113,6 +114,7 @@ export function editHabit(id: string, quick = false) {
   editor.draft.value = draft;
   editor.before.value = existing ? JSON.stringify(existing) : "";
   editor.section.value = "";
+  editor.revealSection.value = false;
   editor.quick.value = !existing && quick;
   state.openId.value = draft.id;
   editor.target.value = String(draft.counter_target);
@@ -444,11 +446,15 @@ function resolveNewQuestionIds(): boolean {
 export function backToDetails(): boolean {
   if (state.screen.value !== "editor" || !editor.section.value) return false;
   editor.section.value = "";
+  editor.revealSection.value = false;
   return true;
 }
 
 function reject(message: string, section?: EditSection): boolean {
-  if (editor.before.value && section !== undefined) editor.section.value = section;
+  if (editor.before.value && section !== undefined) {
+    editor.section.value = section;
+    editor.revealSection.value = true;
+  }
   enqueueNotification(message);
   return false;
 }
@@ -499,7 +505,7 @@ export function save(onClose?: () => void): boolean {
   const target = integer(editor.target.value),
     validTarget = target === target && target >= 0 && target <= 9999;
   if (value.counter_enabled && !validTarget) {
-    return reject("counter_target", "tracking_title");
+    return reject("counter_target", "");
   }
   if (validTarget) {
     value.counter_target = target;

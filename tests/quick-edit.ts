@@ -25,7 +25,13 @@ editor.section.value = "routine_title";
 check(!hasUnsaved(), "opening a card does not change the habit");
 editor.reminder.value = "9";
 back();
-check(!editor.section.value && !state.dialog.value && hasUnsaved(), "back keeps draft");
+check(
+  !editor.section.value &&
+    !editor.revealSection.value &&
+    !state.dialog.value &&
+    hasUnsaved(),
+  "collapsing a panel keeps the draft"
+);
 back();
 check(state.dialog.value === "unsaved", "leaving details protects changes");
 back();
@@ -33,9 +39,16 @@ editor.section.value = "tracking_title";
 setHabitText("name", "");
 check(!save() && !editor.section.value, "invalid name returns to details");
 setHabitText("name", "Drink water");
+editor.draft.value.counter_enabled = true;
+editor.section.value = "tracking_title";
+editor.target.value = "10000";
+check(!save() && !editor.section.value, "invalid target returns to details");
+editor.target.value = "4";
 editor.start.value = "2026-02-31";
 check(
-  !save() && String(editor.section.value) === "routine_title",
+  !save() &&
+    String(editor.section.value) === "routine_title" &&
+    editor.revealSection.value,
   "invalid start opens schedule"
 );
 editor.start.value = "";

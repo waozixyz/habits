@@ -104,7 +104,7 @@ export function TrackingControls() {
           )}
         </button>
       </div>
-      <TargetControl />
+      {!editor.before.value ? <TargetControl /> : undefined}
       <div className="editor-control">
         <p>{t(state.locale.value, "span_mode")}</p>
         <button

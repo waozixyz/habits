@@ -852,45 +852,93 @@ textarea.field {
   background: var(--ok);
   color: var(--mui-primary-contrast);
 }
+.editor-content.edit-existing textarea.field {
+  height: 64px;
+}
+.edit-reveal {
+  position: absolute;
+}
 .edit-links {
   display: flex;
   flex-direction: column;
-  margin: 8px 0 12px;
-  gap: 6px;
+  margin: 6px 0 8px;
+  gap: 7px;
 }
-.habits button.edit-card {
+.edit-links .edit-card {
+  position: relative;
+  border-radius: 16px;
+  background: var(--mui-surface-container);
+  overflow: hidden;
+}
+.edit-card .mui-accordion {
+  border: none;
+  background: transparent;
+}
+.edit-links .edit-card.expanded {
+  box-shadow: var(--mui-elevation-2);
+}
+.edit-links button.mui-accordion-summary {
   appearance: none;
-  display: flex;
-  align-items: center;
-  width: 100%;
-  min-height: 54px;
+  padding: 6px 14px 6px 62px;
   height: auto;
-  padding: 6px 12px;
-  border: 1px solid var(--mui-divider);
-  border-radius: 12px;
-  background: var(--card);
+  min-height: 56px;
+  gap: 12px;
+  border-radius: 16px;
   color: var(--fg);
   text-transform: none;
 }
-.habits button.edit-card:enabled:hover {
-  background: var(--dim);
+.edit-links button.mui-accordion-summary:enabled:hover {
+  background: var(--mui-hover);
 }
-.edit-card-text {
-  flex-grow: 1;
-  min-width: 0;
+.edit-links .mui-accordion-details {
+  padding: 2px 12px 12px;
 }
-.edit-card-text p {
+.edit-symbol {
+  position: absolute;
+  pointer-events: none;
+  left: 12px;
+  top: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--mui-primary-container);
+  color: var(--mui-primary-on-container);
+}
+.edit-symbol.tracking_title {
+  background: var(--mui-success-container);
+  color: var(--mui-success-on-container);
+}
+.edit-symbol.questions_label {
+  background: var(--mui-secondary-container);
+  color: var(--mui-secondary-on-container);
+}
+.edit-symbol.habit_archive_button {
+  background: var(--mui-warning-container);
+  color: var(--mui-warning-on-container);
+}
+.edit-links .mui-accordion-label {
+  padding-bottom: 18px;
+  font-size: var(--mui-font-15);
+  font-weight: 600;
+}
+.edit-card .edit-summary {
+  position: absolute;
+  pointer-events: none;
+  top: 29px;
+  left: 62px;
+  right: 42px;
   margin: 0;
-  text-align: start;
-  font-size: var(--mui-font-14);
-}
-.edit-card-text .edit-summary {
-  font-weight: 400;
   color: var(--muted);
-  font-size: var(--mui-font-12);
+  font-size: var(--mui-font-13);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.edit-chevron {
-  margin: 0 4px;
+.edit-links .mui-accordion-indicator {
   color: var(--muted);
   font-size: var(--mui-font-20);
 }
