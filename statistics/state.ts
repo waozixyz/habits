@@ -1,4 +1,4 @@
-import type { Records, HabitRecord, ChangeRecord, Links } from "../data/records";
+import type { Records, HabitRecord, ChangeRecord, Links, DayRecord } from "../data/records";
 import { model } from "../data/client";
 import { state } from "../state";
 import { rememberPosition } from "../history/state";
@@ -126,10 +126,23 @@ export function statistics(): Statistics {
       }
       habits[at] = row;
     }
+    // Preserve day order within each habit, including duplicate dates. Scanning
+    // the entire history twice per habit stalls the overview on large accounts.
+    const daysByHabit = new Map<string, DayRecord[]>();
+    for (const day of records.days) {
+      const group = daysByHabit.get(day.habit_id);
+      if (group) group.push(day);
+      else daysByHabit.set(day.habit_id, [day]);
+    }
     for (let i = 0; i < habits.length; i++) {
       const row = habits[i];
       habitCount++;
-      const value = completionStatistics(records, row, date, links.value);
+      const value = completionStatistics(
+        { ...records, days: daysByHabit.get(row.id) ?? [] },
+        row,
+        date,
+        links.value
+      );
       appendMeasurements(
         trends,
         row,

@@ -1,6 +1,7 @@
 # Changelog
 
 ## [Unreleased]
+- All-habit statistics group check-ins by habit once to open faster with long histories.
 - Edit habit details directly and adjust centered daily targets with larger buttons. Expand settings in place with Material switches and fields.
 - Overscrolling waits for the edge animation to finish before preparing extra rows.
 - Habits uses date ranges for large histories and avoids a second layout when table widths match. Check-ins show the edited day before encoding large saves and insert new account days faster in long histories.
