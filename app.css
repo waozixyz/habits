@@ -642,18 +642,17 @@ textarea.field {
 .editor-control .target-field {
   width: 60px;
   flex-grow: 0;
-  padding: 8px 4px;
+  padding: 0 4px;
+  text-align: center;
 }
-.target-step {
-  width: 36px;
+.editor-control button.target-step {
+  appearance: none;
+  width: 44px;
   min-width: 0;
   height: 44px;
   padding: 0;
-  border: 0px solid #000000;
-  border-radius: 8px;
-  background: var(--dim);
-  color: var(--fg);
-  font-size: var(--mui-font-18);
+  border-radius: 12px;
+  font-size: var(--mui-font-20);
 }
 .question-card {
   padding: 14px;

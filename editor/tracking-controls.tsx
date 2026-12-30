@@ -135,7 +135,7 @@ export function TargetControl() {
       <label htmlFor="edit-target">{t(state.locale.value, "counter_target")}</label>
       <button
         id="target-minus"
-        className="target-step"
+        className="target-step mui-tonal"
         disabled={editor.target.value === "0"}
         onClick={() => stepTarget(-1)}
       >
@@ -156,7 +156,7 @@ export function TargetControl() {
       />
       <button
         id="target-plus"
-        className="target-step"
+        className="target-step mui-tonal"
         disabled={editor.target.value === "9999"}
         onClick={() => stepTarget(1)}
       >

@@ -1,7 +1,7 @@
 # Changelog
 
 ## [Unreleased]
-- Edit habit details and daily targets directly. Expand schedule, tracking, questions and archive settings in place.
+- Edit habit details directly and adjust centered daily targets with larger buttons. Expand schedule, tracking, questions and archive settings in place.
 - Overscrolling waits for the edge animation to finish before preparing extra rows.
 - Habits uses date ranges for large histories and avoids a second layout when table widths match. Check-ins show the edited day before encoding large saves and insert new account days faster in long histories.
 - Achievement checks reuse weekly totals calculated while opening saved histories and reuse day totals across rapid taps and link refreshes without sessions.
