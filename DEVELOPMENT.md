@@ -30,8 +30,10 @@ bash scripts/linux.sh
 python3 scripts/web.py build/site
 ```
 
-The toolchain script restores `ziran.lock` and links the six source providers
-pinned in `packaging/toolchain.json`. Android builds here are unsigned. Stage
+The toolchain script builds the SDK commit in `packaging/toolchain.json` and
+restores `ziran.lock`. After raising the lock, run
+`python3 scripts/toolchain.py --pin COMMIT` with the SDK commit it was raised
+to, and commit both files. Android builds here are unsigned. Stage
 web assets into an empty directory and deploy only that directory with
 `wrangler deploy --assets build/site`.
 
