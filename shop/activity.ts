@@ -1,4 +1,4 @@
-import type { Records } from "../data/records";
+import type { HabitRecord, Records } from "../data/records";
 import { localDate } from "ziran/time/time";
 import { earned } from "./wallet";
 import { rewardIcon } from "./validation";
@@ -57,32 +57,29 @@ export function recentActivity(records: Records, limit = activityPageSize): Acti
       limit
     );
   }
-  for (let i = 0; i < records.days.length; i++) {
-    const day = records.days[i];
-    if (!canInclude(day.updated_at)) {
-      continue;
-    }
-    for (let j = 0; j < records.habits.length; j++) {
-      const habit = records.habits[j];
-      if (habit.id !== day.habit_id || habit.deleted_at !== 0) {
-        continue;
-      }
-      const halves = earned(habit, day, records.changes);
-      if (halves !== 0) {
-        add(
-          rows,
-          {
-            id: `habit:${habit.id}:${day.local_date}`,
-            name: habit.name,
-            icon: shownIcon(habit.icon, habit.sync_activity),
-            halves,
-            date: day.local_date,
-            at: day.updated_at
-          },
-          limit
-        );
-      }
-      break;
+  // As in balanceOf, use the first undeleted record for each ID.
+  const owners = new Map<string, HabitRecord>();
+  for (const habit of records.habits) {
+    if (habit.deleted_at === 0 && !owners.has(habit.id)) owners.set(habit.id, habit);
+  }
+  for (const day of records.days) {
+    if (!canInclude(day.updated_at)) continue;
+    const habit = owners.get(day.habit_id);
+    if (!habit) continue;
+    const halves = earned(habit, day, records.changes);
+    if (halves !== 0) {
+      add(
+        rows,
+        {
+          id: `habit:${habit.id}:${day.local_date}`,
+          name: habit.name,
+          icon: shownIcon(habit.icon, habit.sync_activity),
+          halves,
+          date: day.local_date,
+          at: day.updated_at
+        },
+        limit
+      );
     }
   }
   return rows;

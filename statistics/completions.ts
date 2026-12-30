@@ -22,7 +22,8 @@ export function completionStatistics(
   records: Records,
   habit: HabitRecord,
   lastDate: number,
-  links: Links = emptyLinks()
+  links: Links = emptyLinks(),
+  overviewOnly = false
 ): CompletionStatistics {
   const result: CompletionStatistics = {
     current: 0,
@@ -56,7 +57,9 @@ export function completionStatistics(
     linked = sessionCounts(links, habit);
   let run = 0,
     current = true;
-  for (let offset = 0; offset <= 365; offset++) {
+  // The overview only uses 30-day totals and charts, never annual streaks.
+  const days = overviewOnly ? 30 : 366;
+  for (let offset = 0; offset < days; offset++) {
     const ordinal = last - offset,
       date = calendarDate(ordinal),
       row = rows[String(date)];

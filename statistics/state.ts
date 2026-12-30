@@ -3,6 +3,7 @@ import { model } from "../data/client";
 import { state } from "../state";
 import { rememberPosition } from "../history/state";
 import { overview } from "../navigation/overview";
+import { calendarDate, dayOrdinal } from "ziran/time/calendar";
 import { today } from "ziran/time/time";
 import { t } from "../locale";
 import {
@@ -128,8 +129,10 @@ export function statistics(): Statistics {
     }
     // Preserve day order within each habit, including duplicate dates. Scanning
     // the entire history twice per habit stalls the overview on large accounts.
+    const first = calendarDate(dayOrdinal(date) - 29);
     const daysByHabit = new Map<string, DayRecord[]>();
     for (const day of records.days) {
+      if (day.local_date < first || day.local_date > date) continue;
       const group = daysByHabit.get(day.habit_id);
       if (group) group.push(day);
       else daysByHabit.set(day.habit_id, [day]);
@@ -141,7 +144,8 @@ export function statistics(): Statistics {
         { ...records, days: daysByHabit.get(row.id) ?? [] },
         row,
         date,
-        links.value
+        links.value,
+        true
       );
       appendMeasurements(
         trends,
