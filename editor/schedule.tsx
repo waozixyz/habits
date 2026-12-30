@@ -59,7 +59,31 @@ export function ScheduleEditor() {
   };
   return (
     <section className="guide-card">
-      <p>{t(state.locale.value, "routine_title")}</p>
+      <p when={!editor.before.value}>{t(state.locale.value, "routine_title")}</p>
+      <div className="schedule-presets" when={!!editor.before.value}>
+        {[127, 31, 96].map((mask) => (
+          <button
+            key={String(mask)}
+            className="nav"
+            aria-pressed={
+              schedule().repeat === 2 &&
+              schedule().every === 1 &&
+              schedule().weekdays === mask
+            }
+            onClick={() => {
+              setScheduleRepeat(2);
+              setScheduleEvery(1);
+              setSchedule("weekdays", mask);
+            }}
+          >
+            {mask === 127
+              ? t(state.locale.value, "every_day")
+              : t(state.locale.value, mask === 31 ? "day_mon" : "day_sat") +
+                "–" +
+                t(state.locale.value, mask === 31 ? "day_fri" : "day_sun")}
+          </button>
+        ))}
+      </div>
       <div className="row">
         <select
           id="schedule-repeat"
@@ -149,6 +173,7 @@ export function ScheduleEditor() {
       >
         {days.map((index) => (
           <button
+            aria-pressed={(schedule().weekdays & (1 << index)) !== 0}
             className={
               (schedule().weekdays & (1 << index)) !== 0 ? "cell on" : "cell off"
             }

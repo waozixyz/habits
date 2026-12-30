@@ -6,6 +6,7 @@ import { linkNotice } from "../links/client";
 import { roundActive, cancelRound } from "../links/round-state";
 import {
   hasUnsaved,
+  backToDetails,
   save as saveEditor,
   cancel as cancelEditor
 } from "../editor/state";
@@ -50,6 +51,8 @@ export function back(): boolean {
     }
   } else if (roundActive()) {
     cancelRound();
+  } else if (backToDetails()) {
+    return true;
   } else if (hasUnsaved()) {
     state.dialog.value = "unsaved";
   } else if (state.screen.value === "day") {

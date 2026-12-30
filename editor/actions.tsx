@@ -1,4 +1,4 @@
-import { editor, save } from "./state";
+import { editor, save, cancel } from "./state";
 import { writeStatus } from "../data/client";
 import { state } from "../state";
 import { t } from "../locale";
@@ -14,15 +14,14 @@ export function EditorActions(props: { submit?: boolean }) {
       <div className="editor-divider" />
       <div className="editor-footer" width={editorWidth()}>
         <button
-          id="delete-habit"
-          className="action danger mui-tonal mui-error"
+          type="button"
+          id="cancel-habit"
+          className="action mui-outlined"
           when={editor.before.value !== ""}
           disabled={writeStatus.value === "pending"}
-          onClick={() => {
-            state.dialog.value = "delete-habit";
-          }}
+          onClick={cancel}
         >
-          {t(state.locale.value, "delete_habit_button")}
+          {t(state.locale.value, "cancel_button")}
         </button>
         <button
           id="save-habit"
@@ -41,5 +40,21 @@ export function EditorActions(props: { submit?: boolean }) {
         </button>
       </div>
     </section>
+  );
+}
+
+export function DeleteHabit() {
+  return (
+    <button
+      id="delete-habit"
+      className="action danger mui-tonal mui-error"
+      when={editor.before.value !== ""}
+      disabled={writeStatus.value === "pending"}
+      onClick={() => {
+        state.dialog.value = "delete-habit";
+      }}
+    >
+      {t(state.locale.value, "delete_habit_button")}
+    </button>
   );
 }

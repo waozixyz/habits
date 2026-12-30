@@ -48,10 +48,13 @@ interface GoalDrafts {
   [id: string]: GoalFields;
 }
 
+export type EditSection = "" | "routine_title" | "tracking_title" | "questions_label" | "habit_archive_button";
+
 export const editor = {
   draft: signal(newHabit("", "", 0)),
   before: signal(""),
   quick: signal(false),
+  section: signal<EditSection>(""),
   target: signal("1"),
   coins: signal("1"),
   reminder: signal(""),
@@ -109,6 +112,7 @@ export function editHabit(id: string, quick = false) {
     : newHabit(newId("habit"), "", habits().length);
   editor.draft.value = draft;
   editor.before.value = existing ? JSON.stringify(existing) : "";
+  editor.section.value = "";
   editor.quick.value = !existing && quick;
   state.openId.value = draft.id;
   editor.target.value = String(draft.counter_target);
@@ -437,7 +441,14 @@ function resolveNewQuestionIds(): boolean {
   return true;
 }
 
-function reject(message: string): boolean {
+export function backToDetails(): boolean {
+  if (state.screen.value !== "editor" || !editor.section.value) return false;
+  editor.section.value = "";
+  return true;
+}
+
+function reject(message: string, section?: EditSection): boolean {
+  if (editor.before.value && section !== undefined) editor.section.value = section;
   enqueueNotification(message);
   return false;
 }
@@ -467,12 +478,12 @@ export function save(onClose?: () => void): boolean {
   );
   value.name = trim(value.name);
   if (!value.name.length) {
-    return reject("name_required");
+    return reject("name_required", "");
   }
   const all = habits();
   for (let i = 0; i < all.length; i++) {
     if (all[i].id !== value.id && equalIgnoringCase(all[i].name, value.name)) {
-      return reject("name_duplicate");
+      return reject("name_duplicate", "");
     }
   }
   const questions: Question[] = [];
@@ -488,14 +499,14 @@ export function save(onClose?: () => void): boolean {
   const target = integer(editor.target.value),
     validTarget = target === target && target >= 0 && target <= 9999;
   if (value.counter_enabled && !validTarget) {
-    return reject("counter_target");
+    return reject("counter_target", "tracking_title");
   }
   if (validTarget) {
     value.counter_target = target;
   }
   const coins = halfCoins(editor.coins.value);
   if (value.custom_coins && coins !== coins) {
-    return reject("coins_signed_hint");
+    return reject("coins_signed_hint", "tracking_title");
   }
   if (coins === coins) {
     value.coin_halves = coins;
@@ -511,11 +522,11 @@ export function save(onClose?: () => void): boolean {
         fieldsFor("question-" + String(question.id))
       )
     ) {
-      return reject("goal_invalid");
+      return reject("goal_invalid", "questions_label");
     }
   }
   if (value.span && !validGoal(5, value.span_goal, fieldsFor("span"))) {
-    return reject("goal_invalid");
+    return reject("goal_invalid", "tracking_title");
   }
   value.reminder_hour =
     editor.reminder.value === "" ? -1 : integer(editor.reminder.value);
@@ -524,11 +535,11 @@ export function save(onClose?: () => void): boolean {
     value.reminder_hour < -1 ||
     value.reminder_hour > 23
   ) {
-    return reject("reminder_label");
+    return reject("reminder_label", "routine_title");
   }
   const start = startDateValue(editor.start.value);
   if (start === undefined) {
-    return reject("schedule_start_invalid");
+    return reject("schedule_start_invalid", "routine_title");
   }
   editor.rule.value.start = start;
   if (
@@ -540,7 +551,7 @@ export function save(onClose?: () => void): boolean {
       !editor.before.value
     )
   ) {
-    return reject("formula_invalid");
+    return reject("formula_invalid", "routine_title");
   }
   const rows = patch(),
     at = now();

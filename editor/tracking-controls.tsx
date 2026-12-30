@@ -104,38 +104,7 @@ export function TrackingControls() {
           )}
         </button>
       </div>
-      <div className="editor-control" when={editor.draft.value.counter_enabled}>
-        <label htmlFor="edit-target">{t(state.locale.value, "counter_target")}</label>
-        <button
-          id="target-minus"
-          className="target-step"
-          disabled={editor.target.value === "0"}
-          onClick={() => stepTarget(-1)}
-        >
-          −
-        </button>
-        <input
-          id="edit-target"
-          className="field target-field"
-          type="number"
-          min={0}
-          max={9999}
-          maxLength={4}
-          aria-label={t(state.locale.value, "counter_target")}
-          value={editor.target.value}
-          onInput={(value) => {
-            editor.target.value = value;
-          }}
-        />
-        <button
-          id="target-plus"
-          className="target-step"
-          disabled={editor.target.value === "9999"}
-          onClick={() => stepTarget(1)}
-        >
-          +
-        </button>
-      </div>
+      <TargetControl />
       <div className="editor-control">
         <p>{t(state.locale.value, "span_mode")}</p>
         <button
@@ -157,5 +126,42 @@ export function TrackingControls() {
         />
       </div>
     </section>
+  );
+}
+
+export function TargetControl() {
+  return (
+    <div className="editor-control" when={editor.draft.value.counter_enabled}>
+      <label htmlFor="edit-target">{t(state.locale.value, "counter_target")}</label>
+      <button
+        id="target-minus"
+        className="target-step"
+        disabled={editor.target.value === "0"}
+        onClick={() => stepTarget(-1)}
+      >
+        −
+      </button>
+      <input
+        id="edit-target"
+        className="field target-field"
+        type="number"
+        min={0}
+        max={9999}
+        maxLength={4}
+        aria-label={t(state.locale.value, "counter_target")}
+        value={editor.target.value}
+        onInput={(value) => {
+          editor.target.value = value;
+        }}
+      />
+      <button
+        id="target-plus"
+        className="target-step"
+        disabled={editor.target.value === "9999"}
+        onClick={() => stepTarget(1)}
+      >
+        +
+      </button>
+    </div>
   );
 }

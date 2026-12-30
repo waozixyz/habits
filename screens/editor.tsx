@@ -1,4 +1,4 @@
-import { editor, setHabitText, cancel, save } from "../editor/state";
+import { editor, setHabitText, cancel, save, backToDetails } from "../editor/state";
 import { state } from "../state";
 import { t } from "../locale";
 import { Field } from "../components/field";
@@ -8,7 +8,8 @@ import { Appearance } from "../editor/appearance";
 import { editorWidth, editorHeight } from "../editor/layout";
 import { IconButton } from "../components/icon-button";
 import { TrackingControls } from "../editor/tracking-controls";
-import { EditorActions } from "../editor/actions";
+import { QuickEdit } from "../editor/quick-edit";
+import { EditorActions, DeleteHabit } from "../editor/actions";
 import { EditorConfirmation } from "../editor/confirmation";
 import { AppPicker, LinkedPractices, PracticePicker } from "../editor/linked-practices";
 import { Switch } from "ziran/mui/switch";
@@ -25,7 +26,9 @@ export function Editor() {
           id="cancel-editor"
           icon={21}
           label={() => t(state.locale.value, "back_button")}
-          onClick={cancel}
+          onClick={() => {
+            if (!backToDetails()) cancel();
+          }}
         />
         <h1 className="title">
           {t(
@@ -33,7 +36,7 @@ export function Editor() {
             editor.quick.value
               ? "quick_add"
               : editor.before.value
-                ? "edit_title"
+                ? editor.section.value || "edit_title"
                 : "new_title"
           )}
         </h1>
@@ -54,35 +57,53 @@ export function Editor() {
       </form>
       <div className="editor-body" id="editor-body" when={!editor.quick.value}>
         <div className="editor-content" width={editorWidth()}>
-          <HabitName />
-          <Field
-            id="edit-description"
-            multiline
-            label={() => t(state.locale.value, "description_label")}
-            value={() => editor.draft.value.description}
-            change={(value) => setHabitText("description", value)}
-          />
-          <Appearance />
-          <TrackingControls />
-          <LinkedPractices />
-          <ScheduleEditor />
-          <Questions />
-          <div
-            className="editor-control editor-archive"
-            when={editor.before.value !== ""}
-          >
-            <label htmlFor="edit-archive">
-              {t(state.locale.value, "habit_archive_button")}
-            </label>
-            <Switch
-              id="edit-archive"
-              label={() => t(state.locale.value, "habit_archive_button")}
-              checked={() => editor.draft.value.deactivated}
-              onChange={(checked) => {
-                editor.draft.value.deactivated = checked;
-              }}
-            />
-          </div>
+          {!editor.section.value ? (
+            <div>
+              <HabitName />
+              <Field
+                id="edit-description"
+                multiline
+                label={() => t(state.locale.value, "description_label")}
+                value={() => editor.draft.value.description}
+                change={(value) => setHabitText("description", value)}
+              />
+              <Appearance />
+              {editor.before.value ? <QuickEdit /> : undefined}
+            </div>
+          ) : undefined}
+          {!editor.before.value || editor.section.value === "tracking_title" ? (
+            <TrackingControls />
+          ) : undefined}
+          {!editor.before.value || editor.section.value === "questions_label" ? (
+            <LinkedPractices />
+          ) : undefined}
+          {!editor.before.value || editor.section.value === "routine_title" ? (
+            <ScheduleEditor />
+          ) : undefined}
+          {!editor.before.value || editor.section.value === "questions_label" ? (
+            <Questions />
+          ) : undefined}
+          {editor.section.value === "habit_archive_button" ? (
+            <div>
+              <div
+                className="editor-control editor-archive"
+                when={editor.before.value !== ""}
+              >
+                <label htmlFor="edit-archive">
+                  {t(state.locale.value, "habit_archive_button")}
+                </label>
+                <Switch
+                  id="edit-archive"
+                  label={() => t(state.locale.value, "habit_archive_button")}
+                  checked={() => editor.draft.value.deactivated}
+                  onChange={(checked) => {
+                    editor.draft.value.deactivated = checked;
+                  }}
+                />
+              </div>
+              <DeleteHabit />
+            </div>
+          ) : undefined}
           <PracticePicker />
           {state.dialog.value === "apps" ? <AppPicker /> : undefined}
         </div>

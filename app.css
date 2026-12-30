@@ -688,7 +688,7 @@ textarea.field {
   margin: 9px 0 10px;
   height: 44px;
 }
-.editor-footer .danger {
+.editor-footer .mui-outlined {
   min-width: 104px;
   width: auto;
   flex-shrink: 0;
@@ -829,4 +829,68 @@ textarea.field {
 #unsaved-editor .ziran-dialog-actions button {
   flex: none;
   width: 100%;
+}
+
+.schedule-presets {
+  display: flex;
+  gap: 6px;
+  margin: 10px 0;
+}
+.schedule-presets button {
+  flex-grow: 1;
+  min-width: 0;
+  min-height: 40px;
+}
+.habits .editor-content button.cell,
+.habits .schedule-presets button.nav {
+  appearance: none;
+  background: var(--dim);
+  color: var(--fg);
+}
+.habits .editor-content button.cell.on,
+.habits .schedule-presets button.nav[aria-pressed="true"] {
+  background: var(--ok);
+  color: var(--mui-primary-contrast);
+}
+.edit-links {
+  display: flex;
+  flex-direction: column;
+  margin: 8px 0 12px;
+  gap: 6px;
+}
+.habits button.edit-card {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 54px;
+  height: auto;
+  padding: 6px 12px;
+  border: 1px solid var(--mui-divider);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--fg);
+  text-transform: none;
+}
+.habits button.edit-card:enabled:hover {
+  background: var(--dim);
+}
+.edit-card-text {
+  flex-grow: 1;
+  min-width: 0;
+}
+.edit-card-text p {
+  margin: 0;
+  text-align: start;
+  font-size: var(--mui-font-14);
+}
+.edit-card-text .edit-summary {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: var(--mui-font-12);
+}
+.edit-chevron {
+  margin: 0 4px;
+  color: var(--muted);
+  font-size: var(--mui-font-20);
 }
