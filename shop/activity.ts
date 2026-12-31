@@ -1,6 +1,7 @@
-import type { HabitRecord, Records } from "../data/records";
+import { historyRuns } from "../data/merge";
+import type { HabitRecord, Records, DayRecord } from "../data/records";
 import { localDate } from "ziran/time/time";
-import { earned } from "./wallet";
+import { earned, earningRange } from "./wallet";
 import { rewardIcon } from "./validation";
 import { shownIcon } from "../habit/icon";
 
@@ -62,10 +63,8 @@ export function recentActivity(records: Records, limit = activityPageSize): Acti
   for (const habit of records.habits) {
     if (habit.deleted_at === 0 && !owners.has(habit.id)) owners.set(habit.id, habit);
   }
-  for (const day of records.days) {
-    if (!canInclude(day.updated_at)) continue;
-    const habit = owners.get(day.habit_id);
-    if (!habit) continue;
+  function include(day: DayRecord, habit: HabitRecord) {
+    if (!canInclude(day.updated_at)) return;
     const halves = earned(habit, day, records.changes);
     if (halves !== 0) {
       add(
@@ -80,6 +79,21 @@ export function recentActivity(records: Records, limit = activityPageSize): Acti
         },
         limit
       );
+    }
+  }
+  const index = historyRuns(records.days);
+  if (index) {
+    // Iterate in file order to preserve ties across different habits.
+    for (const run of index.ordered) {
+      const habit = owners.get(records.days[run.start].habit_id);
+      if (!habit || habit.coins_from <= 0) continue;
+      const { start, end } = earningRange(records.days, run, habit);
+      for (let i = start; i < end; i++) include(records.days[i], habit);
+    }
+  } else {
+    for (const day of records.days) {
+      const habit = owners.get(day.habit_id);
+      if (habit) include(day, habit);
     }
   }
   return rows;

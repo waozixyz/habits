@@ -4,7 +4,7 @@ import type { DayRecord } from "./records";
 // The compact decoder identifies strictly monotone stretches while it already
 // has each date in hand. Keep only the most recent immutable snapshot. A habit
 // may recur in several stretches, including duplicate dates in file order.
-interface Run { start: number; end: number; ascending: boolean }
+export interface Run { start: number; end: number; ascending: boolean }
 export interface WeekTotals {
   owners?: string[]; // Original range owners before a checkpoint split.
   edits?: DayDelta[];
@@ -27,7 +27,7 @@ export function rememberRuns(days: DayRecord[], starts: number[], summary?: Week
   if (starts.length) latest = ranges(days, starts, summary);
 }
 
-function ranges(days: DayRecord[], starts: number[], summary?: WeekTotals): DayRuns {
+export function ranges(days: DayRecord[], starts: number[], summary?: WeekTotals): DayRuns {
   const ordered: Run[] = [], byHabit: Record<string, Run[]> = {};
   let newestDate = 0;
   for (let i = 0; i < starts.length; i++) {
@@ -83,4 +83,17 @@ export function checkpointTotals(days: DayRecord[], starts: number[], summary: W
   }
   return { weeks: summary.weeks, totals: summary.totals, edits: [],
     owners: starts.map(start => days[start].habit_id) };
+}
+
+// Preserve file order across split runs. Callers differ on whether the first
+// or last duplicate day wins, so they still receive every matching row.
+export function habitDays(index: DayRuns, id: string, first = 0, last = 99991231) {
+  const rows: DayRecord[] = [];
+  const days = index.days;
+  for (const run of index.byHabit["$" + id] ?? []) {
+    const start = dayBoundary(days, run, run.ascending ? first : last);
+    const end = dayBoundary(days, run, run.ascending ? last + 1 : first - 1);
+    for (let i = start; i < end; i++) rows.push(days[i]);
+  }
+  return rows;
 }

@@ -1,3 +1,5 @@
+import { historyRuns } from "../data/merge";
+import { habitDays } from "../data/day-runs";
 import type { Records, HabitRecord, ChangeRecord, Links, DayRecord } from "../data/records";
 import { model } from "../data/client";
 import { state } from "../state";
@@ -79,8 +81,10 @@ export function statistics(): Statistics {
   let habitCount = 0,
     startAverage = -1,
     endAverage = -1;
+  const index = historyRuns(records.days);
   if (habit) {
-    completion = completionStatistics(records, habit, date, links.value);
+    const source = index ? { ...records, days: habitDays(index, habit.id) } : records;
+    completion = completionStatistics(source, habit, date, links.value);
     const answers = answerStatistics(records, habit, date);
     startAverage = answers.startAverage;
     endAverage = answers.endAverage;
@@ -131,7 +135,7 @@ export function statistics(): Statistics {
     // the entire history twice per habit stalls the overview on large accounts.
     const first = calendarDate(dayOrdinal(date) - 29);
     const daysByHabit = new Map<string, DayRecord[]>();
-    for (const day of records.days) {
+    if (!index) for (const day of records.days) {
       if (day.local_date < first || day.local_date > date) continue;
       const group = daysByHabit.get(day.habit_id);
       if (group) group.push(day);
@@ -141,7 +145,7 @@ export function statistics(): Statistics {
       const row = habits[i];
       habitCount++;
       const value = completionStatistics(
-        { ...records, days: daysByHabit.get(row.id) ?? [] },
+        { ...records, days: index ? habitDays(index, row.id, first, date) : daysByHabit.get(row.id) ?? [] },
         row,
         date,
         links.value,

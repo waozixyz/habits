@@ -1,3 +1,4 @@
+import { rememberRuns } from "../data/day-runs";
 import { print } from "ziran";
 import { emptyDay, newHabit } from "../data/defaults";
 import { emptyRecords } from "../data/wire";
@@ -18,3 +19,11 @@ const rows = recentActivity(records);
 if (rows.length !== 2 || rows[0].name !== "First" || rows[1].name !== "Second" ||
     recentActivity(records, 1)[0].name !== "First") throw "Wrong shop activity";
 print("PASS activity ownership, deleted and duplicate IDs, ties and page limit");
+records.days.push({ ...emptyDay("a", 20251226), completed: true, updated_at: 1767355200 });
+records.days.push({ ...emptyDay("a", 20251227), completed: true, updated_at: 1767355200 });
+records.days.push({ ...emptyDay("a", 20260101), completed: true, updated_at: 15 });
+records.days.push({ ...emptyDay("a", 20251201), completed: true, updated_at: 15 });
+const expected = JSON.stringify(recentActivity(records, 10));
+rememberRuns(records.days, [0, 1, 2, 3, 5]);
+if (JSON.stringify(recentActivity(records, 10)) !== expected) throw "Indexed earnings differ";
+print("PASS mixed ascending and descending runs preserve shop activity and ties");

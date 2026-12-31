@@ -1,4 +1,4 @@
-import { dayBoundary, dayRuns } from "../data/day-runs";
+import { dayBoundary, dayRuns, type Run } from "../data/day-runs";
 import type { Records, HabitRecord, DayRecord, ChangeRecord } from "../data/records";
 import { difficultyHalfCoins } from "../habit/coins";
 import { validScheduleDate } from "../habit/schedules";
@@ -107,6 +107,21 @@ export function earned(
   return halves * count;
 }
 
+// A check-in can be credited at most six dates before coins were enabled.
+function firstEarningDate(start: number) {
+  return validScheduleDate(start) ? calendarDate(dayOrdinal(start) - 6) : undefined;
+}
+
+export function earningRange(days: DayRecord[], run: Run, habit: HabitRecord) {
+  const cutoff = firstEarningDate(habit.coins_from);
+  let start = run.start, end = run.end;
+  if (cutoff !== undefined) {
+    if (run.ascending) start = dayBoundary(days, run, cutoff);
+    else end = dayBoundary(days, run, cutoff - 1);
+  }
+  return { start, end };
+}
+
 export function balanceOf(records: Records): number {
   const owners: Record<string, HabitRecord> = {},
     histories: Record<string, ChangeRecord[]> = {},
@@ -126,14 +141,6 @@ export function balanceOf(records: Records): number {
       held.push(change);
     }
   }
-  // Backdated check-ins may earn coins for at most six earlier days. Avoid
-  // converting each older timestamp to local time during a cold balance read.
-  const earliest: Record<string, number> = {};
-  for (const id of Object.keys(owners)) {
-    const start = owners[id].coins_from;
-    if (validScheduleDate(start)) earliest[id] = calendarDate(dayOrdinal(start) - 6);
-  }
-  const calendar: Record<string, boolean> = {};
   let halves = 0;
   const ranges = dayRuns(records.days);
   if (ranges) {
@@ -142,15 +149,19 @@ export function balanceOf(records: Records): number {
     for (const run of ranges.ordered) {
       const habit = owners[records.days[run.start].habit_id];
       if (!habit || habit.coins_from <= 0) continue;
-      const cutoff = earliest[habit.id], changes = histories[habit.id] ?? none;
-      let start = run.start, end = run.end;
-      if (cutoff !== undefined) {
-        if (run.ascending) start = dayBoundary(records.days, run, cutoff);
-        else end = dayBoundary(records.days, run, cutoff - 1);
-      }
+      const changes = histories[habit.id] ?? none;
+      const { start, end } = earningRange(records.days, run, habit);
       for (let i = start; i < end; i++) halves += earned(habit, records.days[i], changes);
     }
   } else {
+    // Backdated check-ins may earn coins for at most six earlier days. Avoid
+    // converting each older timestamp to local time during a cold balance read.
+    const earliest: Record<string, number> = {};
+    for (const id of Object.keys(owners)) {
+      const cutoff = firstEarningDate(owners[id].coins_from);
+      if (cutoff !== undefined) earliest[id] = cutoff;
+    }
+    const calendar: Record<string, boolean> = {};
     for (let i = 0; i < records.days.length; i++) {
       const day = records.days[i],
         habit = owners[day.habit_id];

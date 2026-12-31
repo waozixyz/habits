@@ -1,4 +1,5 @@
-import { dayRuns, lookupRun, type DayRuns } from "./day-runs";
+import { validScheduleDate } from "../habit/schedules";
+import { dayRuns, lookupRun, ranges, type Run, type DayRuns } from "./day-runs";
 import { mergeObject } from "ziran/json/json";
 import type { DayRecord, Records } from "./records";
 
@@ -24,6 +25,17 @@ interface DayEdit {
 }
 
 let edit: DayEdit | undefined;
+
+// Replacements preserve the original run boundaries. Guest inserts append
+// singleton runs. Keep only offsets, never stale weekly totals or row arrays.
+let retained: Run[] | undefined;
+export function historyRuns(days: DayRecord[]) {
+  const index = dayRuns(days);
+  if (index || !retained || edit?.after !== days) return index;
+  const starts = retained.map(run => run.start);
+  for (let i = retained[retained.length - 1].end; i < days.length; i++) starts.push(i);
+  return ranges(days, starts);
+}
 
 // Award polls can span several taps. Keep only changed rows, never a chain of
 // full history arrays. A different source, bulk edit or overflow breaks the
@@ -235,6 +247,13 @@ function mergeRows(
         previous: at === undefined ? undefined : (previous as DayRecord),
         row: next as DayRecord
       });
+      // Ordered account inserts can move the entire suffix after this merge.
+      const base = dayRuns(before as DayRecord[]);
+      if (base) retained = base.ordered;
+      else if (edit?.after !== before) retained = undefined;
+      if (retained && at === undefined && (position !== undefined ||
+          !validScheduleDate((next as DayRecord).local_date) ||
+          rows.length - retained[retained.length - 1].end >= 256)) retained = undefined;
       edit = {
         before: before as DayRecord[],
         after: rows as DayRecord[],

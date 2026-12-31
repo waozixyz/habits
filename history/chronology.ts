@@ -1,3 +1,5 @@
+import { historyRuns } from "../data/merge";
+import { habitDays } from "../data/day-runs";
 import { calendarDate, dayOrdinal } from "ziran/time/calendar";
 import type { DayRecord, HabitRecord, Links, Records } from "../data/records";
 import { dayView } from "../habit/day-view";
@@ -22,8 +24,9 @@ export function chronologicalCompletions(
     if (first < 0 || ordinal < first) first = ordinal;
     if (last < ordinal) last = ordinal;
   }
-  for (let i = 0; i < records.days.length; i++) {
-    const day = records.days[i];
+  const index = historyRuns(records.days);
+  const source = index ? habitDays(index, habit.id) : records.days;
+  for (const day of source) {
     if (day.habit_id === habit.id && !day.deleted_at) {
       days[String(day.local_date)] = day;
       if (day.completed || day.count > 0 || day.session_count > 0) {
