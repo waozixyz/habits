@@ -152,16 +152,17 @@ export function planned(habit: HabitRecord, date: number): boolean {
   return scheduled(habit, date);
 }
 
-// A progress count asks the same calendar question for every habit. Keep
-// one validated weekday bit, with zero reserved for invalid dates.
-let previousDate = 0;
-let previousBit = 0;
+// Overview statistics ask about the same month for every habit. Check the
+// full date on every hit because two months can share a day number.
+const checkedDates: number[] = [];
+const weekdayBits: number[] = [];
 function weekdayBit(date: number): number {
-  if (date !== previousDate) {
-    previousBit = validScheduleDate(date) ? 1 << weekday(dayOrdinal(date)) : 0;
-    previousDate = date;
+  const slot = (date % 100) & 31;
+  if (checkedDates[slot] !== date) {
+    weekdayBits[slot] = validScheduleDate(date) ? 1 << weekday(dayOrdinal(date)) : 0;
+    checkedDates[slot] = date;
   }
-  return previousBit;
+  return weekdayBits[slot];
 }
 
 export function scheduled(habit: HabitRecord, date: number): boolean {

@@ -61,13 +61,17 @@ export function addMeasurementPoint(
   if (slot < 0 || slot >= 30 || row.points.length >= 128) {
     return;
   }
-  const x = (slot * 86400 + time) / (30 * 86400 - 1),
-    label =
-      dateText(calendarDate(dayOrdinal(lastDate) - 29 + slot)) +
-      " · " +
-      clockText(Math.floor(time / 60)) +
-      " · " +
-      (format ? format(value) : valueText(type, value));
+  const label =
+    dateText(calendarDate(dayOrdinal(lastDate) - 29 + slot)) +
+    " · " +
+    clockText(Math.floor(time / 60)) +
+    " · " +
+    (format ? format(value) : valueText(type, value));
+  insertPoint(row, slot, time, value, label);
+}
+
+function insertPoint(row: Measurement, slot: number, time: number, value: number, label: string) {
+  const x = (slot * 86400 + time) / (30 * 86400 - 1);
   const point = { x, value, label };
   let at = row.points.length;
   row.points.push(point);
@@ -115,11 +119,12 @@ export function appendMeasurements(
   settings: SettingRecord[],
   countTitle: string,
   spanTitle: string,
+  countLabels: string[],
   practices: Measurement[] = []
 ) {
   const first = rows.length;
   if (habit.counter_enabled) {
-    counts(rows, habit, completion, lastDate, settings, countTitle);
+    counts(rows, habit, completion, countLabels, settings, countTitle);
   }
   for (let i = 0; i < answers.length; i++) {
     const chart = answers[i];
@@ -151,7 +156,7 @@ export function appendMeasurements(
     rows.push(practices[i]);
   }
   if (rows.length === first) {
-    counts(rows, habit, completion, lastDate, settings, countTitle);
+    counts(rows, habit, completion, countLabels, settings, countTitle);
   }
 }
 
@@ -159,13 +164,14 @@ function counts(
   rows: Measurement[],
   habit: HabitRecord,
   completion: CompletionStatistics,
-  lastDate: number,
+  countLabels: string[],
   settings: SettingRecord[],
   title: string
 ) {
   const row = beginMeasurement(habit, "count", title, 0, settings);
   for (let slot = 0; slot < 30; slot++) {
-    addMeasurementPoint(row, slot, 0, completion.counts[slot], lastDate, 2);
+    const value = completion.counts[slot];
+    insertPoint(row, slot, 0, value, countLabels[slot] + valueText(2, value));
     if (
       completion.counts[slot] === 0 &&
       !(

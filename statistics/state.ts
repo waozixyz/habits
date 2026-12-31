@@ -6,7 +6,7 @@ import { state } from "../state";
 import { rememberPosition } from "../history/state";
 import { overview } from "../navigation/overview";
 import { calendarDate, dayOrdinal } from "ziran/time/calendar";
-import { today } from "ziran/time/time";
+import { clockText, dateText, today } from "ziran/time/time";
 import { t } from "../locale";
 import {
   appendMeasurements,
@@ -133,7 +133,15 @@ export function statistics(): Statistics {
     }
     // Preserve day order within each habit, including duplicate dates. Scanning
     // the entire history twice per habit stalls the overview on large accounts.
-    const first = calendarDate(dayOrdinal(date) - 29);
+    const start = dayOrdinal(date) - 29;
+    const first = calendarDate(start);
+    // Count points are always at midnight. Format each date once per overview.
+    const countLabels: string[] = [];
+    const midnight = " · " + clockText(0) + " · ";
+    for (let slot = 0; slot < 30; slot++) {
+      countLabels.push(dateText(calendarDate(start + slot)) + midnight);
+    }
+    const countTitle = t(locale, "review_count"), spanTitle = t(locale, "stats_spans_title");
     const daysByHabit = new Map<string, DayRecord[]>();
     if (!index) for (const day of records.days) {
       if (day.local_date < first || day.local_date > date) continue;
@@ -155,11 +163,12 @@ export function statistics(): Statistics {
         trends,
         row,
         value,
-        answerStatistics(records, row, date).charts,
+        row.span || row.questions.length ? answerStatistics(records, row, date).charts : [],
         date,
         records.settings,
-        t(locale, "review_count"),
-        t(locale, "stats_spans_title"),
+        countTitle,
+        spanTitle,
+        countLabels,
         practiceMeasurements(row, links.value, date, records.settings, (key) =>
           t(locale, key)
         )
