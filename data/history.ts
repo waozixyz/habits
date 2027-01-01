@@ -69,7 +69,7 @@ export function restoreHistory(storage: DocumentStorage, value: Record<string, u
   let days: DayRecord[] | undefined, starts: number[] = [];
   let summary: WeekTotals | undefined;
   if (file.text.startsWith('"[') && file.text.endsWith(']"')) {
-    const parsed = escapedDays(file.text.slice(2, -2));
+    const parsed = escapedDays(file.text, '"[', file.text.length - 2);
     if (!parsed) return undefined;
     days = parsed.rows;
     starts = parsed.starts;

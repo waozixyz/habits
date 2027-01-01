@@ -17,7 +17,7 @@ import { emptyLinks } from "../links/sessions";
 import { balanceOf, earned } from "../shop/wallet";
 
 const rows = emptyRecords("before"), start = today(), stamp = now();
-const habit = newHabit("test", "Mañana ☀", 0);
+const habit = newHabit("test", "Mañana ☀ 🌅", 0);
 rows.habits.push(habit);
 let coins = 0;
 for (let d = 0; d < 600; d++) {

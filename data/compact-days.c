@@ -180,13 +180,28 @@ static zx_value days(const char *p, const char *end) {
   return zxv_record("rows", rows, "starts", ordered ? starts : zxv_array());
 }
 
-zx_value compact_days(zx_value body) {
-  char *text = zxv_utf8(body);
+/* The caller has already separated and validated the shell. Its prefix can
+ * contain arbitrary Unicode, so measure that prefix in the same encoding as
+ * the envelope. Only the exact ASCII row spelling consumes one byte per unit.
+ * Keep the NUL sentinel for decimal and identifier scans on malformed input. */
+zx_value compact_days(zx_value envelope, zx_value prefix, zx_value count) {
+  char *before = zxv_utf8(prefix);
+  if (!before)
+    return zxv_undefined();
+  size_t start = strlen(before);
+  free(before);
+  char *text = zxv_utf8(envelope);
   if (!text)
     return zxv_undefined();
   size_t length = strlen(text);
-  zx_value result =
-      length == zxv_length(body) ? days(text, text + length) : zxv_undefined();
+  double units = zxv_as_number(count);
+  zx_value result = zxv_undefined();
+  if (start <= length && units >= 0 && units <= length - start &&
+      units == (size_t)units) {
+    char *end = text + start + (size_t)units;
+    *end = 0;
+    result = days(text + start, end);
+  }
   free(text);
   return result;
 }

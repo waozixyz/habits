@@ -9,9 +9,10 @@ import type { DayRecord } from "./records";
 
 // Extended day rows still have a reusable array when the framing is exact.
 // Validate both JSON layers and every row before trusting its original bytes.
-export function escapedDays(body: string) {
-  const compact = compact_days(body);
+export function escapedDays(text: string, prefix: string, end: number) {
+  const compact = compact_days(text, prefix, end - prefix.length);
   if (compact) return compact;
+  const body = text.slice(prefix.length, end);
   const outer = parseJson('"[' + body + ']"');
   if (!outer.ok || typeof outer.value !== "string") return undefined;
   const rows = parseJson(outer.value);
@@ -31,7 +32,8 @@ export function compactSnapshot(text: string, encode?: SnapshotEncoder): Prepare
   if (at < 0) return undefined;
   const start = at + key.length, end = text.indexOf("]", start);
   if (end - start < 32768) return undefined;
-  const shell = parseJson(text.slice(0, start) + text.slice(end));
+  const prefix = text.slice(0, start);
+  const shell = parseJson(prefix + text.slice(end));
   if (!shell.ok || !isObject(shell.value) || shell.value.version !== 1 ||
       !isObject(shell.value.receipts) || typeof shell.value.records !== "string") return undefined;
   const decoded = decodeRecords(shell.value.records);
@@ -43,7 +45,7 @@ export function compactSnapshot(text: string, encode?: SnapshotEncoder): Prepare
     ? encode({ document, records: decoded.records }, undefined, null)
     : JSON.stringify({ ...shell.value, records: JSON.stringify({ ...decoded.records, days: null }) });
   if (expected !== text.slice(0, start - 1) + "null" + text.slice(end + 1)) return undefined;
-  const parsed = escapedDays(text.slice(start, end));
+  const parsed = escapedDays(text, prefix, end);
   if (!parsed) return undefined;
   const days = parsed.rows;
   rememberRuns(days, parsed.starts, parsed);
