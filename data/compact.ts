@@ -1,6 +1,6 @@
 import { parseJson } from "ziran";
 import { isObject } from "ziran/json/json";
-import { rememberRuns } from "./day-runs";
+import { rememberRuns, type WeekTotals } from "./day-runs";
 import { indexedDays } from "./indexed-days";
 import { compact_days } from "./compact-days.c";
 import type { Document, Prepared } from "./document";
@@ -8,9 +8,14 @@ import { decodeRecords, validate } from "./wire";
 import type { SnapshotEncoder } from "./snapshot";
 import type { DayRecord } from "./records";
 
+interface DecodedDays extends WeekTotals {
+  rows: DayRecord[];
+  starts: number[];
+}
+
 // Extended day rows still have a reusable array when the framing is exact.
 // Validate both JSON layers and every row before trusting its original bytes.
-export function escapedDays(text: string, prefix: string, end: number) {
+export function escapedDays(text: string, prefix: string, end: number): DecodedDays | undefined {
   let cursor = prefix.length;
   // A literal escaped field delimiter cannot occur in a compact ASCII id.
   // Leave the comma for the decoder so every separator is still validated.
@@ -31,7 +36,7 @@ export function escapedDays(text: string, prefix: string, end: number) {
   if (compact) {
     const rows = pages.length ? indexedDays({ slots: compact.rows, ids: compact.ids, pages })
       : compact.rows as DayRecord[];
-    return { ...compact, rows };
+    return { ...compact, rows } as DecodedDays;
   }
   const body = text.slice(prefix.length, end);
   const outer = parseJson('"[' + body + ']"');
