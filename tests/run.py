@@ -17,7 +17,7 @@ private = tempfile.TemporaryDirectory(prefix="habits-tests-")
 for key in ("DATA", "CONFIG", "STATE"):
     env[f"XDG_{key}_HOME"] = f"{private.name}/{key.lower()}"
 
-for test in ("history", "history-store", "history-account", "quick-ticks", "quick-edit"):
+for test in ("history", "indexed-days", "history-store", "history-account", "quick-ticks", "quick-edit"):
     subprocess.run(
         ["./tools/refuse-user-data", "./ziran", "run", f"../../waozi/habits/tests/{test}.ts"],
         cwd=root, env=env, check=True, timeout=180,

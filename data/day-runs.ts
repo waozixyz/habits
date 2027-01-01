@@ -54,19 +54,24 @@ export function dayBoundary(days: DayRecord[], run: Run, date: number) {
   return low;
 }
 
-export function lookupRun(index: DayRuns, id: string, date: number) {
+export function runPosition(index: DayRuns, id: string, date: number) {
   const runs = index.byHabit["$" + id];
-  if (!runs) return undefined;
+  if (!runs) return -1;
   for (const run of runs) {
     // Today is usually newer than every saved date when the overview opens.
     // Check the newest endpoint before walking the range for each habit.
     const newest = index.days[run.ascending ? run.end - 1 : run.start];
     if (date > newest.local_date) continue;
-    if (date === newest.local_date) return newest;
+    if (date === newest.local_date) return run.ascending ? run.end - 1 : run.start;
     const at = dayBoundary(index.days, run, date);
-    if (at < run.end && index.days[at].local_date === date) return index.days[at];
+    if (at < run.end && index.days[at].local_date === date) return at;
   }
-  return undefined;
+  return -1;
+}
+
+export function lookupRun(index: DayRuns, id: string, date: number) {
+  const at = runPosition(index, id, date);
+  return at < 0 ? undefined : index.days[at];
 }
 
 // Validate inserts against the immutable base before splicing shifts its

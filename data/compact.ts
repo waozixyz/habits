@@ -1,6 +1,7 @@
 import { parseJson } from "ziran";
 import { isObject } from "ziran/json/json";
 import { rememberRuns } from "./day-runs";
+import { indexedDays } from "./indexed-days";
 import { compact_days } from "./compact-days.c";
 import type { Document, Prepared } from "./document";
 import { decodeRecords, validate } from "./wire";
@@ -10,8 +11,28 @@ import type { DayRecord } from "./records";
 // Extended day rows still have a reusable array when the framing is exact.
 // Validate both JSON layers and every row before trusting its original bytes.
 export function escapedDays(text: string, prefix: string, end: number) {
-  const compact = compact_days(text, prefix, end - prefix.length);
-  if (compact) return compact;
+  let cursor = prefix.length;
+  // A literal escaped field delimiter cannot occur in a compact ASCII id.
+  // Leave the comma for the decoder so every separator is still validated.
+  function read() {
+    if (cursor === end) return undefined;
+    const start = cursor;
+    const split = start + 65536 < end ? text.indexOf('},{\\"habit_id\\":', start + 65536) : -1;
+    cursor = split >= 0 && split < end ? split + 1 : end;
+    return text.slice(start, cursor);
+  }
+  const pages: Uint32Array[] = [];
+  function allocate() {
+    const page = new Uint32Array(2048 * 7);
+    pages.push(page);
+    return page;
+  }
+  const compact = compact_days(read, end - cursor >= 262144 ? allocate : undefined);
+  if (compact) {
+    const rows = pages.length ? indexedDays({ slots: compact.rows, ids: compact.ids, pages })
+      : compact.rows as DayRecord[];
+    return { ...compact, rows };
+  }
   const body = text.slice(prefix.length, end);
   const outer = parseJson('"[' + body + ']"');
   if (!outer.ok || typeof outer.value !== "string") return undefined;

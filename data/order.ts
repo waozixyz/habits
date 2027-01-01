@@ -1,5 +1,7 @@
+import { insertDay } from "./indexed-days";
 import { copyObject } from "ziran/json/json";
 import { orderedIndices } from "ziran/records/order";
+import { dayRuns } from "./day-runs";
 import { dayEdit, mergeRecords, recordGroups } from "./merge";
 import type { DayRecord, Records } from "./records";
 
@@ -11,6 +13,17 @@ let orderedDays: DayRecord[] | undefined;
 function checkDayOrder(days: DayRecord[]) {
   if (days === orderedDays) return;
   let previous = "";
+  const index = dayRuns(days);
+  if (index) {
+    // Calendar dates have the same order in padded day keys. Inside each
+    // validated run only the direction matters, including singleton runs.
+    for (const run of index.ordered) {
+      if (!run.ascending || previous > dayKey(days[run.start])) return;
+      previous = dayKey(days[run.end - 1]);
+    }
+    orderedDays = days;
+    return;
+  }
   for (const row of days) {
     const key = dayKey(row);
     if (previous > key) return;
@@ -73,7 +86,7 @@ function orderDay(days: DayRecord[]): boolean {
     if (low !== change.index) {
       // The merged row is last. Move the suffix once in the runtime.
       days.pop();
-      days.splice(low, 0, change.row);
+      insertDay(days, low, change.row);
       change.index = low;
     }
   }

@@ -1,3 +1,4 @@
+import { insertDay } from "./indexed-days";
 import { parseJson, randomId } from "ziran";
 import { sha256 } from "ziran/crypto/sha256";
 import { isObject } from "ziran/json/json";
@@ -113,7 +114,7 @@ export function restoreHistory(storage: DocumentStorage, value: Record<string, u
         }
       }
       summary?.edits?.push({ row });
-      days.splice(at, 0, row);
+      insertDay(days, at, row);
     } else {
       const old = days[at];
       if (!old || old.habit_id !== row.habit_id || old.local_date !== row.local_date) return undefined;

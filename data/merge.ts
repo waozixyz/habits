@@ -1,5 +1,6 @@
+import { copyDays } from "./indexed-days";
 import { validScheduleDate } from "../habit/schedules";
-import { dayRuns, lookupRun, ranges, type Run, type DayRuns } from "./day-runs";
+import { dayRuns, lookupRun, runPosition, ranges, type Run, type DayRuns } from "./day-runs";
 import { mergeObject } from "ziran/json/json";
 import type { DayRecord, Records } from "./records";
 
@@ -164,6 +165,11 @@ function scan(rows: unknown[], row: Record<string, unknown>, group: string): num
 }
 
 function findSingle(rows: unknown[], change: Record<string, unknown>, group: string): number {
+  const runs = group === "days" ? historyRuns(rows as DayRecord[]) : undefined;
+  if (runs) {
+    const day = change as DayRecord;
+    return runPosition(runs, day.habit_id, day.local_date);
+  }
   if (group === "days" && indexedDays !== undefined && rows === indexedDays) {
     const day = change as DayRecord;
     const known = indexedDay(indexedDays, day.habit_id, day.local_date);
@@ -213,7 +219,7 @@ function mergeRows(
     group === "days" && changes.length === 1
       ? dayEdit(before as DayRecord[])
       : undefined;
-  const rows = before.slice(0) as Record<string, unknown>[],
+  const rows = (group === "days" ? copyDays(before as DayRecord[]) : before.slice(0)) as Record<string, unknown>[],
     positions = changes.length > scanLimit ? indexRows(before, group) : undefined;
   for (let i = 0; i < changes.length; i++) {
     const change = changes[i] as Record<string, unknown>,

@@ -66,7 +66,11 @@ static void flush_week(zx_value weeks, unsigned run, unsigned *week) {
   }
 }
 
-static zx_value days(const char *p, const char *end) {
+static zx_value days(zx_value read, zx_value allocate, char **buffer) {
+  const char *p = NULL, *end = NULL;
+  zx_value page = zxv_undefined(), ids = zxv_array();
+  unsigned owner = 0;
+  int packed = zxv_truth(allocate);
   zx_value rows = zxv_array(), id = zxv_undefined();
   const char *previous = NULL;
   size_t previous_length = 0;
@@ -76,7 +80,21 @@ static zx_value days(const char *p, const char *end) {
   DayTotal slots[Slots] = {0};
   unsigned week[7] = {0};
   int summarize = 1;
-  while (p < end) {
+  for (;;) {
+    if (p == end) {
+      free(*buffer);
+      *buffer = NULL;
+      previous = NULL;
+      previous_length = 0;
+      zx_value chunk = zxv_call0(read);
+      if (!zxv_is_string(chunk))
+        break;
+      *buffer = zxv_utf8(chunk);
+      if (!*buffer || strlen(*buffer) != zxv_length(chunk))
+        return zxv_undefined();
+      p = *buffer;
+      end = p + (size_t)zxv_length(chunk);
+    }
     if (count)
       TAKE(",");
     TAKE("{\\\"habit_id\\\":\\\"");
@@ -87,8 +105,13 @@ static zx_value days(const char *p, const char *end) {
     if (!length)
       return zxv_undefined();
     if (length != previous_length || memcmp(previous, start, length)) {
-      id = zxv_string_from_utf8(start, (unsigned)length);
-      last = 0;
+      zx_value next = zxv_string_from_utf8(start, (unsigned)length);
+      if (!zxv_equal(next, id)) {
+        id = next;
+        last = 0;
+        if (packed)
+          zxv_set(ids, zxv_number(owner++), id);
+      }
       previous = start;
       previous_length = length;
     }
@@ -158,12 +181,30 @@ static zx_value days(const char *p, const char *end) {
         week[slot->weekday]++;
       }
     }
-    zx_value day =
-        zxv_record("habit_id", id, "local_date", zxv_number(date), "completed",
-                   zxv_boolean(done), "count", zxv_number(total),
-                   "session_count", zxv_number(sessions), "updated_at",
-                   zxv_number(stamp), "completion_minute", zxv_number(minute));
-    zxv_set(rows, zxv_number(count++), day);
+    if (packed) {
+      /* Keep the full 15-digit timestamp in two exact integer words. */
+      if (!(count % 2048))
+        page = zxv_call0(allocate);
+      unsigned at = (count % 2048) * 7;
+      unsigned high = (unsigned)(stamp / 1000000000.0);
+      zxv_set(page, zxv_number(at), zxv_number(owner - 1));
+      zxv_set(page, zxv_number(at + 1), zxv_number(date));
+      zxv_set(page, zxv_number(at + 2), zxv_number(total));
+      zxv_set(page, zxv_number(at + 3), zxv_number(sessions));
+      zxv_set(page, zxv_number(at + 4), zxv_number(high));
+      zxv_set(page, zxv_number(at + 5),
+              zxv_number(stamp - high * 1000000000.0));
+      zxv_set(page, zxv_number(at + 6), zxv_number(minute * 2 + done));
+      zxv_set(rows, zxv_number(count), zxv_number(count));
+    } else {
+      zx_value day = zxv_record(
+          "habit_id", id, "local_date", zxv_number(date), "completed",
+          zxv_boolean(done), "count", zxv_number(total), "session_count",
+          zxv_number(sessions), "updated_at", zxv_number(stamp),
+          "completion_minute", zxv_number(minute));
+      zxv_set(rows, zxv_number(count), day);
+    }
+    count++;
   }
   if (ordered && summarize && runs) {
     flush_week(weeks, runs - 1, week);
@@ -174,34 +215,18 @@ static zx_value days(const char *p, const char *end) {
       zxv_set(totals, zxv_number(at++), zxv_number(slots[i].date));
       zxv_set(totals, zxv_number(at++), zxv_number(slots[i].count));
     }
-    return zxv_record("rows", rows, "starts", starts, "weeks", weeks, "totals",
-                      totals);
+    return zxv_record("ids", ids, "rows", rows, "starts", starts, "weeks",
+                      weeks, "totals", totals);
   }
-  return zxv_record("rows", rows, "starts", ordered ? starts : zxv_array());
+  return zxv_record("ids", ids, "rows", rows, "starts",
+                    ordered ? starts : zxv_array());
 }
 
-/* The caller has already separated and validated the shell. Its prefix can
- * contain arbitrary Unicode, so measure that prefix in the same encoding as
- * the envelope. Only the exact ASCII row spelling consumes one byte per unit.
- * Keep the NUL sentinel for decimal and identifier scans on malformed input. */
-zx_value compact_days(zx_value envelope, zx_value prefix, zx_value count) {
-  char *before = zxv_utf8(prefix);
-  if (!before)
-    return zxv_undefined();
-  size_t start = strlen(before);
-  free(before);
-  char *text = zxv_utf8(envelope);
-  if (!text)
-    return zxv_undefined();
-  size_t length = strlen(text);
-  double units = zxv_as_number(count);
-  zx_value result = zxv_undefined();
-  if (start <= length && units >= 0 && units <= length - start &&
-      units == (size_t)units) {
-    char *end = text + start + (size_t)units;
-    *end = 0;
-    result = days(text + start, end);
-  }
-  free(text);
+/* Chunks end between complete rows. Keep a NUL sentinel for scans and free
+ * the current conversion even when validation stops in the middle of a row. */
+zx_value compact_days(zx_value read, zx_value allocate) {
+  char *buffer = NULL;
+  zx_value result = days(read, allocate, &buffer);
+  free(buffer);
   return result;
 }
