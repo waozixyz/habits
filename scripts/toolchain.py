@@ -37,10 +37,15 @@ def fetch(directory, package, revision, *options):
                 raise
 
 
-def source(directory, package, revision):
+def source(root, package, revision):
     """Write the files of one commit, without its repository."""
     if not re.fullmatch(r"(?:ziran|waozi)/[a-z0-9-]+", package) or not re.fullmatch(r"[a-f0-9]{40}", revision):
         raise ValueError(f"Invalid source pin for {package}")
+    directory = root if package == "ziran/ziran" else provider_path(root, package)
+    # Headers in src/platform link to zx-runner. Preserve the SDK layout in
+    # each private staging area so the data filter checks the SDK boundary.
+    relative = directory.relative_to(root)
+    prefix = relative.as_posix() + "/" if relative.parts else ""
     # Fetch with git. Gitea asks archive downloads for a browser cookie.
     directory.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=directory.parent) as temporary:
@@ -48,13 +53,13 @@ def source(directory, package, revision):
         repository.mkdir()
         git(repository, "init", "--quiet", "--bare")
         fetch(repository, package, revision, "--depth", "1")
-        git(repository, "archive", "-o", archive, revision)
+        git(repository, "archive", "--prefix=" + prefix, "-o", archive, revision)
         with tarfile.open(archive) as tar:
             tar.extractall(tree, filter="data")
         # A repository keeps an empty folder where it holds another one.
         if directory.exists():
             directory.rmdir()
-        tree.replace(directory)
+        (tree / relative).replace(directory)
 
 
 def checkout(directory, package, revision):
@@ -141,8 +146,8 @@ def prepare(cache):
             with ThreadPoolExecutor(6) as downloads:
                 sources = {**pins["support"], **providers}
                 # Archive extraction replaces the parent directory before its children can be written.
-                source(root / "src/compiler", "ziran/ziran-compiler", sources.pop("ziran/ziran-compiler"))
-                list(downloads.map(lambda item: source(provider_path(root, item[0]), *item), sources.items()))
+                source(root, "ziran/ziran-compiler", sources.pop("ziran/ziran-compiler"))
+                list(downloads.map(lambda item: source(root, *item), sources.items()))
             subprocess.run(["npm", "ci", "--no-audit", "--no-fund"], cwd=root, check=True, stdout=sys.stderr)
             subprocess.run(["make", "-j2", "build/ziran-compile"], cwd=root, check=True, stdout=sys.stderr)
             root.rename(target)
