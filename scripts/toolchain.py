@@ -17,7 +17,11 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "packaging/toolchain.json"
 # The SDK repositories that are not modules, and where the SDK keeps them.
 PARTS = {"ziran/ziran-compiler": "src/compiler", "ziran/zx-runtime": "zx-runtime",
-         "ziran/zx-runner": "zx-runner", "ziran/zx-spec": "spec/zx-spec"}
+         "ziran/zx-runner": "zx-runner", "ziran/zx-spec": "spec/zx-spec",
+         "ziran/ziran-ui": "src/ui", "ziran/ziran-platform": "src/platform"}
+COMPILER_PARTS = {"ziran/ziran-compiler-" + name: "frontends/" + name
+                  for name in ("c99", "go", "java", "kotlin", "lua", "pascalscript", "python", "typescript")}
+COMPILER_PARTS["ziran/ziran-compiler-jvm"] = "shared/jvm"
 
 
 def git(directory, *arguments):
@@ -71,6 +75,8 @@ def provider_path(root, name):
     owner, slug = name.split("/")
     if name in PARTS:
         return root / PARTS[name]
+    if name in COMPILER_PARTS:
+        return root / "src/compiler" / COMPILER_PARTS[name]
     return root / "modules" / slug if owner == "ziran" else root / "apps" / name
 
 
@@ -87,10 +93,17 @@ def pin(sdk, revision):
     links = {line.split()[3]: line.split()[2] for line in read("ls-tree", "-r", revision).splitlines()
              if line.startswith("160000")}
     support = {name: links.pop(path) for name, path in PARTS.items()}
-    support |= {"ziran/" + path.removeprefix("modules/"): commit for path, commit in links.items()
-                if path.startswith("modules/")}
+    compiler = support["ziran/ziran-compiler"]
+    tree = read("-C", "src/compiler", "ls-tree", "-r", compiler)
+    nested = {row.split()[3]: row.split()[2] for row in tree.splitlines() if row.startswith("160000")}
+    if set(nested) != set(COMPILER_PARTS.values()):
+        raise SystemExit("Update COMPILER_PARTS for this SDK's compiler repositories")
+    support.update({name: nested[path] for name, path in COMPILER_PARTS.items()})
+    versions = json.loads(read("show", revision + ":modules/versions.json"))
+    support.update({"ziran/" + name: commit for name, commit in versions.items()})
     providers = locked()
-    different = [name for name in providers.keys() & support.keys() if providers[name] != support.pop(name)]
+    different = [name for name, commit in providers.items()
+                 if name.startswith("ziran/") and support.pop(name, None) != commit]
     if different:
         raise SystemExit("ziran.lock and the SDK name different commits: " + ", ".join(sorted(different)))
     pins = {"compiler": read("rev-parse", revision + "^{commit}").strip(), "support": dict(sorted(support.items())),
@@ -127,6 +140,8 @@ def prepare(cache):
             source(root, "ziran/ziran", pins["compiler"])
             with ThreadPoolExecutor(6) as downloads:
                 sources = {**pins["support"], **providers}
+                # Archive extraction replaces the parent directory before its children can be written.
+                source(root / "src/compiler", "ziran/ziran-compiler", sources.pop("ziran/ziran-compiler"))
                 list(downloads.map(lambda item: source(provider_path(root, item[0]), *item), sources.items()))
             subprocess.run(["npm", "ci", "--no-audit", "--no-fund"], cwd=root, check=True, stdout=sys.stderr)
             subprocess.run(["make", "-j2", "build/ziran-compile"], cwd=root, check=True, stdout=sys.stderr)
