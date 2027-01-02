@@ -13,7 +13,7 @@ xyz.waozi.habits.records = 1
 
 [dependencies]
 "ziran/assets" = "4ad56c2b1acb5caa5717dd92d308a85a4ae99238"
-"waozi/entity" = "fef733f9ee32941d35edd4d321baf5058ef68bee"
+"waozi/entity" = "a88294ac23f7a328969b8132b6701f11878b806c"
 "ziran/app" = "3bdeacced203c5457c2e40cb97b7bf3c39714ae7"
 "ziran/argon2id" = "796d879c315f8d7b56d80fb6644273b0e9402aca"
 "ziran/bytes" = "a923f0d0f8d3ba2f7d955e5dfa6752505d63d5c5"
